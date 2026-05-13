@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retry Sunset Landing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-[#D9C5B2] min-h-screen flex items-center justify-center p-4 md:p-12 font-sans text-white antialiased overflow-hidden selection:bg-white/30 relative">
+
+    <!-- Container Lines & Corner Squares -->
+    <div class="fixed inset-6 pointer-events-none z-50 flex justify-between border-x border-[#2C1610]/10">
+        <div class="absolute -top-1 -left-1 w-2 h-2 border border-[#2C1610]/30 bg-[#D9C5B2]"></div>
+        <div class="absolute -bottom-1 -left-1 w-2 h-2 border border-[#2C1610]/30 bg-[#D9C5B2]"></div>
+        <div class="absolute -top-1 -right-1 w-2 h-2 border border-[#2C1610]/30 bg-[#D9C5B2]"></div>
+        <div class="absolute -bottom-1 -right-1 w-2 h-2 border border-[#2C1610]/30 bg-[#D9C5B2]"></div>
+    </div>
+
+    <!-- Main Presentation Container -->
+    <main class="relative w-full max-w-[1200px] aspect-[4/3] md:aspect-[16/9] bg-[#2C1610] shadow-2xl overflow-hidden flex flex-col items-center justify-center border border-black/20">
+
+        <!-- Premium Gradient Border Treatment -->
+        <div class="absolute inset-0 z-30 pointer-events-none" style="border: 1px solid transparent; border-image: linear-gradient(135deg, rgba(224,122,95,0.6) 0%, transparent 30%, transparent 70%, rgba(233,196,106,0.5) 100%) 1;"></div>
+
+        <!-- Background Grid -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none"
+             style="background-image: linear-gradient(rgba(244, 162, 97, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(244, 162, 97, 0.5) 1px, transparent 1px); background-size: 24px 24px;">
+        </div>
+
+        <!-- Canvas for WebGL-style Line Animation -->
+        <canvas id="barCanvas" class="absolute inset-0 z-10 w-full h-full pointer-events-none"></canvas>
+
+        <!-- Center Content area with Masked Reveal -->
+        <div class="relative z-20 flex flex-col items-center">
+
+            <!-- Staggered Word Reveal -->
+            <div class="flex space-x-3 md:space-x-5 overflow-hidden mb-6 px-4">
+                <div class="overflow-hidden">
+                    <h1 class="glitch-text text-6xl md:text-8xl lg:text-9xl font-extralight tracking-tight text-white reveal-elem transform translate-y-full inline-block">
+                        Retry
+                    </h1>
+                </div>
+                <div class="overflow-hidden">
+                    <h1 class="glitch-text text-6xl md:text-8xl lg:text-9xl font-extralight tracking-tight text-[#E07A5F] reveal-elem transform translate-y-full inline-block">
+                        Sunset.
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Badge with Border Gradient -->
+            <div class="overflow-hidden p-[1px] relative reveal-elem transform translate-y-full opacity-0">
+                <!-- Gradient Border Simulator -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#E07A5F] via-[#F4A261] to-[#E9C46A] animate-[spin_4s_linear_infinite] opacity-80" style="width: 200%; height: 200%; top: -50%; left: -50%;"></div>
+
+                <div class="relative bg-[#D9C5B2] text-[#2C1610] px-4 py-1.5 flex items-center gap-2 group cursor-pointer transition-colors duration-300">
+                    <iconify-icon icon="solar:record-circle-linear" class="text-sm"></iconify-icon>
+                    <span class="text-xs font-normal tracking-widest uppercase mt-[1px]">Earthworks</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener("load", () => {
+            gsap.to(".reveal-elem", {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "power4.out",
+                delay: 0.2
+            });
+        });
+
+        // Glitch Effect
+        const glitchTexts = document.querySelectorAll('.glitch-text');
+        setInterval(() => {
+            if (Math.random() > 0.8) {
+                glitchTexts.forEach(node => {
+                    const isGlitching = Math.random() > 0.4;
+                    if (isGlitching) {
+                        const shiftX = Math.random() * 8 - 4;
+                        const shiftY = Math.random() * 4 - 2;
+                        const skew = Math.random() * 10 - 5;
+
+                        node.style.transform = `translate(${shiftX}px, ${shiftY}px) skewX(${skew}deg)`;
+                        node.style.textShadow = `${shiftX * 1.5}px 0px rgba(224,122,95,0.8), ${shiftX * -1.5}px 0px rgba(233,196,106,0.8)`;
+
+                        setTimeout(() => {
+                            node.style.transform = 'none';
+                            node.style.textShadow = 'none';
+                        }, 60);
+                    }
+                });
+            }
+        }, 100);
+
+        // Canvas Simulation for WebGL-style lines
+        const canvas = document.getElementById('barCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Earth/Sunset Color Palette
+        const colors = ['#E07A5F', '#F4A261', '#E9C46A', '#8B572A', '#ffffff'];
+        const gridSize = 24;
+        let blocks = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            initBlocks();
+        }
+
+        function initBlocks() {
+            blocks = [];
+            const colsCount = Math.ceil(canvas.width / gridSize);
+            const rowsCount = Math.ceil(canvas.height / gridSize);
+
+            const flankWidth = Math.floor(colsCount * 0.35);
+            const numBlocks = (canvas.width > 768) ? 120 : 60;
+
+            for (let i = 0; i < numBlocks; i++) {
+                const isLeft = Math.random() > 0.5;
+                let col;
+                if (isLeft) {
+                    col = Math.floor(Math.random() * flankWidth);
+                } else {
+                    col = colsCount - 1 - Math.floor(Math.random() * flankWidth);
+                }
+
+                if(Math.random() > 0.7 && isLeft) col = Math.floor(Math.random() * (flankWidth/2));
+                if(Math.random() > 0.7 && !isLeft) col = colsCount - 1 - Math.floor(Math.random() * (flankWidth/2));
+
+                blocks.push({
+                    x: col * gridSize,
+                    y: Math.floor(Math.random() * rowsCount) * gridSize,
+                    h: (Math.floor(Math.random() * 5) + 2) * gridSize,
+                    c: colors[Math.floor(Math.random() * colors.length)],
+                    speed: (Math.random() * 0.8 + 0.2) * (Math.random() > 0.5 ? 1 : -1),
+                    targetAlpha: Math.random() * 0.7 + 0.1,
+                    alpha: 0
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            blocks.forEach(b => {
+                b.y += b.speed;
+
+                if (b.speed > 0 && b.y > canvas.height) {
+                    b.y = -b.h;
+                    b.x = getNewXPos();
+                } else if (b.speed < 0 && b.y < -b.h) {
+                    b.y = canvas.height;
+                    b.x = getNewXPos();
+                }
+
+                b.alpha += (b.targetAlpha - b.alpha) * 0.05;
+                if(Math.abs(b.targetAlpha - b.alpha) < 0.01) {
+                    b.targetAlpha = Math.random() * 0.8 + 0.1;
+                }
+
+                // Add slight glitch jitter to canvas block opacity
+                const currentAlpha = Math.random() > 0.98 ? 0 : b.alpha;
+
+                ctx.globalAlpha = currentAlpha;
+                ctx.fillStyle = b.c;
+                ctx.fillRect(b.x + 1, b.y + 1, gridSize - 1, b.h - 1);
+            });
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        function getNewXPos() {
+            const colsCount = Math.ceil(canvas.width / gridSize);
+            const flankWidth = Math.floor(colsCount * 0.35);
+            const isLeft = Math.random() > 0.5;
+            let col = isLeft ? Math.floor(Math.random() * flankWidth) : colsCount - 1 - Math.floor(Math.random() * flankWidth);
+            return col * gridSize;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animateCanvas();
+    </script>
+</body>
+</html>

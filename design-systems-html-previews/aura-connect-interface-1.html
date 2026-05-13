@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Connect Interface</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="text-zinc-100 relative overflow-x-hidden min-h-screen flex flex-col pt-24 pb-8 sm:pb-12" style="font-family: 'Inter', sans-serif; background-color: #050505;">
+
+    <!-- Brighter Wisps (CSS Blobs) -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none z-[-3]"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-white/5 rounded-full blur-[120px] pointer-events-none z-[-3]"></div>
+    <div class="fixed top-[40%] left-[60%] w-[30vw] h-[30vw] bg-amber-400/10 rounded-full blur-[100px] pointer-events-none z-[-3]"></div>
+
+    <!-- Canvas Particle Background (Brighter) -->
+    <canvas id="canvas-particles" class="fixed inset-0 pointer-events-none z-[-2] opacity-[0.45]"></canvas>
+
+    <!-- Vertical Container Lines with Mini Squares -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] flex justify-center">
+        <div class="w-full max-w-[85rem] h-full relative px-4 sm:px-6 lg:px-8 flex justify-between">
+            <div class="h-full w-px bg-white/[0.04] relative">
+                <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+                <div class="absolute top-3/4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+            </div>
+            <div class="h-full w-px bg-white/[0.04] relative">
+                <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+                <div class="absolute top-3/4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="w-full max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-auto">
+
+        <!-- Outer wrapper for gradient border -->
+        <div class="relative rounded-[2rem] p-[1px] bg-gradient-to-b from-white/10 via-white/[0.02] to-transparent shadow-2xl shadow-black">
+
+            <!-- Remixed Grid Layout -->
+            <div class="bg-zinc-900 overflow-hidden rounded-[calc(2rem-1px)] grid grid-cols-1 lg:grid-cols-2 gap-[1px]">
+
+                <!-- Top Left: Intro Text -->
+                <div class="bg-[#0a0a0a] p-8 sm:p-12 lg:p-14 flex flex-col justify-center h-full relative">
+                    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight mb-6 text-white leading-tight reveal-target">Start your path to deeper insight.</h3>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-md reveal-target">Uncover patterns, track your routines, and enhance your daily wellbeing through beautifully designed, frictionless tools built for modern living.</p>
+                    </div>
+                </div>
+
+                <!-- Top Right: Contact Info & Address -->
+                <div class="bg-[#0a0a0a] p-8 sm:p-12 lg:p-14 flex flex-col justify-center h-full relative group">
+                    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+                    <div class="absolute -top-32 -right-32 w-96 h-96 bg-amber-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-6 relative z-10">
+                        <div class="space-y-10">
+                            <div>
+                                <span class="text-zinc-500 text-xs tracking-widest uppercase font-light mb-3 block reveal-target">Direct Line</span>
+                                <div class="inline-block group/link cursor-pointer">
+                                    <a href="tel:+14155550198" class="text-2xl sm:text-3xl font-normal tracking-tight text-white reveal-target block pb-1">
+                                        +1 (415) 555 0198
+                                    </a>
+                                    <div class="h-[2px] w-full bg-amber-500 scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-zinc-500 text-xs tracking-widest uppercase font-light mb-3 block reveal-target">Electronic Mail</span>
+                                <div class="inline-block group/link cursor-pointer">
+                                    <a href="mailto:hello@aura.design" class="text-lg sm:text-xl font-normal text-white reveal-target block pb-1">
+                                        hello@aura.design
+                                    </a>
+                                    <div class="h-[2px] w-full bg-amber-500 scale-x-0 group-hover/link:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col justify-start">
+                            <span class="text-zinc-500 text-xs tracking-widest uppercase font-light mb-4 block reveal-target">Headquarters</span>
+                            <address class="not-italic text-base sm:text-lg text-white font-normal leading-relaxed tracking-tight space-y-1">
+                                <div class="reveal-target">Aura Design Studio</div>
+                                <div class="reveal-target text-zinc-400">840 Visionary Way</div>
+                                <div class="reveal-target text-zinc-400">San Francisco, CA 94107</div>
+                            </address>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Full Width: Links Grid with Icons -->
+                <div class="bg-[#0a0a0a] p-8 sm:p-12 lg:p-14 col-span-1 lg:col-span-2 relative">
+                    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                        <ul class="space-y-4 sm:space-y-5">
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:map-point-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">System Architecture</a></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:book-bookmark-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Core Philosophy</a></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:layers-minimalistic-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Feature Set</a></div>
+                            </li>
+                        </ul>
+                        <ul class="space-y-4 sm:space-y-5">
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:chat-round-like-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">User Stories</a></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:pen-new-square-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Daily Reflections</a></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:question-circle-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Assistance & Guides</a></div>
+                            </li>
+                        </ul>
+                        <ul class="space-y-4 sm:space-y-5">
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:shield-keyhole-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Data Protection</a></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:document-text-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Legal Terms</a></div>
+                            </li>
+                        </ul>
+                        <ul class="space-y-4 sm:space-y-5">
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:settings-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Tracking Preferences</a></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <iconify-icon icon="solar:accessibility-linear" class="text-zinc-600 min-w-[20px]" width="20" stroke-width="1.5"></iconify-icon>
+                                <div class="reveal-target"><a href="#" class="text-sm sm:text-base text-zinc-400 hover:text-white transition-colors block">Inclusive Design</a></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bottom Left: Social Buttons -->
+                <div class="bg-[#0a0a0a] p-8 sm:p-12 lg:p-14 relative flex items-center justify-start min-h-[12rem] lg:min-h-[14rem]">
+                    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:bg-amber-400 bg-amber-500 text-zinc-950 border border-amber-700/20 shadow-sm">
+                            <iconify-icon icon="solar:camera-linear" width="22" stroke-width="1.5"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:bg-amber-400 bg-amber-500 text-zinc-950 border border-amber-700/20 shadow-sm">
+                            <iconify-icon icon="solar:slash-square-linear" width="22" stroke-width="1.5"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:bg-amber-400 bg-amber-500 text-zinc-950 border border-amber-700/20 shadow-sm">
+                            <iconify-icon icon="solar:users-group-rounded-linear" width="22" stroke-width="1.5"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Right: Brand & Copyright -->
+                <div class="bg-[#0a0a0a] p-8 sm:p-12 lg:px-14 flex flex-col justify-end items-end relative min-h-[12rem] lg:min-h-[14rem]">
+                    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+                    <div class="mt-auto w-full flex items-end justify-between">
+                        <div class="text-zinc-500 font-normal text-xs sm:text-sm relative z-10 pb-1.5 brand-year opacity-0 tracking-widest uppercase">
+                            ©2027
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white flex overflow-hidden">
+                            <span class="brand-reveal translate-y-full inline-block">Aura.</span>
+                        </h1>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Text Splitting & Masked Reveal Setup (using inline styles to avoid <style> tags)
+            const revealElements = document.querySelectorAll('.reveal-target');
+
+            revealElements.forEach((el) => {
+                const content = el.innerText;
+                const isLink = el.tagName === 'A' || el.querySelector('a');
+
+                if (isLink && el.tagName === 'A') {
+                    splitTextIntoSpans(el, content);
+                } else if (!isLink) {
+                    el.innerHTML = '';
+                    splitTextIntoSpans(el, content);
+                }
+            });
+
+            function splitTextIntoSpans(parent, text) {
+                const words = text.split(' ');
+                parent.innerHTML = '';
+                words.forEach((word, index) => {
+                    const wrapper = document.createElement('span');
+                    wrapper.style.display = 'inline-flex';
+                    wrapper.style.overflow = 'hidden';
+                    wrapper.style.verticalAlign = 'bottom';
+                    wrapper.style.marginRight = index < words.length - 1 ? '0.25em' : '0';
+
+                    const inner = document.createElement('span');
+                    inner.className = 'reveal-inner';
+                    inner.textContent = word;
+                    inner.style.display = 'inline-block';
+                    inner.style.transform = 'translateY(110%)';
+
+                    wrapper.appendChild(inner);
+                    parent.appendChild(wrapper);
+                });
+            }
+
+            // 2. GSAP Animations
+            revealElements.forEach((el) => {
+                const inners = el.querySelectorAll('.reveal-inner');
+                if (inners.length > 0) {
+                    gsap.to(inners, {
+                        y: '0%',
+                        ease: "power4.out",
+                        duration: 1,
+                        stagger: 0.04,
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 95%",
+                        }
+                    });
+                }
+            });
+
+            gsap.to('.brand-reveal', {
+                y: '0%',
+                ease: "power4.out",
+                duration: 1.2,
+                scrollTrigger: {
+                    trigger: '.brand-reveal',
+                    start: "top 95%",
+                }
+            });
+
+            gsap.to('.brand-year', {
+                opacity: 1,
+                duration: 1.5,
+                delay: 0.4,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: '.brand-reveal',
+                    start: "top 95%",
+                }
+            });
+
+            // 3. Canvas "WebGL" Particle Network
+            const canvas = document.getElementById('canvas-particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.6;
+                    this.vy = (Math.random() - 0.5) * 0.6;
+                    this.radius = Math.random() * 1.8 + 0.5;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                    if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                }
+            }
+
+            const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 22000);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    for (let j = i; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 130) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 - distance/520})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+        });
+    </script>
+</body>
+</html>

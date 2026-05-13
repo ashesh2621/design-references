@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en"><head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celtic-Rhein | Capital Project Delivery</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style id="alive-effects">
+.nav-link { position: relative; }
+#leadershipTrack { scrollbar-width: none; }
+#leadershipTrack::-webkit-scrollbar { display: none; }
+.capability p { color: rgba(16,43,40,.68) !important; }
+</style>
+<style id="vision-refinement"></style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="bg-[#f4efe4] text-[#102b28] antialiased selection:bg-[#c9a968]/30 selection:text-[#102b28]" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+    <div class="fixed inset-0 pointer-events-none opacity-[0.035]" style="background-image: linear-gradient(rgba(16,43,40,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(16,43,40,0.6) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700">
+      <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+        <nav class="flex h-20 items-center justify-between border-b border-white/10 transition-all duration-700">
+          <a href="#" class="group flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center border border-[#c9a968]/50 bg-[#102b28]/80 text-xs font-medium tracking-[-0.06em] text-[#f4efe4] backdrop-blur-md transition-all duration-500 group-hover:border-[#c9a968] group-hover:bg-[#173a36]">
+              CR
+            </span>
+            <span class="text-xs font-medium uppercase tracking-[0.26em] text-[#f4efe4] transition-colors duration-700 header-logo-text">
+              Celtic-Rhein
+            </span>
+          </a>
+
+          <div class="hidden items-center gap-10 lg:flex">
+            <a href="#about" class="nav-link text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80 transition hover:text-[#c9a968]">
+              About
+            </a>
+            <a href="#capabilities" class="nav-link text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80 transition hover:text-[#c9a968]">
+              Capabilities
+            </a>
+            <a href="#approach" class="nav-link text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80 transition hover:text-[#c9a968]">
+              Approach
+            </a>
+            <a href="#contact" class="nav-link text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80 transition hover:text-[#c9a968]">
+              Contact
+            </a>
+          </div>
+
+          <div class="flex items-center gap-5">
+            <div class="hidden items-center gap-2 sm:flex">
+              <button class="lang-btn text-xs font-medium uppercase tracking-[0.16em] text-[#f4efe4] transition duration-300">
+                DE
+              </button>
+              <span class="lang-sep h-3 w-px bg-[#f4efe4]/30"></span>
+              <button class="lang-btn text-xs font-medium uppercase tracking-[0.16em] text-[#f4efe4]/50 transition duration-300 hover:text-[#c9a968]">
+                EN
+              </button>
+            </div>
+            <button id="mobileMenuBtn" class="flex h-10 w-10 items-center justify-center border border-[#f4efe4]/20 bg-white/5 text-[#f4efe4] backdrop-blur-md lg:hidden">
+              <iconify-icon icon="solar:hamburger-menu-linear" width="22" height="22" style="stroke-width:1.5"></iconify-icon>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div id="mobileMenu" class="mx-5 hidden border border-[#c9a968]/20 bg-[#102b28]/95 p-6 shadow-2xl backdrop-blur-xl sm:mx-8 lg:hidden">
+        <div class="grid gap-5">
+          <a href="#about" class="mobile-link text-sm font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80">
+            About
+          </a>
+          <a href="#capabilities" class="mobile-link text-sm font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80">
+            Capabilities
+          </a>
+          <a href="#approach" class="mobile-link text-sm font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80">
+            Approach
+          </a>
+          <a href="#contact" class="mobile-link text-sm font-medium uppercase tracking-[0.18em] text-[#f4efe4]/80">
+            Contact
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="relative flex min-h-screen overflow-hidden bg-[#0b2724] text-[#f4efe4]">
+        <div class="absolute inset-0 opacity-80" style="background: radial-gradient(circle at 74% 18%, rgba(201,169,104,0.16), transparent 32%), radial-gradient(circle at 18% 80%, rgba(244,239,228,0.08), transparent 32%), linear-gradient(135deg, #08211f 0%, #102b28 48%, #163d38 100%);"></div>
+
+        <div class="absolute inset-0 overflow-hidden">
+          <div id="waveLayerOne" class="absolute left-[-10%] top-[18%] h-[34rem] w-[120%] opacity-[0.16] transition-transform duration-1000">
+            <svg viewBox="0 0 1400 420" class="h-full w-full" preserveAspectRatio="none">
+              <path d="M0,220 C180,80 320,310 500,180 C690,40 820,360 1010,210 C1160,90 1260,140 1400,70" fill="none" stroke="#c9a968" stroke-width="1.2" stroke-linecap="round" style="stroke-dasharray: 1700; stroke-dashoffset: 0;"></path>
+              <path d="M0,280 C210,120 340,350 560,210 C760,82 880,330 1080,240 C1210,180 1310,210 1400,150" fill="none" stroke="#f4efe4" stroke-width="0.8" stroke-linecap="round" opacity="0.7" style="stroke-dasharray: 1700; stroke-dashoffset: 0;"></path>
+            </svg>
+          </div>
+
+          <div id="waveLayerTwo" class="absolute bottom-[-12%] right-[-18%] h-[36rem] w-[90%] opacity-[0.08] transition-transform duration-1000">
+            <svg viewBox="0 0 1000 500" class="h-full w-full" preserveAspectRatio="none">
+              <path d="M20,330 C190,140 330,440 500,260 C650,100 780,260 980,120" fill="none" stroke="#c9a968" stroke-width="1.4" stroke-linecap="round" style="stroke-dasharray: 1200; stroke-dashoffset: 0;"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative z-10 mx-auto flex w-full max-w-[92rem] flex-col justify-end px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:px-10 lg:pb-24">
+          <div class="relative z-5 max-w-4xl">
+            <div class="reveal mb-8 flex flex-wrap items-center gap-4">
+              <span class="h-px w-16 bg-[#c9a968]"></span>
+              <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#c9a968]">
+                Swiss-based capital project advisory
+              </span>
+            </div>
+
+            <h1 class="reveal max-w-5xl text-5xl font-medium leading-[0.98] tracking-tight text-[#f4efe4] sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl">
+              Capital project delivery, made certain.
+            </h1>
+
+            <div class="reveal mt-10 grid gap-8 border-t border-[#f4efe4]/14 pt-8 lg:items-start relative">
+              <p class="max-w-2xl text-base font-normal leading-8 text-[#f4efe4]/72 sm:text-lg">
+                Swiss-based · Integrated · Performance-driven
+              </p>
+
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <a href="#contact" class="group inline-flex items-center justify-center gap-3 border border-[#c9a968] bg-[#c9a968] px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28] transition duration-500 hover:bg-[#d8bd82]">
+                  Get in touch
+                  <iconify-icon icon="solar:arrow-right-up-linear" width="18" height="18" style="stroke-width:1.5" class="transition duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></iconify-icon>
+                </a>
+                <a href="#approach" class="group inline-flex items-center justify-center gap-3 border border-[#f4efe4]/20 bg-[#f4efe4]/5 px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4] backdrop-blur-md transition duration-500 hover:border-[#c9a968]/70 hover:bg-[#f4efe4]/10">
+                  Our approach
+                  <iconify-icon icon="solar:alt-arrow-down-linear" width="18" height="18" style="stroke-width:1.5" class="transition duration-500 group-hover:translate-y-0.5"></iconify-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="reveal pointer-events-none absolute right-10 top-32 z-9999999 hidden w-[30rem] xl:block 2xl:right-20">
+            <div class="relative">
+              <div class="overflow-hidden border border-[#f4efe4]/16 bg-[#f4efe4]/8 p-3 shadow-2xl shadow-black/25 backdrop-blur-md">
+                <div class="aspect-[4/5] overflow-hidden bg-[#153632]">
+                  <img src="https://images.unsplash.com/photo-1581093804475-577d72e38aa0?auto=format&fit=crop&w=900&q=80" alt="Life sciences project delivery visual" class="h-full w-full object-cover opacity-75 grayscale">
+                </div>
+                <div class="absolute inset-x-8 bottom-8 border border-[#f4efe4]/18 bg-[#102b28]/78 p-5 backdrop-blur-md">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-medium uppercase tracking-[0.22em] text-[#c9a968]">
+                      Delivery control
+                    </span>
+                    <span class="h-2 w-2 rounded-full bg-[#c9a968]"></span>
+                  </div>
+                  <div class="mt-5 grid gap-3">
+                    <div class="h-1.5 bg-[#f4efe4]/12">
+                      <div class="h-full w-[86%] bg-[#c9a968]"></div>
+                    </div>
+                    <div class="h-1.5 bg-[#f4efe4]/12">
+                      <div class="h-full w-[64%] bg-[#f4efe4]/55"></div>
+                    </div>
+                    <div class="h-1.5 bg-[#f4efe4]/12">
+                      <div class="h-full w-[92%] bg-[#c9a968]/80"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="absolute -right-6 bottom-20 border border-[#c9a968]/35 bg-[#c9a968] px-5 py-4 text-[#102b28] shadow-xl shadow-black/20 z-20">
+                <iconify-icon icon="solar:shield-check-linear" width="30" height="30" class="text-[#102b28]"></iconify-icon>
+                <p class="mt-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#102b28]/80">
+                  Risk visible
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal mt-16 grid gap-px bg-[#f4efe4]/12 sm:grid-cols-3">
+            <div class="bg-[#102b28]/55 p-6 backdrop-blur-md">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#c9a968]">
+                Market
+              </p>
+              <p class="mt-3 text-sm leading-6 text-[#f4efe4]/72">
+                Life sciences capital programmes
+              </p>
+            </div>
+            <div class="bg-[#102b28]/55 p-6 backdrop-blur-md">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#c9a968]">
+                Focus
+              </p>
+              <p class="mt-3 text-sm leading-6 text-[#f4efe4]/72">
+                Commercial alignment and execution certainty
+              </p>
+            </div>
+            <div class="bg-[#102b28]/55 p-6 backdrop-blur-md">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#c9a968]">
+                Standard
+              </p>
+              <p class="mt-3 text-sm leading-6 text-[#f4efe4]/72">
+                Integrated governance, procurement and delivery control
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="relative bg-[#f4efe4] py-24 sm:py-32 lg:py-40">
+        <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+            <div>
+              <div class="reveal sticky top-32">
+                <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#9b7b3d]">
+                  Who we are
+                </span>
+                <h2 class="mt-6 max-w-xl text-4xl font-medium leading-tight tracking-tight text-[#102b28] sm:text-5xl lg:text-6xl">
+                  A structured advisory partner for critical capital delivery.
+                </h2>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <p class="text-xl font-normal leading-9 tracking-tight text-[#102b28] sm:text-2xl">
+                We help life sciences teams turn complex capital projects into
+                clear, governed and commercially controlled delivery programmes.
+              </p>
+              <div class="mt-10 grid gap-8 border-t border-[#102b28]/15 pt-10">
+                <div class="grid gap-px bg-[#102b28]/12 sm:grid-cols-3">
+                  <div class="bg-[#ede6d7] p-6">
+                    <iconify-icon icon="solar:structure-linear" width="30" height="30" class="text-[#9b7b3d]"></iconify-icon>
+                    <p class="mt-5 text-sm font-medium tracking-tight text-[#102b28]">
+                      Structure complexity
+                    </p>
+                  </div>
+                  <div class="bg-[#ede6d7] p-6">
+                    <iconify-icon icon="solar:users-group-rounded-linear" width="30" height="30" class="text-[#9b7b3d]"></iconify-icon>
+                    <p class="mt-5 text-sm font-medium tracking-tight text-[#102b28]">
+                      Align teams
+                    </p>
+                  </div>
+                  <div class="bg-[#ede6d7] p-6">
+                    <iconify-icon icon="solar:verified-check-linear" width="30" height="30" class="text-[#9b7b3d]"></iconify-icon>
+                    <p class="mt-5 text-sm font-medium tracking-tight text-[#102b28]">
+                      Protect outcomes
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-16 grid gap-px bg-[#102b28]/12 sm:grid-cols-3">
+                <div class="group bg-[#ede6d7] p-7 transition duration-500 hover:bg-[#e7ddc9]">
+                  <div class="flex items-baseline gap-1">
+                    <span class="counter text-4xl font-medium tracking-tight text-[#102b28] sm:text-5xl" data-target="4">
+                      4
+                    </span>
+                    <span class="text-2xl font-medium tracking-tight text-[#9b7b3d]">
+                      ×
+                    </span>
+                  </div>
+                  <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/55">
+                    Integrated project phases
+                  </p>
+                </div>
+                <div class="group bg-[#ede6d7] p-7 transition duration-500 hover:bg-[#e7ddc9]">
+                  <div class="flex items-baseline gap-1">
+                    <span class="counter text-4xl font-medium tracking-tight text-[#102b28] sm:text-5xl" data-target="10">
+                      10
+                    </span>
+                    <span class="text-2xl font-medium tracking-tight text-[#9b7b3d]">
+                      +
+                    </span>
+                  </div>
+                  <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/55">
+                    Core delivery capabilities
+                  </p>
+                </div>
+                <div class="group bg-[#ede6d7] p-7 transition duration-500 hover:bg-[#e7ddc9]">
+                  <div class="flex items-baseline gap-1">
+                    <span class="counter text-4xl font-medium tracking-tight text-[#102b28] sm:text-5xl" data-target="1">
+                      1
+                    </span>
+                    <span class="text-2xl font-medium tracking-tight text-[#9b7b3d]">
+                      standard
+                    </span>
+                  </div>
+                  <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/55">
+                    Performance-led governance
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-[#102b28] py-24 text-[#f4efe4] sm:py-32 lg:py-40">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c9a968]/50 to-transparent"></div>
+        <div class="absolute right-0 top-0 h-full w-1/2 opacity-[0.045]" style="background-image: radial-gradient(circle at center, #f4efe4 1px, transparent 1px); background-size: 26px 26px;"></div>
+
+        <div class="relative mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="reveal max-w-4xl">
+            <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#c9a968]">
+              The challenge
+            </span>
+            <h2 class="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Why traditional models fail
+            </h2>
+            <p class="mt-8 max-w-3xl text-base leading-8 text-[#f4efe4]/68">
+              Traditional delivery models create friction exactly when capital
+              programmes need clarity, speed and control.
+            </p>
+          </div>
+
+          <div class="mt-16 grid gap-px bg-[#f4efe4]/12 md:grid-cols-2 xl:grid-cols-5">
+            <article class="challenge-card group bg-[#102b28] p-8 transition duration-700 hover:bg-[#153632]" data-tilt="">
+              <iconify-icon icon="solar:chart-2-linear" width="34" height="34" style="stroke-width:1.5" class="text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-10 text-xl font-medium tracking-tight">
+                Cost escalation
+              </h3>
+              <p class="mt-5 text-sm leading-7 text-[#f4efe4]/62">
+                Scope, procurement and controls move out of sync.
+              </p>
+            </article>
+            <article class="challenge-card group bg-[#102b28] p-8 transition duration-700 hover:bg-[#153632]" data-tilt="">
+              <iconify-icon icon="solar:clock-circle-linear" width="34" height="34" style="stroke-width:1.5" class="text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-10 text-xl font-medium tracking-tight">
+                Schedule pressure
+              </h3>
+              <p class="mt-5 text-sm leading-7 text-[#f4efe4]/62">
+                Weak planning logic becomes visible too late.
+              </p>
+            </article>
+            <article class="challenge-card group bg-[#102b28] p-8 transition duration-700 hover:bg-[#153632]" data-tilt="">
+              <iconify-icon icon="solar:layers-minimalistic-linear" width="34" height="34" style="stroke-width:1.5" class="text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-10 text-xl font-medium tracking-tight">
+                Excessive layers
+              </h3>
+              <p class="mt-5 text-sm leading-7 text-[#f4efe4]/62">
+                More management does not always mean faster decisions.
+              </p>
+            </article>
+            <article class="challenge-card group bg-[#102b28] p-8 transition duration-700 hover:bg-[#153632]" data-tilt="">
+              <iconify-icon icon="solar:shield-warning-linear" width="34" height="34" style="stroke-width:1.5" class="text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-10 text-xl font-medium tracking-tight">
+                Adversarial behaviours
+              </h3>
+              <p class="mt-5 text-sm leading-7 text-[#f4efe4]/62">
+                Misaligned incentives reduce transparency and trust.
+              </p>
+            </article>
+            <article class="challenge-card group bg-[#102b28] p-8 transition duration-700 hover:bg-[#153632]" data-tilt="">
+              <iconify-icon icon="solar:graph-down-linear" width="34" height="34" style="stroke-width:1.5" class="text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-10 text-xl font-medium tracking-tight">
+                Reduced productivity
+              </h3>
+              <p class="mt-5 text-sm leading-7 text-[#f4efe4]/62">
+                Field progress slows when constraints remain unresolved.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="relative overflow-hidden bg-[#f4efe4] py-24 sm:py-32 lg:py-40">
+        <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+            <div class="reveal">
+              <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#9b7b3d]">
+                Our approach
+              </span>
+              <h2 class="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Integration from strategy to delivery.
+              </h2>
+              <p class="mt-8 text-base leading-8 text-[#102b28]/70">
+                We establish a connected operating model across the full capital
+                project lifecycle. Each decision is linked to commercial
+                consequence, schedule logic and execution reality.
+              </p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute bottom-0 left-5 top-0 w-px bg-[#102b28]/12 lg:left-7">
+                <div id="timelineProgress" class="w-px bg-[#c9a968]" style="height:100%; transition:none;"></div>
+              </div>
+
+              <div class="space-y-8">
+                <div class="timeline-item reveal relative pl-16">
+                  <span class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center border border-[#c9a968]/60 bg-[#f4efe4] text-xs font-medium text-[#9b7b3d] lg:h-14 lg:w-14">
+                    01
+                  </span>
+                  <div class="border border-[#102b28]/10 bg-[#ede6d7]/70 p-7 transition duration-500 hover:border-[#c9a968]/60 hover:bg-[#ede6d7]">
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Strategy
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-[#102b28]/68">
+                      Define governance, project priorities, risk posture and
+                      the commercial architecture required to protect outcomes.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="timeline-item reveal relative pl-16">
+                  <span class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center border border-[#c9a968]/60 bg-[#f4efe4] text-xs font-medium text-[#9b7b3d] lg:h-14 lg:w-14">
+                    02
+                  </span>
+                  <div class="border border-[#102b28]/10 bg-[#ede6d7]/70 p-7 transition duration-500 hover:border-[#c9a968]/60 hover:bg-[#ede6d7]">
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Procurement
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-[#102b28]/68">
+                      Shape packages, trade partner engagement, supply chain
+                      strategy and procurement timing around delivery
+                      constraints.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="timeline-item reveal relative pl-16">
+                  <span class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center border border-[#c9a968]/60 bg-[#f4efe4] text-xs font-medium text-[#9b7b3d] lg:h-14 lg:w-14">
+                    03
+                  </span>
+                  <div class="border border-[#102b28]/10 bg-[#ede6d7]/70 p-7 transition duration-500 hover:border-[#c9a968]/60 hover:bg-[#ede6d7]">
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Commercial
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-[#102b28]/68">
+                      Deploy contract mechanisms, controls, reporting and
+                      incentive structures that drive aligned behaviours.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="timeline-item reveal relative pl-16">
+                  <span class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center border border-[#c9a968]/60 bg-[#f4efe4] text-xs font-medium text-[#9b7b3d] lg:h-14 lg:w-14">
+                    04
+                  </span>
+                  <div class="border border-[#102b28]/10 bg-[#ede6d7]/70 p-7 transition duration-500 hover:border-[#c9a968]/60 hover:bg-[#ede6d7]">
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Delivery
+                    </h3>
+                    <p class="mt-4 text-sm leading-7 text-[#102b28]/68">
+                      Maintain decision cadence, field coordination, project
+                      controls and performance transparency through execution.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#102b28] py-24 text-[#f4efe4] sm:py-32 lg:py-40">
+        <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="reveal flex flex-col justify-between gap-8 border-b border-[#f4efe4]/14 pb-12 lg:flex-row lg:items-end">
+            <div>
+              <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#c9a968]">
+                Comparison
+              </span>
+              <h2 class="mt-6 max-w-4xl text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Business as usual vs Celtic-Rhein
+              </h2>
+            </div>
+            <p class="max-w-xl text-sm leading-7 text-[#f4efe4]/64">
+              A shift from fragmented administration to integrated performance
+              management.
+            </p>
+          </div>
+
+          <div class="reveal mt-12 overflow-hidden border border-[#f4efe4]/12">
+            <div class="grid grid-cols-3 bg-[#173a36]">
+              <div class="p-5 text-xs font-medium uppercase tracking-[0.18em] text-[#c9a968]">
+                Dimension
+              </div>
+              <div class="p-5 text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/62">
+                Business as usual
+              </div>
+              <div class="p-5 text-xs font-medium uppercase tracking-[0.18em] text-[#c9a968]">
+                Celtic-Rhein
+              </div>
+            </div>
+
+            <div class="comparison-row group grid grid-cols-1 border-t border-[#f4efe4]/12 transition duration-500 hover:bg-[#153632] md:grid-cols-3">
+              <div class="p-5 text-base font-medium tracking-tight text-[#f4efe4]">
+                Governance
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/58">
+                Layered reporting and slow escalation paths.
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/78 transition duration-500 group-hover:translate-x-1">
+                Decision rhythm, authority mapping and outcome-led controls.
+              </div>
+            </div>
+
+            <div class="comparison-row group grid grid-cols-1 border-t border-[#f4efe4]/12 transition duration-500 hover:bg-[#153632] md:grid-cols-3">
+              <div class="p-5 text-base font-medium tracking-tight text-[#f4efe4]">
+                Trade Partnering
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/58">
+                Late engagement and transactional interfaces.
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/78 transition duration-500 group-hover:translate-x-1">
+                Early alignment, package clarity and productive execution
+                interfaces.
+              </div>
+            </div>
+
+            <div class="comparison-row group grid grid-cols-1 border-t border-[#f4efe4]/12 transition duration-500 hover:bg-[#153632] md:grid-cols-3">
+              <div class="p-5 text-base font-medium tracking-tight text-[#f4efe4]">
+                Commercial Strategy
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/58">
+                Risk transfer without behavioural alignment.
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/78 transition duration-500 group-hover:translate-x-1">
+                Commercial mechanisms designed around transparency, productivity
+                and accountability.
+              </div>
+            </div>
+
+            <div class="comparison-row group grid grid-cols-1 border-t border-[#f4efe4]/12 transition duration-500 hover:bg-[#153632] md:grid-cols-3">
+              <div class="p-5 text-base font-medium tracking-tight text-[#f4efe4]">
+                Outcomes
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/58">
+                Cost growth, schedule erosion and claims pressure.
+              </div>
+              <div class="p-5 text-sm leading-7 text-[#f4efe4]/78 transition duration-500 group-hover:translate-x-1">
+                Controlled delivery environment with clear commercial and
+                execution accountability.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="bg-[#f4efe4] py-24 sm:py-32 lg:py-40">
+        <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="reveal max-w-4xl">
+            <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#9b7b3d]">
+              Capabilities
+            </span>
+            <h2 class="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Specialist capability across the delivery system.
+            </h2>
+          </div>
+          <div class="reveal mt-12 grid gap-px bg-[#102b28]/12 md:grid-cols-4">
+            <div class="bg-[#ede6d7] p-6">
+              <iconify-icon icon="solar:map-arrow-right-linear" width="32" height="32" class="text-[#9b7b3d]"></iconify-icon>
+              <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/60">
+                Plan
+              </p>
+            </div>
+            <div class="bg-[#ede6d7] p-6">
+              <iconify-icon icon="solar:box-linear" width="32" height="32" class="text-[#9b7b3d]"></iconify-icon>
+              <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/60">
+                Procure
+              </p>
+            </div>
+            <div class="bg-[#ede6d7] p-6">
+              <iconify-icon icon="solar:chart-square-linear" width="32" height="32" class="text-[#9b7b3d]"></iconify-icon>
+              <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/60">
+                Control
+              </p>
+            </div>
+            <div class="bg-[#ede6d7] p-6">
+              <iconify-icon icon="solar:flag-2-linear" width="32" height="32" class="text-[#9b7b3d]"></iconify-icon>
+              <p class="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28]/60">
+                Deliver
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-16 grid gap-px bg-[#102b28]/12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:case-round-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Commercial &amp; Contract Management
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Contract administration, change control, claims avoidance and
+                commercial governance.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:chart-square-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Project Controls
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Cost, schedule, progress and performance reporting connected to
+                decisions.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:map-point-wave-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Planning &amp; Execution Strategy
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Execution sequencing, constraint mapping and schedule strategy.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:box-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Procurement &amp; Supply Chain
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Sourcing strategy, market engagement and package planning.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:buildings-3-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Construction Coordination
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Trade coordination, field readiness and productivity interfaces.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:document-text-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Contracting Strategy
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Contract model selection, risk allocation and incentive design.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:delivery-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Supply Chain Performance
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Supplier performance monitoring and intervention planning.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:programming-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Programme Integration
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Alignment of governance, controls, procurement and delivery
+                teams.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:database-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Data &amp; Intelligence
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Structured project data, insight reporting and performance
+                intelligence.
+              </p>
+            </article>
+
+            <article class="capability group min-h-64 bg-[#ede6d7] p-7 transition duration-700 hover:bg-[#102b28]">
+              <iconify-icon icon="solar:shield-check-linear" width="30" height="30" style="stroke-width:1.5" class="text-[#9b7b3d] transition duration-700 group-hover:text-[#c9a968]"></iconify-icon>
+              <h3 class="mt-8 text-lg font-medium tracking-tight text-[#102b28] transition duration-700 group-hover:text-[#f4efe4]">
+                Risk Management
+              </h3>
+              <p class="mt-5 max-h-0 overflow-hidden text-sm leading-7 text-[#f4efe4]/64 opacity-0 transition-all duration-700 group-hover:max-h-40 group-hover:opacity-100">
+                Risk visibility, mitigation ownership and commercial risk
+                response.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-[#ede6d7] py-24 sm:py-32 lg:py-44">
+        <div class="absolute left-0 top-0 h-full w-full opacity-[0.06]" style="background: linear-gradient(120deg, transparent 0%, transparent 40%, #102b28 40.1%, transparent 40.2%), linear-gradient(60deg, transparent 0%, transparent 56%, #102b28 56.1%, transparent 56.2%); background-size: 220px 220px;"></div>
+        <div class="vision-architecture pointer-events-none absolute right-[-3rem] top-10 hidden h-[28rem] w-[34rem] opacity-80 lg:block" aria-hidden="true">
+          <div class="absolute inset-0 border-r border-t border-[#102b28]/10"></div>
+          <span class="vision-trace-line absolute left-8 top-20 h-px w-80 bg-gradient-to-r from-transparent via-[#c9a968]/75 to-transparent"></span>
+          <span class="vision-trace-line absolute left-0 top-44 h-px w-96 bg-gradient-to-r from-transparent via-[#102b28]/22 to-transparent"></span>
+          <span class="vision-trace-line absolute left-24 top-72 h-px w-72 bg-gradient-to-r from-transparent via-[#c9a968]/55 to-transparent"></span>
+          <div class="vision-measure absolute right-20 top-24 h-40 w-40 border border-[#102b28]/10 bg-[#f4efe4]/20 backdrop-blur-[1px]">
+            <div class="absolute left-1/2 top-0 h-full w-px bg-[#102b28]/10"></div>
+            <div class="absolute left-0 top-1/2 h-px w-full bg-[#102b28]/10"></div>
+            <div class="absolute right-8 top-8 h-16 w-16 border border-[#c9a968]/35 bg-[#c9a968]/5"></div>
+          </div>
+          <div class="absolute bottom-14 right-36 h-20 w-56 border-b border-l border-[#c9a968]/30"></div>
+        </div>
+        <div class="relative mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
+            <div class="reveal">
+              <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#9b7b3d]">
+                Vision &amp; commitment
+              </span>
+              <h2 class="mt-6 max-w-2xl text-4xl font-medium leading-tight tracking-tight text-[#102b28] sm:text-5xl lg:text-6xl">
+                A delivery model built for certainty.
+              </h2>
+              <p class="mt-8 max-w-xl text-base leading-8 text-[#102b28]/68">
+                Our commitment is to improve certainty in environments where
+                technical complexity, regulatory importance and capital
+                intensity demand a more rigorous delivery model.
+              </p>
+            </div>
+
+            <div class="reveal vision-card relative overflow-hidden border border-[#102b28]/12 bg-[#f4efe4]/70 p-7 backdrop-blur-sm sm:p-10 lg:p-12">
+              <div class="vision-card-trace pointer-events-none absolute right-8 top-8 h-24 w-32" aria-hidden="true">
+                <span class="absolute right-0 top-0 h-px w-28 bg-gradient-to-r from-transparent to-[#c9a968]/60"></span>
+                <span class="absolute right-0 top-8 h-px w-20 bg-gradient-to-r from-transparent to-[#102b28]/25"></span>
+                <span class="absolute right-0 top-16 h-px w-24 bg-gradient-to-r from-transparent to-[#c9a968]/45"></span>
+                <div class="absolute right-0 top-0 h-20 w-px bg-[#102b28]/12"></div>
+              </div>
+
+              <blockquote class="relative max-w-4xl text-3xl font-medium leading-tight tracking-tight text-[#102b28] sm:text-4xl lg:text-5xl">
+                “Certainty through integrated strategy, disciplined commercial
+                leadership and execution that performs.”
+              </blockquote>
+              <div class="mt-10 grid gap-px bg-[#102b28]/12 sm:grid-cols-3">
+                <div class="vision-pillar bg-[#ede6d7]/80 p-6">
+                  <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#9b7b3d]">
+                    Integrated
+                  </p>
+                  <p class="mt-4 text-sm leading-7 text-[#102b28]/66">
+                    Strategy, procurement and delivery linked as one system.
+                  </p>
+                </div>
+                <div class="vision-pillar bg-[#ede6d7]/80 p-6">
+                  <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#9b7b3d]">
+                    Disciplined
+                  </p>
+                  <p class="mt-4 text-sm leading-7 text-[#102b28]/66">
+                    Commercial leadership with clear accountability.
+                  </p>
+                </div>
+                <div class="vision-pillar bg-[#ede6d7]/80 p-6">
+                  <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#9b7b3d]">
+                    Performing
+                  </p>
+                  <p class="mt-4 text-sm leading-7 text-[#102b28]/66">
+                    Execution rhythm that turns decisions into progress.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#f4efe4] py-24 sm:py-32 lg:py-40">
+        <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="reveal flex flex-col justify-between gap-8 border-b border-[#102b28]/14 pb-12 lg:flex-row lg:items-end">
+            <div>
+              <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#9b7b3d]">
+                Leadership
+              </span>
+              <h2 class="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Senior-led advisory.
+              </h2>
+            </div>
+            <div class="flex max-w-xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <p class="text-sm leading-7 text-[#102b28]/64">
+                Direct engagement from experienced commercial, project controls
+                and delivery leaders.
+              </p>
+              <div class="flex gap-3">
+                <button id="teamPrev" type="button" class="flex h-11 w-11 items-center justify-center border border-[#102b28]/18 text-[#102b28] transition duration-500 hover:border-[#c9a968] hover:bg-[#ede6d7] hover:text-[#9b7b3d]" aria-label="Previous team member">
+                  <iconify-icon icon="solar:alt-arrow-left-linear" width="20" height="20" style="stroke-width:1.5"></iconify-icon>
+                </button>
+                <button id="teamNext" type="button" class="flex h-11 w-11 items-center justify-center border border-[#102b28]/18 text-[#102b28] transition duration-500 hover:border-[#c9a968] hover:bg-[#ede6d7] hover:text-[#9b7b3d]" aria-label="Next team member">
+                  <iconify-icon icon="solar:alt-arrow-right-linear" width="20" height="20" style="stroke-width:1.5"></iconify-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative mt-14">
+            <div id="leadershipTrack" class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4">
+              <article class="leadership-card reveal min-w-[82%] snap-start border border-[#102b28]/10 bg-[#ede6d7]/70 p-5 transition duration-700 sm:min-w-[46%] lg:min-w-[31%]">
+                <div class="aspect-[4/3] overflow-hidden bg-[#d8cfbf]">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80" alt="Alexander Rhein portrait" class="h-full w-full object-cover grayscale">
+                </div>
+                <div class="mt-6 flex items-start justify-between gap-6 border-t border-[#102b28]/14 pt-5">
+                  <div>
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Alexander Rhein
+                    </h3>
+                    <p class="mt-2 text-sm leading-6 text-[#102b28]/62">
+                      Director · Commercial Strategy
+                    </p>
+                  </div>
+                  <a href="#" class="flex h-10 w-10 shrink-0 items-center justify-center border border-[#102b28]/18 text-[#102b28] transition duration-500 hover:border-[#c9a968] hover:text-[#9b7b3d]">
+                    <iconify-icon icon="solar:linkedin-linear" width="19" height="19" style="stroke-width:1.5"></iconify-icon>
+                  </a>
+                </div>
+              </article>
+
+              <article class="leadership-card reveal min-w-[82%] snap-start border border-[#102b28]/10 bg-[#ede6d7]/70 p-5 transition duration-700 sm:min-w-[46%] lg:min-w-[31%]">
+                <div class="aspect-[4/3] overflow-hidden bg-[#d8cfbf]">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Clara Celtic portrait" class="h-full w-full object-cover grayscale">
+                </div>
+                <div class="mt-6 flex items-start justify-between gap-6 border-t border-[#102b28]/14 pt-5">
+                  <div>
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Clara Celtic
+                    </h3>
+                    <p class="mt-2 text-sm leading-6 text-[#102b28]/62">
+                      Director · Programme Integration
+                    </p>
+                  </div>
+                  <a href="#" class="flex h-10 w-10 shrink-0 items-center justify-center border border-[#102b28]/18 text-[#102b28] transition duration-500 hover:border-[#c9a968] hover:text-[#9b7b3d]">
+                    <iconify-icon icon="solar:linkedin-linear" width="19" height="19" style="stroke-width:1.5"></iconify-icon>
+                  </a>
+                </div>
+              </article>
+
+              <article class="leadership-card reveal min-w-[82%] snap-start border border-[#102b28]/10 bg-[#ede6d7]/70 p-5 transition duration-700 sm:min-w-[46%] lg:min-w-[31%]">
+                <div class="aspect-[4/3] overflow-hidden bg-[#d8cfbf]">
+                  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80" alt="Jonas Keller portrait" class="h-full w-full object-cover grayscale">
+                </div>
+                <div class="mt-6 flex items-start justify-between gap-6 border-t border-[#102b28]/14 pt-5">
+                  <div>
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Jonas Keller
+                    </h3>
+                    <p class="mt-2 text-sm leading-6 text-[#102b28]/62">
+                      Lead · Project Controls
+                    </p>
+                  </div>
+                  <a href="#" class="flex h-10 w-10 shrink-0 items-center justify-center border border-[#102b28]/18 text-[#102b28] transition duration-500 hover:border-[#c9a968] hover:text-[#9b7b3d]">
+                    <iconify-icon icon="solar:linkedin-linear" width="19" height="19" style="stroke-width:1.5"></iconify-icon>
+                  </a>
+                </div>
+              </article>
+
+              <article class="leadership-card reveal min-w-[82%] snap-start border border-[#102b28]/10 bg-[#ede6d7]/70 p-5 transition duration-700 sm:min-w-[46%] lg:min-w-[31%]">
+                <div class="aspect-[4/3] overflow-hidden bg-[#d8cfbf]">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80" alt="Mara Weiss portrait" class="h-full w-full object-cover grayscale">
+                </div>
+                <div class="mt-6 flex items-start justify-between gap-6 border-t border-[#102b28]/14 pt-5">
+                  <div>
+                    <h3 class="text-2xl font-medium tracking-tight">
+                      Mara Weiss
+                    </h3>
+                    <p class="mt-2 text-sm leading-6 text-[#102b28]/62">
+                      Lead · Delivery Integration
+                    </p>
+                  </div>
+                  <a href="#" class="flex h-10 w-10 shrink-0 items-center justify-center border border-[#102b28]/18 text-[#102b28] transition duration-500 hover:border-[#c9a968] hover:text-[#9b7b3d]">
+                    <iconify-icon icon="solar:linkedin-linear" width="19" height="19" style="stroke-width:1.5"></iconify-icon>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="bg-[#102b28] py-24 text-[#f4efe4] sm:py-32 lg:py-40">
+        <div class="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-10">
+          <div class="grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
+            <div class="reveal">
+              <span class="text-xs font-medium uppercase tracking-[0.24em] text-[#c9a968]">
+                Contact
+              </span>
+              <h2 class="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Discuss a capital project challenge.
+              </h2>
+
+              <form class="mt-12 grid gap-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <label class="group block">
+                    <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/55">
+                      Name
+                    </span>
+                    <input type="text" class="mt-3 w-full border-0 border-b border-[#f4efe4]/18 bg-transparent py-4 text-sm text-[#f4efe4] outline-none transition duration-500 placeholder:text-[#f4efe4]/30 focus:border-[#c9a968]" placeholder="Full name">
+                  </label>
+                  <label class="group block">
+                    <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/55">
+                      Email
+                    </span>
+                    <input type="email" class="mt-3 w-full border-0 border-b border-[#f4efe4]/18 bg-transparent py-4 text-sm text-[#f4efe4] outline-none transition duration-500 placeholder:text-[#f4efe4]/30 focus:border-[#c9a968]" placeholder="name@company.com">
+                  </label>
+                </div>
+
+                <label class="group block">
+                  <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/55">
+                    Company
+                  </span>
+                  <input type="text" class="mt-3 w-full border-0 border-b border-[#f4efe4]/18 bg-transparent py-4 text-sm text-[#f4efe4] outline-none transition duration-500 placeholder:text-[#f4efe4]/30 focus:border-[#c9a968]" placeholder="Organisation">
+                </label>
+
+                <label class="group block">
+                  <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#f4efe4]/55">
+                    Message
+                  </span>
+                  <textarea rows="5" class="mt-3 w-full resize-none border-0 border-b border-[#f4efe4]/18 bg-transparent py-4 text-sm text-[#f4efe4] outline-none transition duration-500 placeholder:text-[#f4efe4]/30 focus:border-[#c9a968]" placeholder="Briefly describe your project or challenge"></textarea>
+                </label>
+
+                <button type="button" class="group mt-5 inline-flex w-full items-center justify-center gap-3 border border-[#c9a968] bg-[#c9a968] px-7 py-5 text-xs font-medium uppercase tracking-[0.18em] text-[#102b28] transition duration-500 hover:bg-[#d8bd82] sm:w-auto">
+                  Submit enquiry
+                  <iconify-icon icon="solar:arrow-right-up-linear" width="18" height="18" style="stroke-width:1.5" class="transition duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></iconify-icon>
+                </button>
+              </form>
+            </div>
+
+            <aside class="reveal">
+              <div class="border border-[#f4efe4]/12 bg-[#153632] p-8 sm:p-10">
+                <h3 class="text-2xl font-medium tracking-tight">
+                  Celtic-Rhein Consulting AG
+                </h3>
+                <p class="mt-5 text-sm leading-7 text-[#f4efe4]/62">
+                  Zurich, Switzerland
+                  <br>
+                  Life Sciences Capital Project Delivery
+                </p>
+
+                <div class="mt-10 space-y-6 border-t border-[#f4efe4]/12 pt-8">
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#c9a968]">
+                      Directors
+                    </p>
+                    <a href="mailto:directors@celtic-rhein.ch" class="mt-3 block text-sm text-[#f4efe4]/75 transition hover:text-[#c9a968]">
+                      directors@celtic-rhein.ch
+                    </a>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#c9a968]">
+                      General
+                    </p>
+                    <a href="mailto:contact@celtic-rhein.ch" class="mt-3 block text-sm text-[#f4efe4]/75 transition hover:text-[#c9a968]">
+                      contact@celtic-rhein.ch
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 aspect-[16/10] overflow-hidden border border-[#f4efe4]/12 bg-[#153632] grayscale">
+                <iframe title="Zurich map" class="h-full w-full opacity-60" src="https://www.openstreetmap.org/export/embed.html?bbox=8.469%2C47.349%2C8.611%2C47.405&layer=mapnik" loading="lazy"></iframe>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#081d1b] text-[#f4efe4]">
+      <div class="mx-auto max-w-[92rem] px-5 py-10 sm:px-8 lg:px-10">
+        <div class="flex flex-col justify-between gap-8 border-t border-[#f4efe4]/10 pt-8 md:flex-row md:items-center">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center border border-[#c9a968]/50 text-xs font-medium tracking-[-0.06em] text-[#f4efe4]">
+              CR
+            </span>
+            <span class="text-xs font-medium uppercase tracking-[0.26em] text-[#f4efe4]/80">
+              Celtic-Rhein
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-x-8 gap-y-4">
+            <a href="#" class="text-xs font-medium uppercase tracking-[0.16em] text-[#f4efe4]/45 transition hover:text-[#c9a968]">
+              Imprint
+            </a>
+            <a href="#" class="text-xs font-medium uppercase tracking-[0.16em] text-[#f4efe4]/45 transition hover:text-[#c9a968]">
+              Privacy
+            </a>
+            <a href="#" class="text-xs font-medium uppercase tracking-[0.16em] text-[#f4efe4]/45 transition hover:text-[#c9a968]">
+              General Conditions
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <style id="static-figma-mode">
+      #leadershipTrack { scrollbar-width: none; }
+      #leadershipTrack::-webkit-scrollbar { display: none; }
+      .capability p { color: rgba(16,43,40,.68) !important; max-height: none !important; opacity: 1 !important; overflow: visible !important; }
+      .nav-link::after, .group.inline-flex::before { display: none !important; content: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      body * { pointer-events: none !important; }
+      *:hover { transform: none !important; filter: none !important; box-shadow: none !important; }
+      .challenge-card:hover, .capability:hover, .leadership-card:hover, .comparison-row:hover { transform: none !important; box-shadow: none !important; }
+      .challenge-card:hover { background-color: #102b28 !important; }
+      .capability:hover { background-color: #ede6d7 !important; }
+      .capability:hover h3 { color: #102b28 !important; }
+      .capability:hover iconify-icon { color: #9b7b3d !important; }
+      .timeline-item > div:hover { transform: none !important; border-color: rgba(16,43,40,.1) !important; background-color: rgba(237,230,215,.7) !important; }
+      .vision-pillar:hover { transform: none !important; background-color: rgba(237,230,215,.8) !important; border-color: rgba(16,43,40,.12) !important; }
+      .leadership-card:hover img, .challenge-card:hover iconify-icon, .capability:hover iconify-icon { transform: none !important; filter: none !important; }
+      a, button, input, textarea { cursor: default !important; }
+    </style>
+
+    <div id="floatingContactButtons" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-3 sm:bottom-7 sm:right-7" aria-label="Quick contact actions">
+      <a href="mailto:contact@celtic-rhein.ch" class="group inline-flex h-12 w-12 items-center justify-center border border-[#f4efe4]/18 bg-[#102b28]/92 text-[#f4efe4] shadow-xl shadow-[#102b28]/20 backdrop-blur-md transition duration-500 hover:border-[#c9a968] hover:text-[#c9a968]" aria-label="Email">
+        <iconify-icon icon="solar:letter-linear" width="18" height="18" style="stroke-width:1.5"></iconify-icon>
+      </a>
+    </div>
+  
+</body></html>

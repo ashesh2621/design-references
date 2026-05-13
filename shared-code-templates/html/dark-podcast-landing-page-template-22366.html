@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUTH | Intellectual Media</title>
+<!-- Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Icons -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+},
+colors: {
+luth: {
+bg: '#050505',
+surface: '#0F0F0F',
+border: 'rgba(255,255,255,0.08)',
+accent: '#C23B3B',
+dim: '#888888',
+text: '#E6E6E6'
+}
+},
+letterSpacing: {
+tightest: '-0.06em',
+tighter: '-0.03em',
+widest: '0.15em',
+},
+backgroundImage: {
+'signal-gradient': 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(194, 59, 59, 0.15), transparent)',
+'vignette': 'radial-gradient(circle at center, transparent 0%, #050505 120%)'
+},
+animation: {
+'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+'float': 'float 6s ease-in-out infinite',
+'breathe': 'breathe 8s ease-in-out infinite',
+'scan': 'scan 4s linear infinite',
+'aurora': 'aurora 10s ease infinite',
+'grain': 'grain 8s steps(10) infinite',
+},
+keyframes: {
+float: {
+'0%, 100%': { transform: 'translateY(0)' },
+'50%': { transform: 'translateY(-10px)' },
+},
+breathe: {
+'0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+'50%': { opacity: '0.6', transform: 'scale(1.05)' },
+},
+scan: {
+'0%': { transform: 'translateY(-100%)' },
+'100%': { transform: 'translateY(100%)' },
+},
+aurora: {
+'0%, 100%': { backgroundPosition: '0% 50%' },
+'50%': { backgroundPosition: '100% 50%' },
+},
+grain: {
+'0%, 100%': { transform: 'translate(0, 0)' },
+'10%': { transform: 'translate(-5%, -10%)' },
+'20%': { transform: 'translate(-15%, 5%)' },
+'30%': { transform: 'translate(7%, -25%)' },
+'40%': { transform: 'translate(-5%, 25%)' },
+'50%': { transform: 'translate(-15%, 10%)' },
+'60%': { transform: 'translate(15%, 0%)' },
+'70%': { transform: 'translate(0%, 15%)' },
+'80%': { transform: 'translate(3%, 35%)' },
+'90%': { transform: 'translate(-10%, 10%)' },
+}
+}
+}
+}
+}
+</script>
+<style>
+/* Custom Utilities */
+:root {
+--mouse-x: 50%;
+--mouse-y: 50%;
+}
+.glass-nav {
+background: rgba(5, 5, 5, 0.7);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.08);
+}
+.glass-player {
+background: rgba(15, 15, 15, 0.85);
+backdrop-filter: blur(24px);
+-webkit-backdrop-filter: blur(24px);
+border-top: 1px solid rgba(255,255,255,0.08);
+}
+/* Advanced Backgrounds */
+.bg-grid {
+background-size: 50px 50px;
+background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 100%);
+-webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 100%);
+}
+.spotlight {
+background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.04), transparent 40%);
+}
+.noise-overlay {
+position: fixed;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+animation: grain 8s steps(10) infinite;
+pointer-events: none;
+z-index: 50;
+opacity: 0.04;
+}
+/* Text Effects */
+.text-gradient-animate {
+background: linear-gradient(to right, #fff, #888, #fff);
+background-size: 200% auto;
+color: transparent;
+-webkit-background-clip: text;
+background-clip: text;
+animation: aurora 8s linear infinite;
+}
+.glow-point {
+box-shadow: 0 0 10px 2px rgba(194, 59, 59, 0.6);
+}
+/* Visualizer Bars */
+.bar {
+width: 3px;
+background: #C23B3B;
+animation: equalize 1s ease-in-out infinite;
+}
+.bar:nth-child(1) { animation-duration: 0.8s; height: 10px; }
+.bar:nth-child(2) { animation-duration: 0.9s; height: 16px; }
+.bar:nth-child(3) { animation-duration: 0.7s; height: 12px; }
+.bar:nth-child(4) { animation-duration: 1.1s; height: 8px; }
+@keyframes equalize {
+0%, 100% { transform: scaleY(1); opacity: 0.6; }
+50% { transform: scaleY(1.5); opacity: 1; }
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* Smooth Reveal */
+.reveal-up {
+opacity: 0;
+transform: translateY(30px);
+animation: reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.reveal-scale {
+opacity: 0;
+transform: scale(0.95);
+animation: revealScale 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+@keyframes reveal {
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealScale {
+to { opacity: 1; transform: scale(1); }
+}
+::selection {
+background: #C23B3B;
+color: white;
+}
+</style>
+<style>
+/* 3D Transform utilities */
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="bg-luth-bg text-luth-text font-sans antialiased overflow-x-hidden pb-32 selection:bg-luth-accent selection:text-white">
+
+    <!-- Noise Texture Overlay (Global) -->
+    <div class="noise-overlay"></div>
+
+    <!-- Mouse Tracking Script -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            document.documentElement.style.setProperty('--mouse-x', `${x}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+
+    <!-- Navigation (Dynamic Island) -->
+    <nav class="fixed top-6 left-0 right-0 z-50 flex justify-center w-full px-4 pointer-events-none">
+        <div class="glass-nav rounded-full px-1 py-1 flex items-center gap-6 shadow-2xl transition-all duration-500 hover:scale-[1.01] hover:bg-[#0a0a0a] pointer-events-auto group">
+            
+            <div class="pl-5 pr-2 relative overflow-hidden">
+                <span class="font-bold tracking-widest text-sm text-white relative z-10">LUTH</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+            </div>
+
+            <div class="h-3 w-[1px] bg-white/10"></div>
+
+            <div class="hidden md:flex items-center gap-6 px-2">
+                <a href="#episodes" class="text-xs font-medium text-luth-dim hover:text-white transition-colors tracking-wide relative group/link">
+                    EPISODES
+                    <span class="absolute -bottom-4 left-0 w-full h-px bg-luth-accent scale-x-0 group-hover/link:scale-x-100 transition-transform duration-300"></span>
+                </a>
+                <a href="#newsletter" class="text-xs font-medium text-luth-dim hover:text-white transition-colors tracking-wide relative group/link">
+                    THE MEMO
+                    <span class="absolute -bottom-4 left-0 w-full h-px bg-luth-accent scale-x-0 group-hover/link:scale-x-100 transition-transform duration-300"></span>
+                </a>
+                <a href="#about" class="text-xs font-medium text-luth-dim hover:text-white transition-colors tracking-wide relative group/link">
+                    ABOUT
+                    <span class="absolute -bottom-4 left-0 w-full h-px bg-luth-accent scale-x-0 group-hover/link:scale-x-100 transition-transform duration-300"></span>
+                </a>
+            </div>
+
+            <div class="hidden md:block h-3 w-[1px] bg-white/10"></div>
+
+            <a href="#newsletter" class="px-5 py-2 rounded-full border border-white/10 text-xs font-semibold text-white tracking-wide hover:border-luth-accent hover:text-luth-accent hover:bg-luth-accent/5 transition-all duration-300">
+                SUBSCRIBE
+            </a>
+        </div>
+    </nav>
+
+    <!-- Section B: Hero (The Signal Room) - ELEVATED -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center z-10 pt-20 px-6 overflow-hidden">
+        
+        <!-- Interactive Background Layers -->
+        <div class="absolute inset-0 pointer-events-none z-0">
+            <!-- Dynamic Grid -->
+            <div class="absolute inset-0 bg-grid opacity-30 transform perspective-1000 rotate-x-12 scale-110"></div>
+            <!-- Mouse Spotlight -->
+            <div class="spotlight absolute inset-0 opacity-80 mix-blend-screen transition-opacity duration-300"></div>
+            <!-- Aurora Gradient (Subtle) -->
+            <div class="absolute top-[-20%] left-[-20%] w-[140%] h-[140%] bg-[radial-gradient(circle_at_50%_50%,rgba(194,59,59,0.08),transparent_50%)] animate-pulse-slow"></div>
+        </div>
+
+        <!-- Floating Elements (Depth) -->
+        <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-luth-accent/5 rounded-full blur-[80px] animate-float delay-100"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] animate-float delay-700"></div>
+        </div>
+
+        <!-- Content Container -->
+        <div class="relative z-20 max-w-7xl mx-auto text-center">
+            
+            <!-- Live Indicator Badge -->
+            <div class="reveal-up inline-flex items-center gap-3 mb-10 pl-3 pr-4 py-1.5 rounded-full border border-white/5 bg-white/5 backdrop-blur-md shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-colors hover:border-luth-accent/30 cursor-default group">
+                <div class="flex items-end gap-[2px] h-4">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="flex flex-col items-start text-left leading-none">
+                    <span class="text-[9px] font-bold tracking-[0.2em] text-luth-accent uppercase">On Air</span>
+                    <span class="text-[9px] font-medium tracking-wide text-white/60 group-hover:text-white transition-colors">EPISODE 142 • SIGNAL FOUND</span>
+                </div>
+            </div>
+
+            <!-- Main Title with Advanced Masking -->
+            <div class="relative mb-8">
+                <h1 class="reveal-up delay-100 text-[clamp(4rem,9vw,9rem)] font-bold leading-[0.85] tracking-tightest text-white mix-blend-difference select-none">
+                    BEYOND THE<br>
+                    <span class="relative inline-block text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-white/20 pb-4">
+                        NOISE FLOOR
+                        <!-- Glitch/Echo Effect Duplicate -->
+                        <span class="absolute inset-0 text-transparent bg-clip-text bg-gradient-to-t from-transparent to-luth-accent/10 blur-sm animate-pulse-slow pointer-events-none" aria-hidden="true">NOISE FLOOR</span>
+                    </span>
+                </h1>
+            </div>
+
+            <!-- Subtitle -->
+            <p class="reveal-up delay-200 text-luth-dim text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12 font-light mix-blend-plus-lighter">
+                Deconstructing the architecture of modern thought. <br class="hidden md:block">
+                A weekly dossier on business, philosophy, and the unseen forces.
+            </p>
+
+            <!-- Actions -->
+            <div class="reveal-up delay-300 flex flex-col md:flex-row items-center justify-center gap-6">
+                
+                <!-- Primary Action (Play) -->
+                <button class="group relative flex items-center gap-4 pl-2 pr-8 py-2 bg-[#E6E6E6] text-[#050505] rounded-full transition-all duration-300 hover:scale-[1.04] hover:shadow-[0_0_40px_rgba(230,230,230,0.15)] overflow-hidden">
+                    <div class="relative w-10 h-10 rounded-full bg-[#050505] text-white flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-luth-accent/0 group-hover:bg-luth-accent transition-colors duration-300"></div>
+                        <iconify-icon icon="solar:play-bold" width="18" class="relative z-10 translate-x-0.5"></iconify-icon>
+                    </div>
+                    <span class="text-xs font-bold tracking-widest uppercase">Start Listening</span>
+                    
+                    <!-- Shine Effect -->
+                    <div class="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-[shimmer_0.75s_infinite]"></div>
+                </button>
+
+                <!-- Secondary Action (Explore) -->
+                <button class="group flex items-center gap-3 px-6 py-3.5 rounded-full border border-white/10 hover:bg-white/5 transition-all duration-300 hover:border-white/30 text-white">
+                    <span class="text-xs font-medium tracking-widest uppercase">Explore Archive</span>
+                    <iconify-icon icon="solar:arrow-right-linear" width="16" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Social Proof / Footer of Hero -->
+            <div class="reveal-up delay-500 mt-16 flex items-center justify-center gap-8 opacity-40 hover:opacity-100 transition-opacity duration-500">
+                <div class="h-px w-12 bg-gradient-to-r from-transparent to-white/50"></div>
+                <div class="flex gap-6">
+                    <iconify-icon icon="solar:music-library-linear" class="text-white hover:text-luth-accent transition-colors hover:scale-110 duration-200 cursor-pointer" width="20"></iconify-icon>
+                    <iconify-icon icon="solar:podcast-linear" class="text-white hover:text-luth-accent transition-colors hover:scale-110 duration-200 cursor-pointer" width="20"></iconify-icon>
+                    <iconify-icon icon="solar:monitor-play-linear" class="text-white hover:text-luth-accent transition-colors hover:scale-110 duration-200 cursor-pointer" width="20"></iconify-icon>
+                </div>
+                <div class="h-px w-12 bg-gradient-to-l from-transparent to-white/50"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section C: Social Proof (The Guest List) -->
+    <section class="py-24 relative z-10 border-t border-white/5 bg-luth-bg">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[11px] font-bold tracking-[0.2em] text-luth-dim uppercase block mb-4">Archive Access</span>
+                <h2 class="text-2xl font-light text-white tracking-tight">Conversations with architects of the future.</h2>
+            </div>
+
+            <div class="flex flex-col items-center space-y-2">
+                <!-- List Item -->
+                <div class="group relative cursor-pointer w-full text-center py-4 border-b border-white/5 hover:border-luth-accent/30 transition-colors">
+                    <h3 class="text-[clamp(2rem,4vw,3.5rem)] font-light text-white/40 group-hover:text-white transition-colors tracking-tighter duration-300">
+                        ELON MUSK
+                    </h3>
+                    <span class="text-[10px] font-bold tracking-widest text-luth-accent opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 block mt-1">CEO, TESLA & SPACEX</span>
+                </div>
+                
+                <div class="group relative cursor-pointer w-full text-center py-4 border-b border-white/5 hover:border-luth-accent/30 transition-colors">
+                    <h3 class="text-[clamp(2rem,4vw,3.5rem)] font-light text-white/40 group-hover:text-white transition-colors tracking-tighter duration-300">
+                        NAVAL RAVIKANT
+                    </h3>
+                    <span class="text-[10px] font-bold tracking-widest text-luth-accent opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 block mt-1">ANGELLIST</span>
+                </div>
+
+                <div class="group relative cursor-pointer w-full text-center py-4 border-b border-white/5 hover:border-luth-accent/30 transition-colors">
+                    <h3 class="text-[clamp(2rem,4vw,3.5rem)] font-light text-white/40 group-hover:text-white transition-colors tracking-tighter duration-300">
+                        RICK RUBIN
+                    </h3>
+                    <span class="text-[10px] font-bold tracking-widest text-luth-accent opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 block mt-1">PRODUCER</span>
+                </div>
+
+                <div class="group relative cursor-pointer w-full text-center py-4 border-b border-white/5 hover:border-luth-accent/30 transition-colors">
+                    <h3 class="text-[clamp(2rem,4vw,3.5rem)] font-light text-white/40 group-hover:text-white transition-colors tracking-tighter duration-300">
+                        ESTHER PEREL
+                    </h3>
+                    <span class="text-[10px] font-bold tracking-widest text-luth-accent opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 block mt-1">PSYCHOTHERAPIST</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section D: Value Prop (Architecture) -->
+    <section class="py-32 relative z-10 bg-luth-bg">
+        <div class="max-w-screen-xl mx-auto px-6 grid md:grid-cols-12 gap-12">
+            <!-- Header -->
+            <div class="md:col-span-4 sticky top-32 h-fit">
+                <span class="text-[11px] font-bold tracking-[0.2em] text-luth-accent uppercase block mb-6">Methodology</span>
+                <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tighter leading-[0.95] mb-6">
+                    NOT JUST AUDIO.<br><span class="text-luth-dim">INTELLIGENCE.</span>
+                </h2>
+                <p class="text-sm text-luth-dim leading-relaxed max-w-xs">
+                    We ignore the algorithmic incentives of the attention economy. We prioritize density, rigor, and silence.
+                </p>
+            </div>
+
+            <!-- Cards -->
+            <div class="md:col-span-8 grid md:grid-cols-3 gap-1">
+                <!-- Card 1 -->
+                <div class="group bg-luth-surface border border-white/5 p-8 min-h-[400px] flex flex-col justify-between hover:border-luth-accent/40 transition-all duration-500 hover:-translate-y-1">
+                    <div>
+                        <iconify-icon icon="solar:layers-minimalistic-linear" class="text-luth-dim group-hover:text-white transition-colors" width="32"></iconify-icon>
+                        <div class="mt-8 h-px w-full bg-white/5 group-hover:bg-luth-accent/50 transition-colors"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-medium text-white mb-3 tracking-tight">First Principles</h3>
+                        <p class="text-sm text-luth-dim leading-relaxed">We strip away narrative fluff to find the axioms that govern reality.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-luth-surface border border-white/5 p-8 min-h-[400px] flex flex-col justify-between hover:border-luth-accent/40 transition-all duration-500 hover:-translate-y-1">
+                    <div>
+                        <iconify-icon icon="solar:infinity-linear" class="text-luth-dim group-hover:text-white transition-colors" width="32"></iconify-icon>
+                        <div class="mt-8 h-px w-full bg-white/5 group-hover:bg-luth-accent/50 transition-colors"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-medium text-white mb-3 tracking-tight">Deep Time</h3>
+                        <p class="text-sm text-luth-dim leading-relaxed">No soundbites. 3+ hour conversations that allow ideas to actually breathe.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-luth-surface border border-white/5 p-8 min-h-[400px] flex flex-col justify-between hover:border-luth-accent/40 transition-all duration-500 hover:-translate-y-1">
+                    <div>
+                        <iconify-icon icon="solar:soundwave-linear" class="text-luth-dim group-hover:text-white transition-colors" width="32"></iconify-icon>
+                        <div class="mt-8 h-px w-full bg-white/5 group-hover:bg-luth-accent/50 transition-colors"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-medium text-white mb-3 tracking-tight">Sonic Fidelity</h3>
+                        <p class="text-sm text-luth-dim leading-relaxed">Mastered for immersion. A soundscape designed for focus, not background noise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section E: Episodes (Cinema Mode) -->
+    <section id="episodes" class="py-20 bg-[#000000] border-t border-b border-white/5">
+        <div class="px-6 mb-12 flex justify-between items-end max-w-screen-xl mx-auto">
+            <div>
+                <span class="text-[11px] font-bold tracking-[0.2em] text-luth-accent uppercase block mb-2">Transmissions</span>
+                <h2 class="text-3xl font-semibold text-white tracking-tight">Recent Broadcasts</h2>
+            </div>
+            <div class="hidden md:flex gap-6 text-xs font-semibold tracking-widest text-luth-dim">
+                <span class="text-white cursor-pointer border-b border-luth-accent pb-1">ALL</span>
+                <span class="hover:text-white cursor-pointer transition-colors">BUSINESS</span>
+                <span class="hover:text-white cursor-pointer transition-colors">PHILOSOPHY</span>
+                <span class="hover:text-white cursor-pointer transition-colors">TECH</span>
+            </div>
+        </div>
+
+        <!-- Horizontal Scroll -->
+        <div class="flex overflow-x-auto gap-6 px-6 pb-12 snap-x snap-mandatory no-scrollbar w-full">
+            <!-- Episode 1 -->
+            <div class="snap-center shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] aspect-[4/5] md:aspect-[16/9] relative group cursor-pointer overflow-hidden border border-white/10 rounded-sm">
+                <div class="absolute inset-0 bg-[#111] group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute top-0 right-0 p-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white border border-white/20 px-3 py-1 bg-black/50 backdrop-blur-sm">EP. 142</span>
+                    </div>
+                </div>
+                <div class="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                    <span class="text-luth-accent text-xs font-bold tracking-widest uppercase mb-4">Nick Bostrom</span>
+                    <h3 class="text-3xl md:text-4xl font-semibold text-white leading-[0.95] tracking-tight mb-4 group-hover:text-luth-text transition-colors">The Simulation Hypothesis & The Future of AI</h3>
+                    <div class="flex items-center gap-4 text-xs text-luth-dim font-mono mt-4">
+                        <span class="flex items-center gap-2"><iconify-icon icon="solar:clock-circle-linear"></iconify-icon> 2hr 14m</span>
+                        <span>•</span>
+                        <span>NOV 14, 2023</span>
+                    </div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 backdrop-blur-[2px]">
+                    <div class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center bg-luth-accent text-white shadow-[0_0_40px_rgba(194,59,59,0.4)]">
+                        <iconify-icon icon="solar:play-bold" width="24"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Episode 2 -->
+            <div class="snap-center shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] aspect-[4/5] md:aspect-[16/9] relative group cursor-pointer overflow-hidden border border-white/10 rounded-sm">
+                <div class="absolute inset-0 bg-[#0e0e0e] group-hover:scale-105 transition-transform duration-700">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                     <div class="absolute top-0 right-0 p-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white border border-white/20 px-3 py-1 bg-black/50 backdrop-blur-sm">EP. 141</span>
+                    </div>
+                </div>
+                <div class="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                    <span class="text-luth-accent text-xs font-bold tracking-widest uppercase mb-4">Jocko Willink</span>
+                    <h3 class="text-3xl md:text-4xl font-semibold text-white leading-[0.95] tracking-tight mb-4 group-hover:text-luth-text transition-colors">War, Peace, and The Human Condition</h3>
+                    <div class="flex items-center gap-4 text-xs text-luth-dim font-mono mt-4">
+                        <span class="flex items-center gap-2"><iconify-icon icon="solar:clock-circle-linear"></iconify-icon> 3hr 05m</span>
+                        <span>•</span>
+                        <span>NOV 07, 2023</span>
+                    </div>
+                </div>
+                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 backdrop-blur-[2px]">
+                    <div class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center bg-luth-accent text-white shadow-[0_0_40px_rgba(194,59,59,0.4)]">
+                        <iconify-icon icon="solar:play-bold" width="24"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Episode 3 -->
+             <div class="snap-center shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] aspect-[4/5] md:aspect-[16/9] relative group cursor-pointer overflow-hidden border border-white/10 rounded-sm">
+                <div class="absolute inset-0 bg-[#0A0A0A] group-hover:scale-105 transition-transform duration-700">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                     <div class="absolute top-0 right-0 p-6">
+                        <span class="text-[10px] font-bold tracking-widest text-white border border-white/20 px-3 py-1 bg-black/50 backdrop-blur-sm">EP. 140</span>
+                    </div>
+                </div>
+                <div class="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                    <span class="text-luth-accent text-xs font-bold tracking-widest uppercase mb-4">Rick Rubin</span>
+                    <h3 class="text-3xl md:text-4xl font-semibold text-white leading-[0.95] tracking-tight mb-4 group-hover:text-luth-text transition-colors">Minimalism as a path to Clarity</h3>
+                    <div class="flex items-center gap-4 text-xs text-luth-dim font-mono mt-4">
+                        <span class="flex items-center gap-2"><iconify-icon icon="solar:clock-circle-linear"></iconify-icon> 1hr 55m</span>
+                        <span>•</span>
+                        <span>OCT 31, 2023</span>
+                    </div>
+                </div>
+                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 backdrop-blur-[2px]">
+                    <div class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center bg-luth-accent text-white shadow-[0_0_40px_rgba(194,59,59,0.4)]">
+                        <iconify-icon icon="solar:play-bold" width="24"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section F: Newsletter (The Memo) -->
+    <section id="newsletter" class="py-32 relative bg-luth-bg overflow-hidden">
+        <div class="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-[#0a0a0a] to-transparent pointer-events-none"></div>
+        
+        <div class="max-w-screen-xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            
+            <!-- Left: Form -->
+            <div>
+                <span class="text-[11px] font-bold tracking-[0.2em] text-luth-accent uppercase block mb-6">Inbox Signal</span>
+                <h2 class="text-5xl md:text-6xl font-semibold text-white tracking-tighter leading-[0.9] mb-8">
+                    JOIN THE<br>INNER CIRCLE
+                </h2>
+                <p class="text-luth-dim text-lg mb-12 max-w-md font-light">
+                    A weekly breakdown of mental models, book recommendations, and unreleased audio clips. Read by 45,000+ leaders.
+                </p>
+
+                <form class="relative group">
+                    <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-transparent border-b border-white/20 py-4 text-2xl font-light text-white placeholder-white/20 focus:outline-none focus:border-luth-accent focus:shadow-[0_20px_40px_-10px_rgba(194,59,59,0.1)] transition-all font-sans tracking-wide">
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 text-white hover:text-luth-accent transition-colors">
+                        <iconify-icon icon="solar:arrow-right-linear" width="32"></iconify-icon>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Abstract Visual -->
+            <div class="relative h-[400px] flex items-center justify-center perspective-1000 hidden lg:flex">
+                <div class="w-64 h-80 bg-[#111] border border-white/10 relative transform rotate-y-12 rotate-z-6 animate-float shadow-2xl flex flex-col p-8">
+                    <div class="text-[10px] text-luth-dim mb-4 font-mono tracking-widest">CLASSIFIED // MEMO 042</div>
+                    <div class="h-px w-full bg-white/10 mb-4"></div>
+                    <div class="space-y-3 opacity-30">
+                        <div class="h-2 w-full bg-white rounded-sm"></div>
+                        <div class="h-2 w-5/6 bg-white rounded-sm"></div>
+                        <div class="h-2 w-4/6 bg-white rounded-sm"></div>
+                        <div class="h-2 w-full bg-white rounded-sm"></div>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="text-luth-accent font-serif text-4xl">Luth.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section N: Stats -->
+    <section class="py-20 border-t border-white/5 bg-[#030303]">
+        <div class="max-w-screen-xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="text-center md:text-left">
+                <div class="text-3xl md:text-5xl font-light text-white mb-2 tracking-tighter">4.2M</div>
+                <div class="text-[10px] font-bold tracking-widest text-luth-dim uppercase">Monthly Downloads</div>
+            </div>
+            <div class="text-center md:text-left">
+                <div class="text-3xl md:text-5xl font-light text-white mb-2 tracking-tighter">68%</div>
+                <div class="text-[10px] font-bold tracking-widest text-luth-dim uppercase">Retention Rate</div>
+            </div>
+            <div class="text-center md:text-left">
+                <div class="text-3xl md:text-5xl font-light text-white mb-2 tracking-tighter">142</div>
+                <div class="text-[10px] font-bold tracking-widest text-luth-dim uppercase">Episodes Archived</div>
+            </div>
+            <div class="text-center md:text-left">
+                <div class="text-3xl md:text-5xl font-light text-white mb-2 tracking-tighter">NO. 1</div>
+                <div class="text-[10px] font-bold tracking-widest text-luth-dim uppercase">Category Rank</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section G: FAQ (Data) -->
+    <section class="py-24 max-w-3xl mx-auto px-6">
+        <div class="mb-12 border-l-2 border-luth-accent pl-4">
+            <span class="text-[11px] font-bold tracking-[0.2em] text-luth-dim uppercase block mb-1">Data</span>
+            <h2 class="text-2xl font-semibold text-white tracking-tight">FREQUENT QUERIES</h2>
+        </div>
+
+        <div class="space-y-8">
+            <div class="group">
+                <h4 class="text-lg font-medium text-white mb-2 group-hover:text-luth-accent transition-colors">How can I sponsor the podcast?</h4>
+                <p class="text-sm text-luth-dim font-mono leading-relaxed border-l border-white/10 pl-4 py-1">
+                    > We only partner with brands that align with our first principles. If you have a product that solves a hard problem, request a media kit via the contact channel.
+                </p>
+            </div>
+
+            <div class="group">
+                <h4 class="text-lg font-medium text-white mb-2 group-hover:text-luth-accent transition-colors">Do you accept guest applications?</h4>
+                <p class="text-sm text-luth-dim font-mono leading-relaxed border-l border-white/10 pl-4 py-1">
+                    > We do not accept unsolicited pitches. Our research team curates guests based on merit and current global relevance.
+                </p>
+            </div>
+
+            <div class="group">
+                <h4 class="text-lg font-medium text-white mb-2 group-hover:text-luth-accent transition-colors">Is there a premium ad-free feed?</h4>
+                <p class="text-sm text-luth-dim font-mono leading-relaxed border-l border-white/10 pl-4 py-1">
+                    > Yes. 'Luth+' is available on Apple Podcasts. It removes all external sponsorship reads.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section H: Footer -->
+    <footer class="bg-[#020202] border-t border-white/5 pt-20 pb-40">
+        <div class="max-w-screen-xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            
+            <div class="col-span-1">
+                <h4 class="font-bold tracking-widest text-2xl text-white mb-4">LUTH.</h4>
+                <p class="text-xs text-luth-dim uppercase tracking-widest">Signal in the noise.</p>
+            </div>
+
+            <div class="col-span-1 flex flex-col gap-4">
+                <span class="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-2">Listen</span>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors hover:pl-2 duration-300 border-l border-transparent hover:border-luth-accent">Spotify</a>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors hover:pl-2 duration-300 border-l border-transparent hover:border-luth-accent">Apple Podcasts</a>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors hover:pl-2 duration-300 border-l border-transparent hover:border-luth-accent">YouTube</a>
+            </div>
+
+            <div class="col-span-1 flex flex-col gap-4">
+                <span class="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-2">Legal</span>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors">Sponsorships</a>
+            </div>
+
+            <div class="col-span-1 flex flex-col gap-4">
+                <span class="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-2">Social</span>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors">Twitter / X</a>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="text-sm text-luth-dim hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto px-6 mt-20 pt-8 border-t border-white/5 flex justify-between items-center">
+            <p class="text-[10px] text-luth-dim font-mono">© 2026 LUTH MEDIA INC. ESTABLISHED IN PARIS.</p>
+        </div>
+    </footer>
+
+    <!-- Persistent Player (Bottom) -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 glass-player py-4 px-6 md:px-12">
+        <div class="max-w-screen-xl mx-auto flex items-center justify-between gap-6">
+            
+            <!-- Info -->
+            <div class="flex items-center gap-4 min-w-0">
+                <div class="w-10 h-10 bg-[#111] rounded-sm flex-shrink-0 border border-white/10 hidden md:block group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-luth-accent/20 hidden group-hover:block"></div>
+                    <div class="absolute bottom-1 right-1 flex gap-0.5">
+                        <div class="w-0.5 h-2 bg-luth-accent bar"></div>
+                        <div class="w-0.5 h-3 bg-luth-accent bar"></div>
+                        <div class="w-0.5 h-1 bg-luth-accent bar"></div>
+                    </div>
+                </div>
+                <div class="flex flex-col overflow-hidden">
+                    <span class="text-[10px] font-bold text-luth-accent tracking-widest uppercase truncate">Now Playing</span>
+                    <span class="text-sm text-white font-medium truncate">The Simulation Hypothesis - Ep. 142</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col items-center flex-1 max-w-lg mx-4">
+                <div class="flex items-center gap-6 mb-2">
+                    <iconify-icon icon="solar:skip-previous-bold" class="text-luth-dim hover:text-white cursor-pointer transition-colors" width="20"></iconify-icon>
+                    <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        <iconify-icon icon="solar:play-bold" width="20"></iconify-icon>
+                    </div>
+                    <iconify-icon icon="solar:skip-next-bold" class="text-luth-dim hover:text-white cursor-pointer transition-colors" width="20"></iconify-icon>
+                </div>
+                <!-- Progress -->
+                <div class="w-full h-[2px] bg-white/10 rounded-full relative group cursor-pointer">
+                    <div class="absolute left-0 top-0 bottom-0 w-1/3 bg-luth-accent rounded-full"></div>
+                    <div class="absolute left-1/3 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+            </div>
+
+            <!-- Volume/Extra (Desktop) -->
+            <div class="hidden md:flex items-center gap-4">
+                <span class="text-xs font-mono text-luth-dim">12:04 / 2:14:00</span>
+                <iconify-icon icon="solar:volume-small-linear" class="text-luth-dim" width="20"></iconify-icon>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

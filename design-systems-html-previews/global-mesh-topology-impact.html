@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Mesh Topology & Impact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#020202] text-white min-h-screen relative selection:bg-[#10b981]/30 overflow-x-hidden" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Subtle Ambient Glow Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center items-center overflow-hidden">
+        <div class="w-[80vw] h-[80vh] bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.06)_0%,transparent_60%)] opacity-70 blur-3xl rounded-full mix-blend-screen"></div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-4 py-16 sm:py-24 flex flex-col gap-12 sm:gap-16 items-center">
+
+        <!-- Top Section: Visual Schema -->
+        <section class="w-full bg-[#050505] border border-[#112a1e] rounded-xl overflow-hidden relative" style="box-shadow: 0 20px 40px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.02);">
+
+            <!-- Header -->
+            <div class="px-6 py-5 border-b border-[#112a1e]/60 flex flex-col gap-1 relative z-20 bg-gradient-to-b from-[#0a0a0a] to-transparent">
+                <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-[#10b981] shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></div>
+                    <h3 class="text-[#10b981] text-xs font-medium tracking-[0.1em] uppercase">Live Topology Mesh</h3>
+                </div>
+                <p class="text-zinc-500 text-xs font-light tracking-wide">Real-time global routing and data propagation visualization</p>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full h-[350px] sm:h-[450px] bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.02)_0%,transparent_100%)] flex items-center justify-center overflow-hidden">
+                <!-- Grid Overlay -->
+                <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+                <canvas id="schema-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+            </div>
+        </section>
+
+        <!-- Bottom Section: Impact Metrics -->
+        <section class="w-full bg-[#050505] border border-[#112a1e] rounded-xl px-6 py-12 sm:py-16 sm:px-12 relative flex flex-col items-center text-center" style="box-shadow: 0 20px 40px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.02);">
+
+            <!-- Badge -->
+            <div class="mb-8 flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#064e3b] bg-[#022c22]/40 text-[#10b981] shadow-[inset_0_0_12px_rgba(16,185,129,0.05)] backdrop-blur-sm w-max">
+                <iconify-icon icon="solar:chart-line-linear" width="14" height="14"></iconify-icon>
+                <span class="text-[10px] font-medium tracking-[0.15em] uppercase leading-none mt-[1px]">Business Impact</span>
+            </div>
+
+            <!-- Title -->
+            <h2 class="text-2xl sm:text-3xl font-normal tracking-tight text-white mb-16 max-w-2xl">
+                Engineering outcomes that actually matter.
+            </h2>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-6 w-full max-w-4xl relative">
+
+                <!-- Dividers (Desktop) -->
+                <div class="hidden sm:block absolute top-1/2 -translate-y-1/2 left-[33.33%] w-px h-16 bg-gradient-to-b from-transparent via-[#112a1e] to-transparent"></div>
+                <div class="hidden sm:block absolute top-1/2 -translate-y-1/2 left-[66.66%] w-px h-16 bg-gradient-to-b from-transparent via-[#112a1e] to-transparent"></div>
+
+                <!-- Stat 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="text-4xl sm:text-5xl text-[#10b981] font-light tracking-tight flex items-baseline gap-1" style="font-family: 'JetBrains Mono', monospace;">
+                        <span class="text-2xl sm:text-3xl text-zinc-600 font-light">&lt;</span>
+                        <span id="stat-latency" class="tabular-nums">0</span>
+                        <span class="text-xl sm:text-2xl text-zinc-500 font-light ml-1">ms</span>
+                    </div>
+                    <div class="mt-4 text-sm text-zinc-200 font-normal">Processing Latency</div>
+                    <div class="mt-1 text-xs text-zinc-500 font-light">End-to-end global delivery speed</div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="text-4xl sm:text-5xl text-[#10b981] font-light tracking-tight flex items-baseline gap-1" style="font-family: 'JetBrains Mono', monospace;">
+                        <span id="stat-uptime" class="tabular-nums">0.000</span>
+                        <span class="text-xl sm:text-2xl text-zinc-500 font-light ml-1">%</span>
+                    </div>
+                    <div class="mt-4 text-sm text-zinc-200 font-normal">Delivery Guarantee</div>
+                    <div class="mt-1 text-xs text-zinc-500 font-light">Backed by strict SLA idempotency</div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="text-4xl sm:text-5xl text-[#10b981] font-light tracking-tight flex items-baseline gap-1" style="font-family: 'JetBrains Mono', monospace;">
+                        <span id="stat-loss" class="tabular-nums">0</span>
+                    </div>
+                    <div class="mt-4 text-sm text-zinc-200 font-normal">Events Lost</div>
+                    <div class="mt-1 text-xs text-zinc-500 font-light">Zero data loss architecture proven</div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* --- Number Animations --- */
+            function animateValue(id, start, end, duration, decimals = 0) {
+                const obj = document.getElementById(id);
+                if (!obj) return;
+
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+
+                    // easeOutQuart
+                    const ease = 1 - Math.pow(1 - progress, 4);
+                    const current = (start + (end - start) * ease).toFixed(decimals);
+
+                    obj.innerHTML = current;
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        obj.innerHTML = end.toFixed(decimals);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            // Trigger animations on load (in a real app, use IntersectionObserver)
+            setTimeout(() => {
+                animateValue("stat-latency", 85, 0, 2500, 0);
+                animateValue("stat-uptime", 98.421, 100.000, 3000, 3);
+                animateValue("stat-loss", 1243, 0, 2800, 0);
+            }, 300);
+
+
+            /* --- Canvas Schema Animation --- */
+            const canvas = document.getElementById('schema-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let width, height, cx, cy;
+            const particles = [];
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+                // Handle high-DPI displays
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.scale(dpr, dpr);
+                cx = width / 2;
+                cy = height / 2;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Define node positions relative to center
+            const nodes = [
+                { id: 'center', x: 0, y: 0, r: 8, glow: true },
+                { id: 'tl', x: -240, y: -90, r: 4, glow: false },
+                { id: 'bl', x: -180, y: 130, r: 4, glow: false },
+                { id: 'tr', x: 250, y: -100, r: 4, glow: false },
+                { id: 'r',  x: 280, y: 0, r: 3, glow: false },
+                { id: 'br', x: 190, y: 140, r: 4, glow: false },
+                { id: 'distant-l', x: -300, y: -20, r: 2, glow: false } // extra small node
+            ];
+
+            // Define paths using quadratic bezier curves (sourceNodeId to center)
+            const paths = [
+                { src: 'tl', cp: { x: -120, y: -160 } },
+                { src: 'bl', cp: { x: -80, y: 20 } },
+                { src: 'tr', cp: { x: 120, y: -30 } },
+                { src: 'r',  cp: { x: 140, y: 0 } }, // straight line basically
+                { src: 'br', cp: { x: 100, y: 70 } },
+                { src: 'distant-l', cp: { x: -150, y: -80 } }
+            ];
+
+            function getBezierPoint(t, p0, p1, p2) {
+                const x = Math.pow(1 - t, 2) * p0.x + 2 * (1 - t) * t * p1.x + Math.pow(t, 2) * p2.x;
+                const y = Math.pow(1 - t, 2) * p0.y + 2 * (1 - t) * t * p1.y + Math.pow(t, 2) * p2.y;
+                return { x, y };
+            }
+
+            function spawnParticle() {
+                const path = paths[Math.floor(Math.random() * paths.length)];
+                particles.push({
+                    path: path,
+                    progress: 0,
+                    speed: 0.003 + Math.random() * 0.004,
+                    size: 1.5 + Math.random() * 1.5,
+                    alpha: 1
+                });
+            }
+
+            // Initial particles
+            for(let i=0; i<8; i++) spawnParticle();
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw Paths
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.2)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 6]);
+
+                paths.forEach(path => {
+                    const srcNode = nodes.find(n => n.id === path.src);
+                    const center = nodes.find(n => n.id === 'center');
+
+                    ctx.beginPath();
+                    ctx.moveTo(cx + srcNode.x, cy + srcNode.y);
+                    ctx.quadraticCurveTo(
+                        cx + path.cp.x, cy + path.cp.y,
+                        cx + center.x, cy + center.y
+                    );
+                    ctx.stroke();
+                });
+                ctx.setLineDash([]); // Reset dash for next elements
+
+                // Draw Particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.progress += p.speed;
+
+                    if (p.progress >= 1) {
+                        particles.splice(i, 1);
+                        spawnParticle(); // respawn
+                        continue;
+                    }
+
+                    const srcNode = nodes.find(n => n.id === p.path.src);
+                    const p0 = { x: cx + srcNode.x, y: cy + srcNode.y };
+                    const p1 = { x: cx + p.path.cp.x, y: cy + p.path.cp.y };
+                    const p2 = { x: cx, y: cy }; // Center
+
+                    const pos = getBezierPoint(p.progress, p0, p1, p2);
+
+                    // Fade out near center
+                    const alpha = p.progress > 0.8 ? (1 - p.progress) * 5 : 1;
+
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+                    ctx.fill();
+                    ctx.shadowBlur = 0; // reset
+                }
+
+                // Draw Nodes
+                nodes.forEach(node => {
+                    const absX = cx + node.x;
+                    const absY = cy + node.y;
+
+                    if (node.id === 'center') {
+                        // Pulsing outer ring
+                        const time = Date.now() / 1000;
+                        const pulseScale = 1 + Math.sin(time * 3) * 0.15;
+
+                        ctx.beginPath();
+                        ctx.arc(absX, absY, node.r * 2 * pulseScale, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)';
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([2, 4]);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+
+                        // Center solid core with heavy glow
+                        ctx.beginPath();
+                        ctx.arc(absX, absY, node.r, 0, Math.PI * 2);
+                        ctx.fillStyle = '#10b981';
+                        ctx.shadowBlur = 25;
+                        ctx.shadowColor = 'rgba(16, 185, 129, 0.8)';
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    } else {
+                        // Regular nodes
+                        ctx.beginPath();
+                        ctx.arc(absX, absY, node.r, 0, Math.PI * 2);
+                        ctx.fillStyle = '#059669'; // slightly darker emerald
+                        ctx.fill();
+                    }
+                });
+
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+
+            // Randomly add more particles over time for density variation
+            setInterval(() => {
+                if(particles.length < 15) spawnParticle();
+            }, 800);
+        });
+    </script>
+</body>
+</html>

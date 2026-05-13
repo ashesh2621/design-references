@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Kinetic 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-[#FF5E00] text-black antialiased overflow-hidden selection:bg-black selection:text-[#FFB703]" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+    <!-- Giant Parallax Background Typography -->
+    <div id="parallax-bg" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex flex-col items-center justify-center opacity-10 pointer-events-none w-[150vw] mix-blend-color-burn">
+        <div class="text-[18vw] font-semibold tracking-tighter leading-[0.8] uppercase -ml-[15vw]">System</div>
+        <div class="text-[18vw] font-semibold tracking-tighter leading-[0.8] uppercase translate-x-[10vw]">Kinetic</div>
+        <div class="text-[18vw] font-semibold tracking-tighter leading-[0.8] uppercase -ml-[5vw]">Modal</div>
+    </div>
+
+    <!-- Border Gradients Overlay -->
+    <div class="fixed inset-6 pointer-events-none z-50 rounded-2xl" style="border: 1px solid; border-image: linear-gradient(160deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%) 1;"></div>
+
+    <!-- Container Lines & Corner Squares -->
+    <div class="fixed inset-y-0 left-12 w-[1px] bg-black/15 pointer-events-none z-40"></div>
+    <div class="fixed inset-y-0 right-12 w-[1px] bg-black/15 pointer-events-none z-40"></div>
+    <div class="fixed top-12 left-[45px] w-1.5 h-1.5 bg-black z-40 pointer-events-none"></div>
+    <div class="fixed bottom-12 left-[45px] w-1.5 h-1.5 bg-black z-40 pointer-events-none"></div>
+    <div class="fixed top-12 right-[45px] w-1.5 h-1.5 bg-black z-40 pointer-events-none"></div>
+    <div class="fixed bottom-12 right-[45px] w-1.5 h-1.5 bg-black z-40 pointer-events-none"></div>
+
+    <!-- Top Left Identity -->
+    <div class="fixed top-12 left-16 z-50 mix-blend-difference text-white">
+        <div class="overflow-hidden">
+            <div class="font-normal tracking-tight text-sm uppercase reveal-text transform translate-y-full">SYNC.V1</div>
+        </div>
+    </div>
+
+    <!-- Bottom Left Navigation -->
+    <nav class="fixed bottom-12 left-16 z-50 mix-blend-difference text-white flex flex-col gap-y-3">
+        <div class="overflow-hidden">
+            <a href="#" class="text-sm font-normal tracking-tight hover:opacity-70 transition-opacity block reveal-text transform translate-y-full">Concepts</a>
+        </div>
+        <div class="overflow-hidden">
+            <a href="#" class="text-sm font-normal tracking-tight hover:opacity-70 transition-opacity block reveal-text transform translate-y-full">Archive</a>
+        </div>
+    </nav>
+
+    <!-- Bottom Right Interaction Indicator -->
+    <div class="fixed bottom-12 right-16 z-50 mix-blend-difference text-white flex items-center gap-x-3 opacity-70">
+        <div class="overflow-hidden p-1">
+            <iconify-icon icon="solar:mouse-minimalistic-linear" width="1.5em" stroke-width="1.5" class="block reveal-text transform translate-y-full"></iconify-icon>
+        </div>
+        <div class="overflow-hidden">
+            <span class="text-xs font-normal tracking-tight uppercase block reveal-text transform translate-y-full">Explore Space</span>
+        </div>
+    </div>
+
+    <!-- Hero Section (Three.js WebGL Container) -->
+    <section class="relative h-screen w-full overflow-hidden z-10">
+        <div id="webgl-container" class="absolute inset-0 cursor-grab active:cursor-grabbing"></div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Masked Reveal Animation ---
+        const revealElements = document.querySelectorAll('.reveal-text');
+
+        gsap.to(revealElements, {
+            y: "0%",
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power4.out",
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top"
+            }
+        });
+
+        // --- Three.js WebGL Setup ---
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+
+        const aspect = window.innerWidth / window.innerHeight;
+        const frustumSize = 28; // Slightly larger frustum for new layout
+        const camera = new THREE.OrthographicCamera(
+            frustumSize * aspect / -2,
+            frustumSize * aspect / 2,
+            frustumSize / 2,
+            frustumSize / -2,
+            0.1, 1000
+        );
+        camera.position.set(0, 0, 100);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // --- Texture Generation ---
+        function createTextCanvas(text, width, height, isMainFace = true) {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = isMainFace ? '#FFB703' : '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+
+            if (isMainFace) {
+                ctx.fillStyle = '#000000';
+                ctx.font = '900 120px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.letterSpacing = '-4px';
+
+                ctx.scale(1, 1.2);
+                ctx.fillText(text, width / 2, (height / 2) / 1.2);
+                ctx.scale(1, 1/1.2);
+            } else {
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = 12;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // Abstract doodle patterns for sides
+                if (text.length === 4) {
+                    ctx.beginPath();
+                    ctx.moveTo(30, 30); ctx.lineTo(width-30, height-30);
+                    ctx.moveTo(width-30, 30); ctx.lineTo(30, height-30);
+                    ctx.stroke();
+                } else if (text.length === 6) {
+                    ctx.beginPath();
+                    ctx.rect(40, 40, width-80, height-80);
+                    ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    for(let i=0; i<5; i++) {
+                        ctx.moveTo(20 + i*40, 20);
+                        ctx.lineTo(20 + i*40, height-20);
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.minFilter = THREE.LinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            texture.generateMipmaps = false;
+            return texture;
+        }
+
+        // --- Object Creation ---
+        const blocks = [];
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const materialConfig = {
+            mainBg: '#FFB703',
+            sideBg: '#FFFFFF',
+            lineColor: 0x000000
+        };
+
+        function createBlock(text, w, h, d, px, py, pz, rx, ry, rz) {
+            const geometry = new THREE.BoxGeometry(w, h, d);
+
+            const texFront = createTextCanvas(text, 1024, 256, true);
+            const texSide = createTextCanvas(text, 256, 256, false);
+
+            const matFront = new THREE.MeshBasicMaterial({ map: texFront });
+            const matSideDoodle = new THREE.MeshBasicMaterial({ map: texSide });
+            const matPlainWhite = new THREE.MeshBasicMaterial({ color: materialConfig.sideBg });
+
+            const materials = [
+                matPlainWhite,
+                matSideDoodle,
+                matPlainWhite,
+                matPlainWhite,
+                matFront,
+                matPlainWhite
+            ];
+
+            const mesh = new THREE.Mesh(geometry, materials);
+
+            const edges = new THREE.EdgesGeometry(geometry);
+            const lineMat = new THREE.LineBasicMaterial({
+                color: materialConfig.lineColor,
+                linewidth: 2
+            });
+            const outline = new THREE.LineSegments(edges, lineMat);
+            mesh.add(outline);
+
+            const borderGeo = new THREE.BoxGeometry(w + 0.15, h + 0.15, d + 0.15);
+            const borderMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.BackSide });
+            const borderMesh = new THREE.Mesh(borderGeo, borderMat);
+            mesh.add(borderMesh);
+
+            mesh.position.set(px, py, pz);
+            mesh.rotation.set(rx, ry, rz);
+
+            group.add(mesh);
+            blocks.push({ mesh, initialY: py, rx: rx, ry: ry, rz: rz });
+            return mesh;
+        }
+
+        // --- Remixed Layout ---
+        createBlock("SYSTEM",   9,  2.6, 1.5,  -5.5,  5.0,  0,   0.15,  0.1, -0.05);
+        createBlock("KINETIC", 11,  2.6, 1.5,   4.5,  1.5,  0,  -0.05, -0.2,  0.1);
+        createBlock("MODAL",    8,  2.6, 1.5,  -4.0, -2.0,  0,  -0.15,  0.15,  0.05);
+        createBlock("2025",     6,  2.6, 1.5,   3.0, -5.5,  0,   0.2,  -0.1, -0.15);
+
+        new THREE.Box3().setFromObject(group).getCenter(group.position).multiplyScalar(-1);
+
+        group.rotation.x = -0.05;
+        group.rotation.y = 0.05;
+
+        // --- Animation Loop with Background Parallax ---
+        const clock = new THREE.Clock();
+        const parallaxBg = document.getElementById('parallax-bg');
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX);
+            mouseY = (event.clientY - windowHalfY);
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            targetX = mouseX * 0.001;
+            targetY = mouseY * 0.001;
+
+            // 3D Group Rotation
+            group.rotation.y += 0.05 * (targetX - group.rotation.y);
+            group.rotation.x += 0.05 * (targetY - group.rotation.x);
+
+            // Floating Blocks
+            blocks.forEach((block, index) => {
+                block.mesh.position.y = block.initialY + Math.sin(time * 1.5 + index) * 0.4;
+                block.mesh.rotation.z = block.rz + Math.sin(time * 0.8 + index) * 0.02;
+            });
+
+            // Giant Typography Parallax Effect
+            if(parallaxBg) {
+                const bgX = -targetX * 150; // Inverse movement relative to mouse
+                const bgY = -targetY * 150;
+                parallaxBg.style.transform = `translate(calc(-50% + ${bgX}px), calc(-50% + ${bgY}px)) scale(${1 + Math.abs(targetX)*0.1})`;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // --- Resize Handler ---
+        window.addEventListener('resize', () => {
+            const aspect = window.innerWidth / window.innerHeight;
+
+            camera.left = -frustumSize * aspect / 2;
+            camera.right = frustumSize * aspect / 2;
+            camera.top = frustumSize / 2;
+            camera.bottom = -frustumSize / 2;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            if(window.innerWidth < 768) {
+                group.scale.set(0.5, 0.5, 0.5);
+            } else {
+                group.scale.set(0.95, 0.95, 0.95);
+            }
+        });
+
+        window.dispatchEvent(new Event('resize'));
+
+    </script>
+</body>
+</html>

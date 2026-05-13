@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Market Systems</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP & Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#000000] min-h-screen flex items-center justify-center p-4 md:p-[96px] antialiased selection:bg-[#FF0B0B] selection:text-white" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Main Container Wrapper (Border Gradient & Tech Frame) -->
+    <div class="relative w-full max-w-[1100px] aspect-[4/3] md:aspect-[16/9] lg:aspect-[21/9] bg-[#000000] border border-transparent overflow-hidden" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.02)) 1;">
+
+        <!-- Tactical Corner Brackets -->
+        <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px] z-30 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px] z-30 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px] z-30 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-white/40 translate-x-[1px] translate-y-[1px] z-30 pointer-events-none"></div>
+
+        <!-- WebGL Canvas Background -->
+        <canvas id="webgl-bg" class="absolute inset-0 w-full h-full z-0 opacity-60 pointer-events-none"></canvas>
+
+        <!-- Inner Grid Card -->
+        <div class="absolute inset-0 z-10" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 24px);">
+
+            <!-- Top Left Header / Label (Glass Button Effect) -->
+            <div class="absolute top-6 left-6 md:top-8 md:left-8 bg-white/5 backdrop-blur-md border border-white/10 rounded-[2px] px-2 py-1 z-20 shadow-sm transition-colors hover:bg-white/10">
+                <span class="text-xs font-normal tracking-[0.15em] text-white/90 uppercase leading-none block pt-[1px]">Cognitive Market Systems</span>
+            </div>
+
+            <!-- Bottom Left Title -->
+            <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8 z-20 w-[80%] md:w-[60%] lg:w-[45%]">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight text-white font-light" style="letter-spacing: -0.05em;">
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">Parse,</span></span>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">process</span></span>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">and</span></span>
+                    <br>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">optimize</span></span>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">for</span></span>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">the</span></span>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">active</span></span>
+                    <br>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">user</span></span>
+                    <span class="inline-block overflow-hidden align-top"><span class="inline-block reveal-word translate-y-[110%] pb-1">state.</span></span>
+                </h1>
+            </div>
+
+            <!-- Graphic Area (Right aligned tracks) -->
+            <div class="absolute top-0 bottom-0 right-0 w-full md:w-[85%] lg:w-[75%] flex justify-evenly items-center z-10 pointer-events-none">
+
+                <!-- Track 1 -->
+                <div class="relative h-full w-[16px] md:w-[20px] bg-white/[0.02] border-x border-white/5">
+                    <!-- Node 1 -->
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 0;"></div>
+                </div>
+
+                <!-- Track 2 -->
+                <div class="relative h-full w-[16px] md:w-[20px] bg-white/[0.02] border-x border-white/5">
+                    <!-- Text Info -->
+                    <div class="absolute bottom-1/2 right-[24px] md:right-[32px] mb-[20px] md:mb-[24px] w-48 text-left z-20">
+                        <p class="text-xs text-white/50 uppercase leading-tight tracking-[0.1em] flex items-start">
+                            <iconify-icon icon="solar:programming-linear" class="text-xs mr-1.5 opacity-80 mt-[1px] text-[#FF0B0B]"></iconify-icon>
+                            <span>System Telemetry<br>Access v3.1 [Active]<br>Node Synchronization<br>T-808-00</span>
+                        </p>
+                    </div>
+
+                    <!-- Node 2 Blocks -->
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-[#FF0B0B] node-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: -1; --y: -1; box-shadow: 0 0 10px rgba(255,11,11,0.4);"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-[#FF0B0B] node-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: -1; --y: 0; box-shadow: 0 0 10px rgba(255,11,11,0.4);"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 1; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 1;"></div>
+                </div>
+
+                <!-- Track 3 -->
+                <div class="relative h-full w-[16px] md:w-[20px] bg-white/[0.02] border-x border-white/5">
+                    <!-- Node 3 Blocks -->
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-[#FF0B0B] node-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: -1; --y: -1; box-shadow: 0 0 10px rgba(255,11,11,0.4);"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: -1;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: -1; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 1; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 1;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-[#FF0B0B] node-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 1; --y: 1; box-shadow: 0 0 10px rgba(255,11,11,0.4);"></div>
+                </div>
+
+                <!-- Track 4 -->
+                <div class="relative h-full w-[16px] md:w-[20px] bg-white/[0.02] border-x border-white/5">
+                    <!-- Text Info -->
+                    <div class="absolute top-1/2 right-[24px] md:right-[32px] mt-[16px] md:mt-[24px] w-48 text-left z-20">
+                        <p class="text-xs text-white/50 uppercase leading-tight tracking-[0.1em] flex items-start">
+                            <iconify-icon icon="solar:programming-linear" class="text-xs mr-1.5 opacity-80 mt-[1px] text-[#FF0B0B]"></iconify-icon>
+                            <span>System Telemetry<br>Access v3.1 [Active]<br>Node Synchronization<br>T-808-00</span>
+                        </p>
+                    </div>
+
+                    <!-- Node 4 Blocks -->
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: -2;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: -1;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: -2; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: -1; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-[#FF0B0B] node-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 0; box-shadow: 0 0 10px rgba(255,11,11,0.4);"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 1; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 2; --y: 0;"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-[#FF0B0B] node-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 1; box-shadow: 0 0 10px rgba(255,11,11,0.4);"></div>
+                    <div class="node-block opacity-0 scale-50 absolute w-[14px] h-[14px] md:w-[18px] md:h-[18px] bg-white/10 border border-white/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ml-[calc(16px*var(--x))] mt-[calc(16px*var(--y))] md:ml-[calc(20px*var(--x))] md:mt-[calc(20px*var(--y))]" style="--x: 0; --y: 2;"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Masked Staggered Word Reveal
+            gsap.to('.reveal-word', {
+                y: 0,
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.04,
+                delay: 0.1
+            });
+
+            // Node Evolution Animation
+            gsap.to('.node-block', {
+                scale: 1,
+                opacity: 1,
+                duration: 0.6,
+                stagger: {
+                    amount: 1.8,
+                    from: "start"
+                },
+                ease: "back.out(2)",
+                delay: 0.4
+            });
+
+            // Technical pulsing for accent nodes
+            gsap.to('.node-accent', {
+                opacity: 0.4,
+                duration: 1.2,
+                yoyo: true,
+                repeat: -1,
+                ease: "power1.inOut",
+                delay: 2.5,
+                stagger: {
+                    amount: 0.8,
+                    from: "random"
+                }
+            });
+
+            // WebGL Background: Stepped Columns with Grainy Noise Perturbation
+            const canvas = document.getElementById('webgl-bg');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            const vertexShader = `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = vec4(position, 1.0);
+                }
+            `;
+
+            const fragmentShader = `
+                uniform float u_time;
+                varying vec2 vUv;
+
+                // Simple pseudo-random function
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    // Vertical stepped columns
+                    float steps = 40.0;
+                    float x = floor(vUv.x * steps) / steps;
+
+                    // Grainy noise
+                    float noise = random(vec2(x, vUv.y + u_time * 0.05)) * 0.15;
+                    float grain = random(vUv * u_time) * 0.06;
+
+                    // Column intensity modulation
+                    float colIntensity = sin(x * 15.0 - u_time * 0.5) * 0.5 + 0.5;
+
+                    // Dithered mapping thresholding
+                    float dither = step(0.65, colIntensity + noise) * 0.06;
+
+                    gl_FragColor = vec4(vec3(1.0), dither + grain);
+                }
+            `;
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_time: { value: 0 }
+                },
+                vertexShader,
+                fragmentShader,
+                transparent: true
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            let clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                material.uniforms.u_time.value = clock.getElapsedTime();
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep View Infrastructure</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- Tailwind Config for specific theme values -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        gray: {
+                            950: '#0a0a0a',
+                            900: '#111111',
+                            800: '#222222',
+                            700: '#333333',
+                            400: '#888888',
+                            200: '#ededed',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-950 text-gray-200 overflow-hidden w-screen h-screen relative font-sans selection:bg-white/20 selection:text-white flex flex-col">
+
+    <!-- Ambient Center Glow -->
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 60%);"></div>
+
+    <!-- 3D Tunnel Scene Container -->
+    <div id="scene" class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden" style="perspective: 800px; perspective-origin: 50% 50%;">
+        <div id="tunnel" class="relative w-full h-full" style="transform-style: preserve-3d;">
+            <!-- Panels injected via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Navigation Overlay -->
+    <nav class="relative z-50 flex items-center justify-between px-6 py-5 border-b border-white/5 bg-gray-950/30 backdrop-blur-md pointer-events-auto">
+        <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded bg-white flex items-center justify-center text-gray-950">
+                <iconify-icon icon="solar:box-minimalistic-linear" stroke-width="2" class="text-sm"></iconify-icon>
+            </div>
+            <span class="text-sm font-medium tracking-tight text-white">Nexus</span>
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition-colors">Features</a>
+            <a href="#" class="hover:text-white transition-colors">Documentation</a>
+            <a href="#" class="hover:text-white transition-colors">Pricing</a>
+            <a href="#" class="hover:text-white transition-colors">Changelog</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="#" class="text-sm font-medium text-gray-400 hover:text-white transition-colors hidden sm:block">Log in</a>
+            <button class="px-4 py-2 rounded-md bg-white text-gray-950 font-medium text-xs hover:bg-gray-200 transition-colors">
+                Sign Up
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Content Overlay -->
+    <main class="relative z-40 flex-1 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+        <div class="pointer-events-auto flex flex-col items-center">
+
+            <a href="#" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-400 mb-8 hover:bg-white/10 hover:text-white transition-all backdrop-blur-md">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Nexus Engine v2.0 is live
+                <iconify-icon icon="solar:arrow-right-linear" class="text-[10px]"></iconify-icon>
+            </a>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight text-white mb-6 max-w-4xl leading-[1.1]" style="text-shadow: 0 0 40px rgba(255,255,255,0.1);">
+                Visualize your systems in infinite depth.
+            </h1>
+
+            <p class="text-sm md:text-base text-gray-400 mb-10 max-w-2xl leading-relaxed">
+                A spatial observability platform that maps your entire microservice architecture, databases, and edge nodes into a unified, navigable environment. Stop reading logs, start flying through them.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <button class="w-full sm:w-auto px-6 py-3 rounded-md bg-white text-gray-950 font-medium text-sm hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2">
+                    Deploy to Production
+                </button>
+                <button class="w-full sm:w-auto px-6 py-3 rounded-md bg-gray-900/50 border border-white/10 text-white font-medium text-sm hover:bg-gray-800/50 hover:border-white/20 transition-colors backdrop-blur-md flex items-center justify-center gap-2">
+                    <iconify-icon icon="solar:terminal-linear"></iconify-icon>
+                    Read the Docs
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Background Gradient for bottom fade -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-gray-950 to-transparent z-10 pointer-events-none"></div>
+
+    <!-- JavaScript for 3D Tunnel Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tunnel = document.getElementById('tunnel');
+            const scene = document.getElementById('scene');
+
+            // Panel Content Generators
+            const generators = {
+                chart: () => `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium text-gray-200">Request Latency</span>
+                        <iconify-icon icon="solar:chart-square-linear" class="text-blue-400"></iconify-icon>
+                    </div>
+                    <div class="flex items-end gap-1.5 h-16 w-full">
+                        ${Array.from({length: 8}).map(() => `<div class="w-full bg-gray-700 hover:bg-blue-500/50 transition-colors rounded-t-sm" style="height: ${Math.random() * 60 + 20}%"></div>`).join('')}
+                    </div>
+                `,
+                stats: () => `
+                    <div class="flex flex-col gap-1">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-xs text-gray-400 font-medium">Active Nodes</span>
+                            <iconify-icon icon="solar:server-square-linear" class="text-gray-400"></iconify-icon>
+                        </div>
+                        <span class="text-3xl font-medium text-white tracking-tight mt-1">1,024</span>
+                        <div class="flex items-center gap-1 text-[10px] text-emerald-400 mt-2">
+                            <iconify-icon icon="solar:trend-up-linear"></iconify-icon>
+                            <span>+12.5% scaling event</span>
+                        </div>
+                    </div>
+                `,
+                code: () => `
+                    <div class="flex items-center gap-2 mb-3 border-b border-white/5 pb-2">
+                        <iconify-icon icon="solar:code-square-linear" class="text-gray-400"></iconify-icon>
+                        <span class="text-[10px] font-medium text-gray-200">router.ts</span>
+                    </div>
+                    <div class="font-mono text-[10px] text-gray-400 flex flex-col gap-1.5">
+                        <div class="flex gap-2"><span class="text-blue-400">export const</span> <span class="text-yellow-200">handler</span> <span class="text-gray-200">=</span> <span>(req)</span> <span class="text-blue-400">=></span> <span>{</span></div>
+                        <div class="pl-3 flex gap-2"><span class="text-purple-400">try</span> <span>{</span></div>
+                        <div class="pl-6 text-gray-200">await process(req.body);</div>
+                        <div class="pl-3 flex gap-2">} <span class="text-purple-400">catch</span> <span>(e) {</span></div>
+                        <div class="pl-6 text-red-400">capture(e);</div>
+                        <div class="pl-3">}</div>
+                        <div>}</div>
+                    </div>
+                `,
+                status: () => `
+                    <div class="flex items-start justify-between">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-200">Database Sync</span>
+                            <span class="text-[10px] text-gray-400">eu-central-1</span>
+                        </div>
+                        <div class="flex h-2 w-2 relative mt-1">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden mt-4">
+                        <div class="w-[85%] h-full bg-emerald-500 rounded-full"></div>
+                    </div>
+                    <div class="flex justify-between text-[9px] text-gray-400 mt-2">
+                        <span>Progress</span>
+                        <span>85%</span>
+                    </div>
+                `,
+                alert: () => `
+                    <div class="flex items-start gap-3">
+                        <div class="p-1.5 rounded bg-red-500/10 text-red-400">
+                            <iconify-icon icon="solar:danger-triangle-linear"></iconify-icon>
+                        </div>
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-xs font-medium text-white">Memory Spike</span>
+                            <span class="text-[10px] text-gray-400 leading-relaxed">Pod worker-03 exceeding memory limits. Eviction imminent.</span>
+                        </div>
+                    </div>
+                `
+            };
+
+            const panelTypes = Object.keys(generators);
+            const numPanels = window.innerWidth < 768 ? 25 : 45; // Fewer panels on mobile for performance
+            const maxDepth = 4000;
+            const panels = [];
+
+            // Generate Panels
+            for (let i = 0; i < numPanels; i++) {
+                const el = document.createElement('div');
+                const type = panelTypes[Math.floor(Math.random() * panelTypes.length)];
+
+                // Base classes for UI panels
+                el.className = 'absolute top-1/2 left-1/2 w-64 p-5 rounded-xl border border-white/5 bg-gray-900/60 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)] flex flex-col will-change-transform';
+
+                // Add subtle specific glows based on type
+                if(type === 'alert') el.classList.add('shadow-[0_0_20px_rgba(239,68,68,0.05)]', 'border-red-500/10');
+                if(type === 'chart') el.classList.add('shadow-[0_0_20px_rgba(59,130,246,0.05)]');
+
+                el.innerHTML = generators[type]();
+                tunnel.appendChild(el);
+
+                // Math for positioning around the tunnel walls
+                const angle = Math.random() * Math.PI * 2;
+                // Leave a clear center path, place panels on the "walls"
+                const radiusX = (window.innerWidth < 768 ? 200 : 350) + Math.random() * 400;
+                const radiusY = (window.innerWidth < 768 ? 150 : 250) + Math.random() * 300;
+
+                const x = Math.cos(angle) * radiusX;
+                const y = Math.sin(angle) * radiusY;
+                const z = -Math.random() * maxDepth;
+
+                panels.push({ el, x, y, z });
+            }
+
+            // Animation Loop
+            let speed = 1.2;
+            const cameraZ = 300; // Point where panels pass the screen
+
+            function animate() {
+                panels.forEach(p => {
+                    p.z += speed;
+
+                    // Reset to back of tunnel if passed camera
+                    if (p.z > cameraZ) {
+                        p.z -= maxDepth + cameraZ;
+                    }
+
+                    // Calculate visual properties based on depth
+                    const distance = Math.abs(p.z);
+
+                    // Blur: distant objects are blurry
+                    let blur = 0;
+                    if (p.z < -1000) {
+                        blur = (-p.z - 1000) / 400; // Max blur around 5px-8px
+                    }
+                    blur = Math.min(6, blur); // Cap blur for performance
+
+                    // Opacity: Fade in from back, fade out as it hits camera
+                    let opacity = 1;
+                    if (p.z < -3000) {
+                        opacity = Math.max(0, 1 - ((-p.z - 3000) / 1000)); // Fade in at far end
+                    } else if (p.z > 0) {
+                        opacity = Math.max(0, 1 - (p.z / cameraZ)); // Fade out near camera
+                    }
+
+                    // Apply styles via string concatenation for performance
+                    p.el.style.transform = `translate(-50%, -50%) translate3d(${p.x}px, ${p.y}px, ${p.z}px)`;
+                    p.el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+                    p.el.style.opacity = opacity.toFixed(2);
+                    // z-index based on depth to ensure proper stacking order despite 3D transform quirks in some browsers
+                    p.el.style.zIndex = Math.round(p.z + maxDepth);
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            // Start animation
+            requestAnimationFrame(animate);
+
+            // Mouse Parallax Effect
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 50;
+            let targetY = 50;
+
+            document.addEventListener('mousemove', (e) => {
+                // Normalize mouse position between -1 and 1
+                const x = (e.clientX / window.innerWidth - 0.5) * 2;
+                const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+                // Map to percentage for perspective-origin (50% is center, move slightly off center)
+                mouseX = 50 + (x * 15);
+                mouseY = 50 + (y * 15);
+            });
+
+            function updateParallax() {
+                // Smooth easing
+                targetX += (mouseX - targetX) * 0.05;
+                targetY += (mouseY - targetY) * 0.05;
+
+                scene.style.perspectiveOrigin = `${targetX.toFixed(2)}% ${targetY.toFixed(2)}%`;
+                requestAnimationFrame(updateParallax);
+            }
+
+            // Only run parallax on desktop
+            if (window.innerWidth >= 768) {
+                requestAnimationFrame(updateParallax);
+            }
+        });
+    </script>
+</body>
+</html>

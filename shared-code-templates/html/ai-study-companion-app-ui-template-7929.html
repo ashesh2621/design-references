@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindFlow - AI Study Companion</title>
+<!-- Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Iconify -->
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<!-- Tailwind Config Override -->
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+bg: '#121212',
+surface: '#1E1E2E',
+primary: '#7F5AF0',
+cyan: '#2CB67D',
+success: '#22C55E',
+warning: '#EF4444',
+text: '#FFFFFE',
+subtext: '#94A1B2',
+},
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+body {
+background-color: #050505;
+color: #FFFFFE;
+}
+/* Abstract Avatar Animation */
+@keyframes float {
+0% { transform: translateY(0px) rotate(0deg); }
+50% { transform: translateY(-5px) rotate(5deg); }
+100% { transform: translateY(0px) rotate(0deg); }
+}
+@keyframes pulse-glow {
+0% { box-shadow: 0 0 10px rgba(127, 90, 240, 0.2); }
+50% { box-shadow: 0 0 25px rgba(127, 90, 240, 0.6); }
+100% { box-shadow: 0 0 10px rgba(127, 90, 240, 0.2); }
+}
+@keyframes data-flow {
+0% { background-position: 0% 50%; }
+100% { background-position: 100% 50%; }
+}
+.avatar-glow {
+animation: float 6s ease-in-out infinite, pulse-glow 3s infinite;
+}
+.gradient-border-mask {
+position: relative;
+background: #1E1E2E;
+background-clip: padding-box;
+border: 1px solid transparent;
+border-radius: 0.75rem;
+}
+.gradient-border-mask::before {
+content: "";
+position: absolute;
+top: 0; right: 0; bottom: 0; left: 0;
+z-index: -1;
+margin: -1px;
+border-radius: inherit;
+background: linear-gradient(to right, #7F5AF0, #2CB67D);
+}
+.neural-bar {
+background: linear-gradient(90deg, #7F5AF0, #2CB67D, #7F5AF0);
+background-size: 200% 200%;
+animation: data-flow 2s linear infinite;
+}
+/* Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+</style></head>
+<body class="min-h-screen flex items-center justify-center p-8 bg-neutral-950 font-sans antialiased">
+
+    <!-- Grid Container for Showcase -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+
+        <!-- Screen 1: Home Dashboard -->
+        <div class="w-[320px] h-[680px] bg-bg rounded-[2rem] border border-white/10 overflow-hidden flex flex-col shadow-2xl relative">
+            <!-- Status Bar -->
+            <div class="h-6 w-full flex justify-between items-center px-6 mt-3">
+                <span class="text-xs font-medium text-white">9:41</span>
+                <div class="flex gap-1.5">
+                    <span class="iconify text-white text-xs" data-icon="lucide:signal"></span>
+                    <span class="iconify text-white text-xs" data-icon="lucide:wifi"></span>
+                    <span class="iconify text-white text-xs" data-icon="lucide:battery-full"></span>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <div class="px-6 py-4 flex justify-between items-center">
+                <h1 class="text-lg font-semibold tracking-tight text-white">MindFlow</h1>
+                <div class="w-8 h-8 rounded-full bg-surface border border-white/5 flex items-center justify-center">
+                    <span class="iconify text-subtext" data-icon="lucide:bell" data-width="14"></span>
+                </div>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-20">
+                
+                <!-- Greeting Area -->
+                <div class="flex items-start gap-4 mb-8">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-cyan flex items-center justify-center avatar-glow shrink-0">
+                        <span class="iconify text-white" data-icon="lucide:hexagon" data-width="24"></span>
+                    </div>
+                    <div class="bg-surface rounded-2xl rounded-tl-none p-3 border border-white/5 shadow-lg">
+                        <p class="text-sm text-subtext leading-relaxed">
+                            Welcome back! Ready to conquer that <span class="text-primary font-medium">Biology</span> deck today?
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Create New Deck -->
+                <div class="gradient-border-mask p-4 mb-8 flex flex-col items-center justify-center gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 rounded-full bg-bg flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
+                        <span class="iconify text-primary" data-icon="lucide:wand-2" data-width="20"></span>
+                    </div>
+                    <p class="text-sm font-medium text-white">New Magic Deck</p>
+                    <p class="text-xs text-subtext">Paste text or upload photo</p>
+                </div>
+
+                <!-- Recent Decks -->
+                <div class="flex justify-between items-end mb-4">
+                    <h2 class="text-sm font-medium text-white tracking-tight">Recent Decks</h2>
+                    <span class="text-xs text-primary cursor-pointer">View All</span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Deck Item 1 -->
+                    <div class="bg-surface p-4 rounded-xl border border-white/5 flex items-center gap-4">
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-white/5" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                                <path class="text-warning" stroke-dasharray="40, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                            </svg>
+                            <span class="iconify text-white absolute" data-icon="lucide:play" data-width="12"></span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-white">Intro to Python</h3>
+                            <p class="text-xs text-subtext mt-0.5">20 cards • <span class="text-warning">Due for review</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Deck Item 2 -->
+                    <div class="bg-surface p-4 rounded-xl border border-white/5 flex items-center gap-4 opacity-75">
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-white/5" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                                <path class="text-success" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                            </svg>
+                            <span class="iconify text-success absolute" data-icon="lucide:check" data-width="14"></span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-white">European History</h3>
+                            <p class="text-xs text-subtext mt-0.5">55 cards • <span class="text-success">Mastered</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="absolute bottom-0 w-full h-16 bg-surface/80 backdrop-blur-md border-t border-white/5 flex justify-around items-center px-2">
+                <div class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                    <span class="iconify text-primary" data-icon="lucide:home" data-width="20"></span>
+                    <span class="text-[10px] text-primary font-medium">Home</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                    <span class="iconify text-subtext" data-icon="lucide:sparkles" data-width="20"></span>
+                    <span class="text-[10px] text-subtext font-medium">Chat</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                    <span class="iconify text-subtext" data-icon="lucide:user" data-width="20"></span>
+                    <span class="text-[10px] text-subtext font-medium">Profile</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: AI Creation Flow -->
+        <div class="w-[320px] h-[680px] bg-bg rounded-[2rem] border border-white/10 overflow-hidden flex flex-col shadow-2xl relative">
+            <div class="h-6 w-full mt-3"></div> <!-- Spacer -->
+            
+            <div class="px-6 py-4 flex items-center gap-3">
+                <span class="iconify text-subtext" data-icon="lucide:arrow-left" data-width="20"></span>
+                <span class="text-sm font-medium text-white">Generating Deck</span>
+            </div>
+
+            <!-- Loading State -->
+            <div class="flex-1 flex flex-col items-center pt-8 px-6 relative">
+                
+                <!-- Animated Avatar -->
+                <div class="w-24 h-24 mb-8 relative flex items-center justify-center">
+                    <div class="absolute inset-0 bg-primary/20 rounded-full blur-2xl animate-pulse"></div>
+                    <span class="iconify text-cyan animate-spin-slow duration-[10s]" data-icon="lucide:cpu" data-width="48"></span>
+                    <div class="absolute inset-0 border border-primary/30 rounded-full scale-125 opacity-50 animate-ping"></div>
+                </div>
+
+                <div class="text-center mb-8">
+                    <p class="text-sm font-medium text-white mb-2">Analyzing your notes...</p>
+                    <p class="text-xs text-subtext">Generating 15 flashcards</p>
+                </div>
+
+                <!-- Neural Progress Bar -->
+                <div class="w-full h-1 bg-surface rounded-full overflow-hidden mb-10 relative">
+                    <div class="absolute inset-0 neural-bar w-2/3 rounded-full"></div>
+                </div>
+
+                <!-- Preview List (Fade In) -->
+                <div class="w-full space-y-3 opacity-90">
+                    <div class="text-xs font-medium text-subtext uppercase tracking-wider mb-2">Preview</div>
+                    
+                    <div class="bg-surface border border-white/5 rounded-lg p-3 relative group">
+                        <div class="absolute top-3 right-3 opacity-50">
+                            <span class="iconify text-subtext" data-icon="lucide:pencil" data-width="12"></span>
+                        </div>
+                        <p class="text-xs text-subtext mb-1">Q: What is a mitochondria?</p>
+                        <p class="text-xs text-white">A: Powerhouse of the cell.</p>
+                    </div>
+
+                    <div class="bg-surface border border-white/5 rounded-lg p-3 relative opacity-50">
+                        <p class="text-xs text-subtext mb-1">Q: Define Osmosis.</p>
+                        <p class="text-xs text-white">A: Movement of water molecules...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="p-6 bg-gradient-to-t from-bg to-transparent">
+                <button class="w-full bg-primary hover:bg-violet-600 text-white text-sm font-medium py-3.5 rounded-xl shadow-[0_0_20px_-5px_rgba(127,90,240,0.5)] transition-all flex items-center justify-center gap-2">
+                    <span class="iconify" data-icon="lucide:save" data-width="16"></span>
+                    Save Deck & Start Studying
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Study Interface -->
+        <div class="w-[320px] h-[680px] bg-bg rounded-[2rem] border border-white/10 overflow-hidden flex flex-col shadow-2xl relative">
+            <div class="h-6 w-full mt-3"></div> <!-- Spacer -->
+
+            <!-- Header -->
+            <div class="px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-1 bg-surface rounded-full overflow-hidden w-[100px]">
+                        <div class="bg-success h-full w-1/4"></div>
+                    </div>
+                    <span class="text-xs text-subtext font-mono">5/20</span>
+                </div>
+                <span class="iconify text-primary opacity-80" data-icon="lucide:eye" data-width="18"></span>
+            </div>
+
+            <!-- Flashcard Area -->
+            <div class="flex-1 flex flex-col items-center justify-center px-6 pb-24">
+                <div class="w-full aspect-[4/5] bg-surface border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-lg relative overflow-hidden group">
+                    
+                    <!-- Decorative background element -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                    
+                    <div class="flex-1 flex flex-col justify-center items-center w-full">
+                        <span class="text-xs font-medium text-subtext uppercase tracking-widest mb-4">Question</span>
+                        <h2 class="text-xl font-medium text-white tracking-tight leading-snug">Define "Spaced Repetition"</h2>
+                    </div>
+
+                    <div class="w-full h-px bg-white/5 my-6"></div>
+
+                    <div class="flex-1 flex flex-col justify-center items-center w-full animate-[fadeIn_0.5s_ease-out]">
+                        <span class="text-xs font-medium text-success uppercase tracking-widest mb-4">Answer</span>
+                        <p class="text-sm text-subtext leading-relaxed">
+                            A learning technique that incorporates increasing intervals of time between subsequent review of previously learned material to exploit the psychological spacing effect.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Revealed State) -->
+            <div class="absolute bottom-8 left-0 w-full px-6 flex gap-3">
+                <button class="flex-1 bg-surface border border-warning/20 hover:border-warning/50 rounded-xl py-3 flex flex-col items-center gap-1 transition-colors">
+                    <span class="text-xs font-semibold text-warning">Hard</span>
+                    <span class="text-[10px] text-subtext">1 min</span>
+                </button>
+                <button class="flex-1 bg-surface border border-yellow-500/20 hover:border-yellow-500/50 rounded-xl py-3 flex flex-col items-center gap-1 transition-colors">
+                    <span class="text-xs font-semibold text-yellow-500">Good</span>
+                    <span class="text-[10px] text-subtext">1 day</span>
+                </button>
+                <button class="flex-1 bg-surface border border-success/20 hover:border-success/50 rounded-xl py-3 flex flex-col items-center gap-1 transition-colors">
+                    <span class="text-xs font-semibold text-success">Easy</span>
+                    <span class="text-[10px] text-subtext">4 days</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 4: Companion Chat -->
+        <div class="w-[320px] h-[680px] bg-bg rounded-[2rem] border border-white/10 overflow-hidden flex flex-col shadow-2xl relative">
+            <div class="h-6 w-full mt-3"></div> <!-- Spacer -->
+
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-white/5 bg-bg/95 backdrop-blur z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-cyan flex items-center justify-center">
+                        <span class="iconify text-white" data-icon="lucide:sparkles" data-width="14"></span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-medium text-white">MindFlow Companion</h2>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                            <span class="text-[10px] text-subtext">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-6">
+                
+                <!-- Date Separator -->
+                <div class="flex justify-center">
+                    <span class="text-[10px] text-subtext/50 font-medium">Today, 2:30 PM</span>
+                </div>
+
+                <!-- User Message -->
+                <div class="flex justify-end">
+                    <div class="max-w-[85%] bg-primary rounded-2xl rounded-tr-sm px-4 py-3 shadow-[0_4px_15px_-3px_rgba(127,90,240,0.3)]">
+                        <p class="text-xs text-white leading-relaxed">Can you explain the concept of 'recursion' simply?</p>
+                    </div>
+                </div>
+
+                <!-- AI Response -->
+                <div class="flex items-start gap-3">
+                    <div class="w-6 h-6 rounded-full bg-surface border border-white/10 flex items-center justify-center shrink-0 mt-1">
+                        <span class="iconify text-cyan" data-icon="lucide:bot" data-width="14"></span>
+                    </div>
+                    <div class="flex flex-col gap-2 max-w-[85%]">
+                        <div class="bg-surface border border-white/5 rounded-2xl rounded-tl-sm px-4 py-3">
+                            <p class="text-xs text-subtext leading-relaxed">
+                                Think of <span class="text-white font-medium">recursion</span> like standing between two mirrors. The image repeats itself infinitely, getting smaller each time, until it reaches a stopping point.
+                            </p>
+                            <p class="text-xs text-subtext leading-relaxed mt-2">
+                                In code, it's a function calling itself until a <span class="text-cyan">base condition</span> is met.
+                            </p>
+                        </div>
+                        
+                        <!-- Quick Reply Chips -->
+                        <div class="flex flex-wrap gap-2 mt-1">
+                            <button class="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-[10px] text-subtext transition-colors">
+                                Python example
+                            </button>
+                            <button class="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-[10px] text-subtext transition-colors flex items-center gap-1">
+                                <span class="iconify" data-icon="lucide:play-circle" data-width="10"></span>
+                                Quiz me
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 bg-bg border-t border-white/5">
+                <div class="relative">
+                    <input type="text" placeholder="Ask anything..." class="w-full bg-surface border border-white/10 text-white text-xs rounded-full py-3 pl-4 pr-10 focus:outline-none focus:border-primary/50 placeholder:text-subtext/50">
+                    <button class="absolute right-1.5 top-1.5 w-7 h-7 bg-primary rounded-full flex items-center justify-center hover:bg-violet-400 transition-colors">
+                        <span class="iconify text-white" data-icon="lucide:arrow-up" data-width="14"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

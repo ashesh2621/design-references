@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DitherOS - Algorithmic Interfaces</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #050505;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: #d4d4d4;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hardware accelerated canvas background */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.55; /* Soften the background to ensure text readability */
+        }
+
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+
+        /* GSAP Utility classes */
+        .word-wrapper {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            margin-right: 0.25em;
+        }
+        .word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+    </style>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body class="selection:bg-neutral-800 selection:text-white text-sm">
+
+    <!-- WebGL Background -->
+    <div id="webgl-container"></div>
+
+    <!-- Main Container Layout (Container Lines Directive) -->
+    <div class="relative max-w-[1200px] mx-auto min-h-screen border-x border-neutral-800/40 flex flex-col z-10">
+
+        <!-- Mini Corner Squares -->
+        <div class="absolute -left-[3px] top-0 w-[5px] h-[5px] border border-neutral-700 bg-neutral-950"></div>
+        <div class="absolute -right-[3px] top-0 w-[5px] h-[5px] border border-neutral-700 bg-neutral-950"></div>
+        <div class="absolute -left-[3px] top-1/2 w-[5px] h-[5px] border border-neutral-700 bg-neutral-950"></div>
+        <div class="absolute -right-[3px] top-1/2 w-[5px] h-[5px] border border-neutral-700 bg-neutral-950"></div>
+        <div class="absolute -left-[3px] bottom-0 w-[5px] h-[5px] border border-neutral-700 bg-neutral-950"></div>
+        <div class="absolute -right-[3px] bottom-0 w-[5px] h-[5px] border border-neutral-700 bg-neutral-950"></div>
+
+        <!-- Navigation -->
+        <header class="sticky top-0 z-50 backdrop-blur-md bg-neutral-950/60 border-b border-neutral-800/40">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="font-medium text-white flex items-center gap-2">
+                    <iconify-icon icon="solar:box-linear" width="18" stroke-width="1.5"></iconify-icon>
+                    DitherOS
+                </div>
+                <nav class="hidden md:flex items-center gap-8 text-neutral-400 font-medium text-xs">
+                    <a href="#" class="hover:text-white transition-colors duration-200">Framework</a>
+                    <a href="#" class="hover:text-white transition-colors duration-200">Shaders</a>
+                    <a href="#" class="hover:text-white transition-colors duration-200">Documentation</a>
+                </nav>
+                <div>
+                    <button class="px-4 py-1.5 rounded-full bg-white text-neutral-950 font-medium text-xs hover:bg-neutral-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                        Deploy Engine
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex flex-col justify-center px-6 py-32 md:py-48 relative">
+            <div class="max-w-3xl mx-auto flex flex-col items-center text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900/40 text-xs font-medium text-neutral-300 mb-8 backdrop-blur-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Rendering Pipeline v2.4
+                </div>
+
+                <!-- Masked Reveal Text Container -->
+                <h1 class="split-text text-5xl md:text-7xl font-medium tracking-tight text-white leading-[1.1] mb-6">
+                    Digital noise. Analog soul.
+                </h1>
+
+                <p class="split-text-fast text-neutral-400 text-base md:text-lg max-w-xl mb-10 leading-relaxed font-normal">
+                    Leverage real-time post-processing shaders to create breathtaking, interactive surfaces that react organically to user intent.
+                </p>
+
+                <div class="flex items-center gap-4 opacity-0" id="hero-actions">
+                    <button class="px-6 py-2.5 rounded-full bg-white text-neutral-950 font-medium text-sm hover:bg-neutral-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+                        Get Started
+                    </button>
+                    <button class="px-6 py-2.5 rounded-full border border-neutral-700 bg-neutral-900/50 text-white font-medium text-sm hover:bg-neutral-800 transition-colors flex items-center gap-2 backdrop-blur-sm">
+                        <iconify-icon icon="solar:code-linear" width="16"></iconify-icon> View Source
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Features Grid (Border Gradients Directive) -->
+        <section class="px-6 py-24 border-t border-neutral-800/40 bg-neutral-950/20 backdrop-blur-sm">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-16">
+                    <h2 class="split-text text-3xl md:text-4xl font-medium tracking-tight text-white mb-4">
+                        Engineered for modern performance.
+                    </h2>
+                    <p class="text-neutral-400 text-sm max-w-lg">
+                        Built on top of WebGL, executing complex procedural noise and matrix dithering natively on the GPU without main-thread blocking.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Feature Card 1 -->
+                    <div class="rounded-2xl bg-gradient-to-b from-neutral-700/50 to-neutral-900/10 p-[1px] group">
+                        <div class="rounded-[15px] bg-neutral-950 h-full w-full p-8 flex flex-col relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-10 h-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white mb-6">
+                                <iconify-icon icon="solar:cpu-linear" width="20" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-white mb-2 tracking-tight">Shader Processing</h3>
+                            <p class="text-neutral-400 flex-grow text-xs leading-relaxed">
+                                Executing multi-pass fragments natively. Harness procedural fractal brownian motion layered seamlessly over base structures.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature Card 2 with Custom Toggle -->
+                    <div class="rounded-2xl bg-gradient-to-b from-neutral-700/50 to-neutral-900/10 p-[1px] group">
+                        <div class="rounded-[15px] bg-neutral-950 h-full w-full p-8 flex flex-col relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-10 h-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white mb-6">
+                                <iconify-icon icon="solar:cursor-linear" width="20" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-white mb-2 tracking-tight">Kinetic Interaction</h3>
+                            <p class="text-neutral-400 mb-8 text-xs leading-relaxed">
+                                Uniforms update in real-time. The environment reacts instantly to pointer coordinates and device velocity.
+                            </p>
+
+                            <!-- Custom UI Toggle -->
+                            <div class="mt-auto flex items-center justify-between p-3.5 rounded-xl border border-neutral-800/80 bg-neutral-900/40 backdrop-blur-md">
+                                <span class="text-xs font-medium text-neutral-300">Pointer Reaction</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="interaction-toggle" class="sr-only peer" checked>
+                                    <div class="w-9 h-5 bg-neutral-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-white/20 border border-neutral-700"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="rounded-2xl bg-gradient-to-b from-neutral-700/50 to-neutral-900/10 p-[1px] group">
+                        <div class="rounded-[15px] bg-neutral-950 h-full w-full p-8 flex flex-col relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-10 h-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white mb-6">
+                                <iconify-icon icon="solar:layers-linear" width="20" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-white mb-2 tracking-tight">Post-Processing</h3>
+                            <p class="text-neutral-400 flex-grow text-xs leading-relaxed">
+                                Apply chained effects. The integrated 8x8 Bayer matrix downsamples color space to create authentic retro aesthetics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-auto border-t border-neutral-800/40 py-8 px-6 flex flex-col md:flex-row items-center justify-between text-xs text-neutral-500 bg-neutral-950/80 backdrop-blur-md">
+            <div>&copy; 2024 DitherOS Ecosystem.</div>
+            <div class="flex gap-6 mt-4 md:mt-0 font-medium">
+                <a href="#" class="hover:text-neutral-300 transition-colors">X (Twitter)</a>
+                <a href="#" class="hover:text-neutral-300 transition-colors">GitHub</a>
+                <a href="#" class="hover:text-neutral-300 transition-colors">Registry</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Initialization Scripts (GSAP & WebGL) -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+        // --------------------------------------------------------
+        // GSAP Masked Reveal Setup
+        // --------------------------------------------------------
+        gsap.registerPlugin(ScrollTrigger);
+
+        function splitTextIntoWords(selector) {
+            document.querySelectorAll(selector).forEach(el => {
+                const words = el.innerText.trim().split(/\s+/);
+                el.innerHTML = '';
+                words.forEach(word => {
+                    const wrapper = document.createElement('span');
+                    wrapper.className = 'word-wrapper';
+                    const inner = document.createElement('span');
+                    inner.className = 'word-inner';
+                    inner.innerText = word;
+                    wrapper.appendChild(inner);
+                    el.appendChild(wrapper);
+                });
+            });
+        }
+
+        splitTextIntoWords('.split-text');
+        splitTextIntoWords('.split-text-fast');
+
+        // Animate primary headers
+        gsap.utils.toArray('.split-text').forEach(header => {
+            gsap.to(header.querySelectorAll('.word-inner'), {
+                y: "0%",
+                ease: "power4.out",
+                duration: 1.2,
+                stagger: 0.05,
+                scrollTrigger: {
+                    trigger: header,
+                    start: "top 90%",
+                }
+            });
+        });
+
+        // Animate paragraphs faster
+        gsap.utils.toArray('.split-text-fast').forEach(para => {
+            gsap.to(para.querySelectorAll('.word-inner'), {
+                y: "0%",
+                ease: "power3.out",
+                duration: 0.8,
+                stagger: 0.015,
+                delay: 0.2,
+                scrollTrigger: {
+                    trigger: para,
+                    start: "top 95%",
+                }
+            });
+        });
+
+        // Fade in buttons
+        gsap.to('#hero-actions', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 0.8,
+            ease: "power2.out"
+        });
+
+        // --------------------------------------------------------
+        // WebGL / Three.js Dither Implementation
+        // Adapted from React Three Fiber Prompt
+        // --------------------------------------------------------
+
+        const container = document.getElementById('webgl-container');
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        // Parameters
+        const params = {
+            waveSpeed: 0.05,
+            waveFrequency: 3.0,
+            waveAmplitude: 0.3,
+            waveColor: new THREE.Color(0.4, 0.4, 0.4),
+            colorNum: 4.0,
+            pixelSize: 2.0,
+            enableMouseInteraction: 1,
+            mouseRadius: 1.0
+        };
+
+        const mousePos = new THREE.Vector2(0, 0);
+
+        // 1. Wave Generation Pass
+        const waveUniforms = {
+            time: { value: 0 },
+            resolution: { value: new THREE.Vector2(window.innerWidth * window.devicePixelRatio, window.innerHeight * window.devicePixelRatio) },
+            waveSpeed: { value: params.waveSpeed },
+            waveFrequency: { value: params.waveFrequency },
+            waveAmplitude: { value: params.waveAmplitude },
+            waveColor: { value: params.waveColor },
+            mousePos: { value: mousePos },
+            enableMouseInteraction: { value: params.enableMouseInteraction },
+            mouseRadius: { value: params.mouseRadius }
+        };
+
+        const waveVertexShader = `
+            precision highp float;
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = vec4(position, 1.0);
+            }
+        `;
+
+        const waveFragmentShader = `
+            precision highp float;
+            uniform vec2 resolution;
+            uniform float time;
+            uniform float waveSpeed;
+            uniform float waveFrequency;
+            uniform float waveAmplitude;
+            uniform vec3 waveColor;
+            uniform vec2 mousePos;
+            uniform int enableMouseInteraction;
+            uniform float mouseRadius;
+
+            vec4 mod289(vec4 x) { return x - floor(x * (1.0/289.0)) * 289.0; }
+            vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+            vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+            vec2 fade(vec2 t) { return t*t*t*(t*(t*6.0-15.0)+10.0); }
+
+            float cnoise(vec2 P) {
+                vec4 Pi = floor(P.xyxy) + vec4(0.0,0.0,1.0,1.0);
+                vec4 Pf = fract(P.xyxy) - vec4(0.0,0.0,1.0,1.0);
+                Pi = mod289(Pi);
+                vec4 ix = Pi.xzxz;
+                vec4 iy = Pi.yyww;
+                vec4 fx = Pf.xzxz;
+                vec4 fy = Pf.yyww;
+                vec4 i = permute(permute(ix) + iy);
+                vec4 gx = fract(i * (1.0/41.0)) * 2.0 - 1.0;
+                vec4 gy = abs(gx) - 0.5;
+                vec4 tx = floor(gx + 0.5);
+                gx = gx - tx;
+                vec2 g00 = vec2(gx.x, gy.x);
+                vec2 g10 = vec2(gx.y, gy.y);
+                vec2 g01 = vec2(gx.z, gy.z);
+                vec2 g11 = vec2(gx.w, gy.w);
+                vec4 norm = taylorInvSqrt(vec4(dot(g00,g00), dot(g01,g01), dot(g10,g10), dot(g11,g11)));
+                g00 *= norm.x; g01 *= norm.y; g10 *= norm.z; g11 *= norm.w;
+                float n00 = dot(g00, vec2(fx.x, fy.x));
+                float n10 = dot(g10, vec2(fx.y, fy.y));
+                float n01 = dot(g01, vec2(fx.z, fy.z));
+                float n11 = dot(g11, vec2(fx.w, fy.w));
+                vec2 fade_xy = fade(Pf.xy);
+                vec2 n_x = mix(vec2(n00, n01), vec2(n10, n11), fade_xy.x);
+                return 2.3 * mix(n_x.x, n_x.y, fade_xy.y);
+            }
+
+            const int OCTAVES = 4;
+            float fbm(vec2 p) {
+                float value = 0.0;
+                float amp = 1.0;
+                float freq = waveFrequency;
+                for (int i = 0; i < OCTAVES; i++) {
+                    value += amp * abs(cnoise(p));
+                    p *= freq;
+                    amp *= waveAmplitude;
+                }
+                return value;
+            }
+
+            float pattern(vec2 p) {
+                vec2 p2 = p - time * waveSpeed;
+                return fbm(p + fbm(p2));
+            }
+
+            void main() {
+                vec2 uv = gl_FragCoord.xy / resolution.xy;
+                uv -= 0.5;
+                uv.x *= resolution.x / resolution.y;
+                float f = pattern(uv);
+
+                if (enableMouseInteraction == 1) {
+                    vec2 mouseNDC = (mousePos / resolution - 0.5) * vec2(1.0, -1.0);
+                    mouseNDC.x *= resolution.x / resolution.y;
+                    float dist = length(uv - mouseNDC);
+                    float effect = 1.0 - smoothstep(0.0, mouseRadius, dist);
+                    f -= 0.5 * effect;
+                }
+
+                vec3 col = mix(vec3(0.0), waveColor, f);
+                gl_FragColor = vec4(col, 1.0);
+            }
+        `;
+
+        const waveMaterial = new THREE.ShaderMaterial({
+            vertexShader: waveVertexShader,
+            fragmentShader: waveFragmentShader,
+            uniforms: waveUniforms
+        });
+
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), waveMaterial);
+        scene.add(plane);
+
+        // 2. Post-Processing Dither Pass
+        const composer = new EffectComposer(renderer);
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
+
+        const DitherShader = {
+            uniforms: {
+                "tDiffuse": { value: null },
+                "colorNum": { value: params.colorNum },
+                "pixelSize": { value: params.pixelSize },
+                "resolution": { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                precision highp float;
+                uniform sampler2D tDiffuse;
+                uniform float colorNum;
+                uniform float pixelSize;
+                uniform vec2 resolution;
+                varying vec2 vUv;
+
+                const float bayerMatrix8x8[64] = float[64](
+                    0.0/64.0, 48.0/64.0, 12.0/64.0, 60.0/64.0,  3.0/64.0, 51.0/64.0, 15.0/64.0, 63.0/64.0,
+                    32.0/64.0,16.0/64.0, 44.0/64.0, 28.0/64.0, 35.0/64.0,19.0/64.0, 47.0/64.0, 31.0/64.0,
+                    8.0/64.0, 56.0/64.0,  4.0/64.0, 52.0/64.0, 11.0/64.0,59.0/64.0,  7.0/64.0, 55.0/64.0,
+                    40.0/64.0,24.0/64.0, 36.0/64.0, 20.0/64.0, 43.0/64.0,27.0/64.0, 39.0/64.0, 23.0/64.0,
+                    2.0/64.0, 50.0/64.0, 14.0/64.0, 62.0/64.0,  1.0/64.0,49.0/64.0, 13.0/64.0, 61.0/64.0,
+                    34.0/64.0,18.0/64.0, 46.0/64.0, 30.0/64.0, 33.0/64.0,17.0/64.0, 45.0/64.0, 29.0/64.0,
+                    10.0/64.0,58.0/64.0,  6.0/64.0, 54.0/64.0,  9.0/64.0,57.0/64.0,  5.0/64.0, 53.0/64.0,
+                    42.0/64.0,26.0/64.0, 38.0/64.0, 22.0/64.0, 41.0/64.0,25.0/64.0, 37.0/64.0, 21.0/64.0
+                );
+
+                vec3 dither(vec2 uv, vec3 color) {
+                    vec2 scaledCoord = floor(uv * resolution / pixelSize);
+                    int x = int(mod(scaledCoord.x, 8.0));
+                    int y = int(mod(scaledCoord.y, 8.0));
+                    float threshold = bayerMatrix8x8[y * 8 + x] - 0.25;
+                    float step = 1.0 / (colorNum - 1.0);
+                    color += threshold * step;
+                    float bias = 0.2;
+                    color = clamp(color - bias, 0.0, 1.0);
+                    return floor(color * (colorNum - 1.0) + 0.5) / (colorNum - 1.0);
+                }
+
+                void main() {
+                    vec2 normalizedPixelSize = pixelSize / resolution;
+                    vec2 uvPixel = normalizedPixelSize * floor(vUv / normalizedPixelSize);
+                    vec4 color = texture2D(tDiffuse, uvPixel);
+                    color.rgb = dither(vUv, color.rgb);
+                    gl_FragColor = color;
+                }
+            `
+        };
+
+        const ditherPass = new ShaderPass(DitherShader);
+        composer.addPass(ditherPass);
+
+        // Interaction
+        document.addEventListener('mousemove', (e) => {
+            if (waveUniforms.enableMouseInteraction.value === 1) {
+                const dpr = window.devicePixelRatio;
+                mousePos.set(e.clientX * dpr, e.clientY * dpr);
+            }
+        });
+
+        const toggle = document.getElementById('interaction-toggle');
+        if (toggle) {
+            toggle.addEventListener('change', (e) => {
+                waveUniforms.enableMouseInteraction.value = e.target.checked ? 1 : 0;
+            });
+        }
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const dpr = window.devicePixelRatio;
+
+            renderer.setSize(w, h);
+            composer.setSize(w, h);
+
+            waveUniforms.resolution.value.set(w * dpr, h * dpr);
+            ditherPass.uniforms.resolution.value.set(w, h);
+        });
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            waveUniforms.time.value = clock.getElapsedTime();
+            composer.render();
+        }
+
+        animate();
+    </script>
+</body>
+</html>

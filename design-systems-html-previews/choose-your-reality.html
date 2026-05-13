@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Reality</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-[#030303] text-white font-sans antialiased min-h-screen relative selection:bg-purple-500/30 overflow-x-hidden">
+
+    <!-- WebGL Laser Background -->
+    <canvas id="glcanvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full"></canvas>
+
+    <!-- Background Grid Lines -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center w-full max-w-[1400px] mx-auto px-6 opacity-30">
+        <div class="w-full h-full border-x border-neutral-800/50 flex justify-between relative">
+            <div class="w-px h-full bg-neutral-800/50 absolute left-1/4"></div>
+            <div class="w-px h-full bg-neutral-800/50 absolute left-2/4"></div>
+            <div class="w-px h-full bg-neutral-800/50 absolute left-3/4"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center justify-center min-h-screen py-24 px-6">
+
+        <!-- Header -->
+        <header class="text-center max-w-2xl mb-20 animate-header">
+            <h1 class="text-5xl md:text-6xl font-semibold tracking-tight mb-6">Choose Your Reality</h1>
+            <p class="text-neutral-400 text-lg md:text-xl font-normal leading-relaxed">
+                Transparent pricing for next-generation digital experiences. From rapid prototypes to deeply integrated enterprise spatial solutions.
+            </p>
+        </header>
+
+        <!-- Pricing Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl w-full items-center relative animate-cards">
+
+            <!-- Card 1: Prototyping -->
+            <div class="pricing-card rounded-3xl bg-[#080808] border border-neutral-800 p-10 flex flex-col h-[560px] relative overflow-hidden group hover:border-neutral-700 transition-colors duration-500" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.05), 0 10px 30px -10px rgba(0,0,0,0.5);">
+                <div class="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+                <h3 class="text-xl font-medium mb-3">Prototyping</h3>
+                <p class="text-neutral-500 text-sm mb-8 font-normal leading-relaxed h-10">Rapid validation and concept visualization for spatial computing ideas.</p>
+
+                <div class="mb-8 flex items-baseline gap-1">
+                    <span class="text-5xl font-semibold tracking-tight">$5k</span>
+                    <span class="text-neutral-500 text-sm font-normal">/project</span>
+                </div>
+
+                <div class="w-full h-px bg-neutral-800 mb-8"></div>
+
+                <ul class="flex flex-col gap-4 mb-auto">
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        3D Environment Design
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        Basic Interactive Logic
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        WebXR Deployment
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        1 Revision Cycle
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        2 Weeks Delivery
+                    </li>
+                </ul>
+
+                <button class="w-full py-4 px-6 rounded-xl border border-neutral-700 bg-transparent text-sm font-medium tracking-wide uppercase hover:bg-neutral-800 hover:text-white transition-all duration-300 mt-8 text-neutral-300 relative overflow-hidden group/btn">
+                    <span class="relative z-10">Start Building</span>
+                    <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></div>
+                </button>
+            </div>
+
+            <!-- Card 2: Immersive (Electric Border) -->
+            <div id="electric-card-container" class="pricing-card lg:-mt-8 lg:mb-8" style="position: relative; border-radius: 24px; overflow: visible; isolation: isolate; --electric-border-color: #a855f7; --electric-light-color: #d8b4fe;">
+
+                <!-- Canvas Container for Border -->
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 2;">
+                    <canvas id="electric-canvas" style="display: block;"></canvas>
+                </div>
+
+                <!-- Glow Layers -->
+                <div style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;">
+                    <div style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-sizing: border-box; border: 2px solid rgba(168, 85, 247, 0.6); filter: blur(1px);"></div>
+                    <div style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-sizing: border-box; border: 2px solid var(--electric-light-color); filter: blur(4px);"></div>
+                    <div style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-sizing: border-box; z-index: -1; transform: scale(1.05); filter: blur(32px); opacity: 0.25; background: linear-gradient(-30deg, var(--electric-light-color), transparent, var(--electric-border-color));"></div>
+                </div>
+
+                <!-- Most Popular Badge -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-400 text-white text-[10px] font-semibold tracking-widest uppercase px-4 py-1.5 rounded-sm" style="box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+                        Most Popular
+                    </div>
+                </div>
+
+                <!-- Card Content -->
+                <div style="position: relative; border-radius: inherit; z-index: 1;" class="bg-[#0a0a0d] p-10 flex flex-col h-[600px]">
+                    <div class="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-[#1a0b2e]/20 to-transparent pointer-events-none" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.1);"></div>
+
+                    <div class="relative z-10 flex flex-col h-full">
+                        <h3 class="text-xl font-medium mb-3">Immersive</h3>
+                        <p class="text-neutral-400 text-sm mb-8 font-normal leading-relaxed h-10">Full-scale experiential applications built for brand engagement.</p>
+
+                        <div class="mb-8 flex items-baseline gap-1">
+                            <span class="text-5xl font-semibold tracking-tight">$15k</span>
+                            <span class="text-neutral-500 text-sm font-normal">/project</span>
+                        </div>
+
+                        <div class="w-full h-px bg-neutral-800/80 mb-8"></div>
+
+                        <ul class="flex flex-col gap-4 mb-auto">
+                            <li class="flex items-center gap-3 text-sm text-neutral-200">
+                                <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                                Custom 3D Assets & Rigging
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-neutral-200">
+                                <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                                Advanced Physics & Shaders
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-neutral-200">
+                                <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                                Multi-platform XR Support
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-neutral-200">
+                                <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                                Analytics Integration
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-neutral-200">
+                                <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                                Dedicated Art Director
+                            </li>
+                        </ul>
+
+                        <button class="w-full py-4 px-6 rounded-xl bg-white text-black text-sm font-semibold tracking-wide uppercase hover:bg-neutral-200 transition-all duration-300 mt-8 relative" style="box-shadow: 0 0 20px -5px rgba(255,255,255,0.5);">
+                            Start Building
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Enterprise -->
+            <div class="pricing-card rounded-3xl bg-[#080808] border border-neutral-800 p-10 flex flex-col h-[560px] relative overflow-hidden group hover:border-neutral-700 transition-colors duration-500" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.05), 0 10px 30px -10px rgba(0,0,0,0.5);">
+                <div class="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+                <h3 class="text-xl font-medium mb-3">Enterprise</h3>
+                <p class="text-neutral-500 text-sm mb-8 font-normal leading-relaxed h-10">Bespoke digital reality solutions embedded deep into your infrastructure.</p>
+
+                <div class="mb-8 flex items-baseline gap-1">
+                    <span class="text-5xl font-semibold tracking-tight">Custom</span>
+                </div>
+
+                <div class="w-full h-px bg-neutral-800 mb-8"></div>
+
+                <ul class="flex flex-col gap-4 mb-auto">
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        Live Data Integration
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        Multiplayer / Social XR
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        Ongoing Support SLAs
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        Custom Hardware Setup
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-neutral-300">
+                        <iconify-icon icon="solar:check-circle-linear" style="color: #a855f7;" width="20" stroke-width="1.5"></iconify-icon>
+                        Source Code Handover
+                    </li>
+                </ul>
+
+                <button class="w-full py-4 px-6 rounded-xl border border-neutral-700 bg-transparent text-sm font-medium tracking-wide uppercase hover:bg-neutral-800 hover:text-white transition-all duration-300 mt-8 text-neutral-300 relative overflow-hidden group/btn">
+                    <span class="relative z-10">Contact Sales</span>
+                    <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></div>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // --------------------------------------------------------
+        // WebGL Laser Background
+        // --------------------------------------------------------
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+        if (gl) {
+            const vertexShaderSource = `
+                attribute vec2 position;
+                varying vec2 vUv;
+                void main() {
+                    vUv = position * 0.5 + 0.5;
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision mediump float;
+                varying vec2 vUv;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Hash function for noise
+                float hash(vec2 p) {
+                    p = fract(p * vec2(123.34, 456.21));
+                    p += dot(p, p + 45.32);
+                    return fract(p.x * p.y);
+                }
+
+                // Value noise
+                float noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    f = f * f * (3.0 - 2.0 * f);
+                    float res = mix(
+                        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), f.x),
+                        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+                        f.y
+                    );
+                    return res;
+                }
+
+                // Fractal Brownian Motion
+                float fbm(vec2 p) {
+                    float f = 0.0;
+                    float amp = 0.5;
+                    for(int i = 0; i < 4; i++) {
+                        f += amp * noise(p);
+                        p *= 2.0;
+                        amp *= 0.5;
+                    }
+                    return f;
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    uv = uv * 2.0 - 1.0;
+                    uv.x *= u_resolution.x / u_resolution.y;
+
+                    // Brand Color (Purple/Magenta)
+                    vec3 brandColor = vec3(0.66, 0.33, 0.97); // #a855f7 roughly
+
+                    // Central Laser Line
+                    float distToCenter = abs(uv.x);
+
+                    // Core (White hot)
+                    float core = 0.0005 / (distToCenter + 0.001);
+                    core = smoothstep(0.0, 1.0, core);
+
+                    // Glow (Colored)
+                    float glow = 0.02 / (distToCenter + 0.01);
+                    glow = pow(glow, 1.5);
+
+                    // Smoke / Fog
+                    vec2 noiseUv = uv * vec2(2.0, 0.5) + vec2(0.0, -u_time * 0.2);
+                    float n = fbm(noiseUv);
+
+                    // Concentrate smoke near the center line
+                    float smokeMask = smoothstep(0.8, 0.0, distToCenter);
+                    float smoke = n * smokeMask * 0.3;
+
+                    // Combine
+                    vec3 finalColor = vec3(0.0);
+
+                    // Add background ambient dark purple
+                    finalColor += brandColor * 0.02;
+
+                    // Add smoke
+                    finalColor += brandColor * smoke;
+
+                    // Add glow
+                    finalColor += brandColor * glow * 0.8;
+
+                    // Add core
+                    finalColor += vec3(1.0, 0.9, 1.0) * core;
+
+                    // Fade top and bottom
+                    float verticalFade = smoothstep(1.0, 0.2, abs(uv.y));
+                    finalColor *= verticalFade;
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [
+                -1.0, -1.0,
+                 1.0, -1.0,
+                -1.0,  1.0,
+                -1.0,  1.0,
+                 1.0, -1.0,
+                 1.0,  1.0,
+            ];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            function render(time) {
+                time *= 0.001; // convert to seconds
+
+                // Resize
+                const displayWidth  = canvas.clientWidth;
+                const displayHeight = canvas.clientHeight;
+
+                if (canvas.width  !== displayWidth || canvas.height !== displayHeight) {
+                    canvas.width  = displayWidth;
+                    canvas.height = displayHeight;
+                    gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+                }
+
+                gl.useProgram(program);
+
+                gl.enableVertexAttribArray(positionLocation);
+                gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+                gl.uniform2f(resolutionLocation, gl.canvas.width, gl.canvas.height);
+                gl.uniform1f(timeLocation, time);
+
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        // --------------------------------------------------------
+        // Vanilla JS Electric Border Implementation
+        // --------------------------------------------------------
+        (function initElectricBorder() {
+            const container = document.getElementById('electric-card-container');
+            const canvas = document.getElementById('electric-canvas');
+            if (!container || !canvas) return;
+
+            const ctx = canvas.getContext('2d');
+
+            // Config matching React props
+            const color = '#a855f7';
+            const speed = 1;
+            const chaos = 0.12;
+            const borderRadius = 24;
+
+            // Animation state
+            let time = 0;
+            let lastFrameTime = 0;
+            let animationFrameId;
+
+            // Math functions
+            const random = x => (Math.sin(x * 12.9898) * 43758.5453) % 1;
+
+            const noise2D = (x, y) => {
+                const i = Math.floor(x);
+                const j = Math.floor(y);
+                const fx = x - i;
+                const fy = y - j;
+                const a = random(i + j * 57);
+                const b = random(i + 1 + j * 57);
+                const c = random(i + (j + 1) * 57);
+                const d = random(i + 1 + (j + 1) * 57);
+                const ux = fx * fx * (3.0 - 2.0 * fx);
+                const uy = fy * fy * (3.0 - 2.0 * fy);
+                return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+            };
+
+            const octavedNoise = (x, octaves, lacunarity, gain, baseAmplitude, baseFrequency, t, seed, baseFlatness) => {
+                let y = 0;
+                let amplitude = baseAmplitude;
+                let frequency = baseFrequency;
+                for (let i = 0; i < octaves; i++) {
+                    let octaveAmplitude = amplitude;
+                    if (i === 0) octaveAmplitude *= baseFlatness;
+                    y += octaveAmplitude * noise2D(frequency * x + seed * 100, t * frequency * 0.3);
+                    frequency *= lacunarity;
+                    amplitude *= gain;
+                }
+                return y;
+            };
+
+            const getCornerPoint = (centerX, centerY, radius, startAngle, arcLength, progress) => {
+                const angle = startAngle + progress * arcLength;
+                return {
+                    x: centerX + radius * Math.cos(angle),
+                    y: centerY + radius * Math.sin(angle)
+                };
+            };
+
+            const getRoundedRectPoint = (t, left, top, width, height, radius) => {
+                const straightWidth = width - 2 * radius;
+                const straightHeight = height - 2 * radius;
+                const cornerArc = (Math.PI * radius) / 2;
+                const totalPerimeter = 2 * straightWidth + 2 * straightHeight + 4 * cornerArc;
+                const distance = t * totalPerimeter;
+
+                let accumulated = 0;
+
+                // Top edge
+                if (distance <= accumulated + straightWidth) {
+                    const progress = (distance - accumulated) / straightWidth;
+                    return { x: left + radius + progress * straightWidth, y: top };
+                }
+                accumulated += straightWidth;
+
+                // Top-right corner
+                if (distance <= accumulated + cornerArc) {
+                    const progress = (distance - accumulated) / cornerArc;
+                    return getCornerPoint(left + width - radius, top + radius, radius, -Math.PI / 2, Math.PI / 2, progress);
+                }
+                accumulated += cornerArc;
+
+                // Right edge
+                if (distance <= accumulated + straightHeight) {
+                    const progress = (distance - accumulated) / straightHeight;
+                    return { x: left + width, y: top + radius + progress * straightHeight };
+                }
+                accumulated += straightHeight;
+
+                // Bottom-right corner
+                if (distance <= accumulated + cornerArc) {
+                    const progress = (distance - accumulated) / cornerArc;
+                    return getCornerPoint(left + width - radius, top + height - radius, radius, 0, Math.PI / 2, progress);
+                }
+                accumulated += cornerArc;
+
+                // Bottom edge
+                if (distance <= accumulated + straightWidth) {
+                    const progress = (distance - accumulated) / straightWidth;
+                    return { x: left + width - radius - progress * straightWidth, y: top + height };
+                }
+                accumulated += straightWidth;
+
+                // Bottom-left corner
+                if (distance <= accumulated + cornerArc) {
+                    const progress = (distance - accumulated) / cornerArc;
+                    return getCornerPoint(left + radius, top + height - radius, radius, Math.PI / 2, Math.PI / 2, progress);
+                }
+                accumulated += cornerArc;
+
+                // Left edge
+                if (distance <= accumulated + straightHeight) {
+                    const progress = (distance - accumulated) / straightHeight;
+                    return { x: left, y: top + height - radius - progress * straightHeight };
+                }
+                accumulated += straightHeight;
+
+                // Top-left corner
+                const progress = (distance - accumulated) / cornerArc;
+                return getCornerPoint(left + radius, top + radius, radius, Math.PI, Math.PI / 2, progress);
+            };
+
+            // Setup
+            const octaves = 10;
+            const lacunarity = 1.6;
+            const gain = 0.7;
+            const amplitude = chaos;
+            const frequency = 10;
+            const baseFlatness = 0;
+            const displacement = 60;
+            const borderOffset = 60;
+
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+
+            const updateSize = () => {
+                const rect = container.getBoundingClientRect();
+                const width = rect.width + borderOffset * 2;
+                const height = rect.height + borderOffset * 2;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+                ctx.scale(dpr, dpr);
+
+                canvasWidth = width;
+                canvasHeight = height;
+            };
+
+            const draw = (currentTime) => {
+                const deltaTime = (currentTime - lastFrameTime) / 1000;
+                time += deltaTime * speed;
+                lastFrameTime = currentTime;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.scale(dpr, dpr);
+
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.5;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                const scale = displacement;
+                const left = borderOffset;
+                const top = borderOffset;
+                const borderWidth = canvasWidth - 2 * borderOffset;
+                const borderHeight = canvasHeight - 2 * borderOffset;
+                const maxRadius = Math.min(borderWidth, borderHeight) / 2;
+                const radius = Math.min(borderRadius, maxRadius);
+
+                const approximatePerimeter = 2 * (borderWidth + borderHeight) + 2 * Math.PI * radius;
+                const sampleCount = Math.floor(approximatePerimeter / 2);
+
+                ctx.beginPath();
+
+                for (let i = 0; i <= sampleCount; i++) {
+                    const progress = i / sampleCount;
+                    const point = getRoundedRectPoint(progress, left, top, borderWidth, borderHeight, radius);
+
+                    const xNoise = octavedNoise(progress * 8, octaves, lacunarity, gain, amplitude, frequency, time, 0, baseFlatness);
+                    const yNoise = octavedNoise(progress * 8, octaves, lacunarity, gain, amplitude, frequency, time, 1, baseFlatness);
+
+                    const displacedX = point.x + xNoise * scale;
+                    const displacedY = point.y + yNoise * scale;
+
+                    if (i === 0) {
+                        ctx.moveTo(displacedX, displacedY);
+                    } else {
+                        ctx.lineTo(displacedX, displacedY);
+                    }
+                }
+
+                ctx.closePath();
+                ctx.stroke();
+
+                animationFrameId = requestAnimationFrame(draw);
+            };
+
+            // Init
+            updateSize();
+            const resizeObserver = new ResizeObserver(() => updateSize());
+            resizeObserver.observe(container);
+
+            lastFrameTime = performance.now();
+            animationFrameId = requestAnimationFrame(draw);
+        })();
+
+        // --------------------------------------------------------
+        // GSAP Animations
+        // --------------------------------------------------------
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.from(".animate-header h1, .animate-header p", {
+                y: 30,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            gsap.from(".pricing-card", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.15,
+                ease: "power3.out",
+                delay: 0.6
+            });
+        });
+    </script>
+</body>
+</html>

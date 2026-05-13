@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMA | 3D Masterclasses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        /* Masked reveal utilities */
+        .clip-mask {
+            overflow: hidden;
+            display: inline-flex;
+            vertical-align: bottom;
+        }
+        .clip-inner {
+            display: inline-block;
+            transform: translateY(120%);
+            will-change: transform;
+        }
+
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0C15;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body class="bg-[#0B0C15] text-white font-['Inter',sans-serif] min-h-screen relative antialiased selection:bg-[#4A90E2]/30 selection:text-white overflow-x-hidden">
+
+    <!-- WebGL Background -->
+    <div id="webgl-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-0 transition-opacity duration-1000"></div>
+
+    <!-- UI Overlay container -->
+    <div class="relative z-10 w-full flex flex-col min-h-screen" style="background: radial-gradient(circle at 60% 50%, rgba(20, 25, 50, 0.4) 0%, rgba(11, 12, 21, 0.9) 100%);">
+
+        <!-- Header -->
+        <header class="flex justify-between items-center px-6 md:px-12 py-8 max-w-[1600px] mx-auto w-full opacity-0" id="nav-header">
+            <div class="flex items-center gap-3 font-semibold tracking-[0.2em] text-xs">
+                L
+                <div class="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center">
+                    <div class="w-2 h-2 rounded-full bg-[#4A90E2] animate-pulse"></div>
+                </div>
+                M A
+            </div>
+
+            <nav class="hidden md:flex gap-16 text-xs tracking-[0.15em] text-white/50 font-medium">
+                <a href="#" class="hover:text-white transition-colors duration-300">WORKSHOPS</a>
+                <a href="#" class="hover:text-white transition-colors duration-300">TUTORIALS</a>
+                <a href="#" class="hover:text-white transition-colors duration-300">PRICING</a>
+            </nav>
+
+            <button class="text-white/70 hover:text-white transition-colors">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="24" stroke-width="1.5"></iconify-icon>
+            </button>
+        </header>
+
+        <!-- Subtle Grid Lines -->
+        <div class="absolute inset-0 pointer-events-none z-0 flex justify-center opacity-20">
+            <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-white/20 to-transparent mx-[20%] hidden lg:block"></div>
+            <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-white/20 to-transparent mx-[20%] hidden lg:block"></div>
+            <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent absolute top-1/2 -translate-y-1/2"></div>
+        </div>
+
+        <!-- Main Hero Content -->
+        <main class="flex-grow flex items-center relative px-6 md:px-12 max-w-[1600px] mx-auto w-full pb-20 pt-10">
+
+            <!-- Left Controls -->
+            <div class="hidden lg:flex flex-col gap-6 absolute left-12 top-1/2 -translate-y-1/2 z-20">
+                <button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all backdrop-blur-sm bg-white/5">
+                    <iconify-icon icon="solar:alt-arrow-left-linear" width="18" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-6 absolute left-32 top-1/2 -translate-y-1/2 z-20">
+                <span class="text-3xl font-medium tracking-tight text-white/90">02</span>
+                <div class="flex gap-3">
+                    <div class="w-6 h-[2px] bg-white/20 rounded-full"></div>
+                    <div class="w-6 h-[2px] bg-[#F5A623] rounded-full"></div>
+                    <div class="w-6 h-[2px] bg-[#4A90E2] rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Social Links Right -->
+            <div class="hidden lg:flex flex-col gap-8 absolute right-12 top-1/2 -translate-y-1/2 text-white/40 z-20">
+                <a href="#" class="hover:text-[#4A90E2] transition-colors"><iconify-icon icon="solar:twitter-linear" width="20" stroke-width="1.5"></iconify-icon></a>
+                <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:play-stream-linear" width="20" stroke-width="1.5"></iconify-icon></a>
+                <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:letter-f-linear" width="20" stroke-width="1.5"></iconify-icon></a>
+            </div>
+
+            <!-- Center Typography area -->
+            <div class="relative z-10 w-full flex justify-end lg:pr-[15%]">
+                <div class="max-w-2xl w-full">
+                    <h2 class="text-xs tracking-[0.25em] text-white/60 mb-6 uppercase reveal-element font-medium">Evolution of Form</h2>
+
+                    <!-- Masked Title Reveal -->
+                    <h1 class="text-6xl md:text-8xl lg:text-9xl font-semibold tracking-tighter leading-[0.9] mb-10 uppercase text-shadow-sm masked-text-stagger">
+                        Elevate
+                    </h1>
+
+                    <div class="flex gap-5 mb-8 reveal-element">
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center backdrop-blur-md bg-white/5 text-white/80">
+                            <iconify-icon icon="solar:lightbulb-bolt-linear" width="22" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center backdrop-blur-md bg-white/5 text-white/80">
+                            <iconify-icon icon="solar:monitor-linear" width="22" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center backdrop-blur-md bg-white/5 text-white/80">
+                            <iconify-icon icon="solar:gamepad-linear" width="22" stroke-width="1.5"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <p class="text-base md:text-lg text-white/50 max-w-md leading-relaxed reveal-element">
+                        Master procedural generation, advanced physics simulations, and high-fidelity rendering pipelines.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Control -->
+            <div class="hidden lg:flex absolute right-[25%] top-1/2 -translate-y-1/2 z-20">
+                <button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all backdrop-blur-sm bg-white/5">
+                    <iconify-icon icon="solar:alt-arrow-right-linear" width="18" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer / Tags -->
+        <footer class="mt-auto px-6 md:px-12 py-10 max-w-[1600px] mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-8 z-20 reveal-element">
+
+            <!-- Gradient Border Button -->
+            <div class="rounded-full bg-gradient-to-r from-white/30 via-white/5 to-white/30 p-[1px] cursor-pointer group">
+                <div class="bg-[#0B0C15]/90 backdrop-blur-xl rounded-full px-8 py-3.5 flex items-center gap-3 transition-colors group-hover:bg-[#0B0C15]/70">
+                    <iconify-icon icon="solar:play-circle-linear" width="20" class="text-[#F5A623]" stroke-width="1.5"></iconify-icon>
+                    <span class="text-xs font-semibold tracking-[0.15em] text-white/90">FULL TRAILER</span>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+                <div class="rounded-full border border-white/5 px-6 py-2.5 flex items-center gap-2 backdrop-blur-md bg-white/[0.02]">
+                    <div class="w-1.5 h-1.5 rounded-full bg-[#F5A623]"></div>
+                    <span class="text-[11px] font-medium tracking-[0.1em] text-white/60">SIMULATION</span>
+                </div>
+                <div class="rounded-full border border-white/5 px-6 py-2.5 flex items-center gap-2 backdrop-blur-md bg-white/[0.02]">
+                    <div class="w-1.5 h-1.5 rounded-full bg-[#4A90E2]"></div>
+                    <span class="text-[11px] font-medium tracking-[0.1em] text-white/60">MOTION DESIGN</span>
+                </div>
+                <div class="rounded-full border border-white/5 px-6 py-2.5 flex items-center gap-2 backdrop-blur-md bg-white/[0.02]">
+                    <div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div>
+                    <span class="text-[11px] font-medium tracking-[0.1em] text-white/60">3D MODELING</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scroll Section to demonstrate ScrollTrigger -->
+    <section class="relative z-10 min-h-[70vh] w-full bg-[#0B0C15] flex flex-col items-center justify-center px-6 py-24 border-t border-white/5">
+        <div class="max-w-4xl text-center">
+            <h3 class="text-xs tracking-[0.2em] text-[#4A90E2] mb-6 uppercase font-medium scroll-reveal-fade">Next Level Fidelity</h3>
+            <h2 class="text-4xl md:text-6xl font-medium tracking-tight mb-8 scroll-masked-text">
+                Push the boundaries of real-time rendering.
+            </h2>
+            <p class="text-lg text-white/50 max-w-2xl mx-auto scroll-reveal-fade leading-relaxed">
+                Join our comprehensive workshops and learn the exact techniques industry professionals use to create stunning, physics-based animations directly in the browser.
+            </p>
+        </div>
+    </section>
+
+    <script type="module">
+        import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+        // --- GSAP Setup & Masked Reveals ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Helper: Wrap words in mask spans
+        function wrapWords(selector) {
+            document.querySelectorAll(selector).forEach(el => {
+                const words = el.innerText.split(' ');
+                el.innerHTML = '';
+                words.forEach(word => {
+                    const mask = document.createElement('span');
+                    mask.className = 'clip-mask mr-[0.2em]'; // slight margin between words
+                    const inner = document.createElement('span');
+                    inner.className = 'clip-inner';
+                    inner.innerText = word;
+                    mask.appendChild(inner);
+                    el.appendChild(mask);
+                });
+            });
+        }
+
+        wrapWords('.masked-text-stagger');
+        wrapWords('.scroll-masked-text');
+
+        // Initial Load Timeline
+        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+        tl.to('#nav-header', { opacity: 1, duration: 1, y: 0, clearProps: 'all' })
+          .to('.masked-text-stagger .clip-inner', {
+              y: '0%',
+              duration: 1.2,
+              stagger: 0.15
+          }, "-=0.5")
+          .fromTo('.reveal-element',
+              { opacity: 0, y: 20 },
+              { opacity: 1, y: 0, duration: 1, stagger: 0.1 },
+          "-=0.8")
+          .to('#webgl-canvas', { opacity: 1, duration: 2 }, "-=1.5");
+
+
+        // ScrollTrigger Animations
+        gsap.to('.scroll-masked-text .clip-inner', {
+            scrollTrigger: {
+                trigger: '.scroll-masked-text',
+                start: "top 80%",
+            },
+            y: '0%',
+            duration: 1.2,
+            stagger: 0.1,
+            ease: 'power4.out'
+        });
+
+        gsap.fromTo('.scroll-reveal-fade',
+            { opacity: 0, y: 30 },
+            {
+                scrollTrigger: {
+                    trigger: '.scroll-masked-text',
+                    start: "top 70%",
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: 'power3.out'
+            }
+        );
+
+        // --- Three.js Setup ---
+        const container = document.getElementById('webgl-canvas');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        // Position camera slightly to the right to frame the composition
+        camera.position.set(-3, 0, 22);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight1 = new THREE.DirectionalLight(0x88bbff, 3);
+        dirLight1.position.set(10, 10, 10);
+        scene.add(dirLight1);
+
+        const dirLight2 = new THREE.DirectionalLight(0xffaa88, 1);
+        dirLight2.position.set(-10, -5, -5);
+        scene.add(dirLight2);
+
+        const pointLight = new THREE.PointLight(0x4A90E2, 50, 20);
+        pointLight.position.set(0, 0, 5);
+        scene.add(pointLight);
+
+        // Materials formulation to mimic reference
+        const matNavy = new THREE.MeshPhysicalMaterial({
+            color: 0x141830, roughness: 0.4, metalness: 0.1, clearcoat: 0.2
+        });
+        const matMetallic = new THREE.MeshPhysicalMaterial({
+            color: 0x2A6B9C, roughness: 0.15, metalness: 0.8, clearcoat: 1.0
+        });
+        const matDarkGloss = new THREE.MeshPhysicalMaterial({
+            color: 0x080A12, roughness: 0.1, metalness: 0.5, clearcoat: 0.5
+        });
+        // Simulating the gold particle interior by using a solid textured gold exterior
+        const matGold = new THREE.MeshPhysicalMaterial({
+            color: 0xD4AF37, roughness: 0.3, metalness: 1.0
+        });
+
+        const materials = [matNavy, matNavy, matMetallic, matDarkGloss, matGold];
+
+        // Cluster Generation
+        const clusterGroup = new THREE.Group();
+        // Shift cluster left to balance text on right
+        clusterGroup.position.x = -4;
+        scene.add(clusterGroup);
+
+        const numSpheres = 65;
+        const mainRadius = 5.5;
+        const tubeRadius = 2.5;
+
+        for (let i = 0; i < numSpheres; i++) {
+            // Torus distribution math
+            const u = Math.random() * Math.PI * 2;
+            const v = Math.random() * Math.PI * 2;
+
+            // Add volume/scatter
+            const scatterX = (Math.random() - 0.5) * 2.5;
+            const scatterY = (Math.random() - 0.5) * 2.5;
+            const scatterZ = (Math.random() - 0.5) * 2.5;
+
+            const x = (mainRadius + tubeRadius * Math.cos(v)) * Math.cos(u) + scatterX;
+            const y = (mainRadius + tubeRadius * Math.cos(v)) * Math.sin(u) + scatterY;
+            const z = tubeRadius * Math.sin(v) + scatterZ;
+
+            // Varied sizing
+            let size = Math.random() * 1.5 + 0.8;
+            // Occasional large spheres
+            if(Math.random() > 0.85) size *= 1.8;
+
+            const geometry = new THREE.SphereGeometry(size, 32, 32);
+
+            // Bias towards navy color
+            let matIndex = Math.floor(Math.random() * materials.length);
+            if(Math.random() > 0.4) matIndex = 0; // Force Navy often
+
+            const mesh = new THREE.Mesh(geometry, materials[matIndex]);
+            mesh.position.set(x, y, z);
+
+            // Random initial rotation for visual variance if geometry wasn't uniform
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+
+            clusterGroup.add(mesh);
+        }
+
+        // Mouse Parallax Effect
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX);
+            mouseY = (event.clientY - windowHalfY);
+        });
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            // Rotate entire cluster slowly
+            clusterGroup.rotation.y = time * 0.05;
+            clusterGroup.rotation.x = Math.sin(time * 0.05) * 0.2;
+            clusterGroup.rotation.z = Math.cos(time * 0.05) * 0.1;
+
+            // Gentle individual sphere pulsing/floating
+            clusterGroup.children.forEach((child, i) => {
+                child.position.y += Math.sin(time * 1.5 + i) * 0.003;
+            });
+
+            // Smooth mouse parallax
+            targetX = mouseX * 0.001;
+            targetY = mouseY * 0.001;
+
+            clusterGroup.position.x += ((-targetX - 4) - clusterGroup.position.x) * 0.05;
+            clusterGroup.position.y += (-targetY - clusterGroup.position.y) * 0.05;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive handling
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+<html lang="en"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estimation Module - 16M Parameters</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+body {
+font-family: 'Inter', sans-serif;
+-webkit-font-smoothing: antialiased;
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 6px;
+height: 6px;
+}
+::-webkit-scrollbar-track {
+background: transparent;
+}
+::-webkit-scrollbar-thumb {
+background: #e2e8f0;
+border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #cbd5e1;
+}
+/* Hide number input arrows */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+</style></head>
+<body class="bg-gray-50 text-gray-800 h-screen flex overflow-hidden text-sm selection:bg-indigo-100 selection:text-indigo-700">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col hidden md:flex shrink-0 z-20">
+        <div class="h-16 flex items-center px-6 border-b border-gray-100">
+            <div class="flex items-center gap-2 font-semibold tracking-tight text-gray-900">
+                <div class="w-6 h-6 bg-gray-900 rounded flex items-center justify-center text-white text-xs">F</div>
+                <span>FinStack</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                Dashboard
+            </a>
+            <a href="#" onclick="showPage('list')" class="flex items-center gap-3 px-3 py-2 bg-gray-100 text-gray-900 font-medium rounded-md transition-colors">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                Estimations
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                <i data-lucide="receipt" class="w-4 h-4"></i>
+                Invoices
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                Clients
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-100">
+            <div class="flex items-center gap-3 px-3">
+                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-semibold">JD</div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-medium text-gray-900">John Doe</span>
+                    <span class="text-[10px] text-gray-400">Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0 bg-gray-50 h-full relative">
+        
+        <!-- Topbar -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 shrink-0 z-10">
+            <div class="flex items-center gap-4 lg:hidden">
+                <button class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <span class="font-semibold text-gray-900">Estimations</span>
+            </div>
+            
+            <div class="flex-1 max-w-lg hidden lg:block">
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                    <input type="text" placeholder="Search estimations..." class="w-full pl-10 pr-4 py-1.5 bg-gray-50 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-gray-400">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 ml-auto">
+                <button class="relative text-gray-400 hover:text-gray-600 transition-colors">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div id="content-area" class="flex-1 overflow-y-auto relative">
+            
+            <!-- PAGE 1: ESTIMATION LIST -->
+            <div id="page-list" class="p-6 max-w-7xl mx-auto w-full">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-xl font-medium tracking-tight text-gray-900">Estimations</h1>
+                        <p class="text-gray-500 mt-1">Manage and track all your client estimates.</p>
+                    </div>
+                    <button onclick="showPage('create')" class="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-md transition-all shadow-sm active:scale-95 text-xs font-medium">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Create Estimation
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex items-center gap-3 mb-6 overflow-x-auto pb-2">
+                    <div class="flex bg-white border border-gray-200 rounded-md shadow-sm p-1">
+                        <button class="px-3 py-1 rounded text-xs font-medium bg-gray-100 text-gray-900">All</button>
+                        <button class="px-3 py-1 rounded text-xs font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Draft</button>
+                        <button class="px-3 py-1 rounded text-xs font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Sent</button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Estimate Name</th>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100" id="list-tbody">
+                            <tr class="group hover:bg-gray-50 transition-colors cursor-pointer" onclick="showPage('create')">
+                                <td class="px-6 py-4 font-mono text-xs text-gray-500">EST-2024-001</td>
+                                <td class="px-6 py-4 font-medium text-gray-900">Website Redesign 2024</td>
+                                <td class="px-6 py-4">Acme Corp</td>
+                                <td class="px-6 py-4 text-gray-500">Oct 24, 2023</td>
+                                <td class="px-6 py-4 text-gray-900">$4,250.00</td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700 border border-green-200">Accepted</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-gray-400 hover:text-gray-600 p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAGE 2: CREATE / EDIT -->
+            <div id="page-create" class="hidden h-full flex flex-col lg:flex-row overflow-hidden">
+                <!-- Left: Form -->
+                <div class="flex-1 overflow-y-auto p-6 lg:p-10 border-r border-gray-200 bg-white">
+                    <div class="mb-8 flex items-center gap-2 text-gray-500 text-xs">
+                        <button onclick="showPage('list')" class="hover:text-gray-900">Estimations</button>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <span class="text-gray-900 font-medium">New Estimate</span>
+                    </div>
+
+                    <!-- Header Inputs -->
+                    <div class="grid grid-cols-12 gap-6 mb-10">
+                        <!-- Estimation Name -->
+                        <div class="col-span-12 sm:col-span-8">
+                             <label class="block text-xs font-medium text-gray-700 mb-1.5">Estimation Name</label>
+                             <input type="text" id="estimation-name-input" class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 placeholder:text-gray-400 transition-shadow" placeholder="e.g. Q4 Marketing Campaign">
+                        </div>
+
+                        <!-- Estimation ID -->
+                        <div class="col-span-12 sm:col-span-4">
+                             <label class="block text-xs font-medium text-gray-700 mb-1.5">Estimation ID</label>
+                             <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs select-none">#</span>
+                                <input type="text" id="estimation-id-input" value="EST-2024-002" class="w-full pl-7 pr-3 py-2 border border-gray-200 rounded-md text-sm font-mono text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-shadow" placeholder="EST-001">
+                             </div>
+                        </div>
+
+                        <!-- Client -->
+                        <div class="col-span-12">
+                             <label class="block text-xs font-medium text-gray-700 mb-1.5">Client</label>
+                             <div class="relative">
+                                <i data-lucide="building-2" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                                <input type="text" value="Acme Corp" class="w-full pl-10 pr-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors" placeholder="Search client...">
+                             </div>
+                        </div>
+
+                        <!-- Dates -->
+                        <div class="col-span-6">
+                            <label class="block text-xs font-medium text-gray-700 mb-1.5">Estimate Date</label>
+                            <input type="date" class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 text-gray-600">
+                        </div>
+                        <div class="col-span-6">
+                            <label class="block text-xs font-medium text-gray-700 mb-1.5">Expiry Date</label>
+                            <input type="date" class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 text-gray-600">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-medium tracking-tight text-gray-900">Estimation Parameters</h2>
+                        <div class="relative group">
+                            <button class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium text-xs bg-indigo-50 px-3 py-1.5 rounded-md transition-colors border border-indigo-100">
+                                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Item
+                            </button>
+                            <!-- Dropdown 16 Items -->
+                            <div class="absolute right-0 top-full mt-1 w-64 bg-white border border-gray-200 shadow-xl rounded-md overflow-hidden hidden group-hover:block z-50 max-h-96 overflow-y-auto">
+                                <div class="grid grid-cols-1 divide-y divide-gray-100">
+                                    <button onclick="addLineItem('manpower')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="users" class="w-4 h-4 text-indigo-500"></i> Manpower
+                                    </button>
+                                    <button onclick="addLineItem('materials')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="package" class="w-4 h-4 text-blue-500"></i> Materials
+                                    </button>
+                                    <button onclick="addLineItem('machinery')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="settings-2" class="w-4 h-4 text-gray-500"></i> Machinery
+                                    </button>
+                                    <button onclick="addLineItem('money')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="banknote" class="w-4 h-4 text-green-500"></i> Money
+                                    </button>
+                                    <button onclick="addLineItem('method')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="git-merge" class="w-4 h-4 text-purple-500"></i> Method
+                                    </button>
+                                    <button onclick="addLineItem('management')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="briefcase" class="w-4 h-4 text-gray-600"></i> Management
+                                    </button>
+                                    <button onclick="addLineItem('minutes')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i> Minutes
+                                    </button>
+                                    <button onclick="addLineItem('mileage')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i> Mileage
+                                    </button>
+                                    <button onclick="addLineItem('measurement')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="gauge" class="w-4 h-4 text-cyan-500"></i> Measurement
+                                    </button>
+                                    <button onclick="addLineItem('morale')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="smile" class="w-4 h-4 text-pink-500"></i> Morale
+                                    </button>
+                                    <button onclick="addLineItem('marketing')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i> Marketing
+                                    </button>
+                                    <button onclick="addLineItem('milieu')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="leaf" class="w-4 h-4 text-emerald-500"></i> Milieu
+                                    </button>
+                                    <button onclick="addLineItem('maintenance')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="wrench" class="w-4 h-4 text-gray-500"></i> Maintenance
+                                    </button>
+                                    <button onclick="addLineItem('mission')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="target" class="w-4 h-4 text-red-600"></i> Mission
+                                    </button>
+                                    <button onclick="addLineItem('mitigation')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i> Mitigation
+                                    </button>
+                                    <button onclick="addLineItem('middlemen')" class="text-left px-4 py-2.5 text-xs hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                        <i data-lucide="user-plus" class="w-4 h-4 text-indigo-400"></i> Middlemen
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Line Items Container -->
+                    <div id="line-items-container" class="space-y-4 mb-10">
+                        <!-- Items injected via JS -->
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-10">
+                        <label class="block text-xs font-medium text-gray-700 mb-1.5">Notes &amp; Terms</label>
+                        <textarea class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 min-h-[100px] placeholder:text-gray-400" placeholder="Add terms, bank details, or project scope notes..."></textarea>
+                    </div>
+                    
+                    <div class="h-20"></div> <!-- Spacer for mobile -->
+                </div>
+
+                <!-- Right: Summary Panel -->
+                <div class="w-full lg:w-96 bg-gray-50 lg:border-l border-t lg:border-t-0 border-gray-200 p-6 flex flex-col justify-between shrink-0">
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-900 mb-6">Summary</h3>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal</span>
+                                <span class="font-medium text-gray-900" id="summary-subtotal">$0.00</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-gray-600">
+                                <div class="flex items-center gap-2">
+                                    <span>Tax</span>
+                                    <input type="number" id="tax-rate" value="5" oninput="calculateTotals()" class="w-12 text-right p-0.5 bg-transparent border-b border-gray-300 focus:border-indigo-500 text-xs focus:outline-none">
+                                    <span>%</span>
+                                </div>
+                                <span class="font-medium text-gray-900" id="summary-tax">$0.00</span>
+                            </div>
+
+                            <div class="flex items-center justify-between text-gray-600">
+                                <div class="flex items-center gap-2">
+                                    <span>Discount</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="text-gray-400 text-xs">-</span>
+                                    <input type="number" id="discount-val" value="0" oninput="calculateTotals()" class="w-16 text-right p-0.5 bg-transparent border-b border-gray-300 focus:border-indigo-500 text-xs focus:outline-none" placeholder="0">
+                                </div>
+                            </div>
+                            
+                            <div class="border-t border-gray-200 my-4 pt-4 flex justify-between items-end">
+                                <span class="font-semibold text-gray-900">Total</span>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-semibold tracking-tight text-gray-900" id="summary-total">$0.00</span>
+                                    <span class="text-[10px] text-gray-500 uppercase">USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions Footer -->
+                    <div class="mt-8 space-y-3">
+                        <button onclick="showPage('preview')" class="w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-md text-sm font-medium shadow-sm transition-all active:scale-[0.98]">
+                            Preview &amp; Send
+                        </button>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button class="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 py-2 rounded-md text-xs font-medium transition-colors">
+                                Save Draft
+                            </button>
+                             <button class="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 py-2 rounded-md text-xs font-medium transition-colors">
+                                Convert to Invoice
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: PREVIEW -->
+            <div id="page-preview" class="hidden p-6 lg:p-12 min-h-full flex flex-col items-center justify-center bg-gray-100">
+                <div class="w-full max-w-3xl mb-4 flex justify-between items-center">
+                    <button onclick="showPage('create')" class="flex items-center gap-2 text-gray-500 hover:text-gray-900 text-xs font-medium transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Edit
+                    </button>
+                    <div class="flex gap-2">
+                        <button class="flex items-center gap-2 bg-white border border-gray-200 text-gray-700 px-3 py-1.5 rounded-md text-xs font-medium shadow-sm hover:bg-gray-50">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> PDF
+                        </button>
+                        <button class="flex items-center gap-2 bg-indigo-600 text-white px-3 py-1.5 rounded-md text-xs font-medium shadow-sm hover:bg-indigo-700">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Send to Client
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-3xl bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200">
+                    <div class="p-8 sm:p-12">
+                        <!-- Preview Header -->
+                        <div class="flex justify-between items-start mb-10">
+                            <div>
+                                <div class="flex items-center gap-2 font-semibold tracking-tight text-gray-900 text-lg mb-4">
+                                    <div class="w-6 h-6 bg-gray-900 rounded flex items-center justify-center text-white text-xs">F</div>
+                                    <span>FinStack</span>
+                                </div>
+                                <div class="text-xs text-gray-500 space-y-1">
+                                    <p>123 Business Rd</p>
+                                    <p>Tech City, TC 90210</p>
+                                    <p>billing@finstack.com</p>
+                                </div>
+                            </div>
+                            <div class="text-right max-w-xs">
+                                <h1 id="preview-title" class="text-2xl font-light text-gray-900 tracking-tight break-words">ESTIMATE</h1>
+                                <p id="preview-id" class="text-gray-500 text-sm mt-1 font-mono">#EST-NEW</p>
+                                <div class="mt-4 text-xs text-gray-500 space-y-1">
+                                    <p>Date: <span class="text-gray-900 font-medium">Oct 29, 2023</span></p>
+                                    <p>Expires: <span class="text-gray-900 font-medium">Nov 29, 2023</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Client Info -->
+                        <div class="mb-10 border-t border-gray-100 pt-6">
+                            <p class="text-xs text-gray-400 uppercase font-medium mb-2">Bill To</p>
+                            <h3 class="text-gray-900 font-medium">Acme Corporation</h3>
+                        </div>
+
+                        <!-- Table Preview -->
+                        <div class="mb-8">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="py-2 text-xs font-medium text-gray-500 uppercase w-1/2">Description</th>
+                                        <th class="py-2 text-xs font-medium text-gray-500 uppercase text-right">Category</th>
+                                        <th class="py-2 text-xs font-medium text-gray-500 uppercase text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100" id="preview-tbody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Totals Preview -->
+                        <div class="flex justify-end border-t border-gray-100 pt-6">
+                            <div class="w-1/2 sm:w-1/3 space-y-2">
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Subtotal</span>
+                                    <span class="text-gray-900 font-medium" id="preview-subtotal">$0.00</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Tax (5%)</span>
+                                    <span class="text-gray-900 font-medium" id="preview-tax">$0.00</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Discount</span>
+                                    <span class="text-gray-900 font-medium" id="preview-discount">-$0.00</span>
+                                </div>
+                                <div class="flex justify-between text-base font-semibold text-gray-900 pt-2 border-t border-gray-200 mt-2">
+                                    <span>Total</span>
+                                    <span id="preview-total">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // State
+        let lineItems = [];
+        let currentId = 0;
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            addLineItem('manpower'); // Default first item
+        });
+
+        // Navigation
+        function showPage(pageId) {
+            const pages = ['list', 'create', 'preview'];
+            pages.forEach(id => {
+                document.getElementById(`page-${id}`).classList.add('hidden');
+            });
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            
+            if(pageId === 'preview') updatePreview();
+        }
+
+        // Logic to Add Line Item
+        function addLineItem(type) {
+            currentId++;
+            const newItem = {
+                id: currentId,
+                type: type,
+                subtype: getDefaultSubtype(type), // Helper for selects
+                desc: '',
+                qty: 1,
+                rate: 0,
+                total: 0
+            };
+            lineItems.push(newItem);
+            renderLineItem(newItem);
+            lucide.createIcons();
+            calculateTotals();
+        }
+
+        function getDefaultSubtype(type) {
+            const defaults = {
+                'manpower': 'Internal',
+                'materials': 'Raw Material',
+                'measurement': 'Energy',
+                'milieu': 'Sustainability'
+            };
+            return defaults[type] || '';
+        }
+
+        // Render HTML for a Line Item
+        function renderLineItem(item) {
+            const container = document.getElementById('line-items-container');
+            const div = document.createElement('div');
+            div.id = `item-${item.id}`;
+            div.className = "group border border-gray-200 rounded-lg p-4 bg-gray-50/50 hover:bg-white hover:shadow-sm transition-all relative";
+            
+            let inputsHtml = '';
+            
+            // Common inputs generation based on type
+            if (item.type === 'manpower') {
+                inputsHtml = `
+                    <div class="grid grid-cols-12 gap-3 mt-3">
+                        <div class="col-span-3">
+                             <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Source</label>
+                             <select onchange="updateItem(${item.id}, 'subtype', this.value)" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                                <option value="Internal">Internal</option>
+                                <option value="External">External</option>
+                             </select>
+                        </div>
+                        <div class="col-span-3">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Role</label>
+                            <input type="text" oninput="updateItem(${item.id}, 'desc', this.value)" placeholder="e.g. Engineer" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Hours</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'qty', this.value)" value="1" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Rate</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'rate', this.value)" placeholder="0.00" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2 flex flex-col justify-end">
+                            <div class="text-right font-medium text-gray-900 text-sm py-1.5 item-total">$0.00</div>
+                        </div>
+                    </div>
+                `;
+            } else if (item.type === 'materials') {
+                inputsHtml = `
+                    <div class="grid grid-cols-12 gap-3 mt-3">
+                        <div class="col-span-3">
+                             <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Type</label>
+                             <select onchange="updateItem(${item.id}, 'subtype', this.value)" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                                <option value="Raw Material">Raw Material</option>
+                                <option value="Product">Product</option>
+                                <option value="Service">Service</option>
+                             </select>
+                        </div>
+                        <div class="col-span-3">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Name</label>
+                            <input type="text" oninput="updateItem(${item.id}, 'desc', this.value)" placeholder="Item Name" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Qty</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'qty', this.value)" value="1" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Cost</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'rate', this.value)" placeholder="0.00" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2 flex flex-col justify-end">
+                            <div class="text-right font-medium text-gray-900 text-sm py-1.5 item-total">$0.00</div>
+                        </div>
+                    </div>
+                `;
+            } else if (item.type === 'measurement') {
+                inputsHtml = `
+                    <div class="grid grid-cols-12 gap-3 mt-3">
+                        <div class="col-span-3">
+                             <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Category</label>
+                             <select onchange="updateItem(${item.id}, 'subtype', this.value)" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                                <option value="Energy">Energy</option>
+                                <option value="Fuel">Fuel</option>
+                                <option value="Consumables">Consumables</option>
+                             </select>
+                        </div>
+                        <div class="col-span-3">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Unit</label>
+                            <input type="text" oninput="updateItem(${item.id}, 'desc', this.value)" placeholder="e.g. kWh/Liters" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Qty</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'qty', this.value)" value="1" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Cost/Unit</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'rate', this.value)" placeholder="0.00" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2 flex flex-col justify-end">
+                            <div class="text-right font-medium text-gray-900 text-sm py-1.5 item-total">$0.00</div>
+                        </div>
+                    </div>
+                `;
+            } else if (item.type === 'milieu') {
+                inputsHtml = `
+                    <div class="grid grid-cols-12 gap-3 mt-3">
+                        <div class="col-span-4">
+                             <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Category</label>
+                             <select onchange="updateItem(${item.id}, 'subtype', this.value)" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                                <option value="Carbon Credits">Carbon Credits</option>
+                                <option value="Sustainability">Sustainability</option>
+                                <option value="Workplace Safety">Workplace Safety</option>
+                             </select>
+                        </div>
+                        <div class="col-span-6">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Description</label>
+                            <input type="text" oninput="updateItem(${item.id}, 'desc', this.value)" placeholder="Compliance or Offset description" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Cost</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'rate', this.value)" placeholder="0.00" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                         <div class="hidden">
+                            <input type="hidden" oninput="updateItem(${item.id}, 'qty', this.value)" value="1">
+                        </div>
+                    </div>
+                `;
+            } else if (['machinery', 'minutes', 'mileage', 'middlemen'].includes(item.type)) {
+                // Rate x Qty Types
+                inputsHtml = `
+                    <div class="grid grid-cols-12 gap-3 mt-3">
+                        <div class="col-span-6">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Description</label>
+                            <input type="text" oninput="updateItem(${item.id}, 'desc', this.value)" placeholder="Details..." class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">
+                                ${item.type === 'minutes' ? 'Minutes' : item.type === 'mileage' ? 'Distance' : 'Qty'}
+                            </label>
+                            <input type="number" oninput="updateItem(${item.id}, 'qty', this.value)" value="1" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Rate</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'rate', this.value)" placeholder="0.00" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2 flex flex-col justify-end">
+                            <div class="text-right font-medium text-gray-900 text-sm py-1.5 item-total">$0.00</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Flat Fee Types (Money, Method, Management, Morale, Marketing, Maintenance, Mission, Mitigation)
+                 inputsHtml = `
+                    <div class="grid grid-cols-12 gap-3 mt-3">
+                        <div class="col-span-10">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Description</label>
+                            <input type="text" oninput="updateItem(${item.id}, 'desc', this.value)" placeholder="Details..." class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] uppercase text-gray-400 font-medium mb-1">Amount</label>
+                            <input type="number" oninput="updateItem(${item.id}, 'rate', this.value)" placeholder="0.00" class="w-full bg-white border border-gray-200 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="hidden">
+                            <input type="hidden" oninput="updateItem(${item.id}, 'qty', this.value)" value="1">
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Common Wrapper
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded bg-gray-100 flex items-center justify-center text-gray-500">
+                             <i data-lucide="${getTypeIcon(item.type)}" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span class="text-xs font-medium text-gray-700 capitalize">${item.type}</span>
+                    </div>
+                    <button onclick="removeLineItem(${item.id})" class="text-gray-300 hover:text-red-500 transition-colors">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                ${inputsHtml}
+            `;
+            container.appendChild(div);
+        }
+
+        function getTypeIcon(type) {
+            const map = { 
+                manpower: 'users', 
+                materials: 'package', 
+                machinery: 'settings-2', 
+                money: 'banknote', 
+                method: 'git-merge', 
+                management: 'briefcase', 
+                minutes: 'clock', 
+                mileage: 'map-pin', 
+                measurement: 'gauge', 
+                morale: 'smile', 
+                marketing: 'megaphone', 
+                milieu: 'leaf', 
+                maintenance: 'wrench', 
+                mission: 'target', 
+                mitigation: 'shield-check', 
+                middlemen: 'user-plus' 
+            };
+            return map[type] || 'circle';
+        }
+
+        // Calculations
+        function updateItem(id, field, value) {
+            const item = lineItems.find(i => i.id === id);
+            if (!item) return;
+
+            if (field === 'desc' || field === 'subtype') {
+                item[field] = value;
+            } else {
+                item[field] = parseFloat(value) || 0;
+            }
+
+            // Calc Logic
+            if(item.type === 'milieu' || ['money', 'method', 'management', 'morale', 'marketing', 'maintenance', 'mission', 'mitigation'].includes(item.type)) {
+                // Flat fee logic (Qty usually 1 hidden)
+                item.total = item.rate; 
+            } else {
+                // Standard logic: qty * rate
+                item.total = item.qty * item.rate;
+            }
+
+            // Update DOM Item Total
+            const totalEl = document.querySelector(`#item-${id} .item-total`);
+            if (totalEl) totalEl.innerText = formatMoney(item.total);
+
+            calculateTotals();
+        }
+
+        function removeLineItem(id) {
+            lineItems = lineItems.filter(i => i.id !== id);
+            document.getElementById(`item-${id}`).remove();
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            const subtotal = lineItems.reduce((acc, curr) => acc + curr.total, 0);
+            const taxRate = parseFloat(document.getElementById('tax-rate').value) || 0;
+            const discount = parseFloat(document.getElementById('discount-val').value) || 0;
+
+            const taxAmount = subtotal * (taxRate / 100);
+            const grandTotal = (subtotal + taxAmount) - discount;
+
+            document.getElementById('summary-subtotal').innerText = formatMoney(subtotal);
+            document.getElementById('summary-tax').innerText = formatMoney(taxAmount);
+            document.getElementById('summary-total').innerText = formatMoney(grandTotal);
+        }
+
+        function updatePreview() {
+            // Update Title from Name Input
+            const nameInput = document.getElementById('estimation-name-input').value;
+            const idInput = document.getElementById('estimation-id-input').value;
+            
+            document.getElementById('preview-title').innerText = nameInput ? nameInput : 'ESTIMATE';
+            document.getElementById('preview-id').innerText = idInput ? '#' + idInput.replace('#', '') : '#';
+
+            const tbody = document.getElementById('preview-tbody');
+            tbody.innerHTML = '';
+            
+            lineItems.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-gray-50 text-xs text-gray-700";
+                
+                let title = item.type.charAt(0).toUpperCase() + item.type.slice(1);
+                let detail = item.desc || '';
+                
+                if (item.subtype) {
+                    title += ` (${item.subtype})`;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-3 font-medium">
+                        <span class="block text-gray-900">${title}</span>
+                        <span class="text-gray-500 text-[10px]">${detail}</span>
+                    </td>
+                    <td class="py-3 text-right text-gray-500 capitalize">${item.type}</td>
+                    <td class="py-3 text-right font-medium text-gray-900">${formatMoney(item.total)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Sync totals
+            document.getElementById('preview-subtotal').innerText = document.getElementById('summary-subtotal').innerText;
+            document.getElementById('preview-tax').innerText = document.getElementById('summary-tax').innerText;
+            document.getElementById('preview-discount').innerText = '-' + formatMoney(parseFloat(document.getElementById('discount-val').value) || 0);
+            document.getElementById('preview-total').innerText = document.getElementById('summary-total').innerText;
+        }
+
+        function formatMoney(amount) {
+            return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+    </script>
+
+</body></html>

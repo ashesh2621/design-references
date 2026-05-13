@@ -1,0 +1,2793 @@
+<html lang="en" class="scroll-smooth"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthesize — Build faster with AI-powered development</title>
+<meta name="description" content="Transform ideas into production-ready applications with intelligent automation.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+.invisible { visibility: hidden !important; }
+.animated-button {
+position: relative;
+display: flex;
+align-items: center;
+gap: 4px;
+padding: 16px 36px;
+border: 4px solid;
+border-color: transparent;
+font-size: 16px;
+background-color: inherit;
+border-radius: 100px;
+font-weight: 600;
+color: greenyellow;
+box-shadow: 0 0 0 2px greenyellow;
+cursor: pointer;
+overflow: hidden;
+transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button svg {
+position: absolute;
+width: 24px;
+fill: greenyellow;
+z-index: 9;
+transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .arr-1 {
+right: 16px;
+}
+.animated-button .arr-2 {
+left: -25%;
+}
+.animated-button .circle {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 20px;
+height: 20px;
+background-color: greenyellow;
+border-radius: 10%;
+opacity: 0;
+transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .text {
+position: relative;
+z-index: 1;
+transform: translateX(-12px);
+transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button:hover {
+box-shadow: 0 0 0 12px transparent;
+color: #212121;
+border-radius: 12px;
+}
+.animated-button:hover .arr-1 {
+right: -25%;
+}
+.animated-button:hover .arr-2 {
+left: 16px;
+}
+.animated-button:hover .text {
+transform: translateX(12px);
+}
+.animated-button:hover svg {
+fill: #212121;
+}
+.animated-button:active {
+scale: 0.95;
+box-shadow: 0 0 0 4px greenyellow;
+}
+.animated-button:hover .circle {
+width: 220px;
+height: 220px;
+opacity: 1;
+}
+.border-gradient {
+position: relative;
+}
+.border-gradient::before {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: 10px;
+padding: 1px;
+-webkit-mask: linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+background: linear-gradient(225deg,
+rgba(255, 255, 255, 0.0) 0%,
+rgba(255, 255, 255, 0.2) 50%,
+rgba(255, 255, 255, 0.0) 100%);
+pointer-events: none;
+}
+.grid-corners::before,
+.grid-corners::after {
+content: "";
+position: absolute;
+pointer-events: none;
+}
+.grid-corners::before {
+top: 0;
+left: 0;
+width: 80px;
+height: 80px;
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.grid-corners::after {
+top: 0;
+right: 0;
+width: 80px;
+height: 80px;
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.grid-corners-bottom::before,
+.grid-corners-bottom::after {
+content: "";
+position: absolute;
+pointer-events: none;
+}
+.grid-corners-bottom::before {
+bottom: 0;
+left: 0;
+width: 80px;
+height: 80px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.grid-corners-bottom::after {
+bottom: 0;
+right: 0;
+width: 80px;
+height: 80px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Animation classes */
+.animate-in {
+opacity: 0;
+transform: translateY(30px);
+filter: blur(10px);
+transition: opacity 0.8s ease-out, transform 0.8s ease-out, filter 0.8s ease-out;
+}
+.animate-in.is-visible {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+.animate-slide-left {
+opacity: 0;
+transform: translateX(-40px);
+filter: blur(8px);
+transition: opacity 0.9s ease-out, transform 0.9s ease-out, filter 0.9s ease-out;
+}
+.animate-slide-left.is-visible {
+opacity: 1;
+transform: translateX(0);
+filter: blur(0);
+}
+.animate-slide-right {
+opacity: 0;
+transform: translateX(40px);
+filter: blur(8px);
+transition: opacity 0.9s ease-out, transform 0.9s ease-out, filter 0.9s ease-out;
+}
+.animate-slide-right.is-visible {
+opacity: 1;
+transform: translateX(0);
+filter: blur(0);
+}
+.animate-scale {
+opacity: 0;
+transform: scale(0.9);
+filter: blur(8px);
+transition: opacity 0.7s ease-out, transform 0.7s ease-out, filter 0.7s ease-out;
+}
+.animate-scale.is-visible {
+opacity: 1;
+transform: scale(1);
+filter: blur(0);
+}
+.stagger-delay-1 { transition-delay: 0.1s; }
+.stagger-delay-2 { transition-delay: 0.2s; }
+.stagger-delay-3 { transition-delay: 0.3s; }
+.stagger-delay-4 { transition-delay: 0.4s; }
+.stagger-delay-5 { transition-delay: 0.5s; }
+.stagger-delay-6 { transition-delay: 0.6s; }
+.animate-line-rise {
+opacity: 0;
+transform: translateY(12px);
+filter: blur(4px);
+transition: opacity 0.6s ease-out, transform 0.6s ease-out, filter 0.6s ease-out;
+}
+.animate-line-rise.is-visible {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+.animate-line-rise.delay-1 { transition-delay: 0.06s; }
+.animate-line-rise.delay-2 { transition-delay: 0.12s; }
+.animate-line-rise.delay-3 { transition-delay: 0.18s; }
+.animate-line-rise.delay-4 { transition-delay: 0.24s; }
+.animate-subtitle-rise {
+opacity: 0;
+transform: translateY(8px);
+filter: blur(3px);
+transition: opacity 0.5s ease-out 0.3s, transform 0.5s ease-out 0.3s, filter 0.5s ease-out 0.3s;
+}
+.animate-subtitle-rise.is-visible {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+@media (max-width: 768px) {
+.animated-button {
+padding: 12px 24px;
+font-size: 14px;
+}
+.grid-corners::before,
+.grid-corners::after,
+.grid-corners-bottom::before,
+.grid-corners-bottom::after {
+width: 40px;
+height: 40px;
+}
+}
+@media (max-width: 640px) {
+.border-gradient::before {
+border-radius: 8px;
+}
+}
+.animate-title-line { opacity: 0; transform: translateY(12px); filter: blur(4px); transition: opacity 0.7s ease-out, transform 0.7s ease-out, filter 0.7s ease-out; }
+.animate-title-line.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+.animate-title-line.delay-1 { transition-delay: 0.09s; }
+.animate-title-line.delay-2 { transition-delay: 0.18s; }
+.animate-title-line.delay-3 { transition-delay: 0.27s; }
+.animate-subtitle-line { opacity: 0; transform: translateY(8px); filter: blur(3px); transition: opacity 0.6s ease-out 0.4s, transform 0.6s ease-out 0.4s, filter 0.6s ease-out 0.4s; }
+.animate-subtitle-line.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+</style>
+<style>
+@media (max-width: 768px) {
+.max-w-7xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl {
+padding-left: 1rem;
+padding-right: 1rem;
+}
+section {
+overflow-x: hidden;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+.grid-cols-1.sm\:grid-cols-2, .grid-cols-1.lg\:grid-cols-2 {
+grid-template-columns: 1fr;
+}
+.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 {
+grid-template-columns: 1fr;
+}
+.carousel-card {
+width: 280px !important;
+}
+#carouselTrack {
+transform-style: flat;
+}
+.carousel-card[data-index]:not([data-index="2"]) {
+opacity: 0.3 !important;
+transform: scale(0.85) !important;
+}
+.carousel-card[data-index="2"] {
+transform: translateX(0) scale(1) !important;
+}
+.ticker-track {
+width: max-content;
+}
+.relative.h-64 {
+height: auto;
+min-height: 200px;
+}
+svg[viewBox="0 0 900 360"] {
+width: 100%;
+height: auto;
+}
+.flex.gap-16 {
+gap: 2rem;
+}
+.animate-scale, .animate-in, .animate-slide-left, .animate-slide-right {
+transform: none !important;
+}
+.absolute.top-50.right-2,
+.absolute.bottom-20.left-2 {
+display: none;
+}
+.absolute.top-1\/2.left-1\/2 {
+display: none;
+}
+.rounded-2xl.border.border-white\/10 {
+padding: 1rem;
+}
+.p-6 {
+padding: 1rem;
+}
+.p-5 {
+padding: 0.875rem;
+}
+.gap-6 {
+gap: 1rem;
+}
+.gap-8 {
+gap: 1.25rem;
+}
+.mt-12 {
+margin-top: 2rem;
+}
+.mt-14 {
+margin-top: 2.5rem;
+}
+.sm\:mt-20 {
+margin-top: 2.5rem;
+}
+.text-xl {
+font-size: 1.125rem;
+}
+.text-3xl {
+font-size: 1.5rem;
+}
+.text-4xl {
+font-size: 1.75rem;
+}
+.aspect-\[16\/10\] {
+aspect-ratio: 16/9;
+}
+.h-36 {
+height: 8rem;
+}
+.h-28 {
+height: 6rem;
+}
+}
+@media (max-width: 640px) {
+.flex-col.sm\:flex-row {
+flex-direction: column;
+}
+.grid-cols-1.sm\:grid-cols-2 {
+grid-template-columns: 1fr;
+}
+.grid-cols-1.sm\:grid-cols-3 {
+grid-template-columns: 1fr;
+}
+.hidden.sm\:block {
+display: none;
+}
+.text-\[clamp\(2\.2rem\,6vw\,4\.5rem\)\] {
+font-size: 2rem;
+}
+}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style id="team-mobile-scroll-styles">
+@media (max-width: 768px) { .carousel-card { width: 280px !important; } #carouselTrack { transform-style: flat; display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; scroll-snap-type: x mandatory !important; -webkit-overflow-scrolling: touch !important; padding: 20px 0 !important; gap: 16px !important; } .carousel-card[data-index] { position: relative !important; transform: none !important; opacity: 1 !important; filter: brightness(1) !important; z-index: 1 !important; flex-shrink: 0 !important; scroll-snap-align: center !important; } #teamPrevBtn, #teamNextBtn { display: none !important; } section[id="why"] .relative.w-full.max-w-md { max-width: 100% !important; overflow: hidden !important; } section[id="why"] .flex.mt-16 { perspective: none !important; } }
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-roboto">
+.font-roboto { font-family: 'Roboto', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-montserrat">
+.font-montserrat { font-family: 'Montserrat', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-poppins">
+.font-poppins { font-family: 'Poppins', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap">
+<style id="all-fonts-style-font-playfair">
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+</style>
+<link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-instrument-serif">
+.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }
+</style>
+<link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap">
+<style id="all-fonts-style-font-merriweather">
+.font-merriweather { font-family: 'Merriweather', serif !important; }
+</style>
+<link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-bricolage">
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap">
+<style id="all-fonts-style-font-jakarta">
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap">
+<style id="all-fonts-style-font-manrope">
+.font-manrope { font-family: 'Manrope', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-space-grotesk">
+.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap">
+<style id="all-fonts-style-font-work-sans">
+.font-work-sans { font-family: 'Work Sans', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap">
+<style id="all-fonts-style-font-pt-serif">
+.font-pt-serif { font-family: 'PT Serif', serif !important; }
+</style>
+<link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-geist-mono">
+.font-geist-mono { font-family: 'Geist Mono', monospace !important; }
+</style>
+<link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap">
+<style id="all-fonts-style-font-space-mono">
+.font-space-mono { font-family: 'Space Mono', monospace !important; }
+</style>
+<link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap">
+<style id="all-fonts-style-font-quicksand">
+.font-quicksand { font-family: 'Quicksand', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap">
+<style id="all-fonts-style-font-nunito">
+.font-nunito { font-family: 'Nunito', sans-serif !important; }
+</style></head>
+  <body style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;" class="bg-neutral-950 text-neutral-100 antialiased selection:bg-lime-300/30 selection:text-lime-200">
+    <!-- Background (component) added by Aura -->
+    <div class="aura-background-component top-0 w-full h-screen -z-10 absolute hue-rotate-180 brightness-50 blur-md">
+      <div data-us-project="K7xzrAoejHe2lHXqTJzm" class="absolute top-0 left-0 -z-10 w-full h-full"></div>
+      <script type="text/javascript">
+        !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+      </script>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 backdrop-blur-md supports-[backdrop-filter]:bg-neutral-950/60 border-b border-white/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <a href="#" class="flex items-center gap-3">
+            <span class="text-lg font-semibold tracking-tight w-32 h-14 bg-[url(https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/ad457b1a-a911-459d-9f7b-35c6d76ae781_1600w.png)] bg-cover"></span>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden md:flex items-center gap-8 text-sm text-neutral-300">
+            <a href="#features" class="hover:text-white transition">Features</a>
+            <a href="#benefits" class="hover:text-white transition">
+              Solutions
+            </a>
+            <a href="#why" class="hover:text-white transition">Platform</a>
+            <a href="#pricing" class="hover:text-white transition">Pricing</a>
+            <a href="#faqs" class="hover:text-white transition">Resources</a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-lime-400/90 px-4 py-2 text-neutral-950 font-medium hover:bg-lime-300 transition">
+              Get Started
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" class="lucide lucide-arrow-up-right h-4 w-4">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+          </nav>
+
+          <!-- Mobile menu button -->
+          <button id="menuBtn" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 hover:bg-white/5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu h-5 w-5">
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="md:hidden hidden border-t border-white/5">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-2 text-sm text-neutral-300">
+          <a href="#features" class="block px-3 py-2 rounded-md hover:bg-white/5">
+            Features
+          </a>
+          <a href="#benefits" class="block px-3 py-2 rounded-md hover:bg-white/5">
+            Solutions
+          </a>
+          <a href="#why" class="block px-3 py-2 rounded-md hover:bg-white/5">
+            Platform
+          </a>
+          <a href="#pricing" class="block px-3 py-2 rounded-md hover:bg-white/5">
+            Pricing
+          </a>
+          <a href="#faqs" class="block px-3 py-2 rounded-md hover:bg-white/5">
+            Resources
+          </a>
+          <a href="#contact" class="block px-3 py-2 rounded-md bg-lime-400/90 text-neutral-950 font-medium hover:bg-lime-300">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="overflow-hidden grid-corners relative">
+      <div class="grid-corners-bottom"></div>
+      <div class="sm:px-6 lg:px-8 sm:pt-24 sm:pb-12 max-w-7xl mr-auto ml-auto pt-24 pr-4 pb-12 pl-4 relative">
+        <div class="text-center">
+          <h1 class="text-[clamp(2.2rem,6vw,4.5rem)] leading-[1.03] font-semibold tracking-tight max-w-5xl mr-auto ml-auto animate-line-rise karaoke-container is-visible animate-title-line" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Build</span>
+            <span class="karaoke-word">faster</span>
+            <span class="karaoke-word">with</span>
+            <span class="karaoke-word">AI</span>
+            <span class="karaoke-word">development</span>
+            <span class="karaoke-word"></span>
+          </h1>
+          <p class="stagger-delay-1 mx-auto mt-5 max-w-2xl text-base sm:text-lg text-neutral-300 animate-subtitle-rise karaoke-container is-visible" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Transform</span>
+            <span class="karaoke-word">ideas</span>
+            <span class="karaoke-word">into</span>
+            <span class="karaoke-word">production‑ready</span>
+            <span class="karaoke-word">applications</span>
+            <span class="karaoke-word">with</span>
+            <span class="karaoke-word">intelligent</span>
+            <span class="karaoke-word">automation</span>
+            <span class="karaoke-word">and</span>
+            <span class="karaoke-word">modern</span>
+            <span class="karaoke-word">workflows.</span>
+            <span class="karaoke-word"></span>
+          </p>
+
+          <div class="animate-in stagger-delay-2 flex flex-col sm:flex-row mt-8 gap-x-4 gap-y-4 items-center justify-center is-visible">
+            <button class="animated-button" style="padding: 12px 36px;">
+              <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+              </svg>
+              <span class="text">Start Building</span>
+              <span class="circle"></span>
+              <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+              </svg>
+            </button>
+
+            <button class="group relative overflow-hidden cursor-pointer leading-none hover:shadow-2xl text-white bg-white/10 border-white/10 border shadow-sm backdrop-blur" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 16px 32px; min-height: 56px; min-width: 160px; border-radius: 9999px; transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);">
+              <span class="absolute inset-0 z-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out bg-white/5"></span>
+
+              <div class="flex relative overflow-hidden font-semibold items-center justify-center" style="gap: 8px;">
+                <div class="flex items-center justify-center z-10">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                    <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" class=""></path>
+                  </svg>
+                </div>
+                <span class="inline-block transition-colors duration-300 relative z-10 group-hover:text-white font-semibold text-white" style="font-size: 16px;">
+                  View Demo
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Glass Orbit UI Element (Right Top) -->
+        <div class="absolute top-50 right-2 z-20 animate-in stagger-delay-3 is-visible" style="animation: float 6s ease-in-out infinite;">
+          <div class="relative" style="width: 140px; height: 140px;">
+            <!-- Orbiting ring -->
+            <div class="absolute inset-0 rounded-full border border-white/20 backdrop-blur-md" style="background: rgba(255, 255, 255, 0.03); animation: rotate 20s linear infinite;"></div>
+
+            <!-- Center glass sphere -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full border border-lime-300/30 backdrop-blur-xl relative overflow-hidden" style="background: linear-gradient(135deg, rgba(163, 230, 53, 0.15) 0%, rgba(163, 230, 53, 0.05) 100%); box-shadow: 0 8px 32px rgba(163, 230, 53, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lime-300" style="filter: drop-shadow(0 2px 8px rgba(163, 230, 53, 0.5));">
+                    <path d="M12 8V4H8"></path>
+                    <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                    <path d="M2 14h2"></path>
+                    <path d="M20 14h2"></path>
+                    <path d="M15 13v2"></path>
+                    <path d="M9 13v2"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orbiting particles -->
+            <div class="absolute w-3 h-3 rounded-full bg-lime-400/60 backdrop-blur-sm ring-1 ring-lime-300/40" style="top: 10px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 12px rgba(163, 230, 53, 0.6); animation: orbit1 8s linear infinite;"></div>
+            <div class="absolute w-2.5 h-2.5 rounded-full bg-white/40 backdrop-blur-sm ring-1 ring-white/30" style="top: 50%; right: 10px; transform: translateY(-50%); box-shadow: 0 0 8px rgba(255, 255, 255, 0.4); animation: orbit2 10s linear infinite;"></div>
+            <div class="absolute w-2 h-2 rounded-full bg-lime-300/50 backdrop-blur-sm ring-1 ring-lime-300/30" style="bottom: 10px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 10px rgba(163, 230, 53, 0.5); animation: orbit3 12s linear infinite;"></div>
+          </div>
+
+          <!-- Glass info card -->
+        </div>
+
+        <!-- Floating Glass Orbit UI Element (Left Bottom) -->
+        <div class="absolute bottom-20 left-2 z-20 animate-in stagger-delay-4 is-visible" style="animation: float 6s ease-in-out infinite 1s;">
+          <div class="relative" style="width: 140px; height: 140px;">
+            <!-- Orbiting ring -->
+            <div class="absolute inset-0 rounded-full border border-white/20 backdrop-blur-md" style="background: rgba(255, 255, 255, 0.03); animation: rotate 20s linear infinite reverse;"></div>
+
+            <!-- Center glass sphere -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full border border-lime-300/30 backdrop-blur-xl relative overflow-hidden" style="background: linear-gradient(135deg, rgba(163, 230, 53, 0.15) 0%, rgba(163, 230, 53, 0.05) 100%); box-shadow: 0 8px 32px rgba(163, 230, 53, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lime-300" style="filter: drop-shadow(0 2px 8px rgba(163, 230, 53, 0.5));">
+                    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orbiting particles -->
+            <div class="absolute w-3 h-3 rounded-full bg-lime-400/60 backdrop-blur-sm ring-1 ring-lime-300/40" style="top: 10px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 12px rgba(163, 230, 53, 0.6); animation: orbit1 8s linear infinite 0.5s;"></div>
+            <div class="absolute w-2.5 h-2.5 rounded-full bg-white/40 backdrop-blur-sm ring-1 ring-white/30" style="top: 50%; right: 10px; transform: translateY(-50%); box-shadow: 0 0 8px rgba(255, 255, 255, 0.4); animation: orbit2 10s linear infinite 0.5s;"></div>
+            <div class="absolute w-2 h-2 rounded-full bg-lime-300/50 backdrop-blur-sm ring-1 ring-lime-300/30" style="bottom: 10px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 10px rgba(163, 230, 53, 0.5); animation: orbit3 12s linear infinite 0.5s;"></div>
+          </div>
+
+          <!-- Glass info card -->
+          <div class="mt-4 rounded-xl border border-white/10 backdrop-blur-md px-3 py-2 text-xs" style="background: rgba(0, 0, 0, 0.3); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></div>
+              <span class="text-neutral-300">Code Generation</span>
+            </div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+          }
+          @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          @keyframes orbit1 {
+            0% { transform: translateX(-50%) rotate(0deg) translateX(70px) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg) translateX(70px) rotate(-360deg); }
+          }
+          @keyframes orbit2 {
+            0% { transform: translateY(-50%) rotate(120deg) translateX(70px) rotate(-120deg); }
+            100% { transform: translateY(-50%) rotate(480deg) translateX(70px) rotate(-480deg); }
+          }
+          @keyframes orbit3 {
+            0% { transform: translateX(-50%) rotate(240deg) translateX(70px) rotate(-240deg); }
+            100% { transform: translateX(-50%) rotate(600deg) translateX(70px) rotate(-600deg); }
+          }
+        </style>
+
+        <!-- Hero mockup -->
+        <div class="animate-in stagger-delay-3 sm:mt-20 is-visible mt-20">
+          <div class="border-white/10 border rounded-2xl pt-1 pr-1 pb-1 pl-1 relative" style="background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+            <div class="sm:p-6 ring-white/10 ring-1 rounded-xl pt-4 pr-4 pb-4 pl-4" style="background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+              <div class="grid grid-cols-1 lg:grid-cols-2 max-w-full gap-x-6 gap-y-6">
+                <div class="aspect-[16/10] overflow-hidden rounded-xl ring-white/10 ring-1 relative w-full">
+                  <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/95b3125e-9329-4d1e-a44f-a163a91e2ed6_1600w.webp" alt="3D render" class="w-full h-full object-cover">
+                  <div class="bg-gradient-to-tr from-lime-400/10 via-transparent to-transparent w-full absolute top-0 right-0 bottom-0 left-0"></div>
+                  <div class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs ring-1 ring-white/10" style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-4 w-4 text-lime-300">
+                      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+                      <path d="M20 2v4"></path>
+                      <path d="M22 4h-4"></path>
+                      <circle cx="4" cy="20" r="2"></circle>
+                    </svg>
+                    AI Generation
+                  </div>
+
+                  <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-wrap gap-1 sm:gap-2 z-10 justify-center px-2 w-full max-w-full">
+                    <div class="rounded-lg border border-white/20 backdrop-blur-xl px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs" style="background: rgba(0, 0, 0, 0.4); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+                      <div class="flex items-center gap-1.5 sm:gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lime-300 sm:w-3.5 sm:h-3.5">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                        <span class="text-white font-medium whitespace-nowrap">
+                          24 Tasks
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="text-[10px] sm:text-xs border-white/20 border rounded-lg pt-1.5 pr-2 pb-1.5 pl-2 sm:pt-2 sm:pr-3 sm:pb-2 sm:pl-3 backdrop-blur-xl" style="background: rgba(0, 0, 0, 0.4); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+                      <div class="flex items-center gap-1.5 sm:gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lime-300 sm:w-3.5 sm:h-3.5">
+                          <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                        </svg>
+                        <span class="text-white font-medium whitespace-nowrap">
+                          98% Uptime
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="rounded-lg border border-white/20 backdrop-blur-xl px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs" style="background: rgba(0, 0, 0, 0.4); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+                      <div class="flex items-center gap-1.5 sm:gap-2">
+                        <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-lime-400"></div>
+                        <span class="text-white font-medium whitespace-nowrap">
+                          Live
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col w-full">
+                  <h3 class="text-xl font-semibold tracking-tight animate-line-rise karaoke-container is-visible" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Deploy</span>
+                    <span class="karaoke-word">5x</span>
+                    <span class="karaoke-word">faster</span>
+                    <span class="karaoke-word"></span>
+                  </h3>
+                  <p class="mt-2 text-sm text-neutral-300 animate-subtitle-rise karaoke-container is-visible" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Generate</span>
+                    <span class="karaoke-word">production‑ready</span>
+                    <span class="karaoke-word">code,</span>
+                    <span class="karaoke-word">infrastructure,</span>
+                    <span class="karaoke-word">and</span>
+                    <span class="karaoke-word">workflows</span>
+                    <span class="karaoke-word">with</span>
+                    <span class="karaoke-word">intelligent</span>
+                    <span class="karaoke-word">automation.</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+
+                  <div class="mt-5 rounded-xl border border-white/10 p-3 sm:p-4 w-full" style="background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                      <div class="min-w-0">
+                        <p class="text-xs sm:text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                          <span class="karaoke-word"></span>
+                          <span class="karaoke-word">Development</span>
+                          <span class="karaoke-word">Speed</span>
+                          <span class="karaoke-word"></span>
+                        </p>
+                        <p class="text-base sm:text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                          <span class="karaoke-word"></span>
+                          <span class="karaoke-word">Time</span>
+                          <span class="karaoke-word">to</span>
+                          <span class="karaoke-word">Production</span>
+                          <span class="karaoke-word"></span>
+                        </p>
+                      </div>
+                      <span class="inline-flex items-center gap-1 rounded-full bg-lime-400/15 px-2 py-1 text-xs text-lime-300 ring-1 ring-lime-300/20 whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up h-3.5 w-3.5">
+                          <path d="M16 7h6v6"></path>
+                          <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+                        </svg>
+                        +387%
+                      </span>
+                    </div>
+                    <div class="mt-3 w-full">
+                      <div class="h-28 sm:h-36 w-full overflow-hidden rounded-lg ring-1 ring-white/10" style="background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);">
+                        <div class="p-2 h-full">
+                          <div class="relative h-full w-full">
+                            <canvas id="velocityChart" style="display: block; width: 243px; height: 96px; box-sizing: border-box;" width="486" height="192"></canvas>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="mt-2 text-[10px] sm:text-[11px] text-neutral-400 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                        <span class="karaoke-word"></span>
+                        <span class="karaoke-word">Comparison</span>
+                        <span class="karaoke-word">with</span>
+                        <span class="karaoke-word">traditional</span>
+                        <span class="karaoke-word">development</span>
+                        <span class="karaoke-word">over</span>
+                        <span class="karaoke-word">8</span>
+                        <span class="karaoke-word">weeks.</span>
+                        <span class="karaoke-word"></span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logos -->
+    <section class="z-10 sm:py-24 pt-8 pb-8 relative grid-corners">
+      <div class="grid-corners-bottom"></div>
+      <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+        <div class="animate-in text-center mb-12">
+          <p class="uppercase text-xs font-medium text-zinc-500 tracking-wide">
+            Powering innovation at
+          </p>
+        </div>
+
+        <div class="overflow-hidden relative" style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+          <div class="ticker-track flex gap-16 pt-2 pb-2 gap-x-16 gap-y-16 items-center">
+            <div class="flex gap-16 shrink-0 gap-x-16 gap-y-16 items-center">
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-normal tracking-tighter">
+                  Velocity
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-bold tracking-tighter font-bricolage">
+                  Quantum
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-semibold tracking-tighter font-merriweather">
+                  Horizon
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-normal tracking-tighter font-instrument-serif">
+                  Catalyst
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-semibold tracking-tighter font-playfair">
+                  Zenith
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-normal tracking-tighter">Axiom</span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-bold tracking-tighter">Pulse</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-16 shrink-0">
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-normal tracking-tighter">
+                  Velocity
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-bold tracking-tighter font-bricolage">
+                  Quantum
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-semibold tracking-tighter font-merriweather">
+                  Horizon
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-normal tracking-tighter font-instrument-serif">
+                  Catalyst
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-semibold tracking-tighter font-playfair">
+                  Zenith
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-normal tracking-tighter">Axiom</span>
+              </div>
+              <div class="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300">
+                <span class="text-lg font-bold tracking-tighter">Pulse</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .ticker-track {
+            animation: ticker 40s linear infinite;
+            width: calc(200% + 16px);
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+      </style>
+    </section>
+
+    <!-- Features -->
+    <section class="sm:py-28 pt-20 pb-20 relative grid-corners" id="features">
+      <div class="grid-corners-bottom"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="animate-in mx-auto max-w-3xl text-center">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight animate-line-rise karaoke-container animate-title-line" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Everything</span>
+            <span class="karaoke-word">you</span>
+            <span class="karaoke-word">need</span>
+            <span class="karaoke-word">to</span>
+            <span class="karaoke-word">ship</span>
+            <span class="karaoke-word">faster</span>
+            <span class="karaoke-word"></span>
+          </h2>
+          <p class="mt-3 text-neutral-300 karaoke-container animate-subtitle-line" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">From</span>
+            <span class="karaoke-word">concept</span>
+            <span class="karaoke-word">to</span>
+            <span class="karaoke-word">deployment,</span>
+            <span class="karaoke-word">fully</span>
+            <span class="karaoke-word">automated</span>
+            <span class="karaoke-word">and</span>
+            <span class="karaoke-word">observable.</span>
+            <span class="karaoke-word"></span>
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="animate-in stagger-delay-1 border-white/10 border rounded-2xl pt-6 pr-6 pb-6 pl-6 border-gradient before:rounded-lg hover:bg-white/[0.04] transition-all duration-300 cursor-pointer hover:scale-[1.02]">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-5 w-5 text-lime-300">
+                <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+                <path d="M20 2v4"></path>
+                <path d="M22 4h-4"></path>
+                <circle cx="4" cy="20" r="2"></circle>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Intelligent</span>
+              <span class="karaoke-word">Code</span>
+              <span class="karaoke-word">Generation</span>
+              <span class="karaoke-word"></span>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Context-aware</span>
+              <span class="karaoke-word">AI</span>
+              <span class="karaoke-word">generates</span>
+              <span class="karaoke-word">clean,</span>
+              <span class="karaoke-word">maintainable</span>
+              <span class="karaoke-word">code</span>
+              <span class="karaoke-word">following</span>
+              <span class="karaoke-word">best</span>
+              <span class="karaoke-word">practices.</span>
+              <span class="karaoke-word"></span>
+            </p>
+          </div>
+          <div class="animate-in stagger-delay-2 border-white/10 border rounded-2xl pt-6 pr-6 pb-6 pl-6 border-gradient before:rounded-lg">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="workflow" class="lucide lucide-workflow h-5 w-5 text-lime-300">
+                <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+                <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+                <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Infrastructure</span>
+              <span class="karaoke-word">Automation</span>
+              <span class="karaoke-word"></span>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Databases,</span>
+              <span class="karaoke-word">APIs,</span>
+              <span class="karaoke-word">and</span>
+              <span class="karaoke-word">cloud</span>
+              <span class="karaoke-word">resources</span>
+              <span class="karaoke-word">configured</span>
+              <span class="karaoke-word">automatically</span>
+              <span class="karaoke-word">with</span>
+              <span class="karaoke-word">zero</span>
+              <span class="karaoke-word">configuration.</span>
+              <span class="karaoke-word"></span>
+            </p>
+          </div>
+          <div class="animate-in stagger-delay-3 border-white/10 border rounded-2xl pt-6 pr-6 pb-6 pl-6 border-gradient before:rounded-lg">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="monitor-check" class="lucide lucide-monitor-check h-5 w-5 text-lime-300">
+                <path d="m9 10 2 2 4-4"></path>
+                <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                <path d="M12 17v4"></path>
+                <path d="M8 21h8"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Live</span>
+              <span class="karaoke-word">Preview</span>
+              <span class="karaoke-word">Environments</span>
+              <span class="karaoke-word"></span>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Instant</span>
+              <span class="karaoke-word">deployments</span>
+              <span class="karaoke-word">with</span>
+              <span class="karaoke-word">shareable</span>
+              <span class="karaoke-word">URLs</span>
+              <span class="karaoke-word">for</span>
+              <span class="karaoke-word">every</span>
+              <span class="karaoke-word">change</span>
+              <span class="karaoke-word">you</span>
+              <span class="karaoke-word">make.</span>
+              <span class="karaoke-word"></span>
+            </p>
+          </div>
+          <div class="animate-in stagger-delay-4 border-white/10 border rounded-2xl pt-6 pr-6 pb-6 pl-6 border-gradient before:rounded-lg">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" class="lucide lucide-lock h-5 w-5 text-lime-300">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Enterprise-grade</span>
+              <span class="karaoke-word">Security</span>
+              <span class="karaoke-word"></span>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Built-in</span>
+              <span class="karaoke-word">authentication,</span>
+              <span class="karaoke-word">authorization,</span>
+              <span class="karaoke-word">and</span>
+              <span class="karaoke-word">compliance</span>
+              <span class="karaoke-word">with</span>
+              <span class="karaoke-word">audit</span>
+              <span class="karaoke-word">trails.</span>
+              <span class="karaoke-word"></span>
+            </p>
+          </div>
+          <div class="animate-in stagger-delay-5 border-white/10 border rounded-2xl pt-6 pr-6 pb-6 pl-6 border-gradient before:rounded-lg">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" class="lucide lucide-rocket h-5 w-5 text-lime-300">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Performance</span>
+              <span class="karaoke-word">Optimized</span>
+              <span class="karaoke-word"></span>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Automatic</span>
+              <span class="karaoke-word">caching,</span>
+              <span class="karaoke-word">CDN</span>
+              <span class="karaoke-word">distribution,</span>
+              <span class="karaoke-word">and</span>
+              <span class="karaoke-word">optimization</span>
+              <span class="karaoke-word">for</span>
+              <span class="karaoke-word">lightning</span>
+              <span class="karaoke-word">speed.</span>
+              <span class="karaoke-word"></span>
+            </p>
+          </div>
+          <div class="animate-in stagger-delay-6 border-gradient before:rounded-lg border-white/10 border rounded-2xl pt-6 pr-6 pb-6 pl-6">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" class="lucide lucide-bar-chart-3 h-5 w-5 text-lime-300">
+                <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                <path d="M18 17V9"></path>
+                <path d="M13 17V5"></path>
+                <path d="M8 17v-3"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Real-time</span>
+              <span class="karaoke-word">Analytics</span>
+              <span class="karaoke-word"></span>
+            </h3>
+            <p class="mt-2 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Monitor</span>
+              <span class="karaoke-word">performance,</span>
+              <span class="karaoke-word">errors,</span>
+              <span class="karaoke-word">and</span>
+              <span class="karaoke-word">user</span>
+              <span class="karaoke-word">behavior</span>
+              <span class="karaoke-word">with</span>
+              <span class="karaoke-word">built-in</span>
+              <span class="karaoke-word">dashboards.</span>
+              <span class="karaoke-word"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="sm:py-24 border-white/5 border-t pt-24 pb-24 relative grid-corners" id="benefits">
+      <div class="grid-corners-bottom"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="animate-in text-center max-w-3xl mx-auto px-4">
+          <span class="inline-flex items-center gap-1 rounded-full bg-lime-400/10 px-2 py-1 text-[11px] text-lime-300 ring-1 ring-lime-300/20 tracking-tight uppercase animate-line-rise">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap h-3.5 w-3.5">
+              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" class=""></path>
+            </svg>
+            Solutions
+          </span>
+          <h2 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">The</span>
+            <span class="karaoke-word">complete</span>
+            <span class="karaoke-word">development</span>
+            <span class="karaoke-word">platform</span>
+            <span class="karaoke-word"></span>
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-neutral-300 text-sm sm:text-base karaoke-container animate-subtitle-line" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Design,</span>
+            <span class="karaoke-word">build,</span>
+            <span class="karaoke-word">and</span>
+            <span class="karaoke-word">scale</span>
+            <span class="karaoke-word">all</span>
+            <span class="karaoke-word">in</span>
+            <span class="karaoke-word">one</span>
+            <span class="karaoke-word">integrated</span>
+            <span class="karaoke-word">environment.</span>
+            <span class="karaoke-word"></span>
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="space-y-8">
+            <div class="animate-slide-left">
+              <div class="flex items-start gap-2">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-lime-400/15 ring-1 ring-lime-300/20 text-lime-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="command" class="lucide lucide-command h-3.5 w-3.5">
+                    <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"></path>
+                  </svg>
+                </span>
+                <div class="">
+                  <p class="font-medium">Natural language to code</p>
+                  <p class="text-neutral-300 text-sm karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Describe</span>
+                    <span class="karaoke-word">features</span>
+                    <span class="karaoke-word">in</span>
+                    <span class="karaoke-word">plain</span>
+                    <span class="karaoke-word">English</span>
+                    <span class="karaoke-word">and</span>
+                    <span class="karaoke-word">watch</span>
+                    <span class="karaoke-word">them</span>
+                    <span class="karaoke-word">come</span>
+                    <span class="karaoke-word">to</span>
+                    <span class="karaoke-word">life.</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] ring-1 ring-white/10 p-5 relative overflow-hidden hover:bg-white/[0.04] transition-all duration-300 cursor-pointer hover:scale-[1.02]">
+                <div class="pointer-events-none absolute inset-0 opacity-[0.18]" style="background: radial-gradient(800px 300px at 20% 10%, rgba(163,230,53,0.25), transparent 40%), radial-gradient(600px 260px at 80% 120%, rgba(163,230,53,0.12), transparent 40%);"></div>
+                <div class="relative">
+                  <p class="text-xl sm:text-2xl font-semibold tracking-tight">
+                    Build with
+                    <span class="text-lime-300">Voice Commands</span>
+                  </p>
+                  <div class="mt-4 flex items-center gap-2 rounded-full bg-black/50 ring-1 ring-white/10 p-1.5">
+                    <div class="flex-1 rounded-full border border-lime-300/40 bg-neutral-950/40 px-4 py-2 text-sm text-neutral-300">
+                      Create a user dashboard with charts...
+                    </div>
+                    <button class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime-400 text-neutral-950 hover:bg-lime-300 transition">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right h-4 w-4">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="animate-slide-left stagger-delay-2">
+              <div class="flex items-start gap-2">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-lime-400/15 ring-1 ring-lime-300/20 text-lime-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up h-3.5 w-3.5">
+                    <path d="M16 7h6v6"></path>
+                    <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-medium">Track growth metrics in real-time</p>
+                  <p class="text-neutral-300 text-sm karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Visualize</span>
+                    <span class="karaoke-word">performance</span>
+                    <span class="karaoke-word">with</span>
+                    <span class="karaoke-word">interactive</span>
+                    <span class="karaoke-word">dashboards.</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] ring-1 ring-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word">Monthly</span>
+                    <span class="karaoke-word">Growth</span>
+                  </p>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-lime-400/15 px-2 py-1 text-xs text-lime-300 ring-1 ring-lime-300/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up h-3.5 w-3.5">
+                      <path d="M16 7h6v6"></path>
+                      <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+                    </svg>
+                    +42%
+                  </span>
+                </div>
+                <div class="mt-3 h-28 w-full overflow-hidden rounded-lg bg-black/40 ring-1 ring-white/10">
+                  <div class="p-2">
+                    <div class="relative h-20 w-full">
+                      <canvas id="featureYoyChart" width="876" height="160" style="display: block; box-sizing: border-box; height: 80px; width: 438px;"></canvas>
+                    </div>
+                  </div>
+                </div>
+                <p class="mt-2 text-[11px] text-neutral-400 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                  <span class="karaoke-word"></span>
+                  <span class="karaoke-word">User</span>
+                  <span class="karaoke-word">acquisition</span>
+                  <span class="karaoke-word">vs.</span>
+                  <span class="karaoke-word">revenue</span>
+                  <span class="karaoke-word">growth</span>
+                  <span class="karaoke-word">trends.</span>
+                  <span class="karaoke-word"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div class="animate-slide-right">
+              <div class="flex items-start gap-2">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-lime-400/15 ring-1 ring-lime-300/20 text-lime-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-code" class="lucide lucide-file-code h-3.5 w-3.5">
+                    <path d="M10 12.5 8 15l2 2.5"></path>
+                    <path d="m14 12.5 2 2.5-2 2.5"></path>
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-medium">Export production-ready assets</p>
+                  <p class="text-neutral-300 text-sm karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Download</span>
+                    <span class="karaoke-word">complete</span>
+                    <span class="karaoke-word">codebases</span>
+                    <span class="karaoke-word">and</span>
+                    <span class="karaoke-word">documentation</span>
+                    <span class="karaoke-word">with</span>
+                    <span class="karaoke-word">one</span>
+                    <span class="karaoke-word">click.</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] ring-1 ring-white/10 p-5 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-lime-400/20 blur-3xl"></div>
+                <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                  <div class="sm:col-span-1 flex items-center justify-center">
+                    <div class="relative h-24 w-24 rounded-full bg-lime-400/20 ring-1 ring-lime-300/20">
+                      <div class="absolute inset-4 rounded-full bg-lime-400/20"></div>
+                      <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="h-10 w-10 rounded-full bg-black/50 ring-1 ring-white/10 flex items-center justify-center text-lime-300">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download h-5 w-5">
+                            <path d="M12 15V3"></path>
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <path d="m7 10 5 5 5-5"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <p class="font-medium">Complete project ownership</p>
+                    <p class="mt-1 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                      <span class="karaoke-word"></span>
+                      <span class="karaoke-word">Your</span>
+                      <span class="karaoke-word">code,</span>
+                      <span class="karaoke-word">your</span>
+                      <span class="karaoke-word">repository,</span>
+                      <span class="karaoke-word">your</span>
+                      <span class="karaoke-word">infrastructure.</span>
+                      <span class="karaoke-word">Export</span>
+                      <span class="karaoke-word">and</span>
+                      <span class="karaoke-word">host</span>
+                      <span class="karaoke-word">anywhere</span>
+                      <span class="karaoke-word">you</span>
+                      <span class="karaoke-word">want.</span>
+                      <span class="karaoke-word"></span>
+                    </p>
+                    <div class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs hover:bg-white/5 transition cursor-pointer">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package" class="lucide lucide-package h-3.5 w-3.5">
+                        <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path>
+                        <path d="M12 22V12"></path>
+                        <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                        <path d="m7.5 4.27 9 5.15"></path>
+                      </svg>
+                      Export project
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="animate-slide-right stagger-delay-2">
+              <div class="flex items-start gap-2">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-lime-400/15 ring-1 ring-lime-300/20 text-lime-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" class="lucide lucide-message-square h-3.5 w-3.5">
+                    <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </span>
+                <div class="">
+                  <p class="font-medium">Centralized feedback system</p>
+                  <p class="text-neutral-300 text-sm karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Collect,</span>
+                    <span class="karaoke-word">prioritize,</span>
+                    <span class="karaoke-word">and</span>
+                    <span class="karaoke-word">action</span>
+                    <span class="karaoke-word">user</span>
+                    <span class="karaoke-word">feedback</span>
+                    <span class="karaoke-word">automatically.</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] ring-1 ring-white/10 p-5">
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3">
+                    <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-lime-400/15 text-lime-300 ring-1 ring-lime-300/20">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-3.5 w-3.5">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <div class="flex-1">
+                      <p class="text-sm font-medium karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                        <span class="karaoke-word"></span>
+                        <span class="karaoke-word">AI-powered</span>
+                        <span class="karaoke-word">categorization</span>
+                        <span class="karaoke-word"></span>
+                      </p>
+                      <p class="text-xs text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                        <span class="karaoke-word"></span>
+                        <span class="karaoke-word">Automatically</span>
+                        <span class="karaoke-word">tags</span>
+                        <span class="karaoke-word">and</span>
+                        <span class="karaoke-word">groups</span>
+                        <span class="karaoke-word">similar</span>
+                        <span class="karaoke-word">requests</span>
+                        <span class="karaoke-word">for</span>
+                        <span class="karaoke-word">easier</span>
+                        <span class="karaoke-word">prioritization.</span>
+                        <span class="karaoke-word"></span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/5 text ring-1 ring-white/10">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap h-3.5 w-3.5">
+                        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+                      </svg>
+                    </span>
+                    <div class="flex-1">
+                      <p class="text-sm font-medium karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                        <span class="karaoke-word">Priority</span>
+                        <span class="karaoke-word">notifications</span>
+                      </p>
+                      <p class="text-xs text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                        <span class="karaoke-word"></span>
+                        <span class="karaoke-word">Get</span>
+                        <span class="karaoke-word">alerted</span>
+                        <span class="karaoke-word">when</span>
+                        <span class="karaoke-word">critical</span>
+                        <span class="karaoke-word">issues</span>
+                        <span class="karaoke-word">need</span>
+                        <span class="karaoke-word">immediate</span>
+                        <span class="karaoke-word">attention.</span>
+                        <span class="karaoke-word"></span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/5 ring-1 ring-white/10">
+                    <div class="h-full w-3/4 bg-lime-400"></div>
+                  </div>
+                  <p class="text-[11px] text-neutral-400 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">78%</span>
+                    <span class="karaoke-word">of</span>
+                    <span class="karaoke-word">feedback</span>
+                    <span class="karaoke-word">actioned</span>
+                    <span class="karaoke-word">this</span>
+                    <span class="karaoke-word">quarter.</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function() {
+          const el = document.getElementById('featureYoyChart');
+          if (!el || typeof Chart === 'undefined') return;
+          const ctx = el.getContext('2d');
+          const grad = ctx.createLinearGradient(0, 0, 0, 120);
+          grad.addColorStop(0, 'rgba(163,230,53,0.5)');
+          grad.addColorStop(1, 'rgba(163,230,53,0.02)');
+          new Chart(el, {
+            type: 'line',
+            data: {
+              labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+              datasets: [{
+                data: [18, 25, 38, 48, 62, 71],
+                borderColor: 'rgba(163,230,53,0.9)',
+                backgroundColor: grad,
+                tension: 0.35,
+                fill: true,
+                pointRadius: 0
+              },{
+                data: [15, 18, 22, 28, 32, 38],
+                borderColor: 'rgba(255,255,255,0.25)',
+                tension: 0.35,
+                fill: false,
+                borderDash: [6,6],
+                pointRadius: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { enabled: false } },
+              scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 10 } } },
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { display: false } }
+              }
+            }
+          });
+        })();
+      </script>
+    </section>
+
+    <section class="sm:py-24 border-white/5 border-t pt-24 pb-24 relative grid-corners" id="integrations">
+      <div class="grid-corners-bottom"></div>
+      <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+        <div class="animate-in text-center">
+          <span class="inline-flex items-center gap-1 rounded-full bg-lime-400/10 px-2 py-1 text-[11px] text-lime-300 ring-1 ring-lime-300/20 uppercase tracking-tight">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plug" class="lucide lucide-plug h-3.5 w-3.5">
+              <path d="M12 22v-5"></path>
+              <path d="M9 8V2"></path>
+              <path d="M15 8V2"></path>
+              <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+            </svg>
+            Integrations
+          </span>
+          <h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Connect</span>
+            <span class="karaoke-word">your</span>
+            <span class="karaoke-word">entire</span>
+            <span class="karaoke-word">tech</span>
+            <span class="karaoke-word">stack</span>
+            <span class="karaoke-word"></span>
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-neutral-300 karaoke-container animate-subtitle-line" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">One</span>
+            <span class="karaoke-word">platform,</span>
+            <span class="karaoke-word">infinite</span>
+            <span class="karaoke-word">possibilities.</span>
+            <span class="karaoke-word">Sync</span>
+            <span class="karaoke-word">with</span>
+            <span class="karaoke-word">all</span>
+            <span class="karaoke-word">your</span>
+            <span class="karaoke-word">favorite</span>
+            <span class="karaoke-word">tools.</span>
+            <span class="karaoke-word"></span>
+          </p>
+        </div>
+
+        <div class="relative mx-auto mt-12 max-w-4xl">
+          <div class="animate-in stagger-delay-1 flex items-center justify-center gap-6 sm:gap-10">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="github" class="lucide lucide-github h-5 w-5 text-white">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="slack" class="lucide lucide-slack h-5 w-5 text-white">
+                <rect width="3" height="8" x="13" y="2" rx="1.5"></rect>
+                <path d="M19 8.5V10h1.5A1.5 1.5 0 1 0 19 8.5"></path>
+                <rect width="3" height="8" x="8" y="14" rx="1.5"></rect>
+                <path d="M5 15.5V14H3.5A1.5 1.5 0 1 0 5 15.5"></path>
+                <rect width="8" height="3" x="14" y="13" rx="1.5"></rect>
+                <path d="M15.5 19H14v1.5a1.5 1.5 0 1 0 1.5-1.5"></path>
+                <rect width="8" height="3" x="2" y="8" rx="1.5"></rect>
+                <path d="M8.5 5H10V3.5A1.5 1.5 0 1 0 8.5 5"></path>
+              </svg>
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trello" class="lucide lucide-trello h-5 w-5 text-white">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+                <rect width="3" height="9" x="7" y="7"></rect>
+                <rect width="3" height="5" x="14" y="7"></rect>
+              </svg>
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="figma" class="lucide lucide-figma h-5 w-5 text-white">
+                <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
+                <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
+                <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
+                <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path>
+                <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>
+              </svg>
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database" class="lucide lucide-database h-5 w-5 text-white">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+                <path d="M3 12A9 3 0 0 0 21 12"></path>
+              </svg>
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud" class="lucide lucide-cloud h-5 w-5 text-white">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </span>
+          </div>
+
+          <div class="animate-in stagger-delay-2 relative mt-6 h-64">
+            <svg viewBox="0 0 900 360" class="absolute inset-0 w-full h-full" fill="none">
+              <circle cx="150" cy="30" r="4" fill="#A3E635" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"></animate>
+              </circle>
+              <circle cx="270" cy="30" r="4" fill="#A3E635" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="0.2s" repeatCount="indefinite"></animate>
+              </circle>
+              <circle cx="390" cy="30" r="4" fill="#A3E635" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="0.4s" repeatCount="indefinite"></animate>
+              </circle>
+              <circle cx="510" cy="30" r="4" fill="#A3E635" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="0.6s" repeatCount="indefinite"></animate>
+              </circle>
+              <circle cx="630" cy="30" r="4" fill="#A3E635" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="0.8s" repeatCount="indefinite"></animate>
+              </circle>
+              <circle cx="750" cy="30" r="4" fill="#A3E635" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="1s" repeatCount="indefinite"></animate>
+              </circle>
+
+              <path d="M450 300 C 450 200, 300 120, 150 30" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none" style="stroke-dasharray: 600; stroke-dashoffset: 600">
+                <animate attributeName="stroke-dashoffset" values="600;0;600" dur="3s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 210, 360 130, 270 30" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none" style="stroke-dasharray: 520; stroke-dashoffset: 520">
+                <animate attributeName="stroke-dashoffset" values="520;0;520" dur="3s" begin="0.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 150, 420 80, 390 30" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none" style="stroke-dasharray: 450; stroke-dashoffset: 450">
+                <animate attributeName="stroke-dashoffset" values="450;0;450" dur="3s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 150, 480 80, 510 30" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none" style="stroke-dasharray: 450; stroke-dashoffset: 450">
+                <animate attributeName="stroke-dashoffset" values="450;0;450" dur="3s" begin="0.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 210, 540 130, 630 30" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none" style="stroke-dasharray: 520; stroke-dashoffset: 520">
+                <animate attributeName="stroke-dashoffset" values="520;0;520" dur="3s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 200, 600 120, 750 30" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none" style="stroke-dasharray: 600; stroke-dashoffset: 600">
+                <animate attributeName="stroke-dashoffset" values="600;0;600" dur="3s" begin="1s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+            </svg>
+
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-lime-400/20 ring-2 ring-lime-300/40" style="box-shadow: 0 0 20px rgba(163,230,53,0.6), 0 0 40px rgba(163,230,53,0.3);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap h-6 w-6 text-lime-300">
+                  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="animate-in stagger-delay-3 mx-auto mt-12 max-w-4xl">
+          <div class="flex items-center justify-center gap-3 flex-wrap text-sm">
+            <div class="inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="workflow" class="lucide lucide-workflow h-4 w-4 text-lime-300">
+                <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+                <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+                <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+              </svg>
+              <span class="font-medium">Instant sync</span>
+            </div>
+            <div class="hidden sm:block w-24 h-px border-t border-dashed border-lime-300/40"></div>
+            <div class="inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check h-4 w-4 text-lime-300">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span class="font-medium">Enterprise security</span>
+            </div>
+            <div class="hidden sm:block w-24 h-px border-t border-dashed border-lime-300/40"></div>
+            <div class="inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gauge" class="lucide lucide-gauge h-4 w-4 text-lime-300">
+                <path d="m12 14 4-4"></path>
+                <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+              </svg>
+              <span class="font-medium">Real-time updates</span>
+            </div>
+            <div class="hidden sm:block w-24 h-px border-t border-dashed border-lime-300/40"></div>
+            <div class="inline-flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mouse-pointer-click" class="lucide lucide-mouse-pointer-click h-4 w-4 text-lime-300">
+                <path d="M14 4.1 12 6"></path>
+                <path d="m5.1 8-2.9-.8"></path>
+                <path d="m6 12-1.9 2"></path>
+                <path d="M7.2 2.2 8 5.1"></path>
+                <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path>
+              </svg>
+              <span class="font-medium">One-click setup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sm:py-24 grid-corners border-white/5 border-t pt-24 pb-24 relative">
+      <div class="grid-corners-bottom"></div>
+      <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div class="animate-slide-left">
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Concept.</span>
+              <span class="karaoke-word">Code.</span>
+              <span class="karaoke-word">Deploy.</span>
+              <span class="karaoke-word"></span>
+            </h2>
+            <p class="mt-3 text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Transform</span>
+              <span class="karaoke-word">hours</span>
+              <span class="karaoke-word">of</span>
+              <span class="karaoke-word">manual</span>
+              <span class="karaoke-word">work</span>
+              <span class="karaoke-word">into</span>
+              <span class="karaoke-word">minutes.</span>
+              <span class="karaoke-word">Maintain</span>
+              <span class="karaoke-word">full</span>
+              <span class="karaoke-word">control</span>
+              <span class="karaoke-word">with</span>
+              <span class="karaoke-word">human</span>
+              <span class="karaoke-word">oversight</span>
+              <span class="karaoke-word">at</span>
+              <span class="karaoke-word">every</span>
+              <span class="karaoke-word">step.</span>
+              <span class="karaoke-word"></span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 mt-0.5 h-5 w-5 text-lime-300">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Battle-tested code and architecture patterns
+              </li>
+              <li class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 mt-0.5 h-5 w-5 text-lime-300">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Version control with instant rollback capability
+              </li>
+              <li class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 mt-0.5 h-5 w-5 text-lime-300">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Integrated testing and performance monitoring
+              </li>
+            </ul>
+            <div class="mt-6 inline-flex gap-3">
+              <a href="#pricing" class="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-neutral-200 hover:bg-white/5 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="credit-card" class="lucide lucide-credit-card h-5 w-5">
+                  <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+                  <line x1="2" x2="22" y1="10" y2="10"></line>
+                </svg>
+                View plans
+              </a>
+              <a href="#cta" class="inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-neutral-950 font-medium hover:bg-lime-300 transition">
+                Start building
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right h-4 w-4">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="animate-slide-right relative overflow-hidden rounded-2xl ring-1 ring-white/10">
+            <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/c3691670-52f5-409f-a1aa-c66aabcff3e5_1600w.png" alt="Minimal workspace" class="h-full w-full object-cover">
+            <div class="bg-gradient-to-tr from-black/50 via-transparent to-black/20 absolute top-0 right-0 bottom-0 left-0"></div>
+            <div class="absolute bottom-4 left-4 right-4 rounded-xl bg-black/60 p-4 ring-1 ring-white/10">
+              <div class="flex text-sm items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" class="lucide lucide-bot h-4 w-4 text-lime-300">
+                    <path d="M12 8V4H8"></path>
+                    <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                    <path d="M2 14h2"></path>
+                    <path d="M20 14h2"></path>
+                    <path d="M15 13v2"></path>
+                    <path d="M9 13v2"></path>
+                  </svg>
+                  <span class="font-medium">AI Assistant</span>
+                </div>
+                <span class="text-xs text-neutral-400">
+                  24 tasks · 8 running
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Glass Compass Orb -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30" style="animation: compassFloat 8s ease-in-out infinite;">
+          <div class="relative" style="width: 180px; height: 180px;">
+            <!-- Outer glass ring -->
+            <div class="absolute inset-0 rounded-full border-2 border-white/20 backdrop-blur-xl" style="background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03)); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 2px 8px rgba(255, 255, 255, 0.2); animation: compassRotate 20s linear infinite;">
+              <!-- Glass highlight -->
+              <div class="absolute inset-0 rounded-full bg-gradient-to-br from-white/30 via-transparent to-transparent opacity-60"></div>
+            </div>
+
+            <!-- Middle compass ring -->
+            <div class="absolute inset-6 rounded-full border border-lime-300/30 backdrop-blur-md" style="background: rgba(163, 230, 53, 0.08); box-shadow: 0 0 20px rgba(163, 230, 53, 0.3), inset 0 1px 4px rgba(255, 255, 255, 0.15); animation: compassPulse 4s ease-in-out infinite;">
+              <!-- Cardinal points -->
+              <div class="absolute top-2 left-1/2 -translate-x-1/2 text-lime-300 text-xs font-semibold" style="text-shadow: 0 0 8px rgba(163, 230, 53, 0.8);">
+                N
+              </div>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-white/40 text-xs">
+                S
+              </div>
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 text-white/40 text-xs">
+                E
+              </div>
+              <div class="absolute left-2 top-1/2 -translate-y-1/2 text-white/40 text-xs">
+                W
+              </div>
+            </div>
+
+            <!-- Center orb -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="relative w-20 h-20 rounded-full border-2 border-lime-300/40 backdrop-blur-xl overflow-hidden" style="background: linear-gradient(135deg, rgba(163, 230, 53, 0.25) 0%, rgba(163, 230, 53, 0.08) 100%); box-shadow: 0 12px 40px rgba(163, 230, 53, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.3);">
+                <!-- Glare effect -->
+                <div class="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent"></div>
+
+                <!-- Compass needle -->
+                <div class="absolute inset-0 flex items-center justify-center" style="animation: compassNeedle 6s ease-in-out infinite;">
+                  <div class="relative w-1 h-12" style="transform-origin: center center;">
+                    <!-- North needle (red) -->
+                    <div class="absolute top-0 left-0 w-full h-6 bg-gradient-to-b from-lime-400 to-lime-300" style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%); filter: drop-shadow(0 2px 4px rgba(163, 230, 53, 0.6));"></div>
+                    <!-- South needle (white) -->
+                    <div class="absolute bottom-0 left-0 w-full h-6 bg-gradient-to-t from-white/60 to-white/30" style="clip-path: polygon(0% 0%, 100% 0%, 50% 100%);"></div>
+                    <!-- Center pin -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white ring-1 ring-lime-300/50" style="box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);"></div>
+                  </div>
+                </div>
+
+                <!-- Center icon -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-30">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lime-300">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orbiting particles -->
+            <div class="absolute w-2 h-2 rounded-full bg-lime-400/80 backdrop-blur-sm ring-1 ring-lime-300/50" style="top: 15px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 10px rgba(163, 230, 53, 0.8); animation: orbitCompass1 10s linear infinite;"></div>
+            <div class="absolute w-1.5 h-1.5 rounded-full bg-white/60 backdrop-blur-sm ring-1 ring-white/40" style="top: 50%; right: 15px; transform: translateY(-50%); box-shadow: 0 0 8px rgba(255, 255, 255, 0.6); animation: orbitCompass2 12s linear infinite;"></div>
+            <div class="absolute w-2 h-2 rounded-full bg-lime-300/60 backdrop-blur-sm ring-1 ring-lime-300/40" style="bottom: 15px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 10px rgba(163, 230, 53, 0.6); animation: orbitCompass3 14s linear infinite;"></div>
+          </div>
+
+          <!-- Info label -->
+          <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 rounded-xl border border-white/10 backdrop-blur-md px-4 py-2 text-xs whitespace-nowrap" style="background: rgba(0, 0, 0, 0.4); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-lime-400" style="animation: pulse 2s ease-in-out infinite;"></div>
+              <span class="text-neutral-300 font-medium">
+                Navigation Active
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes compassFloat {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+            50% { transform: translate(-50%, -50%) translateY(-20px); }
+          }
+          @keyframes compassRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          @keyframes compassPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+          }
+          @keyframes compassNeedle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+          }
+          @keyframes orbitCompass1 {
+            0% { transform: translateX(-50%) rotate(0deg) translateX(90px) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg) translateX(90px) rotate(-360deg); }
+          }
+          @keyframes orbitCompass2 {
+            0% { transform: translateY(-50%) rotate(120deg) translateX(90px) rotate(-120deg); }
+            100% { transform: translateY(-50%) rotate(480deg) translateX(90px) rotate(-480deg); }
+          }
+          @keyframes orbitCompass3 {
+            0% { transform: translateX(-50%) rotate(240deg) translateX(90px) rotate(-240deg); }
+            100% { transform: translateX(-50%) rotate(600deg) translateX(90px) rotate(-600deg); }
+          }
+        </style>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="sm:py-24 grid-corners pt-16 pb-16 relative" id="why">
+      <div class="grid-corners-bottom"></div>
+      <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+        <div class="animate-in mx-auto max-w-3xl text-center">
+          <span class="inline-flex items-center gap-1 rounded-full bg-lime-400/10 px-2 py-1 text-[11px] text-lime-300 ring-1 ring-lime-300/20 uppercase tracking-tight">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="lucide lucide-users h-3.5 w-3.5">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg>
+            Team
+          </span>
+          <h2 class="sm:text-5xl text-4xl font-semibold tracking-tight mt-4 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Meet</span>
+            <span class="karaoke-word">the</span>
+            <span class="karaoke-word">team</span>
+            <span class="karaoke-word">that</span>
+            <span class="karaoke-word">talks</span>
+            <span class="karaoke-word">to</span>
+            <span class="karaoke-word">AI</span>
+            <span class="karaoke-word">like</span>
+            <span class="karaoke-word">it's</span>
+            <span class="karaoke-word">a</span>
+            <span class="karaoke-word">pet</span>
+            <span class="karaoke-word"></span>
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-neutral-300 text-sm sm:text-base karaoke-container animate-subtitle-line" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">The</span>
+            <span class="karaoke-word">humans</span>
+            <span class="karaoke-word">behind</span>
+            <span class="karaoke-word">the</span>
+            <span class="karaoke-word">models</span>
+            <span class="karaoke-word">builders,</span>
+            <span class="karaoke-word">dreamers,</span>
+            <span class="karaoke-word">and</span>
+            <span class="karaoke-word">delightful</span>
+            <span class="karaoke-word">nerds.</span>
+            <span class="karaoke-word"></span>
+          </p>
+        </div>
+
+        <div class="flex mt-16 relative items-center justify-center" style="perspective: 1200px;">
+          <button id="teamPrevBtn" class="absolute left-4 z-20 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black/50 ring-1 ring-white/10 hover:bg-white/5 transition" aria-label="Previous">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="relative w-full max-w-md h-[500px] flex items-center justify-center">
+            <div class="flex transition-transform duration-500 ease-out absolute top-0 right-0 bottom-0 left-0 items-center justify-center" style="transform-style: preserve-3d;" id="carouselTrack">
+              <div class="carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ring-1 ring-white/10 transition-all duration-500" data-index="0" style="transform: translateX(-360px) scale(0.85) rotateY(20deg); opacity: 0.4; filter: brightness(0.6); z-index: 2;">
+                <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/e22892ae-580d-4f98-b6c4-47cacdd0c9d3_800w.webp" alt="Team member" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/20 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-lime-300">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span class="text-white">Growth Lead</span>
+                  </div>
+                  <p class="text-xl font-semibold text-white tracking-tight">
+                    John Alvarez
+                  </p>
+                </div>
+              </div>
+
+              <div class="carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ring-1 ring-white/10 transition-all duration-500" data-index="1" style="transform: translateX(-180px) scale(0.9) rotateY(10deg); opacity: 0.6; filter: brightness(0.75); z-index: 5;">
+                <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/118fb7f9-cdd4-4a2a-89bd-3170e009a9a4_800w.webp" alt="Team member" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/20 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-lime-300">
+                      <path d="M12 8V4H8"></path>
+                      <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                      <path d="M2 14h2"></path>
+                      <path d="M20 14h2"></path>
+                      <path d="M15 13v2"></path>
+                      <path d="M9 13v2"></path>
+                    </svg>
+                    <span class="text-white">AI Lead</span>
+                  </div>
+                  <p class="text-xl font-semibold tracking-tight text-white">
+                    Jackson Mitchel
+                  </p>
+                </div>
+              </div>
+
+              <div class="carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ring-2 ring-lime-300/40 bg-lime-400/10 transition-all duration-500" data-index="2" style="transform: translateX(0px) scale(1) rotateY(0deg); opacity: 1; z-index: 10; box-shadow: rgba(163, 230, 53, 0.3) 0px 20px 60px; filter: brightness(1);">
+                <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/5e1c1b8c-f44b-4a81-abaf-0241f388c8ff_800w.jpg" alt="Team member" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                <div class="absolute top-6 right-6">
+                  <div class="inline-flex items-center gap-1 rounded-full bg-lime-400 px-3 py-1.5 text-xs font-medium text-neutral-950">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3">
+                      <path d="M12 2v20M2 12h20"></path>
+                    </svg>
+                    Featured
+                  </div>
+                </div>
+                <div class="absolute bottom-8 left-8 right-8">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs ring-1 ring-white/20 backdrop-blur-md mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-lime-300">
+                      <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                      <rect width="20" height="14" x="2" y="6" rx="2"></rect>
+                    </svg>
+                    <span class="text-white">Product Head</span>
+                  </div>
+                  <p class="text-3xl font-bold text-white tracking-tight mb-1">
+                    Jenny Doe
+                  </p>
+                  <p class="text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+                    <span class="karaoke-word"></span>
+                    <span class="karaoke-word">Leading</span>
+                    <span class="karaoke-word">product</span>
+                    <span class="karaoke-word">vision</span>
+                    <span class="karaoke-word">&amp;</span>
+                    <span class="karaoke-word">strategy</span>
+                    <span class="karaoke-word"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ring-1 ring-white/10 transition-all duration-500" data-index="3" style="transform: translateX(180px) scale(0.9) rotateY(-10deg); opacity: 0.6; filter: brightness(0.75); z-index: 5;">
+                <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/6c1697f5-cb65-4307-a9e2-c0560b4e3a68_800w.webp" alt="Team member" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/20 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-lime-300">
+                      <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="text-white">Social Media Head</span>
+                  </div>
+                  <p class="text-xl font-semibold tracking-tight text-white">
+                    Armenia Sean
+                  </p>
+                </div>
+              </div>
+
+              <div class="carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ring-1 ring-white/10 transition-all duration-500" data-index="4" style="transform: translateX(360px) scale(0.85) rotateY(-20deg); opacity: 0.4; filter: brightness(0.6); z-index: 2;">
+                <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/11c70762-35c0-4a1d-bdd9-40176c7ee60b_800w.webp" alt="Team member" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/20 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-lime-300">
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                      <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+                      <polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>
+                      <polyline points="21 12 16.5 14.6 16.5 19.79"></polyline>
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                      <line x1="12" x2="12" y1="22.08" y2="12"></line>
+                    </svg>
+                    <span class="text-white">Design Lead</span>
+                  </div>
+                  <p class="text-xl font-semibold tracking-tight text-white">
+                    Maya Patel
+                  </p>
+                </div>
+              </div>
+
+              <div class="carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ring-1 ring-white/10 transition-all duration-500" data-index="5" style="transform: translateX(540px) scale(0.75) rotateY(-45deg); opacity: 0; filter: brightness(0.5); z-index: 1;">
+                <img src="https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/986db8ed-1c5d-42fb-8c1d-4b3716d2e317_3840w.jpg" alt="Team member" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs ring-1 ring-white/20 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-lime-300">
+                      <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                      <path d="M9 3v18"></path>
+                      <path d="m16 15-3-3 3-3"></path>
+                    </svg>
+                    <span class="text-white">Platform Engineer</span>
+                  </div>
+                  <p class="text-xl font-semibold tracking-tight text-white">
+                    Liam Becker
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="teamNextBtn" class="absolute right-4 z-20 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black/50 ring-1 ring-white/10 hover:bg-white/5 transition" aria-label="Next">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const cards = [
+            { name: 'Sofia Alvarez', role: 'Growth Lead', img: 'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=1200&q=80&auto=format&fit=crop' },
+            { name: 'Jackson Mitchel', role: 'AI Lead', img: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=1200&q=80&auto=format&fit=crop' },
+            { name: 'John Doe', role: 'Product Head', img: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=1200&q=80&auto=format&fit=crop' },
+            { name: 'Armenia Sean', role: 'Social Media Head', img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&q=80&auto=format&fit=crop' },
+            { name: 'Maya Patel', role: 'Design Lead', img: 'https://images.unsplash.com/photo-1541534401786-2077eed87a2d?w=1200&q=80&auto=format&fit=crop' },
+            { name: 'Liam Becker', role: 'Platform Engineer', img: 'https://images.unsplash.com/photo-1544005316-04d7f94c1d27?w=1200&q=80&auto=format&fit=crop' }
+          ];
+
+          let currentIndex = 2;
+          const prevBtn = document.getElementById('teamPrevBtn');
+          const nextBtn = document.getElementById('teamNextBtn');
+          const carouselCards = document.querySelectorAll('.carousel-card');
+
+          function updateCarousel() {
+            carouselCards.forEach((card, i) => {
+              const relativePos = i - currentIndex;
+              let transform = '';
+              let opacity = 1;
+              let filter = 'brightness(1)';
+              let zIndex = 1;
+              let ringClass = 'ring-1 ring-white/10';
+              let shadow = '';
+
+              if (relativePos === 0) {
+                transform = 'translateX(0) scale(1) rotateY(0deg)';
+                opacity = 1;
+                zIndex = 10;
+                ringClass = 'ring-2 ring-lime-300/40';
+                shadow = '0 20px 60px rgba(163,230,53,0.3)';
+              } else if (relativePos === -1) {
+                transform = 'translateX(-180px) scale(0.9) rotateY(10deg)';
+                opacity = 0.6;
+                filter = 'brightness(0.75)';
+                zIndex = 5;
+              } else if (relativePos === 1) {
+                transform = 'translateX(180px) scale(0.9) rotateY(-10deg)';
+                opacity = 0.6;
+                filter = 'brightness(0.75)';
+                zIndex = 5;
+              } else if (relativePos === -2) {
+                transform = 'translateX(-360px) scale(0.85) rotateY(20deg)';
+                opacity = 0.4;
+                filter = 'brightness(0.6)';
+                zIndex = 2;
+              } else if (relativePos === 2) {
+                transform = 'translateX(360px) scale(0.85) rotateY(-20deg)';
+                opacity = 0.4;
+                filter = 'brightness(0.6)';
+                zIndex = 2;
+              } else {
+                transform = `translateX(${relativePos * 180}px) scale(0.75) rotateY(${-relativePos * 15}deg)`;
+                opacity = 0;
+                filter = 'brightness(0.5)';
+                zIndex = 1;
+              }
+
+              card.style.transform = transform;
+              card.style.opacity = opacity;
+              card.style.filter = filter;
+              card.style.zIndex = zIndex;
+              card.style.boxShadow = shadow;
+              card.className = `carousel-card absolute w-80 h-[460px] rounded-2xl overflow-hidden ${ringClass} ${relativePos === 0 ? 'bg-lime-400/10' : ''} transition-all duration-500`;
+            });
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+              currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+              updateCarousel();
+            });
+          }
+
+          if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+              currentIndex = (currentIndex + 1) % cards.length;
+              updateCarousel();
+            });
+          }
+
+          updateCarousel();
+        })();
+      </script>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-16 sm:py-24 border-t border-white/5 relative grid-corners">
+      <div class="grid-corners-bottom"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="animate-in mx-auto max-w-3xl text-center">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true" data-karaoke-animated="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Transparent</span>
+            <span class="karaoke-word">pricing</span>
+            <span class="karaoke-word">for</span>
+            <span class="karaoke-word">every</span>
+            <span class="karaoke-word">team</span>
+            <span class="karaoke-word"></span>
+          </h2>
+          <p class="mt-3 text-neutral-300 karaoke-container animate-subtitle-line" data-karaoke-wrapped="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Start</span>
+            <span class="karaoke-word">free.</span>
+            <span class="karaoke-word">Upgrade</span>
+            <span class="karaoke-word">only</span>
+            <span class="karaoke-word">when</span>
+            <span class="karaoke-word">you</span>
+            <span class="karaoke-word">need</span>
+            <span class="karaoke-word">to</span>
+            <span class="karaoke-word">scale.</span>
+            <span class="karaoke-word"></span>
+          </p>
+          <div class="mt-6 flex items-center justify-center gap-3 text-sm">
+            <span class="text-neutral-300">Monthly</span>
+            <button id="billingToggle" aria-pressed="false" class="relative h-6 w-11 rounded-full bg-white/10 ring-1 ring-white/10 transition">
+              <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white translate-x-0 transition-transform"></span>
+            </button>
+            <div class="inline-flex items-center gap-2 rounded-full bg-lime-400/10 px-2 py-1 text-xs text-lime-300 ring-1 ring-lime-300/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-3.5 w-3.5">
+                <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+                <path d="M20 2v4"></path>
+                <path d="M22 4h-4"></path>
+                <circle cx="4" cy="20" r="2"></circle>
+              </svg>
+              Save 25%
+            </div>
+            <span class="text-neutral-300">Yearly</span>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="animate-scale stagger-delay-1 rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:bg-white/[0.04] transition-all duration-300 cursor-pointer hover:scale-[1.02]">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true">
+                <span class="karaoke-word">Developer</span>
+              </h3>
+              <span class="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-xs ring-1 ring-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" class="lucide lucide-rocket h-3.5 w-3.5 text-lime-300">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+                Free forever
+              </span>
+            </div>
+            <p class="mt-1 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Perfect</span>
+              <span class="karaoke-word">for</span>
+              <span class="karaoke-word">solo</span>
+              <span class="karaoke-word">developers</span>
+              <span class="karaoke-word">and</span>
+              <span class="karaoke-word">side</span>
+              <span class="karaoke-word">projects.</span>
+              <span class="karaoke-word"></span>
+            </p>
+            <div class="mt-6 flex items-end gap-1">
+              <span class="text-4xl font-semibold tracking-tight" id="starterPrice">
+                $0
+              </span>
+              <span class="mb-1 text-sm text-neutral-400">/month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                5 active projects
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Community forum access
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Core generation features
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Basic analytics
+              </li>
+            </ul>
+            <a href="#cta" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 px-5 py-3 font-medium hover:bg-white/5 transition">
+              Get started free
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right h-4 w-4">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="animate-scale stagger-delay-2 relative rounded-2xl border border-lime-300/30 bg-gradient-to-b from-lime-400/10 to-transparent p-6 ring-1 ring-lime-300/20 hover:bg-lime-400/15 transition-all duration-300 cursor-pointer hover:scale-[1.02]">
+            <div class="absolute -top-3 right-6 inline-flex items-center gap-1 rounded-full bg-lime-400 px-2 py-1 text-xs text-neutral-950">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap h-3.5 w-3.5">
+                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+              </svg>
+              Most popular
+            </div>
+            <h3 class="text-xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true">
+              <span class="karaoke-word">Professional</span>
+            </h3>
+            <p class="mt-1 text-sm text-neutral-300 karaoke-container" data-karaoke-wrapped="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">For</span>
+              <span class="karaoke-word">teams</span>
+              <span class="karaoke-word">building</span>
+              <span class="karaoke-word">serious</span>
+              <span class="karaoke-word">applications</span>
+              <span class="karaoke-word">at</span>
+              <span class="karaoke-word">scale.</span>
+              <span class="karaoke-word"></span>
+            </p>
+            <div class="mt-6 flex items-end gap-1">
+              <span class="text-4xl font-semibold tracking-tight" id="proPrice">
+                $49
+              </span>
+              <span class="mb-1 text-sm text-neutral-400">/month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Unlimited projects
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Priority email support
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Advanced AI models
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Team collaboration tools
+              </li>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check h-4 w-4 text-lime-300">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                Custom domain &amp; SSO
+              </li>
+            </ul>
+            <a href="#cta" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-neutral-950 font-medium hover:bg-lime-300 transition">
+              Start 14-day trial
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right h-4 w-4">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faqs" class="py-16 sm:py-24 relative grid-corners">
+      <div class="grid-corners-bottom"></div>
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="animate-in text-center">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight karaoke-container" data-karaoke-wrapped="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Frequently</span>
+            <span class="karaoke-word">asked</span>
+            <span class="karaoke-word">questions</span>
+            <span class="karaoke-word"></span>
+          </h2>
+          <p class="mt-3 text-neutral-300 karaoke-container animate-subtitle-line" data-karaoke-wrapped="true">
+            <span class="karaoke-word"></span>
+            <span class="karaoke-word">Everything</span>
+            <span class="karaoke-word">you</span>
+            <span class="karaoke-word">need</span>
+            <span class="karaoke-word">to</span>
+            <span class="karaoke-word">know</span>
+            <span class="karaoke-word">about</span>
+            <span class="karaoke-word">the</span>
+            <span class="karaoke-word">platform.</span>
+            <span class="karaoke-word"></span>
+          </p>
+        </div>
+        <div class="mt-10 space-y-3">
+          <details class="animate-in stagger-delay-1 group rounded-xl border border-white/10 bg-white/[0.02] p-5 open:bg-white/[0.03] hover:bg-white/[0.04] transition-all duration-300 cursor-pointer">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-medium">Can I export my entire codebase?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" class="lucide lucide-chevron-down h-5 w-5 transition group-open:rotate-180">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-neutral-300">
+              Absolutely. You maintain complete ownership and can export
+              everything at any time to host anywhere.
+            </p>
+          </details>
+          <details class="animate-in stagger-delay-2 group rounded-xl border border-white/10 bg-white/[0.02] p-5 open:bg-white/[0.03]">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-medium">How do you protect my data?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" class="lucide lucide-chevron-down h-5 w-5 transition group-open:rotate-180">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-neutral-300">
+              End-to-end encryption, SOC 2 compliance, and granular access
+              controls ensure your data stays secure.
+            </p>
+          </details>
+          <details class="animate-in stagger-delay-3 group rounded-xl border border-white/10 bg-white/[0.02] p-5 open:bg-white/[0.03]">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-medium">Is self-hosting available?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" class="lucide lucide-chevron-down h-5 w-5 transition group-open:rotate-180">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-neutral-300">
+              Yes, enterprise customers can deploy on their own infrastructure
+              or private cloud environments.
+            </p>
+          </details>
+          <details class="animate-in stagger-delay-4 group rounded-xl border border-white/10 bg-white/[0.02] p-5 open:bg-white/[0.03]">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-medium">What tech stacks are supported?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" class="lucide lucide-chevron-down h-5 w-5 transition group-open:rotate-180">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-neutral-300">
+              React, Next.js, Vue, Node.js, Python, and more. We constantly add
+              support for modern frameworks.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 sm:py-24 relative grid-corners">
+      <div class="grid-corners-bottom"></div>
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="animate-slide-left">
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight karaoke-container animate-title-line" data-karaoke-wrapped="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Get</span>
+              <span class="karaoke-word">in</span>
+              <span class="karaoke-word">touch</span>
+              <span class="karaoke-word"></span>
+            </h2>
+            <p class="mt-3 text-neutral-300 karaoke-container animate-subtitle-line" data-karaoke-wrapped="true">
+              <span class="karaoke-word"></span>
+              <span class="karaoke-word">Share</span>
+              <span class="karaoke-word">your</span>
+              <span class="karaoke-word">vision</span>
+              <span class="karaoke-word">and</span>
+              <span class="karaoke-word">we'll</span>
+              <span class="karaoke-word">help</span>
+              <span class="karaoke-word">you</span>
+              <span class="karaoke-word">build</span>
+              <span class="karaoke-word">it</span>
+              <span class="karaoke-word">with</span>
+              <span class="karaoke-word">the</span>
+              <span class="karaoke-word">perfect</span>
+              <span class="karaoke-word">solution.</span>
+              <span class="karaoke-word"></span>
+            </p>
+            <div class="mt-6 space-y-4 text-sm">
+              <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail h-5 w-5 text-lime-300">
+                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                </svg>
+                hello@synthesize.dev
+              </div>
+              <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin h-5 w-5 text-lime-300">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Global · Remote First
+              </div>
+            </div>
+          </div>
+          <form class="animate-slide-right rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="">
+                <label class="text-xs text-neutral-400">First name</label>
+                <input type="text" class="mt-1 w-full rounded-lg bg-black/50 px-3 py-2 text-sm ring-1 ring-white/10 focus:ring-2 focus:ring-lime-300/40 focus:outline-none transition" placeholder="Alex">
+              </div>
+              <div class="">
+                <label class="text-xs text-neutral-400">Last name</label>
+                <input type="text" class="mt-1 w-full rounded-lg bg-black/50 px-3 py-2 text-sm ring-1 ring-white/10 focus:ring-2 focus:ring-lime-300/40 focus:outline-none transition" placeholder="Chen">
+              </div>
+            </div>
+            <div class="">
+              <label class="text-xs text-neutral-400">Email address</label>
+              <input type="email" class="mt-1 w-full rounded-lg bg-black/50 px-3 py-2 text-sm ring-1 ring-white/10 focus:ring-2 focus:ring-lime-300/40 focus:outline-none transition" placeholder="alex@company.com">
+            </div>
+            <div class="">
+              <label class="text-xs text-neutral-400">
+                Tell us about your project
+              </label>
+              <textarea rows="4" class="focus:ring-2 focus:ring-lime-300/40 focus:outline-none transition resize-none text-sm bg-black/50 w-full rounded-lg ring-white/10 ring-1 mt-1 pt-2 pr-3 pb-2 pl-3" placeholder="I'm building an app that..."></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-neutral-950 font-medium hover:bg-lime-300 transition">
+              Send message
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send h-4 w-4">
+                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+                <path d="m21.854 2.147-10.94 10.939"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-white/5 border-t pt-12 pb-12 relative" style="border-top: 1px solid rgba(163, 230, 53, 0.15); background: linear-gradient(to bottom, rgba(163, 230, 53, 0.08) 0%, transparent 100px); position: relative;">
+      <!-- Lime glow effect on top border -->
+      <div style="position: absolute; top: -1px; left: 50%; transform: translateX(-50%); width: 60%; height: 1px; background: linear-gradient(to right, transparent 0%, rgba(163, 230, 53, 0.6) 50%, transparent 100%); filter: blur(4px); pointer-events: none;"></div>
+      <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40%; height: 40px; background: radial-gradient(ellipse at center, rgba(163, 230, 53, 0.15) 0%, transparent 70%); filter: blur(20px); pointer-events: none;"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="">
+            <div class="flex items-center gap-3">
+              <span class="text-lg font-semibold tracking-tight w-32 h-14 bg-[url(https://hoirqrkdgbmvpwutwuwj-all.supabase.co/storage/v1/object/public/assets/assets/ad457b1a-a911-459d-9f7b-35c6d76ae781_1600w.png)] bg-cover"></span>
+            </div>
+            <p class="mt-3 text-sm text-neutral-400">
+              Build faster with AI-powered development.
+            </p>
+          </div>
+          <div class="">
+            <h4 class="text-sm font-medium">Product</h4>
+            <ul class="mt-3 space-y-2 text-sm text-neutral-400">
+              <li>
+                <a href="#features" class="hover:text-white transition">
+                  Features
+                </a>
+              </li>
+              <li class="">
+                <a href="#pricing" class="hover:text-white transition">
+                  Pricing
+                </a>
+              </li>
+              <li class="">
+                <a href="#faqs" class="hover:text-white transition">FAQ</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition">Changelog</a>
+              </li>
+            </ul>
+          </div>
+          <div class="">
+            <h4 class="text-sm font-medium">Company</h4>
+            <ul class="mt-3 space-y-2 text-sm text-neutral-400">
+              <li class="">
+                <a href="#why" class="hover:text-white transition">About</a>
+              </li>
+              <li class="">
+                <a href="#contact" class="hover:text-white transition">
+                  Contact
+                </a>
+              </li>
+              <li class="">
+                <a href="#" class="hover:text-white transition">Careers</a>
+              </li>
+              <li class="">
+                <a href="#" class="hover:text-white transition">Blog</a>
+              </li>
+            </ul>
+          </div>
+          <div class="">
+            <h4 class="text-sm font-medium">Legal</h4>
+            <ul class="mt-3 space-y-2 text-sm text-neutral-400">
+              <li>
+                <a href="#" class="hover:text-white transition">Privacy</a>
+              </li>
+              <li><a href="#" class="hover:text-white transition">Terms</a></li>
+              <li>
+                <a href="#" class="hover:text-white transition">Security</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition">Compliance</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-400">
+          <p class="">© 2024 Hova. All rights reserved.</p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="hover:text-white transition" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+              </svg>
+            </a>
+            <a href="#" class="hover:text-white transition" aria-label="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+            <a href="#" class="hover:text-white transition" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Initialize Lucide icons
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Billing toggle
+      const billingToggle = document.getElementById('billingToggle');
+      const starterPrice = document.getElementById('starterPrice');
+      const proPrice = document.getElementById('proPrice');
+      if (billingToggle && starterPrice && proPrice) {
+        billingToggle.addEventListener('click', () => {
+          const isYearly = billingToggle.getAttribute('aria-pressed') === 'false';
+          billingToggle.setAttribute('aria-pressed', isYearly);
+          const toggle = billingToggle.querySelector('span');
+          if (toggle) {
+            toggle.style.transform = isYearly ? 'translateX(1.25rem)' : 'translateX(0)';
+          }
+          starterPrice.textContent = '$0';
+          proPrice.textContent = isYearly ? '$37' : '$49';
+        });
+      }
+
+      // Intersection Observer for animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-in, .animate-slide-left, .animate-slide-right, .animate-scale').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Chart.js initialization
+      (function() {
+        const el = document.getElementById('velocityChart');
+        if (!el || typeof Chart === 'undefined') return;
+        const ctx = el.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 140);
+        gradient.addColorStop(0, 'rgba(163,230,53,0.6)');
+        gradient.addColorStop(1, 'rgba(163,230,53,0.02)');
+        new Chart(el, {
+          type: 'line',
+          data: {
+            labels: ['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6','Week 7','Week 8'],
+            datasets: [{
+              label: 'With Synthesize',
+              data: [12, 28, 45, 68, 82, 92, 98, 100],
+              borderColor: 'rgba(163,230,53,0.9)',
+              backgroundColor: gradient,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 0,
+              borderWidth: 2
+            },{
+              label: 'Traditional',
+              data: [8, 12, 18, 22, 28, 32, 38, 42],
+              borderColor: 'rgba(255,255,255,0.3)',
+              backgroundColor: 'transparent',
+              tension: 0.4,
+              fill: false,
+              borderDash: [8,4],
+              pointRadius: 0,
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            },
+            scales: {
+              x: {
+                grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 10 } }
+              },
+              y: {
+                grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                ticks: { display: false }
+              }
+            }
+          }
+        });
+      })();
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href !== '#' && href !== '#cta') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // Close mobile menu if open
+              if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+              }
+            }
+          }
+        });
+      });
+    </script>
+
+    <script>
+      (function() {
+        const lineRiseObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.animate-line-rise, .animate-subtitle-rise').forEach(el => {
+          lineRiseObserver.observe(el);
+        });
+      })();
+    </script>
+    <script>
+      (function() {
+        function wrapWordsForKaraoke(element) {
+          if (element.dataset.karaokeWrapped) return;
+          const text = element.textContent;
+          const words = text.split(/\s+/);
+          element.innerHTML = words.map(word => `<span class="karaoke-word">${word}</span>`).join(' ');
+          element.classList.add('karaoke-container');
+          element.dataset.karaokeWrapped = 'true';
+        }
+
+        function animateKaraoke(element) {
+          const words = element.querySelectorAll('.karaoke-word');
+          if (!words.length) return;
+
+          element.classList.add('is-animating');
+
+          words.forEach((word, index) => {
+            setTimeout(() => {
+              word.classList.add('is-active');
+              setTimeout(() => {
+                word.classList.remove('is-active');
+                word.classList.add('is-completed');
+                if (index === words.length - 1) {
+                  element.classList.remove('is-animating');
+                }
+              }, 150);
+            }, index * 80);
+          });
+        }
+
+        const karaokeObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.dataset.karaokeAnimated) {
+              entry.target.dataset.karaokeAnimated = 'true';
+              animateKaraoke(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+
+        function initKaraoke() {
+          const selectors = [
+            'section h1',
+            'section h2',
+            'section h3',
+            'section p.text-neutral-300',
+            'section p.text-neutral-400',
+            'section p.text-base',
+            'section p.text-lg',
+            'section p.text-sm'
+          ];
+
+          selectors.forEach(selector => {
+            document.querySelectorAll(selector).forEach(element => {
+              if (element.closest('footer')) return;
+              if (element.closest('header')) return;
+              if (element.closest('form')) return;
+              if (element.closest('details')) return;
+              if (element.querySelector('svg')) return;
+              if (element.querySelector('button')) return;
+              if (element.querySelector('a')) return;
+
+              wrapWordsForKaraoke(element);
+              karaokeObserver.observe(element);
+            });
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initKaraoke);
+        } else {
+          initKaraoke();
+        }
+      })();
+    </script>
+
+    <script>
+      (function() {
+        const titleObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.animate-title-line, .animate-subtitle-line').forEach(el => {
+          titleObserver.observe(el);
+        });
+      })();
+    </script>
+  
+</body></html>

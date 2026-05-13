@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Job App Flow</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Hide scrollbars for cleaner mobile flow preview */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Custom Font Family (Fallback to Inter if not explicitly loaded, keeping it clean) */
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Border Gradient Utilities */
+        .premium-border {
+            position: relative;
+            background: #242426;
+            border-radius: 32px;
+            z-index: 1;
+        }
+        .premium-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 33px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-[#D19E15] min-h-screen flex items-center justify-start lg:justify-center p-4 lg:p-12 overflow-x-auto no-scrollbar">
+
+    <!-- Container for the 3 screens -->
+    <div class="flex flex-row gap-8 items-start w-max mx-auto px-4 lg:px-0 pb-8 pt-8">
+
+        <!-- SCREEN 1: Home -->
+        <main class="w-[390px] h-[844px] bg-[#1C1C1E] rounded-[40px] shadow-2xl relative overflow-hidden flex flex-col shrink-0 border border-white/5">
+
+            <!-- Content Area -->
+            <div class="flex-1 overflow-y-auto no-scrollbar px-6 pt-12 pb-28">
+
+                <!-- Header -->
+                <header class="flex justify-between items-start mb-8">
+                    <div>
+                        <h1 class="text-white text-2xl font-semibold tracking-tight reveal-text leading-tight mb-1">Hello,<br>Sarah!</h1>
+                        <p class="text-[#8E8E93] text-xs font-normal">Wish you good day.</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" alt="Profile" class="w-10 h-10 rounded-full object-cover border border-white/10" style="object-position: center 20%;">
+                            <div class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-[#1C1C1E] rounded-full"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Search -->
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="flex-1 bg-[#28282B] rounded-[20px] px-5 py-4 flex items-center gap-3">
+                        <iconify-icon icon="solar:magnifier-linear" class="text-[#8E8E93] text-xl"></iconify-icon>
+                        <input type="text" placeholder="Search for job title" class="bg-transparent border-none outline-none text-white text-sm w-full placeholder:text-[#8E8E93]">
+                    </div>
+                    <button class="bg-[#28282B] w-[52px] h-[52px] rounded-[20px] flex items-center justify-center shrink-0">
+                        <iconify-icon icon="solar:tuning-square-2-linear" class="text-[#FFCF54] text-2xl"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Recent Jobs Section -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-end mb-4">
+                        <h2 class="text-white text-base font-medium">Recent Jobs</h2>
+                        <a href="#" class="text-[#8E8E93] text-xs font-medium">View all</a>
+                    </div>
+
+                    <!-- Main Card with Border Gradient -->
+                    <div class="premium-border p-6 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-[#1DB954]/20 rounded-[20px] flex items-center justify-center mb-4">
+                            <iconify-icon icon="solar:music-library-2-bold" class="text-[#1DB954] text-3xl"></iconify-icon>
+                        </div>
+                        <p class="text-[#8E8E93] text-xs mb-1">SoundWave</p>
+                        <h3 class="text-white text-lg font-semibold tracking-tight mb-4">Product Designer</h3>
+
+                        <div class="flex gap-2 mb-8">
+                            <span class="bg-[#38383A] text-[#8E8E93] text-[11px] px-4 py-1.5 rounded-full font-medium">Fulltime</span>
+                            <span class="bg-[#38383A] text-[#8E8E93] text-[11px] px-4 py-1.5 rounded-full font-medium">Remote</span>
+                        </div>
+
+                        <div class="flex w-full gap-3 items-center">
+                            <button class="flex-1 bg-[#FFCF54] text-black font-medium text-sm py-4 rounded-[20px]">Browse</button>
+                            <iconify-icon icon="solar:menu-dots-vertical-linear" class="text-[#8E8E93] text-xl px-2"></iconify-icon>
+                            <button class="w-[52px] h-[52px] bg-[#38383A] rounded-[20px] flex items-center justify-center shrink-0">
+                                <iconify-icon icon="solar:bookmark-linear" class="text-white text-xl"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Section -->
+                <div>
+                    <div class="flex justify-between items-end mb-4">
+                        <h2 class="text-white text-base font-medium">Category</h2>
+                        <a href="#" class="text-[#8E8E93] text-xs font-medium">View all</a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="col-span-2 bg-[#C8F69B] rounded-[24px] p-5 flex flex-col justify-center">
+                            <h4 class="text-black text-sm font-medium mb-1">Recommended</h4>
+                            <p class="text-black/60 text-[10px] font-medium">264+ Job</p>
+                        </div>
+                        <div class="col-span-1 bg-[#FF8E72] rounded-[24px] p-5 flex flex-col justify-center items-center text-center row-span-2">
+                            <h4 class="text-black text-sm font-medium mb-1 mt-auto">Nearby</h4>
+                            <p class="text-black/60 text-[10px] font-medium mb-auto">231+ Job</p>
+                        </div>
+                        <div class="col-span-2 bg-[#FFB874] rounded-[24px] p-5 flex flex-col justify-center">
+                            <h4 class="text-black text-sm font-medium mb-1">Recently Added</h4>
+                            <p class="text-black/60 text-[10px] font-medium">250+ Job</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="absolute bottom-0 left-0 right-0 h-[90px] bg-[#1C1C1E] flex items-center justify-around px-6 z-10 pb-4">
+                <button class="w-14 h-14 bg-[#FFCF54] rounded-[20px] flex items-center justify-center">
+                    <iconify-icon icon="solar:home-2-bold" class="text-black text-2xl"></iconify-icon>
+                </button>
+                <button class="w-14 h-14 flex items-center justify-center">
+                    <iconify-icon icon="solar:case-linear" class="text-[#8E8E93] text-2xl"></iconify-icon>
+                </button>
+                <button class="w-14 h-14 flex items-center justify-center">
+                    <iconify-icon icon="solar:bookmark-linear" class="text-[#8E8E93] text-2xl"></iconify-icon>
+                </button>
+                <button class="w-14 h-14 flex items-center justify-center">
+                    <iconify-icon icon="solar:user-linear" class="text-[#8E8E93] text-2xl"></iconify-icon>
+                </button>
+            </nav>
+        </main>
+
+        <!-- SCREEN 2: Applied Jobs -->
+        <main class="w-[390px] h-[844px] bg-[#1C1C1E] rounded-[40px] shadow-2xl relative overflow-hidden flex flex-col shrink-0 border border-white/5">
+
+            <div class="flex-1 overflow-y-auto no-scrollbar px-6 pt-12 pb-28">
+
+                <!-- Header -->
+                <header class="flex justify-between items-start mb-8">
+                    <div>
+                        <h1 class="text-white text-2xl font-semibold tracking-tight reveal-text leading-tight mb-1">Applied<br>Jobs</h1>
+                        <p class="text-[#8E8E93] text-xs font-normal">See your applied jobs here.</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" alt="Profile" class="w-10 h-10 rounded-full object-cover border border-white/10" style="object-position: center 20%;">
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Tabs -->
+                <div class="flex gap-3 mb-8 overflow-x-auto no-scrollbar py-1">
+                    <button class="bg-[#FFCF54] text-black px-5 py-2.5 rounded-full text-xs font-medium whitespace-nowrap flex items-center gap-2">
+                        All <span class="bg-black/10 px-1.5 py-0.5 rounded-md text-[10px]">15</span>
+                    </button>
+                    <button class="border border-[#38383A] text-[#8E8E93] px-5 py-2.5 rounded-full text-xs font-medium whitespace-nowrap flex items-center gap-2">
+                        Applied <span class="bg-[#38383A] px-1.5 py-0.5 rounded-md text-[10px]">5</span>
+                    </button>
+                    <button class="border border-[#38383A] text-[#8E8E93] px-5 py-2.5 rounded-full text-xs font-medium whitespace-nowrap flex items-center gap-2">
+                        Accepted <span class="bg-[#38383A] px-1.5 py-0.5 rounded-md text-[10px]">10</span>
+                    </button>
+                </div>
+
+                <!-- Job List -->
+                <div class="flex flex-col gap-4">
+
+                    <!-- Item 1: Accepted -->
+                    <div class="bg-[#242426] rounded-[28px] p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex gap-3 items-center">
+                                <div class="w-10 h-10 bg-[#1DB954]/20 rounded-full flex items-center justify-center shrink-0">
+                                    <iconify-icon icon="solar:music-library-2-bold" class="text-[#1DB954] text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-[#8E8E93] text-[11px] mb-0.5">SoundWave</p>
+                                    <h4 class="text-white text-sm font-medium">Product Designer</h4>
+                                </div>
+                            </div>
+                            <iconify-icon icon="solar:bookmark-linear" class="text-[#8E8E93] text-lg"></iconify-icon>
+                        </div>
+                        <div class="flex gap-2 mb-4 ml-[52px]">
+                            <span class="text-[#8E8E93] text-[10px] font-medium">Fulltime</span>
+                            <span class="text-[#8E8E93] text-[10px] font-medium">Remote</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-[#38383A] pt-4 mt-2">
+                            <div>
+                                <p class="text-white text-xs font-medium mb-1">$2 - $5K/Month</p>
+                                <p class="text-[#8E8E93] text-[10px] flex items-center gap-1"><iconify-icon icon="solar:map-point-linear"></iconify-icon> USA, Canada</p>
+                            </div>
+                            <span class="text-[#4ADE80] text-xs font-medium">Accepted</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Rejected -->
+                    <div class="bg-[#242426] rounded-[28px] p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex gap-3 items-center">
+                                <div class="w-10 h-10 bg-[#E50914]/10 rounded-full flex items-center justify-center shrink-0">
+                                    <iconify-icon icon="solar:play-stream-bold" class="text-[#E50914] text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-[#8E8E93] text-[11px] mb-0.5">ViewFlex</p>
+                                    <h4 class="text-white text-sm font-medium">Copy Writer</h4>
+                                </div>
+                            </div>
+                            <iconify-icon icon="solar:bookmark-bold" class="text-[#4ADE80] text-lg"></iconify-icon>
+                        </div>
+                        <div class="flex gap-2 mb-4 ml-[52px]">
+                            <span class="text-[#8E8E93] text-[10px] font-medium">Fulltime</span>
+                            <span class="text-[#8E8E93] text-[10px] font-medium">Remote</span>
+                            <span class="text-[#8E8E93] text-[10px] font-medium">Anywhere</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-[#38383A] pt-4 mt-2">
+                            <div>
+                                <p class="text-white text-xs font-medium mb-1">$3 - $6K/Month</p>
+                                <p class="text-[#8E8E93] text-[10px] flex items-center gap-1"><iconify-icon icon="solar:map-point-linear"></iconify-icon> UK, London</p>
+                            </div>
+                            <span class="text-[#F87171] text-xs font-medium">Rejected</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Neutral -->
+                    <div class="bg-[#242426] rounded-[28px] p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex gap-3 items-center">
+                                <div class="w-10 h-10 bg-[#171A21]/50 rounded-full flex items-center justify-center shrink-0">
+                                    <iconify-icon icon="solar:gamepad-bold" class="text-[#66C0F4] text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-[#8E8E93] text-[11px] mb-0.5">PlayCore</p>
+                                    <h4 class="text-white text-sm font-medium">Game Developer</h4>
+                                </div>
+                            </div>
+                            <iconify-icon icon="solar:bookmark-linear" class="text-[#8E8E93] text-lg"></iconify-icon>
+                        </div>
+                        <div class="flex gap-2 mb-4 ml-[52px]">
+                            <span class="text-[#8E8E93] text-[10px] font-medium">Contract</span>
+                            <span class="text-[#8E8E93] text-[10px] font-medium">On-site</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="absolute bottom-0 left-0 right-0 h-[90px] bg-[#1C1C1E] flex items-center justify-around px-6 z-10 pb-4">
+                <button class="w-14 h-14 flex items-center justify-center">
+                    <iconify-icon icon="solar:home-2-linear" class="text-[#8E8E93] text-2xl"></iconify-icon>
+                </button>
+                <button class="w-14 h-14 bg-[#FFCF54] rounded-[20px] flex items-center justify-center">
+                    <iconify-icon icon="solar:case-bold" class="text-black text-2xl"></iconify-icon>
+                </button>
+                <button class="w-14 h-14 flex items-center justify-center">
+                    <iconify-icon icon="solar:map-point-search-linear" class="text-[#8E8E93] text-2xl"></iconify-icon>
+                </button>
+                <button class="w-14 h-14 flex items-center justify-center">
+                    <iconify-icon icon="solar:user-linear" class="text-[#8E8E93] text-2xl"></iconify-icon>
+                </button>
+            </nav>
+        </main>
+
+        <!-- SCREEN 3: Job Detail -->
+        <main class="w-[390px] h-[844px] bg-[#1C1C1E] rounded-[40px] shadow-2xl relative overflow-hidden flex flex-col shrink-0 border border-white/5">
+
+            <div class="flex-1 overflow-y-auto no-scrollbar px-6 pt-12 pb-32">
+
+                <!-- Header Nav -->
+                <header class="flex justify-between items-center mb-8">
+                    <button class="w-10 h-10 flex items-center justify-start">
+                        <iconify-icon icon="solar:arrow-left-linear" class="text-white text-2xl"></iconify-icon>
+                    </button>
+                    <h2 class="text-white text-base font-medium">Job Detail</h2>
+                    <button class="w-10 h-10 flex items-center justify-end">
+                        <iconify-icon icon="solar:bookmark-linear" class="text-white text-xl"></iconify-icon>
+                    </button>
+                </header>
+
+                <!-- Hero Section -->
+                <div class="flex flex-col items-center mb-10">
+                    <div class="w-20 h-20 bg-[#1DB954]/20 rounded-[24px] flex items-center justify-center mb-5">
+                        <iconify-icon icon="solar:music-library-2-bold" class="text-[#1DB954] text-4xl"></iconify-icon>
+                    </div>
+                    <p class="text-[#8E8E93] text-sm mb-1">SoundWave</p>
+                    <h1 class="text-white text-2xl font-semibold tracking-tight reveal-text mb-4 text-center">Product Designer</h1>
+
+                    <div class="flex gap-2">
+                        <span class="bg-[#38383A] text-[#8E8E93] text-xs px-4 py-1.5 rounded-full font-medium">Fulltime</span>
+                        <span class="bg-[#38383A] text-[#8E8E93] text-xs px-4 py-1.5 rounded-full font-medium">Remote</span>
+                    </div>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="grid grid-cols-4 gap-2 mb-10">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full border border-[#38383A] flex items-center justify-center mb-3">
+                            <iconify-icon icon="solar:user-rounded-linear" class="text-[#8E8E93] text-lg"></iconify-icon>
+                        </div>
+                        <p class="text-[#8E8E93] text-[10px] mb-1">Position</p>
+                        <p class="text-white text-[11px] font-medium">Senior</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full border border-[#38383A] flex items-center justify-center mb-3">
+                            <iconify-icon icon="solar:case-linear" class="text-[#8E8E93] text-lg"></iconify-icon>
+                        </div>
+                        <p class="text-[#8E8E93] text-[10px] mb-1">Job Type</p>
+                        <p class="text-white text-[11px] font-medium">Remote</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full border border-[#38383A] flex items-center justify-center mb-3">
+                            <iconify-icon icon="solar:wallet-linear" class="text-[#8E8E93] text-lg"></iconify-icon>
+                        </div>
+                        <p class="text-[#8E8E93] text-[10px] mb-1">Salary</p>
+                        <p class="text-white text-[11px] font-medium">$2k - $5k</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full border border-[#38383A] flex items-center justify-center mb-3">
+                            <iconify-icon icon="solar:map-point-linear" class="text-[#8E8E93] text-lg"></iconify-icon>
+                        </div>
+                        <p class="text-[#8E8E93] text-[10px] mb-1">Location</p>
+                        <p class="text-white text-[11px] font-medium">Canada</p>
+                    </div>
+                </div>
+
+                <!-- Content Tabs -->
+                <div class="flex justify-between items-center mb-6 px-2">
+                    <button class="text-[#FFCF54] text-sm font-medium border-b-2 border-[#FFCF54] pb-2">Description</button>
+                    <button class="text-[#8E8E93] text-sm font-medium pb-2">Company</button>
+                    <button class="text-[#8E8E93] text-sm font-medium pb-2">Requirements</button>
+                </div>
+
+                <!-- Description Text -->
+                <div>
+                    <h3 class="text-white text-base font-medium mb-3">About The opportunity</h3>
+                    <p class="text-[#8E8E93] text-sm leading-relaxed font-normal">
+                        One has to dig into the past to know how a small start-up is making millions now. SoundWave made its humble beginning in Stockholm, Sweden, with a name that was misheard pronunciation, and it clicked. SoundWave first came to the scene to deal with the problem of piracy in music. With their dedication, the small venture is now a streaming giant used in 61 countries with 159 million active users and a stunning 35 million song library.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Sticky Action -->
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#1C1C1E] via-[#1C1C1E] to-transparent pt-12 z-20">
+                <button class="w-full bg-[#FFCF54] text-black font-medium text-base py-4 rounded-[20px] flex items-center justify-center relative">
+                    Apply Now
+                    <div class="absolute right-2 top-2 bottom-2 w-10 bg-black/10 rounded-[14px] flex items-center justify-center">
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-black text-xl"></iconify-icon>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- GSAP Script for Text Reveal -->
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const revealElements = document.querySelectorAll('.reveal-text');
+
+            revealElements.forEach((el) => {
+                // Manually split text into words while preserving line breaks if needed
+                let html = '';
+                const lines = el.innerHTML.split('<br>');
+
+                lines.forEach((line, index) => {
+                    const words = line.trim().split(' ');
+                    words.forEach((word) => {
+                        if (word) {
+                            html += `<span class="inline-block overflow-hidden align-bottom"><span class="reveal-inner inline-block">${word}</span></span> `;
+                        }
+                    });
+                    if (index < lines.length - 1) {
+                        html += '<br>';
+                    }
+                });
+
+                el.innerHTML = html;
+
+                // Animate the inner spans
+                gsap.fromTo(el.querySelectorAll('.reveal-inner'),
+                    { y: '100%' },
+                    {
+                        y: '0%',
+                        duration: 0.8,
+                        stagger: 0.05,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 95%',
+                            toggleActions: 'play none none none'
+                        }
+                    }
+                );
+            });
+        });
+    </script>
+</body>
+</html>

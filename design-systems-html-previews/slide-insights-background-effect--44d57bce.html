@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Slide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Texture for Paper Effect */
+        .paper-texture {
+            background-color: #F5F4F0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            background-blend-mode: multiply;
+        }
+
+        /* Gradient Border Skill */
+        .gradient-border-mask {
+            position: relative;
+            background: transparent;
+            border-radius: 9999px;
+            z-index: 1;
+        }
+
+        .gradient-border-mask::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            padding: 1.5px; /* Border width */
+            background: linear-gradient(135deg, #1A1A1A 0%, #059669 50%, #1A1A1A 100%);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* Typography Tweaks */
+        .font-serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Smooth reveal animation */
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            animation: revealUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Canvas positioning */
+        canvas.line-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 sm:p-8 font-sans text-gray-900 selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Main Slide Container (4:5 Ratio) -->
+    <main class="paper-texture relative w-full max-w-[600px] aspect-[4/5] shadow-2xl flex flex-col justify-between p-6 sm:p-10 md:p-12 overflow-hidden rounded-sm">
+
+        <!-- WebGL/Canvas Layer for Lines -->
+        <canvas id="linesCanvas" class="line-canvas"></canvas>
+
+        <!-- Header -->
+        <header class="relative z-10 flex justify-between items-start text-[10px] sm:text-xs tracking-wide uppercase text-gray-500 font-medium reveal delay-1">
+            <div class="flex items-center gap-3">
+                <span>UX Insights</span>
+                <!-- Animated Line Placeholder (Canvas will draw here) -->
+                <span class="w-8 h-px opacity-0" data-line-target></span>
+                <span>Visual Hierarchy</span>
+            </div>
+            <div class="text-right">
+                design.co/resources
+            </div>
+        </header>
+
+        <!-- Center Content -->
+        <section class="relative z-10 flex flex-col items-center justify-center flex-grow w-full text-center">
+
+            <!-- Numbering -->
+            <div class="flex items-center gap-4 text-xs sm:text-sm font-medium text-gray-800 mb-6 reveal delay-2">
+                <span>01</span>
+                <span class="w-12 h-px opacity-0" data-line-target></span>
+                <span>05</span>
+            </div>
+
+            <!-- Main Title -->
+            <div class="flex flex-col leading-[0.85] tracking-tight text-6xl sm:text-7xl md:text-8xl text-gray-900 mb-8">
+                <!-- Line 1 -->
+                <span class="font-serif-italic text-emerald-700 font-medium block reveal delay-2 transform -rotate-1 origin-center">
+                    pixels
+                </span>
+                <!-- Line 2 -->
+                <span class="font-semibold block reveal delay-3 z-10 mix-blend-multiply">
+                    that tell
+                </span>
+                <!-- Line 3 -->
+                <div class="flex items-baseline justify-center gap-2 sm:gap-4 flex-wrap reveal delay-4">
+                    <span class="font-semibold">a</span>
+                    <span class="font-serif-italic text-emerald-700 font-medium transform translate-y-1 sm:translate-y-2">
+                        story
+                    </span>
+                </div>
+            </div>
+
+            <!-- Subtitle / Part -->
+            <div class="text-[10px] sm:text-xs tracking-[0.2em] uppercase font-medium text-gray-500 mb-10 reveal delay-5">
+                Vol. 01 — Edition
+            </div>
+
+            <!-- Action Button -->
+            <button class="gradient-border-mask group w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full bg-transparent hover:bg-emerald-50/50 transition-colors duration-300 reveal delay-5 cursor-pointer" aria-label="Next slide">
+                <iconify-icon icon="solar:arrow-right-linear" class="text-gray-800 group-hover:translate-x-0.5 transition-transform duration-300" width="24" height="24" stroke-width="1.5"></iconify-icon>
+            </button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="relative z-10 flex justify-between items-end text-gray-800 reveal delay-5">
+            <!-- Social Actions -->
+            <div class="flex gap-4 sm:gap-5 items-center">
+                <button class="hover:text-emerald-700 transition-colors">
+                    <iconify-icon icon="solar:heart-linear" width="22" height="22" stroke-width="1.5"></iconify-icon>
+                </button>
+                <button class="hover:text-emerald-700 transition-colors">
+                    <iconify-icon icon="solar:chat-round-line-linear" width="22" height="22" stroke-width="1.5"></iconify-icon>
+                </button>
+                <button class="hover:text-emerald-700 transition-colors">
+                    <iconify-icon icon="solar:plain-linear" width="22" height="22" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Handle -->
+            <div class="absolute left-1/2 -translate-x-1/2 bottom-1 text-[10px] sm:text-xs font-medium text-gray-500 tracking-wide">
+                @design.mastery
+            </div>
+
+            <!-- Save -->
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <span class="text-[10px] sm:text-xs font-semibold tracking-wide uppercase group-hover:text-emerald-700 transition-colors hidden sm:inline-block">Save for later</span>
+                <iconify-icon icon="solar:bookmark-linear" class="group-hover:text-emerald-700 transition-colors" width="20" height="20" stroke-width="1.5"></iconify-icon>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Canvas Animation for Lines
+        // This script finds elements with 'data-line-target' and draws a line in their place on the canvas
+        // It adds a subtle "hand-drawn" wobble animation.
+
+        const canvas = document.getElementById('linesCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let lines = [];
+        let time = 0;
+
+        function resize() {
+            const rect = canvas.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            findLineTargets();
+        }
+
+        function findLineTargets() {
+            lines = [];
+            const targets = document.querySelectorAll('[data-line-target]');
+            const canvasRect = canvas.getBoundingClientRect();
+
+            targets.forEach(target => {
+                const rect = target.getBoundingClientRect();
+                lines.push({
+                    x: rect.left - canvasRect.left,
+                    y: rect.top - canvasRect.top + (rect.height / 2),
+                    w: rect.width
+                });
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            time += 0.05;
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#1A1A1A'; // Dark gray
+            ctx.lineWidth = 1;
+
+            lines.forEach(line => {
+                // Create a wobbly line
+                const segments = 10;
+                const segmentWidth = line.w / segments;
+
+                ctx.moveTo(line.x, line.y);
+
+                for (let i = 1; i <= segments; i++) {
+                    const x = line.x + (i * segmentWidth);
+                    // Noise based on position and time
+                    const noise = Math.sin(i * 0.5 + time) * 0.5 + Math.cos(time * 0.3) * 0.3;
+                    const y = line.y + noise;
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        // Initial setup with a slight delay to ensure layout is settled
+        setTimeout(() => {
+            resize();
+            animate();
+        }, 100);
+    </script>
+</body>
+</html>

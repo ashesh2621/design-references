@@ -1,0 +1,489 @@
+<html lang="en"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Home Control</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; }
+::-webkit-scrollbar { width: 0px; background: transparent; }
+/* Observ-style Border Gradient Utility */
+[style*="--border-gradient"]::before {
+content: "";
+position: absolute;
+inset: 0;
+padding: 1px;
+border-radius: var(--border-radius-before, inherit);
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+background: var(--border-gradient);
+pointer-events: none;
+}
+.observ-card {
+background-image: linear-gradient(to bottom right, rgba(255,255,255,0.02), rgba(255,255,255,0));
+position: relative;
+}
+/* Subtle Line Aesthetics */
+.pod-ring {
+border: 1px solid rgba(255, 255, 255, 0.1);
+background: transparent;
+box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+.pod-ring-active {
+border-color: rgba(255, 255, 255, 0.15);
+box-shadow:
+0 0 0 1px rgba(0,0,0,1),
+inset 0 0 30px rgba(0,0,0,0.5);
+}
+/* Vertical Lines Pattern */
+.vertical-lines {
+background-size: 25% 100%;
+background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px);
+}
+body {
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+/* Scanline for camera */
+.scanline {
+width: 100%;
+height: 100px;
+z-index: 10;
+background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(0,0,0,0) 100%);
+opacity: 0.1;
+position: absolute;
+bottom: 100%;
+animation: scanline 10s linear infinite;
+}
+@keyframes scanline {
+0% { bottom: 100%; }
+80% { bottom: -100%; }
+100% { bottom: -100%; }
+}
+.animate-spin-slow {
+animation: spin 60s linear infinite;
+}
+@keyframes spin {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+</style></head>
+<body class="min-h-screen overflow-x-hidden flex flex-col md:p-8 text-neutral-400 bg-neutral-900 pt-4 pr-4 pb-4 pl-4">
+
+<!-- Background (component) added by Aura -->
+<div class="aura-background-component fixed left-0 right-0 top-0 w-full h-screen -z-10 hue-rotate-90 saturate-0 mix-blend-screen" data-alpha-mask="80" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+  <div data-us-project="bKN5upvoulAmWvInmHza" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+  <script type="text/javascript">
+    !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+  </script>
+</div>
+
+    <!-- App Container -->
+    <div class="min-h-[90vh] overflow-hidden vertical-lines bg-neutral-950/80 max-w-[1600px] z-20 border-neutral-800/60 border rounded-[2.5rem] mr-auto ml-auto relative shadow-2xl backdrop-blur-lg flex flex-col">
+        
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row md:p-10 z-20 border-neutral-800/50 border-b pt-6 pr-6 pb-6 pl-6 relative items-center justify-between shrink-0">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 w-48">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/50">
+                    <div class="w-3 h-3 rounded-full border border-orange-400"></div>
+                </div>
+                <span class="text-[13px] font-medium tracking-[0.2em] text-neutral-200 uppercase">Nexus OS</span>
+            </div>
+
+            <!-- Top Stats -->
+            <div class="flex flex-wrap justify-center gap-10 md:gap-16">
+                <div class="text-center group">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-600 mb-1">Network</p>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="text-xl font-medium tracking-tight text-neutral-200">940</span>
+                        <span class="text-[10px] text-neutral-600">Mbps</span>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-600 mb-1">Avg Temp</p>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="text-xl font-medium tracking-tight text-neutral-200">22</span>
+                        <span class="text-[10px] text-neutral-600">°C</span>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-600 mb-1">Air Quality</p>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="text-xl font-medium tracking-tight text-neutral-200">98</span>
+                        <span class="text-[10px] text-neutral-600">AQI</span>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <div class="flex items-center justify-center gap-1.5 mb-1">
+                        <span class="h-1 w-1 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-600">Devices</p>
+                    </div>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="text-xl font-medium tracking-tight text-neutral-200">24</span>
+                        <span class="text-[10px] text-neutral-600">/28</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-3 w-48 justify-end">
+                <button class="w-9 h-9 rounded-full bg-transparent border border-neutral-800 hover:border-neutral-600 flex items-center justify-center transition-all text-neutral-500 hover:text-neutral-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="mic" class="w-3.5 h-3.5"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg>
+                </button>
+                <button class="w-9 h-9 rounded-full bg-transparent border border-neutral-800 hover:border-neutral-600 flex items-center justify-center transition-all text-neutral-500 hover:text-neutral-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" class="w-3.5 h-3.5"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 grow h-full relative z-10">
+            
+            <!-- Left Column -->
+            <div class="lg:col-span-3 flex flex-col gap-5 p-6 md:p-10 border-r border-neutral-800/30">
+                
+                <!-- Storage Gauge Card -->
+                <div class="observ-card rounded-[2rem] p-8 relative overflow-hidden group border border-neutral-800/50 bg-neutral-900/20">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-6 relative z-10">Daily Power</p>
+                    
+                    <div class="flex flex-col items-center relative z-10">
+                        <div class="relative w-48 h-24 mb-4">
+                            <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible">
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#262626" stroke-width="4" stroke-linecap="round"></path>
+                                <path d="M 20 100 A 80 80 0 0 1 100 20" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" class="drop-shadow-[0_0_10px_rgba(249,115,22,0.3)]"></path>
+                                <line x1="20" y1="100" x2="20" y2="108" stroke="#404040" stroke-width="1"></line>
+                                <line x1="180" y1="100" x2="180" y2="108" stroke="#404040" stroke-width="1"></line>
+                            </svg>
+                            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 text-center translate-y-2">
+                                <p class="text-3xl font-semibold tracking-tight text-neutral-100">14.2</p>
+                                <p class="text-[10px] text-neutral-500 uppercase tracking-wider">kWh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room List Items -->
+                <div class="flex flex-col gap-2">
+                    <div class="rounded-xl border border-neutral-800 bg-neutral-900/30 px-5 py-3 flex items-center justify-between hover:border-neutral-700 transition-all cursor-pointer group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-orange-400 shadow-[0_0_5px_rgba(251,146,60,0.5)]"></div>
+                            <span class="text-[12px] font-medium text-neutral-300">Living Room</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] text-neutral-500 font-mono">22°C</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="thermometer" class="w-3 h-3 text-neutral-500"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path></svg>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-neutral-800/50 bg-neutral-900/10 px-5 py-3 flex items-center justify-between hover:border-neutral-700 transition-all cursor-pointer group">
+                         <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.5)]"></div>
+                            <span class="text-[12px] font-medium text-neutral-400">Kitchen</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                             <span class="text-[10px] text-neutral-600 font-mono">ON</span>
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="lightbulb" class="w-3 h-3 text-yellow-500"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signal Card -->
+                <div class="observ-card rounded-[2rem] p-6 mt-2 relative overflow-hidden border border-neutral-800/50">
+                    <div class="flex items-center justify-between mb-6">
+                        <p class="text-[10px] text-neutral-500 uppercase tracking-[0.2em]">Wi-Fi Strength</p>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-neutral-900 border border-neutral-800 px-2 py-0.5 text-[10px] text-neutral-400">
+                            <span class="h-1 w-1 rounded-full bg-emerald-400"></span>
+                            Excellent
+                        </span>
+                    </div>
+
+                    <div class="flex items-end justify-between h-12 gap-1.5">
+                         <div class="w-1 bg-neutral-800/50 h-[20%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[30%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[25%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[40%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[35%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[50%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[45%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-800/50 h-[60%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-600 h-[55%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-500 h-[70%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-400 h-[65%] rounded-sm"></div>
+                         <div class="w-1 bg-neutral-300 h-[80%] rounded-sm"></div>
+                         <div class="w-1 bg-white h-[75%] rounded-sm shadow-[0_0_10px_rgba(255,255,255,0.2)]"></div>
+                    </div>
+                </div>
+
+                <!-- System Logs -->
+                <div class="mt-4 border-t border-neutral-800/50 pt-5">
+                    <p class="text-[10px] text-neutral-500 uppercase tracking-[0.2em] mb-4">System Logs</p>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-neutral-800 flex items-center justify-center text-neutral-400 border border-neutral-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-door-open"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-[11px] text-neutral-300">Front Door Unlocked</span>
+                                    <span class="text-[9px] text-neutral-600">admin • Manual</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-neutral-600 font-mono">10:42</span>
+                        </div>
+                        <div class="flex items-center justify-between group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-neutral-800 flex items-center justify-center text-neutral-400 border border-neutral-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-motion"><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4 12a8 8 0 0 1 16 0"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M8 12a4 4 0 0 1 8 0"/><path d="M12 12v.01"/></svg>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-[11px] text-neutral-300">Motion Detected</span>
+                                    <span class="text-[9px] text-neutral-600">Backyard • Camera 02</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-neutral-600 font-mono">09:15</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Environmental Sensors Grid -->
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                    <div class="bg-neutral-900/40 border border-neutral-800 rounded-xl p-3 flex flex-col items-center justify-center gap-1">
+                        <span class="text-[9px] text-neutral-500 uppercase">Humidity</span>
+                        <span class="text-sm font-medium text-neutral-200">42%</span>
+                    </div>
+                    <div class="bg-neutral-900/40 border border-neutral-800 rounded-xl p-3 flex flex-col items-center justify-center gap-1">
+                        <span class="text-[9px] text-neutral-500 uppercase">UV Index</span>
+                        <span class="text-sm font-medium text-neutral-200">Low</span>
+                    </div>
+                </div>
+
+                 <!-- Action Button -->
+                 <div class="flex items-center gap-2 mt-auto pt-6">
+                    <button class="flex-1 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 text-neutral-300 text-[12px] font-medium py-3 rounded-full transition-all flex items-center justify-center gap-2">
+                        Arm Security
+                    </button>
+                    <button class="w-12 h-12 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 text-neutral-300 flex items-center justify-center transition-all group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" class="w-4 h-4 text-emerald-500 group-hover:text-emerald-400"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+                    </button>
+                 </div>
+
+            </div>
+
+            <!-- Center Column -->
+            <div class="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[700px] border-r border-neutral-800/30">
+                
+                <!-- Main Gradient CTA Button -->
+                <button class="absolute top-10 group shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 overflow-hidden font-medium text-orange-900 bg-gradient-to-r from-[#FFEBB1] to-[#FFC438] rounded-full pt-3 pr-6 pb-3 pl-6 relative shadow-lg z-30 outline-none" style="box-shadow:0 15px 33px -12px rgba(255,162,42,0.9), inset 0 4px 6.3px rgba(252,220,134,1), inset 0 -5px 6.3px rgba(255,162,38,1);">
+                    <div class="group-hover:translate-y-0 transition-transform duration-300 bg-white/20 absolute top-0 right-0 bottom-0 left-0 translate-y-full"></div>
+                    <span class="relative flex items-center gap-2 text-[13px]">
+                        Run Scene
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="w-3.5 h-3.5 fill-orange-900/20"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+                    </span>
+                </button>
+
+                <!-- Visualization Area -->
+                <div class="relative w-full flex-1 flex items-center justify-center my-auto">
+                    
+                    <!-- Device 1 (Speaker) -->
+                    <div class="flex flex-col pod-ring hover:border-neutral-600 transition-colors w-32 h-32 z-10 rounded-full absolute top-[15%] left-[15%] backdrop-blur-lg items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="speaker" class="w-4 h-4 text-neutral-500 mb-2"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M12 6h.01"></path><circle cx="12" cy="14" r="4"></circle><path d="M12 14h.01"></path></svg>
+                        <p class="text-[11px] font-medium text-neutral-400">Speaker</p>
+                        <div class="w-1 h-1 bg-neutral-600 rounded-full mt-2"></div>
+                    </div>
+
+                    <!-- Device 2 (Smart Lock) -->
+                    <div class="absolute top-[50%] left-[18%] w-20 h-20 rounded-full flex flex-col items-center justify-center z-0 pod-ring opacity-60">
+                        <p class="text-[9px] text-neutral-600">Lock</p>
+                    </div>
+
+                    <!-- Main Dial (Thermostat) -->
+                    <div class="relative w-[22rem] h-[22rem] rounded-full flex flex-col items-center justify-center z-10 pod-ring-active">
+                        <!-- Orbit Line -->
+                        <div class="absolute inset-[-20px] rounded-full border border-dashed border-neutral-800/50 animate-spin-slow"></div>
+
+                        <!-- Content -->
+                        <div class="text-center relative z-20">
+                            <p class="text-[10px] text-neutral-500 font-medium mb-3 uppercase tracking-[0.2em]">Thermostat</p>
+                            <p class="text-6xl font-extralight tracking-tighter text-neutral-100">22<span class="text-2xl text-neutral-600">°</span></p>
+                            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm">
+                                <span class="h-1 w-1 rounded-full bg-orange-400 animate-pulse"></span>
+                                <span class="text-[10px] text-neutral-400 uppercase tracking-wider">Heating</span>
+                            </div>
+                        </div>
+
+                        <!-- Indicator on Ring -->
+                        <div class="absolute inset-0 rounded-full -rotate-[100deg]">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[1px] w-1 h-1 bg-white shadow-[0_0_10px_white] rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Vertical Tab Menu -->
+                    <div class="absolute right-[8%] top-1/2 -translate-y-1/2 flex flex-col gap-2 p-1.5 bg-neutral-900/80 backdrop-blur-md border border-neutral-800/60 rounded-full shadow-2xl z-30">
+                        <!-- Settings -->
+                        <button class="w-10 h-10 rounded-full flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 transition-all group relative">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" class="w-4 h-4"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                        
+                        <!-- Power (Active State) -->
+                        <button class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center text-neutral-100 border border-neutral-700 shadow-inner">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="power" class="w-4 h-4"><path d="M12 2v10"></path><path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path></svg>
+                        </button>
+
+                        <!-- Chart -->
+                         <button class="w-10 h-10 rounded-full flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-2" class="w-4 h-4"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Background Devices -->
+                    <div class="absolute bottom-[20%] left-[32%] w-16 h-16 rounded-full pod-ring flex items-center justify-center z-0 opacity-40">
+                         <p class="text-[9px] text-neutral-600">TV</p>
+                    </div>
+                     <div class="absolute bottom-[15%] left-[45%] w-24 h-24 rounded-full pod-ring flex items-center justify-center z-0 opacity-30">
+                         <p class="text-[9px] text-neutral-600">Camera</p>
+                    </div>
+                     <div class="absolute bottom-[25%] right-[32%] w-14 h-14 rounded-full pod-ring border-dashed flex items-center justify-center opacity-30">
+                    </div>
+                </div>
+
+                <!-- Bottom Dock -->
+                <div class="flex gap-1.5 z-20 bg-neutral-900/90 border-neutral-800/60 border rounded-full mb-10 pt-1.5 pr-1.5 pb-1.5 pl-1.5 shadow-2xl backdrop-blur-md items-center absolute bottom-0">
+                    <button class="group flex transition-all hover:bg-white/10 active:scale-95 text-sm font-medium text-neutral-200 bg-gradient-to-b from-white/20 via-white/5 to-white/10 rounded-full pt-2.5 pr-5 pb-2.5 pl-4 relative gap-x-2 gap-y-2 items-center" style="position: relative; --border-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.1)); --border-radius-before: 9999px">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid w-4 h-4 text-neutral-300"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1" class=""></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+                        <span class="tracking-tight text-neutral-100">Dashboard</span>
+                    </button>
+                    <button class="w-10 h-10 rounded-full hover:bg-neutral-800 text-neutral-500 hover:text-neutral-200 flex items-center justify-center transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="list" class="w-4 h-4"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg>
+                    </button>
+                    <button class="w-10 h-10 rounded-full hover:bg-neutral-800 text-neutral-500 hover:text-neutral-200 flex items-center justify-center transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" class="w-4 h-4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="lg:col-span-3 h-full flex flex-col p-8 md:p-10">
+                <div class="w-full flex-1 flex flex-col relative overflow-hidden">
+                    
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-8">Energy Consumption</p>
+
+                    <!-- Large Stats -->
+                    <div class="flex justify-between items-start mb-10">
+                        <div class="">
+                            <p class="text-3xl font-medium tracking-tight text-neutral-100 mb-1">4.2 <span class="text-base opacity-40 font-light">kWh</span></p>
+                            <p class="text-[10px] text-neutral-500">Usage</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-3xl font-medium tracking-tight text-neutral-100 mb-1">$0.84 <span class="text-base opacity-40 font-light"></span></p>
+                            <p class="text-[10px] text-neutral-500">Est. Cost</p>
+                        </div>
+                    </div>
+
+                    <!-- Cleaned Line Chart with Padding -->
+                    <div class="relative h-64 w-full mb-6 px-2">
+                         <!-- Dashed Grid Lines -->
+                         <div class="absolute top-[0%] w-full h-px border-t border-dashed border-neutral-800/50"></div>
+                         <div class="absolute top-[33%] w-full h-px border-t border-dashed border-neutral-800/50"></div>
+                         <div class="absolute top-[66%] w-full h-px border-t border-dashed border-neutral-800/50"></div>
+                         <div class="absolute top-[100%] w-full h-px border-t border-dashed border-neutral-800/50"></div>
+
+                         <!-- Chart SVG -->
+                         <svg class="absolute inset-0 w-full h-full overflow-visible" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="fillGradientRight" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.2"></stop>
+                                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"></stop>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0 200 C 40 200, 60 180, 100 150 S 160 50, 240 20" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"></path>
+                            <path d="M0 200 C 40 200, 60 180, 100 150 S 160 50, 240 20 V 260 H 0 Z" fill="url(#fillGradientRight)"></path>
+                            <circle cx="240" cy="20" r="3" fill="#171717" stroke="#fbbf24" stroke-width="1.5"></circle>
+                         </svg>
+                    </div>
+                    
+                    <!-- X Axis -->
+                    <div class="flex justify-between text-[9px] text-neutral-600 mb-8 px-1 font-mono">
+                        <span>6AM</span>
+                        <span>12PM</span>
+                        <span>6PM</span>
+                        <span>NOW</span>
+                    </div>
+
+                    <!-- Bottom Stats -->
+                    <div class="mb-10">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-[10px] text-neutral-500 uppercase tracking-widest">Network Load</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" class="w-3 h-3 text-emerald-500"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div>
+                                <p class="text-2xl font-medium tracking-tight text-neutral-100">12 <span class="text-xs opacity-50 font-light">dev</span></p>
+                            </div>
+                            <div class="h-8 w-px bg-neutral-800"></div>
+                            <div class="">
+                                <p class="text-2xl font-medium tracking-tight text-neutral-100">42 <span class="text-xs opacity-50 font-light">ms</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Camera Feed -->
+                    <div class="relative w-full h-32 bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden mb-8 group">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558036117-15db5275d4bb?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity"></div>
+                        <div class="scanline"></div>
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-black/50 px-2 py-1 rounded-full backdrop-blur-sm">
+                            <div class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></div>
+                            <span class="text-[9px] font-medium text-white tracking-wide uppercase">Live</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end">
+                             <span class="text-[10px] font-medium text-white text-shadow-sm">Backyard Cam</span>
+                             <span class="text-[9px] text-neutral-400 font-mono">REC</span>
+                        </div>
+                    </div>
+
+                    <!-- Automation Schedule -->
+                    <div class="mt-auto">
+                        <p class="text-[10px] text-neutral-500 uppercase tracking-[0.2em] mb-4">Up Next</p>
+                        <div class="space-y-3">
+                             <div class="flex items-center gap-3 group cursor-pointer">
+                                <div class="w-8 h-8 rounded-lg bg-neutral-800/50 flex items-center justify-center border border-neutral-700/50 group-hover:border-neutral-600 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="w-3.5 h-3.5 text-indigo-400"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[11px] text-neutral-300 font-medium">Sunset Mode</p>
+                                    <p class="text-[9px] text-neutral-600">Living Room • Dim Lights</p>
+                                </div>
+                                <span class="text-[10px] text-neutral-500 font-mono bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-800">18:45</span>
+                             </div>
+                             
+                             <div class="flex items-center gap-3 group cursor-pointer">
+                                <div class="w-8 h-8 rounded-lg bg-neutral-800/50 flex items-center justify-center border border-neutral-700/50 group-hover:border-neutral-600 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="droplet" class="w-3.5 h-3.5 text-blue-400"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[11px] text-neutral-300 font-medium">Sprinklers</p>
+                                    <p class="text-[9px] text-neutral-600">Garden • 15 mins</p>
+                                </div>
+                                <span class="text-[10px] text-neutral-500 font-mono bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-800">06:00</span>
+                             </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+    </script>
+
+</body></html>

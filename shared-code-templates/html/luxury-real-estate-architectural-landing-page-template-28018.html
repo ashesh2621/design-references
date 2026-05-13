@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="es" class="overflow-x-hidden">
+  <head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VARLEM — Del paisaje al patrimonio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link
+href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;1,200;1,300&amp;family=Inter:wght@300;400;500&amp;display=swap"
+rel="stylesheet"
+/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+body { background:#F5F0E8; color:#2C2C2C; font-family:'Inter',sans-serif; font-weight:300; }
+.font-display { font-family:'Cormorant Garamond', serif; }
+.label { font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:#C66B3D; font-weight:400; }
+.divider { border-top:1px solid rgba(44,44,44,0.10); }
+.divider-l { border-left:1px solid rgba(44,44,44,0.10); }
+.divider-b { border-bottom:1px solid rgba(44,44,44,0.10); }
+.h-display { font-family:'Cormorant Garamond', serif; font-weight:200; letter-spacing:-0.02em; line-height:0.95; }
+.h-mid { font-family:'Cormorant Garamond', serif; font-weight:300; line-height:1.05; }
+.body-text { font-size:15px; line-height:1.7; font-weight:300; color:#2C2C2C; }
+.body-muted { color:#8E8D8A; }
+.reveal { opacity:0; transform:translateY(40px); transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.agent-btn { box-shadow: 0 20px 50px -10px rgba(44,44,44,0.25), 0 8px 20px -5px rgba(44,44,44,0.15); }
+.marquee { animation: scroll 50s linear infinite; }
+@keyframes scroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+.img-grain { background-blend-mode: multiply; }
+.num { font-variant-numeric: tabular-nums; }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+#main-nav.scrolled{background:rgba(245,240,232,0.92)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}#main-nav .nav-link:hover{color:#2C2C2C!important;}
+</style>
+<!-- user feedback: no specific color provided; no changes applied --><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="antialiased overflow-x-hidden">
+    <!-- NAV -->
+    <nav
+      id="main-nav"
+      class="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
+      style="background:transparent;"
+    >
+      <div
+        class="max-w-[1500px] mx-auto px-8 lg:px-16 py-6 flex items-center justify-between"
+      >
+        <a
+          href="#"
+          class="flex items-center gap-3 lg:gap-4"
+          style="text-decoration:none;"
+        >
+          <div
+            class="bg-white flex items-center justify-center w-10 h-10 lg:w-11 lg:h-11 shadow-sm"
+            style="flex-shrink:0;"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#111"
+              stroke-width="2.5"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <polyline points="3,4 10,20 17,4"></polyline>
+              <line x1="13" y1="20" x2="21" y2="20"></line>
+            </svg>
+          </div>
+          <div
+            style="font-family:'Inter', sans-serif; font-size:16px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:#2C2C2C;"
+            class=""
+          >
+            VARLEM GROUP
+          </div>
+        </a>
+        <div
+          class="hidden md:flex items-center gap-10"
+          style="font-family:'Inter',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.12em;"
+        >
+          <a
+            href="#valle"
+            class="nav-link"
+            style="color:#8E8D8A; transition:color 0.25s;"
+          >
+            El Valle
+          </a>
+          <a
+            href="#proyectos"
+            class="nav-link"
+            style="color:#8E8D8A; transition:color 0.25s;"
+          >
+            Proyectos
+          </a>
+          <a
+            href="#proceso"
+            class="nav-link"
+            style="color:#8E8D8A; transition:color 0.25s;"
+          >
+            Proceso
+          </a>
+          <a
+            href="#contacto"
+            class="nav-link"
+            style="color:#8E8D8A; transition:color 0.25s;"
+          >
+            Contacto
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section
+      class="min-h-screen flex flex-col px-8 lg:px-16 relative"
+      style="background:#F5F0E8;"
+    >
+      <div
+        class="flex-1 flex items-end max-w-[1500px] w-full mx-auto pb-16 lg:pb-24 pt-40"
+      >
+        <div class="hero-fade-up">
+          <h1
+            class="font-display mb-[180px]"
+            style="font-size:clamp(48px,12vw,240px); font-weight:200; line-height:0.98; letter-spacing:-0.02em"
+          >
+            Proyectos bien
+            <br />
+            pensados desde
+            <br />
+            <span class="italic" style="font-weight:200;">su origen.</span>
+          </h1>
+        </div>
+      </div>
+      <div
+        class="max-w-[1500px] w-full mx-auto pt-6 pb-8 flex items-center justify-between hero-fade-up"
+        style="border-top:1px solid rgba(44,44,44,0.12); animation-delay:200ms;"
+      >
+        <div
+          style="font-family:'Inter',sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:0.25em; color:#8E8D8A;"
+          class=""
+        >
+          Desarrollo integral · Baja California
+        </div>
+        <div class="flex items-center gap-4">
+          <span
+            class="hero-scroll-line"
+            style="display:block; height:1px; background:#8E8D8A; width:48px;"
+          ></span>
+          <span
+            style="font-family:'Inter',sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:0.25em; color:#8E8D8A;"
+            class=""
+          >
+            Scroll
+          </span>
+        </div>
+      </div>
+      <style>
+        @keyframes heroScrollLine { 0%,100% { width:48px; } 50% { width:24px; } }
+        .hero-scroll-line { animation: heroScrollLine 2s ease-in-out infinite; }
+        @keyframes heroFadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+        .hero-fade-up { animation: heroFadeUp 900ms cubic-bezier(0.16,1,0.3,1) both; }
+      </style>
+    </section>
+
+    <!-- HERO IMAGE -->
+
+    <!-- STATEMENT -->
+    <section
+      class="px-8 lg:px-16"
+      style="background:#2C2C2C; padding-top:180px; padding-bottom:180px; border-top:1px solid rgba(217,197,178,0.15);"
+    >
+      <div class="max-w-[1500px] mx-auto reveal">
+        <div class="label mb-6">MÁS QUE CONSTRUIR</div>
+        <h2
+          class="font-display italic tracking-tight"
+          style="font-size:clamp(36px,5vw,64px); font-weight:200; color:#F5F0E8; line-height:1.15; max-width:900px;"
+        >
+          No vendemos proyectos. Los estructuramos. Acompañamos a cada cliente
+          desde la primera idea hasta la entrega final — reduciendo riesgos,
+          optimizando costos y construyendo valor que permanece.
+        </h2>
+      </div>
+    </section>
+    <section class="w-full bg-[#2C2C2C]">
+      <img
+        src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d05ac100-0ffe-48c0-8626-18f4479552b9_1600w.png"
+        alt="Vista panorámica del Valle"
+        class="aspect-[4/5] md:aspect-[16/9] reveal w-full object-cover"
+      />
+    </section>
+    <section
+      class="reveal"
+      style="background:#F5F0E8;padding:160px 56px 32px 56px;"
+    >
+      <div
+        class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-end"
+      >
+        <div class="reveal">
+          <div class="label mb-6">LA FRAGMENTACIÓN</div>
+          <h2
+            class="font-display tracking-tight"
+            style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,80px);font-weight:200;line-height:1.0;color:#2C2C2C;"
+          >
+            El mercado tiene opciones.
+            <br />
+            Pocos tienen estructura,
+            <br />
+            criterio y visión integral.
+          </h2>
+        </div>
+        <div class="reveal" style="transition-delay:0.2s;">
+          <p
+            style="font-family:'Inter',sans-serif;font-size:16px;line-height:1.85;color:#8E8D8A;max-width:440px;margin-bottom:40px;"
+          >
+            VARLEM Group integra inmobiliaria, arquitectura, diseño y
+            construcción en una sola plataforma. Minimizamos riesgos.
+            Maximizamos valor.
+          </p>
+          <div style="width:64px;height:1px;background:#D9C5B2;"></div>
+        </div>
+      </div>
+    </section>
+    <section id="valle" class="pt-12 pb-32 lg:pt-16 lg:pb-48 px-8 lg:px-16">
+      <div
+        class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12"
+      >
+        <div class="lg:col-span-3 reveal"></div>
+        <div class="lg:col-span-9 reveal" style="transition-delay:0.15s;">
+          <h2 class="h-mid text-[clamp(36px,5.5vw,84px)] tracking-tight">
+            El Valle ya existía: su paisaje, su silencio y su ritmo.
+            <span class="italic" style="color:#8E8D8A;">
+              VARLEM surge para ordenar, interpretar y elevar el territorio
+            </span>
+            — no para fragmentarlo.
+          </h2>
+          <div class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+              <div class="label mb-4">Protagonista</div>
+              <p class="body-text">
+                El protagonista no es VARLEM, es el Valle. Lo estudiamos, lo
+                entendemos y lo traducimos al lenguaje de la arquitectura
+                habitable.
+              </p>
+            </div>
+            <div class="">
+              <div class="label mb-4">Propósito</div>
+              <p class="body-text">
+                Transformar tierra en patrimonio con sentido. Crear espacios que
+                respeten el entorno y generen valor en el tiempo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="px-8 lg:px-16 pb-32 lg:pb-48" style="background:#F5F0E8;">
+      <div
+        class="max-w-[1500px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24"
+      >
+        <div class="reveal">
+          <div class="aspect-[4/5] relative overflow-hidden w-full mb-8">
+            <div
+              class="parallax-wrap-alt-1"
+              style="position:absolute; top:-15%; left:0; width:100%; height:130%; will-change:transform;"
+            >
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23D9C5B2'/%3E%3C/svg%3E"
+                alt="Materia del Valle"
+                class="w-full h-full object-cover"
+                style="transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+          </div>
+          <div class="">
+            <div class="label mb-4">Materia</div>
+            <h3
+              class="font-display text-3xl md:text-4xl tracking-tight mb-4"
+              style="font-weight:300;"
+            >
+              El Paisaje
+            </h3>
+            <p class="body-text">
+              La tierra dicta las reglas. Observamos la topografía, la luz y la
+              vegetación endémica para diseñar en sintonía.
+            </p>
+          </div>
+        </div>
+        <div class="reveal md:mt-24" style="transition-delay:0.15s;">
+          <div class="aspect-[4/5] relative overflow-hidden w-full mb-8">
+            <div
+              class="parallax-wrap-alt-2"
+              style="position:absolute; top:-40%; left:0; width:100%; height:180%; will-change:transform;"
+            >
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23E1D5C9'/%3E%3C/svg%3E"
+                alt="Naturaleza y arquitectura"
+                class="w-full h-full object-cover"
+                style="transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+          </div>
+          <div class="">
+            <div class="label mb-4">Vínculo</div>
+            <h3
+              class="font-display text-3xl md:text-4xl tracking-tight mb-4"
+              style="font-weight:300;"
+            >
+              La Arquitectura
+            </h3>
+            <p class="body-text">
+              Construir sin imponer. Creemos en un lujo silencioso que permite
+              al entorno seguir siendo el verdadero protagonista.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (function() {
+        function updateParallax(selector, slackMultiplier) {
+          var windowHeight = window.innerHeight;
+          document.querySelectorAll(selector).forEach(function(wrap) {
+            var parent = wrap.parentElement;
+            var rect = parent.getBoundingClientRect();
+            if (rect.top < windowHeight && rect.bottom > 0) {
+              var progress = (rect.top - windowHeight) / (windowHeight + rect.height);
+              var slack = rect.height * slackMultiplier;
+              var y = (progress * slack * 2) + slack;
+              wrap.style.transform = 'translateY(' + y + 'px)';
+            }
+          });
+        }
+        function onScrollAlt() {
+          updateParallax('.parallax-wrap-alt-1', 0.15);
+          updateParallax('.parallax-wrap-alt-2', 0.40);
+        }
+        window.addEventListener('scroll', function() { requestAnimationFrame(onScrollAlt); }, {passive: true});
+        requestAnimationFrame(onScrollAlt);
+      })();
+    </script>
+
+    <div class="divider mx-8 lg:mx-16"></div>
+
+    <!-- SPLIT USERS -->
+    <section class="py-32 lg:py-48 px-8 lg:px-16">
+      <div class="max-w-[1500px] mx-auto">
+        <div class="reveal mb-24">
+          <h3
+            class="h-mid text-[clamp(32px,4.5vw,64px)] tracking-tight max-w-3xl"
+          >
+            No compra terreno. Busca
+            <span class="italic">pertenencia</span>
+            , inversión inteligente y un estilo de vida.
+          </h3>
+        </div>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-px"
+          style="background:rgba(44,44,44,0.10);"
+        >
+          <div class="p-12 lg:p-16 reveal" style="background:#F5F0E8;">
+            <div class="flex items-center gap-3 mb-10">
+              <i
+                data-lucide="compass"
+                class="w-4 h-4"
+                style="color:#C66B3D;"
+                stroke-width="1.5"
+              ></i>
+              <div class="label" style="color:#C66B3D;">El visionario</div>
+            </div>
+            <h4
+              class="font-display text-3xl lg:text-4xl mb-6"
+              style="font-weight:300;"
+            >
+              Quien busca
+              <span class="italic">construir</span>
+              su lugar en el Valle.
+            </h4>
+            <p class="body-text body-muted">
+              Acompañamos al cliente desde la tierra hasta la ejecución.
+              Análisis, concepto, diseño, desarrollo, construcción y entrega.
+            </p>
+            <div
+              class="mt-12 flex items-center gap-3 text-xs"
+              style="letter-spacing:0.2em;"
+            >
+              <span>EXPLORAR PROCESO</span>
+              <i
+                data-lucide="arrow-right"
+                class="w-3 h-3"
+                stroke-width="1.5"
+              ></i>
+            </div>
+          </div>
+          <div
+            class="p-12 lg:p-16 reveal"
+            style="background:#F5F0E8; transition-delay:0.15s;"
+          >
+            <div class="flex items-center gap-3 mb-10">
+              <i
+                data-lucide="leaf"
+                class="w-4 h-4"
+                style="color:#6B705C;"
+                stroke-width="1.5"
+              ></i>
+              <div class="label" style="color:#6B705C;">El curador</div>
+            </div>
+            <h4
+              class="font-display text-3xl lg:text-4xl mb-6"
+              style="font-weight:300;"
+            >
+              Quien entiende el
+              <span class="italic">valor</span>
+              del paisaje en el tiempo.
+            </h4>
+            <p class="body-text body-muted">
+              Diseños que envejecen bien. Proyectos pensados a largo plazo,
+              donde el lujo está en la experiencia, no en lo ostentoso.
+            </p>
+            <div
+              class="mt-12 flex items-center gap-3 text-xs"
+              style="letter-spacing:0.2em;"
+            >
+              <span>VER FILOSOFÍA</span>
+              <i
+                data-lucide="arrow-right"
+                class="w-3 h-3"
+                stroke-width="1.5"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider mx-8 lg:mx-16"></div>
+
+    <!-- PROCESO -->
+    <section
+      id="proceso"
+      style="background: rgb(44, 44, 44); padding: 160px 56px;"
+    >
+      <div class="max-w-[1500px] mx-auto">
+        <div class="sol-reveal mb-24">
+          <div class="label mb-6">DEL CAMPESTRE A LA ENTREGA</div>
+          <h2
+            class="tracking-tight"
+            style='font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 6vw, 72px); font-weight: 200; line-height: 1; color: rgb(245, 240, 232);'
+          >
+            Un proceso integral, de principio a fin.
+          </h2>
+        </div>
+        <div id="sol-rows">
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23D0C8B8'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Terreno
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Identificamos y analizamos el terreno ideal para tu proyecto.
+              </p>
+            </div>
+          </div>
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Análisis
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Estudiamos el viento, la luz, la pendiente. Cada dato fundamenta
+                una decisión con criterio.
+              </p>
+            </div>
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23EADCD3'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23C4B7A6'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Concepto
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Una propuesta arquitectónica que nace del lugar, no impuesta
+                sobre él.
+              </p>
+            </div>
+          </div>
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Diseño
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Planos, renders y especificaciones que convierten la visión en
+                un proyecto ejecutable.
+              </p>
+            </div>
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23E1D5C9'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23D9C5B2'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Desarrollo
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Gestión de permisos, infraestructura y proveedores con
+                cronograma respetado.
+              </p>
+            </div>
+          </div>
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Construcción
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Ejecución con control total. Manos locales, materiales nobles,
+                calidad supervisada.
+              </p>
+            </div>
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23E3DAC9'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="sol-row sol-reveal"
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:72px 0;border-top:1px solid rgba(44,44,44,0.10);border-bottom:1px solid rgba(44,44,44,0.10);align-items:center;"
+          >
+            <div
+              class="sol-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23D0C8B8'/%3E%3C/svg%3E"
+                  alt=""
+                  class="sol-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div>
+              <h3
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:200;color:#2C2C2C;line-height:1.05;margin-bottom:24px;"
+              >
+                Entrega
+              </h3>
+              <p
+                style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;max-width:380px;"
+              >
+                Entrega completa, supervisada y documentada. El inicio de tu
+                patrimonio.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>
+        #proceso .sol-reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);}
+        #proceso .sol-reveal.visible{opacity:1;transform:translateY(0);}
+        #proceso .sol-row:hover .sol-img{transform:scale(1.04);}
+        #proceso h3 { color: #F5F0E8 !important; }
+        #proceso .sol-row { border-color: rgba(245,240,232,0.15) !important; }
+        @media (max-width: 768px){#proceso .sol-row{grid-template-columns:1fr !important;gap:32px !important;}}
+      </style>
+      <script>
+        (function(){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.15});document.querySelectorAll('#proceso .sol-reveal').forEach(function(el){io.observe(el);});})();
+      </script>
+    </section>
+
+    <div class="divider mx-8 lg:mx-16"></div>
+
+    <!-- PROYECTOS -->
+    <section id="para-quien" class="reveal" style="background:#F5F0E8;">
+      <style>
+        #para-quien-grid:hover .pq-col{opacity:0.45;}#para-quien-grid:hover .pq-col:hover{opacity:1;}#para-quien .pq-col{transition:opacity 0.5s ease, transform 1s cubic-bezier(0.16,1,0.3,1);}#para-quien .pq-left{transform:translateX(-60px);opacity:0;}#para-quien .pq-right{transform:translateX(60px);opacity:0;}#para-quien.visible .pq-left,#para-quien.visible .pq-right{transform:translateX(0);opacity:1;}
+      </style>
+      <div class="w-full text-center pt-24 pb-12">
+        <div class="label">A QUIÉN ACOMPAÑAMOS</div>
+      </div>
+      <div
+        id="para-quien-grid"
+        class="grid grid-cols-1 md:grid-cols-2"
+        style="min-height:72vh;gap:0;"
+      >
+        <div
+          class="pq-col pq-left flex flex-col justify-end"
+          style="background:#D9C5B2;padding:100px 64px;"
+        >
+          <h3
+            class="font-display tracking-tight"
+            style="font-size:clamp(52px,7vw,88px);font-weight:200;color:#2C2C2C;margin-bottom:32px;line-height:1.0;"
+          >
+            Inversionista
+          </h3>
+          <ul
+            style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(44,44,44,0.75);line-height:1.9;list-style:none;padding:0;margin:0;"
+          >
+            <li>— Control estratégico del proyecto desde el día uno.</li>
+            <li>— Minimización de riesgos con visión a largo plazo.</li>
+            <li>— Acompañamiento de principio a fin.</li>
+          </ul>
+        </div>
+        <div
+          class="pq-col pq-right flex flex-col justify-end"
+          style="background:#2C2C2C;padding:100px 64px;"
+        >
+          <h3
+            class="font-display tracking-tight"
+            style="font-size:clamp(52px,7vw,88px);font-weight:200;color:#C66B3D;margin-bottom:32px;line-height:1.0;"
+          >
+            Residente
+          </h3>
+          <ul
+            style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(217,197,178,0.7);line-height:1.9;list-style:none;padding:0;margin:0;"
+          >
+            <li>— Arquitectura que escucha el entorno.</li>
+            <li>— Espacios que generan valor en el tiempo.</li>
+            <li>— El Valle como parte de tu patrimonio.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="proyectos" style="background:#1A1A1A;padding:160px 56px;">
+      <div class="max-w-[1500px] mx-auto">
+        <div
+          class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-8"
+          style="border-bottom:1px solid rgba(217,197,178,0.12);padding-bottom:40px;margin-bottom:80px;"
+        >
+          <div>
+            <div class="label mb-6">Portafolio de Obras</div>
+            <h2
+              class="tracking-tight"
+              style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,72px);font-weight:200;line-height:1.0;color:#F5F0E8;"
+            >
+              Cada obra, una extensión del territorio.
+            </h2>
+          </div>
+          <div
+            style="font-family:'Inter',sans-serif;font-size:13px;color:#8E8D8A;max-width:280px;text-align:right;line-height:1.6;"
+          >
+            Sin precios. Sin grids. Imágenes que hablan.
+          </div>
+        </div>
+
+        <div
+          class="port-grid"
+          style="display:grid;grid-template-columns:7fr 5fr;gap:32px;"
+        >
+          <a
+            href="#"
+            class="port-card reveal"
+            style="display:block;text-decoration:none;"
+          >
+            <div
+              class="port-img-wrap"
+              style="aspect-ratio: 16 / 10; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23EADCD3'/%3E%3C/svg%3E"
+                  alt=""
+                  class="port-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 0.9s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div style="padding-top:24px;">
+              <h4
+                class="port-title"
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:200;color:#F5F0E8;line-height:1.05;margin-bottom:10px;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);"
+              >
+                San Antonio de las Minas
+              </h4>
+              <div
+                style="font-family:'Inter',sans-serif;font-size:12px;color:#8E8D8A;"
+              >
+                Campestre · Valle de Guadalupe · 12 ha
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="port-card reveal"
+            style="display:block;text-decoration:none;margin-top:80px;transition-delay:0.12s;"
+          >
+            <div
+              class="port-img-wrap"
+              style="aspect-ratio: 4 / 5; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23C4B7A6'/%3E%3C/svg%3E"
+                  alt=""
+                  class="port-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 0.9s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div style="padding-top:24px;">
+              <h4
+                class="port-title"
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:200;color:#F5F0E8;line-height:1.05;margin-bottom:10px;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);"
+              >
+                El Porvenir
+              </h4>
+              <div
+                style="font-family:'Inter',sans-serif;font-size:12px;color:#8E8D8A;"
+              >
+                Residencial · Ensenada B.C. · 8 lotes
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="port-card reveal"
+            style="display:block;text-decoration:none;grid-column:1 / -1;margin-top:32px;transition-delay:0.24s;"
+          >
+            <div
+              class="port-img-wrap"
+              style="aspect-ratio: 21 / 8; overflow: hidden; position: relative;"
+            >
+              <div
+                class="parallax-wrap"
+                style="position: absolute; top: -35%; left: 0px; width: 100%; height: 170%; will-change: transform;"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23D9C5B2'/%3E%3C/svg%3E"
+                  alt=""
+                  class="port-img"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 0.9s cubic-bezier(0.16,1,0.3,1);"
+                />
+              </div>
+            </div>
+            <div style="padding-top:24px;">
+              <h4
+                class="port-title"
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:200;color:#F5F0E8;line-height:1.05;margin-bottom:10px;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);"
+              >
+                Ruta del Vino
+              </h4>
+              <div
+                style="font-family:'Inter',sans-serif;font-size:12px;color:#8E8D8A;"
+              >
+                Comercial · Uso mixto · Valle de Guadalupe
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <style>
+        #proyectos .port-card:hover .port-img{transform:scale(1.05);}
+        #proyectos .port-card:hover .port-title{transform:translateY(-5px);}
+        @media (max-width: 768px){#proyectos .port-grid{grid-template-columns:1fr !important;} #proyectos .port-card{margin-top:0 !important;}}
+      </style>
+    </section>
+
+    <div class="divider mx-8 lg:mx-16"></div>
+
+    <!-- FILOSOFÍA -->
+    <section
+      id="filosofia"
+      class="reveal"
+      style="background:#F0EAE0;padding:160px 56px;"
+    >
+      <div class="max-w-[1500px] mx-auto">
+        <div
+          class="reveal"
+          style="text-align:center;max-width:800px;margin:0 auto 100px;"
+        >
+          <div class="label mb-6">Patrimonio</div>
+          <h2
+            class="tracking-tight"
+            style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,72px);font-weight:200;line-height:1.05;color:#2C2C2C;"
+          >
+            Desarrollo estructurado. Valor que permanece.
+          </h2>
+        </div>
+        <div
+          class="fil-grid"
+          style="display:grid;grid-template-columns:1fr 1fr 1fr;"
+        >
+          <div class="reveal" style="padding:48px;padding-left:0;">
+            <div
+              style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:#2C2C2C;margin-bottom:24px;"
+            >
+              Filosofía de diseño
+            </div>
+            <p
+              style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;"
+            >
+              La arquitectura pertenece al paisaje. El lujo está en la
+              experiencia, no en lo ostentoso.
+            </p>
+          </div>
+          <div
+            class="reveal"
+            style="padding:48px;border-left:1px solid #D9C5B2;transition-delay:0.15s;"
+          >
+            <div
+              style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:#2C2C2C;margin-bottom:24px;"
+            >
+              Permanencia
+            </div>
+            <p
+              style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;"
+            >
+              Diseños que envejecen bien. Proyectos pensados a largo plazo que
+              generan valor en el tiempo.
+            </p>
+          </div>
+          <div
+            class="reveal"
+            style="padding:48px;border-left:1px solid #D9C5B2;transition-delay:0.3s;"
+          >
+            <div
+              style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:#2C2C2C;margin-bottom:24px;"
+            >
+              Posicionamiento
+            </div>
+            <p
+              style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.85;color:#8E8D8A;"
+            >
+              No competimos con inmobiliarias. Competimos contra la falta de
+              visión y criterio.
+            </p>
+          </div>
+        </div>
+      </div>
+      <style>
+        @media (max-width:768px){#filosofia .fil-grid{grid-template-columns:1fr !important;}#filosofia .fil-grid > div{padding:48px 0 !important;border-left:none !important;border-top:1px solid #D9C5B2;}#filosofia .fil-grid > div:first-child{border-top:none;}}
+      </style>
+    </section>
+    <section id="valle-protagonista" class="reveal" style="background:#F5F0E8;">
+      <style>
+        #valle-protagonista{display:flex;min-height:90vh;}#valle-protagonista .vp-img-col{width:60%;overflow:hidden;height:auto;}#valle-protagonista .vp-img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(0.16,1,0.3,1);}#valle-protagonista:hover .vp-img{transform:scale(1.03);}#valle-protagonista .vp-text-col{width:40%;padding:100px 72px;display:flex;flex-direction:column;justify-content:center;}#valle-protagonista .vp-img-col{transform:translateX(-40px);opacity:0;transition:opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);}#valle-protagonista .vp-text-col{transform:translateX(40px);opacity:0;transition:opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);}#valle-protagonista.visible .vp-img-col,#valle-protagonista.visible .vp-text-col{transform:translateX(0);opacity:1;}@media(max-width:768px){#valle-protagonista{flex-direction:column;}#valle-protagonista .vp-img-col,#valle-protagonista .vp-text-col{width:100%;}#valle-protagonista .vp-img-col{min-height:50vh;}#valle-protagonista .vp-text-col{padding:64px 32px;}}
+      </style>
+      <div class="vp-img-col">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23E1D5C9'/%3E%3C/svg%3E"
+          alt=""
+          class="vp-img"
+        />
+      </div>
+      <div class="vp-text-col">
+        <div class="label mb-6">El Valle</div>
+        <h2
+          class="tracking-tight"
+          style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,56px);font-weight:200;color:#2C2C2C;line-height:1.15;margin-bottom:32px;"
+        >
+          Conocemos el territorio.
+          <br />
+          Lo traducimos en proyectos
+          <br />
+          que le pertenecen.
+        </h2>
+        <p
+          style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.9;color:#8E8D8A;margin-bottom:48px;"
+        >
+          Varlem Group nace de la integración de BRANA Inmobiliaria y J+A
+          Arquitectos. Dos décadas construyendo en Baja California. Lo que
+          construimos no se impone. Pertenece.
+        </p>
+        <div style="border-top:1px solid rgba(44,44,44,0.12);">
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(44,44,44,0.08);"
+          >
+            <span
+              style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:#8E8D8A;"
+            >
+              Trayectoria
+            </span>
+            <span
+              style="font-family:'Inter',sans-serif;font-size:13px;color:#2C2C2C;"
+            >
+              12+ años en el territorio
+            </span>
+          </div>
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(44,44,44,0.08);"
+          >
+            <span
+              style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:#8E8D8A;"
+            >
+              Origen
+            </span>
+            <span
+              style="font-family:'Inter',sans-serif;font-size:13px;color:#2C2C2C;"
+            >
+              BRANA Inmobiliaria + J+A Arquitectos
+            </span>
+          </div>
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(44,44,44,0.08);"
+          >
+            <span
+              style="font-family:'Inter',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:#8E8D8A;"
+            >
+              Alcance
+            </span>
+            <span
+              style="font-family:'Inter',sans-serif;font-size:13px;color:#2C2C2C;"
+            >
+              Del terreno a la entrega
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section
+      class="py-32 lg:py-48 px-8 lg:px-16"
+      style="background:#2C2C2C; color:#F5F0E8;"
+    >
+      <div class="max-w-[1500px] mx-auto">
+        <div class="reveal">
+          <i
+            data-lucide="quote"
+            class="w-8 h-8 mb-12"
+            style="color:#C66B3D;"
+            stroke-width="1.5"
+          ></i>
+          <h2
+            class="font-display text-[clamp(32px,5vw,72px)] tracking-tight"
+            style="font-weight:200; line-height:1.15;"
+          >
+            El lujo está en la
+            <span class="italic">experiencia</span>
+            , no en lo ostentoso. La arquitectura pertenece al paisaje — no al
+            revés.
+          </h2>
+          <div class="mt-16 flex items-center gap-4">
+            <div
+              class="w-16"
+              style="border-top:1px solid rgba(245,240,232,0.3);"
+            ></div>
+            <span class="text-xs" style="letter-spacing:0.3em; color:#D9C5B2;">
+              DIRECCIÓN CREATIVA · VARLEM
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALLE EXPERIENCE -->
+
+    <!-- MARQUEE -->
+    <section class="py-24 overflow-hidden" style="background:#F5F0E8;">
+      <div class="divider mb-16 mx-8 lg:mx-16"></div>
+      <div class="flex marquee whitespace-nowrap">
+        <div class="flex items-center gap-16 pr-16">
+          <span
+            class="font-display italic text-6xl lg:text-8xl"
+            style="font-weight:200;"
+          >
+            Del paisaje al patrimonio
+          </span>
+          <i
+            data-lucide="asterisk"
+            class="w-8 h-8"
+            style="color:#C66B3D;"
+            stroke-width="1"
+          ></i>
+          <span
+            class="font-display text-6xl lg:text-8xl"
+            style="font-weight:200;"
+          >
+            Tu lugar en el Valle
+          </span>
+          <i
+            data-lucide="asterisk"
+            class="w-8 h-8"
+            style="color:#C66B3D;"
+            stroke-width="1"
+          ></i>
+          <span
+            class="font-display italic text-6xl lg:text-8xl"
+            style="font-weight:200;"
+          >
+            Patrimonio campestre
+          </span>
+          <i
+            data-lucide="asterisk"
+            class="w-8 h-8"
+            style="color:#C66B3D;"
+            stroke-width="1"
+          ></i>
+        </div>
+        <div class="flex items-center gap-16 pr-16" aria-hidden="true">
+          <span
+            class="font-display italic text-6xl lg:text-8xl"
+            style="font-weight:200;"
+          >
+            Del paisaje al patrimonio
+          </span>
+          <i
+            data-lucide="asterisk"
+            class="w-8 h-8"
+            style="color:#C66B3D;"
+            stroke-width="1"
+          ></i>
+          <span
+            class="font-display text-6xl lg:text-8xl"
+            style="font-weight:200;"
+          >
+            Tu lugar en el Valle
+          </span>
+          <i
+            data-lucide="asterisk"
+            class="w-8 h-8"
+            style="color:#C66B3D;"
+            stroke-width="1"
+          ></i>
+          <span
+            class="font-display italic text-6xl lg:text-8xl"
+            style="font-weight:200;"
+          >
+            Patrimonio campestre
+          </span>
+          <i
+            data-lucide="asterisk"
+            class="w-8 h-8"
+            style="color:#C66B3D;"
+            stroke-width="1"
+          ></i>
+        </div>
+      </div>
+      <div class="divider mt-16 mx-8 lg:mx-16"></div>
+    </section>
+
+    <!-- CTA -->
+    <section
+      id="contacto"
+      style="background:#6B705C; min-height:100vh; padding:100px 56px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center;"
+    >
+      <style>
+        #contacto .btn-primary:hover { background: #2C2C2C !important; color: #FFFFFF !important; }
+        #contacto .btn-secondary:hover { border-color: #FFFFFF !important; background: rgba(255,255,255,0.08) !important; }
+      </style>
+
+      <div
+        style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-family:'Inter', sans-serif; font-size:clamp(150px, 25vw, 350px); font-weight:600; color:rgba(255,255,255,0.03); pointer-events:none; letter-spacing:-0.02em; z-index:0; white-space:nowrap; line-height:1;"
+      >
+        VARLEM
+      </div>
+
+      <div style="position:relative; z-index:1; text-align:center; width:100%;">
+        <div class="label mb-6">Pertenencia</div>
+        <h2
+          class="reveal"
+          style="font-family:'Cormorant Garamond', serif; font-size:clamp(64px, 11vw, 148px); font-weight:200; color:#FFFFFF; line-height:0.95; letter-spacing:-0.02em; margin-bottom:48px; transition-delay:0.15s;"
+        >
+          Comienza tu proyecto.
+          <br />
+          <span class="italic">Estamos listos.</span>
+        </h2>
+
+        <p
+          class="reveal"
+          style="font-family:'Inter', sans-serif; font-size:15px; color:rgba(255,255,255,0.65); max-width:440px; margin:0 auto 56px; line-height:1.7; transition-delay:0.3s;"
+        >
+          Acompañamos cada etapa: desde la concepción hasta la entrega.
+          Reducimos riesgos. Maximizamos valor.
+        </p>
+
+        <div
+          class="reveal flex flex-col md:flex-row items-center justify-center gap-4"
+          style="transition-delay:0.45s;"
+        >
+          <a
+            href="#"
+            class="btn-primary"
+            style="border:1px solid transparent; background:#FFFFFF; color:#6B705C; padding:15px 44px; font-family:'Inter', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; transition:all 0.3s ease; text-decoration:none;"
+          >
+            Agendar visita →
+          </a>
+          <a
+            href="#"
+            class="btn-secondary"
+            style="border:1px solid rgba(255,255,255,0.5); background:transparent; color:#FFFFFF; padding:15px 44px; font-family:'Inter', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; transition:all 0.3s ease; text-decoration:none;"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div
+        style="position:absolute; bottom:40px; left:0; width:100%; text-align:center; font-family:'Inter', sans-serif; font-size:10px; color:rgba(255,255,255,0.3); z-index:1;"
+      >
+        VARLEM Group · Valle de Guadalupe · 2026
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background:#2C2C2C; padding:80px 56px 48px;">
+      <style>
+        .footer-grid { display: grid; gap: 48px; margin-bottom: 48px; }
+        @media (min-width: 768px) {
+          .footer-grid { grid-template-columns: 4fr 3fr 3fr 2fr; }
+        }
+        @media (max-width: 767px) {
+          .footer-grid { grid-template-columns: 1fr; }
+        }
+        .footer-nav-title { font-family:'Inter', sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:0.25em; color:#6B705C; margin-bottom:20px; }
+        .footer-link { font-family:'Inter', sans-serif; font-size:13px; color:#8E8D8A; transition:color 0.25s; text-decoration:none; display:inline-block; }
+        .footer-link:hover { color:#F5F0E8; }
+      </style>
+      <div class="max-w-[1500px] mx-auto">
+        <div class="footer-grid">
+          <div>
+            <a
+              href="#"
+              class="flex items-center gap-4 mb-6"
+              style="text-decoration:none;"
+            >
+              <div
+                class="bg-white flex items-center justify-center w-10 h-10 lg:w-11 lg:h-11 shadow-sm"
+                style="flex-shrink:0;"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#111"
+                  stroke-width="2.5"
+                  stroke-linecap="butt"
+                  stroke-linejoin="miter"
+                >
+                  <polyline points="3,4 10,20 17,4"></polyline>
+                  <line x1="13" y1="20" x2="21" y2="20"></line>
+                </svg>
+              </div>
+              <div
+                style="font-family:'Inter', sans-serif; font-size:20px; font-weight:500; letter-spacing:0.2em; color:#D9C5B2; text-transform:uppercase;"
+              >
+                VARLEM GROUP
+              </div>
+            </a>
+            <div
+              style="font-family:'Inter', sans-serif; font-size:13px; color:#8E8D8A; margin-bottom:20px;"
+            >
+              Proyectos bien pensados desde su origen.
+            </div>
+            <div
+              style="font-family:'Inter', sans-serif; font-size:13px; color:#8E8D8A; line-height:1.8;"
+            >
+              Cuarta 341, Zona Centro, Ensenada B.C. México
+              <br />
+              Tel: +52 646 179 1430
+            </div>
+          </div>
+          <div>
+            <div class="footer-nav-title">Navegación</div>
+            <ul style="list-style:none; padding:0; margin:0;" class="space-y-3">
+              <li><a href="#valle" class="footer-link">El Valle</a></li>
+              <li><a href="#proyectos" class="footer-link">Proyectos</a></li>
+              <li><a href="#proceso" class="footer-link">Proceso</a></li>
+              <li><a href="#contacto" class="footer-link">Contacto</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-nav-title">Contacto</div>
+            <ul style="list-style:none; padding:0; margin:0;" class="space-y-3">
+              <li>
+                <a href="mailto:contacto@varlem.com" class="footer-link">
+                  contacto@varlem.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+526461791430" class="footer-link">
+                  +52 646 179 1430
+                </a>
+              </li>
+              <li>
+                <a href="#contacto" class="footer-link">Agendar visita</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-nav-title">Social</div>
+            <ul style="list-style:none; padding:0; margin:0;" class="space-y-3">
+              <li><a href="#" class="footer-link">Facebook</a></li>
+              <li><a href="#" class="footer-link">Instagram</a></li>
+              <li><a href="#" class="footer-link">TikTok</a></li>
+            </ul>
+          </div>
+        </div>
+        <div
+          style="border-top:1px solid rgba(140,136,128,0.12); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;"
+        >
+          <div
+            style="font-family:'Inter', sans-serif; font-size:11px; color:rgba(140,136,128,0.5);"
+          >
+            © 2026 Varlem Group. Todos los derechos reservados.
+          </div>
+          <div
+            style="font-family:'Inter', sans-serif; font-size:11px; color:rgba(140,136,128,0.5);"
+          >
+            Aviso de Privacidad · Términos
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FLOATING AGENT -->
+    <button
+      class="agent-btn fixed bottom-8 right-8 z-50 flex items-center gap-3 pl-3 pr-6 py-3 rounded-full"
+      style="background:#2C2C2C; color:#F5F0E8;"
+    >
+      <span
+        class="w-9 h-9 rounded-full flex items-center justify-center"
+        style="background:#C66B3D;"
+      >
+        <i data-lucide="sparkles" class="w-4 h-4" stroke-width="1.5"></i>
+      </span>
+      <span class="text-xs" style="letter-spacing:0.2em;">
+        CONSULTA INMEDIATA
+      </span>
+    </button>
+
+    <script>
+      lucide.createIcons();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+    <script>
+      (function(){var n=document.getElementById('main-nav');function s(){if(window.scrollY>50){n.classList.add('scrolled');}else{n.classList.remove('scrolled');}}window.addEventListener('scroll',s);s();})();
+    </script>
+
+    <script>
+      (function() {
+        var wrappers = document.querySelectorAll('.port-img-wrap, .sol-img-wrap');
+        wrappers.forEach(function(wrap) {
+          wrap.style.position = 'relative';
+          var img = wrap.querySelector('img');
+          if (img) {
+            var inner = document.createElement('div');
+            inner.className = 'parallax-wrap';
+            inner.style.position = 'absolute';
+            inner.style.top = '-35%';
+            inner.style.left = '0';
+            inner.style.width = '100%';
+            inner.style.height = '170%';
+            inner.style.willChange = 'transform';
+            wrap.insertBefore(inner, img);
+            inner.appendChild(img);
+          }
+        });
+        function onScroll() {
+          var windowHeight = window.innerHeight;
+          document.querySelectorAll('.parallax-wrap').forEach(function(wrap) {
+            var parent = wrap.parentElement;
+            var rect = parent.getBoundingClientRect();
+            if (rect.top < windowHeight && rect.bottom > 0) {
+              var progress = (rect.top - windowHeight) / (windowHeight + rect.height);
+              var slack = rect.height * 0.35;
+              var y = (progress * slack * 2) + slack;
+              wrap.style.transform = 'translateY(' + y + 'px)';
+            }
+          });
+        }
+        window.addEventListener('scroll', function() { requestAnimationFrame(onScroll); }, {passive: true});
+        // Trigger initial calculation
+        requestAnimationFrame(onScroll);
+      })();
+    </script>
+  </body>
+</html>

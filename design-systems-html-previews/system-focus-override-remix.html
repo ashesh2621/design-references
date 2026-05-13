@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Focus Override - Remix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#000000] text-white antialiased overflow-x-hidden selection:bg-[#FF0B0B]/30 w-screen min-h-screen flex flex-col relative pb-[44.8px] md:pb-0">
+
+    <!-- Deep Black Base & 24px Spatial Grid -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[#000000]"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-[0.03]" style="background-image: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 24px);"></div>
+
+    <!-- WebGL Stepped Columns Canvas -->
+    <div id="bg-canvas" class="fixed inset-0 z-0 pointer-events-none mix-blend-screen opacity-60"></div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-[22.4px] py-[96px] min-h-screen">
+
+        <!-- Masked Reveal Title -->
+        <div class="overflow-hidden flex gap-[16.8px] mb-[33.6px]">
+            <h1 class="text-xs uppercase tracking-[0.3em] text-slate-500 font-light">
+                <span class="gsap-reveal inline-block translate-y-full opacity-0" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);">System</span>
+            </h1>
+            <h1 class="text-xs uppercase tracking-[0.3em] text-[#FF0B0B] font-light">
+                <span class="gsap-reveal inline-block translate-y-full opacity-0" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);">Focus</span>
+            </h1>
+            <h1 class="text-xs uppercase tracking-[0.3em] text-slate-500 font-light">
+                <span class="gsap-reveal inline-block translate-y-full opacity-0" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);">Override</span>
+            </h1>
+        </div>
+
+        <div class="w-full flex flex-col gap-[22.4px]">
+
+            <!-- Top Stacked Row -->
+            <div class="flex flex-col md:flex-row w-full gap-[22.4px] items-stretch justify-center">
+
+                <!-- Left Status Module -->
+                <div class="w-full md:w-56 flex flex-col relative border-x border-white/10 bg-black/40 backdrop-blur-[12px]" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1;">
+                    <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+                    <div class="p-[22.4px] flex flex-col gap-[33.6px] relative h-full justify-between">
+                        <div class="w-full bg-white/5 backdrop-blur-md p-[11.2px] border-b border-white/10 rounded-[2px] mb-[5.6px]">
+                            <span class="text-xs uppercase tracking-widest text-white/70 font-light">Link</span>
+                        </div>
+
+                        <div class="flex flex-col gap-[5.6px]">
+                            <span class="text-xs uppercase tracking-[0.2em] text-slate-500 font-light">Hub Status</span>
+                            <span class="text-sm text-[#FF0B0B] font-light uppercase tracking-widest flex items-center gap-[11.2px]">
+                                <span class="w-[5.6px] h-[5.6px] rounded-none bg-[#FF0B0B] animate-[pulse_2s_ease-in-out_infinite]"></span> Active
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col gap-[5.6px]">
+                            <span class="text-xs uppercase tracking-[0.2em] text-slate-500 font-light">Polling</span>
+                            <span class="text-2xl text-white font-light tracking-[-0.05em] tabular-nums">240 Hz</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Interactive Lens Module -->
+                <div class="w-full flex-1 max-w-2xl relative border-x border-white/10 bg-black/40 backdrop-blur-[12px]" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1;">
+                    <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+                    <div class="py-[44.8px] px-[16.8px] flex flex-col items-center justify-center relative min-h-[403.2px]">
+                        <!-- Interactive Lens Component -->
+                        <div class="relative w-full max-w-[320px] aspect-square flex flex-col items-center justify-center group cursor-ew-resize" id="dial-container">
+
+                            <!-- WebGL Canvas Layer -->
+                            <div id="webgl-canvas" class="absolute inset-0 overflow-hidden mix-blend-screen"></div>
+
+                            <!-- UI Overlay Layer -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10">
+                                <!-- Center Pointer -->
+                                <div class="absolute top-[22.4px]">
+                                    <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_2px_4px_rgba(255,11,11,0.5)] rotate-180">
+                                        <path d="M5 7L0 0H10L5 7Z" fill="#FF0B0B"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Value Display -->
+                                <div class="flex items-center gap-[5.6px] -mt-[11.2px]">
+                                    <span id="value-sign" class="text-3xl font-light text-[#FF0B0B]/80">-</span>
+                                    <span id="value-number" class="text-6xl tracking-[-0.05em] font-light text-[#FF0B0B] tabular-nums">100</span>
+                                </div>
+
+                                <!-- Bottom Controls -->
+                                <div class="absolute bottom-[33.6px] w-full flex justify-center items-center gap-[22.4px] pointer-events-none">
+                                    <button class="text-[#FF0B0B]/50 hover:text-[#FF0B0B] border border-transparent hover:border-[#FF0B0B]/30 transition-all duration-300 pointer-events-auto p-[5.6px] rounded-[2px] bg-slate-900/50 backdrop-blur-md">
+                                        <iconify-icon icon="solar:minus-linear" width="16"></iconify-icon>
+                                    </button>
+                                    <span class="text-xs font-light text-slate-400 tracking-[0.2em] uppercase">Shift</span>
+                                    <button class="text-[#FF0B0B]/50 hover:text-[#FF0B0B] border border-transparent hover:border-[#FF0B0B]/30 transition-all duration-300 pointer-events-auto p-[5.6px] rounded-[2px] bg-slate-900/50 backdrop-blur-md">
+                                        <iconify-icon icon="solar:add-linear" width="16"></iconify-icon>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Drag Hint -->
+                            <div class="absolute -bottom-[44.8px] text-xs uppercase tracking-[0.3em] text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                                Adjust Calibration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Action Module -->
+                <div class="w-full md:w-56 flex flex-col relative border-x border-white/10 bg-black/40 backdrop-blur-[12px]" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1;">
+                    <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+                    <div class="p-[22.4px] flex flex-col gap-[22.4px] relative h-full justify-end">
+
+                        <div class="w-full bg-white/5 backdrop-blur-md p-[11.2px] border-b border-white/10 rounded-[2px] mb-auto mt-[5.6px]">
+                            <span class="text-xs uppercase tracking-widest text-white/70 font-light">Controls</span>
+                        </div>
+
+                        <!-- Technical Control Buttons -->
+                        <div class="flex flex-col gap-[11.2px]">
+                            <button class="w-full rounded-[2px] bg-white hover:bg-gray-200 text-black p-[16.8px] flex items-center justify-between transition-colors group border-none">
+                                <span class="text-xs uppercase tracking-[0.2em] font-medium transition-colors">Target Lock</span>
+                                <iconify-icon icon="solar:focus-target-linear" class="text-black" width="18"></iconify-icon>
+                            </button>
+                            <button class="w-full rounded-[2px] border border-[#FF0B0B]/30 bg-[#FF0B0B]/5 hover:bg-[#FF0B0B]/10 p-[16.8px] flex items-center justify-between transition-colors group backdrop-blur-sm">
+                                <span class="text-xs uppercase tracking-[0.2em] text-[#FF0B0B] font-light transition-colors">Gyro Sync</span>
+                                <iconify-icon icon="solar:camera-minimalistic-linear" class="text-[#FF0B0B] transition-colors" width="18"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Grid Analytics Module -->
+            <div class="w-full relative border-x border-white/10 bg-black/40 backdrop-blur-[12px]" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px] z-10"></div>
+                <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px] z-10"></div>
+                <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px] z-10"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-white/40 translate-x-[1px] translate-y-[1px] z-10"></div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/10 relative">
+                    <!-- Strict Proportional Metrics -->
+                    <div class="p-[22.4px] flex flex-col gap-[11.2px]">
+                        <span class="text-xs uppercase tracking-[0.2em] text-slate-500 font-light">Iris Gap</span>
+                        <span class="text-lg text-[#FF0B0B] font-light tracking-[-0.05em] tabular-nums">f/1.4</span>
+                    </div>
+                    <div class="p-[22.4px] flex flex-col gap-[11.2px]">
+                        <span class="text-xs uppercase tracking-[0.2em] text-slate-500 font-light">Focus Range</span>
+                        <span class="text-lg text-white font-light tracking-[-0.05em] tabular-nums">0.85m</span>
+                    </div>
+                    <div class="p-[22.4px] flex flex-col gap-[11.2px]">
+                        <span class="text-xs uppercase tracking-[0.2em] text-slate-500 font-light">Orientation</span>
+                        <span class="text-lg text-white font-light tracking-[-0.05em] tabular-nums">184.2°</span>
+                    </div>
+                    <div class="p-[22.4px] flex flex-col gap-[11.2px]">
+                        <span class="text-xs uppercase tracking-[0.2em] text-slate-500 font-light">Uplink Pwr</span>
+                        <span class="text-lg text-white font-light tracking-[-0.05em] tabular-nums">99.8%</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- WebGL & Interaction Logic -->
+    <script type="module">
+        import * as THREE from 'three';
+
+        // GSAP Masked Reveal Animation
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to('.gsap-reveal', {
+            y: '0%',
+            opacity: 1,
+            stagger: 0.15,
+            duration: 1.2,
+            ease: 'power4.out',
+            delay: 0.2
+        });
+
+        // --- Background Vertical Stepped Columns WebGL ---
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgScene = new THREE.Scene();
+        const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+        bgCamera.position.z = 1;
+
+        const bgRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        bgCanvas.appendChild(bgRenderer.domElement);
+
+        const bgGeometry = new THREE.PlaneGeometry(2, 2);
+        const bgMaterial = new THREE.ShaderMaterial({
+            uniforms: { u_time: { value: 0.0 } },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float u_time;
+                varying vec2 vUv;
+
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 uv = vUv;
+                    // Vertical stepped columns
+                    float cols = 40.0;
+                    float colIndex = floor(uv.x * cols);
+                    float noiseBase = random(vec2(colIndex, 0.0));
+
+                    // Vertical movement & stepping
+                    float steps = 20.0;
+                    float yStep = floor((uv.y + u_time * 0.04 * noiseBase) * steps) / steps;
+
+                    // Intensity driven by column & step
+                    float intensity = random(vec2(colIndex, yStep)) * 0.12;
+
+                    // Grain perturbed edges
+                    float grain = (random(uv + u_time) - 0.5) * 0.08;
+
+                    vec3 color = vec3(0.02) + vec3(intensity) + grain;
+
+                    // Dithered mapping
+                    color = floor(color * 12.0) / 12.0;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `,
+            transparent: true,
+            opacity: 1.0
+        });
+
+        const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+        bgScene.add(bgMesh);
+
+        // --- Foreground Dial WebGL Setup ---
+        const container = document.getElementById('webgl-canvas');
+        const dialContainer = document.getElementById('dial-container');
+        const valueSign = document.getElementById('value-sign');
+        const valueNumber = document.getElementById('value-number');
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+        camera.position.z = 1;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Custom Shader Interface
+        const geometry = new THREE.PlaneGeometry(2, 2);
+
+        const vertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `;
+
+        const fragmentShader = `
+            uniform float u_progress;
+            uniform float u_time;
+            varying vec2 vUv;
+
+            #define PI 3.14159265359
+
+            void main() {
+                vec2 center = vec2(0.5);
+                vec2 pos = vUv - center;
+
+                float r = length(pos) * 2.0;
+                if (r > 1.0) discard;
+
+                float angle = atan(pos.x, pos.y);
+                vec3 color = vec3(0.0);
+
+                // Outer subtle casing rim
+                float casing = smoothstep(0.99, 0.97, r) * smoothstep(0.94, 0.96, r);
+                color += vec3(0.04) * casing;
+
+                // Tick Marks
+                if (r > 0.82 && r < 0.92) {
+                    float numTicks = 120.0;
+                    float tickPattern = fract((angle / (2.0 * PI)) * numTicks);
+                    float tickLine = smoothstep(0.15, 0.05, abs(tickPattern - 0.5));
+
+                    float isMajor = step(0.9, fract((angle / (2.0 * PI)) * (numTicks / 10.0) + 0.5));
+                    float tickInner = mix(0.88, 0.82, isMajor);
+
+                    if (r > tickInner) {
+                        float alpha = smoothstep(0.8, 0.1, cos(angle) * -1.0);
+                        color += vec3(0.3) * tickLine * alpha;
+                    }
+                }
+
+                // Glowing Track Arc (High-chroma #FF0B0B)
+                float trackR = 0.74;
+                float trackDist = abs(r - trackR);
+                float trackBase = smoothstep(0.012, 0.004, trackDist);
+
+                float targetAngle = u_progress * PI;
+
+                float isActive = 0.0;
+                if (targetAngle > 0.0 && angle > 0.0 && angle <= targetAngle) isActive = 1.0;
+                if (targetAngle < 0.0 && angle < 0.0 && angle >= targetAngle) isActive = 1.0;
+
+                vec3 primaryColor = vec3(1.0, 0.043, 0.043); // #FF0B0B
+                vec3 darkTrackColor = vec3(0.08);
+
+                vec3 currentTrackColor = mix(darkTrackColor, primaryColor, isActive);
+                color += currentTrackColor * trackBase;
+
+                // Radial Glow
+                if (isActive > 0.0) {
+                    float glow = exp(-trackDist * 45.0) * 0.6;
+                    color += primaryColor * glow;
+                }
+
+                // Inner Lens Details
+                float ring1 = smoothstep(0.008, 0.00, abs(r - 0.58));
+                float ring2 = smoothstep(0.008, 0.00, abs(r - 0.42));
+                color += vec3(0.05) * (ring1 + ring2);
+
+                if (r < 0.58) {
+                    float reflection = smoothstep(0.58, 0.0, length(pos + vec2(0.1, -0.1))) * 0.06;
+                    color += vec3(0.3, 0.1, 0.1) * reflection;
+                }
+
+                float centerDark = smoothstep(0.0, 0.6, r);
+                color *= mix(vec3(0.7), vec3(1.0), centerDark);
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            uniforms: {
+                u_progress: { value: 0.0 },
+                u_time: { value: 0.0 }
+            },
+            transparent: true
+        });
+
+        const plane = new THREE.Mesh(geometry, material);
+        scene.add(plane);
+
+        // --- Interaction Logic ---
+        let currentValue = -100;
+        let targetValue = -100;
+        let isDragging = false;
+        let startX = 0;
+
+        function updateDOM() {
+            const rounded = Math.round(currentValue);
+            valueSign.innerText = rounded < 0 ? '-' : (rounded > 0 ? '+' : '');
+            valueNumber.innerText = Math.abs(rounded);
+
+            const mappedProgress = (currentValue / 100) * 0.85;
+            material.uniforms.u_progress.value = mappedProgress;
+        }
+
+        updateDOM();
+
+        dialContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            document.body.style.cursor = 'ew-resize';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            targetValue += deltaX * 0.35;
+            targetValue = Math.max(-100, Math.min(100, targetValue));
+            startX = e.clientX;
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            document.body.style.cursor = '';
+        });
+
+        dialContainer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+        }, {passive: true});
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.touches[0].clientX - startX;
+            targetValue += deltaX * 0.35;
+            targetValue = Math.max(-100, Math.min(100, targetValue));
+            startX = e.touches[0].clientX;
+        }, {passive: true});
+
+        window.addEventListener('touchend', () => isDragging = false);
+
+        // --- Render Loop & Resizing ---
+        function resize() {
+            // Foreground dial resize
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            renderer.setSize(width, height);
+
+            // Background canvas resize
+            bgRenderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Dial animation
+            currentValue += (targetValue - currentValue) * 0.15;
+            if(Math.abs(targetValue - currentValue) > 0.01) {
+                 updateDOM();
+            }
+            material.uniforms.u_time.value = clock.getElapsedTime();
+            renderer.render(scene, camera);
+
+            // Background columns animation
+            bgMaterial.uniforms.u_time.value = clock.getElapsedTime();
+            bgRenderer.render(bgScene, bgCamera);
+        }
+        animate();
+    </script>
+</body>
+</html>

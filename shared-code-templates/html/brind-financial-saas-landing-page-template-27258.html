@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIND | Master US Options</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background: #f7f9f4;
+color: #0f172a;
+}
+.hero-grid {
+background-image:
+linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+background-size: 3rem 3rem;
+}
+.hero-lines {
+background:
+radial-gradient(circle at 20% 20%, rgba(159, 232, 112, 0.24), transparent 22%),
+radial-gradient(circle at 80% 18%, rgba(59, 130, 246, 0.18), transparent 24%),
+radial-gradient(circle at 70% 72%, rgba(255, 255, 255, 0.12), transparent 22%),
+linear-gradient(180deg, #0a1020 0%, #0c1330 54%, #0b1734 100%);
+}
+.orb {
+filter: blur(2.5rem);
+opacity: 0.75;
+}
+.glass {
+background: rgba(255,255,255,0.72);
+backdrop-filter: blur(1rem);
+-webkit-backdrop-filter: blur(1rem);
+}
+.soft-card {
+box-shadow:
+0 1px 1px rgba(15, 23, 42, 0.03),
+0 8px 24px rgba(15, 23, 42, 0.06),
+inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.hero-button {
+position: relative;
+overflow: hidden;
+}
+.hero-button::before {
+content: "";
+position: absolute;
+inset: -20%;
+background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+transform: translateX(-120%) skewX(-20deg);
+transition: transform .9s ease;
+}
+.hero-button:hover::before {
+transform: translateX(120%) skewX(-20deg);
+}
+.ring-dash {
+border-style: dashed;
+}
+.section-fade {
+opacity: 0;
+transform: translateY(2rem);
+}
+.float-slow {
+animation: floatSlow 8s ease-in-out infinite;
+}
+.float-mid {
+animation: floatMid 6s ease-in-out infinite;
+}
+.float-fast {
+animation: floatFast 4.8s ease-in-out infinite;
+}
+@keyframes floatSlow {
+0%,100% { transform: translateY(0rem) rotate(0deg); }
+50% { transform: translateY(-0.75rem) rotate(1.5deg); }
+}
+@keyframes floatMid {
+0%,100% { transform: translateY(0rem); }
+50% { transform: translateY(-1rem); }
+}
+@keyframes floatFast {
+0%,100% { transform: translateY(0rem) translateX(0rem); }
+50% { transform: translateY(-0.5rem) translateX(0.25rem); }
+}
+.marquee {
+animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+</style>
+<meta name="aura-font-heading-class" content="font-dm-sans"><meta name="aura-font-body-class" content="font-sans"><meta name="aura-font-heading-label" content="Dm sans"><meta name="aura-font-body-label" content="Inter"><meta name="disabled-font-classes" content="font-roboto,font-poppins,font-instrument-serif,font-merriweather,font-work-sans,font-pt-serif,font-space-mono,font-newsreader,font-google-sans-flex,font-oswald,font-dm-sans,font-cormorant,font-nunito,font-bricolage,font-playfair,font-geist-mono,font-quicksand">
+<style>
+.invisible { visibility: hidden !important; }
+</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="antialiased selection:bg-lime-200 selection:text-slate-900 overflow-x-hidden">
+
+  <nav class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+      <div class="glass soft-card rounded-2xl border border-white/70 shadow-lg shadow-slate-900/5" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <div class="flex sm:px-6 h-16 pr-4 pl-4 items-center justify-between">
+          <div class="flex items-center gap-8">
+            <a href="#" class="flex items-center gap-3">
+              <div class="relative h-9 w-9 rounded-xl bg-[linear-gradient(135deg,#d9f7b9_0%,#9FE870_55%,#76c94a_100%)] shadow-[0_0_0_1px_rgba(255,255,255,0.9)_inset,0_8px_20px_rgba(159,232,112,0.28)] flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" aria-hidden="true" class="lucide lucide-activity h-4 w-4 text-slate-900"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+                <div class="absolute -inset-1 rounded-[1rem] bg-lime-300/30 blur-lg -z-10"></div>
+              </div>
+              <span class="text-lg font-semibold text-slate-900 tracking-tight font-sans">BRIND</span>
+            </a>
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+              <a href="#why" class="hover:text-slate-900 transition-colors font-sans">Why options</a>
+              <a href="#platform" class="hover:text-slate-900 transition-colors font-sans">Platform</a>
+              <a href="#edge" class="hover:text-slate-900 transition-colors font-sans">Edge</a>
+              <a href="#faq" class="hover:text-slate-900 transition-colors font-sans">FAQ</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="hidden sm:inline-flex hover:text-slate-900 transition-colors text-sm font-medium text-slate-700 font-sans rounded-full pt-2 pr-4 pb-2 pl-4 items-center justify-center">Log in</button><div class="group relative">
+  <!-- Glow -->
+  <div class="-inset-0.5 group-hover:opacity-50 transition duration-300 bg-gradient-to-r from-red-500 via-orange-500 to-pink-500 opacity-30 rounded-full absolute blur-lg">
+  </div>
+
+  <button class="flex hover:brightness-110 transition-all text-white bg-gradient-to-b from-[#d8efad] to-[#b4e859] rounded-full pt-3.5 pr-8 pb-3.5 pl-8 relative shadow-sm gap-x-2 gap-y-2 items-center">
+                    <span class="text-base font-medium text-slate-950">Start Trading Now</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right group-hover:translate-x-1 transition-transform ml-1 w-[24px] h-[20px] text-slate-950" data-icon-replaced="true" style="width: 24px; height: 20px;"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+</div>
+            <style>
+.btn-53,
+.btn-53 *,
+.btn-53 :after,
+.btn-53 :before,
+.btn-53:after,
+.btn-53:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+
+/* base reset */
+.btn-53 {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  background-image: none;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  padding: 0;
+}
+
+.btn-53:disabled {
+  cursor: default;
+}
+
+.btn-53 svg {
+  display: block;
+  vertical-align: middle;
+}
+
+.btn-53 [hidden] {
+  display: none;
+}
+
+/* pill button look */
+.btn-53 {
+  border: 1px solid #d7d7d7;
+  border-radius: 999px;
+  display: block;
+  font-weight: 900;
+  overflow: hidden;
+  padding: 1.1rem 3rem;
+  position: relative;
+  text-transform: uppercase;
+  background-color: #ffffff; /* background under the sliding layer */
+  color: #000;
+}
+
+/* top layer text */
+.btn-53 .original {
+  background: #ffffff;
+  color: #000000;
+  display: grid;
+  inset: 0;
+  place-content: center;
+  position: absolute;
+  transition: transform 0.25s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+/* slide the original label down on hover */
+.btn-53:hover .original {
+  transform: translateY(100%);
+}
+
+/* letters underneath */
+.btn-53 .letters {
+  display: inline-flex;
+  gap: 0.05em;
+}
+
+.btn-53 span {
+  opacity: 0;
+  transform: translateY(-15px);
+  transition:
+    transform 0.25s cubic-bezier(0.87, 0, 0.13, 1),
+    opacity 0.25s;
+  color: #000;
+}
+
+/* alternate direction for every second letter */
+.btn-53 span:nth-child(2n) {
+  transform: translateY(15px);
+}
+
+/* reveal letters on hover */
+.btn-53:hover span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* staggered delays for each letter of "START FREE" */
+.btn-53:hover span:nth-child(2) { transition-delay: 0.05s; }
+.btn-53:hover span:nth-child(3) { transition-delay: 0.10s; }
+.btn-53:hover span:nth-child(4) { transition-delay: 0.15s; }
+.btn-53:hover span:nth-child(5) { transition-delay: 0.20s; }
+.btn-53:hover span:nth-child(6) { transition-delay: 0.25s; }
+.btn-53:hover span:nth-child(7) { transition-delay: 0.30s; }
+.btn-53:hover span:nth-child(8) { transition-delay: 0.35s; }
+.btn-53:hover span:nth-child(9) { transition-delay: 0.40s; }
+</style>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="">
+    <section class="sm:pt-32 sm:px-6 lg:px-8 pt-28 pr-4 pl-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="relative overflow-hidden rounded-[2rem] border border-slate-200/60 shadow-[0_20px_80px_rgba(15,23,42,0.08)]">
+          <div class="absolute inset-0 hero-lines"></div>
+          <div class="absolute inset-0 hero-grid opacity-50" style="background-position: 2.9992rem 2.9992rem;"></div>
+          <div class="absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-lime-300 orb"></div>
+          <div class="absolute top-16 right-8 h-48 w-48 rounded-full bg-blue-400/40 orb"></div>
+          <div class="absolute bottom-10 right-1/4 h-56 w-56 rounded-full bg-cyan-300/20 orb"></div>
+
+          <div class="sm:px-10 sm:py-16 lg:px-14 lg:py-20 py-14 px-6 relative">
+  <div class="grid lg:grid-cols-12 gap-10 gap-x-10 gap-y-10 items-center">
+    
+    <div class="lg:col-span-6 text-white">
+      <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+        <div class="relative h-5 w-5 rounded-full bg-[linear-gradient(135deg,#f4ffe9_0%,#9FE870_70%,#72bf49_100%)] flex items-center justify-center shadow-[0_6px_18px_rgba(159,232,112,0.35)]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles h-3 w-3 text-slate-900"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+        </div>
+        Institutional-grade options, reimagined
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl leading-[1] font-semibold tracking-tight mt-6" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        Trade with more
+        <span class="text-transparent bg-clip-text bg-[linear-gradient(135deg,#ffffff_0%,#dff9ca_30%,#9FE870_70%,#c7ff9f_100%)]">clarity, control,</span>
+        and conviction.
+      </h1>
+
+      <p class="sm:text-xl leading-relaxed text-lg text-slate-200 max-w-2xl mt-6">
+        Build smarter positions, manage risk earlier, and act faster with a platform engineered for serious US options traders who want precision without friction.
+      </p>
+
+      <div class="flex flex-col sm:flex-row mt-8 gap-x-4 gap-y-4">
+        
+        <button class="flex hover:brightness-110 transition-all text-white bg-gradient-to-b from-[#d8efad] to-[#b4e859] rounded-full pt-3.5 pr-8 pb-3.5 pl-8 relative shadow-sm gap-x-2 gap-y-2 items-center">
+                    <span class="text-sm font-medium text-slate-950">Start Trading Now</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right group-hover:translate-x-1 transition-transform ml-1 w-[24px] h-[20px] text-slate-950" data-icon-replaced="true" style="width: 24px; height: 20px;"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+      <button class="hidden hover:text-slate-900 transition-colors sm:inline-flex text-sm font-medium text-slate-50 font-sans bg-zinc-50/10 border-gray-50/20 border rounded-full pt-2 pr-4 pb-2 pl-4 items-center justify-center">Watch platform tour</button></div>
+    </div>
+
+    <div class="lg:col-span-6 min-h-[34rem] lg:min-h-[38rem] flex relative items-center justify-center">
+      <div class="float-fast text-sm font-medium text-slate-700 bg-white/95 rounded-full px-4 py-2 absolute top-4 right-4 shadow-xl z-10" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-7 w-7 rounded-full bg-[linear-gradient(135deg,#dff9ca_0%,#9FE870_55%,#6db845_100%)] flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" aria-hidden="true" class="lucide lucide-rocket h-4 w-4 text-slate-900"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg>
+          </span>
+          Faster entries. Cleaner exits.
+        </span>
+      </div>
+
+      <div class="float-mid bg-white/10 w-full max-w-[440px] border-white/15 border rounded-[2rem] pt-3 pr-3 pb-3 pl-3 shadow-2xl backdrop-blur-md" style="translate: none; rotate: none; scale: none; transform: translate(0px, 20.4542px); opacity: 1;">
+  <div class="rounded-[1.5rem] bg-white border border-white/80 overflow-hidden shadow-inner">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+      <div class="flex gap-1.5">
+        <div class="h-2.5 w-2.5 rounded-full bg-rose-300"></div>
+        <div class="h-2.5 w-2.5 rounded-full bg-amber-300"></div>
+        <div class="h-2.5 w-2.5 rounded-full bg-lime-300"></div>
+      </div>
+      <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Trade Cockpit • SPY</div>
+    </div>
+    <div class="pt-5 pr-5 pb-5 pl-5">
+      <div class="bg-slate-50 border-slate-100 border rounded-xl mb-4 pt-4 pr-4 pb-4 pl-4">
+        <div class="text-xs text-slate-500">Underlying</div>
+        <div class="text-2xl font-bold text-slate-900">512.45 <span class="text-emerald-500 text-sm">+1.24%</span></div>
+      </div>
+      <div class="bg-slate-900 rounded-xl p-4 text-white">
+        <div class="text-xs text-white/50 mb-1">Order Ticket</div>
+        <div class="text-sm font-medium">Buy 10 Contracts • $2.15 Limit</div>
+        <button class="text-xs font-bold text-slate-900 bg-gradient-to-br from-[#e7f4d2] to-[#a4e636] w-full rounded-lg mt-3 pt-2 pb-2">Review Order</button>
+
+        
+      </div>
+      <div class="soft-card bg-white border-slate-200/70 border rounded-2xl mt-4 pt-4 pr-4 pb-4 pl-4">
+  <div class="flex items-center justify-between">
+    <div class="">
+      <div class="text-sm font-medium text-slate-500">Order ticket</div>
+      <div class="text-lg font-semibold text-slate-900 mt-1">Buy to Open • 10 Contracts</div>
+    </div>
+    <div class="inline-flex items-center gap-2 rounded-full bg-lime-50 px-3 py-1 text-xs font-medium text-lime-700 border border-lime-100">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap h-3.5 w-3.5"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+      Smart routing on
+    </div>
+  </div>
+  <div class="mt-4 grid grid-cols-3 gap-3">
+    <div class="rounded-xl border border-slate-200 p-3">
+      <div class="text-xs font-medium uppercase tracking-wide text-slate-400">Strike</div>
+      <div class="mt-1 text-base font-semibold text-slate-900">512 Call</div>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-3">
+      <div class="text-xs font-medium uppercase tracking-wide text-slate-400">Expiry</div>
+      <div class="mt-1 text-base font-semibold text-slate-900">Apr 19</div>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-3">
+      <div class="text-xs font-medium uppercase tracking-wide text-slate-400">Limit</div>
+      <div class="mt-1 text-base font-semibold text-slate-900">$2.15</div>
+    </div>
+  </div>
+  <div class="mt-4 flex items-center justify-between pt-4 border-t border-slate-100">
+    <div class="">
+      <div class="text-sm text-slate-500">Estimated cost</div>
+      <div class="text-xl font-semibold tracking-tight text-slate-900">$2,150</div>
+    </div>
+    <button class="hero-button inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-slate-900 bg-[linear-gradient(135deg,#eefedf_0%,#9FE870_58%,#7dca53_100%)] border border-lime-200 shadow-[0_12px_28px_rgba(159,232,112,0.32)]" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+                            Review order
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                          </button>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+      <div class="sm:right-4 sm:w-52 float-slow bg-white/95 w-44 border-white/80 border rounded-3xl pt-4 pr-4 pb-4 pl-4 absolute right-0 bottom-12 shadow-[0_30px_60px_rgba(0,0,0,0.16)]" style="translate: none; rotate: none; scale: none; transform: translate(0px, 6.7188px); opacity: 1;">
+  <div class="flex items-center gap-3">
+    <div class="flex bg-gradient-to-b from-[#d4efa3] to-[#b3e857] w-12 h-12 rounded-2xl relative shadow-[0_14px_28px_rgba(159,232,112,0.34)] items-center justify-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-percent" aria-hidden="true" class="lucide lucide-badge-percent h-5 w-5"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></svg>
+    </div>
+    <div class="">
+      <div class="text-sm font-medium text-slate-500">Execution quality</div>
+      <div class="text-2xl font-semibold tracking-tight text-slate-900">94%</div>
+    </div>
+  </div>
+  <div class="mt-3 text-sm leading-relaxed text-slate-600">Expected fill efficiency based on live liquidity.</div>
+</div>
+    </div>
+  </div>
+
+  <div class="mt-12 overflow-hidden bg-white/5 border-white/10 border rounded-2xl backdrop-blur-sm">
+    <div class="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
+  <div class="flex w-[200%] marquee">
+    <div class="flex min-w-1/2 items-center gap-10 px-6 py-4 text-sm font-medium text-slate-200">
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield h-4 w-4"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Defined risk structures</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles h-4 w-4"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>Cleaner decision framing</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw h-4 w-4"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>Single-ticket rolling</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" aria-hidden="true" class="lucide lucide-bar-chart-3 h-4 w-4"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Live probability context</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-search" aria-hidden="true" class="lucide lucide-scan-search h-4 w-4"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle><path d="m16 16-1.9-1.9"></path></svg>Fast chain discovery</span>
+    </div>
+    <div class="flex min-w-1/2 items-center gap-10 px-6 py-4 text-sm font-medium text-slate-200">
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield h-4 w-4"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Defined risk structures</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles h-4 w-4"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>Cleaner decision framing</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw h-4 w-4"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>Single-ticket rolling</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" aria-hidden="true" class="lucide lucide-bar-chart-3 h-4 w-4"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Live probability context</span>
+      <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-search" aria-hidden="true" class="lucide lucide-scan-search h-4 w-4"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle><path d="m16 16-1.9-1.9"></path></svg>Fast chain discovery</span>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mr-auto ml-auto">
+        <div class="section-fade max-w-3xl" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+          <div class="inline-flex items-center gap-2 rounded-full border border-lime-200 bg-lime-50 px-3 py-1.5 text-xs font-medium text-lime-700 font-sans">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers-3" aria-hidden="true" class="lucide lucide-layers-3 h-4 w-4"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+            Why skilled traders use options
+          </div>
+          <h2 class="mt-5 text-4xl md:text-5xl text-slate-900 font-dm-sans tracking-tight font-bold">
+            More than leverage. Better decision architecture.
+          </h2>
+          <p class="mt-5 text-lg text-slate-600 leading-relaxed font-sans">
+            The strongest traders do not chase more activity. They seek better asymmetry. Options help you express a view, cap downside, shape payouts, and respond to uncertainty with more intention.
+          </p>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+          <div class="section-fade rounded-[1.75rem] bg-white border border-slate-200 p-7 soft-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="relative mb-6 h-14 w-14 rounded-2xl bg-[linear-gradient(145deg,#f3ffe7_0%,#9FE870_65%,#6fb946_100%)] shadow-[0_16px_30px_rgba(159,232,112,0.28)] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" aria-hidden="true" class="lucide lucide-scale h-6 w-6 text-slate-900"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>
+              <div class="absolute -inset-2 rounded-[1.25rem] bg-lime-300/20 blur-xl -z-10"></div>
+            </div>
+            <h3 class="text-xl text-slate-900 font-dm-sans tracking-tight font-bold">Defined risk</h3>
+            <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">
+              Know your maximum exposure before you enter. Better decisions happen when the downside is visible, not vague.
+            </p>
+          </div>
+
+          <div class="section-fade rounded-[1.75rem] bg-white border border-slate-200 p-7 soft-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="relative mb-6 h-14 w-14 rounded-2xl bg-[linear-gradient(145deg,#eef5ff_0%,#9FE870_30%,#60a5fa_100%)] shadow-[0_16px_30px_rgba(96,165,250,0.18)] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="git-branch-plus" aria-hidden="true" class="lucide lucide-git-branch-plus h-6 w-6 text-slate-900"><path d="M6 3v12"></path><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M15 6a9 9 0 0 0-9 9"></path><path d="M18 15v6"></path><path d="M21 18h-6"></path></svg>
+            </div>
+            <h3 class="text-xl text-slate-900 font-dm-sans tracking-tight font-bold">Adaptive strategy</h3>
+            <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">
+              Bullish, bearish, neutral, hedged. Structure the trade to fit the market instead of forcing the market to fit your bias.
+            </p>
+          </div>
+
+          <div class="section-fade rounded-[1.75rem] bg-white border border-slate-200 p-7 soft-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="relative mb-6 h-14 w-14 rounded-2xl bg-[linear-gradient(145deg,#fff8e8_0%,#9FE870_24%,#f59e0b_100%)] shadow-[0_16px_30px_rgba(245,158,11,0.18)] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="radar" aria-hidden="true" class="lucide lucide-radar h-6 w-6 text-slate-900"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path><path d="M12 18h.01"></path><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></svg>
+            </div>
+            <h3 class="text-xl text-slate-900 font-dm-sans tracking-tight font-bold">Faster feedback loops</h3>
+            <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">
+              See price, Greeks, probability, and liquidity in one flow so you can react with less hesitation and more evidence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y sm:px-6 lg:px-8 border-slate-200/70 pt-24 pr-4 pb-24 pl-4" id="platform">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 section-fade" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm font-sans">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="command" aria-hidden="true" class="lucide lucide-command h-4 w-4 text-lime-600"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"></path></svg>
+              Built for active management
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl text-slate-900 font-dm-sans tracking-tight font-bold">
+              Roll, adjust, and rebalance without losing the plot.
+            </h2>
+            <p class="mt-5 text-lg text-slate-600 leading-relaxed font-sans">
+              Great execution is not just speed. It is context at the moment of action. BRIND keeps the trade thesis, the position details, and the next best move visually connected.
+            </p>
+            <div class="mt-8 space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#f3ffe7_0%,#9FE870_65%,#6fb946_100%)] flex items-center justify-center shadow-[0_12px_24px_rgba(159,232,112,0.3)]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-ccw" aria-hidden="true" class="lucide lucide-refresh-ccw h-5 w-5 text-slate-900"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                </div>
+                <div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">Single-flow rolling</div>
+                  <div class="text-base text-slate-600 font-sans">Close the old leg and open the next one in a unified, lower-friction workflow.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#eef5ff_0%,#9FE870_30%,#60a5fa_100%)] flex items-center justify-center shadow-[0_12px_24px_rgba(96,165,250,0.22)]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="binary" aria-hidden="true" class="lucide lucide-binary h-5 w-5 text-slate-900"><rect x="14" y="14" width="4" height="6" rx="2"></rect><rect x="6" y="4" width="4" height="6" rx="2"></rect><path d="M6 20h4"></path><path d="M14 10h4"></path><path d="M6 14h2v6"></path><path d="M14 4h2v6"></path></svg>
+                </div>
+                <div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">Pre-trade logic checks</div>
+                  <div class="text-base text-slate-600 font-sans">See debit or credit impact, buying power, and risk posture before you commit.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#fff8e8_0%,#9FE870_24%,#f59e0b_100%)] flex items-center justify-center shadow-[0_12px_24px_rgba(245,158,11,0.18)]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="mouse-pointer-click" aria-hidden="true" class="lucide lucide-mouse-pointer-click h-5 w-5 text-slate-900"><path d="M14 4.1 12 6"></path><path d="m5.1 8-2.9-.8"></path><path d="m6 12-1.9 2"></path><path d="M7.2 2.2 8 5.1"></path><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></svg>
+                </div>
+                <div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">Lower cognitive drag</div>
+                  <div class="text-base text-slate-600 font-sans">Everything important stays visible, so execution feels intentional instead of overwhelming.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 section-fade" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="relative rounded-[2rem] border border-slate-200 bg-white p-4 sm:p-5 soft-card overflow-hidden">
+              <div class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-lime-200/50 blur-3xl"></div>
+              <div class="absolute -bottom-10 left-10 h-28 w-28 rounded-full bg-blue-200/40 blur-3xl"></div>
+
+              <div class="relative rounded-[1.5rem] border border-slate-200 overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)]">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-xl bg-[linear-gradient(145deg,#efffdc_0%,#9FE870_58%,#75c44d_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(159,232,112,0.28)]">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="workflow" aria-hidden="true" class="lucide lucide-workflow h-5 w-5 text-slate-900"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>
+                    </div>
+                    <div>
+                      <div class="text-sm font-semibold text-slate-900 font-sans">Roll Order</div>
+                      <div class="text-xs text-slate-500 font-sans">Maintain exposure, extend time</div>
+                    </div>
+                  </div>
+                  <div class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 font-sans">
+                    Smart ticket
+                  </div>
+                </div>
+
+                <div class="p-4 sm:p-6">
+                  <div class="grid gap-4">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <div class="h-11 w-11 rounded-2xl bg-[linear-gradient(145deg,#ffe9e9_0%,#fda4af_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(244,114,182,0.18)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down-left" aria-hidden="true" class="lucide lucide-arrow-down-left h-5 w-5 text-slate-900"><path d="M17 7 7 17"></path><path d="M17 17H7V7"></path></svg>
+                          </div>
+                          <div>
+                            <div class="text-sm font-medium text-slate-500 font-sans">Closing leg</div>
+                            <div class="text-base font-semibold text-slate-900 font-sans">10 AAPL 170 Call</div>
+                          </div>
+                        </div>
+                        <div class="text-right">
+                          <div class="text-xs text-slate-500 font-sans">Bid</div>
+                          <div class="text-base font-semibold text-slate-900 font-sans">2.15</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                      <div class="h-11 w-11 rounded-full border border-slate-200 bg-white shadow-sm flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down" aria-hidden="true" class="lucide lucide-arrow-down h-5 w-5 text-slate-500"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <div class="h-11 w-11 rounded-2xl bg-[linear-gradient(145deg,#f3ffe7_0%,#9FE870_65%,#6fb946_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(159,232,112,0.28)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-5 w-5 text-slate-900"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                          </div>
+                          <div class="">
+                            <div class="text-sm font-medium text-slate-500 font-sans">Opening leg</div>
+                            <div class="text-base font-semibold text-slate-900 font-sans">10 AAPL 175 Call</div>
+                          </div>
+                        </div>
+                        <div class="text-right">
+                          <div class="text-xs text-slate-500 font-sans">Ask</div>
+                          <div class="text-base font-semibold text-slate-900 font-sans">3.40</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-3">
+                      <div class="rounded-2xl border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#fafcf7_100%)] p-4">
+                        <div class="text-xs font-medium uppercase tracking-wide text-slate-400 font-sans">Net effect</div>
+                        <div class="mt-1 text-xl text-rose-500 font-dm-sans tracking-tight font-bold">Debit $1.25</div>
+                      </div>
+                      <div class="rounded-2xl border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#fafcf7_100%)] p-4">
+                        <div class="text-xs font-medium uppercase tracking-wide text-slate-400 font-sans">Buying power</div>
+                        <div class="mt-1 text-xl text-slate-900 font-dm-sans tracking-tight font-bold">Checked</div>
+                      </div>
+                      <div class="rounded-2xl border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#fafcf7_100%)] p-4">
+                        <div class="text-xs font-medium uppercase tracking-wide text-slate-400 font-sans">Execution</div>
+                        <div class="mt-1 text-xl text-slate-900 font-dm-sans tracking-tight font-bold">1 ticket</div>
+                      </div>
+                    </div>
+
+                    <div class="flex bg-slate-950 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/25ca75ec-f326-4a43-9e87-11e4dac52911_1600w.webp)] bg-cover bg-center rounded-2xl pt-4 pr-5 pb-4 pl-5 items-center justify-between">
+                      <div class="">
+                        <div class="text-sm text-slate-400 font-sans">When the market changes, stay adaptive.</div>
+                        <div class="text-lg font-semibold text-white font-sans">Review the roll with full context.</div>
+                      </div>
+                      <button class="hero-button inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-slate-900 bg-[linear-gradient(135deg,#eefedf_0%,#9FE870_58%,#7dca53_100%)] border border-lime-200 shadow-[0_12px_28px_rgba(159,232,112,0.32)] font-sans" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+                        Review roll
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="absolute right-6 top-20 hidden sm:flex items-center gap-3 rounded-full bg-white px-4 py-2 border border-slate-200 shadow-lg">
+                <div class="flex -space-x-2">
+                  <div class="h-8 w-8 rounded-full bg-[linear-gradient(145deg,#dff9ca_0%,#9FE870_70%,#6ab243_100%)] border-2 border-white"></div>
+                  <div class="h-8 w-8 rounded-full bg-[linear-gradient(145deg,#dbeafe_0%,#60a5fa_100%)] border-2 border-white"></div>
+                  <div class="h-8 w-8 rounded-full bg-[linear-gradient(145deg,#fde68a_0%,#f59e0b_100%)] border-2 border-white"></div>
+                </div>
+                <span class="text-sm font-medium text-slate-700 font-sans">Execution confidence up</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sm:px-6 lg:px-8 pt-24 pr-4 pb-24 pl-4" id="edge">
+      <div class="max-w-7xl mx-auto">
+        <div class="section-fade text-center max-w-3xl mx-auto" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+          <h2 class="md:text-5xl text-4xl font-bold text-slate-900 tracking-tight font-dm-sans">
+            The edge is not just information.
+            <span class="bg-clip-text font-bold text-transparent tracking-tight font-dm-sans bg-gradient-to-br from-lime-400 to-lime-600">It is how fast you can trust it.</span>
+          </h2>
+          <p class="mt-5 text-lg text-slate-600 leading-relaxed font-sans">
+            Better interfaces change trader behavior. When the signal is easier to see, hesitation drops, mistakes shrink, and consistency compounds.
+          </p>
+        </div>
+
+        <div class="mt-14 grid lg:grid-cols-3 gap-6">
+          <div class="section-fade lg:col-span-2 sm:p-8 soft-card bg-white border-slate-200 border rounded-[2rem] pt-6 pr-6 pb-6 pl-6" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div class="">
+                <div class="inline-flex items-center gap-2 rounded-full border border-lime-200 bg-lime-50 px-3 py-1.5 text-xs font-medium text-lime-700 font-sans">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="brain" aria-hidden="true" class="lucide lucide-brain h-4 w-4"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"></path><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"></path><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"></path><path d="M18 18a4 4 0 0 0 2-7.464"></path><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"></path><path d="M6 18a4 4 0 0 1-2-7.464"></path><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"></path></svg>
+                  Psychology-aware product design
+                </div>
+                <h3 class="mt-4 text-3xl text-slate-900 font-dm-sans tracking-tight font-bold">Designed to reduce reactive trading.</h3>
+              </div>
+              <div class="rounded-2xl bg-[linear-gradient(135deg,#f7ffe9_0%,#ffffff_100%)] border border-slate-200 px-4 py-3">
+                <div class="text-sm text-slate-500 font-sans">Mental model</div>
+                <div class="text-base font-semibold text-slate-900 font-sans">Clarity before action</div>
+              </div>
+            </div>
+
+            <div class="mt-8 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-slate-200 p-5 bg-[linear-gradient(180deg,#ffffff_0%,#fbfcf8_100%)]">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#f3ffe7_0%,#9FE870_65%,#6fb946_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(159,232,112,0.26)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="eye" aria-hidden="true" class="lucide lucide-eye h-5 w-5 text-slate-900"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">State visibility</div>
+                </div>
+                <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">You can only manage what you can see. Positions, costs, and risk stay prominent at the point of decision.</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 p-5 bg-[linear-gradient(180deg,#ffffff_0%,#fbfcf8_100%)]">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#eef5ff_0%,#9FE870_25%,#60a5fa_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(96,165,250,0.18)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="route" aria-hidden="true" class="lucide lucide-route h-5 w-5 text-slate-900"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>
+                  </div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">Shorter path to intent</div>
+                </div>
+                <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">The platform removes unnecessary micro-decisions, so more attention stays on the trade itself.</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 p-5 bg-[linear-gradient(180deg,#ffffff_0%,#fbfcf8_100%)]">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#fff8e8_0%,#9FE870_24%,#f59e0b_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(245,158,11,0.18)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="timer-reset" aria-hidden="true" class="lucide lucide-timer-reset h-5 w-5 text-slate-900"><path d="M10 2h4"></path><path d="M12 14v-4"></path><path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6"></path><path d="M9 17H4v5"></path></svg>
+                  </div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">Lower urgency bias</div>
+                </div>
+                <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">When context is immediate, there is less impulse to rush into low-quality setups just to feel active.</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 p-5 bg-[linear-gradient(180deg,#ffffff_0%,#fbfcf8_100%)]">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-2xl bg-[linear-gradient(145deg,#f5ebff_0%,#c084fc_28%,#9FE870_100%)] flex items-center justify-center shadow-[0_10px_24px_rgba(192,132,252,0.18)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="target" aria-hidden="true" class="lucide lucide-target h-5 w-5 text-slate-900"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                  </div>
+                  <div class="text-base font-semibold text-slate-900 font-sans">Better reward framing</div>
+                </div>
+                <p class="mt-3 text-base text-slate-600 leading-relaxed font-sans">Focus attention on expectancy and trade quality, not just the dopamine loop of immediate price movement.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-fade soft-card overflow-hidden bg-center text-white bg-neutral-950 border-slate-200 border rounded-[2rem] pt-6 pr-6 pb-6 pl-6 relative" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <div class="absolute top-0 right-0 h-40 w-40 rounded-full bg-lime-300/20 blur-3xl"></div>
+            <div class="relative">
+              <div class="h-14 w-14 rounded-2xl bg-[linear-gradient(145deg,#ffffff_0%,#dff9ca_42%,#9FE870_100%)] flex items-center justify-center shadow-[0_14px_30px_rgba(159,232,112,0.3)]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-check" aria-hidden="true" class="lucide lucide-badge-check h-6 w-6 text-slate-900"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              </div>
+              <h3 class="mt-6 text-2xl font-dm-sans tracking-tight font-bold">A calmer way to trade fast.</h3>
+              <p class="mt-4 text-base text-slate-300 leading-relaxed font-sans">
+                Speed matters most when it does not compromise judgment. BRIND is built to feel decisive, not chaotic.
+              </p>
+
+              <div class="mt-8 space-y-4">
+                <div class="bg-white/5 border-white/10 border rounded-2xl px-4 py-4">
+                  <div class="text-sm text-slate-100 font-sans">Execution environment</div>
+                  <div class="text-lg font-semibold text-white font-sans mt-1">High signal, low clutter</div>
+                </div>
+                <div class="bg-white/5 border-white/10 border rounded-2xl px-4 py-4">
+                  <div class="text-sm text-slate-100 font-sans">Decision support</div>
+                  <div class="text-lg font-semibold text-white font-sans mt-1">Structure before speed</div>
+                </div>
+                <div class="bg-white/5 border-white/10 border rounded-2xl px-4 py-4">
+                  <div class="text-sm text-slate-100 font-sans">Trader outcome</div>
+                  <div class="text-lg font-semibold text-white font-sans mt-1">More repeatable process</div>
+                </div>
+              </div>
+
+              <button class="hero-button mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-slate-900 bg-[linear-gradient(135deg,#eefedf_0%,#9FE870_58%,#7dca53_100%)] border border-lime-200 shadow-[0_12px_28px_rgba(159,232,112,0.32)] font-sans" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+                Explore the platform
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="move-right" aria-hidden="true" class="lucide lucide-move-right h-4 w-4"><path d="M18 8L22 12L18 16"></path><path d="M2 12H22"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y sm:px-6 lg:px-8 bg-center bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ea63cda8-7a78-412b-a258-e0190a2d2f29_3840w.jpg)] bg-cover border-slate-200/70 pt-24 pr-4 pb-24 pl-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="section-fade sm:p-10 lg:p-12 soft-card bg-white border-slate-200 border rounded-[2rem] pt-8 pr-8 pb-8 pl-8" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 rounded-full border border-lime-200 bg-lime-50 px-3 py-1.5 text-xs font-medium text-lime-700 font-sans">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="gem" aria-hidden="true" class="lucide lucide-gem h-4 w-4"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"></path><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"></path><path d="M2 9h20"></path></svg>
+                Built for traders who value process
+              </div>
+              <h2 class="mt-5 text-4xl md:text-5xl text-slate-900 font-dm-sans tracking-tight font-bold">
+                Confidence compounds when your tools think the way disciplined traders do.
+              </h2>
+              <p class="mt-5 text-lg text-slate-600 leading-relaxed max-w-3xl font-sans">
+                Fewer hidden fees. Cleaner flows. Better context. BRIND helps you trade with a system, not just a screen.
+              </p>
+            </div>
+            <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4 lg:items-end">
+              <button class="hero-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-slate-900 bg-[linear-gradient(135deg,#eefedf_0%,#9FE870_58%,#7dca53_100%)] shadow-[0_14px_40px_rgba(159,232,112,0.32),inset_0_1px_0_rgba(255,255,255,0.8)] border border-lime-200/70 font-sans" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+                Open your account
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+              <button class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors font-sans">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" aria-hidden="true" class="lucide lucide-book-open h-4 w-4"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+                Read the options primer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sm:px-6 lg:px-8 pt-24 pr-4 pb-24 pl-4" id="faq">
+      <div class="max-w-5xl mx-auto">
+        <div class="section-fade text-center" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+          <h2 class="text-4xl md:text-5xl text-slate-900 font-dm-sans tracking-tight font-bold">Questions, answered clearly.</h2>
+          <p class="mt-4 text-lg text-slate-600 font-sans">The essentials serious traders ask before switching platforms.</p>
+        </div>
+
+        <div class="mt-12 grid gap-4">
+          <div class="section-fade rounded-2xl border border-slate-200 bg-white p-6 soft-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <h3 class="text-lg font-semibold text-slate-900 font-sans">Do you charge commissions on online options trades?</h3>
+            <p class="mt-2 text-base text-slate-600 leading-relaxed font-sans">No commission on online US options trades. Regulatory and exchange-related fees may still apply where relevant.</p>
+          </div>
+          <div class="section-fade rounded-2xl border border-slate-200 bg-white p-6 soft-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <h3 class="text-lg font-semibold text-slate-900 font-sans">Can I manage complex positions efficiently?</h3>
+            <p class="mt-2 text-base text-slate-600 leading-relaxed font-sans">Yes. The platform is structured for spreads, rolling, and active position management with a more connected decision flow.</p>
+          </div>
+          <div class="section-fade rounded-2xl border border-slate-200 bg-white p-6 soft-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 32px); opacity: 0;">
+            <h3 class="text-lg font-semibold text-slate-900 font-sans">Is BRIND suitable for newer options traders?</h3>
+            <p class="mt-2 text-base text-slate-600 leading-relaxed font-sans">It is built to make advanced trading clearer, but options involve risk and are not suitable for every investor. Education and appropriate approval levels matter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sm:px-6 lg:px-8 bg-white border-slate-200 border-t pt-16 pr-4 pb-8 pl-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center gap-3">
+            <div class="relative h-10 w-10 rounded-xl bg-[linear-gradient(135deg,#d9f7b9_0%,#9FE870_55%,#76c94a_100%)] shadow-[0_0_0_1px_rgba(255,255,255,0.9)_inset,0_8px_20px_rgba(159,232,112,0.28)] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" aria-hidden="true" class="lucide lucide-activity h-4 w-4 text-slate-900"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+            </div>
+            <div class="text-lg font-semibold tracking-tight text-slate-900 font-sans">BRIND</div>
+          </div>
+          <p class="mt-4 text-sm text-slate-500 leading-relaxed max-w-xs font-sans">
+            Precision tooling for traders who want more structure, more clarity, and less friction.
+          </p>
+        </div>
+        <div class="">
+          <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 mb-4 font-sans">Platform</h4>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Options Trading</a></li>
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Analytics</a></li>
+            <li class=""><a href="#" class="hover:text-slate-900 transition-colors font-sans">Execution</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 mb-4 font-sans">Resources</h4>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Help Center</a></li>
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Learning Hub</a></li>
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Market Insights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 mb-4 font-sans">Company</h4>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">About</a></li>
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Security</a></li>
+            <li><a href="#" class="hover:text-slate-900 transition-colors font-sans">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-100 space-y-4 text-xs text-slate-400 leading-relaxed">
+        <p class="font-sans">
+          Options trading involves significant risk and is not suitable for all investors. Certain complex options strategies carry additional risk. Before trading options, please read the Characteristics and Risks of Standardized Options. Supporting documentation for any claims, if applicable, will be furnished upon request.
+        </p>
+        <p class="font-sans">
+          System response and account access times may vary due to market conditions, system performance, and other factors.
+        </p>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-4">
+          <p class="font-sans">© 2026 BRIND Financial Technologies Inc. All rights reserved.</p>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-slate-700 transition-colors font-sans">Terms</a>
+            <a href="#" class="hover:text-slate-700 transition-colors font-sans">Privacy</a>
+            <a href="#" class="hover:text-slate-700 transition-colors font-sans">Disclosures</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons({
+      attrs: {
+        'stroke-width': 1.5
+      }
+    });
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from("nav > div", {
+      y: -24,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out"
+    });
+
+    gsap.from("h1, .hero-button, .glass, .float-slow, .float-mid, .float-fast", {
+      opacity: 0,
+      y: 24,
+      duration: 1,
+      stagger: 0.08,
+      ease: "power3.out",
+      delay: 0.15
+    });
+
+    gsap.utils.toArray(".section-fade").forEach((el, i) => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 86%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    gsap.to(".hero-grid", {
+      backgroundPosition: "3rem 3rem",
+      ease: "none",
+      scrollTrigger: {
+        trigger: "body",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 1.2
+      }
+    });
+
+    gsap.to(".float-mid", {
+      y: 18,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".float-mid",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1.5
+      }
+    });
+
+    gsap.to(".float-slow", {
+      y: -14,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".float-slow",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1.2
+      }
+    });
+  </script>
+
+</body></html>

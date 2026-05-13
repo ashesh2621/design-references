@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Timepiece</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP & SplitType -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <!-- Three.js for WebGL -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F5A623',
+                            dark: '#111112',
+                            face: '#4A5B6D',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#050505] text-neutral-200 min-h-screen selection:bg-brand-orange selection:text-black overflow-x-hidden relative">
+
+    <!-- Subtle Diagonal Background Texture (Framed Grid Skill) -->
+    <div class="fixed inset-0 pointer-events-none z-0"
+         style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 12px);">
+    </div>
+
+    <!-- Outer Container (Global Bounds with Lines) -->
+    <div class="relative max-w-[1400px] mx-auto min-h-screen border-x border-neutral-900/50 flex flex-col items-center justify-center pt-24 pb-8 md:pt-32 z-10">
+
+        <!-- Navigation Bar -->
+        <nav class="absolute top-0 w-full h-16 border-b border-neutral-900/50 flex items-center justify-between px-6 z-40 bg-[#050505]/80 backdrop-blur-md">
+            <div class="text-white text-xs tracking-widest uppercase font-medium">Chronos</div>
+            <div class="hidden md:flex space-x-8 text-xs text-neutral-400">
+                <a href="#" class="hover:text-white transition-colors">Vision</a>
+                <a href="#" class="hover:text-white transition-colors">Craftsmanship</a>
+                <a href="#" class="hover:text-white transition-colors">Reserve</a>
+            </div>
+            <button class="w-8 h-8 flex items-center justify-center rounded-full border border-neutral-800 hover:bg-neutral-900 transition-colors">
+                <iconify-icon icon="solar:hamburger-menu-linear" class="text-white" stroke-width="1.5"></iconify-icon>
+            </button>
+        </nav>
+
+        <!-- Corner Markers (Outer Container) -->
+        <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-neutral-500"></div>
+        <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-neutral-500"></div>
+        <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-neutral-500"></div>
+        <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-neutral-500"></div>
+
+        <!-- Typography Section (Masked Reveal) -->
+        <div class="z-20 mb-16 md:mb-24 px-4 text-center mt-8 md:mt-0">
+            <!-- Eyebrow -->
+            <div class="mb-5 inline-flex items-center space-x-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-orange">Next-Gen Horology</span>
+            </div>
+
+            <h1 id="reveal-title" class="text-4xl md:text-6xl tracking-tight font-normal text-white max-w-2xl mx-auto leading-tight">
+                Command your time.<br>Shape your future.
+            </h1>
+            <p class="mt-6 text-sm text-neutral-500 max-w-md mx-auto">
+                An advanced horological tool crafted for visionaries. Fusing smart technology with classic mechanical design to keep you ahead.
+            </p>
+        </div>
+
+        <!-- Inner Padding Container -->
+        <div class="relative w-full px-4 md:px-12 z-10 flex justify-center flex-grow">
+
+            <!-- Inner Frame (Border Gradient & Background) -->
+            <div class="relative p-[1px] rounded-[3rem] w-full max-w-3xl overflow-hidden mt-auto mb-auto"
+                 style="background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0) 100%); box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);">
+
+                <!-- Inner Canvas for WebGL Background -->
+                <canvas id="webgl-canvas" class="absolute inset-0 w-full h-full rounded-[3rem] bg-neutral-950"></canvas>
+
+                <!-- UI Content Container -->
+                <div class="relative w-full h-full rounded-[3rem] bg-neutral-950/80 backdrop-blur-xl flex items-center justify-center py-20 md:py-32 px-4"
+                     style="box-shadow: inset 0 0 40px rgba(0,0,0,0.5);">
+
+                    <!-- Middle UI Dots -->
+                    <div class="absolute top-6 left-1/2 -translate-x-1/2 flex gap-2 z-30">
+                        <div class="w-1.5 h-1.5 rounded-full bg-neutral-700"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-neutral-300 shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-neutral-700"></div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SKEUOMORPHIC WIDGET -->
+                    <!-- ========================================== -->
+                    <div class="relative w-[320px] rounded-[36px] overflow-hidden flex flex-col mt-4"
+                         style="
+                            background: linear-gradient(180deg, #1f1f22 0%, #111112 100%);
+                            box-shadow:
+                                0 0 0 1px rgba(255,255,255,0.08),
+                                0 20px 40px -10px rgba(0,0,0,0.4);
+                         ">
+
+                        <!-- Top Half: Clock Face -->
+                        <div class="relative aspect-square w-full p-3 pb-0">
+                            <!-- Outer Bezel Groove (1px precise line) -->
+                            <div class="relative w-full h-full rounded-[28px] p-[1px]"
+                                 style="
+                                    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 100%);
+                                 ">
+
+                                <!-- Inner Bezel Metal (1px precise line) -->
+                                <div class="relative w-full h-full rounded-[27px] p-[1px]"
+                                     style="
+                                        background: rgba(0,0,0,0.6);
+                                     ">
+
+                                    <!-- Glass Face / Dial (Subtle shading) -->
+                                    <div id="clock-dial" class="relative w-full h-full rounded-[26px] overflow-hidden"
+                                         style="
+                                            background: radial-gradient(circle at 50% 50%, #3a4552 0%, #1a2026 100%);
+                                            box-shadow:
+                                                inset 0 0 0 1px rgba(255,255,255,0.04),
+                                                inset 0 4px 12px rgba(0,0,0,0.2);
+                                         ">
+
+                                        <!-- Glare Overlay -->
+                                        <div class="absolute inset-0 z-20 pointer-events-none rounded-[26px]"
+                                             style="background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 50%);"></div>
+
+                                        <!-- JavaScript will inject numbers and ticks here -->
+                                        <div id="clock-marks" class="absolute inset-0 z-0"></div>
+
+                                        <!-- Hands Container -->
+                                        <div class="absolute inset-0 z-10" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+                                            <!-- Hour Hand -->
+                                            <div id="hand-hour" class="absolute top-1/2 left-1/2 w-[4px] h-[28%] bg-white rounded-full origin-bottom"
+                                                 style="transform: translate(-50%, -100%) rotate(0deg); box-shadow: inset 0 0 2px rgba(0,0,0,0.2);"></div>
+
+                                            <!-- Minute Hand -->
+                                            <div id="hand-minute" class="absolute top-1/2 left-1/2 w-[4px] h-[40%] bg-white rounded-full origin-bottom"
+                                                 style="transform: translate(-50%, -100%) rotate(45deg); box-shadow: inset 0 0 2px rgba(0,0,0,0.2);"></div>
+
+                                            <!-- Second Hand -->
+                                            <div id="hand-second" class="absolute top-1/2 left-1/2 w-[2px] h-[45%] bg-brand-orange rounded-full origin-[center_80%]"
+                                                 style="transform: translate(-50%, -80%) rotate(90deg);"></div>
+
+                                            <!-- Center Dot -->
+                                            <div class="absolute top-1/2 left-1/2 w-4 h-4 bg-brand-orange rounded-full -translate-x-1/2 -translate-y-1/2 z-20"
+                                                 style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 2px 4px rgba(0,0,0,0.3);"></div>
+                                            <div class="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-[#d98b18] rounded-full -translate-x-1/2 -translate-y-1/2 z-20"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Half: Controls -->
+                        <div class="relative w-full px-5 py-5 flex items-end justify-between z-10 bg-transparent">
+
+                            <!-- Left: Status & Time -->
+                            <div class="flex flex-col pb-1">
+                                <span class="text-brand-orange text-[10px] tracking-wider font-normal mb-0.5">ALARM</span>
+                                <span class="text-white text-3xl font-normal tracking-tight leading-none" style="text-shadow: 0 1px 2px rgba(0,0,0,0.3);">07:15</span>
+                            </div>
+
+                            <!-- Right: Buttons (Concentric alignment, perfectly round) -->
+                            <div class="flex items-center space-x-2">
+                                <!-- Snooze Button -->
+                                <button class="relative w-16 h-12 rounded-full flex flex-col items-center justify-center group active:scale-95 transition-transform"
+                                        style="
+                                            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+                                            box-shadow:
+                                                0 0 0 1px rgba(255,255,255,0.08),
+                                                0 4px 12px rgba(0,0,0,0.2);
+                                        ">
+                                    <span class="text-neutral-300 text-xs font-light tracking-wide">DELAY</span>
+                                    <div class="w-4 h-[1px] bg-neutral-500 rounded-full mt-1 group-active:bg-brand-orange transition-colors"></div>
+                                </button>
+
+                                <!-- Stop Button -->
+                                <button class="relative w-12 h-12 rounded-full flex items-center justify-center group active:scale-95 transition-transform"
+                                        style="
+                                            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+                                            box-shadow:
+                                                0 0 0 1px rgba(255,255,255,0.08),
+                                                0 4px 12px rgba(0,0,0,0.2);
+                                        ">
+                                    <iconify-icon icon="solar:stop-circle-linear" class="text-white text-2xl group-active:text-brand-orange transition-colors" stroke-width="1.5"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ========================================== -->
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Cards Bottom Section (Framed Grid Style) -->
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 mt-24 border-t border-neutral-900/50 relative z-20">
+            <!-- Card 1 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-neutral-900/50 flex flex-col items-start relative group">
+                <!-- Subtle inner gradient on hover -->
+                <div class="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-6">
+                    <iconify-icon icon="solar:shield-check-linear" class="text-2xl text-white" stroke-width="1.5"></iconify-icon>
+                </div>
+                <h3 class="text-white font-medium text-lg tracking-tight mb-3 relative z-10">Sapphire Crystal</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed relative z-10">Engineered to withstand extreme pressures with unparalleled clarity and immaculate scratch resistance.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-neutral-900/50 flex flex-col items-start relative group">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-6">
+                    <iconify-icon icon="solar:settings-linear" class="text-2xl text-white" stroke-width="1.5"></iconify-icon>
+                </div>
+                <h3 class="text-white font-medium text-lg tracking-tight mb-3 relative z-10">Mechanical Heart</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed relative z-10">A high-frequency automatic caliber visible through the precision-machined exhibition case back.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="p-8 md:p-12 flex flex-col items-start relative group">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-6">
+                    <iconify-icon icon="solar:waterdrops-linear" class="text-2xl text-white" stroke-width="1.5"></iconify-icon>
+                </div>
+                <h3 class="text-white font-medium text-lg tracking-tight mb-3 relative z-10">Depth Resistance</h3>
+                <p class="text-sm text-neutral-500 leading-relaxed relative z-10">Hermetically sealed architecture ensuring flawless underwater operation down to 300 meters.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progressive Bottom Blur Skill -->
+    <div class="gradient-blur">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+
+    <style>
+      .gradient-blur {
+        position: fixed;
+        z-index: 5;
+        inset: auto 0 0 0;
+        height: 25%;
+        pointer-events: none;
+      }
+
+      .gradient-blur > div,
+      .gradient-blur::before,
+      .gradient-blur::after {
+        position: absolute;
+        inset: 0;
+      }
+
+      .gradient-blur::before {
+        content: "";
+        z-index: 1;
+        backdrop-filter: blur(0.5px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 37.5%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 37.5%);
+      }
+
+      .gradient-blur > div:nth-of-type(1) {
+        z-index: 2;
+        backdrop-filter: blur(1px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 0) 50%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 0) 50%);
+      }
+
+      .gradient-blur > div:nth-of-type(2) {
+        z-index: 3;
+        backdrop-filter: blur(2px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 62.5%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 62.5%);
+      }
+
+      .gradient-blur > div:nth-of-type(3) {
+        z-index: 4;
+        backdrop-filter: blur(4px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 0) 75%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 0) 75%);
+      }
+
+      .gradient-blur > div:nth-of-type(4) {
+        z-index: 5;
+        backdrop-filter: blur(8px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 87.5%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 87.5%);
+      }
+
+      .gradient-blur > div:nth-of-type(5) {
+        z-index: 6;
+        backdrop-filter: blur(16px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%);
+      }
+
+      .gradient-blur > div:nth-of-type(6) {
+        z-index: 7;
+        backdrop-filter: blur(32px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%);
+      }
+
+      .gradient-blur::after {
+        content: "";
+        z-index: 8;
+        backdrop-filter: blur(64px);
+        mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%);
+        -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%);
+      }
+    </style>
+
+    <script>
+        // --- Clock Generation Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const marksContainer = document.getElementById('clock-marks');
+
+            // Generate Ticks and Numbers
+            for (let i = 0; i < 60; i++) {
+                const angle = (i * 6) - 90; // Start at 12 o'clock (-90deg)
+                const isHour = i % 5 === 0;
+                const rad = angle * (Math.PI / 180);
+
+                // Ticks
+                const tickWrapper = document.createElement('div');
+                tickWrapper.style.cssText = `
+                    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                    transform: rotate(${i * 6}deg);
+                `;
+
+                const tickLength = isHour ? 4 : 2;
+                const tickWidth = isHour ? 2 : 1;
+                const tickMark = document.createElement('div');
+                tickMark.style.cssText = `
+                    position: absolute; top: 3%; left: 50%;
+                    width: ${tickWidth}px; height: ${tickLength}%;
+                    background: ${isHour ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.2)'};
+                    transform: translateX(-50%);
+                    border-radius: 1px;
+                `;
+                tickWrapper.appendChild(tickMark);
+                marksContainer.appendChild(tickWrapper);
+
+                // Numbers (only for hours)
+                if (isHour) {
+                    const numVal = i === 0 ? 12 : i / 5;
+                    const num = document.createElement('div');
+                    num.textContent = numVal;
+
+                    const numRadius = 36;
+                    const x = 50 + numRadius * Math.cos(rad);
+                    const y = 50 + numRadius * Math.sin(rad);
+
+                    num.style.cssText = `
+                        position: absolute;
+                        left: ${x}%; top: ${y}%;
+                        transform: translate(-50%, -50%);
+                        color: rgba(255,255,255,0.85);
+                        font-size: 1.125rem;
+                        font-weight: 300;
+                        font-family: ui-sans-serif, system-ui, sans-serif;
+                    `;
+                    marksContainer.appendChild(num);
+                }
+            }
+
+            // Animate Hands
+            const hourHand = document.getElementById('hand-hour');
+            const minuteHand = document.getElementById('hand-minute');
+            const secondHand = document.getElementById('hand-second');
+
+            function updateClock() {
+                const now = new Date();
+                const ms = now.getMilliseconds();
+                const seconds = now.getSeconds();
+                const minutes = now.getMinutes();
+                const hours = now.getHours();
+
+                const secDeg = ((seconds + ms / 1000) / 60) * 360;
+                const minDeg = ((minutes + seconds / 60) / 60) * 360;
+                const hourDeg = ((hours % 12 + minutes / 60) / 12) * 360;
+
+                secondHand.style.transform = `translate(-50%, -80%) rotate(${secDeg}deg)`;
+                minuteHand.style.transform = `translate(-50%, -100%) rotate(${minDeg}deg)`;
+                hourHand.style.transform = `translate(-50%, -100%) rotate(${hourDeg}deg)`;
+
+                requestAnimationFrame(updateClock);
+            }
+            updateClock();
+        });
+
+        // --- GSAP Masked Text Reveal ---
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const title = new SplitType('#reveal-title', { types: 'words' });
+
+            title.words.forEach(word => {
+                const wrapper = document.createElement('span');
+                wrapper.style.cssText = 'overflow: hidden; display: inline-block; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em;';
+                word.parentNode.insertBefore(wrapper, word);
+                wrapper.appendChild(word);
+                word.style.display = 'inline-block';
+                word.style.transform = 'translateY(100%)';
+            });
+
+            gsap.to(title.words, {
+                scrollTrigger: {
+                    trigger: '#reveal-title',
+                    start: 'top 85%',
+                },
+                y: '0%',
+                duration: 1,
+                stagger: 0.08,
+                ease: 'power4.out'
+            });
+        });
+
+        // --- Three.js Subtle Background ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a0a0b);
+
+            const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 700;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.015,
+                color: 0x4a5568,
+                transparent: true,
+                opacity: 0.4,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            camera.position.z = 3;
+
+            let mouseX = 0;
+            let mouseY = 0;
+
+            const innerFrame = canvas.parentElement;
+            innerFrame.addEventListener('mousemove', (event) => {
+                const rect = innerFrame.getBoundingClientRect();
+                mouseX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                mouseY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            });
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                particlesMesh.rotation.y = elapsedTime * 0.05;
+                particlesMesh.rotation.x = elapsedTime * 0.02;
+                particlesMesh.rotation.y += mouseX * 0.01;
+                particlesMesh.rotation.x += -mouseY * 0.01;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = canvas.clientWidth / canvas.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            });
+        });
+    </script>
+</body>
+</html>

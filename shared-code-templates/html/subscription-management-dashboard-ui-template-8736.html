@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Management</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body {
+font-family: 'Inter', sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+/* Custom Scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+display: none;
+}
+.scrollbar-hide {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/* Transitions */
+.transition-all-300 {
+transition-property: all;
+transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+transition-duration: 300ms;
+}
+/* Drawer Slide Animation */
+.drawer-enter {
+transform: translateX(100%);
+}
+.drawer-enter-active {
+transform: translateX(0);
+}
+/* Modal Animation */
+.modal-scale-enter {
+opacity: 0;
+transform: scale(0.95);
+}
+.modal-scale-enter-active {
+opacity: 1;
+transform: scale(1);
+}
+</style></head>
+<body class="bg-gray-50 text-gray-900 h-screen flex overflow-hidden selection:bg-gray-200 selection:text-black">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex-col hidden md:flex z-20">
+        <div class="h-16 flex items-center px-6 border-b border-gray-100">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-black rounded-md flex items-center justify-center">
+                    <span class="text-white text-xs font-medium tracking-tight">V</span>
+                </div>
+                <span class="font-semibold tracking-tight text-sm">Vault.</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 group transition-colors">
+                <span class="iconify text-gray-400 group-hover:text-gray-900" data-icon="lucide:layout-grid" data-width="18" data-height="18" style="stroke-width: 1.5;"></span>
+                Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 group transition-colors">
+                <span class="iconify text-gray-400 group-hover:text-gray-900" data-icon="lucide:arrow-right-left" data-width="18" data-height="18" style="stroke-width: 1.5;"></span>
+                Transactions
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium bg-gray-100 text-gray-900 rounded-md group transition-colors">
+                <span class="iconify text-gray-900" data-icon="lucide:zap" data-width="18" data-height="18" style="stroke-width: 1.5;"></span>
+                Subscriptions
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 group transition-colors">
+                <span class="iconify text-gray-400 group-hover:text-gray-900" data-icon="lucide:credit-card" data-width="18" data-height="18" style="stroke-width: 1.5;"></span>
+                Cards
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-500 rounded-md hover:bg-gray-50 hover:text-gray-900 group transition-colors">
+                <span class="iconify text-gray-400 group-hover:text-gray-900" data-icon="lucide:users" data-width="18" data-height="18" style="stroke-width: 1.5;"></span>
+                Team
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-100">
+            <button class="flex items-center gap-3 w-full px-2 py-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
+                <span class="iconify" data-icon="lucide:settings" data-width="18" data-height="18" style="stroke-width: 1.5;"></span>
+                Settings
+            </button>
+            <div class="mt-4 flex items-center gap-3 px-2">
+                <div class="w-8 h-8 rounded-full bg-gray-200 border border-gray-300 flex items-center justify-center text-xs font-medium text-gray-600">JS</div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-medium text-gray-900">John Snow</span>
+                    <span class="text-[10px] text-gray-500">Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        
+        <!-- Header -->
+        <header class="h-16 border-b border-gray-200 bg-white/80 backdrop-blur-sm flex items-center justify-between px-6 sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-gray-500">
+                    <span class="iconify" data-icon="lucide:menu" data-width="20"></span>
+                </button>
+                <nav class="flex text-sm text-gray-500">
+                    <span class="hover:text-gray-900 cursor-pointer transition-colors">Finance</span>
+                    <span class="mx-2 text-gray-300">/</span>
+                    <span class="font-medium text-gray-900">Subscriptions</span>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="flex items-center justify-center w-8 h-8 rounded-md text-gray-400 hover:text-gray-900 hover:bg-gray-100 border border-transparent hover:border-gray-200 transition-colors">
+                    <span class="iconify" data-icon="lucide:bell" data-width="16" style="stroke-width: 1.5;"></span>
+                </button>
+                <button onclick="toggleModal('addSubscriptionModal', true)" class="flex items-center gap-2 px-3 py-1.5 bg-black text-white text-xs font-medium rounded-md hover:bg-gray-800 shadow-sm shadow-gray-300/50 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                    <span class="iconify" data-icon="lucide:plus" data-width="14"></span>
+                    Add Subscription
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Area -->
+        <div class="flex-1 overflow-y-auto p-6 scrollbar-hide">
+            
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <!-- Page Title & Controls -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-medium tracking-tight text-gray-900">Overview</h1>
+                        <p class="text-sm text-gray-500 mt-1">Manage your recurring expenses and billing cycles.</p>
+                    </div>
+                    
+                    <div class="flex items-center bg-white border border-gray-200 rounded-md shadow-sm h-9">
+                        <button class="px-3 h-full border-r border-gray-100 hover:bg-gray-50 text-xs font-medium text-gray-600 transition-colors">Monthly</button>
+                        <button class="px-3 h-full hover:bg-gray-50 text-xs font-medium text-gray-400 transition-colors">Yearly</button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2 bg-gray-50 rounded-lg text-gray-500 group-hover:text-black group-hover:bg-gray-100 transition-colors">
+                                <span class="iconify" data-icon="lucide:dollar-sign" data-width="18" style="stroke-width: 1.5;"></span>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+12.5%</span>
+                        </div>
+                        <div class="text-2xl font-medium tracking-tight text-gray-900">$12,450</div>
+                        <div class="text-xs text-gray-500 mt-1">Total Monthly Cost</div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2 bg-gray-50 rounded-lg text-gray-500 group-hover:text-indigo-600 group-hover:bg-indigo-50 transition-colors">
+                                <span class="iconify" data-icon="lucide:layers" data-width="18" style="stroke-width: 1.5;"></span>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-medium tracking-tight text-gray-900">24</div>
+                        <div class="text-xs text-gray-500 mt-1">Active Subscriptions</div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2 bg-gray-50 rounded-lg text-gray-500 group-hover:text-orange-600 group-hover:bg-orange-50 transition-colors">
+                                <span class="iconify" data-icon="lucide:calendar-clock" data-width="18" style="stroke-width: 1.5;"></span>
+                            </div>
+                            <span class="text-xs font-medium text-gray-500">Next 7 days</span>
+                        </div>
+                        <div class="text-2xl font-medium tracking-tight text-gray-900">5</div>
+                        <div class="text-xs text-gray-500 mt-1">Upcoming Renewals</div>
+                    </div>
+
+                     <!-- Card 4 -->
+                     <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2 bg-gray-50 rounded-lg text-gray-500 group-hover:text-red-600 group-hover:bg-red-50 transition-colors">
+                                <span class="iconify" data-icon="lucide:alert-circle" data-width="18" style="stroke-width: 1.5;"></span>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-medium tracking-tight text-gray-900">1</div>
+                        <div class="text-xs text-gray-500 mt-1">Payment Failed</div>
+                    </div>
+                </div>
+
+                <!-- Main Section -->
+                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+                    
+                    <!-- Table Toolbar -->
+                    <div class="p-4 border-b border-gray-100 flex flex-col sm:flex-row gap-4 justify-between items-center">
+                        <div class="relative w-full sm:w-80 group">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="iconify text-gray-400 group-focus-within:text-gray-600" data-icon="lucide:search" data-width="16"></span>
+                            </div>
+                            <input type="text" class="block w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg leading-5 bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-gray-200 focus:border-gray-300 text-sm transition-all" placeholder="Search subscriptions...">
+                        </div>
+                        
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                                <span class="iconify" data-icon="lucide:filter" data-width="14"></span>
+                                Filter
+                            </button>
+                            <button class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                                <span class="iconify" data-icon="lucide:download" data-width="14"></span>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50/50 border-b border-gray-100">
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider w-12">
+                                        <input type="checkbox" class="rounded border-gray-300 text-black focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4" onclick="event.stopPropagation()">
+                                    </th>
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Service</th>
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Billing</th>
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Next Payment</th>
+                                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 bg-white">
+                                <!-- Row 1 -->
+                                <tr class="group hover:bg-gray-50/80 cursor-pointer transition-colors" onclick="openDrawer({name: 'Vercel Pro', price: '$20.00', icon: 'logos:vercel-icon', status: 'Active'})">
+                                    <td class="px-6 py-4 whitespace-nowrap" onclick="event.stopPropagation()">
+                                        <input type="checkbox" class="rounded border-gray-300 text-black focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-9 w-9 bg-white border border-gray-100 rounded-lg flex items-center justify-center p-1 shadow-sm">
+                                                <span class="iconify" data-icon="logos:vercel-icon" data-width="20"></span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Vercel Pro</div>
+                                                <div class="text-xs text-gray-500">Development</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-md border border-gray-200">Monthly</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">$20.00</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200/60">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        Oct 24, 2023
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium" onclick="event.stopPropagation()">
+                                        <button class="text-gray-400 hover:text-gray-900 p-1 rounded-md hover:bg-gray-200/50 transition-colors">
+                                            <span class="iconify" data-icon="lucide:more-horizontal" data-width="18"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr class="group hover:bg-gray-50/80 cursor-pointer transition-colors" onclick="openDrawer({name: 'Discord Nitro', price: '$99.99', icon: 'cib:discord', iconClass:'text-[#5865F2]', status: 'Active'})">
+                                    <td class="px-6 py-4 whitespace-nowrap" onclick="event.stopPropagation()">
+                                        <input type="checkbox" class="rounded border-gray-300 text-black focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-9 w-9 bg-[#5865F2]/10 border border-[#5865F2]/20 rounded-lg flex items-center justify-center p-1 shadow-sm">
+                                                <span class="iconify text-[#5865F2]" data-icon="cib:discord" data-width="20"></span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Discord Nitro</div>
+                                                <div class="text-xs text-gray-500">Communication</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-md border border-gray-200">Yearly</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">$99.99</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200/60">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        Dec 12, 2023
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium" onclick="event.stopPropagation()">
+                                        <button class="text-gray-400 hover:text-gray-900 p-1 rounded-md hover:bg-gray-200/50 transition-colors">
+                                            <span class="iconify" data-icon="lucide:more-horizontal" data-width="18"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3 -->
+                                <tr class="group hover:bg-gray-50/80 cursor-pointer transition-colors" onclick="openDrawer({name: 'Notion Team', price: '$48.00', icon: 'simple-icons:notion', iconClass: 'text-white bg-black rounded p-0.5', status: 'Trial'})">
+                                    <td class="px-6 py-4 whitespace-nowrap" onclick="event.stopPropagation()">
+                                        <input type="checkbox" class="rounded border-gray-300 text-black focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-9 w-9 bg-black border border-gray-800 rounded-lg flex items-center justify-center p-1 shadow-sm">
+                                                <span class="iconify text-white" data-icon="simple-icons:notion" data-width="18"></span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Notion Team</div>
+                                                <div class="text-xs text-gray-500">Productivity</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-md border border-gray-200">Monthly</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">$48.00</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-700 border border-orange-200/60">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                            Trial
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <span class="text-orange-600 font-medium">2 days left</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium" onclick="event.stopPropagation()">
+                                        <button class="text-gray-400 hover:text-gray-900 p-1 rounded-md hover:bg-gray-200/50 transition-colors">
+                                            <span class="iconify" data-icon="lucide:more-horizontal" data-width="18"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr class="group hover:bg-gray-50/80 cursor-pointer transition-colors" onclick="openDrawer({name: 'Linear', price: '$350.00', icon: 'simple-icons:linear', iconClass:'text-[#FF61F6]', status: 'Failed'})">
+                                    <td class="px-6 py-4 whitespace-nowrap" onclick="event.stopPropagation()">
+                                        <input type="checkbox" class="rounded border-gray-300 text-black focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-9 w-9 bg-[#FF61F6]/10 border border-[#FF61F6]/20 rounded-lg flex items-center justify-center p-1 shadow-sm">
+                                                <span class="iconify text-[#FF61F6]" data-icon="simple-icons:linear" data-width="20"></span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Linear</div>
+                                                <div class="text-xs text-gray-500">Management</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-md border border-gray-200">Monthly</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">$350.00</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200/60">
+                                            <span class="iconify" data-icon="lucide:alert-circle" data-width="12"></span>
+                                            Failed
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <span class="text-red-600 font-medium">Retry now</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium" onclick="event.stopPropagation()">
+                                        <button class="text-gray-400 hover:text-gray-900 p-1 rounded-md hover:bg-gray-200/50 transition-colors">
+                                            <span class="iconify" data-icon="lucide:more-horizontal" data-width="18"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Row 5 -->
+                                <tr class="group hover:bg-gray-50/80 cursor-pointer transition-colors bg-gray-50/30" onclick="openDrawer({name: 'Adobe Creative', price: '$54.99', icon: 'logos:adobe-icon', status: 'Canceled'})">
+                                    <td class="px-6 py-4 whitespace-nowrap" onclick="event.stopPropagation()">
+                                        <input type="checkbox" class="rounded border-gray-300 text-black focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap opacity-50">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-9 w-9 bg-white border border-gray-200 rounded-lg flex items-center justify-center p-1 grayscale">
+                                                <span class="iconify" data-icon="logos:adobe-icon" data-width="20"></span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900 line-through decoration-gray-400">Adobe Creative</div>
+                                                <div class="text-xs text-gray-500">Design</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap opacity-50">
+                                        <span class="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-md border border-gray-200">Monthly</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap opacity-50">
+                                        <div class="text-sm font-medium text-gray-900">$54.99</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
+                                            Canceled
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 opacity-50">
+                                        -
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium opacity-50" onclick="event.stopPropagation()">
+                                        <button class="text-gray-400 hover:text-gray-900 p-1 rounded-md hover:bg-gray-200/50 transition-colors">
+                                            <span class="iconify" data-icon="lucide:more-horizontal" data-width="18"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-100 sm:px-6">
+                        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500">
+                                    Showing <span class="font-medium text-gray-900">1</span> to <span class="font-medium text-gray-900">5</span> of <span class="font-medium text-gray-900">24</span> results
+                                </p>
+                            </div>
+                            <div>
+                                <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                                    <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-200 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                        <span class="sr-only">Previous</span>
+                                        <span class="iconify" data-icon="lucide:chevron-left" data-width="16"></span>
+                                    </a>
+                                    <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-200 bg-gray-50 text-xs font-medium text-gray-700 hover:bg-gray-50">1</a>
+                                    <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-200 bg-white text-xs font-medium text-gray-500 hover:bg-gray-50">2</a>
+                                    <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-200 bg-white text-xs font-medium text-gray-500 hover:bg-gray-50">3</a>
+                                    <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-200 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                        <span class="sr-only">Next</span>
+                                        <span class="iconify" data-icon="lucide:chevron-right" data-width="16"></span>
+                                    </a>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Hint -->
+                <div class="flex justify-center pt-8 pb-12">
+                    <p class="text-[10px] text-gray-400 font-medium uppercase tracking-widest">End of list</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile FAB -->
+        <div class="md:hidden absolute bottom-6 right-6 z-20">
+            <button onclick="toggleModal('addSubscriptionModal', true)" class="w-14 h-14 bg-black text-white rounded-full shadow-lg shadow-black/20 flex items-center justify-center">
+                <span class="iconify" data-icon="lucide:plus" data-width="24"></span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ADD SUBSCRIPTION MODAL -->
+    <div id="addSubscriptionModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div class="fixed inset-0 bg-black/30 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="toggleModal('addSubscriptionModal', false)"></div>
+
+            <!-- Modal panel -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-gray-100">
+                <div class="bg-white px-6 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 tracking-tight" id="modal-title">New Subscription</h3>
+                        <button onclick="toggleModal('addSubscriptionModal', false)" class="text-gray-400 hover:text-gray-500">
+                            <span class="iconify" data-icon="lucide:x" data-width="20"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label for="service-name" class="block text-xs font-medium text-gray-700 mb-1">Service Name</label>
+                            <input type="text" name="service-name" id="service-name" class="shadow-sm focus:ring-black focus:border-black block w-full sm:text-sm border-gray-300 rounded-md px-3 py-2 bg-gray-50" placeholder="e.g. Netflix, Spotify">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="price" class="block text-xs font-medium text-gray-700 mb-1">Amount</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-500 sm:text-sm">$</span>
+                                    </div>
+                                    <input type="text" name="price" id="price" class="focus:ring-black focus:border-black block w-full pl-7 sm:text-sm border-gray-300 rounded-md px-3 py-2 bg-gray-50" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="cycle" class="block text-xs font-medium text-gray-700 mb-1">Billing Cycle</label>
+                                <select id="cycle" name="cycle" class="focus:ring-black focus:border-black block w-full sm:text-sm border-gray-300 rounded-md px-3 py-2 bg-gray-50">
+                                    <option>Monthly</option>
+                                    <option>Yearly</option>
+                                    <option>Quarterly</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="category" class="block text-xs font-medium text-gray-700 mb-1">Category</label>
+                            <select id="category" name="category" class="focus:ring-black focus:border-black block w-full sm:text-sm border-gray-300 rounded-md px-3 py-2 bg-gray-50">
+                                <option>Development</option>
+                                <option>Design</option>
+                                <option>Productivity</option>
+                                <option>Entertainment</option>
+                                <option>Utility</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="start-date" class="block text-xs font-medium text-gray-700 mb-1">First Payment</label>
+                            <input type="date" name="start-date" id="start-date" class="shadow-sm focus:ring-black focus:border-black block w-full sm:text-sm border-gray-300 rounded-md px-3 py-2 bg-gray-50">
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-6 py-4 flex flex-row-reverse gap-3 border-t border-gray-100">
+                    <button type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-black text-sm font-medium text-white hover:bg-gray-800 focus:outline-none sm:w-auto sm:text-sm transition-colors" onclick="toggleModal('addSubscriptionModal', false)">
+                        Add Subscription
+                    </button>
+                    <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:w-auto sm:text-sm transition-colors" onclick="toggleModal('addSubscriptionModal', false)">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBSCRIPTION DETAILS DRAWER -->
+    <div id="subscriptionDrawerWrapper" class="hidden relative z-50" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="drawerBackdrop" class="fixed inset-0 bg-black/20 backdrop-blur-sm transition-opacity opacity-0" onclick="closeDrawer()"></div>
+
+        <div class="fixed inset-0 overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                    
+                    <div id="drawerContent" class="pointer-events-auto w-screen max-w-md transform translate-x-full transition-transform duration-300 sm:duration-400">
+                        <div class="flex h-full flex-col bg-white shadow-2xl border-l border-gray-100">
+                            
+                            <!-- Drawer Header -->
+                            <div class="px-6 py-6 border-b border-gray-100 bg-gray-50/50 flex items-start justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div id="drawerIconContainer" class="h-12 w-12 bg-white border border-gray-200 rounded-xl flex items-center justify-center p-2 shadow-sm">
+                                        <!-- Icon injected via JS -->
+                                    </div>
+                                    <div>
+                                        <h2 class="text-lg font-medium text-gray-900 tracking-tight" id="drawerTitle">Service Name</h2>
+                                        <div class="mt-1 flex items-center gap-2">
+                                            <span id="drawerStatus" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                                                Active
+                                            </span>
+                                            <span class="text-xs text-gray-500">• Monthly</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="rounded-md text-gray-400 hover:text-gray-500 focus:outline-none" onclick="closeDrawer()">
+                                    <span class="sr-only">Close panel</span>
+                                    <span class="iconify" data-icon="lucide:x" data-width="24"></span>
+                                </button>
+                            </div>
+
+                            <!-- Drawer Body -->
+                            <div class="relative flex-1 overflow-y-auto px-6 py-6">
+                                
+                                <div class="mb-8">
+                                    <div class="text-3xl font-semibold text-gray-900 tracking-tight" id="drawerPrice">$0.00</div>
+                                    <div class="text-sm text-gray-500 mt-1">per month</div>
+                                </div>
+
+                                <div class="space-y-6">
+                                    <div>
+                                        <h3 class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">Details</h3>
+                                        <dl class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+                                            <div class="sm:col-span-1">
+                                                <dt class="text-sm font-medium text-gray-500">Next Payment</dt>
+                                                <dd class="mt-1 text-sm text-gray-900">Oct 24, 2023</dd>
+                                            </div>
+                                            <div class="sm:col-span-1">
+                                                <dt class="text-sm font-medium text-gray-500">Payment Method</dt>
+                                                <dd class="mt-1 text-sm text-gray-900 flex items-center gap-2">
+                                                    <span class="iconify text-gray-400" data-icon="lucide:credit-card" data-width="14"></span>
+                                                    Visa •••• 4242
+                                                </dd>
+                                            </div>
+                                            <div class="sm:col-span-2">
+                                                <dt class="text-sm font-medium text-gray-500">Category</dt>
+                                                <dd class="mt-1 text-sm text-gray-900">Software Service</dd>
+                                            </div>
+                                            <div class="sm:col-span-2">
+                                                <dt class="text-sm font-medium text-gray-500">Description</dt>
+                                                <dd class="mt-1 text-sm text-gray-900">Standard team subscription plan.</dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+
+                                    <div class="border-t border-gray-100 pt-6">
+                                        <h3 class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">Payment History</h3>
+                                        <ul role="list" class="space-y-3">
+                                            <li class="flex items-center justify-between">
+                                                <div class="text-sm text-gray-600">Sep 24, 2023</div>
+                                                <div class="text-sm font-medium text-gray-900 flex items-center gap-2">
+                                                    $20.00 
+                                                    <span class="iconify text-green-500" data-icon="lucide:check-circle-2" data-width="14"></span>
+                                                </div>
+                                            </li>
+                                            <li class="flex items-center justify-between">
+                                                <div class="text-sm text-gray-600">Aug 24, 2023</div>
+                                                <div class="text-sm font-medium text-gray-900 flex items-center gap-2">
+                                                    $20.00 
+                                                    <span class="iconify text-green-500" data-icon="lucide:check-circle-2" data-width="14"></span>
+                                                </div>
+                                            </li>
+                                            <li class="flex items-center justify-between">
+                                                <div class="text-sm text-gray-600">Jul 24, 2023</div>
+                                                <div class="text-sm font-medium text-gray-900 flex items-center gap-2">
+                                                    $20.00 
+                                                    <span class="iconify text-green-500" data-icon="lucide:check-circle-2" data-width="14"></span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Drawer Footer Actions -->
+                            <div class="border-t border-gray-100 px-6 py-4 bg-gray-50">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button class="flex items-center justify-center gap-2 w-full px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none transition-colors">
+                                        Edit
+                                    </button>
+                                    <button class="flex items-center justify-center gap-2 w-full px-4 py-2 border border-red-200 shadow-sm text-sm font-medium rounded-md text-red-600 bg-white hover:bg-red-50 focus:outline-none transition-colors">
+                                        Cancel Plan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Modal Logic ---
+        function toggleModal(modalID, show) {
+            const modal = document.getElementById(modalID);
+            if (show) {
+                modal.classList.remove('hidden');
+                // Simple animation hook
+                const panel = modal.querySelector('.transform');
+                panel.classList.remove('scale-95', 'opacity-0');
+                panel.classList.add('scale-100', 'opacity-100');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // --- Drawer Logic ---
+        const drawerWrapper = document.getElementById('subscriptionDrawerWrapper');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const drawerContent = document.getElementById('drawerContent');
+
+        function openDrawer(data) {
+            // Populate Data
+            document.getElementById('drawerTitle').textContent = data.name || 'Subscription';
+            document.getElementById('drawerPrice').textContent = data.price || '$0.00';
+            
+            // Icon Logic
+            const iconContainer = document.getElementById('drawerIconContainer');
+            iconContainer.innerHTML = `<span class="iconify ${data.iconClass || ''}" data-icon="${data.icon || 'lucide:box'}" data-width="24"></span>`;
+            
+            // Status Logic
+            const statusBadge = document.getElementById('drawerStatus');
+            statusBadge.textContent = data.status || 'Active';
+            // Reset classes
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border';
+            
+            if(data.status === 'Active') statusBadge.classList.add('bg-green-50', 'text-green-700', 'border-green-200');
+            else if(data.status === 'Trial') statusBadge.classList.add('bg-orange-50', 'text-orange-700', 'border-orange-200');
+            else if(data.status === 'Failed') statusBadge.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            else statusBadge.classList.add('bg-gray-100', 'text-gray-600', 'border-gray-200');
+
+
+            // Show Drawer
+            drawerWrapper.classList.remove('hidden');
+            
+            // Animation Timeout
+            setTimeout(() => {
+                drawerBackdrop.classList.remove('opacity-0');
+                drawerContent.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeDrawer() {
+            drawerBackdrop.classList.add('opacity-0');
+            drawerContent.classList.add('translate-x-full');
+            
+            setTimeout(() => {
+                drawerWrapper.classList.add('hidden');
+            }, 300); // Match transition duration
+        }
+
+        // --- Table Interaction ---
+        // Checkbox logic
+        const mainCheckbox = document.querySelector('thead input[type="checkbox"]');
+        const rowCheckboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+        
+        if(mainCheckbox) {
+            mainCheckbox.addEventListener('change', (e) => {
+                e.stopPropagation(); // Stop bubbling
+                rowCheckboxes.forEach(cb => {
+                    cb.checked = e.target.checked;
+                    const row = cb.closest('tr');
+                    if(e.target.checked) row.classList.add('bg-gray-50');
+                    else row.classList.remove('bg-gray-50');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

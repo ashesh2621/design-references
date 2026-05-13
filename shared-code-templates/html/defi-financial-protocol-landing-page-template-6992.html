@@ -1,0 +1,1207 @@
+<html lang="en"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Financial Protocol</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-dark: #0a0a0a;
+--accent: #10b981; /* Emerald-500 */
+}
+body {
+background-color: var(--bg-dark);
+font-family: 'Inter', sans-serif;
+color: #ffffff;
+overflow-x: hidden;
+}
+.font-serif-italic {
+font-family: 'Playfair Display', serif;
+font-style: italic;
+}
+.text-glow {
+text-shadow: 0 0 40px rgba(16, 185, 129, 0.4);
+}
+.grid-line {
+position: absolute;
+top: 0;
+bottom: 0;
+width: 1px;
+background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.05), transparent);
+}
+.grid-bg {
+background-image:
+linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-size: 200px 100px;
+mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+/* Beam Animation */
+.beam-path {
+stroke-dasharray: 20, 400;
+stroke-dashoffset: 420;
+animation: beam 3s linear infinite;
+}
+.beam-path-delay-1 { animation-delay: 0s; }
+.beam-path-delay-2 { animation-delay: 1.2s; }
+.beam-path-delay-3 { animation-delay: 0.6s; }
+@keyframes beam {
+to { stroke-dashoffset: 0; }
+}
+/* ----------------------------------------------------------- */
+/* COMPONENT: Animated Generate Button (Adapted to Green/Initialize) */
+/* ----------------------------------------------------------- */
+.btn-wrapper {
+position: relative;
+display: inline-block;
+}
+.btn {
+--border-radius: 9999px; /* Fully rounded */
+--padding: 4px;
+--transition: 0.4s;
+--button-color: #022c22; /* Dark Emerald Background */
+--highlight-color-hue: 150deg; /* Emerald Hue */
+user-select: none;
+display: flex;
+align-items: center;
+justify-content: center;
+background-color: var(--button-color);
+/* Complex layered shadows */
+box-shadow:
+inset 0px 1px 1px rgba(255, 255, 255, 0.2),
+inset 0px 2px 2px rgba(255, 255, 255, 0.15),
+inset 0px 4px 4px rgba(255, 255, 255, 0.1),
+inset 0px 8px 8px rgba(255, 255, 255, 0.05),
+inset 0px 16px 16px rgba(255, 255, 255, 0.05),
+0px -1px 1px rgba(0, 0, 0, 0.02),
+0px -2px 2px rgba(0, 0, 0, 0.03),
+0px -4px 4px rgba(0, 0, 0, 0.05),
+0px -8px 8px rgba(0, 0, 0, 0.06),
+0px -16px 16px rgba(0, 0, 0, 0.08);
+border: solid 1px rgba(16, 185, 129, 0.2);
+border-radius: var(--border-radius);
+cursor: pointer;
+transition:
+box-shadow var(--transition),
+border var(--transition),
+background-color var(--transition);
+}
+.btn::before {
+content: "";
+position: absolute;
+top: calc(0px - var(--padding));
+left: calc(0px - var(--padding));
+width: calc(100% + var(--padding) * 2);
+height: calc(100% + var(--padding) * 2);
+border-radius: calc(var(--border-radius) + var(--padding));
+pointer-events: none;
+background-image: linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+z-index: -1;
+transition: box-shadow var(--transition), filter var(--transition);
+box-shadow:
+0 -8px 8px -6px rgba(0,0,0,0) inset,
+0 -16px 16px -8px rgba(0,0,0,0) inset,
+1px 1px 1px rgba(255,255,255,0.1),
+2px 2px 2px rgba(255,255,255,0.05),
+-1px -1px 1px rgba(0,0,0,0.2),
+-2px -2px 2px rgba(0,0,0,0.1);
+}
+.btn::after {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: inherit;
+pointer-events: none;
+background-image: linear-gradient(0deg,
+rgba(255,255,255,0.8),
+hsl(var(--highlight-color-hue), 100%, 70%),
+hsla(var(--highlight-color-hue), 100%, 70%, 50%),
+8%,
+transparent);
+background-position: 0 0;
+opacity: 0;
+transition: opacity var(--transition), filter var(--transition);
+}
+.btn-letter {
+position: relative;
+display: inline-block;
+color: rgba(255,255,255,0.6);
+font-family: 'Poppins', sans-serif;
+font-weight: 600;
+font-size: 0.875rem;
+animation: letter-anim 2s ease-in-out infinite;
+transition: color var(--transition), text-shadow var(--transition), opacity var(--transition);
+}
+@keyframes letter-anim {
+50% {
+text-shadow: 0 0 3px rgba(255,255,255,0.5);
+color: #fff;
+}
+}
+.btn-svg {
+height: 20px;
+width: 20px;
+margin-right: 0.75rem;
+fill: #e8e8e8;
+animation: flicker 2s linear infinite;
+animation-delay: 0.5s;
+filter: drop-shadow(0 0 2px rgba(255,255,255,0.6));
+transition: fill var(--transition), filter var(--transition), opacity var(--transition);
+}
+@keyframes flicker {
+50% { opacity: 0.3; }
+}
+.txt-wrapper {
+position: relative;
+display: flex;
+align-items: center;
+height: 24px;
+min-width: 5em; /* Adjusted width */
+}
+.txt-1, .txt-2 {
+position: absolute;
+left: 0;
+top: 50%;
+transform: translateY(-50%);
+display: flex;
+gap: 1px;
+white-space: nowrap;
+}
+.txt-1 { animation: appear-anim 1s ease-in-out forwards; }
+.txt-2 { opacity: 0; pointer-events: none; }
+@keyframes appear-anim {
+0% { opacity: 0; }
+100% { opacity: 1; }
+}
+.btn:focus .txt-1, .btn:active .txt-1 { animation: opacity-anim 0.3s ease-in-out forwards; animation-delay: 0s; }
+.btn:focus .txt-2, .btn:active .txt-2 { animation: opacity-anim 0.3s ease-in-out reverse forwards; animation-delay: 0s; }
+@keyframes opacity-anim {
+0% { opacity: 1; }
+100% { opacity: 0; }
+}
+/* Hover Glows */
+.btn:hover { border: solid 1px hsla(var(--highlight-color-hue), 100%, 80%, 0.4); }
+.btn:hover::before {
+box-shadow:
+0 -8px 8px -6px rgba(255,255,255,0.1) inset,
+0 -16px 16px -8px hsla(var(--highlight-color-hue), 100%, 70%, 0.3) inset,
+1px 1px 1px rgba(255,255,255,0.1),
+2px 2px 2px rgba(255,255,255,0.05),
+-1px -1px 1px rgba(0,0,0,0.2),
+-2px -2px 2px rgba(0,0,0,0.1);
+}
+.btn:hover::after { opacity: 1; }
+.btn:hover .btn-svg {
+fill: #fff;
+filter: drop-shadow(0 0 3px hsl(var(--highlight-color-hue), 100%, 70%));
+animation: none;
+}
+/* Staggered Delays for letters */
+.btn-letter:nth-child(1) { animation-delay: 0s; }
+.btn-letter:nth-child(2) { animation-delay: 0.08s; }
+.btn-letter:nth-child(3) { animation-delay: 0.16s; }
+.btn-letter:nth-child(4) { animation-delay: 0.24s; }
+.btn-letter:nth-child(5) { animation-delay: 0.32s; }
+.btn-letter:nth-child(6) { animation-delay: 0.40s; }
+.btn-letter:nth-child(7) { animation-delay: 0.48s; }
+.btn-letter:nth-child(8) { animation-delay: 0.56s; }
+.btn-letter:nth-child(9) { animation-delay: 0.64s; }
+.btn-letter:nth-child(10) { animation-delay: 0.72s; }
+/* Marquee Animation */
+@keyframes marquee {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+.animate-marquee {
+animation: marquee 40s linear infinite;
+}
+/* Reveal Animations */
+@keyframes fadeInUpBlur {
+0% {
+opacity: 0;
+filter: blur(8px);
+transform: translateY(20px);
+}
+100% {
+opacity: 1;
+filter: blur(0);
+transform: translateY(0);
+}
+}
+.animate-enter {
+animation: fadeInUpBlur 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+/* Custom Scrollbar hide */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* Iconify Monotone Override */
+iconify-icon {
+color: currentColor;
+}
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">
+.font-roboto { font-family: 'Roboto', sans-serif !important; }
+</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">
+.font-montserrat { font-family: 'Montserrat', sans-serif !important; }
+</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">
+.font-poppins { font-family: 'Poppins', sans-serif !important; }
+</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">
+.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }
+</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">
+.font-merriweather { font-family: 'Merriweather', serif !important; }
+</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">
+.font-manrope { font-family: 'Manrope', sans-serif !important; }
+</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">
+.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }
+</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">
+.font-work-sans { font-family: 'Work Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">
+.font-pt-serif { font-family: 'PT Serif', serif !important; }
+</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">
+.font-geist-mono { font-family: 'Geist Mono', monospace !important; }
+</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">
+.font-space-mono { font-family: 'Space Mono', monospace !important; }
+</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">
+.font-quicksand { font-family: 'Quicksand', sans-serif !important; }
+</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">
+.font-nunito { font-family: 'Nunito', sans-serif !important; }
+</style></head>
+  <body class="min-h-screen relative selection:bg-emerald-900 selection:text-emerald-50">
+    <!-- Background (component) added by Aura -->
+    <div class="aura-background-component top-0 w-full h-screen -z-10 absolute" data-alpha-mask="80" style="; mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+      <div class="aura-background-component top-0 w-full -z-10 absolute h-full">
+        <div data-us-project="EET25BiXxR2StNXZvAzF" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+        <script type="text/javascript">
+          !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+        </script>
+      </div>
+    </div>
+
+    <!-- Background Grid & Effects -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <div class="absolute inset-0 grid-bg"></div>
+      <!-- Vertical Container Lines -->
+      <div class="container mx-auto h-full relative border-x border-white/[0.03]">
+        <div class="grid-line left-1/4"></div>
+        <div class="grid-line left-2/4"></div>
+        <div class="grid-line left-3/4"></div>
+
+        <!-- Number Details -->
+        <div class="absolute bottom-32 left-0 -ml-3 text-[10px] text-gray-700 font-mono">
+          01
+        </div>
+        <div class="absolute bottom-32 left-1/4 -ml-3 text-[10px] text-gray-700 font-mono">
+          02
+        </div>
+        <div class="absolute bottom-32 left-2/4 -ml-3 text-[10px] text-gray-700 font-mono">
+          03
+        </div>
+        <div class="absolute bottom-32 left-3/4 -ml-3 text-[10px] text-gray-700 font-mono">
+          04
+        </div>
+        <div class="absolute bottom-32 right-0 -mr-3 text-[10px] text-gray-700 font-mono">
+          05
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
+      <div class="bg-gray-950/80 backdrop-blur-md border border-white/10 rounded-full pl-2 pr-2 py-1.5 flex items-center gap-6 shadow-2xl shadow-black/50">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 px-3 group">
+          <div class="w-5 h-5 bg-gradient-to-tr from-emerald-600 to-green-400 rounded-md flex items-center justify-center relative overflow-hidden shadow-inner">
+            <div class="absolute inset-0 bg-white/20 skew-x-12 -translate-x-4 group-hover:translate-x-4 transition-transform duration-500"></div>
+          </div>
+          <span class="text-sm font-semibold text-white tracking-tight">
+            Aura
+          </span>
+        </a>
+
+        <!-- Links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#" class="px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors duration-200">
+            Philosophy
+          </a>
+          <a href="#" class="px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors duration-200">
+            Ecosystem
+          </a>
+          <a href="#" class="px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors duration-200">
+            Rates
+          </a>
+        </div>
+
+        <!-- Action -->
+        <a href="#" class="bg-white text-black px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 hover:bg-gray-200 transition-colors shadow-lg shadow-emerald-500/10">
+          Start Engine
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3 h-3 ml-0.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Hero Content -->
+    <main class="flex flex-col z-10 pt-32 pb-16 relative justify-center">
+      <div class="container md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 h-full mr-auto ml-auto pr-6 pl-6 gap-x-12 gap-y-12 items-center">
+        <!-- Left Column: Typography -->
+        <div class="flex flex-col order-2 lg:col-span-7 lg:order-1 my-24 relative gap-x-8 gap-y-8">
+          <!-- Status Tag -->
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-[10px] tracking-[0.2em] text-emerald-500/80 font-semibold uppercase">
+              System Operational
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-serif-italic text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tight text-white">
+            <span class="text-transparent bg-clip-text bg-gradient-to-br from-emerald-400 via-emerald-500 to-green-600 text-glow">
+              Architect your wealth
+            </span>
+            <br>
+            <span class="text-white">with absolute precision.</span>
+          </h1>
+
+          <!-- Subtext -->
+          <p class="text-lg md:text-xl text-gray-400 font-normal max-w-xl leading-relaxed">
+            Simulate advanced market conditions to optimize asset allocation
+            strategies.
+          </p>
+
+          <!-- Buttons Area -->
+          <div class="flex flex-col sm:flex-row pt-4 gap-x-6 gap-y-6 items-center sm:items-stretch">
+            <!-- Primary Button: Animated Generate (Adapted to Green/Initialize) -->
+            <div class="btn-wrapper h-[56px] flex items-center">
+              <button class="btn md:px-8 md:py-3 focus:outline-none sm:w-auto w-full h-full pt-3 pr-5 pb-3 pl-5" type="button" aria-label="Initialize" title="Initialize">
+                <!-- Icon -->
+                <svg class="btn-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+
+                <div class="txt-wrapper">
+                  <!-- Text 1: Initialize -->
+                  <div class="txt-1">
+                    <span class="btn-letter">L</span>
+                    <span class="btn-letter">a</span>
+                    <span class="btn-letter">u</span>
+                    <span class="btn-letter">n</span>
+                    <span class="btn-letter">c</span>
+                    <span class="btn-letter">h</span>
+                    <span class="btn-letter">&nbsp;</span>
+                  </div>
+                  <!-- Text 2: Processing -->
+                  <div class="txt-2">
+                    <span class="btn-letter">C</span>
+                    <span class="btn-letter">a</span>
+                    <span class="btn-letter">l</span>
+                    <span class="btn-letter">c</span>
+                    <span class="btn-letter">u</span>
+                    <span class="btn-letter">l</span>
+                    <span class="btn-letter">a</span>
+                    <span class="btn-letter">t</span>
+                    <span class="btn-letter">i</span>
+                    <span class="btn-letter">n</span>
+                    <span class="btn-letter">g</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Secondary Button: Spinning Border Glow CTA (Adapted Size) -->
+            <!-- Height adjusted to ~56px to match the optical height of the primary button including its external padding/glow -->
+            <button class="group inline-flex overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(255,255,255,0.1)] rounded-full pt-[1px] pr-[1px] pb-[1px] pl-[1px] relative items-center justify-center h-[56px] w-full sm:w-auto">
+              <!-- Spinning Border Beam (Visible on Hover) -->
+              <span class="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#10b981_100%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+
+              <!-- Default Static Border -->
+              <span class="absolute inset-0 rounded-full bg-white/10 transition-opacity duration-300 group-hover:opacity-0"></span>
+
+              <!-- 3D Button Surface & Content -->
+              <span class="flex items-center justify-center gap-2 uppercase transition-colors duration-300 group-hover:text-white text-xs font-semibold text-gray-300 tracking-widest bg-black/90 backdrop-blur-xl w-full h-full rounded-full px-8 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                <span class="relative z-10">View Ecosystem</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5">
+                  <path d="m9 18 6-6-6-6" class=""></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Abstract Visualization & Noodles -->
+        <div class="lg:col-span-5 relative h-[400px] lg:h-[600px] w-full flex items-center justify-center order-1 lg:order-2">
+          <!-- Noodle SVG -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 600 600" fill="none">
+            <defs>
+              <linearGradient id="beam-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(16, 185, 129, 0)"></stop>
+                <stop offset="50%" stop-color="#10b981"></stop>
+                <stop offset="100%" stop-color="rgba(16, 185, 129, 0)"></stop>
+              </linearGradient>
+            </defs>
+
+            <!-- Path 1: Top Left Curve -->
+            <path d="M0,100 C150,100 200,200 300,300" stroke="#1f2937" stroke-width="1" fill="none"></path>
+            <path class="beam-path beam-path-delay-1" d="M0,100 C150,100 200,200 300,300" stroke="url(#beam-gradient)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+
+            <!-- Path 2: Bottom Right Curve -->
+            <path d="M600,500 C450,500 400,400 300,300" stroke="#1f2937" stroke-width="1" fill="none"></path>
+            <path class="beam-path beam-path-delay-2" d="M600,500 C450,500 400,400 300,300" stroke="url(#beam-gradient)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+
+            <!-- Path 3: Top Right Curve -->
+            <path d="M600,100 C500,100 400,200 300,300" stroke="#1f2937" stroke-width="1" fill="none"></path>
+            <path class="beam-path beam-path-delay-3" d="M600,100 C500,100 400,200 300,300" stroke="url(#beam-gradient)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+
+            <!-- Path 4: Bottom Left Curve -->
+            <path d="M0,500 C100,500 200,400 300,300" stroke="#1f2937" stroke-width="1" fill="none"></path>
+          </svg>
+
+          <!-- Central Interface Node -->
+          <div class="relative w-64 h-64 flex items-center justify-center z-10">
+            <!-- Glassmorphism Backing -->
+            <div class="absolute inset-0 bg-white/5 backdrop-blur-sm rounded-full border border-white/5"></div>
+
+            <!-- Outer Ring Dashed -->
+            <div class="absolute inset-0 rounded-full border border-dashed border-gray-700 animate-[spin_20s_linear_infinite]"></div>
+            <!-- Middle Ring -->
+            <div class="absolute inset-8 rounded-full border border-gray-800"></div>
+            <!-- Inner Ring -->
+            <div class="absolute inset-16 rounded-full border border-gray-700 flex items-center justify-center bg-gray-900 shadow-2xl">
+              <!-- Core Dot -->
+              <div class="w-4 h-4 bg-emerald-500 rounded-full shadow-[0_0_20px_rgba(16,185,129,0.8)] relative z-10">
+                <div class="absolute inset-0 bg-emerald-400 rounded-full animate-ping opacity-50"></div>
+              </div>
+            </div>
+
+            <!-- Decorative ticks -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-3 bg-gray-700"></div>
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-3 bg-gray-700"></div>
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-3 h-px bg-gray-700"></div>
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-px bg-gray-700"></div>
+
+            <!-- Floating Labels -->
+            <div class="absolute -top-12 -left-4 bg-gray-900/80 backdrop-blur border border-white/10 px-2 py-1 rounded shadow-lg">
+              <span class="text-[10px] tracking-widest text-emerald-400 font-semibold uppercase">
+                Zero Latency
+              </span>
+            </div>
+            <div class="absolute -bottom-12 -right-4 bg-gray-900/80 backdrop-blur border border-white/10 px-2 py-1 rounded shadow-lg">
+              <span class="text-[10px] tracking-widest text-emerald-400 font-semibold uppercase">
+                Defi Native
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Logo Marquee Section -->
+    <section class="relative z-20 w-full overflow-hidden border-y border-white/5 bg-black/50 py-10 animate-enter delay-200 border-emerald-500/50" style="animation-play-state: running;">
+      <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black via-transparent to-black"></div>
+      <div class="marquee-container flex overflow-hidden">
+        <!-- Content Wrapper for Animation -->
+        <div class="animate-marquee flex gap-16 md:gap-24 items-center whitespace-nowrap px-12">
+          <!-- Original Set of Logos -->
+          <div class="flex items-center gap-16 md:gap-24 text-zinc-600">
+            <iconify-icon icon="logos:vercel" width="96" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:stripe" width="80" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="simple-icons:openai" width="96" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:microsoft" width="96" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:google" width="90" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="simple-icons:github" width="80" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:airbnb" width="96" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:linear" width="96" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+          </div>
+          <!-- Duplicate Set for Seamless Loop -->
+          <div class="flex items-center gap-16 md:gap-24 text-zinc-600">
+            <iconify-icon icon="logos:vercel" width="96" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:stripe" width="80" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="simple-icons:openai" width="96" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:microsoft" width="96" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:google" width="90" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="simple-icons:github" width="80" height="36" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:airbnb" width="96" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+            <iconify-icon icon="logos:linear" width="96" height="30" class="grayscale brightness-50 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"></iconify-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="z-10 bg-black/20 pt-24 pb-24 relative">
+      <div class="container mx-auto px-6 max-w-7xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr">
+          <!-- Card 1: Scenarios (Wide) -->
+          <div class="md:col-span-2 relative group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 animate-enter delay-300" style="animation-play-state: paused;">
+            <div class="p-8 h-full flex flex-col justify-between relative z-10">
+              <div class="mb-8">
+                <h3 class="text-xl font-semibold text-zinc-100 tracking-tight mb-2">
+                  Algorithmic Portfolio Modeling.
+                </h3>
+                <p class="text-sm text-zinc-400 leading-relaxed max-w-sm">
+                  A powerful VS Code extension that unlocks a convenient
+                  graphical editor.
+                </p>
+              </div>
+
+              <!-- Visual: Nodes Graph -->
+              <div class="relative h-48 w-full mt-auto border border-white/5 rounded-xl bg-black/40 p-4 overflow-hidden">
+                <!-- SVG Connections -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" style="opacity:0.3">
+                  <path d="M70 120 C 120 120, 120 60, 170 60" stroke="#525252" stroke-width="1" fill="none"></path>
+                  <path d="M260 60 L 320 60" stroke="#525252" stroke-width="1" fill="none"></path>
+                  <path d="M70 120 C 120 120, 120 140, 170 140" stroke="#525252" stroke-width="1" fill="none"></path>
+                </svg>
+
+                <!-- Nodes -->
+                <div class="absolute top-[40px] left-[170px] bg-zinc-800 border border-zinc-700 rounded px-3 py-1.5 flex items-center gap-2 shadow-lg">
+                  <iconify-icon icon="solar:layers-minimalistic-linear" class="text-xs text-emerald-400"></iconify-icon>
+                  <span class="text-[10px] text-zinc-300">allocation</span>
+                  <div class="ml-auto flex gap-1 opacity-50">
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                  </div>
+                </div>
+
+                <div class="absolute top-[40px] left-[320px] bg-zinc-800 border border-zinc-700 rounded px-3 py-1.5 flex items-center gap-2 shadow-lg">
+                  <iconify-icon icon="solar:layers-minimalistic-linear" class="text-xs text-emerald-400"></iconify-icon>
+                  <span class="text-[10px] text-zinc-300">forecast</span>
+                  <div class="ml-auto flex gap-1 opacity-50">
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                  </div>
+                </div>
+
+                <div class="absolute top-[100px] left-[20px] bg-zinc-800 border border-zinc-700 rounded px-3 py-1.5 flex items-center gap-2 shadow-lg">
+                  <iconify-icon icon="solar:chip-linear" class="text-blue-400 text-xs"></iconify-icon>
+                  <span class="text-[10px] text-zinc-300">my strategy</span>
+                  <div class="ml-auto flex gap-1 opacity-50">
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                  </div>
+                </div>
+
+                <div class="absolute top-[120px] left-[170px] bg-zinc-800 border border-zinc-700 rounded px-3 py-1.5 flex items-center gap-2 shadow-lg">
+                  <iconify-icon icon="solar:chip-linear" class="text-blue-400 text-xs"></iconify-icon>
+                  <span class="text-[10px] text-zinc-300">ledger</span>
+                  <div class="ml-auto flex gap-1 opacity-50">
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-500"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Tasks Scheduler -->
+          <div class="relative group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 animate-enter delay-400" style="animation-play-state: paused;">
+            <div class="p-6 h-full flex flex-col relative z-10">
+              <h3 class="text-lg font-semibold text-zinc-100 tracking-tight mb-2">
+                Yield Harvesting.
+              </h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-8">
+                Execute harvesting calls at mathematically optimal intervals.
+              </p>
+
+              <!-- Visual: Clock -->
+              <div class="flex-1 flex items-center justify-center">
+                <div class="relative w-32 h-32 flex items-center justify-center">
+                  <!-- Outer Track -->
+                  <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="64" cy="64" r="60" stroke="#27272a" stroke-width="4" fill="none"></circle>
+                    <circle cx="64" cy="64" r="60" stroke="#10b981" stroke-width="4" fill="none" stroke-dasharray="377" stroke-dashoffset="100" class="transition-all duration-1000 ease-out"></circle>
+                  </svg>
+                  <!-- Inner Content -->
+                  <div class="absolute inset-4 rounded-full bg-zinc-900 flex flex-col items-center justify-center shadow-inner border border-white/5">
+                    <span class="text-2xl font-light text-white tracking-widest font-mono">
+                      09:16
+                    </span>
+                    <div class="flex items-center gap-1 mt-1 text-zinc-500">
+                      <iconify-icon icon="solar:bell-linear" class="text-[10px]"></iconify-icon>
+                      <span class="text-[10px]">11:51</span>
+                    </div>
+                  </div>
+                  <!-- Marker -->
+                  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 w-1 h-2 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Customize Styles -->
+          <div class="relative group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 animate-enter delay-500" style="animation-play-state: paused;">
+            <div class="p-6 h-full flex flex-col relative z-10">
+              <h3 class="text-lg font-semibold text-zinc-100 tracking-tight mb-2">
+                Interface Customization.
+              </h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-6">
+                Personalize your trading terminal with modular themes and
+                layouts.
+              </p>
+
+              <!-- Visual: UI Components -->
+              <div class="flex-1 flex flex-col items-center justify-center gap-4">
+                <!-- Color Picker -->
+                <div class="bg-zinc-900 border border-white/10 rounded-lg p-2 flex items-center gap-3 w-full max-w-[180px]">
+                  <span class="text-[10px] text-zinc-400">Theme</span>
+                  <div class="flex gap-2 ml-auto">
+                    <div class="w-3 h-3 rounded-full ring-2 ring-white/10 bg-emerald-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-zinc-200"></div>
+                    <div class="w-3 h-3 rounded-full bg-zinc-600"></div>
+                  </div>
+                </div>
+                <!-- Button -->
+                <div class="w-full max-w-[180px]">
+                  <button class="w-full py-2 rounded-full border border-sky-500/50 text-sky-400 text-xs hover:bg-sky-500/10 transition-colors">
+                    Connect
+                  </button>
+                </div>
+                <!-- Dropdown -->
+                <div class="w-full max-w-[180px] bg-zinc-800/50 rounded-lg p-2 border border-white/5 flex items-center justify-between text-xs text-zinc-300">
+                  <span>Mainnet</span>
+                  <iconify-icon icon="solar:alt-arrow-down-linear"></iconify-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Multi-users -->
+          <div class="relative group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 animate-enter delay-600" style="animation-play-state: paused;">
+            <div class="p-6 h-full flex flex-col relative z-10">
+              <h3 class="text-lg font-semibold text-zinc-100 tracking-tight mb-2">
+                Global Settlement.
+              </h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-8">
+                Instant finality across liquidity pools with zero latency.
+              </p>
+
+              <!-- Visual: Table & Cursors -->
+              <div class="relative flex-1 bg-zinc-900/50 rounded-lg border border-white/5 p-4 text-[10px]">
+                <div class="grid grid-cols-2 gap-y-3 text-zinc-500 mb-2 border-b border-white/5 pb-2">
+                  <span>Pair</span>
+                  <span>Status</span>
+                </div>
+                <div class="grid grid-cols-2 gap-y-3 text-zinc-300">
+                  <div class="py-1">ETH-USDC</div>
+                  <div class="py-1 text-emerald-500">Settled</div>
+                  <div class="py-1">WBTC-DAI</div>
+                  <div class="py-1">Pending</div>
+                  <div class="py-1">AURA-ETH</div>
+                  <div class="py-1 text-emerald-500">Settled</div>
+                  <div class="py-1">SOL-USDT</div>
+                  <div class="py-1 text-zinc-500">Failed</div>
+                </div>
+
+                <!-- Cursor User 1 -->
+                <div class="absolute top-[60%] left-[-10px] flex items-center z-20 animate-pulse">
+                  <div class="text-white text-[9px] px-1.5 py-0.5 rounded-full rounded-tl-none shadow-lg bg-emerald-500">
+                    User 1
+                  </div>
+                  <svg class="w-3 h-3 -ml-1 -mt-3 rotate-12 text-emerald-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
+                  </svg>
+                </div>
+                <!-- Cursor User 2 -->
+                <div class="absolute top-[35%] right-[20px] flex items-center z-20 animate-pulse delay-700">
+                  <svg class="w-3 h-3 text-sky-500 -mr-1 -mt-3 -rotate-12" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
+                  </svg>
+                  <div class="bg-sky-500 text-white text-[9px] px-1.5 py-0.5 rounded-full rounded-tr-none shadow-lg">
+                    User 2
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Long Jobs -->
+          <div class="relative group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 animate-enter delay-600" style="animation-play-state: paused;">
+            <div class="p-6 h-full flex flex-col relative z-10">
+              <h3 class="text-lg font-semibold text-zinc-100 tracking-tight mb-2">
+                Flash Execution.
+              </h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-6">
+                Run atomic transactions in the background without blocking the
+                UI.
+              </p>
+
+              <!-- Visual: Button with spinner -->
+              <div class="flex-1 flex items-center justify-center relative">
+                <!-- Glow behind -->
+                <div class="absolute inset-0 blur-3xl rounded-full bg-emerald-500/10"></div>
+
+                <button class="relative bg-gradient-to-b from-emerald-900/80 to-emerald-950/80 border border-emerald-500/30 text-emerald-100 px-6 py-2.5 rounded-full text-xs font-medium shadow-[0_0_15px_rgba(16,185,129,0.2)] flex items-center gap-2 hover:scale-105 transition-transform">
+                  <span>Execute Swap</span>
+                  <!-- Cursor interacting -->
+                  <svg class="absolute -bottom-4 -right-3 w-4 h-4 text-white drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M7 2l12 11.2-5.8.5 3.3 7.3-2.2.9-3.2-7.4-4.4 4.6z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: TalkToTaipy (Wide) -->
+          <div class="md:col-span-2 relative group overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 animate-enter delay-500" style="animation-play-state: paused;">
+            <div class="p-8 h-full flex flex-col relative z-10">
+              <div class="mb-6">
+                <h3 class="text-xl font-semibold text-zinc-100 tracking-tight mb-2">
+                  AI-Driven Market Intelligence.
+                </h3>
+                <p class="text-sm text-zinc-400 leading-relaxed max-w-md">
+                  Leverage LLM-based agents to explore on-chain data using plain
+                  English.
+                </p>
+              </div>
+
+              <!-- Visual: Chat & Chart -->
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                <!-- Table column (faded) -->
+                <div class="hidden sm:block text-[10px] text-zinc-600 font-mono space-y-2 opacity-30">
+                  <div class="flex justify-between border-b border-white/5 pb-1">
+                    <span>BLOCK</span>
+                    <span>VOLUME</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>28768074</span>
+                    <span>$234</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>31209300</span>
+                    <span>$1,040</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>45098812</span>
+                    <span>$890</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>01283391</span>
+                    <span>$450</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Part -->
+                <div class="relative bg-zinc-900 border border-white/10 rounded-xl p-4 flex flex-col shadow-2xl">
+                  <div class="mb-4">
+                    <label class="text-[10px] text-zinc-500 block mb-1.5">
+                      Enter your query here
+                    </label>
+                    <div class="relative">
+                      <div class="w-full bg-black/50 border rounded-lg px-3 py-2 text-xs text-zinc-300 flex items-center">
+                        analyze liquidity depth for ETH/USDC
+                        <span class="ml-0.5 w-0.5 h-3 animate-pulse"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Chart Area -->
+                  <div class="flex-1 bg-black/20 rounded border border-white/5 p-2 relative min-h-[100px]">
+                    <div class="text-[9px] text-zinc-500 mb-2">
+                      Liquidity Depth
+                    </div>
+                    <!-- Simple SVG Line Chart -->
+                    <svg viewBox="0 0 100 50" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                      <!-- Grid lines -->
+                      <line x1="0" y1="10" x2="100" y2="10" stroke="#333" stroke-width="0.5"></line>
+                      <line x1="0" y1="30" x2="100" y2="30" stroke="#333" stroke-width="0.5"></line>
+
+                      <!-- Line 1 (Red) -->
+                      <polyline points="0,45 20,40 40,25 60,35 80,10 100,15" fill="none" stroke="#10b981" stroke-width="1.5"></polyline>
+                      <!-- Line 2 (Blue) -->
+                      <polyline points="0,40 20,35 40,38 60,25 80,30 100,20" fill="none" stroke="#0ea5e9" stroke-width="1.5"></polyline>
+
+                      <!-- Dots -->
+                      <circle cx="20" cy="40" r="1.5" fill="#10b981"></circle>
+                      <circle cx="60" cy="35" r="1.5" fill="#10b981"></circle>
+                      <circle cx="60" cy="25" r="1.5" fill="#0ea5e9"></circle>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="z-10 overflow-hidden bg-zinc-950/50 border-white/5 border-t pt-32 pb-32 relative">
+      <!-- Background Grid Effect -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:200px_100px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+      <div class="container mx-auto px-6 max-w-7xl relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          <!-- Left Label Column -->
+          <div class="lg:col-span-2 hidden lg:block">
+            <div class="sticky top-32">
+              <span class="text-[10px] font-mono text-emerald-500 tracking-widest uppercase flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Protocol Engine
+              </span>
+            </div>
+          </div>
+
+          <!-- Main Content Column -->
+          <div class="lg:col-span-10">
+            <!-- Interactive Headline -->
+            <h2 class="text-4xl md:text-6xl lg:text-7xl font-light text-zinc-700 tracking-tight leading-[1.1] mb-20 select-none">
+              The execution layer engineered for
+              <span class="text-zinc-100 font-serif-italic font-normal cursor-default transition-colors duration-300">
+                Security
+              </span>
+              ,
+              <span class="hover:text-zinc-500 transition-colors duration-300 cursor-pointer">
+                Velocity
+              </span>
+              ,
+              <span class="hover:text-zinc-500 transition-colors duration-300 cursor-pointer">
+                Liquidity
+              </span>
+              ,
+              <span class="text-zinc-700">&amp;</span>
+              <span class="hover:text-zinc-500 transition-colors duration-300 cursor-pointer">
+                Yield
+              </span>
+              at infinite scale.
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 border-t border-white/5 pt-12">
+              <!-- Text Content Side -->
+              <div class="flex flex-col justify-between h-full min-h-[400px]">
+                <div class="">
+                  <!-- Navigation Pills -->
+                  <div class="flex items-center gap-2 mb-10">
+                    <button class="w-8 h-8 rounded-full bg-emerald-500 text-black text-xs font-semibold flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] transition-transform hover:scale-110">
+                      01
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-zinc-900 border border-white/5 text-zinc-500 text-xs font-medium flex items-center justify-center hover:bg-zinc-800 hover:text-zinc-300 transition-all">
+                      02
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-zinc-900 border border-white/5 text-zinc-500 text-xs font-medium flex items-center justify-center hover:bg-zinc-800 hover:text-zinc-300 transition-all">
+                      03
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-zinc-900 border border-white/5 text-zinc-500 text-xs font-medium flex items-center justify-center hover:bg-zinc-800 hover:text-zinc-300 transition-all">
+                      04
+                    </button>
+                  </div>
+
+                  <!-- Description -->
+                  <div class="mb-12">
+                    <h3 class="text-xl text-white font-medium mb-4 tracking-tight">
+                      Deterministic Settlement
+                    </h3>
+                    <p class="text-base text-zinc-400 leading-relaxed max-w-md">
+                      Powered by zero-knowledge proofs and formal verification,
+                      ensuring every state transition is mathematically valid
+                      before execution. We eliminate probabilistic outcomes in
+                      favor of absolute deterministic finality.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Integration Logos -->
+                <div class="pt-10 border-t border-white/5">
+                  <p class="text-[10px] text-zinc-600 uppercase tracking-widest mb-6">
+                    Verified by Industry Leaders
+                  </p>
+                  <div class="flex items-center gap-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                    <iconify-icon icon="logos:chainlink" width="96" height="30"></iconify-icon>
+                    <iconify-icon icon="logos:ethereum" width="96" height="30"></iconify-icon>
+                    <iconify-icon icon="logos:consensys" width="96" height="30"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Side -->
+              <div class="relative h-full min-h-[400px] bg-zinc-900/20 rounded-3xl border border-white/5 overflow-hidden group">
+                <!-- Decorative Grids -->
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+
+                <!-- Central Icon Composition -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="relative">
+                    <!-- Pulse Effect behind -->
+                    <div class="absolute inset-0 bg-emerald-500/20 blur-[80px] rounded-full animate-pulse"></div>
+
+                    <!-- Main Icon -->
+                    <div class="relative z-10 transform transition-transform duration-700 group-hover:scale-110">
+                      <iconify-icon icon="solar:shield-check-linear" class="text-emerald-400 drop-shadow-[0_0_25px_rgba(16,185,129,0.4)]" width="160"></iconify-icon>
+                    </div>
+
+                    <!-- Orbiting Elements -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 border border-emerald-500/20 rounded-full animate-[spin_10s_linear_infinite]">
+                      <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1.5 w-3 h-3 bg-emerald-500 rounded-full shadow-[0_0_10px_#10b981]"></div>
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 border border-dashed border-white/10 rounded-full animate-[spin_20s_linear_infinite_reverse]"></div>
+
+                    <!-- Floating Badges -->
+                    <div class="absolute -top-16 -right-16 bg-zinc-900 border border-emerald-500/30 px-3 py-1.5 rounded-lg flex items-center gap-2 shadow-2xl animate-bounce delay-700 z-20">
+                      <iconify-icon icon="solar:lock-password-broken" class="text-emerald-400 text-sm"></iconify-icon>
+                      <span class="text-[10px] text-zinc-300 font-mono uppercase">
+                        Audit Complete
+                      </span>
+                    </div>
+
+                    <div class="absolute -bottom-10 -left-12 bg-zinc-900 border border-white/10 px-3 py-1.5 rounded-lg flex items-center gap-2 shadow-2xl animate-bounce delay-100 z-20">
+                      <iconify-icon icon="solar:code-scan-linear" class="text-blue-400 text-sm"></iconify-icon>
+                      <span class="text-[10px] text-zinc-300 font-mono uppercase">
+                        On-Chain Verified
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lucide Icon Initialization -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <section class="relative py-32 border-t border-white/5 overflow-hidden">
+      <!-- Ambient Background -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
+
+      <div class="container relative z-10 mx-auto px-6 max-w-4xl text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-[10px] uppercase tracking-widest font-semibold mb-8 backdrop-blur-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Public Access Live
+        </div>
+
+        <h2 class="text-5xl md:text-7xl font-serif-italic text-white mb-8 tracking-tight">
+          Begin your
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-600 text-glow">
+            ascension.
+          </span>
+        </h2>
+
+        <p class="text-lg text-zinc-400 mb-10 leading-relaxed max-w-2xl mx-auto">
+          The protocol is ready. Integrate your assets into the Aura ecosystem
+          and experience the friction-less future of liquidity.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button class="group relative px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(16,185,129,0.4)] overflow-hidden">
+            <span class="relative z-10 flex items-center gap-2">
+              Initialize Protocol
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+          </button>
+
+          <button class="px-8 py-4 text-white hover:text-emerald-400 font-medium transition-colors flex items-center gap-2">
+            Read Documentation
+            <iconify-icon icon="solar:book-linear" class="text-lg"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="z-10 bg-[#050505] border-white/5 border-t pt-20 pb-10 relative">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 mb-16">
+          <!-- Brand Column -->
+          <div class="lg:col-span-2">
+            <a href="#" class="flex items-center gap-2 mb-6 group w-fit">
+              <div class="w-6 h-6 bg-gradient-to-tr from-emerald-600 to-green-400 rounded-md flex items-center justify-center relative overflow-hidden shadow-inner">
+                <div class="absolute inset-0 bg-white/20 skew-x-12 -translate-x-4 group-hover:translate-x-4 transition-transform duration-500"></div>
+              </div>
+              <span class="text-lg font-semibold text-white tracking-tight">
+                Aura
+              </span>
+            </a>
+            <p class="text-sm text-zinc-500 leading-relaxed mb-6 max-w-xs">
+              The definitive interface for next-generation financial protocols.
+              Built for speed, security, and absolute sovereignty.
+            </p>
+            <div class="flex gap-4">
+              <a href="#" class="text-zinc-500 hover:text-emerald-400 transition-colors">
+                <iconify-icon icon="simple-icons:x" width="18"></iconify-icon>
+              </a>
+              <a href="#" class="text-zinc-500 hover:text-emerald-400 transition-colors">
+                <iconify-icon icon="simple-icons:github" width="18"></iconify-icon>
+              </a>
+              <a href="#" class="text-zinc-500 hover:text-emerald-400 transition-colors">
+                <iconify-icon icon="simple-icons:discord" width="18"></iconify-icon>
+              </a>
+            </div>
+          </div>
+
+          <!-- Link Columns -->
+          <div>
+            <h4 class="text-white font-medium mb-6">Platform</h4>
+            <ul class="space-y-4 text-sm text-zinc-500">
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Markets
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Exchange
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Earn
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Governance
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="">
+            <h4 class="text-white font-medium mb-6">Developers</h4>
+            <ul class="space-y-4 text-sm text-zinc-500">
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Documentation
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  API Reference
+                </a>
+              </li>
+              <li class="">
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Audits
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-medium mb-6">Company</h4>
+            <ul class="space-y-4 text-sm text-zinc-500">
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Manifesto
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Careers
+                </a>
+                <span class="text-[9px] bg-emerald-900 text-emerald-300 px-1.5 py-0.5 rounded ml-1">
+                  Hiring
+                </span>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-medium mb-6">Legal</h4>
+            <ul class="space-y-4 text-sm text-zinc-500">
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-400 transition-colors">
+                  Cookie Policy
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-zinc-600">
+            © 2024 Aura Protocol. All rights reserved.
+          </p>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-xs text-zinc-400 font-mono">
+              v2.4.0
+              <span class="text-zinc-600">::</span>
+              MAINNET
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Simple Intersection Observer for scroll animations
+      const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.style.animationPlayState = 'running';
+                  observer.unobserve(entry.target);
+              }
+          });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-enter').forEach(el => {
+          el.style.animationPlayState = 'paused';
+          observer.observe(el);
+      });
+    </script>
+  
+</body></html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusFlow - Messaging</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030a07; /* Very dark green/black */
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Subtle static dot grid for texture behind webgl */
+        .bg-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Faint glow effects */
+        .glow-line-h {
+            background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.2), transparent);
+        }
+        .glow-line-v {
+            background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.2), transparent);
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen relative flex items-center justify-center selection:bg-emerald-500/30">
+
+    <!-- WebGL Background Canvas Container -->
+    <div id="webgl-bg" class="absolute inset-0 z-0 pointer-events-none opacity-80"></div>
+
+    <!-- Decorative Corner Markers -->
+    <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden max-w-[1600px] mx-auto">
+        <div class="absolute top-12 left-12 w-2 h-2 border border-emerald-500/30 opacity-50"></div>
+        <div class="absolute top-12 right-12 w-2 h-2 border border-emerald-500/30 opacity-50"></div>
+        <div class="absolute bottom-12 left-12 w-2 h-2 border border-emerald-500/30 opacity-50"></div>
+        <div class="absolute bottom-12 right-12 w-2 h-2 border border-emerald-500/30 opacity-50"></div>
+
+        <!-- Faint structural lines -->
+        <div class="absolute top-12 left-0 w-full h-[1px] glow-line-h opacity-30"></div>
+        <div class="absolute top-0 left-12 w-[1px] h-full glow-line-v opacity-30"></div>
+        <div class="absolute top-0 right-12 w-[1px] h-full glow-line-v opacity-30"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+
+        <!-- Left Column: Copy -->
+        <div class="flex flex-col max-w-xl">
+            <!-- Icon -->
+            <div class="w-12 h-12 rounded-xl border border-white/5 bg-white/5 flex items-center justify-center mb-10 backdrop-blur-sm shadow-[0_0_15px_rgba(52,211,153,0.1)]">
+                <iconify-icon icon="solar:leaf-linear" class="text-emerald-400 text-2xl"></iconify-icon>
+            </div>
+
+            <!-- Heading -->
+            <!-- Using lighter weights and tight tracking for large text per requirements -->
+            <h1 class="text-5xl sm:text-6xl lg:text-[5.5rem] leading-[1.05] font-light tracking-tighter mb-8 text-white/95">
+                Refine your<br>messaging.<br>We handle the<br>delivery.
+            </h1>
+
+            <!-- Subtext -->
+            <p class="text-gray-400 text-lg sm:text-xl font-light leading-relaxed mb-12 max-w-md">
+                Utilize NexusFlow to broadcast crisp, impactful notifications to your audience — reliably and securely across all channels.
+            </p>
+
+            <!-- CTA Button -->
+            <div>
+                <button class="bg-white text-black font-medium text-sm px-7 py-3.5 rounded flex items-center gap-2 hover:bg-gray-100 transition-colors duration-200 group">
+                    Begin Free Trial
+                    <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg text-black/60 group-hover:text-black transition-colors"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Column: Animated Compass -->
+        <div class="flex justify-center items-center relative w-full h-full min-h-[400px]">
+            <!-- Compass Container -->
+            <div id="compass-wrapper" class="relative w-full max-w-[450px] aspect-square">
+                <!-- Three.js Canvas injected here -->
+
+                <!-- HTML UI Overlay for perfect typography -->
+                <div class="absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-center">
+
+                    <!-- Center Data -->
+                    <div class="flex flex-col items-center translate-y-[-2px]">
+                        <span class="text-emerald-400 text-[10px] font-medium tracking-[0.3em] mb-2 opacity-90 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]">N</span>
+                        <!-- The degree number that updates via JS -->
+                        <span id="compass-degree" class="text-5xl sm:text-6xl font-light tracking-tight text-white/95">353°</span>
+                        <span class="text-gray-500 text-[10px] font-medium tracking-[0.3em] mt-2 opacity-60">N</span>
+                    </div>
+
+                    <!-- Outer Labels (N, E, S, W) -->
+                    <div class="absolute top-[18%] left-1/2 -translate-x-1/2 text-emerald-400/80 text-[10px] font-medium tracking-widest drop-shadow-[0_0_5px_rgba(52,211,153,0.5)]">N</div>
+                    <div class="absolute bottom-[18%] left-1/2 -translate-x-1/2 text-gray-500/60 text-[10px] font-medium tracking-widest">S</div>
+                    <div class="absolute left-[18%] top-1/2 -translate-y-1/2 text-gray-500/60 text-[10px] font-medium tracking-widest">W</div>
+                    <div class="absolute right-[18%] top-1/2 -translate-y-1/2 text-gray-500/60 text-[10px] font-medium tracking-widest">E</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- WebGL & Animation Logic -->
+    <script>
+        // Ensure script runs after DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. BACKGROUND SCENE ---
+            const bgContainer = document.getElementById('webgl-bg');
+            const bgScene = new THREE.Scene();
+            bgScene.fog = new THREE.FogExp2(0x030a07, 0.0015);
+
+            const bgCamera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            bgCamera.position.z = 100;
+
+            const bgRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            bgRenderer.setSize(window.innerWidth, window.innerHeight);
+            bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            bgContainer.appendChild(bgRenderer.domElement);
+
+            // Particles
+            const particlesGeo = new THREE.BufferGeometry();
+            const particlesCount = 400;
+            const posArray = new Float32Array(particlesCount * 3);
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                posArray[i] = (Math.random() - 0.5) * 500; // x
+                posArray[i+1] = (Math.random() - 0.5) * 300; // y
+                posArray[i+2] = (Math.random() - 0.5) * 200; // z
+            }
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMat = new THREE.PointsMaterial({
+                size: 1.2,
+                color: 0x34d399, // Emerald 400
+                transparent: true,
+                opacity: 0.3,
+                blending: THREE.AdditiveBlending
+            });
+            const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+            bgScene.add(particlesMesh);
+
+            // Glowing Streaks (Horizontal lines)
+            const streaksGeo = new THREE.BufferGeometry();
+            const streakPts = [];
+            for(let i=0; i<25; i++) {
+                let y = (Math.random() - 0.5) * 200;
+                let z = (Math.random() - 0.5) * 100;
+                let x = (Math.random() - 0.5) * 400;
+                let len = Math.random() * 80 + 20;
+                streakPts.push(x, y, z);
+                streakPts.push(x + len, y, z);
+            }
+            streaksGeo.setAttribute('position', new THREE.Float32BufferAttribute(streakPts, 3));
+            const streaksMat = new THREE.LineBasicMaterial({
+                color: 0x34d399,
+                transparent: true,
+                opacity: 0.15,
+                blending: THREE.AdditiveBlending
+            });
+            const streaksMesh = new THREE.LineSegments(streaksGeo, streaksMat);
+            bgScene.add(streaksMesh);
+
+
+            // --- 2. COMPASS SCENE ---
+            const compWrapper = document.getElementById('compass-wrapper');
+            let compW = compWrapper.clientWidth;
+            let compH = compWrapper.clientHeight;
+
+            const compScene = new THREE.Scene();
+            const compCamera = new THREE.PerspectiveCamera(40, compW / compH, 0.1, 1000);
+            compCamera.position.z = 32;
+
+            const compRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            compRenderer.setSize(compW, compH);
+            compRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            compRenderer.domElement.style.position = 'absolute';
+            compRenderer.domElement.style.inset = '0';
+            compRenderer.domElement.style.zIndex = '1';
+            compWrapper.appendChild(compRenderer.domElement);
+
+            // Lighting to make it look metallic/glassy
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            compScene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+            dirLight.position.set(10, 20, 15);
+            compScene.add(dirLight);
+
+            const greenLight = new THREE.PointLight(0x34d399, 2, 50);
+            greenLight.position.set(0, 10, 5);
+            compScene.add(greenLight);
+
+            // Compass Object Group
+            const compassGroup = new THREE.Group();
+            // Tilt the compass slightly for a 3D effect
+            compassGroup.rotation.x = -0.15;
+            compScene.add(compassGroup);
+
+            // Materials
+            const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x050a08, roughness: 0.2, metalness: 0.8 });
+            const midMetalMat = new THREE.MeshStandardMaterial({ color: 0x111a15, roughness: 0.4, metalness: 0.6 });
+            const tickMat = new THREE.MeshBasicMaterial({ color: 0x333333 });
+            const majorTickMat = new THREE.MeshBasicMaterial({ color: 0x555555 });
+            const glowMat = new THREE.MeshBasicMaterial({ color: 0x34d399 }); // Emerald 400
+
+            // 1. Outer Bezel Ring
+            const bezelGeo = new THREE.TorusGeometry(10.5, 0.4, 32, 128);
+            const bezelMesh = new THREE.Mesh(bezelGeo, darkMetalMat);
+            compassGroup.add(bezelMesh);
+
+            // 2. Base Plate (Dark Background)
+            const baseGeo = new THREE.CylinderGeometry(10.4, 10.4, 0.2, 64);
+            const baseMesh = new THREE.Mesh(baseGeo, darkMetalMat);
+            baseMesh.rotation.x = Math.PI / 2;
+            baseMesh.position.z = -0.2;
+            compassGroup.add(baseMesh);
+
+            // 3. Static Tick Marks Group (Outer Ring)
+            const staticTicksGroup = new THREE.Group();
+            for (let i = 0; i < 360; i += 2) {
+                const isMajor = i % 10 === 0;
+                const isCardinal = i % 90 === 0;
+
+                let h = 0.2;
+                let mat = tickMat;
+                if(isCardinal) { h = 0.6; mat = majorTickMat; }
+                else if(isMajor) { h = 0.4; mat = majorTickMat; }
+
+                // Top (North) marker is glowing green
+                if (i === 0) { mat = glowMat; h = 0.8; }
+
+                const tGeo = new THREE.BoxGeometry(0.04, h, 0.05);
+                const mesh = new THREE.Mesh(tGeo, mat);
+
+                const radius = 9.8;
+                const angle = (i * Math.PI) / 180;
+                mesh.position.x = Math.sin(angle) * radius;
+                mesh.position.y = Math.cos(angle) * radius;
+                mesh.rotation.z = -angle;
+                mesh.position.z = 0.1;
+
+                staticTicksGroup.add(mesh);
+            }
+            compassGroup.add(staticTicksGroup);
+
+            // Function to generate a canvas texture for numbers
+            function createNumberTexture() {
+                const size = 1024;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const center = size / 2;
+                const radius = size * 0.40; // Position of numbers
+
+                ctx.clearRect(0, 0, size, size);
+                ctx.fillStyle = '#4b5563'; // Tailwind gray-600 roughly
+                ctx.font = '300 24px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i < 360; i += 30) {
+                    // Skip 0, 90, 180, 270 where letters are
+                    if (i % 90 === 0) continue;
+
+                    const angle = (i - 90) * (Math.PI / 180);
+                    const x = center + Math.cos(angle) * radius;
+                    const y = center + Math.sin(angle) * radius;
+
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(angle + Math.PI / 2); // orient text towards center
+                    ctx.fillText(i.toString(), 0, 0);
+                    ctx.restore();
+                }
+
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.anisotropy = compRenderer.capabilities.getMaxAnisotropy();
+                return texture;
+            }
+
+            // 4. Inner Rotating Dial Group
+            const innerDialGroup = new THREE.Group();
+            compassGroup.add(innerDialGroup);
+
+            // Inner Plate
+            const innerBaseGeo = new THREE.CylinderGeometry(7.5, 7.5, 0.2, 64);
+            const innerBaseMesh = new THREE.Mesh(innerBaseGeo, midMetalMat);
+            innerBaseMesh.rotation.x = Math.PI / 2;
+            innerBaseMesh.position.z = 0.1;
+            innerDialGroup.add(innerBaseMesh);
+
+            // Sub-ticks on inner dial
+            for (let i = 0; i < 360; i += 5) {
+                const isMajor = i % 10 === 0;
+                const tGeo = new THREE.BoxGeometry(0.03, isMajor ? 0.3 : 0.15, 0.05);
+                const mesh = new THREE.Mesh(tGeo, isMajor ? majorTickMat : tickMat);
+                const radius = 7.2;
+                const angle = (i * Math.PI) / 180;
+                mesh.position.x = Math.sin(angle) * radius;
+                mesh.position.y = Math.cos(angle) * radius;
+                mesh.rotation.z = -angle;
+                mesh.position.z = 0.25;
+                innerDialGroup.add(mesh);
+            }
+
+            // Number Ring (Mapped Texture)
+            const numRingGeo = new THREE.RingGeometry(5, 7.4, 64);
+            const numRingMat = new THREE.MeshBasicMaterial({
+                map: createNumberTexture(),
+                transparent: true,
+                opacity: 0.8,
+                side: THREE.DoubleSide
+            });
+            const numRingMesh = new THREE.Mesh(numRingGeo, numRingMat);
+            numRingMesh.position.z = 0.26;
+            innerDialGroup.add(numRingMesh);
+
+            // Green Indicator Line pointing North on the inner dial
+            const indicatorGeo = new THREE.BoxGeometry(0.08, 1.2, 0.1);
+            const indicatorMesh = new THREE.Mesh(indicatorGeo, glowMat);
+            indicatorMesh.position.y = 6.4; // Positioned near top edge of inner dial
+            indicatorMesh.position.z = 0.3;
+            innerDialGroup.add(indicatorMesh);
+
+            // Center Ring Detail
+            const centerRingGeo = new THREE.TorusGeometry(4.8, 0.03, 16, 64);
+            const centerRingMesh = new THREE.Mesh(centerRingGeo, new THREE.MeshBasicMaterial({color: 0x333333}));
+            centerRingMesh.position.z = 0.26;
+            innerDialGroup.add(centerRingMesh);
+
+
+            // --- ANIMATION LOOP ---
+            const clock = new THREE.Clock();
+            const degreeEl = document.getElementById('compass-degree');
+
+            // Logic variables
+            let baseDegree = 353; // Base degree matching design
+            let currentRotation = 0;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // 1. Animate Background
+                // Move particles
+                const pPositions = particlesMesh.geometry.attributes.position.array;
+                for(let i=0; i<particlesCount * 3; i+=3) {
+                    pPositions[i] -= 0.6; // Drift left
+                    if(pPositions[i] < -250) pPositions[i] = 250; // Wrap
+                    // Gentle vertical wave
+                    pPositions[i+1] += Math.sin(elapsedTime * 1.5 + i) * 0.03;
+                }
+                particlesMesh.geometry.attributes.position.needsUpdate = true;
+
+                // Move streaks
+                const sPositions = streaksMesh.geometry.attributes.position.array;
+                for(let i=0; i<sPositions.length; i+=6) {
+                    // Move start and end points
+                    const speed = 1.5 + Math.random() * 0.5;
+                    sPositions[i] -= speed;
+                    sPositions[i+3] -= speed;
+
+                    if(sPositions[i] < -250) {
+                        const len = sPositions[i+3] - sPositions[i];
+                        sPositions[i] = 250;
+                        sPositions[i+3] = 250 + len;
+                    }
+                }
+                streaksMesh.geometry.attributes.position.needsUpdate = true;
+
+
+                // 2. Animate Compass
+                // Create a smooth, organic back-and-forth movement around the base degree
+                // Using multiple sine waves for unpredictable natural feel
+                const offset = Math.sin(elapsedTime * 0.4) * 8 + Math.cos(elapsedTime * 0.7) * 4;
+                const targetDegree = baseDegree + offset;
+
+                // Calculate radians for rotation
+                // Compass rotates opposite to the numbers visually
+                const targetRad = (targetDegree * Math.PI) / 180;
+
+                // Smooth interpolation (lerp)
+                currentRotation += (targetRad - currentRotation) * 0.05;
+
+                // Apply rotation to inner dial
+                innerDialGroup.rotation.z = currentRotation;
+
+                // Update HTML Text (Clamp to 0-359 integer)
+                let displayDeg = Math.floor((currentRotation * 180 / Math.PI)) % 360;
+                if(displayDeg < 0) displayDeg += 360;
+
+                // Pad with zeros if desired, but reference shows "353°"
+                degreeEl.innerText = `${displayDeg}°`;
+
+                // Add very subtle floating to the whole compass group
+                compassGroup.position.y = Math.sin(elapsedTime * 1) * 0.2;
+                compassGroup.rotation.y = Math.sin(elapsedTime * 0.5) * 0.05;
+
+                // Render both scenes
+                bgRenderer.render(bgScene, bgCamera);
+                compRenderer.render(compScene, compCamera);
+            }
+
+            animate();
+
+            // --- RESIZE HANDLER ---
+            window.addEventListener('resize', () => {
+                // Update Background
+                bgCamera.aspect = window.innerWidth / window.innerHeight;
+                bgCamera.updateProjectionMatrix();
+                bgRenderer.setSize(window.innerWidth, window.innerHeight);
+
+                // Update Compass
+                compW = compWrapper.clientWidth;
+                compH = compWrapper.clientHeight;
+                compCamera.aspect = compW / compH;
+                compCamera.updateProjectionMatrix();
+                compRenderer.setSize(compW, compH);
+            });
+        });
+    </script>
+</body>
+</html>

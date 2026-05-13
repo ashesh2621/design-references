@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="utf-8" />
+<title>Portion.ng — Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Fonts -->
+<link rel="preconnect" href="https://rsms.me/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script></head>
+  <body class="antialiased bg-white text-slate-900 selection:bg-slate-800/10 font-inter" style="--p: 9,92,39;">
+    <!-- Page Wrapper -->
+    <div class="min-h-screen">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3">
+              <button id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+              </button>
+              <div class="flex items-center">
+                <div class="inline-flex items-center justify-center w-8 h-8 rounded-md" style="background-color: rgba(var(--p), 0.12); color: rgb(var(--p));">
+                  <span class="text-sm font-semibold tracking-tight">P</span>
+                </div>
+                <div class="ml-2">
+                  <div class="text-base font-semibold tracking-tight" style="color: rgb(var(--p));">Portion.ng</div>
+                  <div class="text-[11px] text-slate-500 -mt-0.5">Admin</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden lg:flex items-center flex-1 max-w-2xl mx-6">
+              <div class="relative w-full">
+                <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                </div>
+                <input type="text" placeholder="Search orders, merchants, products..." class="w-full pl-10 pr-4 py-2.5 rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 text-sm placeholder:text-slate-400" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-colors text-sm">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Export
+              </button>
+              <button class="inline-flex items-center gap-2 px-3 py-2 rounded-md text-white transition-colors text-sm shadow-sm" style="background-color: rgb(var(--p));">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Add Product
+              </button>
+              <div class="hidden sm:flex items-center gap-1">
+                <button class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200 hover:bg-slate-50 hover:border-slate-300">
+                  <i data-lucide="bell" class="w-4.5 h-4.5 text-slate-600"></i>
+                </button>
+                <button class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200 hover:bg-slate-50 hover:border-slate-300">
+                  <i data-lucide="settings" class="w-4.5 h-4.5 text-slate-600"></i>
+                </button>
+              </div>
+              <div class="ml-1">
+                <img src="https://images.unsplash.com/photo-1545996124-0501ebae84d0?q=80&w=96&auto=format&fit=crop" alt="Admin Avatar" class="h-9 w-9 rounded-md border border-slate-200 object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Search -->
+          <div class="lg:hidden pb-3">
+            <div class="relative">
+              <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+              </div>
+              <input type="text" placeholder="Search orders, merchants, products..." class="w-full pl-10 pr-4 py-2.5 rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 text-sm placeholder:text-slate-400" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Layout -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex">
+          <!-- Sidebar -->
+          <aside id="sidebar" class="fixed inset-y-16 left-0 w-72 border-r border-slate-200 bg-white translate-x-[-100%] lg:translate-x-0 transition-transform duration-200 z-20">
+            <nav class="px-3 py-4">
+              <div class="mb-3 px-2">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">Overview</div>
+              </div>
+              <ul class="space-y-1">
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium tracking-tight" style="color: rgb(var(--p)); background-color: rgba(var(--p), 0.08); border: 1px solid rgba(var(--p), 0.15);">
+                    <i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i>
+                    Dashboard
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="shopping-bag" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Orders
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="store" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Merchants
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="boxes" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Products
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="users" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Customers
+                  </a>
+                </li>
+              </ul>
+
+              <div class="mt-6 mb-3 px-2">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">Finance</div>
+              </div>
+              <ul class="space-y-1">
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="wallet" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Payouts
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="line-chart" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Reports
+                  </a>
+                </li>
+              </ul>
+
+              <div class="mt-6 mb-3 px-2">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">System</div>
+              </div>
+              <ul class="space-y-1">
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="shield-check" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Moderation
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-700 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                    <i data-lucide="settings-2" class="w-4.5 h-4.5 text-slate-600"></i>
+                    Settings
+                  </a>
+                </li>
+              </ul>
+
+              <div class="mt-8 p-3 rounded-lg border border-slate-200">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 inline-flex items-center justify-center rounded-md" style="background-color: rgba(var(--p), 0.12); color: rgb(var(--p));">
+                    <i data-lucide="leaf" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold tracking-tight">Marketplace Live</div>
+                    <div class="text-xs text-slate-500">Control platform availability</div>
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between">
+                  <div class="text-xs text-slate-600">Status</div>
+                  <!-- Custom Toggle -->
+                  <div class="flex items-center">
+                    <input id="liveToggle" type="checkbox" class="peer sr-only" checked />
+                    <label for="liveToggle" class="block w-10 h-6 rounded-full transition-all cursor-pointer relative" style="background-color: rgba(var(--p), 0.25);">
+                      <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white border border-slate-200 transition-all peer-checked:translate-x-4" style=""></span>
+                    </label>
+                    <span class="ml-2 text-xs font-medium text-slate-700">On</span>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </aside>
+
+          <!-- Main -->
+          <main class="flex-1 lg:ml-72 w-full">
+            <!-- Page title and filters -->
+            <section class="py-6">
+              <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div>
+                  <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Dashboard</h1>
+                  <p class="text-sm text-slate-600 mt-1">Monitor orders, merchants, and portion-based sales.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <!-- Date range -->
+                  <div class="relative">
+                    <select id="dateRange" class="appearance-none pl-3 pr-8 py-2 rounded-md border border-slate-200 text-sm text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900/10">
+                      <option value="7">Last 7 days</option>
+                      <option value="30" selected>Last 30 days</option>
+                      <option value="90">Last 90 days</option>
+                      <option value="365">Last 12 months</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+                    </div>
+                  </div>
+                  <!-- Status filter -->
+                  <div class="relative">
+                    <select class="appearance-none pl-3 pr-10 py-2 rounded-md border border-slate-200 text-sm text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900/10">
+                      <option>All statuses</option>
+                      <option>Pending</option>
+                      <option>Fulfilled</option>
+                      <option>Cancelled</option>
+                      <option>Refunded</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- KPI Cards -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs text-slate-500">GMV</p>
+                    <h3 class="text-xl font-semibold tracking-tight">₦42,580,900</h3>
+                  </div>
+                  <div class="w-10 h-10 inline-flex items-center justify-center rounded-md" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs">
+                  <span class="px-1.5 py-0.5 rounded border" style="background-color: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25); color: rgb(16,185,129);">+8.2%</span>
+                  <span class="text-slate-500 ml-2">vs last period</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs text-slate-500">Orders</p>
+                    <h3 class="text-xl font-semibold tracking-tight">12,482</h3>
+                  </div>
+                  <div class="w-10 h-10 inline-flex items-center justify-center rounded-md" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs">
+                  <span class="px-1.5 py-0.5 rounded border" style="background-color: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.25); color: rgb(34,197,94);">+3.9%</span>
+                  <span class="text-slate-500 ml-2">completion rate 96%</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs text-slate-500">Active Merchants</p>
+                    <h3 class="text-xl font-semibold tracking-tight">713</h3>
+                  </div>
+                  <div class="w-10 h-10 inline-flex items-center justify-center rounded-md" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                    <i data-lucide="store" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs text-slate-600">New this month: 42</div>
+              </div>
+
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs text-slate-500">Portions Sold</p>
+                    <h3 class="text-xl font-semibold tracking-tight">68,431</h3>
+                  </div>
+                  <div class="w-10 h-10 inline-flex items-center justify-center rounded-md" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                    <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs text-slate-600">Avg per order: 5.5</div>
+              </div>
+            </section>
+
+            <!-- Charts -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+              <!-- GMV Trend -->
+              <div class="lg:col-span-2 p-4 rounded-lg border border-slate-200 bg-white">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h2 class="text-lg font-semibold tracking-tight">GMV Trend</h2>
+                    <p class="text-xs text-slate-600 mt-0.5">Daily gross merchandise value</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="px-2.5 py-1.5 rounded-md text-xs border border-slate-200 hover:bg-slate-50">D</button>
+                    <button class="px-2.5 py-1.5 rounded-md text-xs border border-slate-200 hover:bg-slate-50">W</button>
+                    <button class="px-2.5 py-1.5 rounded-md text-xs text-white" style="background-color: rgb(var(--p));">M</button>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="relative h-64">
+                    <div class="h-full">
+                      <canvas id="gmvChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Category Split -->
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <h2 class="text-lg font-semibold tracking-tight">Category Split</h2>
+                <p class="text-xs text-slate-600 mt-0.5">Portions sold by category</p>
+                <div class="mt-3">
+                  <div class="relative h-64">
+                    <div class="h-full">
+                      <canvas id="categoryChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-y-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-sm" style="background-color: rgba(var(--p), 1);"></span>
+                    Grains & Staples
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>
+                    Proteins
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>
+                    Fruits
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span>
+                    Vegetables
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Activity and Tables -->
+            <section class="grid grid-cols-1 xl:grid-cols-3 gap-4 mt-4">
+              <!-- Recent Orders -->
+              <div class="xl:col-span-2 p-4 rounded-lg border border-slate-200 bg-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="text-lg font-semibold tracking-tight">Recent Orders</h2>
+                    <p class="text-xs text-slate-600 mt-0.5">Latest portion purchases</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="relative">
+                      <select class="appearance-none pl-3 pr-8 py-2 rounded-md border border-slate-200 text-xs text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900/10">
+                        <option>All</option>
+                        <option>Pending</option>
+                        <option>Fulfilled</option>
+                      </select>
+                      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+                      </div>
+                    </div>
+                    <button class="px-3 py-2 rounded-md border border-slate-200 hover:bg-slate-50 text-xs">View all</button>
+                  </div>
+                </div>
+                <div class="mt-3 overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead>
+                      <tr class="text-left text-[11px] uppercase tracking-wide text-slate-500">
+                        <th class="py-2.5 border-b border-slate-200">Order</th>
+                        <th class="py-2.5 border-b border-slate-200">Customer</th>
+                        <th class="py-2.5 border-b border-slate-200">Merchant</th>
+                        <th class="py-2.5 border-b border-slate-200">Portions</th>
+                        <th class="py-2.5 border-b border-slate-200">Total</th>
+                        <th class="py-2.5 border-b border-slate-200">Status</th>
+                        <th class="py-2.5 border-b border-slate-200"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="align-middle">
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-3 border-b border-slate-100 font-medium">#PNG-10482</td>
+                        <td class="py-3 border-b border-slate-100">
+                          <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=64&auto=format&fit=crop" class="w-7 h-7 rounded-md object-cover border border-slate-200" />
+                            <div>
+                              <div class="text-sm font-medium">Adaeze U.</div>
+                              <div class="text-xs text-slate-500">ada@example.com</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 border-b border-slate-100">
+                          <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-md inline-flex items-center justify-center" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                              <span class="text-xs font-semibold">J</span>
+                            </div>
+                            Jollof Hub
+                          </div>
+                        </td>
+                        <td class="py-3 border-b border-slate-100">Rice x3, Chicken x2</td>
+                        <td class="py-3 border-b border-slate-100 font-medium">₦8,200</td>
+                        <td class="py-3 border-b border-slate-100">
+                          <span class="px-2 py-1 rounded-md text-xs font-medium" style="background-color: rgba(34,197,94,0.08); color: rgb(22,163,74); border: 1px solid rgba(34,197,94,0.25);">
+                            Fulfilled
+                          </span>
+                        </td>
+                        <td class="py-3 border-b border-slate-100 text-right">
+                          <button class="px-2.5 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50 text-xs">Details</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-3 border-b border-slate-100 font-medium">#PNG-10481</td>
+                        <td class="py-3 border-b border-slate-100">
+                          <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=64&auto=format&fit=crop" class="w-7 h-7 rounded-md object-cover border border-slate-200" />
+                            <div>
+                              <div class="text-sm font-medium">Tunde O.</div>
+                              <div class="text-xs text-slate-500">tunde@example.com</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 border-b border-slate-100">
+                          <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-md inline-flex items-center justify-center" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                              <span class="text-xs font-semibold">F</span>
+                            </div>
+                            FreshMart
+                          </div>
+                        </td>
+                        <td class="py-3 border-b border-slate-100">Beans x2, Plantain x4</td>
+                        <td class="py-3 border-b border-slate-100 font-medium">₦5,450</td>
+                        <td class="py-3 border-b border-slate-100">
+                          <span class="px-2 py-1 rounded-md text-xs font-medium" style="background-color: rgba(245,158,11,0.10); color: rgb(217,119,6); border: 1px solid rgba(245,158,11,0.25);">
+                            Pending
+                          </span>
+                        </td>
+                        <td class="py-3 border-b border-slate-100 text-right">
+                          <button class="px-2.5 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50 text-xs">Details</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-3 border-b border-slate-100 font-medium">#PNG-10480</td>
+                        <td class="py-3 border-b border-slate-100">
+                          <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?q=80&w=64&auto=format&fit=crop" class="w-7 h-7 rounded-md object-cover border border-slate-200" />
+                            <div>
+                              <div class="text-sm font-medium">Chioma N.</div>
+                              <div class="text-xs text-slate-500">chioma@example.com</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 border-b border-slate-100">
+                          <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-md inline-flex items-center justify-center" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                              <span class="text-xs font-semibold">G</span>
+                            </div>
+                            GreenBite
+                          </div>
+                        </td>
+                        <td class="py-3 border-b border-slate-100">Yam x1, Veggies x3</td>
+                        <td class="py-3 border-b border-slate-100 font-medium">₦3,700</td>
+                        <td class="py-3 border-b border-slate-100">
+                          <span class="px-2 py-1 rounded-md text-xs font-medium" style="background-color: rgba(239,68,68,0.08); color: rgb(220,38,38); border: 1px solid rgba(239,68,68,0.25);">
+                            Cancelled
+                          </span>
+                        </td>
+                        <td class="py-3 border-b border-slate-100 text-right">
+                          <button class="px-2.5 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50 text-xs">Details</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Merchant Performance -->
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <h2 class="text-lg font-semibold tracking-tight">Top Merchants</h2>
+                <p class="text-xs text-slate-600 mt-0.5">By portions sold</p>
+                <div class="mt-3 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" class="w-9 h-9 rounded-md object-cover border border-slate-200" />
+                      <div>
+                        <div class="text-sm font-medium">Jollof Hub</div>
+                        <div class="text-xs text-slate-500">African Staples</div>
+                      </div>
+                    </div>
+                    <div class="text-sm font-medium">9,830</div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=80&auto=format&fit=crop" class="w-9 h-9 rounded-md object-cover border border-slate-200" />
+                      <div>
+                        <div class="text-sm font-medium">FreshMart</div>
+                        <div class="text-xs text-slate-500">Proteins & Veg</div>
+                      </div>
+                    </div>
+                    <div class="text-sm font-medium">8,215</div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?q=80&w=80&auto=format&fit=crop" class="w-9 h-9 rounded-md object-cover border border-slate-200" />
+                      <div>
+                        <div class="text-sm font-medium">GreenBite</div>
+                        <div class="text-xs text-slate-500">Fruits & Veg</div>
+                      </div>
+                    </div>
+                    <div class="text-sm font-medium">6,907</div>
+                  </div>
+                </div>
+
+                <div class="mt-4 p-3 rounded-lg border border-slate-200" style="background-color: rgba(var(--p), 0.04);">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="badge-check" class="w-4 h-4" style="color: rgb(var(--p));"></i>
+                    <div class="text-xs text-slate-700">3 merchants awaiting verification</div>
+                  </div>
+                  <button class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50">
+                    Review
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Inventory / Approvals / Payouts -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 mb-10">
+              <!-- Inventory Alerts -->
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <h2 class="text-lg font-semibold tracking-tight">Inventory Alerts</h2>
+                <p class="text-xs text-slate-600 mt-0.5">Low stock items</p>
+                <div class="mt-3 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-md inline-flex items-center justify-center bg-amber-50 border border-amber-200">
+                        <i data-lucide="wheat" class="w-4.5 h-4.5 text-amber-600"></i>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium">Rice (5kg portions)</div>
+                        <div class="text-xs text-slate-500">Jollof Hub</div>
+                      </div>
+                    </div>
+                    <div class="text-xs">
+                      <span class="px-1.5 py-0.5 rounded border border-amber-200 text-amber-700 bg-amber-50">12 left</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-md inline-flex items-center justify-center bg-rose-50 border border-rose-200">
+                        <i data-lucide="beef" class="w-4.5 h-4.5 text-rose-600"></i>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium">Beef (250g portions)</div>
+                        <div class="text-xs text-slate-500">FreshMart</div>
+                      </div>
+                    </div>
+                    <div class="text-xs">
+                      <span class="px-1.5 py-0.5 rounded border border-rose-200 text-rose-700 bg-rose-50">5 left</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-md inline-flex items-center justify-center bg-sky-50 border border-sky-200">
+                        <i data-lucide="salad" class="w-4.5 h-4.5 text-sky-600"></i>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium">Vegetable Mix (200g)</div>
+                        <div class="text-xs text-slate-500">GreenBite</div>
+                      </div>
+                    </div>
+                    <div class="text-xs">
+                      <span class="px-1.5 py-0.5 rounded border border-sky-200 text-sky-700 bg-sky-50">20 left</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Approvals Queue -->
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <h2 class="text-lg font-semibold tracking-tight">Approvals Queue</h2>
+                <p class="text-xs text-slate-600 mt-0.5">New products and edits</p>
+                <div class="mt-3 space-y-3">
+                  <div class="p-3 rounded-md border border-slate-200 hover:bg-slate-50 transition-colors">
+                    <div class="flex items-start justify-between">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-md inline-flex items-center justify-center" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                          <i data-lucide="package-plus" class="w-4.5 h-4.5"></i>
+                        </div>
+                        <div>
+                          <div class="text-sm font-medium">Plantain (1pc) — Portion</div>
+                          <div class="text-xs text-slate-500">FreshMart • New product</div>
+                        </div>
+                      </div>
+                      <div class="flex gap-2">
+                        <button class="px-2.5 py-1.5 rounded-md border border-slate-200 text-xs hover:bg-slate-50">Decline</button>
+                        <button class="px-2.5 py-1.5 rounded-md text-xs text-white" style="background-color: rgb(var(--p));">Approve</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-md border border-slate-200 hover:bg-slate-50 transition-colors">
+                    <div class="flex items-start justify-between">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-md inline-flex items-center justify-center" style="background-color: rgba(var(--p), 0.10); color: rgb(var(--p));">
+                          <i data-lucide="edit-3" class="w-4.5 h-4.5"></i>
+                        </div>
+                        <div>
+                          <div class="text-sm font-medium">Chicken Breast (500g) — Price update</div>
+                          <div class="text-xs text-slate-500">FreshMart • Edit</div>
+                        </div>
+                      </div>
+                      <div class="flex gap-2">
+                        <button class="px-2.5 py-1.5 rounded-md border border-slate-200 text-xs hover:bg-slate-50">Decline</button>
+                        <button class="px-2.5 py-1.5 rounded-md text-xs text-white" style="background-color: rgb(var(--p));">Approve</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payouts -->
+              <div class="p-4 rounded-lg border border-slate-200 bg-white">
+                <h2 class="text-lg font-semibold tracking-tight">Payouts</h2>
+                <p class="text-xs text-slate-600 mt-0.5">Upcoming settlements</p>
+                <div class="mt-3">
+                  <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="banknote" class="w-4.5 h-4.5 text-slate-600"></i>
+                      <div class="text-sm">Next payout</div>
+                    </div>
+                    <div class="text-sm font-medium">₦6,230,000 • Sep 28</div>
+                  </div>
+                  <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="wallet-cards" class="w-4.5 h-4.5 text-slate-600"></i>
+                      <div class="text-sm">Pending transfers</div>
+                    </div>
+                    <div class="text-sm font-medium">₦820,450</div>
+                  </div>
+                  <div class="flex items-center justify-between py-2">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="receipt" class="w-4.5 h-4.5 text-slate-600"></i>
+                      <div class="text-sm">Refund balance</div>
+                    </div>
+                    <div class="text-sm font-medium">₦102,300</div>
+                  </div>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <button class="px-3 py-2 rounded-md text-white text-sm" style="background-color: rgb(var(--p));">Settle Now</button>
+                  <button class="px-3 py-2 rounded-md border border-slate-200 hover:bg-slate-50 text-sm">View Ledger</button>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile sidebar toggle
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const sidebar = document.getElementById('sidebar');
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', () => {
+          const hidden = sidebar.classList.contains('translate-x-[-100%]');
+          sidebar.classList.toggle('translate-x-[-100%]', !hidden);
+          sidebar.classList.toggle('translate-x-0', hidden);
+        });
+        // Close on outside click (mobile)
+        document.addEventListener('click', (e) => {
+          if (window.innerWidth >= 1024) return;
+          if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+            sidebar.classList.add('translate-x-[-100%]');
+            sidebar.classList.remove('translate-x-0');
+          }
+        });
+      }
+
+      // Lucide Icons
+      if (window.lucide) {
+        lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+      }
+
+      // Charts colors
+      const primaryRGB = getComputedStyle(document.body).getPropertyValue('--p').trim() || '9,92,39';
+      const primary = `rgb(${primaryRGB})`;
+      const primarySoft = `rgba(${primaryRGB},0.15)`;
+      const primaryFill = `rgba(${primaryRGB},0.10)`;
+
+      // GMV Line Chart
+      const gmvCtx = document.getElementById('gmvChart');
+      if (gmvCtx) {
+        const days = Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`);
+        const values = [
+          1.9, 2.1, 2.4, 2.0, 2.6, 2.8, 3.1, 2.7, 2.9, 3.4,
+          3.0, 2.6, 3.2, 3.1, 3.7, 3.4, 3.6, 3.8, 3.5, 3.9,
+          4.1, 4.0, 3.8, 4.2, 4.4, 4.5, 4.3, 4.7, 4.9, 5.0
+        ].map(v => v * 1_000_000);
+
+        new Chart(gmvCtx, {
+          type: 'line',
+          data: {
+            labels: days,
+            datasets: [{
+              label: 'GMV (₦)',
+              data: values,
+              borderColor: primary,
+              backgroundColor: primaryFill,
+              borderWidth: 2,
+              fill: true,
+              tension: 0.35,
+              pointRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => '₦' + Intl.NumberFormat('en-NG').format(Math.round(ctx.parsed.y))
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: '#475569', font: { size: 11 } }
+              },
+              y: {
+                grid: { color: 'rgba(15,23,42,0.06)' },
+                ticks: {
+                  color: '#475569',
+                  font: { size: 11 },
+                  callback: value => '₦' + Intl.NumberFormat('en-NG', { notation: 'compact' }).format(value)
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // Category Doughnut Chart
+      const catCtx = document.getElementById('categoryChart');
+      if (catCtx) {
+        new Chart(catCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Grains & Staples', 'Proteins', 'Fruits', 'Vegetables'],
+            datasets: [{
+              data: [42, 27, 15, 16],
+              backgroundColor: [
+                primary,
+                'rgb(16,185,129)',
+                'rgb(245,158,11)',
+                'rgb(56,189,248)'
+              ],
+              borderColor: ['white'],
+              borderWidth: 2,
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: true }
+            }
+          }
+        });
+      }
+
+      // DateRange demo (you can wire to fetch real data)
+      const dr = document.getElementById('dateRange');
+      if (dr) {
+        dr.addEventListener('change', () => {
+          // Placeholder for dynamic reload; visuals only
+          // In production, fetch new data and update charts
+        });
+      }
+    </script>
+  </body>
+</html>

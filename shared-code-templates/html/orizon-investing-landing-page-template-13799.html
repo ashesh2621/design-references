@@ -1,0 +1,1593 @@
+<html lang="en" class="scroll-smooth"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orizon - Intelligent Investment Portfolios</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; }
+/* Custom Animations */
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+0% { transform: translateY(0px); }
+50% { transform: translateY(-15px); }
+100% { transform: translateY(0px); }
+}
+@keyframes float-reverse {
+0% { transform: translateY(0px); }
+50% { transform: translateY(10px); }
+100% { transform: translateY(0px); }
+}
+@keyframes growWidth {
+from { width: 0; }
+to { width: var(--target-width); }
+}
+@keyframes spin-slow {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+/* Utility Classes for Animation */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+will-change: transform, opacity;
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.animate-float { animation: float 8s ease-in-out infinite; }
+.animate-float-delayed { animation: float 9s ease-in-out infinite 2s; }
+.animate-float-reverse { animation: float-reverse 10s ease-in-out infinite; }
+.hover-card-rise {
+transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+.hover-card-rise:hover {
+transform: translateY(-4px);
+box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3);
+}
+.progress-bar {
+width: 0;
+transition: width 1.5s ease-out;
+}
+.reveal.active .progress-bar {
+width: var(--target-width);
+}
+/* Hide scrollbar */
+::-webkit-scrollbar { width: 0px; background: transparent; }
+</style>
+<style>
+/* Broker Card Animations */
+@keyframes pulse-dot {
+0%, 100% { opacity: 0.3; transform: scale(0.8); }
+50% { opacity: 1; transform: scale(1.1); }
+}
+.fidelity-dots circle {
+transform-origin: center;
+transform-box: fill-box;
+animation: pulse-dot 4s infinite ease-in-out;
+}
+.fidelity-dots circle:nth-child(3n) { animation-delay: 0s; }
+.fidelity-dots circle:nth-child(3n+1) { animation-delay: 1.3s; }
+.fidelity-dots circle:nth-child(3n+2) { animation-delay: 2.6s; }
+@keyframes draw-lines {
+0% { stroke-dashoffset: 200; opacity: 0; }
+20% { opacity: 1; }
+80% { stroke-dashoffset: 0; opacity: 1; }
+100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.vanguard-lines line {
+stroke-dasharray: 200;
+stroke-dashoffset: 200;
+animation: draw-lines 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.vanguard-lines line:nth-child(1) { animation-delay: 0s; }
+.vanguard-lines line:nth-child(2) { animation-delay: 0.2s; }
+.vanguard-lines line:nth-child(3) { animation-delay: 0.4s; }
+.vanguard-lines line:nth-child(4) { animation-delay: 0.6s; }
+@keyframes wave-draw {
+0% { stroke-dashoffset: 300; opacity: 0.4; }
+100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.schwab-waves path {
+stroke-dasharray: 300;
+stroke-dashoffset: 300;
+animation: wave-draw 5s ease-in-out infinite alternate;
+}
+.schwab-waves path:nth-child(1) { animation-delay: 0s; }
+.schwab-waves path:nth-child(2) { animation-delay: 1.5s; }
+.schwab-waves path:nth-child(3) { animation-delay: 3s; }
+</style>
+<style>
+/* UPDATED CHART STYLES */
+.donut-segment {
+transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+transform-origin: center;
+stroke-dashoffset: 260; /* Initial hidden state */
+stroke-linecap: butt; /* Flat ends as requested */
+}
+.reveal.active .donut-segment {
+stroke-dashoffset: var(--offset);
+animation: donut-fill 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes donut-fill {
+from { stroke-dasharray: 0 1000; }
+to { stroke-dasharray: var(--dash) 1000; }
+}
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+/* Text fade in for charts */
+.chart-label {
+opacity: 0;
+animation: fadeText 0.5s ease-out forwards 1.2s;
+font-weight: 600;
+}
+@keyframes fadeText { to { opacity: 1; } }
+</style>
+<style>
+@keyframes scroll-left {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+.animate-scroll-left {
+animation: scroll-left 40s linear infinite;
+}
+.animate-scroll-left:hover {
+animation-play-state: paused;
+}
+.mask-linear {
+mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+-webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+</style>
+<style>
+.reveal.from-left{transform:translateX(-80px);opacity:0}.reveal.from-right{transform:translateX(80px);opacity:0}.reveal.from-left.active,.reveal.from-right.active{transform:translate(0,0);opacity:1}
+</style>
+<style>
+.stack-card { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease; will-change: transform, opacity; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); } .stack-card.swiping { transition: none; cursor: grabbing; }
+</style>
+<script>
+// Configure Tailwind to include our custom 3D transform utilities
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+brand: {
+400: '#60a5fa',
+500: '#3b82f6',
+600: '#2563eb',
+700: '#1d4ed8',
+},
+slate: {
+850: '#1e293b',
+900: '#0f172a',
+950: '#020617',
+},
+emerald: {
+500: '#10b981',
+}
+},
+animation: {
+'spin-slow': 'spin-slow 20s linear infinite',
+}
+}
+},
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+// Generate rotate-x utilities
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateXUtilities[`.-rotate-x-${value}`] = {
+'--tw-rotate-x': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-y utilities
+rotateValues.forEach((value) => {
+rotateYUtilities[`.rotate-y-${value}`] = {
+'--tw-rotate-y': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateYUtilities[`.-rotate-y-${value}`] = {
+'--tw-rotate-y': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-z utilities
+rotateValues.forEach((value) => {
+rotateZUtilities[`.rotate-z-${value}`] = {
+'--tw-rotate-z': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateZUtilities[`.-rotate-z-${value}`] = {
+'--tw-rotate-z': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Perspective utilities
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+// Transform style utilities
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({
+...rotateXUtilities,
+...rotateYUtilities,
+...rotateZUtilities,
+...perspectiveUtilities,
+...transformStyleUtilities,
+});
+}
+]
+};
+</script>
+<style>
+@keyframes navLinkReveal{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">
+.font-roboto { font-family: 'Roboto', sans-serif !important; }
+</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">
+.font-montserrat { font-family: 'Montserrat', sans-serif !important; }
+</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">
+.font-poppins { font-family: 'Poppins', sans-serif !important; }
+</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">
+.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }
+</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">
+.font-merriweather { font-family: 'Merriweather', serif !important; }
+</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">
+.font-manrope { font-family: 'Manrope', sans-serif !important; }
+</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">
+.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }
+</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">
+.font-work-sans { font-family: 'Work Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">
+.font-pt-serif { font-family: 'PT Serif', serif !important; }
+</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">
+.font-geist-mono { font-family: 'Geist Mono', monospace !important; }
+</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">
+.font-space-mono { font-family: 'Space Mono', monospace !important; }
+</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">
+.font-quicksand { font-family: 'Quicksand', sans-serif !important; }
+</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">
+.font-nunito { font-family: 'Nunito', sans-serif !important; }
+</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">
+.font-newsreader { font-family: 'Newsreader', serif !important; }
+</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">
+.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }
+</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">
+.font-oswald { font-family: 'Oswald', sans-serif !important; }
+</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">
+.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-cormorant">
+.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }
+</style>  <style>
+/* 3D Transform utilities */
+.perspective-none { perspective: none !important; }
+.perspective-dramatic { perspective: 100px !important; }
+.perspective-near { perspective: 300px !important; }
+.perspective-normal { perspective: 500px !important; }
+.perspective-midrange { perspective: 800px !important; }
+.perspective-distant { perspective: 1200px !important; }
+.transform-style-preserve-3d { transform-style: preserve-3d !important; }
+.transform-style-flat { transform-style: flat !important; }
+</style></head>
+  <body class="bg-slate-950 text-slate-50 overflow-x-hidden antialiased selection:bg-brand-500 selection:text-white">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full flex justify-between items-center py-5 px-6 lg:px-12 z-50 transition-all duration-300 border-b backdrop-blur-2xl bg-slate-950/70 border-white/10">
+      <a href="/home" class="flex gap-3 group cursor-pointer gap-x-3 gap-y-3 items-center">
+        <!-- Logo Icon -->
+        <div class="w-8 h-8 bg-brand-600 rounded-md flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-2" class="lucide lucide-bar-chart-2 w-5 h-5 text-white"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg>
+        </div>
+        <span class="text-lg font-medium text-white tracking-tight">
+          Orizon
+        </span>
+      </a>
+
+      <div class="hidden lg:flex gap-8 text-sm text-slate-400 font-medium">
+        <a href="/how-it-works" class="hover:text-white transition-colors">
+  How It Works
+</a>
+        <a href="/portfolios" class="hover:text-white transition-colors">
+  Portfolios
+</a>
+        <a href="/strategy" class="hover:text-white transition-colors">
+  Strategy
+</a>
+        <a href="/disclosures" class="hover:text-white transition-colors">
+  Disclosure
+</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="#start" class="flex items-center gap-2 text-sm font-medium bg-white/5 hover:bg-white/10 px-5 py-2.5 rounded-full border border-white/10 transition-all text-white">
+          Start Investing
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors focus:outline-none" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19h6"></path>
+            <path d="M9 12h6"></path>
+            <path d="M15 5h6"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="absolute top-full right-6 mt-4 w-64 bg-slate-950/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl transform origin-top-right transition-all duration-300 scale-95 opacity-0 invisible flex flex-col gap-4 z-50">
+        <a href="#how-it-works" class="block text-sm font-medium text-slate-400 hover:text-white transition-colors">
+          How It Works
+        </a>
+        <a href="#portfolios" class="block text-sm font-medium text-slate-400 hover:text-white transition-colors">
+          Portfolios
+        </a>
+        <a href="#philosophy" class="block text-sm font-medium text-slate-400 hover:text-white transition-colors">
+          Philosophy
+        </a>
+        <a href="#education" class="block text-sm font-medium text-slate-400 hover:text-white transition-colors">
+          Education
+        </a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-40 pb-32 px-6 lg:px-12 max-w-7xl mx-auto overflow-hidden">
+      <!-- Headline -->
+      <div class="relative z-10 mb-16 reveal active max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-medium uppercase tracking-wider mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          Data-Driven Guidance
+        </div>
+        <h1 class="text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight text-white">
+          Smart investing for the
+          <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-400">
+            long term.
+          </span>
+        </h1>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-16 items-start">
+        <!-- Left Column: CTA & Value Prop -->
+        <div class="lg:col-span-5 flex flex-col gap-10 reveal delay-200 active">
+          <p class="text-lg text-slate-400 font-normal leading-relaxed">
+            We guide you through the noise of the market. Explore expert-modeled
+            stock and ETF portfolios tailored to your risk tolerance, then
+            invest securely with our trusted partners.
+          </p>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 gap-x-4 gap-y-4 items-start">
+            <button onclick="document.getElementById('portfolios').scrollIntoView({behavior: 'smooth'})" class="relative group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-slate-950 sm:w-auto w-full transition-all duration-300 shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)] hover:shadow-[0_0_50px_-10px_rgba(59,130,246,0.6)] hover:-translate-y-1">
+              <!-- Animated Rotating Border Gradient -->
+              <span class="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#020617_0%,#3b82f6_50%,#020617_100%)] opacity-70 group-hover:opacity-100 transition-opacity duration-300"></span>
+
+              <!-- Inner Button Content -->
+              <span class="relative flex h-full w-full items-center justify-center rounded-full bg-slate-950 px-8 py-4 text-base font-medium text-white backdrop-blur-3xl transition-all duration-300 group-hover:bg-slate-900/90">
+                <!-- Top Reflection Line -->
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-blue-400/50 to-transparent shadow-[0_0_10px_rgba(96,165,250,0.5)]"></span>
+
+                <!-- Text & Icon -->
+                <span class="flex items-center gap-2 tracking-wide">
+                  Start Investing
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 transition-transform duration-300 grouph14">
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </span>
+            </button>
+            <div class="flex items-center gap-4 px-4">
+              <div class="flex -space-x-3">
+                <div class="w-10 h-10 rounded-full ring-4 ring-slate-950 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-[10px] font-semibold text-white tracking-wider shadow-lg">
+                  JP
+                </div>
+                <div class="w-10 h-10 rounded-full ring-4 ring-slate-950 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-[10px] font-semibold text-white tracking-wider shadow-lg">
+                  MS
+                </div>
+                <div class="w-10 h-10 rounded-full ring-4 ring-slate-950 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-[10px] font-semibold text-white tracking-wider shadow-lg">
+                  GS
+                </div>
+              </div>
+              <span class="text-sm text-slate-400 font-medium">
+                Partnered with top tier platforms
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-white/5">
+            <div class="grid grid-cols-3 gap-6">
+              <div class="">
+                <p class="text-3xl font-medium text-white tracking-tight">0%</p>
+                <p class="text-xs text-slate-500 uppercase tracking-wide mt-1">
+                  Advisory Fees
+                </p>
+              </div>
+              <div>
+                <p class="text-3xl font-medium text-white tracking-tight">4</p>
+                <p class="text-xs text-slate-500 uppercase tracking-wide mt-1">
+                  Model Portfolios
+                </p>
+              </div>
+              <div>
+                <p class="text-3xl font-medium text-white tracking-tight">
+                  24/7
+                </p>
+                <p class="text-xs text-slate-500 uppercase tracking-wide mt-1">
+                  Digital Guidance
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Abstract Portfolio Visualization -->
+        <div class="lg:col-span-7 relative h-[500px] flex justify-center items-center perspective-1000 reveal delay-300 w-full active" id="hero-stack-container">
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-900/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative w-80 h-96" id="card-stack">
+            <!-- Card 3 (Bottom) -->
+            <div class="stack-card absolute inset-0 w-full h-full bg-slate-800 rounded-2xl border border-white/10 p-6 flex flex-col z-10" data-index="2" style="z-index: 10; transform: translate(40px, 100px) rotate(8deg) scale(0.9); opacity: 0.8; pointer-events: none;">
+              <div class="flex justify-between items-center mb-6">
+                <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">
+                  Top Holdings
+                </span>
+                <div class="p-2 bg-white/5 rounded-lg">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg border border-white/5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-blue-500/20 flex items-center justify-center text-blue-400 text-xs font-semibold">
+                      AP
+                    </div>
+                    <div>
+                      <div class="text-sm font-medium text-white">
+                        Apple Inc.
+                      </div>
+                      <div class="text-[10px] text-slate-400">Technology</div>
+                    </div>
+                  </div>
+                  <span class="text-sm font-medium text-emerald-400">5.2%</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg border border-white/5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-purple-500/20 flex items-center justify-center text-purple-400 text-xs font-semibold">
+                      MS
+                    </div>
+                    <div>
+                      <div class="text-sm font-medium text-white">
+                        Microsoft
+                      </div>
+                      <div class="text-[10px] text-slate-400">Software</div>
+                    </div>
+                  </div>
+                  <span class="text-sm font-medium text-emerald-400">4.8%</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg border border-white/5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-amber-500/20 flex items-center justify-center text-amber-400 text-xs font-semibold">
+                      AM
+                    </div>
+                    <div>
+                      <div class="text-sm font-medium text-white">Amazon</div>
+                      <div class="text-[10px] text-slate-400">Consumer</div>
+                    </div>
+                  </div>
+                  <span class="text-sm font-medium text-emerald-400">3.1%</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2 (Middle - Updated Chart) -->
+            <div class="stack-card absolute inset-0 w-full h-full bg-slate-900 rounded-2xl border border-white/10 p-6 flex flex-col z-20" data-index="1" style="z-index: 20; transform: translate(20px, 50px) rotate(4deg) scale(0.95); opacity: 0.9; pointer-events: none;">
+              <div class="flex justify-between items-center mb-6">
+                <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">
+                  Asset Allocation
+                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pie-chart w-4 h-4 text-slate-500">
+                  <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path>
+                  <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                </svg>
+              </div>
+              <div class="relative w-32 h-32 mx-auto mb-6">
+                <!-- Hero Chart Updated: Flat Caps, Contiguous -->
+                <svg viewBox="0 0 100 100" class="w-full h-full rotate-[-90deg]">
+                  <!-- Background Track -->
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#1e293b" stroke-width="12"></circle>
+                  <!-- Segment 1: 60% of C(251) = 150 -->
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="12" stroke-dasharray="151 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 151; --offset: 0;"></circle>
+                  <!-- Segment 2: 40% of C(251) = 100 -->
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#1d4ed8" stroke-width="12" stroke-dasharray="100 1000" stroke-dashoffset="-151" stroke-linecap="butt" class="donut-segment" style="--dash: 100; --offset: -151;"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                  <span class="text-xl font-medium text-white">60%</span>
+                  <span class="text-[9px] text-slate-500 uppercase tracking-wide">
+                    Equities
+                  </span>
+                </div>
+              </div>
+              <div class="flex gap-2 text-xs justify-center">
+                <div class="flex items-center gap-1.5 text-slate-300">
+                  <div class="w-2 h-2 rounded-full bg-brand-500"></div>
+                  Stocks
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-300">
+                  <div class="w-2 h-2 rounded-full bg-brand-700"></div>
+                  Bonds
+                </div>
+              </div>
+            </div>
+            <!-- Card 1 (Top) -->
+            <div class="stack-card absolute inset-0 w-full h-full bg-slate-800 rounded-2xl border border-white/10 p-8 flex flex-col z-30 cursor-grab active:cursor-grabbing" data-index="0" style="z-index: 30; transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; pointer-events: auto;">
+              <div class="flex justify-between items-start mb-8">
+                <div>
+                  <span class="text-xs font-medium text-brand-400 uppercase tracking-wider block mb-1">
+                    Projected Growth
+                  </span>
+                  <span class="text-3xl font-medium text-white tracking-tight">
+                    $42,509
+                  </span>
+                </div>
+                <div class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs font-medium flex items-center gap-1">
+                  +8.4%
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3">
+                    <path d="M16 7h6v6"></path>
+                    <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex-1 flex items-end justify-between gap-2 mb-6 pointer-events-none">
+                <div class="w-full bg-slate-700/50 rounded-t-sm h-[20%] relative group">
+                  <div class="absolute bottom-0 w-full bg-brand-600/40 h-full"></div>
+                </div>
+                <div class="w-full bg-slate-700/50 rounded-t-sm h-[35%] relative group">
+                  <div class="absolute bottom-0 w-full bg-brand-600/50 h-full"></div>
+                </div>
+                <div class="w-full bg-slate-700/50 rounded-t-sm h-[45%] relative group">
+                  <div class="absolute bottom-0 w-full bg-brand-600/60 h-full"></div>
+                </div>
+                <div class="w-full bg-slate-700/50 rounded-t-sm h-[60%] relative group">
+                  <div class="absolute bottom-0 w-full bg-brand-600/70 h-full"></div>
+                </div>
+                <div class="w-full bg-slate-700/50 rounded-t-sm h-[85%] relative group">
+                  <div class="absolute bottom-0 w-full bg-brand-500 h-full"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-slate-900/50 rounded-lg border border-white/5 pointer-events-none">
+                <div class="w-8 h-8 rounded-full bg-brand-500/20 flex items-center justify-center text-brand-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-medium text-white">
+                    Aggressive Portfolio
+                  </p>
+                  <p class="text-[10px] text-slate-500">
+                    High Risk / High Reward
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Portfolios Section (Updated Charts with Flat Caps) -->
+    <section id="portfolios" class="bg-slate-50 text-slate-900 py-24 px-6 lg:px-12 rounded-t-[3rem] relative z-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 mb-16 reveal">
+          <div>
+            <p class="text-xs font-semibold tracking-wider uppercase text-brand-600 mb-4 flex items-center gap-2">
+              <span class="w-8 h-[1px] bg-gradient-to-r from-brand-600 to-transparent"></span>
+              Model Portfolios
+            </p>
+            <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.05]">
+              Strategies built for
+              <br>
+              every risk level.
+            </h2>
+          </div>
+          <div class="flex items-end">
+            <p class="text-lg text-slate-600 font-normal leading-relaxed max-w-lg">
+              We don't chase trends. Our portfolios use broad-market ETFs to
+              balance risk and reward based on your specific financial horizon.
+            </p>
+          </div>
+        </div>
+
+        <!-- Portfolios Grid -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Conservative (Donut Chart) -->
+          <div class="border border-slate-200 rounded-2xl p-8 flex flex-col justify-between min-h-[420px] relative hover-card-rise reveal delay-100 group bg-gradient-to-b from-white to-slate-50 shadow-sm">
+            <div class="flex justify-between items-start mb-6">
+              <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600 group-hover:bg-brand-50 group-hover:text-brand-600 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" class="lucide lucide-shield w-6 h-6"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wide bg-slate-100 text-slate-600 px-2 py-1 rounded">
+                Low Risk
+              </span>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-2xl font-medium text-slate-900 mb-2 tracking-tight">
+                Conservative
+              </h3>
+              <p class="text-sm text-slate-500 leading-relaxed">
+                Prioritizes capital preservation. Best for short time horizons.
+              </p>
+            </div>
+
+            <!-- Conservative Donut: Flat Caps -->
+            <div class="relative w-48 h-48 mx-auto my-4">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <g transform="rotate(-90 50 50)">
+                  <!-- Background ring -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#f1f5f9" stroke-width="18"></circle>
+
+                  <!-- Bonds 70%: ~158.3. Offset 0 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#2563eb" stroke-width="18" stroke-dasharray="158.3 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 158.3; --offset: 0;"></circle>
+
+                  <!-- Stocks 20%: ~45.2. Offset -158.3 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#93c5fd" stroke-width="18" stroke-dasharray="45.2 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 45.2; --offset: -158.3;"></circle>
+
+                  <!-- Cash 10%: ~22.6. Offset -203.5 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-dasharray="22.6 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 22.6; --offset: -203.5;"></circle>
+                </g>
+
+                <!-- Labels -->
+                <text x="79" y="71" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-white chart-label">
+                  70%
+                </text>
+                <text x="16" y="39" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-slate-900 chart-label">
+                  20%
+                </text>
+                <text x="39" y="16" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-slate-600 chart-label">
+                  10%
+                </text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs mt-4">
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-brand-600"></span>
+                <span class="text-slate-900 font-medium">Bonds</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-blue-300"></span>
+                <span class="text-slate-600">Stocks</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-slate-200"></span>
+                <span class="text-slate-600">Cash</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Balanced (Donut Chart) -->
+          <div class="bg-slate-900 rounded-2xl p-8 flex flex-col justify-between min-h-[420px] text-white relative hover-card-rise reveal delay-200 shadow-xl overflow-hidden group">
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-900/40 rounded-full blur-3xl group-hover:bg-brand-800/40 transition-colors"></div>
+
+            <div class="flex justify-between items-start mb-6 relative z-10">
+              <div class="w-12 h-12 bg-brand-600 rounded-lg flex items-center justify-center text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" class="lucide lucide-scale w-6 h-6"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wide bg-brand-900/50 text-brand-300 border border-brand-500/20 px-2 py-1 rounded">
+                Moderate Risk
+              </span>
+            </div>
+
+            <div class="mb-6 relative z-10">
+              <h3 class="text-2xl font-medium text-white mb-2 tracking-tight">
+                Balanced
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                A blend of growth and stability. Suitable for medium-term
+                outlooks.
+              </p>
+            </div>
+
+            <!-- Balanced Donut: Flat Caps -->
+            <div class="relative w-48 h-48 mx-auto my-4 z-10">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <g transform="rotate(-90 50 50)">
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#1e293b" stroke-width="18"></circle>
+
+                  <!-- US Stocks 45%: ~101.8. Offset 0 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="101.8 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 101.8; --offset: 0;"></circle>
+
+                  <!-- Bonds 30%: ~67.9. Offset -101.8 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#64748b" stroke-width="18" stroke-dasharray="67.9 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 67.9; --offset: -101.8;"></circle>
+
+                  <!-- Intl 15%: ~33.9. Offset -169.7 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#93c5fd" stroke-width="18" stroke-dasharray="33.9 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 33.9; --offset: -169.7;"></circle>
+
+                  <!-- RE 10%: ~22.6. Offset -203.6 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="22.6 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 22.6; --offset: -203.6;"></circle>
+                </g>
+
+                <!-- Labels -->
+                <text x="85.5" y="44.3" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-white chart-label">
+                  45%
+                </text>
+                <text x="28.8" y="79.1" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-white chart-label">
+                  30%
+                </text>
+                <text x="18" y="34" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-slate-900 chart-label">
+                  15%
+                </text>
+                <text x="39" y="16" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-white chart-label">
+                  10%
+                </text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs mt-4 relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-brand-500"></span>
+                <span class="text-slate-200 font-medium">US Stock</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-slate-500"></span>
+                <span class="text-slate-400">Bonds</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-blue-300"></span>
+                <span class="text-slate-400">Intl Stock</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-emerald-500"></span>
+                <span class="text-slate-400">Real Est</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aggressive (Donut Chart) -->
+          <div class="border border-slate-200 rounded-2xl p-8 flex flex-col justify-between min-h-[420px] relative hover-card-rise reveal delay-300 group bg-gradient-to-b from-white to-slate-50 shadow-sm">
+            <div class="flex justify-between items-start mb-6">
+              <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600 group-hover:bg-emerald-50 group-hover:text-emerald-600 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up w-6 h-6"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wide bg-slate-100 text-slate-600 px-2 py-1 rounded">
+                High Risk
+              </span>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-2xl font-medium text-slate-900 mb-2 tracking-tight">
+                Aggressive Growth
+              </h3>
+              <p class="text-sm text-slate-500 leading-relaxed">
+                Maximizes long-term growth potential. Designed for those with
+                10+ years to invest.
+              </p>
+            </div>
+
+            <!-- Aggressive Donut: Flat Caps -->
+            <div class="relative w-48 h-48 mx-auto my-4">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <g transform="rotate(-90 50 50)">
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#f1f5f9" stroke-width="18"></circle>
+
+                  <!-- Growth 55%: ~124.4. Offset 0 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="124.4 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 124.4; --offset: 0;"></circle>
+
+                  <!-- Intl 25%: ~56.5. Offset -124.4 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#6ee7b7" stroke-width="18" stroke-dasharray="56.5 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 56.5; --offset: -124.4;"></circle>
+
+                  <!-- Emerging 15%: ~33.9. Offset -180.9 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#a7f3d0" stroke-width="18" stroke-dasharray="33.9 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 33.9; --offset: -180.9;"></circle>
+
+                  <!-- Small Cap 5%: ~11.3. Offset -214.8 -->
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#cbd5e1" stroke-width="18" stroke-dasharray="11.3 1000" stroke-linecap="butt" class="donut-segment" style="--dash: 11.3; --offset: -214.8;"></circle>
+                </g>
+
+                <!-- Labels -->
+                <text x="85.5" y="55.6" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-white chart-label">
+                  55%
+                </text>
+                <text x="17.9" y="66.3" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-emerald-950 chart-label">
+                  25%
+                </text>
+                <text x="24.5" y="24.5" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[5px] fill-emerald-900 chart-label">
+                  15%
+                </text>
+                <text x="44.3" y="14.4" text-anchor="middle" dominant-baseline="central" class="font-semibold text-[4px] fill-slate-700 chart-label">
+                  5%
+                </text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs mt-4">
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-emerald-500"></span>
+                <span class="text-slate-900 font-medium">Growth</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-emerald-300"></span>
+                <span class="text-slate-600">Intl</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-emerald-200"></span>
+                <span class="text-slate-600">Emerging</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="legend-dot bg-slate-300"></span>
+                <span class="text-slate-600">Small Cap</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="bg-white text-slate-900 pb-24 px-6 lg:px-12 border-b border-slate-100">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 mb-20 reveal">
+          <div>
+            <p class="text-xs font-semibold tracking-wider uppercase text-slate-500 mb-4">
+              Guidance Process
+            </p>
+            <h2 class="text-4xl font-medium tracking-tight leading-[1.05] max-w-md">
+              From learning to
+              <br>
+              investing in minutes.
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-0 border-t border-slate-200">
+          <!-- Steps List -->
+          <div class="lg:col-span-5 reveal delay-100">
+            <!-- Step 1 -->
+            <div class="group flex items-center justify-between py-10 border-b border-slate-200 pr-8 cursor-pointer hover:bg-slate-50 transition-colors px-4 duration-300">
+              <div class="flex items-center gap-6">
+                <span class="text-sm font-mono font-medium text-slate-400 group-hover:text-brand-600 transition-colors">
+                  01
+                </span>
+                <div>
+                  <h3 class="text-xl font-medium group-hover:translate-x-1 transition-transform">
+                    Learn the Basics
+                  </h3>
+                  <p class="text-sm text-slate-500 mt-2 max-w-xs">
+                    Understand the difference between stocks, bonds, and funds.
+                  </p>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" class="lucide lucide-book-open w-5 h-5 text-slate-400 group-hover:text-brand-600"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="group flex items-center justify-between py-10 border-b border-slate-200 pr-8 cursor-pointer hover:bg-slate-50 transition-colors px-4 duration-300">
+              <div class="flex items-center gap-6">
+                <span class="text-sm font-mono font-medium text-slate-400 group-hover:text-brand-600 transition-colors">
+                  02
+                </span>
+                <div>
+                  <h3 class="text-xl font-medium group-hover:translate-x-1 transition-transform">
+                    Choose a Portfolio
+                  </h3>
+                  <p class="text-sm text-slate-500 mt-2 max-w-xs">
+                    Select a mix that matches your timeline and risk comfort.
+                  </p>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-grid" class="lucide lucide-layout-grid w-5 h-5 text-slate-400 group-hover:text-brand-600"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+            </div>
+
+            <!-- Step 3 (Active Visual) -->
+            <div class="flex items-center justify-between py-10 border-b border-slate-900 pr-8 cursor-pointer bg-slate-900 text-white -mx-4 px-8 relative shadow-xl rounded-r-lg z-10 transform scale-[1.02] transition-transform">
+              <div class="flex items-center gap-6">
+                <span class="text-sm font-mono font-medium text-slate-500">
+                  03
+                </span>
+                <div>
+                  <h3 class="text-xl font-medium">Start Investing</h3>
+                  <p class="text-sm text-slate-400 mt-2">
+                    We redirect you to a secure brokerage to fund your account.
+                  </p>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-brand-600 flex items-center justify-center animate-pulse">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-5 h-5 text-white"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual: Platform Interface Mockup -->
+          <div class="lg:col-span-7 bg-slate-50 lg:rounded-r-3xl p-12 flex items-center justify-center reveal delay-300 overflow-hidden">
+            <div class="bg-white rounded-xl shadow-xl w-full max-w-md border border-slate-200 hover:shadow-2xl transition-shadow duration-500">
+              <!-- Browser Header -->
+              <div class="flex items-center gap-2 p-4 border-b border-slate-100 bg-slate-50/50 rounded-t-xl">
+                <div class="flex gap-1.5">
+                  <div class="w-2.5 h-2.5 rounded-full bg-slate-300"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-slate-300"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-slate-300"></div>
+                </div>
+                <div class="ml-4 h-4 w-32 bg-slate-200 rounded-full"></div>
+              </div>
+
+              <!-- Content -->
+              <div class="p-8">
+                <div class="text-center mb-8">
+                  <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-8 h-8"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </div>
+                  <h4 class="text-lg font-semibold text-slate-900">
+                    You are ready to go!
+                  </h4>
+                  <p class="text-sm text-slate-500 mt-2">
+                    Transferring your portfolio selection to Partner Broker...
+                  </p>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between p-4 border border-slate-100 rounded-lg hover:border-brand-500 hover:bg-brand-50/30 transition-all cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center text-white font-serif text-xs">
+                        V
+                      </div>
+                      <div>
+                        <p class="text-sm font-medium text-slate-900">
+                          Vanguard
+                        </p>
+                        <p class="text-xs text-slate-500">
+                          Low fees, high trust
+                        </p>
+                      </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" class="lucide lucide-external-link w-4 h-4 text-slate-300 group-hover:text-brand-600"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                  </div>
+                  <div class="flex items-center justify-between p-4 border border-slate-100 rounded-lg hover:border-brand-500 hover:bg-brand-50/30 transition-all cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center text-white font-sans text-xs">
+                        S
+                      </div>
+                      <div>
+                        <p class="text-sm font-medium text-slate-900">Schwab</p>
+                        <p class="text-xs text-slate-500">
+                          Great research tools
+                        </p>
+                      </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" class="lucide lucide-external-link w-4 h-4 text-slate-300 group-hover:text-brand-600"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                  </div>
+                </div>
+
+                <button class="w-full mt-6 bg-slate-900 text-white py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors">
+                  Continue to Broker
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us / Philosophy -->
+    <section id="philosophy" class="bg-slate-50 text-slate-900 pb-32 px-6 lg:px-12">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+        <!-- Left: Chart Visuals -->
+        <div class="lg:w-1/2 relative h-[500px] w-full flex items-center justify-center perspective-1000 reveal">
+          <!-- Back Card -->
+          <div class="absolute w-[300px] h-[400px] bg-slate-200 rounded-2xl transform rotate-[-8deg] translate-x-8 translate-y-4 animate-float-delayed"></div>
+          <!-- Front Card -->
+          <div class="absolute w-[300px] h-[400px] border border-slate-100 rounded-2xl shadow-2xl flex flex-col p-8 z-10 animate-float hover:z-20 transition-transform duration-500 hover:rotate-0 bg-gradient-to-b from-white to-slate-50">
+            <div class="mb-6">
+              <span class="text-xs font-semibold text-brand-600 uppercase tracking-wide">
+                Historical Context
+              </span>
+              <h3 class="text-xl font-medium mt-2">Market Resilience</h3>
+            </div>
+
+            <!-- Simluated Graph -->
+            <div class="flex-1 flex items-end gap-1 mb-4">
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[20%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[30%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-rose-400 to-rose-300 h-[15%] rounded-t-md relative group shadow-[0_0_15px_rgba(251,113,133,0.4)] z-10">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-medium bg-slate-900 text-white px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-all transform group-hover:-translate-y-1 whitespace-nowrap">
+                  Downturn
+                </div>
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1px] h-full bg-rose-500/20"></div>
+              </div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[35%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[45%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[50%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[40%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[60%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-slate-300 to-slate-200 h-[75%] rounded-t-md"></div>
+              <div class="w-1/12 bg-gradient-to-t from-brand-600 to-brand-400 h-[85%] rounded-t-md shadow-[0_0_15px_rgba(59,130,246,0.3)]"></div>
+              <div class="w-1/12 bg-gradient-to-t from-brand-600 to-brand-400 h-[95%] rounded-t-md shadow-[0_0_15px_rgba(59,130,246,0.3)]"></div>
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Historically, the market has trended upwards over long periods,
+              despite short-term volatility.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="lg:w-1/2 reveal delay-200">
+          <p class="text-xs font-semibold tracking-wider uppercase text-slate-500 mb-4">
+            Our Philosophy
+          </p>
+          <h2 class="text-4xl font-medium tracking-tight leading-[1.05] mb-8">
+            Evidence-based investing. No hype.
+          </h2>
+
+          <div class="space-y-8 mb-10">
+            <div class="flex gap-5 items-start">
+              <div class="w-10 h-10 rounded-full bg-white border border-slate-200 text-brand-600 flex items-center justify-center shrink-0 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart" class="lucide lucide-bar-chart w-5 h-5"><path d="M5 21v-6"></path><path d="M12 21V9"></path><path d="M19 21V3"></path></svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-medium text-slate-900 mb-2">
+                  Diversification is key
+                </h4>
+                <p class="text-slate-600 leading-relaxed">
+                  We focus on broad diversification to reduce the risk of any
+                  single company failure affecting your wealth.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-5 items-start">
+              <div class="w-10 h-10 rounded-full bg-white border border-slate-200 text-brand-600 flex items-center justify-center shrink-0 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-5 h-5"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              </div>
+              <div class="">
+                <h4 class="text-lg font-medium text-slate-900 mb-2">
+                  Time in the market
+                </h4>
+                <p class="text-slate-600 leading-relaxed">
+                  Trying to time the market rarely works. Consistent, long-term
+                  investing is the proven path to compounding.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-5 items-start">
+              <div class="w-10 h-10 rounded-full bg-white border border-slate-200 text-brand-600 flex items-center justify-center shrink-0 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="dollar-sign" class="lucide lucide-dollar-sign w-5 h-5"><line x1="12" x2="12" y1="2" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-medium text-slate-900 mb-2">
+                  Low fees matter
+                </h4>
+                <p class="text-slate-600 leading-relaxed">
+                  We recommend low-cost ETFs. High fees erode your returns
+                  significantly over decades.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#education" class="text-brand-600 font-medium inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Read our full methodology
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Partners Section -->
+    <section class="bg-slate-900 text-white py-24 px-6 lg:px-12 rounded-t-[3rem] relative z-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row justify-between items-start mb-20 gap-10 reveal">
+          <div>
+            <p class="text-xs font-semibold tracking-wider uppercase text-slate-400 mb-4">
+              Execution
+            </p>
+            <h2 class="text-4xl font-medium tracking-tight leading-[1.05] max-w-lg">
+              Execute trades with
+              <br>
+              trusted brokers.
+            </h2>
+          </div>
+          <p class="text-lg text-slate-400 max-w-md font-normal">
+            We provide the intelligence; they provide the infrastructure. Your
+            assets are held by regulated SIPC-insured institutions.
+          </p>
+        </div>
+
+        <div class="relative w-full flex flex-col gap-12 lg:block lg:h-[950px] mt-16 perspective-[2500px]">
+          <!-- Security Info (Floating Top Left) -->
+          <div class="reveal opacity-0 scale-90 lg:absolute lg:top-8 lg:left-[2%] lg:w-[280px] lg:h-[300px] z-10 transition-all duration-700 ease-out hover:z-50 hover:scale-105 group">
+            <div class="w-full h-full bg-slate-950 rounded-[2rem] border border-white/10 p-8 relative overflow-hidden shadow-2xl lg:-rotate-6 group-hover:rotate-0 transition-transform duration-700">
+              <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-colors"></div>
+              <div class="w-10 h-10 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center mb-6 text-emerald-400 relative z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-medium text-white mb-2 relative z-10">
+                SIPC Protected
+              </h3>
+              <p class="text-slate-500 text-xs leading-relaxed relative z-10">
+                Your assets are held by regulated partners with up to $500k in
+                protection. We never touch your funds.
+              </p>
+            </div>
+          </div>
+
+          <!-- Vanguard (Floating Top Right - Large) -->
+          <div class="reveal from-right delay-100 lg:absolute lg:-top-4 lg:right-[8%] lg:w-[420px] lg:h-[480px] z-20 transition-all duration-700 ease-out hover:z-50 hover:scale-105 group">
+            <div class="w-full h-full bg-slate-950 rounded-[2.5rem] border border-white/10 p-10 relative overflow-hidden shadow-2xl lg:rotate-3 group-hover:rotate-0 transition-transform duration-700">
+              <!-- Graphic Logo Background -->
+              <div class="absolute -top-6 -right-6 text-[180px] font-serif font-bold text-rose-950/20 leading-none select-none pointer-events-none group-hover:text-rose-900/30 transition-colors">
+                V
+              </div>
+
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <div>
+                  <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-rose-950/30 rounded-lg flex items-center justify-center text-rose-500 font-serif text-xl border border-rose-500/10 font-semibold">
+                      V
+                    </div>
+                    <span class="text-2xl font-serif font-semibold text-white tracking-tight">
+                      Vanguard
+                    </span>
+                  </div>
+                  <div class="inline-block px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-[10px] uppercase tracking-widest mb-6 font-semibold">
+                    Low Cost Leader
+                  </div>
+                  <p class="text-xl text-slate-300 font-medium leading-relaxed max-w-[280px]">
+                    The pioneer of index investing. Built for the long haul with
+                    industry-low expense ratios.
+                  </p>
+                </div>
+              </div>
+              <!-- Animated Lines -->
+              <svg class="absolute bottom-0 left-0 w-full h-64 text-rose-500/5 group-hover:text-rose-500/10 transition-colors duration-500 vanguard-lines pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="0" y1="100" x2="100" y2="0"></line>
+                <line x1="20" y1="100" x2="120" y2="0"></line>
+                <line x1="40" y1="100" x2="140" y2="0"></line>
+                <line x1="60" y1="100" x2="160" y2="0"></line>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Fidelity (Floating Mid-Left - Wide) -->
+          <div class="reveal from-left delay-200 lg:absolute lg:top-[340px] lg:left-[12%] lg:w-[480px] lg:h-[380px] z-30 transition-all duration-700 ease-out hover:z-50 hover:scale-105 group">
+            <div class="w-full h-full bg-slate-950 rounded-[2.5rem] border border-white/10 p-10 relative overflow-hidden shadow-2xl lg:-rotate-2 group-hover:rotate-0 transition-transform duration-700">
+              <!-- Graphic Icon Background -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="absolute -bottom-12 -left-12 w-64 h-64 text-emerald-900/10 group-hover:text-emerald-900/20 transition-colors pointer-events-none">
+                <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 12l-2.5-2.25L12 11zm0 2.5l-5-2.5-5 2.5 10 5 10-5-5-2.5-5 2.5z"></path>
+              </svg>
+
+              <div class="flex justify-between items-start mb-8 relative z-10">
+                <div class="flex items-center gap-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-emerald-500">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 12l-2.5-2.25L12 11zm0 2.5l-5-2.5-5 2.5 10 5 10-5-5-2.5-5 2.5z"></path>
+                  </svg>
+                  <span class="text-2xl text-white tracking-tight font-semibold">
+                    Fidelity
+                  </span>
+                </div>
+                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+              </div>
+              <p class="text-lg text-slate-300 font-medium leading-relaxed relative z-10 max-w-sm">
+                Renowned for zero-expense funds, top-tier research, and
+                world-class trade execution.
+              </p>
+              <!-- Animated Dots -->
+              <svg class="absolute bottom-8 right-8 w-32 h-32 text-emerald-500/10 group-hover:text-emerald-500/20 transition-colors duration-500 fidelity-dots" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="10" cy="90" r="3"></circle>
+                <circle cx="30" cy="90" r="3"></circle>
+                <circle cx="50" cy="90" r="3"></circle>
+                <circle cx="70" cy="90" r="3"></circle>
+                <circle cx="90" cy="90" r="3"></circle>
+                <circle cx="30" cy="70" r="3"></circle>
+                <circle cx="50" cy="70" r="3"></circle>
+                <circle cx="70" cy="70" r="3"></circle>
+                <circle cx="50" cy="50" r="3"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Schwab (Floating Bottom Right - Canvas) -->
+          <div class="reveal delay-300 lg:absolute lg:top-[420px] lg:right-0 lg:w-[520px] lg:h-[460px] z-40 transition-all duration-700 ease-out hover:z-50 hover:scale-105 group">
+            <div class="w-full h-full bg-slate-950 rounded-[3rem] border border-white/10 p-12 relative overflow-hidden shadow-2xl lg:rotate-2 group-hover:rotate-0 transition-transform duration-700">
+              <!-- Graphic Text Background -->
+              <div class="absolute -top-10 -left-10 text-[120px] font-bold text-blue-950/20 whitespace-nowrap select-none pointer-events-none group-hover:text-blue-900/30 transition-colors">
+                SCHWAB
+              </div>
+
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <div class="flex items-center gap-4">
+                  <span class="text-3xl font-medium text-white tracking-tighter">
+                    charles
+                    <span class="font-semibold">SCHWAB</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-6">
+                  <div class="inline-block w-fit px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] uppercase tracking-widest font-semibold">
+                    Top Platform
+                  </div>
+                  <p class="text-xl text-slate-300 font-medium leading-relaxed">
+                    Robust banking integration meets superior trading
+                    technology. The complete financial hub.
+                  </p>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-light text-white/20 group-hover:text-white/40 transition-colors">
+                      #1
+                    </span>
+                    <span class="text-xs text-slate-600 uppercase tracking-widest">
+                      Satisfaction
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <!-- Animated Waves -->
+              <svg class="absolute -bottom-10 -right-10 w-full h-full text-blue-500/5 group-hover:text-blue-500/10 transition-colors duration-1000 schwab-waves pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M-20 90 Q 30 60 80 90 T 180 90"></path>
+                <path d="M-20 70 Q 30 40 80 70 T 180 70"></path>
+                <path d="M-20 50 Q 30 20 80 50 T 180 50"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer / Footer Section -->
+    <section class="bg-slate-900 text-white pb-24 px-6 lg:px-12 relative z-20">
+      <div class="max-w-7xl mx-auto border-t border-white/5 pt-24">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal gap-6">
+          <div>
+            <p class="text-xs font-semibold tracking-wider uppercase text-slate-400 mb-4">
+              Testimonials
+            </p>
+            <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.05]">
+              Trusted by investors
+              <br>
+              building their future.
+            </h2>
+          </div>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto mt-20 flex flex-col gap-16 lg:gap-0 lg:block pb-12">
+          <!-- Testimonial 1: Top Right/Center Large -->
+          <div class="relative lg:w-8/12 lg:ml-auto reveal z-10">
+            <div class="bg-slate-800 p-10 md:p-14 rounded-[2.5rem] border border-white/5 shadow-2xl relative group hover:bg-slate-800/80 transition-colors duration-500">
+              <!-- Profile Image: Top Left Outside -->
+              <div class="absolute -top-10 -left-6 md:-left-10 w-24 h-24 rounded-full border-[8px] border-slate-950 overflow-hidden shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&amp;h=200&amp;fit=crop&amp;crop=faces" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" alt="James D.">
+              </div>
+
+              <svg class="w-12 h-12 text-brand-500/40 mb-8" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.017 21L14.017 18C14.017 16.8954 13.1216 16 12.017 16H9C9.55228 16 10 15.5523 10 15V9C10 8.44772 9.55228 8 9 8H5C4.44772 8 4 8.44772 4 9V15C4 16.6569 5.34315 18 7 18H9.983L9.983 21H14.017ZM19.017 21L19.017 18C19.017 16.8954 18.1216 16 17.017 16H14C14.5523 16 15 15.5523 15 15V9C15 8.44772 14.5523 8 14 8H10C9.44772 8 9 8.44772 9 9V15C9 16.6569 10.3431 18 12 18H14.983L14.983 21H19.017Z"></path>
+              </svg>
+
+              <h3 class="text-2xl md:text-3xl font-normal text-white leading-tight tracking-tight mb-8">
+                "VestGuide's Balanced portfolio was exactly what I needed—
+                <span class="text-brand-400">simple, transparent</span>
+                , and aligned with my goals."
+              </h3>
+
+              <div class="flex items-center gap-4">
+                <div class="h-[1px] w-12 bg-white/10"></div>
+                <div>
+                  <p class="font-medium text-white tracking-wide">James D.</p>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider mt-0.5">
+                    Balanced Portfolio
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2: Left Offset Overlap -->
+          <div class="relative lg:w-5/12 lg:mr-auto lg:-mt-24 reveal delay-100 z-20">
+            <div class="bg-slate-800 p-8 md:p-10 rounded-[2rem] border border-white/5 shadow-2xl relative group hover:bg-slate-800/80 transition-colors duration-500">
+              <div class="absolute -top-8 -right-6 w-16 h-16 rounded-full border-[6px] border-slate-950 overflow-hidden shadow-xl">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&amp;h=200&amp;fit=crop&amp;crop=faces" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" alt="Sarah K.">
+              </div>
+
+              <p class="text-lg text-slate-300 leading-relaxed mb-6 font-normal">
+                "The educational approach is a game changer. I'm not just
+                blindly following a robo-advisor; I actually understand why I'm
+                invested."
+              </p>
+
+              <div class="flex items-center gap-3">
+                <div class="h-[1px] w-8 bg-white/10"></div>
+                <div>
+                  <p class="font-medium text-white text-sm">Sarah K.</p>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider">
+                    Growth Portfolio
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3: Right Offset Overlap -->
+          <div class="relative lg:w-5/12 lg:ml-[50%] lg:-mt-20 reveal delay-200 z-30">
+            <div class="bg-slate-800 p-8 md:p-10 rounded-[2rem] border border-white/5 shadow-2xl relative group hover:bg-slate-800/80 transition-colors duration-500">
+              <div class="absolute -bottom-8 -left-6 w-16 h-16 rounded-full border-[6px] border-slate-950 overflow-hidden shadow-xl">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&amp;h=200&amp;fit=crop&amp;crop=faces" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" alt="Michael R.">
+              </div>
+
+              <p class="text-lg text-slate-300 leading-relaxed mb-8 font-normal">
+                "Low fees were my priority. Finding a service that guides you to
+                Vanguard ETFs without adding an advisory fee on top is
+                incredibly rare."
+              </p>
+
+              <div class="flex items-center gap-3 pl-8">
+                <div class="h-[1px] w-8 bg-white/10"></div>
+                <div>
+                  <p class="font-medium text-white text-sm">Michael R.</p>
+                  <p class="text-xs text-slate-500 uppercase tracking-wider">
+                    Aggressive Portfolio
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="overflow-hidden text-slate-400 bg-slate-950 border-white/10 border-t pt-24 pb-12 relative">
+      <div class="lg:px-12 z-10 max-w-7xl mr-auto ml-auto pr-6 pl-6 relative">
+        <!-- Final CTA -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-20 gap-8 reveal">
+          <h2 class="text-3xl font-medium text-white tracking-tight">
+            Start your journey to financial clarity.
+          </h2>
+          <button onclick="document.getElementById('portfolios').scrollIntoView({behavior: 'smooth'})" class="relative group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-slate-950 sm:w-auto w-full transition-all duration-300 shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)] hover:shadow-[0_0_50px_-10px_rgba(59,130,246,0.6)] hover:-translate-y-1">
+            <span class="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#020617_0%,#3b82f6_50%,#020617_100%)] opacity-70 group-hover:opacity-100 transition-opacity duration-300"></span>
+            <span class="relative flex h-full w-full items-center justify-center rounded-full bg-slate-950 px-8 py-4 text-base font-medium text-white backdrop-blur-3xl transition-all duration-300 group-hover:bg-slate-900/90">
+              <span class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-blue-400/50 to-transparent shadow-[0_0_10px_rgba(96,165,250,0.5)]"></span>
+              <span class="flex items-center gap-2 tracking-wide">
+                Start Investing Now
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transition-transform duration-300 group-hover:translate-x-1">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-12 reveal delay-100 text-sm border-white/10 border-b mb-16 pb-12">
+  <div class="">
+    <h4 class="font-semibold text-white mb-4">Platform</h4>
+    <ul class="space-y-3 opacity-80">
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Portfolios
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Risk Profiles
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Methodology
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Broker Integrations
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="">
+    <h4 class="font-semibold text-white mb-4">Learn</h4>
+    <ul class="space-y-3 opacity-80">
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          How It Works
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Investing Basics
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          ETF Guide
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Risk &amp; Diversification
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="">
+    <h4 class="font-semibold text-white mb-4">Company</h4>
+    <ul class="space-y-3 opacity-80">
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">About</a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Contact
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Privacy Policy
+        </a>
+      </li>
+      <li class="">
+        <a href="#" class="hover:text-white transition-colors">
+          Terms of Use
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center text-xs font-medium opacity-60">
+          <p>© 2024 Orizon Inc. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Icons
+      lucide.createIcons();
+
+      // Scroll Animation Observer
+      const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px"
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('active');
+
+                  // Trigger counters/bars
+                  const bars = entry.target.querySelectorAll('.progress-bar');
+                  bars.forEach(bar => {
+                      // handled by CSS class active on parent
+                  });
+              }
+          });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+    <script>
+      (function(){const s=document.getElementById('card-stack');if(!s)return;const cT=s.querySelector('[data-index="0"]'),cM=s.querySelector('[data-index="1"]'),cB=s.querySelector('[data-index="2"]');let cards=[cT,cM,cB];function update(){cards.forEach((c,i)=>{c.style.zIndex=30-(i*10);const sc=1-(i*0.05),y=i*50,x=i*20,r=i*4,op=1-(i*0.1);c.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`;c.style.opacity=op;c.style.pointerEvents=i===0?'auto':'none';c.classList.remove('swiping')})}let sx=0,cx=0,drag=false;function start(e){if(!e.target.closest('.stack-card')||e.target.closest('.stack-card')!==cards[0])return;drag=true;sx=e.type.includes('mouse')?e.clientX:e.touches[0].clientX;cards[0].classList.add('swiping')}function move(e){if(!drag)return;e.preventDefault();const x=e.type.includes('mouse')?e.clientX:e.touches[0].clientX;cx=x-sx;const r=cx*0.05;cards[0].style.transform=`translate(${cx}px,0) rotate(${r}deg) scale(1)`}function end(){if(!drag)return;drag=false;if(Math.abs(cx)>100){const dir=cx>0?1:-1;const endX=window.innerWidth*dir*0.5;cards[0].style.transition='transform 0.4s ease-in, opacity 0.4s ease';cards[0].style.transform=`translate(${endX}px,50px) rotate(${dir*30}deg)`;cards[0].style.opacity='0';setTimeout(()=>{cards.push(cards.shift());cards.forEach(c=>c.style.transition='');update()},300)}else{update()}cx=0}s.addEventListener('mousedown',start);s.addEventListener('touchstart',start);window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:false});window.addEventListener('mouseup',end);window.addEventListener('touchend',end);update()})();
+    </script>
+
+    <script>
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if(menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('invisible');
+          if(isHidden) {
+            mobileMenu.classList.remove('invisible', 'opacity-0', 'scale-95');
+            mobileMenu.classList.add('opacity-100', 'scale-100');
+          } else {
+            mobileMenu.classList.add('invisible', 'opacity-0', 'scale-95');
+            mobileMenu.classList.remove('opacity-100', 'scale-100');
+          }
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+             mobileMenu.classList.add('invisible', 'opacity-0', 'scale-95');
+             mobileMenu.classList.remove('opacity-100', 'scale-100');
+          });
+        });
+        document.addEventListener('click', (e) => {
+          if(!menuBtn.contains(e.target) && !mobileMenu.contains(e.target) && !mobileMenu.classList.contains('invisible')) {
+             mobileMenu.classList.add('invisible', 'opacity-0', 'scale-95');
+             mobileMenu.classList.remove('opacity-100', 'scale-100');
+          }
+        });
+      }
+    </script>
+  
+</body></html>

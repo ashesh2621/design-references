@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="utf-8" />
+<title>AeroTag Assist — Guest Journey (Mobile Light)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide -->
+<script src="https://unpkg.com/lucide@latest"></script></head>
+  <body class="bg-neutral-50 text-neutral-900 antialiased selection:bg-[#913d43]/20 max-w-sm mx-auto" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;">
+    <!-- Background video -->
+    <div class="fixed inset-0 -z-10">
+      <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1559595500-e15296bdb5c0?q=80&w=2070&auto=format&fit=crop">
+        <source src="https://cdn.coverr.co/videos/coverr-contemporary-hotel-lobby-2718/1080p.mp4" type="video/mp4" />
+        <source src="https://cdn.coverr.co/videos/coverr-contemporary-hotel-lobby-2718/720p.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-white/80 backdrop-blur-[2px]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white/80 to-transparent"></div>
+    </div>
+
+    <!-- Top bar -->
+    <header class="fixed top-0 inset-x-0 z-40">
+      <div class="mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-md bg-[#913d43] flex items-center justify-center ring-1 ring-neutral-200 shadow-lg shadow-[#913d43]/20">
+              <span class="text-sm font-semibold tracking-tight text-white">AT</span>
+            </div>
+            <div class="flex flex-col leading-tight">
+              <span class="text-[15px] font-semibold tracking-tight">AeroTag Assist</span>
+              <span class="text-xs text-neutral-500 -mt-0.5">Smart Guest Experience</span>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 text-sm">
+            <a id="toMarketingTop" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors cursor-pointer">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#913d43]"></i>
+              <span class="text-neutral-700">View marketing experience</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-neutral-200"></div>
+    </header>
+
+    <!-- Landing: QR Scan / Loader -->
+    <main id="landing" class="relative min-h-screen flex items-center justify-center px-4">
+      <!-- Background images for verification screen -->
+      <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div id="landingBg" class="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920&auto=format&fit=crop" alt="Hotel exterior" class="absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-700" />
+          <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1920&q=80&auto=format&fit=crop" alt="Lobby" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=1920&q=80&auto=format&fit=crop" alt="Suite" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="https://images.unsplash.com/photo-1503481766315-7a586b20f66d?q=80&w=1920&auto=format&fit=crop" alt="Pool" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-white/70 to-white/80"></div>
+      </div>
+
+      <div class="mx-auto w-full max-w-sm relative z-10">
+        <div class="flex flex-col items-center text-center pt-16">
+          <!-- QR Pulse -->
+          <div class="relative">
+            <div class="absolute inset-0 rounded-full">
+              <span class="absolute inset-0 rounded-full animate-ping bg-[#913d43]/20"></span>
+            </div>
+            <div class="relative flex items-center justify-center h-36 w-36 rounded-full bg-white ring-1 ring-neutral-200 shadow-2xl shadow-neutral-900/5">
+              <div class="absolute -inset-0.5 rounded-full bg-gradient-to-br from-neutral-100 to-transparent"></div>
+              <i data-lucide="qr-code" class="relative w-16 h-16 text-neutral-900"></i>
+            </div>
+          </div>
+
+          <h1 class="mt-8 text-3xl font-semibold tracking-tight">Verifying your stay</h1>
+          <p class="mt-2 text-sm text-neutral-600">Please hold while we confirm your location and room status.</p>
+
+          <!-- Smooth Loader -->
+          <div class="mt-8 flex flex-col items-center gap-4">
+            <div class="relative h-10 w-10">
+              <span class="absolute inset-0 rounded-full border-2 border-neutral-200"></span>
+              <span class="absolute inset-0 rounded-full border-2 border-transparent border-t-[#913d43] animate-spin"></span>
+            </div>
+            <div class="w-full">
+              <div class="h-1.5 w-full rounded-full bg-neutral-200 overflow-hidden">
+                <div id="bar" class="h-1.5 rounded-full bg-[#913d43]" style="width: 0%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-xs text-neutral-500">
+                <span id="loaderText">Checking your location…</span>
+                <span id="progressText">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Chips -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200">
+              <i data-lucide="locate-fixed" class="w-4 h-4 text-[#913d43]"></i>
+              Location services
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200">
+              <i data-lucide="door-open" class="w-4 h-4 text-[#913d43]"></i>
+              Room occupancy
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200">
+              <i data-lucide="wifi" class="w-4 h-4 text-[#913d43]"></i>
+              Network secure
+            </span>
+          </div>
+
+          <!-- Brand: Hotel logo + name + Powered by -->
+          <div class="mt-6 inline-flex items-center gap-3 rounded-lg bg-white/90 ring-1 ring-neutral-200 px-3 py-2 backdrop-blur">
+            <div class="h-8 w-8 rounded-md bg-neutral-900 text-white flex items-center justify-center ring-1 ring-neutral-300 shadow-sm">
+              <span class="text-xs font-semibold tracking-tight">GH</span>
+            </div>
+            <div class="flex flex-col items-start leading-tight">
+              <span class="text-sm font-medium tracking-tight">Grand Hill Hotel</span>
+              <span class="text-[11px] text-neutral-500">Powered by AeroTag Assist</span>
+            </div>
+          </div>
+
+          <!-- Helper Links -->
+          <div class="mt-8 flex flex-col items-center gap-3">
+            <button id="toMarketingBottom" class="text-sm text-neutral-600 hover:text-neutral-900 inline-flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#913d43]"></i>
+              Not in your room? Explore offers
+            </button>
+            <div class="text-xs text-neutral-500">Scan detected via AeroTag. This typically takes 3–5 seconds.</div>
+          </div>
+
+          <!-- Around the hotel (images) -->
+          <div class="mt-8 w-full">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-medium tracking-tight text-neutral-900 inline-flex items-center gap-2">
+                <i data-lucide="image" class="w-4 h-4 text-[#913d43]"></i>
+                Around the hotel
+              </h4>
+              <span class="text-xs text-neutral-500">Swipe</span>
+            </div>
+            <div class="mt-3 flex gap-3 overflow-x-auto pb-1">
+              <div class="min-w-[140px] rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <div class="aspect-[4/3]">
+                  <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop" alt="Hotel exterior at dusk" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-2">
+                  <p class="text-xs text-neutral-700">Exterior</p>
+                </div>
+              </div>
+              <div class="min-w-[140px] rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <div class="aspect-[4/3]">
+                  <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" alt="Modern hotel lobby" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-2">
+                  <p class="text-xs text-neutral-700">Lobby</p>
+                </div>
+              </div>
+              <div class="min-w-[140px] rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <div class="aspect-[4/3]">
+                  <img src="https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=1080&q=80" alt="Signature suite interior" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-2">
+                  <p class="text-xs text-neutral-700">Suite</p>
+                </div>
+              </div>
+              <div class="min-w-[140px] rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <div class="aspect-[4/3]">
+                  <img src="https://images.unsplash.com/photo-1503481766315-7a586b20f66d?q=80&w=1200&auto=format&fit=crop" alt="Infinity pool with city view" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-2">
+                  <p class="text-xs text-neutral-700">Pool</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- End Around the hotel -->
+
+          <!-- Compact Hotel Highlights -->
+          <div class="mt-6 w-full">
+            <h4 class="text-sm font-medium tracking-tight text-neutral-900 inline-flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#913d43]"></i>
+              Hotel highlights
+            </h4>
+            <div class="mt-2 flex gap-2 overflow-x-auto pb-1">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="waves" class="w-4 h-4 text-[#913d43]"></i>
+                Rooftop Pool
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="cup-soda" class="w-4 h-4 text-[#913d43]"></i>
+                Lobby Bar
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#913d43]"></i>
+                Thermal Spa
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="sun" class="w-4 h-4 text-[#913d43]"></i>
+                Oceanfront
+              </span>
+            </div>
+          </div>
+          <!-- End Compact Hotel Highlights -->
+        </div>
+      </div>
+    </main>
+
+    <!-- In-Room Menu -->
+    <section id="inRoom" class="hidden opacity-0 pointer-events-none transition-opacity duration-500 relative min-h-screen px-4">
+      <div class="mx-auto max-w-sm pt-24 pb-10">
+        <div class="flex flex-col gap-6">
+          <div>
+            <h2 class="text-3xl font-semibold tracking-tight">Welcome to Room 1814</h2>
+            <p class="mt-2 text-neutral-600">Your in-room companion is ready. Order, book and control — all in one place.</p>
+            <div class="mt-4 inline-flex items-center gap-2 text-xs text-neutral-500">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#913d43]"></i>
+              Verified inside geofence • Occupied
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="toMarketingFromInroom" class="text-sm text-neutral-600 hover:text-neutral-900 inline-flex items-center gap-2 cursor-pointer">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#913d43]"></i>
+              Switch to marketing view
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5">
+          <!-- Primary Action -->
+          <div class="relative overflow-hidden rounded-xl bg-white ring-1 ring-neutral-200 p-5">
+            <!-- Blurred background image inside the compact menu -->
+            <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1920&q=80&auto=format&fit=crop" alt="Hotel lobby backdrop" class="w-full h-full object-cover blur-md opacity-30 scale-105" />
+              <div class="absolute inset-0 bg-white/70"></div>
+            </div>
+
+            <div class="relative flex items-center justify-between">
+              <div>
+                <h3 class="text-2xl font-semibold tracking-tight">In-Room Menu</h3>
+                <p class="mt-1 text-sm text-neutral-600">Food & beverage, housekeeping, amenities, and more.</p>
+              </div>
+              <div class="hidden md:block">
+                <div class="h-12 w-12 rounded-full bg-[#913d43]/10 flex items-center justify-center ring-1 ring-[#913d43]/20">
+                  <i data-lucide="concierge-bell" class="w-6 h-6 text-[#913d43]"></i>
+                </div>
+              </div>
+            </div>
+            <div class="relative mt-5 grid grid-cols-2 gap-3">
+              <button class="group flex items-center gap-3 rounded-lg px-3 py-3 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="chef-hat" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">Room Service</span>
+              </button>
+              <button class="group flex items-center gap-3 rounded-lg px-3 py-3 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="bed" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">Housekeeping</span>
+              </button>
+              <button class="group flex items-center gap-3 rounded-lg px-3 py-3 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="sparkles" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">Spa & Wellness</span>
+              </button>
+              <button class="group flex items-center gap-3 rounded-lg px-3 py-3 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="tv" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">TV & Casting</span>
+              </button>
+              <button class="group flex items-center gap-3 rounded-lg px-3 py-3 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="route" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">City Guide</span>
+              </button>
+              <button class="group flex items-center gap-3 rounded-lg px-3 py-3 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="headset" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">Concierge</span>
+              </button>
+            </div>
+            <div class="relative mt-5 flex flex-wrap items-center gap-3">
+              <button class="inline-flex items-center gap-2 rounded-md px-4 py-2 bg-[#913d43] hover:bg-[#7e3439] ring-1 ring-[#913d43]/30 hover:ring-[#913d43]/40 transition-colors text-white">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+                <span class="text-sm font-medium">Open In-Room Menu</span>
+              </button>
+              <button class="inline-flex items-center gap-2 rounded-md px-4 py-2 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+                <i data-lucide="file-text" class="w-5 h-5 text-[#913d43]"></i>
+                <span class="text-sm">View Invoice</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Cards -->
+          <div class="space-y-5">
+            <div class="rounded-xl bg-white ring-1 ring-neutral-200 p-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-neutral-600">Today</p>
+                  <p class="mt-1 text-lg font-semibold tracking-tight">Housekeeping at 3:30 PM</p>
+                </div>
+                <i data-lucide="calendar-check-2" class="w-6 h-6 text-[#913d43]"></i>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xs text-neutral-600">Change or reschedule</span>
+                <button class="text-xs rounded-md px-3 py-1.5 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">Manage</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white ring-1 ring-neutral-200 p-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-neutral-600">Welcome gift</p>
+                  <p class="mt-1 text-lg font-semibold tracking-tight">Two drinks at Lobby Bar</p>
+                </div>
+                <i data-lucide="ticket" class="w-6 h-6 text-[#913d43]"></i>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xs text-neutral-600">Valid today 5–7 PM</span>
+                <button class="text-xs rounded-md px-3 py-1.5 bg-[#913d43]/10 hover:bg-[#913d43]/20 text-neutral-900 ring-1 ring-[#913d43]/20 hover:ring-[#913d43]/30 transition-colors">Redeem</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom strip -->
+        <div class="mt-10 rounded-xl bg-white ring-1 ring-neutral-200 p-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-[#913d43]"></i>
+              <p class="text-sm text-neutral-600">Estimated delivery for room service is 25–35 minutes.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors text-sm">
+                <i data-lucide="phone" class="w-4 h-4 text-[#913d43]"></i>
+                Contact front desk
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketing / Booking Experience -->
+    <section id="marketing" class="hidden opacity-0 pointer-events-none transition-opacity duration-500 relative min-h-screen px-4">
+      <div class="mx-auto max-w-sm pt-24 pb-10">
+        <div class="flex flex-col gap-6">
+          <div>
+            <h2 class="text-3xl font-semibold tracking-tight">Discover your next stay</h2>
+            <p class="mt-2 text-neutral-600">You’re outside the room or the room is vacant. Explore offers and book with confidence.</p>
+            <div class="mt-3 inline-flex items-center gap-2 text-xs text-neutral-500">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#913d43]"></i>
+              Outside geofence / vacant
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="toInRoomFromMarketing" class="text-sm text-neutral-600 hover:text-neutral-900 inline-flex items-center gap-2 cursor-pointer">
+              <i data-lucide="badge-check" class="w-4 h-4 text-[#913d43]"></i>
+              I’m in my room now
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5">
+          <!-- Offer 1 -->
+          <div class="rounded-xl overflow-hidden ring-1 ring-neutral-200 bg-white">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=2067&auto=format&fit=crop" alt="Resort view">
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold tracking-tight">Members Save 20%</h3>
+                <span class="text-xs px-2 py-1 rounded bg-[#913d43]/10 text-[#913d43] ring-1 ring-[#913d43]/20">Limited</span>
+              </div>
+              <p class="mt-2 text-sm text-neutral-600">Unlock exclusive rates when signing in. Flexible cancellation included.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 bg-[#913d43] hover:bg-[#7e3439] ring-1 ring-[#913d43]/30 hover:ring-[#913d43]/40 transition-colors text-sm text-white">
+                  <i data-lucide="calendar" class="w-4 h-4"></i>
+                  Book now
+                </button>
+                <button class="text-sm text-neutral-600 hover:text-neutral-900">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offer 2 -->
+          <div class="rounded-xl overflow-hidden ring-1 ring-neutral-200 bg-white">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=2069&auto=format&fit=crop" alt="Dining">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold tracking-tight">Chef’s Tasting Menu</h3>
+              <p class="mt-2 text-sm text-neutral-600">A five-course experience at the signature restaurant.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors text-sm">
+                  <i data-lucide="chef-hat" class="w-4 h-4 text-[#913d43]"></i>
+                  Reserve table
+                </button>
+                <button class="text-sm text-neutral-600 hover:text-neutral-900">View menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offer 3 -->
+          <div class="rounded-xl overflow-hidden ring-1 ring-neutral-200 bg-white">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" alt="Spa">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold tracking-tight">Spa Escape</h3>
+              <p class="mt-2 text-sm text-neutral-600">Complimentary thermal circuit with any 60-minute treatment.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 bg-white hover:bg-neutral-50 ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors text-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-[#913d43]"></i>
+                  Book treatment
+                </button>
+                <button class="text-sm text-neutral-600 hover:text-neutral-900">Explore spa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotel highlights (images) -->
+        <div class="mt-8">
+          <h3 class="text-lg font-semibold tracking-tight flex items-center gap-2">
+            <i data-lucide="images" class="w-5 h-5 text-[#913d43]"></i>
+            Hotel highlights
+          </h3>
+          <div class="mt-3 grid grid-cols-2 gap-3">
+            <div class="rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+              <div class="aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop" alt="Oceanfront resort exterior" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs text-neutral-700">Oceanfront</p>
+              </div>
+            </div>
+            <div class="rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+              <div class="aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?q=80&w=1200&auto=format&fit=crop" alt="Craft cocktails at the bar" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs text-neutral-700">Lobby Bar</p>
+              </div>
+            </div>
+            <div class="rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+              <div class="aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1635151227785-429f420c6b9d?w=1080&q=80" alt="Indoor spa relaxation area" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs text-neutral-700">Thermal Spa</p>
+              </div>
+            </div>
+            <div class="rounded-lg overflow-hidden bg-white ring-1 ring-neutral-200 hover:ring-neutral-300 transition-colors">
+              <div class="aspect-[4/3]">
+                <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" alt="City view rooftop pool" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs text-neutral-700">Rooftop Pool</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Hotel highlights -->
+
+        <!-- Bottom strip -->
+        <div class="mt-10 rounded-xl bg-white ring-1 ring-neutral-200 p-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <i data-lucide="globe-2" class="w-5 h-5 text-[#913d43]"></i>
+              <p class="text-sm text-neutral-600">Flexible rates with local taxes and fees displayed at checkout.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 bg-[#913d43] hover:bg-[#7e3439] ring-1 ring-[#913d43]/30 hover:ring-[#913d43]/40 transition-colors text-sm text-white">
+                <i data-lucide="calendar-range" class="w-4 h-4"></i>
+                Check availability
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10">
+      <div class="mx-auto px-4 py-8">
+        <div class="flex flex-col items-center justify-between gap-4 text-xs text-neutral-600">
+          <div class="flex items-center gap-2">
+            <span>&copy; <span id="year"></span> AeroTag Assist</span>
+            <span class="hidden sm:inline">&middot;</span>
+            <span class="hidden sm:inline">Privacy & Safety First</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="circle" class="w-3 h-3 text-[#913d43]"></i>
+              Live
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="shield" class="w-3 h-3 text-neutral-500"></i>
+              Secured
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Accent
+      const accent = '#913d43';
+
+      // Sections
+      const landing = document.getElementById('landing');
+      const inRoom = document.getElementById('inRoom');
+      const marketing = document.getElementById('marketing');
+
+      // UI elements
+      const loaderText = document.getElementById('loaderText');
+      const progressText = document.getElementById('progressText');
+      const bar = document.getElementById('bar');
+      const yearEl = document.getElementById('year');
+      const landingBg = document.getElementById('landingBg');
+
+      // Links
+      const toMarketingTop = document.getElementById('toMarketingTop');
+      const toMarketingBottom = document.getElementById('toMarketingBottom');
+      const toMarketingFromInroom = document.getElementById('toMarketingFromInroom');
+      const toInRoomFromMarketing = document.getElementById('toInRoomFromMarketing');
+
+      // Initialize icons
+      function initIcons() {
+        if (window.lucide) {
+          lucide.createIcons({
+            attrs: { 'stroke-width': 1.5 }
+          });
+        }
+      }
+
+      function showSection(target) {
+        // hide all
+        [landing, inRoom, marketing].forEach(s => {
+          if (!s) return;
+          s.classList.add('opacity-0', 'pointer-events-none');
+          s.classList.add('hidden');
+        });
+
+        // show target
+        const el = target === 'landing' ? landing : target === 'inroom' ? inRoom : marketing;
+        el.classList.remove('hidden');
+        setTimeout(() => {
+          el.classList.remove('opacity-0', 'pointer-events-none');
+        }, 10);
+
+        // Rebuild icons after DOM changes
+        setTimeout(initIcons, 30);
+      }
+
+      function simulateLoader(route = 'inroom') {
+        const steps = [
+          { t: 400, text: 'Checking your location…', p: 18 },
+          { t: 1100, text: 'Validating network & security…', p: 42 },
+          { t: 1850, text: 'Confirming room occupancy…', p: 67 },
+          { t: 2600, text: 'Preparing your menu…', p: 88 },
+          { t: 3200, text: 'You’re all set', p: 100 },
+        ];
+
+        let total = 0;
+        steps.forEach((s) => {
+          total += s.t;
+          setTimeout(() => {
+            loaderText.textContent = s.text;
+            bar.style.width = s.p + '%';
+            progressText.textContent = s.p + '%';
+          }, total);
+        });
+
+        // Final route
+        setTimeout(() => {
+          if (route === 'marketing') {
+            showSection('marketing');
+          } else {
+            showSection('inroom');
+          }
+        }, total + 350);
+      }
+
+      function getQueryFlag(name) {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(name);
+      }
+
+      // Simple background slideshow for verification screen
+      function initLandingBackground() {
+        if (!landingBg) return;
+        const slides = landingBg.querySelectorAll('img');
+        if (!slides.length) return;
+        let i = 0;
+        setInterval(() => {
+          const prev = i;
+          i = (i + 1) % slides.length;
+          slides[prev].classList.add('opacity-0');
+          slides[prev].classList.remove('opacity-100');
+          slides[i].classList.remove('opacity-0');
+          slides[i].classList.add('opacity-100');
+        }, 3500);
+      }
+
+      // Event handlers
+      [toMarketingTop, toMarketingBottom, toMarketingFromInroom].forEach(el => {
+        if (el) {
+          el.addEventListener('click', () => showSection('marketing'));
+        }
+      });
+      if (toInRoomFromMarketing) {
+        toInRoomFromMarketing.addEventListener('click', () => showSection('inroom'));
+      }
+
+      // Init
+      window.addEventListener('DOMContentLoaded', () => {
+        initIcons();
+        initLandingBackground();
+        yearEl.textContent = new Date().getFullYear();
+
+        const wantsMarketing = getQueryFlag('marketing') === '1';
+        showSection('landing');
+        simulateLoader(wantsMarketing ? 'marketing' : 'inroom');
+      });
+    </script>
+  </body>
+</html>

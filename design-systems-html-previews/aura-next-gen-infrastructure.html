@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Next-gen Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style></head>
+<body class="bg-[#030407] text-white font-sans antialiased overflow-x-hidden selection:bg-indigo-500/30">
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="particle-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-60"></canvas>
+
+    <!-- Background Glow & Texture Overlay -->
+    <div class="fixed inset-0 z-[1] pointer-events-none flex items-center justify-center overflow-hidden">
+        <div class="w-[80vw] h-[40vh] bg-indigo-600/20 blur-[140px] rounded-full rotate-[-25deg]" style="transform: translate3d(0,0,0);"></div>
+    </div>
+    <div class="fixed inset-0 z-[2] pointer-events-none opacity-20" style="background-image: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px); background-size: 6px 6px;"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2 cursor-pointer group">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-indigo-400 group-hover:border-indigo-500/50 group-hover:text-indigo-300 transition-colors">
+                <iconify-icon icon="solar:infinity-linear" width="20" height="20" style="stroke-width: 1.5;"></iconify-icon>
+            </div>
+            <span class="text-lg font-medium font-geist">Aura</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8 bg-white/[0.02] border border-white/5 backdrop-blur-md rounded-full px-8 py-2.5 shadow-xl shadow-black/50">
+            <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors font-medium font-geist">Platform</a>
+            <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors font-medium font-geist">Solutions</a>
+            <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors font-medium font-geist">Developers</a>
+            <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors font-medium font-geist">Enterprise</a>
+        </div>
+
+        <div>
+            <a href="#" class="text-sm border border-white/10 rounded-full px-5 py-2 hover:bg-white/5 transition-colors font-medium font-geist">Sign in</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 pt-20">
+
+        <!-- Abstract UI Elements (Wireframes) -->
+        <div class="absolute inset-0 z-0 max-w-7xl mx-auto pointer-events-none">
+
+            <!-- Left Mobile Mock -->
+            <div class="floater absolute left-[2%] lg:left-[8%] top-[25%] w-[200px] border border-dashed border-white/15 rounded-2xl p-4 flex flex-col gap-4 opacity-30 lg:opacity-50 hidden md:flex backdrop-blur-[2px] bg-[#030407]/50" style="will-change: transform;">
+                <div class="w-14 h-14 rounded-full bg-white/5 mx-auto border border-white/5"></div>
+                <div class="flex flex-col gap-2 items-center">
+                    <div class="w-20 h-1.5 rounded-full bg-white/10"></div>
+                    <div class="w-12 h-1.5 rounded-full bg-white/5"></div>
+                </div>
+                <div class="w-full h-10 rounded-xl bg-white/5 border border-white/5 flex items-center px-3 gap-3 mt-2">
+                    <div class="w-5 h-5 rounded-full bg-white/10"></div>
+                    <div class="w-16 h-1.5 rounded-full bg-white/10"></div>
+                </div>
+                <div class="w-full h-24 rounded-xl bg-white/5 border border-white/5 flex flex-col p-3 gap-2 mt-2">
+                    <div class="w-full h-12 rounded-lg bg-white/5"></div>
+                    <div class="w-2/3 h-1.5 rounded-full bg-white/10 mt-1"></div>
+                    <div class="w-1/2 h-1.5 rounded-full bg-white/5"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Left Pill Mock -->
+            <div class="floater absolute left-[5%] lg:left-[12%] bottom-[15%] w-[160px] h-12 border border-dashed border-white/15 rounded-full flex items-center px-2 opacity-30 lg:opacity-40 hidden md:flex backdrop-blur-[2px] bg-[#030407]/50" style="will-change: transform;">
+                <div class="w-8 h-8 rounded-full bg-white/5 border border-white/5"></div>
+                <div class="ml-3 w-14 h-1.5 rounded-full bg-white/10"></div>
+            </div>
+
+            <!-- Top Right Widget Mock -->
+            <div class="floater absolute right-[2%] lg:right-[10%] top-[30%] w-[180px] border border-dashed border-white/15 rounded-2xl p-4 flex items-center gap-4 opacity-30 lg:opacity-40 hidden md:flex backdrop-blur-[2px] bg-[#030407]/50" style="will-change: transform;">
+                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/5 shrink-0"></div>
+                <div class="flex flex-col gap-2 w-full">
+                    <div class="w-full h-1.5 rounded-full bg-white/10"></div>
+                    <div class="w-4/5 h-1.5 rounded-full bg-white/5"></div>
+                    <div class="w-3/5 h-1.5 rounded-full bg-white/5"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Right Card Mock -->
+            <div class="floater absolute right-[5%] lg:right-[15%] bottom-[20%] w-[160px] border border-dashed border-white/15 rounded-2xl p-4 flex flex-col gap-3 opacity-30 lg:opacity-50 hidden md:flex backdrop-blur-[2px] bg-[#030407]/50" style="will-change: transform;">
+                <div class="w-full h-20 rounded-xl bg-white/5 border border-white/5"></div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 mt-2"></div>
+                <div class="w-3/4 h-1.5 rounded-full bg-white/5"></div>
+            </div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 flex flex-col items-center text-center max-w-4xl w-full">
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 text-xs uppercase mb-8 backdrop-blur-sm shadow-[0_0_15px_rgba(99,102,241,0.1)] font-medium font-geist">
+                Aura OS v3.0 release
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-[80px] text-transparent bg-clip-text bg-gradient-to-b from-white via-white/90 to-white/40 mb-6 max-w-3xl leading-[1.05] font-geist font-light tracking-tight">
+                Architecture that scales instantly.
+            </h1>
+
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl leading-relaxed font-medium font-geist">
+                Abstract away the complexity of cloud infrastructure. Deploy edge-ready applications globally with zero configuration overhead.
+            </p>
+
+            <button class="group relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0a0a0f] border border-indigo-500/40 text-sm font-medium text-white overflow-hidden transition-all hover:border-indigo-400/60 shadow-[0_0_20px_rgba(99,102,241,0.15)] hover:shadow-[0_0_30px_rgba(99,102,241,0.3)] focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span class="relative z-10 font-medium font-geist">Start building</span>
+                <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" class="relative z-10 group-hover:translate-x-0.5 transition-transform" style="stroke-width: 1.5;"></iconify-icon>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // WebGL-like Particle Connection Animation
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, particles;
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            const particleCount = Math.min(Math.floor(width * height / 15000), 150); // Responsive count
+
+            for(let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    radius: Math.random() * 1.5 + 0.5
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw lines
+            ctx.lineWidth = 0.5;
+            for(let i = 0; i < particles.length; i++) {
+                for(let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if(distance < 120) {
+                        const opacity = 1 - (distance / 120);
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.15})`;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Update and draw particles
+            ctx.fillStyle = 'rgba(165, 180, 252, 0.4)';
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Wrap around edges
+                if(p.x < 0) p.x = width;
+                if(p.x > width) p.x = 0;
+                if(p.y < 0) p.y = height;
+                if(p.y > height) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animateCanvas();
+
+        // Subtle Floating Animation for UI Elements
+        const floaters = document.querySelectorAll('.floater');
+        let time = 0;
+
+        function animateFloaters() {
+            time += 0.015;
+            floaters.forEach((el, index) => {
+                // Staggered sine wave animation
+                const offset = index * (Math.PI / 1.5);
+                const yPos = Math.sin(time + offset) * 12;
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+            requestAnimationFrame(animateFloaters);
+        }
+
+        // Start floating animation if not on mobile (performance)
+        if(window.innerWidth > 768) {
+            animateFloaters();
+        }
+    </script>
+
+</body></html>

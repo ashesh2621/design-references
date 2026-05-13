@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omnicore - Quantum Mesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=JetBrains+Mono:wght@100;300;400&display=swap" rel="stylesheet">
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-[#030303] text-gray-300 overflow-x-hidden min-h-screen relative selection:bg-emerald-500/30 selection:text-emerald-200" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Canvas -->
+    <canvas id="neural-net" class="fixed inset-0 z-0 opacity-40 pointer-events-none" width="100%" height="100%"></canvas>
+
+    <!-- Background Glow -->
+    <div class="fixed inset-0 z-0 flex justify-center items-center pointer-events-none">
+        <div class="w-[60vw] h-[60vw] bg-emerald-900/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Technical Container Shell & Lines -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center w-full max-w-[1400px] mx-auto">
+        <div class="w-full h-full border-x border-white/[0.04] relative">
+            <!-- Overshoot Rails -->
+            <div class="absolute -top-12 bottom-0 left-0 w-px bg-white/[0.04]"></div>
+            <div class="absolute -top-12 bottom-0 right-0 w-px bg-white/[0.04]"></div>
+
+            <!-- Shell Corner Brackets -->
+            <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-emerald-500/40"></div>
+            <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-emerald-500/40"></div>
+            <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-emerald-500/40"></div>
+            <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-emerald-500/40"></div>
+
+            <!-- System Metadata Labels -->
+            <div class="absolute top-32 -left-8 transform -rotate-90 text-[9px] text-gray-600 tracking-[0.2em] uppercase" style="font-family: 'JetBrains Mono', monospace;">SYS_OP_44.X</div>
+            <div class="absolute bottom-32 -right-8 transform 90 text-[9px] text-emerald-500/40 tracking-[0.2em] uppercase" style="font-family: 'JetBrains Mono', monospace;">LIVE_SYNC</div>
+
+            <!-- Grid Lines -->
+            <div class="absolute left-1/3 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.03] to-transparent"></div>
+            <div class="absolute right-1/3 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.03] to-transparent"></div>
+            <div class="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.03] to-transparent"></div>
+
+            <!-- Grid Nodes -->
+            <div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-emerald-400/60 rounded-none shadow-[0_0_12px_rgba(52,211,153,0.6)]"></div>
+            <div class="absolute top-1/2 right-1/3 translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-emerald-400/60 rounded-none shadow-[0_0_12px_rgba(52,211,153,0.6)]"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col min-h-screen">
+
+        <!-- Header -->
+        <header class="flex justify-between items-center py-8 opacity-0 transition-opacity duration-1000 border-b border-white/[0.03]" id="header-fade">
+            <div class="text-xl tracking-tight font-normal text-white flex items-center gap-3">
+                <iconify-icon icon="solar:server-square-line-duotone" width="20" height="20" class="text-emerald-400" stroke-width="1.5"></iconify-icon>
+                <span class="tracking-widest uppercase text-sm">Omnicore</span>
+            </div>
+
+            <nav class="hidden md:flex gap-12 text-[10px] font-light tracking-[0.2em] uppercase text-gray-500" style="font-family: 'JetBrains Mono', monospace;">
+                <a href="#" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><span class="text-white/20">01</span> Home</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><span class="text-white/20">02</span> Systems</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><span class="text-white/20">03</span> Solutions</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><span class="text-white/20">04</span> Pricing</a>
+            </nav>
+
+            <button class="relative p-[1px] group">
+                <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/40 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute -top-1 -left-1 w-1.5 h-1.5 border-t border-l border-emerald-500/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="absolute -bottom-1 -right-1 w-1.5 h-1.5 border-b border-r border-emerald-500/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="relative bg-[#080808] px-6 py-2 text-[10px] uppercase tracking-widest text-emerald-300 group-hover:bg-[#0a1510] transition-colors duration-300 flex items-center gap-2" style="font-family: 'JetBrains Mono', monospace;">
+                    Deploy Node
+                    <iconify-icon icon="solar:rocket-line-duotone" width="14" height="14" stroke-width="1.5"></iconify-icon>
+                </div>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="flex-1 relative flex flex-col justify-center pb-32">
+
+            <!-- Center 3D Core / Laser Container -->
+            <div id="floating-core" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] pointer-events-none flex items-center justify-center opacity-80 mix-blend-screen transition-transform duration-75">
+                <div class="absolute inset-0 bg-emerald-500/10 blur-[100px] rounded-full"></div>
+                <!-- Technical Ring Frame -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-emerald-500/10 rounded-full border-dashed opacity-30 animate-[spin_60s_linear_infinite]"></div>
+
+                <!-- WebGL Laser & Dither Background -->
+                <canvas id="hero-gl-canvas" class="w-full h-full object-cover" width="800" height="800" style="mask-image: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); -webkit-mask-image: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"></canvas>
+            </div>
+
+            <div class="relative z-20 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full gap-12 lg:gap-0 mt-12 lg:mt-0">
+
+                <!-- Left Content -->
+                <div class="w-full lg:w-[340px] flex flex-col gap-10 lg:mt-32 items-start text-left">
+                    <h1 class="text-4xl lg:text-5xl tracking-tight font-extralight uppercase leading-none text-white flex flex-col gap-2 reveal-container">
+                        <span class="overflow-hidden inline-block"><span class="reveal-word inline-block translate-y-[110%]">Global</span></span>
+                        <span class="overflow-hidden inline-block"><span class="reveal-word inline-block translate-y-[110%] text-emerald-400">Mesh</span></span>
+                        <span class="overflow-hidden inline-block"><span class="reveal-word inline-block translate-y-[110%]">Network</span></span>
+                    </h1>
+
+                    <!-- Framed Tech Panel -->
+                    <div class="relative p-6 text-xs font-light text-gray-400 tracking-wide flex flex-col gap-4 bg-[#080808]/90 border border-white/10 backdrop-blur-md w-full group reveal-container">
+                        <!-- Bracket details -->
+                        <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-emerald-500/50"></div>
+                        <div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-emerald-500/50"></div>
+
+                        <div class="flex items-center gap-4 hover:text-white transition-colors cursor-default border-b border-white/[0.03] pb-3 overflow-hidden">
+                            <span class="reveal-word inline-flex items-center gap-4 translate-y-[110%] w-full">
+                                <span class="text-[10px] text-emerald-400/80" style="font-family: 'JetBrains Mono', monospace;">[01]</span>
+                                <span class="text-[11px] uppercase tracking-widest">DISTRIBUTED LEDGER</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-4 hover:text-white transition-colors cursor-default border-b border-white/[0.03] pb-3 overflow-hidden">
+                            <span class="reveal-word inline-flex items-center gap-4 translate-y-[110%] w-full">
+                                <span class="text-[10px] text-emerald-400/80" style="font-family: 'JetBrains Mono', monospace;">[02]</span>
+                                <span class="text-[11px] uppercase tracking-widest">ZERO-LATENCY SYNC</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-4 hover:text-white transition-colors cursor-default overflow-hidden">
+                            <span class="reveal-word inline-flex items-center gap-4 translate-y-[110%] w-full">
+                                <span class="text-[10px] text-emerald-400/80" style="font-family: 'JetBrains Mono', monospace;">[03]</span>
+                                <span class="text-[11px] uppercase tracking-widest">SERVERLESS COMPUTE</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="w-full lg:w-[300px] flex flex-col gap-8 lg:mt-24 items-end text-right">
+
+                    <div class="relative py-4 px-5 text-xs font-light text-gray-400 leading-relaxed text-right border-y border-r border-white/5 bg-gradient-to-l from-white/[0.02] to-transparent reveal-container">
+                        <div class="absolute -top-[1px] right-0 w-8 h-[1px] bg-emerald-500/50"></div>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">Empowering</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">next-generation</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">applications,</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">real-time</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">data</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">synchronization,</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">and</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">elastic</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">computing</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">paradigms</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">through</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">our</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">highly</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">optimized</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">global</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">mesh</span></span>
+                        <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%]">backbone.</span></span>
+                    </div>
+
+                    <div class="flex flex-col items-end gap-1 reveal-container">
+                        <span class="overflow-hidden inline-block mb-1 align-bottom"><span class="reveal-word inline-block translate-y-[110%] text-[10px] uppercase tracking-widest text-gray-600" style="font-family: 'JetBrains Mono', monospace;">ACTIVE_RELAYS</span></span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="overflow-hidden inline-block align-bottom"><span class="reveal-word inline-block translate-y-[110%] text-4xl tracking-tight font-light text-emerald-400" style="font-family: 'JetBrains Mono', monospace;">45,900+</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Framed Technical Module -->
+                    <div class="bg-[#080808]/95 border border-white/10 p-5 w-56 flex flex-col gap-6 shadow-[0_0_20px_rgba(0,0,0,0.5)] backdrop-blur-sm transform hover:-translate-y-1 transition-transform duration-300 relative reveal-container">
+                        <!-- Module Brackets -->
+                        <div class="absolute -top-[1px] -left-[1px] w-1.5 h-1.5 border-t border-l border-white/30"></div>
+                        <div class="absolute -top-[1px] -right-[1px] w-1.5 h-1.5 border-t border-r border-white/30"></div>
+                        <div class="absolute -bottom-[1px] -left-[1px] w-1.5 h-1.5 border-b border-l border-white/30"></div>
+                        <div class="absolute -bottom-[1px] -right-[1px] w-1.5 h-1.5 border-b border-r border-white/30"></div>
+
+                        <div class="text-[10px] tracking-[0.2em] uppercase text-gray-500 flex justify-between items-center border-b border-white/5 pb-2 overflow-hidden" style="font-family: 'JetBrains Mono', monospace;">
+                            <span class="reveal-word inline-flex justify-between items-center w-full translate-y-[110%]">
+                                NODE_PROTOCOL
+                                <iconify-icon icon="solar:shield-check-line-duotone" width="14" height="14" class="text-emerald-400" stroke-width="1.5"></iconify-icon>
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between overflow-hidden pt-1">
+                            <span class="reveal-word inline-block translate-y-[110%] text-[11px] font-light text-gray-400 uppercase tracking-wider">Auto-Scaling</span>
+                            <div class="reveal-word inline-flex translate-y-[110%] w-8 h-3.5 bg-black border border-emerald-500/40 rounded-sm items-center p-[2px] cursor-pointer">
+                                <div class="w-2.5 h-2.5 bg-emerald-400 rounded-none shadow-[0_0_8px_rgba(52,211,153,0.8)] transform translate-x-[14px]"></div>
+                            </div>
+                        </div>
+
+                        <div class="w-full flex flex-col gap-2 overflow-hidden">
+                            <div class="reveal-word inline-flex flex-col gap-2 translate-y-[110%] w-full">
+                                <div class="flex justify-between text-[10px] text-gray-500 uppercase tracking-wider" style="font-family: 'JetBrains Mono', monospace;">
+                                    <span>BW_ALLOC</span>
+                                    <span class="text-emerald-400">78%</span>
+                                </div>
+                                <div class="h-[2px] w-full bg-white/10 overflow-hidden relative">
+                                    <div class="absolute top-0 left-0 h-full bg-emerald-400 w-[78%] shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Huge Text -->
+            <div class="absolute bottom-0 left-0 w-full text-center pointer-events-none select-none reveal-container">
+                <h2 class="text-7xl md:text-[12vw] tracking-tighter font-extralight leading-none overflow-hidden inline-block pb-4">
+                    <span class="reveal-word inline-block translate-y-[110%] text-transparent bg-clip-text bg-gradient-to-b from-white/60 via-white/20 to-transparent">
+                        OMNICORE
+                    </span>
+                </h2>
+            </div>
+        </main>
+    </div>
+
+    <!-- Interface Animations via JS -->
+    <script>
+        // GSAP Masked Reveal on Scroll
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('.reveal-container').forEach(container => {
+            const words = container.querySelectorAll('.reveal-word');
+            gsap.to(words, {
+                scrollTrigger: {
+                    trigger: container,
+                    start: "top 95%",
+                    toggleActions: "play none none none"
+                },
+                y: "0%",
+                duration: 0.8,
+                ease: "power4.out",
+                stagger: 0.04
+            });
+        });
+
+        // Header fade in
+        window.addEventListener('load', () => {
+            const header = document.getElementById('header-fade');
+            if(header) {
+                header.classList.remove('opacity-0');
+                header.classList.add('opacity-100');
+            }
+        });
+
+        // Floating hover effect loop
+        const core = document.getElementById('floating-core');
+        const start = Date.now();
+        function animateFloat() {
+            const elapsed = Date.now() - start;
+            const yOffset = Math.sin(elapsed / 1500) * 10;
+            if(core) {
+                core.style.transform = `translate(-50%, calc(-50% + ${yOffset}px))`;
+            }
+            requestAnimationFrame(animateFloat);
+        }
+        animateFloat();
+
+        // Technical WebGL Particles (Background)
+        const canvasBg = document.getElementById('neural-net');
+        const ctx = canvasBg.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvasBg.width = window.innerWidth;
+            height = canvasBg.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.3;
+                this.radius = Math.random() * 1.0;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.rect(this.x, this.y, this.radius * 2, this.radius * 2);
+                ctx.fillStyle = 'rgba(52, 211, 153, 0.6)';
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            window.addEventListener('resize', resize);
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 40 : 90;
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(52, 211, 153, ${0.15 - dist/933})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        init();
+
+        // --- Central WebGL Laser + Dither Shader ---
+        const glCanvas = document.getElementById('hero-gl-canvas');
+        const gl = glCanvas.getContext('webgl');
+
+        const vsSource = `
+            attribute vec2 position;
+            void main() { gl_Position = vec4(position, 0.0, 1.0); }
+        `;
+
+        const fsSource = `
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+            float noise(vec2 p) {
+                vec2 i = floor(p); vec2 f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                           mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+            }
+            float fbm(vec2 p) {
+                float v = 0.0; float a = 0.5;
+                for (int i = 0; i < 5; i++) {
+                    v += a * noise(p);
+                    p *= 2.0;
+                    a *= 0.5;
+                }
+                return v;
+            }
+
+            void main() {
+                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                vec2 centered = uv - 0.5;
+                centered.x *= u_resolution.x / u_resolution.y;
+
+                // --- Bayer Matrix Dither Background ---
+                float pixelSize = 4.0;
+                vec2 pixelCoord = floor(gl_FragCoord.xy / pixelSize);
+                float bx = floor(mod(pixelCoord.x, 4.0));
+                float by = floor(mod(pixelCoord.y, 4.0));
+
+                float threshold = 0.0;
+                if(bx < 0.5) {
+                    if(by < 0.5) threshold = 0.0/16.0; else if(by < 1.5) threshold = 12.0/16.0; else if(by < 2.5) threshold = 3.0/16.0; else threshold = 15.0/16.0;
+                } else if(bx < 1.5) {
+                    if(by < 0.5) threshold = 8.0/16.0; else if(by < 1.5) threshold = 4.0/16.0; else if(by < 2.5) threshold = 11.0/16.0; else threshold = 7.0/16.0;
+                } else if(bx < 2.5) {
+                    if(by < 0.5) threshold = 2.0/16.0; else if(by < 1.5) threshold = 14.0/16.0; else if(by < 2.5) threshold = 1.0/16.0; else threshold = 13.0/16.0;
+                } else {
+                    if(by < 0.5) threshold = 10.0/16.0; else if(by < 1.5) threshold = 6.0/16.0; else if(by < 2.5) threshold = 9.0/16.0; else threshold = 5.0/16.0;
+                }
+
+                float bgNoise = fbm(pixelCoord * 0.01 + vec2(u_time * 0.1, -u_time * 0.05));
+                bgNoise *= smoothstep(0.6, 0.1, length(centered));
+
+                float ditherVal = step(threshold, bgNoise * 1.5 - 0.2);
+                vec3 bgColor = mix(vec3(0.02, 0.04, 0.03), vec3(0.1, 0.2, 0.15), ditherVal * 0.5);
+
+                // --- Green Laser Effect ---
+                float beamX = centered.x;
+                float core = 0.0008 / abs(beamX);
+                core = pow(core, 1.4);
+
+                float glow = 0.004 / abs(beamX);
+                glow *= 1.0 + 0.1 * sin(u_time * 8.0);
+
+                vec2 smokeUv = uv * 3.0 - vec2(0.0, u_time * 0.3);
+                float smokeNoise = fbm(smokeUv + fbm(smokeUv * 2.0));
+                float smokeDensity = smoothstep(0.2, 0.0, abs(beamX));
+                float smoke = smokeNoise * smokeDensity * glow * 2.5;
+
+                vec3 emerald = vec3(0.1, 0.85, 0.55);
+                vec3 laserColor = core * vec3(1.0) + glow * emerald + smoke * emerald;
+
+                gl_FragColor = vec4(bgColor + laserColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const program = gl.createProgram();
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+            -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+            -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
+        ]), gl.STATIC_DRAW);
+
+        const posLoc = gl.getAttribLocation(program, "position");
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLoc = gl.getUniformLocation(program, "u_time");
+        const resLoc = gl.getUniformLocation(program, "u_resolution");
+
+        function renderGL() {
+            gl.uniform1f(timeLoc, (Date.now() - start) * 0.001);
+            gl.uniform2f(resLoc, glCanvas.width, glCanvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(renderGL);
+        }
+        renderGL();
+    </script>
+</body>
+</html>

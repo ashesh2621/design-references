@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova OS Landing Page</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#8b8b8f] text-white overflow-x-hidden antialiased selection:bg-white/20 h-full min-h-screen relative w-full flex flex-col items-center justify-center" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Canvas Container -->
+    <canvas id="webgl-canvas" class="fixed top-0 left-0 w-full h-full -z-20 pointer-events-none opacity-40"></canvas>
+
+    <!-- Simulated Framing Silhouettes (Left) -->
+    <div class="fixed top-0 left-0 w-1/4 h-full -z-10 pointer-events-none" style="background: radial-gradient(circle at 0% 50%, rgba(20,20,22,0.8) 0%, rgba(20,20,22,0) 70%); mix-blend-mode: multiply;"></div>
+    <svg class="fixed top-0 left-0 w-[30vw] h-full -z-10 text-[#1a1a1c] fill-current opacity-90 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <path d="M0,0 L20,0 L15,15 L25,30 L10,50 L30,70 L15,85 L20,100 L0,100 Z" style="filter: blur(2px);"></path>
+    </svg>
+
+    <!-- Simulated Framing Silhouettes (Right) -->
+    <div class="fixed top-0 right-0 w-1/4 h-full -z-10 pointer-events-none" style="background: radial-gradient(circle at 100% 50%, rgba(20,20,22,0.8) 0%, rgba(20,20,22,0) 70%); mix-blend-mode: multiply;"></div>
+    <svg class="fixed top-0 right-0 w-[25vw] h-full -z-10 text-[#151517] fill-current opacity-90 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <path d="M100,0 L80,0 L85,20 L75,40 L90,60 L70,80 L85,100 L100,100 Z" style="filter: blur(2px);"></path>
+    </svg>
+
+
+    <!-- Header -->
+    <header class="absolute top-8 w-full flex justify-center items-center gap-2 z-20 text-[#e4e4e5]">
+        <iconify-icon icon="solar:sun-linear" class="text-xl" style="stroke-width: 1.5;"></iconify-icon>
+        <span class="text-lg tracking-tight font-normal">Nova OS</span>
+    </header>
+
+    <!-- Background Serif Text -->
+    <div class="absolute inset-0 flex items-center justify-center -z-10 pointer-events-none px-4">
+        <h1 id="reveal-text" class="text-6xl md:text-8xl text-[#e4e4e5]/90 tracking-tight text-center leading-tight whitespace-nowrap" style="font-family: 'Instrument Serif', serif;">
+            Elevate strategy.<br>Drive results.
+        </h1>
+    </div>
+
+    <!-- Center UI Components -->
+    <main class="relative z-10 flex flex-col items-center justify-center w-full max-w-sm px-4 mt-12 mb-20 gap-3">
+
+        <!-- Faded Card 1: Past Event -->
+        <div class="w-full rounded-[18px] relative group opacity-30 pointer-events-none" style="background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 100%); padding: 1px;">
+            <div class="w-full rounded-[17px] p-4 flex flex-col gap-3 backdrop-blur-xl relative overflow-hidden"
+                 style="background: linear-gradient(180deg, #38383a 0%, #2b2b2d 100%);
+                        box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -1px 2px rgba(0,0,0,0.5), 0 10px 20px -5px rgba(0,0,0,0.3);">
+                <div class="flex items-center justify-between text-[#a1a1a3]">
+                    <div class="flex items-center gap-1.5 text-xs font-normal">
+                        <iconify-icon icon="solar:clock-circle-linear" class="text-sm" style="stroke-width: 1.5;"></iconify-icon>
+                        <span>08:00 - 09:00 Remote</span>
+                    </div>
+                </div>
+                <h3 class="text-sm text-[#e4e4e5] tracking-tight font-medium">Quarterly Review</h3>
+            </div>
+        </div>
+
+        <!-- Faded Card 2: Past Event -->
+        <div class="w-full rounded-[18px] relative group opacity-60 pointer-events-none" style="background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 100%); padding: 1px;">
+            <div class="w-full rounded-[17px] p-4 flex flex-col gap-3 backdrop-blur-xl relative overflow-hidden"
+                 style="background: linear-gradient(180deg, #38383a 0%, #2b2b2d 100%);
+                        box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -1px 2px rgba(0,0,0,0.5), 0 10px 20px -5px rgba(0,0,0,0.3);">
+                <div class="flex items-center justify-between text-[#a1a1a3]">
+                    <div class="flex items-center gap-1.5 text-xs font-normal">
+                        <iconify-icon icon="solar:clock-circle-linear" class="text-sm" style="stroke-width: 1.5;"></iconify-icon>
+                        <span>09:00 - 09:30 Remote</span>
+                    </div>
+                    <!-- Avatars -->
+                    <div class="flex items-center -space-x-1.5">
+                        <div class="w-5 h-5 rounded-full bg-[#5a5a5c] border border-[#38383a] overflow-hidden flex items-center justify-center text-[8px] text-white/50">J</div>
+                        <div class="w-5 h-5 rounded-full bg-[#4a4a4c] border border-[#38383a] overflow-hidden flex items-center justify-center text-[8px] text-white/50">S</div>
+                    </div>
+                </div>
+                <h3 class="text-sm text-[#e4e4e5] tracking-tight font-medium">Design Sync</h3>
+            </div>
+        </div>
+
+        <!-- Top Card: Event Details -->
+        <div class="w-full rounded-[18px] relative group" style="background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 100%); padding: 1px;">
+            <div class="w-full rounded-[17px] p-4 flex flex-col gap-3 backdrop-blur-xl relative overflow-hidden"
+                 style="background: linear-gradient(180deg, #38383a 0%, #2b2b2d 100%);
+                        box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -1px 2px rgba(0,0,0,0.5), 0 10px 20px -5px rgba(0,0,0,0.3);">
+
+                <div class="flex items-center justify-between text-[#a1a1a3]">
+                    <div class="flex items-center gap-1.5 text-xs font-normal">
+                        <iconify-icon icon="solar:clock-circle-linear" class="text-sm" style="stroke-width: 1.5;"></iconify-icon>
+                        <span>10:00 - 11:00 Remote</span>
+                    </div>
+
+                    <!-- Avatars -->
+                    <div class="flex items-center -space-x-1.5">
+                        <div class="w-5 h-5 rounded-full bg-[#5a5a5c] border border-[#38383a] overflow-hidden flex items-center justify-center text-[8px] text-white/50">A</div>
+                        <div class="w-5 h-5 rounded-full bg-[#4a4a4c] border border-[#38383a] overflow-hidden flex items-center justify-center text-[8px] text-white/50">B</div>
+                        <div class="w-5 h-5 rounded-full bg-[#6a6a6c] border border-[#38383a] overflow-hidden flex items-center justify-center text-[8px] text-white/50">C</div>
+                    </div>
+                </div>
+
+                <h3 class="text-sm text-[#e4e4e5] tracking-tight font-medium">Annual Strategy Alignment</h3>
+            </div>
+        </div>
+
+        <!-- Bottom Card: Connection Prompt -->
+        <div class="w-full rounded-[18px] relative" style="background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.01) 100%); padding: 1px;">
+            <div class="w-full rounded-[17px] p-5 pb-6 flex flex-col gap-5 backdrop-blur-2xl relative overflow-hidden"
+                 style="background: linear-gradient(180deg, #323234 0%, #252527 100%);
+                        box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 2px rgba(0,0,0,0.6), 0 25px 50px -12px rgba(0,0,0,0.6), 0 0 40px rgba(0,0,0,0.2);">
+
+                <div class="flex flex-col gap-1.5">
+                    <h2 class="text-sm text-[#e4e4e5] tracking-tight font-medium">Sync your workflow</h2>
+                    <p class="text-xs text-[#959597] font-normal leading-relaxed pr-4">
+                        Integrate your tools to automate tasks and never miss an update.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-2.5 mt-2">
+                    <!-- Primary Button -->
+                    <button class="w-full rounded-xl py-2.5 px-4 text-xs font-medium text-[#111111] transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2"
+                            style="background: linear-gradient(180deg, #ffffff 0%, #e5e5e5 100%);
+                                   box-shadow: inset 0 -1px 1px rgba(0,0,0,0.15), inset 0 1px 1px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.2);">
+                        <iconify-icon icon="logos:google-icon" class="text-[14px]"></iconify-icon>
+                        Authenticate with Google
+                    </button>
+
+                    <!-- Secondary Button -->
+                    <button class="w-full flex items-center justify-center gap-2 text-center text-xs font-normal text-[#959597] hover:text-[#e4e4e5] transition-colors py-1">
+                        <iconify-icon icon="logos:microsoft-outlook" class="text-[14px]"></iconify-icon>
+                        Authenticate with Outlook
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="absolute bottom-8 w-full flex justify-center z-20">
+        <p class="text-[11px] text-[#a1a1a3]/80 text-center max-w-lg px-6 font-normal leading-relaxed">
+            The premier operating system for enterprise. Automate workflows, compliance, and<br class="hidden sm:block"> data intelligence to scale operations seamlessly.
+        </p>
+    </footer>
+
+    <!-- Scripts for Animations -->
+    <script>
+        // --- WebGL Background Details (Three.js) ---
+        const initWebGL = () => {
+            const canvas = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+
+            // Camera
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 50;
+
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 700;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 150; // Spread over larger area
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            // Generate a radial gradient texture for glowy rounded particles
+            const canvasTexture = document.createElement('canvas');
+            canvasTexture.width = 64;
+            canvasTexture.height = 64;
+            const ctx = canvasTexture.getContext('2d');
+            const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            gradient.addColorStop(0, 'rgba(255,255,255,1)');
+            gradient.addColorStop(0.2, 'rgba(255,255,255,0.8)');
+            gradient.addColorStop(0.5, 'rgba(255,255,255,0.2)');
+            gradient.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 64, 64);
+            const texture = new THREE.CanvasTexture(canvasTexture);
+
+            // Custom Shader Material for rounded, soft glowing particles
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.8,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.5,
+                map: texture,
+                depthWrite: false, // Essential for glow blending
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // Gentle rotation
+                particlesMesh.rotation.y = elapsedTime * 0.02;
+                particlesMesh.rotation.x = elapsedTime * 0.01;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // --- GSAP Masked Reveal ---
+        const initGSAP = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const textElement = document.getElementById('reveal-text');
+            // Simple word splitter since we can't use SplitText plugin
+            const words = textElement.innerHTML.split('<br>');
+            textElement.innerHTML = '';
+
+            words.forEach((lineText, lineIndex) => {
+                const lineDiv = document.createElement('div');
+                // Ensure inline-block for transform, overflow-hidden for mask
+                lineDiv.style.display = 'inline-block';
+                lineDiv.style.overflow = 'hidden';
+                lineDiv.style.verticalAlign = 'top';
+
+                if (lineIndex > 0) {
+                     textElement.appendChild(document.createElement('br'));
+                }
+
+                const lineWords = lineText.trim().split(' ');
+                lineWords.forEach((wordText, wordIndex) => {
+                    const wordWrapper = document.createElement('span');
+                    wordWrapper.style.display = 'inline-block';
+                    wordWrapper.style.overflow = 'hidden';
+                    wordWrapper.style.paddingRight = '0.2em'; // space between words
+
+                    const innerSpan = document.createElement('span');
+                    innerSpan.style.display = 'inline-block';
+                    innerSpan.classList.add('reveal-word');
+                    innerSpan.innerHTML = wordText;
+
+                    wordWrapper.appendChild(innerSpan);
+                    lineDiv.appendChild(wordWrapper);
+                });
+
+                textElement.appendChild(lineDiv);
+            });
+
+            // Animate
+            gsap.fromTo('.reveal-word',
+                {
+                    y: '100%',
+                    opacity: 0,
+                    rotationZ: 2
+                },
+                {
+                    y: '0%',
+                    opacity: 1,
+                    rotationZ: 0,
+                    duration: 1.2,
+                    ease: 'power4.out',
+                    stagger: 0.1,
+                    scrollTrigger: {
+                        trigger: 'body',
+                        start: 'top top',
+                        // Triggers immediately on load, acts as entry animation
+                    }
+                }
+            );
+
+            // Subtle float animation for the center UI
+            gsap.to('main', {
+                y: -10,
+                duration: 4,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1
+            });
+        };
+
+        // Initialize scripts
+        window.onload = () => {
+            initWebGL();
+            initGSAP();
+        };
+    </script>
+</body>
+</html>

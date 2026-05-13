@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Archives - Visualization Continuum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- Fonts to match the precise aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#111111',
+                            surface: '#18181A',
+                            accent: '#2563eb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#e4e4e7] min-h-screen w-full flex items-center justify-center px-4 pt-24 pb-12 sm:px-8 sm:pt-28 md:px-12 md:pt-32 font-sans antialiased text-zinc-100 relative overflow-x-hidden selection:bg-brand-accent selection:text-white">
+
+    <!-- Top Menu -->
+    <nav class="fixed top-0 left-0 w-full h-16 z-50 bg-[#e4e4e7]/80 backdrop-blur-md border-b border-zinc-300/50 flex items-center justify-between px-6 md:px-12 lg:px-24 transition-all duration-300">
+        <div class="flex items-center gap-2 text-brand-dark font-mono text-xs md:text-sm font-bold tracking-[0.1em] uppercase">
+            <iconify-icon icon="solar:box-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+            <span>Synthetic</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-[13px] font-medium text-zinc-600">
+            <a href="#" class="hover:text-brand-dark transition-colors duration-200">Framework</a>
+            <a href="#" class="hover:text-brand-dark transition-colors duration-200">Documentation</a>
+            <a href="#" class="hover:text-brand-dark transition-colors duration-200">Enterprise</a>
+        </div>
+        <div class="flex items-center">
+            <a href="#" class="text-xs font-medium bg-brand-dark text-white px-4 py-2 rounded-sm shadow-sm hover:bg-black transition-colors duration-200 uppercase tracking-wide">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Background Container Lines -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex justify-between px-8 md:px-24 mt-16">
+        <div class="w-[1px] h-full bg-zinc-300/50 relative">
+            <div class="absolute top-8 -left-1 w-2 h-2 border border-zinc-400 bg-[#e4e4e7]"></div>
+            <div class="absolute bottom-8 -left-1 w-2 h-2 border border-zinc-400 bg-[#e4e4e7]"></div>
+        </div>
+        <div class="hidden md:block w-[1px] h-full bg-zinc-300/30"></div>
+        <div class="w-[1px] h-full bg-zinc-300/50 relative">
+            <div class="absolute top-8 -left-1 w-2 h-2 border border-zinc-400 bg-[#e4e4e7]"></div>
+            <div class="absolute bottom-8 -left-1 w-2 h-2 border border-zinc-400 bg-[#e4e4e7]"></div>
+        </div>
+    </div>
+
+    <!-- Wrapping Container for Content and Social Proof -->
+    <div class="w-full max-w-[1200px] flex flex-col gap-6 z-10 relative">
+
+        <!-- Main Card with Border Gradient -->
+        <div class="relative w-full h-[85vh] max-h-[800px] min-h-[600px] rounded-sm overflow-hidden shadow-2xl shadow-black/20 group" style="background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.4) 100%); padding: 1px;">
+
+            <div class="w-full h-full bg-brand-surface rounded-sm overflow-hidden flex flex-col md:flex-row relative">
+
+                <!-- Left Panel (Content) -->
+                <div class="w-full md:w-[38%] h-full bg-brand-dark p-8 md:p-12 lg:p-16 flex flex-col justify-between relative z-20 shadow-[10px_0_30px_-10px_rgba(0,0,0,0.5)]">
+
+                    <!-- Header -->
+                    <div class="flex flex-col items-start space-y-16">
+                        <div class="inline-block bg-zinc-200 text-brand-dark px-2.5 py-1 text-[9px] font-mono uppercase tracking-[0.2em] font-bold">
+                            SYNTHETIC ARCHIVES LTD.
+                        </div>
+
+                        <div class="space-y-6">
+                            <h1 id="hero-title" class="text-3xl md:text-4xl lg:text-[42px] font-serif leading-[1.1] tracking-tight text-white font-medium">
+                                From abstraction to form. The five stages of realization.
+                            </h1>
+                            <p class="text-xs md:text-[13px] text-zinc-400 font-sans leading-relaxed max-w-[90%]">
+                                A responsive structural framework where spatial data exists on a continuum, from raw point clouds to full photorealistic environments. Slide the timeline to observe how architectural logic evolves across states. Elements blend seamlessly as you transition.
+                            </p>
+
+                            <!-- CTA Injection -->
+                            <div class="pt-4">
+                                <a href="#" class="inline-flex items-center gap-2 bg-white text-brand-dark px-6 py-3 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wide hover:bg-zinc-200 transition-colors duration-200 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                                    Initialize Framework
+                                    <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5"></iconify-icon>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Slider Area -->
+                    <div class="w-full mt-12 pb-2">
+                        <!-- Custom Slider Element -->
+                        <div id="fidelity-slider" class="relative h-6 w-full cursor-pointer flex items-center group/slider touch-none">
+                            <!-- Background Track -->
+                            <div class="absolute left-0 right-0 h-[1px] bg-zinc-800 transition-colors group-hover/slider:bg-zinc-700"></div>
+                            <!-- Active Track -->
+                            <div id="slider-fill" class="absolute left-0 h-[1px] bg-zinc-400 w-1/2 transition-colors"></div>
+                            <!-- Thumb -->
+                            <div id="slider-thumb" class="absolute left-1/2 w-3.5 h-3.5 bg-zinc-100 rounded-full -translate-x-1/2 shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:scale-125 transition-transform duration-200 z-10"></div>
+
+                            <!-- Invisible Hit Area for easier dragging -->
+                            <div class="absolute inset-y-[-10px] inset-x-0 bg-transparent"></div>
+                        </div>
+
+                        <!-- Labels -->
+                        <div class="flex justify-between w-full mt-5 relative">
+                            <span class="slider-label text-[8px] md:text-[9px] font-mono uppercase tracking-[0.15em] text-zinc-600 transition-colors duration-300">POINT CLOUD</span>
+                            <span class="slider-label text-[8px] md:text-[9px] font-mono uppercase tracking-[0.15em] text-zinc-600 transition-colors duration-300">WIREFRAME</span>
+                            <span class="slider-label text-[8px] md:text-[9px] font-mono uppercase tracking-[0.15em] text-white font-bold transition-colors duration-300 relative">
+                                HYBRID
+                                <!-- Small dot indicator below active label -->
+                                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full opacity-100 transition-opacity"></div>
+                            </span>
+                            <span class="slider-label text-[8px] md:text-[9px] font-mono uppercase tracking-[0.15em] text-zinc-600 transition-colors duration-300">TEXTURED</span>
+                            <span class="slider-label text-[8px] md:text-[9px] font-mono uppercase tracking-[0.15em] text-zinc-600 transition-colors duration-300">PHOTOREAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel (Image & Dither & Stars) -->
+                <div class="w-full md:w-[62%] h-full relative overflow-hidden bg-black flex-1">
+
+                    <!-- Base Image Layer -->
+                    <img id="base-image"
+                        src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5ee0a38a-b5d3-4531-8793-98beed4af162_1600w.jpg"
+                        alt="Futuristic Architecture"
+                        class="absolute inset-0 w-full h-full object-cover transition-all duration-75 ease-linear"
+                        style="filter: grayscale(50%) contrast(1.1) brightness(0.9);" />
+
+                    <!-- 1px Dither Pattern Mask Layer -->
+                    <div id="dither-layer"
+                        class="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen transition-opacity duration-75 ease-linear"
+                        style="
+                            background-image:
+                                linear-gradient(45deg, #2563eb 25%, transparent 25%, transparent 75%, #2563eb 75%, #2563eb),
+                                linear-gradient(45deg, #2563eb 25%, transparent 25%, transparent 75%, #2563eb 75%, #2563eb);
+                            background-size: 2px 2px;
+                            background-position: 0 0, 1px 1px;
+                            opacity: 0.8;
+                        ">
+                    </div>
+
+                    <!-- Falling Stars Overlay (Top Left to Bottom Right) -->
+                    <div class="absolute inset-0 z-30 pointer-events-none overflow-hidden flex items-center justify-center mix-blend-screen opacity-90">
+                        <div class="w-[250%] h-[250%] absolute rotate-45 flex flex-col justify-center gap-32 md:gap-48">
+                            <!-- Star 1 -->
+                            <div class="star-wrapper w-full flex items-center justify-start h-[2px]">
+                                <div class="w-32 md:w-48 h-[2px] bg-gradient-to-r from-transparent to-white relative rounded-full ml-[15%]">
+                                    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white shadow-[0_0_10px_2px_#fff] rounded-full"></div>
+                                </div>
+                            </div>
+                            <!-- Star 2 -->
+                            <div class="star-wrapper w-full flex items-center justify-start h-[4px]">
+                                <div class="w-48 md:w-64 h-[3px] bg-gradient-to-r from-transparent to-brand-accent relative rounded-full ml-[35%] opacity-80">
+                                    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-accent shadow-[0_0_12px_3px_#2563eb] rounded-full"></div>
+                                </div>
+                            </div>
+                            <!-- Star 3 -->
+                            <div class="star-wrapper w-full flex items-center justify-start h-[1px]">
+                                <div class="w-24 md:w-32 h-[1px] bg-gradient-to-r from-transparent to-white/80 relative rounded-full ml-[5%]">
+                                    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[2px] h-[2px] bg-white shadow-[0_0_8px_1px_#fff] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional subtle vignette to blend edges -->
+                    <div class="absolute inset-0 pointer-events-none z-40" style="background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.6) 100%);"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Social Proof Grid Box below -->
+        <div class="w-full relative border border-zinc-300/50 bg-[#e4e4e7]/60 backdrop-blur-sm p-5 sm:p-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6" style="background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.0) 100%);">
+            <!-- Framed Grid L-brackets -->
+            <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-zinc-400"></div>
+            <div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-zinc-400"></div>
+            <div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-zinc-400"></div>
+            <div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-zinc-400"></div>
+
+            <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-bold text-center md:text-left shrink-0">Employed by visionary structural studios</span>
+
+            <div class="flex items-center justify-center flex-wrap gap-6 sm:gap-12 text-zinc-500">
+                <div class="flex items-center gap-2 hover:text-zinc-800 transition-colors cursor-pointer"><iconify-icon icon="solar:buildings-linear" class="text-xl"></iconify-icon><span class="text-xs font-serif font-medium tracking-tight">Kengo & Co</span></div>
+                <div class="flex items-center gap-2 hover:text-zinc-800 transition-colors cursor-pointer"><iconify-icon icon="solar:city-linear" class="text-xl"></iconify-icon><span class="text-xs font-serif font-medium tracking-tight">Hadid Studio</span></div>
+                <div class="flex items-center gap-2 hover:text-zinc-800 transition-colors cursor-pointer"><iconify-icon icon="solar:home-angle-linear" class="text-xl"></iconify-icon><span class="text-xs font-serif font-medium tracking-tight">Foster Labs</span></div>
+                <div class="flex items-center gap-2 hover:text-zinc-800 transition-colors cursor-pointer"><iconify-icon icon="solar:smart-home-linear" class="text-xl"></iconify-icon><span class="text-xs font-serif font-medium tracking-tight">Bjarke Nexus</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 1. Masked Word Reveal Animation ---
+            const titleElement = document.getElementById('hero-title');
+            const text = titleElement.innerText;
+            titleElement.innerHTML = '';
+
+            // Wrap words for GSAP masking
+            const words = text.split(' ');
+            words.forEach(word => {
+                const wrapper = document.createElement('span');
+                wrapper.className = 'inline-block overflow-hidden align-bottom mr-[0.25em] mb-[0.05em] pt-[0.1em]';
+                const inner = document.createElement('span');
+                inner.className = 'inline-block transform translate-y-[110%] opacity-0';
+                inner.innerText = word;
+                wrapper.appendChild(inner);
+                titleElement.appendChild(document.createTextNode(' '));
+            });
+
+            // Animate words
+            gsap.to('#hero-title span span', {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                stagger: 0.04,
+                ease: 'power4.out',
+                delay: 0.3
+            });
+
+            // --- 2. Falling Stars Animation ---
+            gsap.utils.toArray('.star-wrapper').forEach((star, i) => {
+                gsap.fromTo(star,
+                    { xPercent: -100 },
+                    { xPercent: 100, duration: 2.5 + (i * 1.2), repeat: -1, ease: "none", delay: i * 0.5 }
+                );
+            });
+
+            // --- 3. Custom Slider & Dither Logic ---
+            const slider = document.getElementById('fidelity-slider');
+            const thumb = document.getElementById('slider-thumb');
+            const fill = document.getElementById('slider-fill');
+            const labels = document.querySelectorAll('.slider-label');
+
+            const baseImg = document.getElementById('base-image');
+            const ditherLayer = document.getElementById('dither-layer');
+
+            let isDragging = false;
+
+            // Set initial state (50% - Hybrid)
+            let currentPercent = 0.5;
+
+            function updateUI(percent) {
+                // Constrain 0 to 1
+                percent = Math.max(0, Math.min(1, percent));
+
+                // Update Slider Visuals
+                thumb.style.left = `${percent * 100}%`;
+                fill.style.width = `${percent * 100}%`;
+
+                // Update Labels
+                const numLabels = labels.length;
+                const step = 1 / (numLabels - 1);
+                const activeIndex = Math.round(percent / step);
+
+                labels.forEach((label, idx) => {
+                    const dot = label.querySelector('div');
+                    if (idx === activeIndex) {
+                        label.classList.remove('text-zinc-600');
+                        label.classList.add('text-white', 'font-bold');
+                        if(!dot) {
+                            label.innerHTML += `<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full opacity-100 transition-opacity"></div>`;
+                        }
+                    } else {
+                        label.classList.add('text-zinc-600');
+                        label.classList.remove('text-white', 'font-bold');
+                        if(dot) dot.remove();
+                    }
+                });
+
+                // Update Image & Dither Effects
+                const rawIntensity = 1 - percent;
+
+                // Adjust image filter
+                const grayVal = rawIntensity * 100;
+                const contrastVal = 1 + (rawIntensity * 0.4);
+                const brightnessVal = 1 - (rawIntensity * 0.2);
+
+                baseImg.style.filter = `grayscale(${grayVal}%) contrast(${contrastVal}) brightness(${brightnessVal})`;
+
+                // Adjust dither opacity based on slider
+                ditherLayer.style.opacity = rawIntensity * 1.5;
+
+                // Optional: subtle scale effect on image based on slider
+                baseImg.style.transform = `scale(${1 + (percent * 0.05)})`;
+            }
+
+            // Event Listeners for Custom Slider
+            function handleMove(clientX) {
+                if (!isDragging) return;
+                const rect = slider.getBoundingClientRect();
+                let x = clientX - rect.left;
+                let percent = x / rect.width;
+                updateUI(percent);
+            }
+
+            slider.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                handleMove(e.clientX);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) handleMove(e.clientX);
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            // Touch support
+            slider.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                handleMove(e.touches[0].clientX);
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                if (isDragging) handleMove(e.touches[0].clientX);
+            });
+
+            window.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            // Initialize
+            updateUI(currentPercent);
+
+            // Add subtle entry animation for the right panel
+            gsap.fromTo(baseImg,
+                { scale: 1.1, opacity: 0 },
+                { scale: 1.025, opacity: 1, duration: 1.5, ease: "power2.out" }
+            );
+        });
+    </script>
+</body>
+</html>

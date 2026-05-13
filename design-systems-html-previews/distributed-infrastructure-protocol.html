@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Infrastructure Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="font-sans antialiased text-slate-200 bg-slate-950 flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Left Content / Control Panel -->
+    <aside class="w-full lg:w-[420px] xl:w-[480px] flex-shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800 bg-slate-950/90 backdrop-blur-md z-20 relative px-8 py-12 lg:px-12 lg:py-16">
+
+        <div>
+            <!-- Branding / Top Label -->
+            <div class="flex items-center gap-3 text-cyan-500/80">
+                <iconify-icon icon="solar:server-square-linear" width="20" style="stroke-width: 1.5;"></iconify-icon>
+                <span class="text-xs tracking-widest uppercase font-medium">Core Network</span>
+            </div>
+
+            <!-- Hero Section -->
+            <h1 class="text-4xl lg:text-5xl font-light tracking-tight text-white mt-12 leading-tight">
+                Distributed <br>computation at <br>global scale.
+            </h1>
+            <p class="mt-6 text-sm text-slate-400 leading-relaxed max-w-sm">
+                The foundational protocol for deploying, verifying, and scaling decentralized edge applications with zero compromise on reliability.
+            </p>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 gap-x-8 gap-y-10 mt-16">
+                <div>
+                    <div class="text-3xl font-light text-white tracking-tight">350+</div>
+                    <div class="text-[0.65rem] sm:text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest">Edge Nodes</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-light text-white tracking-tight">$9.4T</div>
+                    <div class="text-[0.65rem] sm:text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest">Settled Volume</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-light text-white tracking-tight">99.999%</div>
+                    <div class="text-[0.65rem] sm:text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest">Uptime SLA</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-light text-white tracking-tight">1.5B+</div>
+                    <div class="text-[0.65rem] sm:text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest">Daily Ops</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls & Status -->
+        <div class="mt-16 pt-8 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex gap-2">
+                <button id="playbackToggle" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-all cursor-pointer" aria-label="Toggle Animation">
+                    <iconify-icon icon="solar:pause-linear" width="18" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+                <button class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-all cursor-pointer" aria-label="Settings">
+                    <iconify-icon icon="solar:settings-linear" width="18" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-900/50 border border-slate-800/50">
+                <div class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </div>
+                <span class="text-xs text-slate-400 font-medium tracking-wide">System Online</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Right Visualization Canvas -->
+    <main class="flex-grow relative overflow-hidden min-h-[400px] lg:min-h-screen bg-[#020617]">
+        <!-- Subtle shadow overlay for seamless blending on desktop -->
+        <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none hidden lg:block"></div>
+
+        <canvas id="telemetryCanvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('telemetryCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+        let dataStreams = [];
+        let isAnimating = true;
+        let reqFrameId;
+
+        function handleResize() {
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            initializeStreams();
+        }
+
+        class DataStream {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                // Shifted to a horizontal left-to-right flow
+                this.x = initial ? Math.random() * width : -150;
+                this.y = Math.random() * height;
+                this.speed = 1.2 + Math.random() * 3.5;
+                this.length = 30 + Math.random() * 180;
+                this.opacity = Math.random() * 0.7 + 0.1;
+                this.thickness = 0.5 + Math.random() * 1.5;
+
+                // Color palette shifted to Cyan/Indigo for dark mode
+                this.hue = 190 + Math.random() * 50;
+                this.lightness = 50 + Math.random() * 20;
+            }
+
+            update() {
+                this.x += this.speed;
+                if (this.x - this.length > width) {
+                    this.reset();
+                }
+            }
+
+            render() {
+                const headColor = `hsla(${this.hue}, 80%, ${this.lightness}%, ${this.opacity})`;
+                const tailColor = `hsla(${this.hue}, 80%, ${this.lightness}%, 0)`;
+
+                // Draw trail
+                ctx.beginPath();
+                const gradient = ctx.createLinearGradient(this.x - this.length, this.y, this.x, this.y);
+                gradient.addColorStop(0, tailColor);
+                gradient.addColorStop(1, headColor);
+
+                ctx.moveTo(this.x - this.length, this.y);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = this.thickness;
+                ctx.stroke();
+
+                // Draw leading node
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.thickness * 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 100%, ${this.lightness + 20}%, ${this.opacity * 1.5})`;
+                ctx.fill();
+            }
+        }
+
+        function initializeStreams() {
+            dataStreams = [];
+            const streamCount = window.innerWidth < 1024 ? 100 : 250;
+            for(let i = 0; i < streamCount; i++) {
+                dataStreams.push(new DataStream());
+            }
+        }
+
+        function processFrame() {
+            if (!isAnimating) return;
+
+            // Subtle fade for motion blur effect
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+
+            dataStreams.forEach(stream => {
+                stream.update();
+                stream.render();
+            });
+
+            reqFrameId = requestAnimationFrame(processFrame);
+        }
+
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(reqFrameId);
+            handleResize();
+            if(isAnimating) {
+                // Clear fully on resize to prevent smearing
+                ctx.clearRect(0, 0, width, height);
+                processFrame();
+            }
+        });
+
+        // Init
+        handleResize();
+        ctx.clearRect(0, 0, width, height);
+        processFrame();
+
+        // Controls
+        const toggleBtn = document.getElementById('playbackToggle');
+        toggleBtn.addEventListener('click', () => {
+            isAnimating = !isAnimating;
+            if (isAnimating) {
+                toggleBtn.innerHTML = '<iconify-icon icon="solar:pause-linear" width="18" style="stroke-width: 1.5;"></iconify-icon>';
+                processFrame();
+            } else {
+                toggleBtn.innerHTML = '<iconify-icon icon="solar:play-linear" width="18" style="stroke-width: 1.5;"></iconify-icon>';
+                cancelAnimationFrame(reqFrameId);
+            }
+        });
+    </script>
+</body>
+</html>

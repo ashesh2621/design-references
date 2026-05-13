@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Agency - Motion Opener</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased h-screen w-screen overflow-hidden flex flex-col relative selection:bg-green-500/30 selection:text-green-200" style="font-family: 'Inter', sans-serif; background-color: #050505; color: #f5f5f5;">
+
+    <!-- WebGL Laser Background -->
+    <canvas id="laser-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- CSS Halftone Layer -->
+    <div class="halftone-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle, #22c55e 0.5px, transparent 0.5px); background-size: 6px 6px; opacity: 0.05; pointer-events: none; z-index: 0;"></div>
+
+    <!-- Canvas Animated Halftone Dots Maps -->
+    <div class="absolute top-0 left-0 w-full h-[50vh] pointer-events-none z-10 hidden md:block">
+        <div class="dot-map absolute top-12 left-[10%] w-[400px] h-[300px]">
+            <canvas id="canvas-tk" class="w-full h-full"></canvas>
+            <div class="map-label absolute top-[60%] left-[55%] text-xs font-medium text-[#22c55e] tracking-widest translate-x-4 -translate-y-2">TOKYO</div>
+        </div>
+        <div class="dot-map absolute top-8 right-[5%] w-[500px] h-[350px]">
+            <canvas id="canvas-ky" class="w-full h-full"></canvas>
+            <div class="map-label absolute top-[28%] left-[45%] text-xs font-medium text-[#22c55e] tracking-widest translate-x-4 -translate-y-2">KYOTO</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col justify-end px-6 md:px-12 lg:px-16 pb-8 pt-[40vh] max-w-[1800px] mx-auto w-full z-20 relative">
+
+        <!-- Headline -->
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-normal tracking-tighter leading-[1.05] max-w-[1200px]" id="headline">
+            Forged in
+            <span class="inline-block overflow-hidden align-middle mx-[0.2em] -translate-y-[0.1em]">
+                <!-- Image Wrapper -->
+                <span class="img-reveal-inner block will-change-transform pr-0 p-[1px] bg-gradient-to-br from-green-400/50 via-green-800/20 to-green-300/40 rounded-sm shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1600&auto=format&fit=crop" alt="Kyoto Heritage Studio" class="w-24 h-12 md:w-36 md:h-20 lg:w-48 lg:h-[6.5rem] object-cover rounded-[1px] block mix-blend-luminosity opacity-90" />
+                </span>
+            </span>
+            Kyoto, <br class="hidden md:block"/>scaling across global networks.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="mt-8 md:mt-10 text-lg md:text-2xl lg:text-3xl font-light tracking-tight text-neutral-400 leading-[1.3] max-w-[1000px]" id="subhead">
+            Operating from our sanctuary in the historic district, we orchestrate global initiatives, extending our digital infrastructure through Asian hubs and worldwide networks.
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-6 md:px-12 lg:px-16 pb-8 pt-12 flex justify-between items-end w-full max-w-[1800px] mx-auto z-20 relative">
+        <div class="foot-item text-[#22c55e] font-medium text-2xl tracking-tighter leading-none" aria-label="Company Logo">X</div>
+        <div class="foot-item text-xs md:text-xs font-normal tracking-widest text-neutral-500">2030</div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin();
+
+        // 1. Text Splitting Function for Orchestrated Reveal
+        function splitText(elementId, type = "slide") {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+
+            const childNodes = Array.from(el.childNodes);
+            el.innerHTML = '';
+
+            childNodes.forEach(node => {
+                if (node.nodeType === 3) {
+                    const words = node.textContent.split(/\s+/).filter(w => w.trim() !== '');
+                    words.forEach(word => {
+                        const wrapper = document.createElement('span');
+                        wrapper.style.display = 'inline-block';
+                        wrapper.style.verticalAlign = 'top';
+                        wrapper.style.marginRight = '-0.05em';
+
+                        if (type === "slide") {
+                            wrapper.style.overflow = 'hidden';
+                            wrapper.innerHTML = `<span class="reveal-inner" style="display: inline-block; will-change: transform; padding-right: 0.25em; padding-bottom: 0.1em;">${word}</span>`;
+                        } else {
+                            wrapper.style.overflow = 'visible';
+                            wrapper.innerHTML = `<span class="word-inner" style="display: inline-block; will-change: transform; padding-right: 0.25em;">${word}</span>`;
+                        }
+                        el.appendChild(wrapper);
+                    });
+                } else if (node.nodeType === 1) {
+                    el.appendChild(node);
+                }
+            });
+        }
+
+        // 2. Cinematic GSAP Master Timeline
+        window.addEventListener('load', () => {
+            splitText('headline', 'slide');
+            splitText('subhead', 'fade');
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReducedMotion) {
+                gsap.from('main, footer, .dot-map, .halftone-overlay', { opacity: 0, duration: 1, stagger: 0.2 });
+                return;
+            }
+
+            const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+            // Base Scene State
+            gsap.set('#laser-canvas', { scale: 1.8, opacity: 0, filter: "blur(30px)" });
+            gsap.set('.halftone-overlay', { opacity: 0 });
+            gsap.set('.dot-map', { scale: 0.5, opacity: 0, filter: "blur(20px)" });
+            gsap.set('.map-label', { opacity: 0, letterSpacing: "-0.2em" });
+
+            gsap.set('#headline .reveal-inner', { y: '120%', skewY: 8, transformOrigin: "0% 100%" });
+            gsap.set('.img-reveal-inner', { scale: 0, filter: "blur(15px)", rotation: -15 });
+
+            gsap.set('#subhead .word-inner', { opacity: 0, scale: 1.5, filter: "blur(12px)", y: 20 });
+            gsap.set('footer .foot-item', { opacity: 0, y: 15 });
+
+            // SEQ 1: IGNITION
+            tl.to('#laser-canvas', { opacity: 1, scale: 1, filter: "blur(0px)", duration: 3.5, ease: "power4.inOut" })
+              .to('.halftone-overlay', { opacity: 0.05, duration: 2 }, "-=1.5");
+
+            // SEQ 2: NETWORK NODES
+            tl.to('.dot-map', { opacity: 1, scale: 1, filter: "blur(0px)", duration: 2.5, stagger: 0.15, ease: "power4.out" }, "-=2.5")
+              .to('.map-label', { opacity: 1, letterSpacing: "0.1em", duration: 1.2, stagger: 0.1, ease: "power3.out" }, "-=2")
+              .to('.map-label', { opacity: 0.4, duration: 0.05, yoyo: true, repeat: 5 }, "-=1.5");
+
+            // SEQ 3: THE BUILD (Headline Focus)
+            tl.to('#headline .reveal-inner', { y: '0%', skewY: 0, duration: 1.4, stagger: 0.03, ease: "expo.out" }, "-=1.2")
+              .to('.img-reveal-inner', { scale: 1, filter: "blur(0px)", rotation: 0, duration: 2, ease: "elastic.out(1, 0.7)" }, "-=1.2");
+
+            // SEQ 4: THE RESOLVE (Subhead & Interface)
+            tl.to('#subhead .word-inner', { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, duration: 1.2, stagger: 0.01, ease: "power3.out" }, "-=1.0")
+              .to('footer .foot-item', { opacity: 1, y: 0, duration: 1.5, stagger: 0.1, ease: "power2.out" }, "-=0.5");
+
+            // Infinite Master Drift
+            gsap.to(['main', '.dot-map'], { scale: 1.02, duration: 20, ease: "none", delay: 1 });
+        });
+
+        // 3. WebGL Laser Background Component
+        function initLaser() {
+            const canvas = document.getElementById('laser-canvas');
+            const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+            if (!gl) return;
+
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+                float noise(vec2 p) {
+                    vec2 i = floor(p); vec2 f = fract(p);
+                    f = f * f * (3.0 - 2.0 * f);
+                    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+                }
+                float fbm(vec2 p) {
+                    float v = 0.0; float a = 0.5;
+                    for(int i=0; i<4; i++) { v += a * noise(p); p *= 2.0; a *= 0.5; }
+                    return v;
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    float x = uv.x - 0.5;
+                    float y = uv.y;
+                    vec2 p = uv * vec2(u_resolution.x/u_resolution.y, 1.0);
+
+                    vec3 c_core = vec3(1.0, 1.0, 1.0);
+                    vec3 c_glow = vec3(0.13, 0.77, 0.36);
+                    vec3 c_smoke = vec3(0.03, 0.18, 0.08);
+                    vec3 c_particle = vec3(0.6, 0.95, 0.7);
+
+                    float bottomDist = 1.0 - y;
+                    float flare = smoothstep(0.8, 1.0, bottomDist);
+                    float spread = 1.0 + pow(flare, 4.0) * 4.0;
+                    float ax = x / spread;
+
+                    float core = exp(-abs(ax) * 4000.0);
+                    float innerGlow = exp(-abs(ax) * 600.0) * (1.0 + flare * 0.3);
+                    float outerGlow = exp(-abs(ax) * 150.0) * (0.4 + flare * 0.8);
+
+                    vec2 gridUv = uv * vec2(u_resolution.x/u_resolution.y * 700.0, 700.0);
+                    float dots = smoothstep(0.85, 1.0, sin(gridUv.x) * sin(gridUv.y));
+                    float particleMask = exp(-abs(ax) * 120.0);
+                    float particles = dots * particleMask * (0.4 + flare * 2.0);
+
+                    vec2 smokeUv = p * vec2(2.0, 1.0) - vec2(0.0, u_time * 0.12);
+                    smokeUv.x += fbm(p * 3.0 + u_time * 0.06) * 0.25;
+                    float n1 = fbm(smokeUv * 3.0);
+                    float wisps = pow(1.0 - abs(n1 * 2.0 - 1.0), 3.0);
+
+                    vec2 hairlineUv = p * vec2(4.0, 1.0) - vec2(0.0, u_time * 0.2);
+                    hairlineUv.x += fbm(p * 5.0 - u_time * 0.08) * 0.3;
+                    float n2 = fbm(hairlineUv * 6.0);
+                    float hairlines = pow(1.0 - abs(n2 * 2.0 - 1.0), 6.0);
+
+                    float smokeMask = exp(-abs(ax) * 45.0) * (0.8 + flare * 0.5);
+                    float smoke = (wisps * 0.8 + hairlines * 1.5) * smokeMask * 1.5;
+
+                    float pulse = 1.0 + 0.05 * sin(u_time * 4.0);
+
+                    vec3 color = vec3(0.02, 0.02, 0.02);
+                    color += core * c_core * 1.8;
+                    color += innerGlow * c_glow * pulse;
+                    color += outerGlow * c_glow * 0.5 * pulse;
+                    color += particles * c_particle * pulse;
+                    color += smoke * c_smoke;
+
+                    float ambientPool = exp(-abs(x) * 6.0) * pow(flare, 5.0) * 0.2;
+                    color += ambientPool * c_glow;
+
+                    vec2 rotCoord = vec2(
+                        (gl_FragCoord.x * 0.707 - gl_FragCoord.y * 0.707),
+                        (gl_FragCoord.x * 0.707 + gl_FragCoord.y * 0.707)
+                    );
+                    float ht = sin(rotCoord.x * 2.5) * sin(rotCoord.y * 2.5);
+
+                    float intensity = max(color.r, max(color.g, color.b));
+                    float halftoneMask = step(ht * 0.5 + 0.5, intensity * 2.5);
+
+                    float coreMask = smoothstep(0.4, 0.8, intensity);
+                    color = mix(color * (halftoneMask * 0.6 + 0.4), color, coreMask);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            }
+
+            const program = gl.createProgram();
+            gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vsSource));
+            gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLoc = gl.getUniformLocation(program, "u_time");
+            const resLoc = gl.getUniformLocation(program, "u_resolution");
+
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform2f(resLoc, canvas.width, canvas.height);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            let startTime = performance.now();
+            function render() {
+                gl.uniform1f(timeLoc, (performance.now() - startTime) / 1000.0);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+        initLaser();
+
+        // 4. Canvas Animated Halftone Dot Maps Component
+        function initDotMap(canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width, height;
+            const spacing = 6;
+            const radius = 0.5;
+            let time = 0;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                width = rect.width;
+                height = rect.height;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.scale(dpr, dpr);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            const cols = Math.floor(width / spacing);
+            const rows = Math.floor(height / spacing);
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        const x = i * spacing;
+                        const y = j * spacing;
+
+                        const nx = i / cols;
+                        const ny = j / rows;
+                        const density = config.shape(nx, ny);
+
+                        if (density > 0) {
+                            const isHighlight = Math.abs(i - config.hx) <= 2 && Math.abs(j - config.hy) <= 2;
+                            const isCenter = i === config.hx && j === config.hy;
+
+                            ctx.beginPath();
+                            ctx.arc(x, y, radius, 0, Math.PI * 2);
+
+                            if (isHighlight) {
+                                if (isCenter) {
+                                    ctx.fillStyle = '#22c55e';
+                                } else {
+                                    ctx.fillStyle = '#ffffff';
+                                }
+                            } else {
+                                const wave = Math.sin(time + nx * 10 + ny * 10) * 0.05;
+                                const alpha = Math.min(0.4, Math.max(0.05, density * 0.25 + wave));
+                                ctx.fillStyle = `rgba(34, 197, 94, ${alpha})`;
+                            }
+
+                            ctx.fill();
+                        }
+                    }
+                }
+
+                time += 0.03;
+                requestAnimationFrame(render);
+            }
+
+            render();
+        }
+
+        initDotMap('canvas-tk', {
+            hx: 36,
+            hy: 29,
+            shape: (nx, ny) => {
+                const dx = nx - 0.4;
+                const dy = ny - 0.5;
+                const dist = Math.sqrt(dx*dx*1.5 + dy*dy);
+                return dist < 0.35 ? (1 - dist*2.5) : 0;
+            }
+        });
+
+        initDotMap('canvas-ky', {
+            hx: 38,
+            hy: 15,
+            shape: (nx, ny) => {
+                const dx = nx - 0.5;
+                const dy = ny - 0.5;
+                const dist = Math.sqrt(dx*dx + dy*dy*2.0);
+                return dist < 0.4 ? (1 - dist*2) : 0;
+            }
+        });
+    </script>
+</body>
+</html>

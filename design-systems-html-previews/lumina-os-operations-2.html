@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina OS - Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                fontSize: {
+                    'xs': ['0.75rem', { lineHeight: '1rem' }],
+                    'sm': ['0.875rem', { lineHeight: '1.25rem' }],
+                    'base': ['1rem', { lineHeight: '1.5rem' }],
+                    'lg': ['1.125rem', { lineHeight: '1.75rem' }],
+                    'xl': ['1.25rem', { lineHeight: '1.75rem' }],
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-white antialiased font-sans overflow-x-hidden selection:bg-white/20 selection:text-white" style="background-color: #080c09;">
+
+    <!-- WebGL Background -->
+    <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <!-- Technical Frame Shell -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between p-6 md:p-8 max-w-[1280px] mx-auto border-x border-white/10">
+
+        <!-- Corner Rail Markers -->
+        <div class="absolute top-0 left-0 w-1.5 h-1.5 border border-white/40 -translate-x-[0.5px] -translate-y-[0.5px]"></div>
+        <div class="absolute top-0 right-0 w-1.5 h-1.5 border border-white/40 translate-x-[0.5px] -translate-y-[0.5px]"></div>
+        <div class="absolute bottom-0 left-0 w-1.5 h-1.5 border border-white/40 -translate-x-[0.5px] translate-y-[0.5px]"></div>
+        <div class="absolute bottom-0 right-0 w-1.5 h-1.5 border border-white/40 translate-x-[0.5px] translate-y-[0.5px]"></div>
+
+        <!-- Header -->
+        <header class="w-full flex justify-center pt-2 md:pt-4">
+            <div class="flex items-center gap-2 opacity-90 relative">
+                <!-- Frame decorative line -->
+                <div class="absolute -left-12 top-1/2 w-8 h-[1px] bg-white/10"></div>
+                <div class="absolute -right-12 top-1/2 w-8 h-[1px] bg-white/10"></div>
+
+                <iconify-icon icon="solar:programming-circle-linear" width="24" height="24" class="text-white/80"></iconify-icon>
+                <div class="flex items-baseline">
+                    <span class="text-xl font-medium tracking-tight text-white/90 uppercase tracking-widest">lumina</span>
+                    <span class="text-xs font-medium text-white/50 ml-1 tracking-widest">OS</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (Cards) -->
+        <main class="flex-1 flex items-center justify-center w-full py-12">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-5 w-full max-w-5xl justify-center">
+
+                <!-- Left Action Card -->
+                <div class="card-wrapper group relative p-[1px] bg-gradient-to-b from-white/15 to-white/0 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] shrink-0 w-full md:w-[360px] h-[400px]" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <!-- Flashlight border hover effect -->
+                    <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" style="background: radial-gradient(400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.4), transparent 40%);"></div>
+
+                    <div class="relative z-10 bg-[#242424]/95 backdrop-blur-xl p-7 h-full flex flex-col overflow-hidden" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.05); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);">
+
+                        <!-- Avatars -->
+                        <div class="flex items-center">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_800w.jpg" alt="User 1" class="w-9 h-9 object-cover border-2 border-[#242424] relative z-40 bg-black/20" style="object-position: center 20%; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_800w.jpg" alt="User 2" class="w-9 h-9 object-cover border-2 border-[#242424] -ml-3 relative z-30 bg-black/20" style="object-position: center 20%; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eca707cc-a5b7-439a-b4fd-247f6106c2e1_800w.jpg" alt="User 3" class="w-9 h-9 object-cover border-2 border-[#242424] -ml-3 relative z-20 bg-black/20" style="object-position: center 20%; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/77415a2e-dcbc-4748-a29d-fced4821881a_800w.jpg" alt="User 4" class="w-9 h-9 object-cover border-2 border-[#242424] -ml-3 relative z-10 bg-black/20" style="object-position: center 20%; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                        </div>
+
+                        <!-- Content pushed to bottom -->
+                        <div class="mt-auto flex flex-col">
+                            <h2 class="text-base font-medium text-white/90 tracking-tight mb-1 uppercase">Initialize Workspace</h2>
+                            <p class="text-sm font-normal text-white/50 leading-relaxed mb-6">Connect your primary data source to import historical records, or configure settings manually.</p>
+
+                            <button class="w-full bg-white/95 hover:bg-white text-black py-2.5 px-4 flex items-center justify-center gap-2 transition-colors duration-200" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                                <iconify-icon icon="solar:refresh-circle-linear" width="18" height="18"></iconify-icon>
+                                <span class="text-sm font-medium">Sync Data Source</span>
+                            </button>
+
+                            <button class="w-full mt-3 py-2 text-sm font-medium text-white/50 hover:text-white/90 transition-colors duration-200 uppercase tracking-widest text-[10px]">
+                                Configure manually
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Cards Column (Original Right) -->
+                <div class="flex flex-col gap-4 md:gap-5 w-full md:w-[320px]">
+
+                    <!-- Top Card -->
+                    <div class="card-wrapper group relative p-[1px] bg-gradient-to-b from-white/10 to-white/0 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] h-[190px]" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                        <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" style="background: radial-gradient(400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.4), transparent 40%);"></div>
+                        <div class="relative z-10 bg-[#242424]/95 backdrop-blur-xl p-6 h-full flex flex-col" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.03); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);">
+                            <div class="w-8 h-8 border border-white/10 flex items-center justify-center mb-auto" style="clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);">
+                                <iconify-icon icon="solar:calendar-linear" width="16" height="16" class="text-[#4ade80]"></iconify-icon>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="text-sm font-medium text-white/90 tracking-tight mb-1.5 uppercase">Zero events logged</h3>
+                                <p class="text-xs font-normal text-white/50 leading-relaxed">Activity history, session notes, and automated summaries will populate here.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card -->
+                    <div class="card-wrapper group relative p-[1px] bg-gradient-to-b from-white/10 to-white/0 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] h-[190px]" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                        <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" style="background: radial-gradient(400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.4), transparent 40%);"></div>
+                        <div class="relative z-10 bg-[#242424]/95 backdrop-blur-xl p-6 h-full flex flex-col" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.03); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);">
+                            <div class="w-8 h-8 border border-white/10 flex items-center justify-center mb-auto" style="clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);">
+                                <iconify-icon icon="solar:check-square-linear" width="16" height="16" class="text-[#4ade80]"></iconify-icon>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="text-sm font-medium text-white/90 tracking-tight mb-1.5 uppercase">Queue empty</h3>
+                                <p class="text-xs font-normal text-white/50 leading-relaxed">Pending actions and automated workflows will appear once a connection is established.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Cards Column (New) -->
+                <div class="flex flex-col gap-4 md:gap-5 w-full md:w-[320px]">
+
+                    <!-- Top New Card (Usage / Visual) -->
+                    <div class="card-wrapper group relative p-[1px] bg-gradient-to-b from-white/10 to-white/0 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] h-[190px]" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                        <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" style="background: radial-gradient(400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.4), transparent 40%);"></div>
+                        <div class="relative z-10 bg-[#242424]/95 backdrop-blur-xl p-6 h-full flex flex-col" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.03); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);">
+
+                            <!-- Aura Asset Overlay -->
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e8a73c34-737c-4f43-bbd4-ce204f94152c_3840w.webp" class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-screen pointer-events-none" alt="Abstract Data Waves">
+
+                            <div class="w-8 h-8 border border-white/10 flex items-center justify-center mb-auto relative z-10 bg-black/40" style="clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);">
+                                <iconify-icon icon="solar:graph-up-linear" width="16" height="16" class="text-[#4ade80]"></iconify-icon>
+                            </div>
+                            <div class="mt-4 relative z-10">
+                                <h3 class="text-sm font-medium text-white/90 tracking-tight mb-1.5 uppercase">Resource Usage</h3>
+                                <p class="text-xs font-normal text-white/50 leading-relaxed">Compute allocation at 42%. Memory bandwidth operating within target parameters.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom New Card (System Status) -->
+                    <div class="card-wrapper group relative p-[1px] bg-gradient-to-b from-white/10 to-white/0 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] h-[190px]" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                        <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" style="background: radial-gradient(400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.4), transparent 40%);"></div>
+                        <div class="relative z-10 bg-[#242424]/95 backdrop-blur-xl p-6 h-full flex flex-col" style="box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.03); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);">
+                            <div class="w-8 h-8 border border-white/10 flex items-center justify-center mb-auto" style="clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);">
+                                <iconify-icon icon="solar:shield-check-linear" width="16" height="16" class="text-[#4ade80]"></iconify-icon>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="text-sm font-medium text-white/90 tracking-tight mb-1.5 uppercase">System Optimal</h3>
+                                <p class="text-xs font-normal text-white/50 leading-relaxed">All core microservices and routing layers are responding actively.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full flex justify-center pb-4 md:pb-8 px-4">
+            <p id="reveal-text" class="text-xs font-normal text-white/40 max-w-[600px] text-center leading-relaxed">
+                The intelligent foundation for modern operations. Automate workflows, compliance, and deep analytics to scale effortlessly without compromising precision.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scripts for Logic and Animation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // --- 1. GSAP Masked Word Reveal with ScrollTrigger ---
+            gsap.registerPlugin(ScrollTrigger);
+
+            const footerText = document.getElementById('reveal-text');
+            if (footerText) {
+                const textContent = footerText.innerText;
+                const words = textContent.split(' ');
+                footerText.innerHTML = '';
+
+                words.forEach(word => {
+                    // Create mask container
+                    const maskSpan = document.createElement('span');
+                    maskSpan.style.display = 'inline-block';
+                    maskSpan.style.overflow = 'hidden';
+                    maskSpan.style.verticalAlign = 'bottom';
+                    maskSpan.style.paddingRight = '0.25em'; // Space between words
+
+                    // Create inner animated span
+                    const innerSpan = document.createElement('span');
+                    innerSpan.className = 'reveal-word';
+                    innerSpan.style.display = 'inline-block';
+                    innerSpan.style.transform = 'translateY(100%)';
+                    innerSpan.style.opacity = '0';
+                    innerSpan.innerText = word;
+
+                    maskSpan.appendChild(innerSpan);
+                    footerText.appendChild(maskSpan);
+                });
+
+                // Animate with ScrollTrigger
+                gsap.to('.reveal-word', {
+                    y: '0%',
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.02,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: footerText,
+                        start: "top 95%", // Trigger animation when top of footer reaches 95% of viewport
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            }
+
+            // --- 2. Flashlight Border Hover Tracker ---
+            document.querySelectorAll('.card-wrapper').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // --- 3. WebGL Mesh Background ---
+            const canvas = document.getElementById("webgl-canvas");
+            const gl = canvas.getContext("webgl");
+
+            if (!gl) {
+                console.warn("WebGL not supported");
+                return;
+            }
+
+            // Resize handler
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Shaders setup for a dark, moody fluid noise
+            const vertexShaderSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Modulo 289
+                vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+
+                // Permutation polynomial
+                vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+
+                // Simplex noise 2D
+                float snoise(vec2 v) {
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy) );
+                    vec2 x0 = v -   i + dot(i, C.xx);
+                    vec2 i1;
+                    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod289(i);
+                    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m ;
+                    m = m*m ;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 ox = floor(x + 0.5);
+                    vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                    vec3 g;
+                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    st.x *= u_resolution.x / u_resolution.y;
+
+                    // Create layered fluid motion
+                    float t = u_time * 0.15;
+
+                    vec2 pos1 = vec2(st * 1.5);
+                    float n1 = snoise(pos1 + vec2(t * 0.5, t * 0.3));
+
+                    vec2 pos2 = vec2(st * 3.0 + n1 * 0.5);
+                    float n2 = snoise(pos2 - vec2(t * 0.2, t * 0.6));
+
+                    float noiseMask = (n1 + n2) * 0.5 + 0.5; // Normalize 0 to 1
+
+                    // Palette matching slightly brighter, green-tinted moody surface
+                    vec3 colorDark = vec3(0.04, 0.05, 0.04);      // Brighter dark green base
+                    vec3 colorMid = vec3(0.08, 0.10, 0.08);       // Brighter grey/green tint
+                    vec3 colorAccent = vec3(0.10, 0.20, 0.14);    // Green accent replacing rust
+
+                    // Mix colors based on noise
+                    vec3 finalColor = mix(colorDark, colorMid, noiseMask);
+                    finalColor = mix(finalColor, colorAccent, smoothstep(0.6, 1.0, noiseMask));
+
+                    // Add subtle vignette
+                    vec2 center = gl_FragCoord.xy / u_resolution.xy - vec2(0.5);
+                    float dist = length(center);
+                    finalColor *= smoothstep(0.8, 0.2, dist);
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            // Compile shader helper
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+
+            // Setup geometry (full screen quad)
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1.0, -1.0,   1.0, -1.0,  -1.0,  1.0,
+                -1.0,  1.0,   1.0, -1.0,   1.0,  1.0
+            ]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            // Get uniforms
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            // Render loop
+            function render(time) {
+                gl.useProgram(program);
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeLocation, time * 0.001); // convert ms to s
+
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        });
+    </script>
+
+</body></html>

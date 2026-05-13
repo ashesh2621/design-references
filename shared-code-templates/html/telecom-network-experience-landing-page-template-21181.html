@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlackNGreen | Network</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background-color: #F5F5F7;
+color: #0f172a;
+overflow: hidden; /* Scroll is handled via JS to Z-axis */
+cursor: none; /* Custom cursor */
+-webkit-font-smoothing: antialiased;
+}
+/* Hide scrollbar for standard elements if any appear */
+::-webkit-scrollbar { display: none; }
+/* The specific Apple-esque premium glassmorphism */
+.glass-mat {
+background: rgba(255, 255, 255, 0.2);
+backdrop-filter: blur(24px) saturate(1.5);
+-webkit-backdrop-filter: blur(24px) saturate(1.5);
+border: 1px solid rgba(255, 255, 255, 0.4);
+/* Approximating MeshTransmissionMaterial properties:
+Thickness/IOR handled by deep inset shadow.
+Chromatic Aberration handled by offset colored shadows */
+box-shadow:
+0 30px 60px rgba(0, 0, 0, 0.05),
+inset 0 0 20px rgba(255, 255, 255, 0.5),
+1px 0 5px rgba(41, 151, 255, 0.08),  /* Blue CA edge */
+-1px 0 5px rgba(255, 50, 50, 0.05);  /* Red CA edge */
+border-radius: 1.5rem;
+transform-style: preserve-3d;
+}
+.glass-monolith {
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 100%);
+backdrop-filter: blur(40px) saturate(1.2);
+-webkit-backdrop-filter: blur(40px) saturate(1.2);
+border: 1px solid rgba(255, 255, 255, 0.3);
+box-shadow:
+0 50px 100px rgba(0, 0, 0, 0.08),
+inset 0 0 40px rgba(255, 255, 255, 0.4),
+2px 0 10px rgba(41, 151, 255, 0.05);
+border-radius: 2rem;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+/* 3D Scene Setup */
+.scene-container {
+perspective: 1200px;
+transform-style: preserve-3d;
+}
+.camera {
+transform-style: preserve-3d;
+will-change: transform, filter;
+}
+.scene-element {
+position: absolute;
+transform-style: preserve-3d;
+will-change: opacity, transform;
+transition: opacity 0.3s ease;
+}
+/* The Warp Animations */
+#loader-screen {
+transition: opacity 0.5s ease;
+}
+.pixel-zoom {
+animation: warpSpeed 0.8s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+@keyframes warpSpeed {
+0% { transform: scale(1); opacity: 1; }
+90% { transform: scale(10000); opacity: 1; }
+100% { transform: scale(10000); opacity: 0; }
+}
+/* 0.1s exact flash as requested */
+.white-flash {
+animation: flash 0.1s ease-out forwards;
+}
+@keyframes flash {
+0% { opacity: 0; background: white; }
+50% { opacity: 1; background: white; }
+100% { opacity: 0; background: transparent; }
+}
+/* Custom Cursor */
+#cursor {
+width: 32px;
+height: 32px;
+border: 1.5px solid #2997FF;
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9999;
+transform: translate(-50%, -50%);
+transition: width 0.2s, height 0.2s, background-color 0.2s;
+mix-blend-mode: difference;
+}
+#cursor.hovered {
+width: 48px;
+height: 48px;
+background-color: rgba(41, 151, 255, 0.1);
+border-color: rgba(41, 151, 255, 0.5);
+mix-blend-mode: normal;
+}
+/* Typography Adjustments */
+.text-engraved {
+background-color: #0f172a;
+color: transparent;
+text-shadow: 1px 1px 2px rgba(255,255,255,0.3);
+-webkit-background-clip: text;
+-moz-background-clip: text;
+background-clip: text;
+opacity: 0.8;
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="antialiased selection:bg-[#2997FF] selection:text-white relative w-full h-screen">
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Background Canvas (Globe & Lasers) -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-0 transition-opacity duration-1000"></canvas>
+
+    <!-- Simulated Fog Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-10 opacity-0 transition-opacity duration-1000" id="fog-overlay" style="background: radial-gradient(circle at center, transparent 20%, #F5F5F7 100%);"></div>
+
+    <!-- The 3D Z-Axis Environment -->
+    <main class="fixed inset-0 w-full h-full scene-container z-20 opacity-0" id="main-scene">
+        <div id="camera" class="w-full h-full absolute inset-0 flex items-center justify-center">
+            
+            <!-- HERO SECTION (Z = 0) -->
+            <div class="scene-element flex flex-col items-center justify-center text-center w-full max-w-7xl mx-auto px-6" data-z="0" style="transform: translateZ(0px);">
+                <!-- Hero Text -->
+                <h1 class="text-5xl md:text-8xl tracking-tighter font-medium text-slate-900 z-10 leading-none" id="hero-text">
+                    <span class="block translate-y-4 opacity-0 filter blur-sm transition-all duration-1000 ease-out delay-300 hero-word">160+ OPERATORS</span>
+                    <span class="block translate-y-4 opacity-0 filter blur-sm transition-all duration-1000 ease-out delay-500 hero-word text-[#2997FF]">CONNECTED</span>
+                </h1>
+                
+                <p class="mt-6 text-base md:text-lg font-normal text-slate-500 max-w-lg mx-auto tracking-tight translate-y-4 opacity-0 transition-all duration-1000 ease-out delay-700 hero-word">
+                    The hyper-structure powering global telecom. <br/> Scroll to traverse the network.
+                </p>
+
+                <!-- Floating UI Cards (Glassmorphism) -->
+                <div class="absolute top-[-10%] left-[-5%] w-64 p-6 glass-mat flex flex-col gap-2 hover-target translate-y-8 opacity-0 transition-all duration-1000 delay-700 hero-word">
+                    <div class="flex items-center gap-2 text-slate-500">
+                        <iconify-icon icon="solar:users-group-rounded-linear" width="20" height="20"></iconify-icon>
+                        <span class="text-xs tracking-wide uppercase">Active Nodes</span>
+                    </div>
+                    <span class="text-3xl font-medium tracking-tighter text-slate-900">3 Billion+</span>
+                </div>
+
+                <div class="absolute bottom-[-20%] right-[5%] w-72 p-6 glass-mat flex flex-col gap-2 hover-target translate-y-8 opacity-0 transition-all duration-1000 delay-1000 hero-word">
+                    <div class="flex items-center gap-2 text-slate-500">
+                        <iconify-icon icon="solar:server-square-linear" width="20" height="20"></iconify-icon>
+                        <span class="text-xs tracking-wide uppercase">Data Throughput</span>
+                    </div>
+                    <span class="text-3xl font-medium tracking-tighter text-slate-900">98.4<span class="text-lg text-slate-400"> PB/s</span></span>
+                    <div class="w-full h-1 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                        <div class="h-full bg-[#2997FF] w-3/4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THE WORK SECTION: MONOLITHS -->
+            <!-- Monolith 1 -->
+            <div class="scene-element w-[300px] h-[600px] md:w-[450px] md:h-[800px] glass-monolith absolute top-1/2 left-1/2 -mt-[300px] md:-mt-[400px] ml-[200px] md:ml-[400px] hover-target" data-z="-2000" style="transform: translateZ(-2000px);">
+                <div class="absolute inset-0 bg-white/20 rounded-[2rem] border border-white/50 m-4 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <span class="text-xs tracking-widest text-slate-400 mb-4 uppercase">Infrastructure Partner</span>
+                    <h2 class="text-6xl md:text-8xl tracking-tighter font-medium text-engraved mix-blend-multiply">MTN</h2>
+                </div>
+            </div>
+
+            <!-- Monolith 2 -->
+            <div class="scene-element w-[350px] h-[650px] md:w-[500px] md:h-[850px] glass-monolith absolute top-1/2 left-1/2 -mt-[325px] md:-mt-[425px] -ml-[550px] md:-ml-[900px] hover-target" data-z="-4000" style="transform: translateZ(-4000px);">
+                <div class="absolute inset-0 bg-white/20 rounded-[2rem] border border-white/50 m-4 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <span class="text-xs tracking-widest text-slate-400 mb-4 uppercase">Global Deployment</span>
+                    <h2 class="text-5xl md:text-7xl tracking-tighter font-medium text-engraved mix-blend-multiply">VODAFONE</h2>
+                </div>
+            </div>
+
+            <!-- Monolith 3 -->
+            <div class="scene-element w-[400px] h-[500px] md:w-[600px] md:h-[700px] glass-monolith absolute top-1/2 left-1/2 -mt-[250px] md:-mt-[350px] ml-[100px] md:ml-[200px] hover-target" data-z="-6500" style="transform: translateZ(-6500px);">
+                <div class="absolute inset-0 bg-white/20 rounded-[2rem] border border-white/50 m-4 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <span class="text-xs tracking-widest text-slate-400 mb-4 uppercase">Network Integration</span>
+                    <h2 class="text-6xl md:text-8xl tracking-tighter font-medium text-engraved mix-blend-multiply">AIRTEL</h2>
+                </div>
+            </div>
+            
+            <!-- Infinite End Point -->
+            <div class="scene-element flex flex-col items-center justify-center text-center w-full absolute top-1/2 left-1/2 -mt-[100px] -ml-[200px] w-[400px]" data-z="-9000" style="transform: translateZ(-9000px);">
+                <div class="w-16 h-16 rounded-full border border-slate-300 flex items-center justify-center mb-6 text-slate-400">
+                    <iconify-icon icon="solar:infinity-linear" width="24" height="24"></iconify-icon>
+                </div>
+                <h3 class="text-3xl tracking-tight font-medium text-slate-800">The Network is Infinite</h3>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Loading Sequence Overlay -->
+    <div id="loader-screen" class="fixed inset-0 bg-[#0f172a] z-50 flex items-center justify-center overflow-hidden">
+        <div id="warp-pixel" class="w-[2px] h-[2px] bg-white rounded-full"></div>
+    </div>
+    
+    <!-- Exact 0.1s Flash Layer -->
+    <div id="flash-layer" class="fixed inset-0 pointer-events-none z-[60] opacity-0"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // --- 1. THE WARP LOADING SEQUENCE ---
+            const loaderScreen = document.getElementById('loader-screen');
+            const warpPixel = document.getElementById('warp-pixel');
+            const flashLayer = document.getElementById('flash-layer');
+            const mainScene = document.getElementById('main-scene');
+            const bgCanvas = document.getElementById('bg-canvas');
+            const fogOverlay = document.getElementById('fog-overlay');
+            const heroWords = document.querySelectorAll('.hero-word');
+
+            // Start zoom after a tiny delay
+            setTimeout(() => {
+                warpPixel.classList.add('pixel-zoom');
+                
+                // Trigger 0.1s flash exactly as zoom finishes (0.8s)
+                setTimeout(() => {
+                    flashLayer.classList.add('white-flash');
+                    
+                    // Hide loader behind flash
+                    loaderScreen.style.display = 'none';
+                    
+                    // Reveal scene
+                    mainScene.style.opacity = '1';
+                    mainScene.style.transition = 'opacity 1s ease';
+                    bgCanvas.style.opacity = '1';
+                    fogOverlay.style.opacity = '1';
+                    
+                    // Animate hero text in (simulating particles settling)
+                    heroWords.forEach(word => {
+                        word.classList.remove('translate-y-4', 'opacity-0', 'blur-sm');
+                        word.classList.add('translate-y-0', 'opacity-100', 'blur-none');
+                    });
+
+                    // Remove flash after it finishes
+                    setTimeout(() => {
+                        flashLayer.style.display = 'none';
+                    }, 150); 
+
+                }, 800);
+            }, 500);
+
+
+            // --- 2. CUSTOM CURSOR ---
+            const cursor = document.getElementById('cursor');
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let cursorX = mouseX;
+            let cursorY = mouseY;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            // Smooth cursor follow
+            const animateCursor = () => {
+                cursorX += (mouseX - cursorX) * 0.2;
+                cursorY += (mouseY - cursorY) * 0.2;
+                cursor.style.left = `${cursorX}px`;
+                cursor.style.top = `${cursorY}px`;
+                requestAnimationFrame(animateCursor);
+            };
+            animateCursor();
+
+            // Hover states
+            document.querySelectorAll('.hover-target, a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+            });
+
+
+            // --- 3. Z-AXIS SCROLL MECHANIC ---
+            const camera = document.getElementById('camera');
+            const sceneElements = document.querySelectorAll('.scene-element');
+            let currentZ = 0;
+            let targetZ = 0;
+            const maxScrollDepth = 9500; 
+
+            window.addEventListener('wheel', (e) => {
+                // Post-Gen Requirement 2: Speed multiplied by 0.5 to feel heavy
+                const scrollSpeed = 0.5; 
+                targetZ += e.deltaY * scrollSpeed;
+                // Clamp targetZ
+                targetZ = Math.max(0, Math.min(targetZ, maxScrollDepth));
+            }, { passive: false });
+
+            // Touch support for scrolling
+            let touchStartY = 0;
+            window.addEventListener('touchstart', e => touchStartY = e.touches[0].clientY);
+            window.addEventListener('touchmove', e => {
+                const deltaY = touchStartY - e.touches[0].clientY;
+                targetZ += deltaY * 2; // slightly faster on mobile touch
+                targetZ = Math.max(0, Math.min(targetZ, maxScrollDepth));
+                touchStartY = e.touches[0].clientY;
+            });
+
+            const animateScroll = () => {
+                // Heavy lerp for smooth, massive feel
+                currentZ += (targetZ - currentZ) * 0.08;
+                
+                // Apply Z transform to camera
+                camera.style.transform = `translateZ(${currentZ}px)`;
+
+                // Speed Distortion Effect
+                const speed = Math.abs(targetZ - currentZ);
+                if(speed > 10) {
+                    camera.style.filter = `blur(${Math.min(speed * 0.02, 3)}px)`;
+                } else {
+                    camera.style.filter = 'blur(0px)';
+                }
+
+                // Depth Fog Logic (Dim elements far away or behind camera)
+                sceneElements.forEach(el => {
+                    const elZ = parseFloat(el.getAttribute('data-z'));
+                    // Since camera moves positive Z, and elements are at negative Z (placed forward in space)
+                    // The distance is currentZ + elZ.
+                    // If currentZ is 2000, and el is at -2000, distance is 0 (we are at it).
+                    const distance = currentZ + elZ; 
+
+                    if(distance > 500) {
+                        // Element is behind camera
+                        el.style.opacity = '0';
+                        el.style.pointerEvents = 'none';
+                    } else {
+                        // Element is in front. Calculate fog based on distance.
+                        // If it's very far (e.g. distance < -4000), fade it out.
+                        const fogStart = -2000;
+                        const fogEnd = -6000;
+                        
+                        if(distance < fogStart) {
+                            const opacity = 1 - ((distance - fogStart) / (fogEnd - fogStart));
+                            el.style.opacity = Math.max(0.05, opacity).toString();
+                            el.style.pointerEvents = 'none';
+                        } else {
+                            // Element is in sweet spot
+                            el.style.opacity = '1';
+                            el.style.pointerEvents = 'auto';
+                        }
+                    }
+                });
+
+                requestAnimationFrame(animateScroll);
+            };
+            animateScroll();
+
+
+            // --- 4. CANVAS GLOBE & LASERS BACKGROUND ---
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let cw, ch;
+
+            const resizeCanvas = () => {
+                cw = canvas.width = window.innerWidth;
+                ch = canvas.height = window.innerHeight;
+            };
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Generate Globe Points (Fibonacci Sphere)
+            const globePoints = [];
+            const numPoints = 160; // 160 operators connected
+            const radius = Math.min(cw, ch) * 0.25;
+
+            for (let i = 0; i < numPoints; i++) {
+                const phi = Math.acos(-1 + (2 * i) / numPoints);
+                const theta = Math.sqrt(numPoints * Math.PI) * phi;
+                
+                globePoints.push({
+                    x: Math.cos(theta) * Math.sin(phi),
+                    y: Math.sin(theta) * Math.sin(phi),
+                    z: Math.cos(phi),
+                    originalY: Math.sin(theta) * Math.sin(phi) // for slight pulsing
+                });
+            }
+
+            let angleX = 0;
+            let angleY = 0;
+            let time = 0;
+
+            const renderCanvas = () => {
+                ctx.clearRect(0, 0, cw, ch);
+                
+                // Subtle rotation
+                angleY += 0.002;
+                angleX = Math.sin(time * 0.01) * 0.2;
+                time++;
+
+                const cx = cw / 2;
+                const cy = ch / 2;
+                
+                // Calculate projected points
+                const projected = globePoints.map(p => {
+                    // Rotate Y
+                    let x = p.x * Math.cos(angleY) - p.z * Math.sin(angleY);
+                    let z = p.x * Math.sin(angleY) + p.z * Math.cos(angleY);
+                    
+                    // Rotate X
+                    let y = p.y * Math.cos(angleX) - z * Math.sin(angleX);
+                    z = p.y * Math.sin(angleX) + z * Math.cos(angleX);
+
+                    // Perspective projection
+                    const scale = 800 / (800 + z * radius);
+                    
+                    return {
+                        x: cx + x * radius * scale,
+                        y: cy + y * radius * scale,
+                        z: z,
+                        scale: scale
+                    };
+                });
+
+                // Draw Globe Wireframe
+                ctx.lineWidth = 0.5;
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.1)'; // Dark, subtle wireframe for clean look
+                
+                for(let i = 0; i < projected.length; i++) {
+                    const p1 = projected[i];
+                    // Only draw points facing forward for cleaner look
+                    if(p1.z > -0.2) {
+                        ctx.beginPath();
+                        ctx.arc(p1.x, p1.y, 1.5 * p1.scale, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(15, 23, 42, 0.4)';
+                        ctx.fill();
+
+                        // Connect near points
+                        for(let j = i + 1; j < projected.length; j++) {
+                            const p2 = projected[j];
+                            const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                            if(dist < 50 * p1.scale && p2.z > -0.2) {
+                                ctx.beginPath();
+                                ctx.moveTo(p1.x, p1.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+
+                // Draw Electric Blue Lasers based on scroll velocity and time
+                const scrollSpeed = Math.abs(targetZ - currentZ);
+                const activeLasers = Math.floor(5 + scrollSpeed * 0.5); // More lasers when scrolling
+                
+                ctx.lineWidth = 1;
+                for(let i = 0; i < activeLasers; i++) {
+                    // Pick a random point that is currently visible
+                    const pIndex = Math.floor((Math.sin(time * 0.05 + i * 10) * 0.5 + 0.5) * projected.length);
+                    const p = projected[pIndex];
+                    
+                    if(p && p.z > 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        
+                        // Edge targets
+                        const edgeX = (i % 2 === 0) ? (i % 4 === 0 ? 0 : cw) : Math.random() * cw;
+                        const edgeY = (i % 2 !== 0) ? (i % 3 === 0 ? 0 : ch) : Math.random() * ch;
+                        
+                        ctx.lineTo(edgeX, edgeY);
+                        
+                        // Laser gradient
+                        const grad = ctx.createLinearGradient(p.x, p.y, edgeX, edgeY);
+                        grad.addColorStop(0, `rgba(41, 151, 255, ${0.8 * p.scale})`);
+                        grad.addColorStop(1, 'rgba(41, 151, 255, 0)');
+                        
+                        ctx.strokeStyle = grad;
+                        ctx.stroke();
+                    }
+                }
+
+                requestAnimationFrame(renderCanvas);
+            };
+            
+            // Start canvas rendering after loading flash
+            setTimeout(renderCanvas, 1400);
+
+        });
+    </script>
+</body>
+</html>

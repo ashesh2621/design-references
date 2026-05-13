@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura System Calibration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #030303;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { display: none; }
+
+        /* Custom utility for absolute centering */
+        .absolute-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Subtle spin animations for dial rings */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-slow-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .animate-spin-slow { animation: spin-slow 120s linear infinite; }
+        .animate-spin-reverse { animation: spin-slow-reverse 180s linear infinite; }
+    </style>
+</head>
+<body class="text-zinc-200 w-full min-h-screen overflow-hidden relative flex flex-col items-center justify-center selection:bg-white/20">
+
+    <!-- WebGL Background (Subtle Smoky Sweep) -->
+    <canvas id="webgl-bg" class="fixed inset-0 z-0 pointer-events-none w-full h-full opacity-60"></canvas>
+
+    <!-- Structural Grid & Beams -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex items-center justify-center">
+        <!-- Horizontal Guide -->
+        <div class="absolute top-1/2 w-full h-px bg-white/[0.03]"></div>
+        <!-- Vertical Guides -->
+        <div class="absolute left-1/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.04] to-transparent"></div>
+        <div class="absolute left-1/2 w-px h-full bg-white/[0.04]"></div>
+        <div class="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.04] to-transparent"></div>
+
+        <!-- Center Crosshair Target -->
+        <div class="absolute absolute-center w-32 h-32 border border-white/[0.02] rounded-full"></div>
+        <div class="absolute absolute-center w-8 h-8 flex items-center justify-center">
+            <div class="w-full h-px bg-white/10 absolute"></div>
+            <div class="h-full w-px bg-white/10 absolute"></div>
+        </div>
+
+        <!-- Corner Reticles -->
+        <div class="absolute top-8 left-8 w-4 h-4 border-t border-l border-white/20"></div>
+        <div class="absolute top-8 right-8 w-4 h-4 border-t border-r border-white/20"></div>
+        <div class="absolute bottom-8 left-8 w-4 h-4 border-b border-l border-white/20"></div>
+        <div class="absolute bottom-8 right-8 w-4 h-4 border-b border-r border-white/20"></div>
+    </div>
+
+    <!-- Top Navigation Pill -->
+    <header class="fixed top-8 z-50 animate-fade-in-down">
+        <div class="flex items-center gap-6 px-8 py-3.5 bg-zinc-950/40 backdrop-blur-xl border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_10px_40px_-10px_rgba(0,0,0,0.5)] rounded-full">
+            <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></div>
+                <span class="text-[0.65rem] uppercase tracking-[0.2em] text-zinc-400 font-medium">System Core</span>
+            </div>
+            <div class="w-px h-3 bg-white/10"></div>
+            <span class="text-[0.65rem] uppercase tracking-[0.2em] text-white font-medium">Calibration</span>
+            <div class="w-px h-3 bg-white/10"></div>
+            <span class="text-[0.65rem] uppercase tracking-[0.2em] text-zinc-500 font-medium hover:text-zinc-300 transition-colors cursor-pointer">Logs</span>
+        </div>
+    </header>
+
+    <!-- Main Instrument Cluster -->
+    <main class="relative z-20 w-full max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 perspective-[1000px]">
+
+        <!-- Module 1: Cryostasis (Left) -->
+        <div class="instrument-module relative flex items-center justify-center group">
+
+            <!-- Glow Base -->
+            <div class="absolute inset-0 bg-white/5 rounded-full blur-[60px] group-hover:bg-white/10 transition-colors duration-1000 pointer-events-none"></div>
+
+            <!-- Outer Glass Shell -->
+            <div class="relative flex items-center justify-center w-[22rem] h-[22rem] sm:w-[26rem] sm:h-[26rem] bg-zinc-950/20 backdrop-blur-2xl border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.5),0_20px_50px_rgba(0,0,0,0.5)] rounded-full p-6">
+
+                <!-- Rotating SVG Text Path Ring -->
+                <div class="absolute inset-2 z-0 opacity-40 pointer-events-none animate-spin-slow">
+                    <svg viewBox="0 0 200 200" class="w-full h-full">
+                        <path id="textPathCool" d="M 100, 100 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" fill="none"/>
+                        <text class="text-[4.5px] tracking-[0.3em] uppercase fill-white font-medium">
+                            <textPath href="#textPathCool" startOffset="0%">• cryo resonance • sector alpha • phase alignment • cryo resonance • sector alpha • phase alignment </textPath>
+                        </text>
+                    </svg>
+                </div>
+
+                <!-- Inner Bezel -->
+                <div class="relative w-full h-full bg-[#050505]/80 rounded-full border border-white/[0.04] shadow-[inset_0_0_30px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden">
+
+                    <!-- Faint Center Highlight -->
+                    <div class="absolute top-0 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06)_0%,rgba(0,0,0,0)_60%)] pointer-events-none"></div>
+
+                    <!-- Canvas Calibration Ticks -->
+                    <canvas id="ticks-cryo" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+                    <!-- Core Readout -->
+                    <div class="relative z-20 flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-2 mb-2">
+                            <iconify-icon icon="solar:snowflake-linear" width="16" height="16" stroke-width="1.5" class="text-white/60"></iconify-icon>
+                            <span class="text-[0.6rem] uppercase tracking-[0.25em] text-white/60 font-medium">Cryo Target</span>
+                        </div>
+
+                        <div class="relative flex items-start leading-none">
+                            <span class="text-[6rem] sm:text-[7.5rem] font-light tracking-tighter text-white mr-1 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">68</span>
+                            <span class="text-xl sm:text-2xl font-light text-white/40 mt-4">°</span>
+                        </div>
+
+                        <!-- Mini Status Pill inside dial -->
+                        <div class="mt-4 px-3 py-1 bg-white/[0.03] border border-white/[0.05] rounded-full flex items-center gap-1.5 backdrop-blur-md">
+                            <div class="w-1 h-1 bg-white/80 rounded-full"></div>
+                            <span class="text-[0.55rem] uppercase tracking-widest text-zinc-400">Stable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connecting Beam logic (visual only) -->
+            <div class="hidden md:block absolute top-1/2 left-full w-24 h-px bg-gradient-to-r from-white/20 to-transparent -translate-y-1/2 z-0"></div>
+        </div>
+
+        <!-- Module 2: Thermal (Right) -->
+        <div class="instrument-module relative flex items-center justify-center group">
+
+            <!-- Glow Base -->
+            <div class="absolute inset-0 bg-white/5 rounded-full blur-[60px] group-hover:bg-white/10 transition-colors duration-1000 pointer-events-none"></div>
+
+            <!-- Outer Glass Shell -->
+            <div class="relative flex items-center justify-center w-[22rem] h-[22rem] sm:w-[26rem] sm:h-[26rem] bg-zinc-950/20 backdrop-blur-2xl border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.5),0_20px_50px_rgba(0,0,0,0.5)] rounded-full p-6">
+
+                <!-- Rotating SVG Text Path Ring (Reverse) -->
+                <div class="absolute inset-2 z-0 opacity-40 pointer-events-none animate-spin-reverse">
+                    <svg viewBox="0 0 200 200" class="w-full h-full">
+                        <path id="textPathHeat" d="M 100, 100 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" fill="none"/>
+                        <text class="text-[4.5px] tracking-[0.3em] uppercase fill-white font-medium">
+                            <textPath href="#textPathHeat" startOffset="0%">• thermal matrix • sector beta • flux calibration • thermal matrix • sector beta • flux calibration </textPath>
+                        </text>
+                    </svg>
+                </div>
+
+                <!-- Inner Bezel -->
+                <div class="relative w-full h-full bg-[#050505]/80 rounded-full border border-white/[0.04] shadow-[inset_0_0_30px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden">
+
+                    <!-- Faint Center Highlight -->
+                    <div class="absolute top-0 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06)_0%,rgba(0,0,0,0)_60%)] pointer-events-none"></div>
+
+                    <!-- Canvas Calibration Ticks -->
+                    <canvas id="ticks-thermal" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+                    <!-- Core Readout -->
+                    <div class="relative z-20 flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-2 mb-2">
+                            <iconify-icon icon="solar:fire-linear" width="16" height="16" stroke-width="1.5" class="text-white/60"></iconify-icon>
+                            <span class="text-[0.6rem] uppercase tracking-[0.25em] text-white/60 font-medium">Thermal Flux</span>
+                        </div>
+
+                        <div class="relative flex items-start leading-none">
+                            <span class="text-[6rem] sm:text-[7.5rem] font-light tracking-tighter text-white mr-1 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">74</span>
+                            <span class="text-xl sm:text-2xl font-light text-white/40 mt-4">°</span>
+                        </div>
+
+                        <!-- Mini Status Pill inside dial -->
+                        <div class="mt-4 px-3 py-1 bg-white/[0.03] border border-white/[0.05] rounded-full flex items-center gap-1.5 backdrop-blur-md">
+                            <div class="w-1 h-1 bg-white/30 rounded-full"></div>
+                            <span class="text-[0.55rem] uppercase tracking-widest text-zinc-500">Standby</span>
+                        </div>
+                    </div>
+
+                    <!-- Setpoint Indicator -->
+                    <div class="absolute top-[22%] left-[22%] flex flex-col items-center">
+                        <span class="text-[0.5rem] uppercase tracking-widest text-zinc-500 mb-0.5">Base</span>
+                        <span class="text-sm font-normal text-white/80">70°</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Connecting Beam logic (visual only) -->
+            <div class="hidden md:block absolute top-1/2 right-full w-24 h-px bg-gradient-to-l from-white/20 to-transparent -translate-y-1/2 z-0"></div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Data Readouts -->
+    <footer class="fixed bottom-8 w-full px-12 flex justify-between items-end z-40 pointer-events-none hidden sm:flex opacity-70">
+        <div class="flex flex-col gap-1">
+            <span class="text-[0.55rem] uppercase tracking-[0.2em] text-zinc-500">Environmental Data</span>
+            <span class="text-xs font-mono text-zinc-300">AMB: 71.4° / HUM: 42%</span>
+        </div>
+        <div class="flex flex-col gap-1 items-end">
+            <span class="text-[0.55rem] uppercase tracking-[0.2em] text-zinc-500">System Status</span>
+            <span class="text-xs font-mono text-zinc-300">OP-NOMINAL / V 2.4.1</span>
+        </div>
+    </footer>
+
+    <script>
+        // --- GSAP Intro Sequence ---
+        gsap.fromTo(".instrument-module",
+            { opacity: 0, scale: 0.95, filter: "blur(10px)", y: 20 },
+            { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, duration: 2, stagger: 0.15, ease: "power2.out", delay: 0.3 }
+        );
+        gsap.fromTo("header", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 1.5, ease: "power2.out", delay: 1 });
+
+        // --- Precise Canvas Calibration Ticks ---
+        function initCalibrationDial(canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let frame = 0;
+
+            function resize() {
+                const parent = canvas.parentElement;
+                canvas.width = parent.clientWidth * 2; // High-DPI
+                canvas.height = parent.clientHeight * 2;
+                ctx.scale(2, 2);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function draw() {
+                frame++;
+                const w = canvas.width / 2;
+                const h = canvas.height / 2;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r = w / 2;
+
+                ctx.clearRect(0, 0, w, h);
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                const totalTicks = 120;
+
+                // Draw Outer Dot Ring
+                for(let i=0; i<180; i++) {
+                    ctx.save();
+                    ctx.rotate((Math.PI * 2 / 180) * i);
+                    ctx.beginPath();
+                    ctx.arc(0, -r * 0.94, 0.5, 0, Math.PI * 2);
+                    ctx.fillStyle = i % 15 === 0 ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.05)';
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Draw Main Calibration Lines
+                for (let i = 0; i < totalTicks; i++) {
+                    const angle = (Math.PI * 2 / totalTicks) * i;
+                    ctx.save();
+                    ctx.rotate(angle);
+
+                    let isMajor = i % 10 === 0;
+                    let isMinor = i % 5 === 0 && !isMajor;
+
+                    let innerR = isMajor ? r * 0.78 : (isMinor ? r * 0.82 : r * 0.85);
+                    let outerR = r * 0.88;
+
+                    // Active Range Highlight Logic
+                    let inActiveRange = false;
+                    if (config.mode === 'cryo' && i > 80 && i < 110) inActiveRange = true;
+                    if (config.mode === 'thermal' && i > 10 && i < 40) inActiveRange = true;
+
+                    // Subtle breathing effect on active range
+                    let activeAlpha = inActiveRange ? 0.6 + Math.sin(frame * 0.02 + i * 0.1) * 0.2 : 0;
+                    let baseAlpha = isMajor ? 0.3 : (isMinor ? 0.15 : 0.05);
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, -innerR);
+                    ctx.lineTo(0, -outerR);
+
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(baseAlpha, activeAlpha)})`;
+                    ctx.lineWidth = inActiveRange && isMajor ? 1.5 : 1;
+
+                    // Draw a prominent marker at a specific index
+                    if ((config.mode === 'cryo' && i === 95) || (config.mode === 'thermal' && i === 25)) {
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+                        ctx.lineWidth = 2;
+                        innerR = r * 0.75;
+                        ctx.moveTo(0, -innerR);
+                        ctx.lineTo(0, -outerR);
+
+                        // Small triangle marker
+                        ctx.beginPath();
+                        ctx.moveTo(-3, -innerR + 4);
+                        ctx.lineTo(3, -innerR + 4);
+                        ctx.lineTo(0, -innerR - 2);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                        ctx.fill();
+                    }
+
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                ctx.restore();
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        initCalibrationDial('ticks-cryo', { mode: 'cryo' });
+        initCalibrationDial('ticks-thermal', { mode: 'thermal' });
+
+        // --- WebGL Background: Soft Monochromatic Radar/Fog ---
+        const glCanvas = document.getElementById('webgl-bg');
+        const gl = glCanvas.getContext('webgl');
+
+        if (gl) {
+            function resizeGl() {
+                glCanvas.width = window.innerWidth;
+                glCanvas.height = window.innerHeight;
+                gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+            }
+            window.addEventListener('resize', resizeGl);
+            resizeGl();
+
+            const vsSource = `
+                attribute vec2 position;
+                void main() { gl_Position = vec4(position, 0.0, 1.0); }
+            `;
+
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Hash function
+                float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+                // Very soft noise
+                float noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    f = f*f*(3.0-2.0*f);
+                    float a = hash(i);
+                    float b = hash(i + vec2(1.0, 0.0));
+                    float c = hash(i + vec2(0.0, 1.0));
+                    float d = hash(i + vec2(1.0, 1.0));
+                    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    vec2 p = uv * 2.0 - 1.0;
+                    p.x *= u_resolution.x / u_resolution.y;
+
+                    // Slow sweeping rotation
+                    float angle = atan(p.y, p.x);
+                    float radius = length(p);
+
+                    // Radar sweep line
+                    float sweep = fract(angle / (3.14159 * 2.0) + u_time * 0.05);
+                    float sweepBeam = smoothstep(0.95, 1.0, sweep) * smoothstep(1.0, 0.0, sweep - 0.02);
+
+                    // Soft structural fog
+                    float n = noise(p * 2.0 - vec2(u_time * 0.02, u_time * 0.01));
+
+                    // Vignette
+                    float vig = smoothstep(1.5, 0.0, radius);
+
+                    // Monochromatic build (Black, Zinc, White glow)
+                    vec3 baseCol = vec3(0.02); // near black
+                    vec3 fogCol = vec3(0.08) * n; // smoky grey
+                    vec3 beamCol = vec3(0.15) * sweepBeam * vig; // faint white beam
+
+                    vec3 finalCol = (baseCol + fogCol + beamCol) * vig;
+
+                    // Add tiny amount of grain
+                    float grain = hash(uv * u_time) * 0.03;
+                    finalCol += grain;
+
+                    gl_FragColor = vec4(finalCol, 1.0);
+                }
+            `;
+
+            const vs = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vs, vsSource);
+            gl.compileShader(vs);
+
+            const fs = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fs, fsSource);
+            gl.compileShader(fs);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vs);
+            gl.attachShader(program, fs);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1, -1,  1, -1,  -1, 1,
+                -1,  1,  1, -1,   1, 1
+            ]), gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(program, 'position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLoc = gl.getUniformLocation(program, 'u_time');
+            const resLoc = gl.getUniformLocation(program, 'u_resolution');
+
+            function renderGl(time) {
+                gl.uniform1f(timeLoc, time * 0.001);
+                gl.uniform2f(resLoc, glCanvas.width, glCanvas.height);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(renderGl);
+            }
+            requestAnimationFrame(renderGl);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fireball Unicorn Studio Animated Background</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { margin: 0; background: #000000; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }</style>
+<!--
+  Aura component scrape
+  id: 2929
+  source: https://www.aura.build/components/54D042
+  title: Fireball Unicorn Studio Animated Background
+  description: Full-screen animated background component using Unicorn Studio with alpha mask, blend effects, lazy loading, and external script initialization. Ideal for decorative page backdrops in modern landing pages and immersive web experiences.
+  tags: ['ui', 'background', 'animated', 'unicorn', 'fullscreen', 'tailwind', 'decorative']
+  views: 52  featured: False  premium: True
+  credit:  
+-->
+</head>
+<body>
+<!-- Background (component) added by Aura -->
+<div class="aura-background-component top-0 w-full h-screen -z-10 absolute" data-alpha-mask="80"
+  style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent);">
+
+  <!-- shifted unicorn layer -->
+  <div class="unicorn-bg absolute top-0 -right-[22%] w-[130%] h-full z-0 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 w-full h-full opacity-60 mix-blend-screen">
+      <div data-us-project="Br3ptQ7QHHo83vuxzIgC" data-us-dpi="1.5" data-us-fps="60" data-us-lazyload="true"
+        data-us-production="true" class="absolute inset-0 w-full h-full">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initUnicorn() {
+        if (window.UnicornStudio && window.UnicornStudio.init) {
+          if (!window.UnicornStudio.isInitialized) {
+            window.UnicornStudio.init();
+            window.UnicornStudio.isInitialized = true;
+          }
+        }
+      }
+
+      if (window.UnicornStudio && window.UnicornStudio.init) {
+        initUnicorn();
+        return;
+      }
+
+      if (!window.UnicornStudio) {
+        window.UnicornStudio = { isInitialized: false };
+      }
+
+      if (!document.querySelector("script[data-unicorn-loader]")) {
+        var s = document.createElement("script");
+        s.src =
+          "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.0-1/dist/unicornStudio.umd.js";
+
+        s.setAttribute("data-unicorn-loader", "true");
+
+        s.onload = function () {
+          initUnicorn();
+        };
+
+        (document.head || document.body).appendChild(s);
+      }
+    })();
+  </script>
+</div>
+</body>
+</html>

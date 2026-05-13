@@ -1,0 +1,88 @@
+# Forma - Spatial Design
+
+> **Source:** [aura.build design system](https://www.aura.build/design-systems/forma-spatial-design-1)
+> **Source filename:** `forma-spatial-design-1-DESIGN.md`
+> **Views:** 63 · **Forks:** 3 · **Featured:** yes
+> **Aura ID:** `e9f97a6a-32e2-474f-863a-0c626af0026b`
+> **Thumbnail:** design-system-thumbnails/neuform-top-creators-featured/forma-spatial-design-1.jpg
+
+**Description:** Forma Spatial Pricing Section is designed for comparing plans and supporting conversion decisions. Key features include plan comparison blocks and conversion-oriented actions. It is suitable for subscription pricing pages and plan comparison experiences.
+
+---
+
+---
+version: "neuform-top-creators-featured"
+name: "Forma - Spatial Design"
+description: "Forma Spatial Pricing Section is designed for comparing plans and supporting conversion decisions. Key features include plan comparison blocks and conversion-oriented actions. It is suitable for subscription pricing pages and plan comparison experiences."
+colors:
+  primary: "#DC3232"
+  secondary: "#FFFFFF"
+  accent: "#DC3232"
+  background: "#E2D8CA"
+  surface: "#1A1917"
+  text-primary: "#111827"
+  text-secondary: "#4B5563"
+  border: "#B5AD9E"
+typography:
+  display-lg:
+    fontFamily: "Inter"
+    fontSize: "64px"
+    fontWeight: 500
+    lineHeight: "1.04"
+    letterSpacing: "0"
+  body-md:
+    fontFamily: "Playfair Display"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "1.6"
+  label-md:
+    fontFamily: "JetBrains Mono"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: "1.2"
+spacing:
+  base: "8px"
+  gap: "16px"
+  card-padding: "24px"
+  section-padding: "80px"
+rounded:
+  card: "16px"
+  control: "8px"
+  pill: "9999px"
+components:
+  card:
+    background: "Use the surface token with subtle borders and HTML-matched shadow depth"
+    radius: "Match the declared card radius token"
+  button:
+    background: "Use primary or accent colors for the main action"
+    radius: "Use the control or pill radius based on the source HTML"
+---
+# Forma - Spatial Design
+Source: Neuform Featured templates from top creators. Author: Meng To (@mengto). Views: 27; favorites: 13; remixes: 0.
+Tags: login, animated, input, validation, security.
+## Overview
+Forma Spatial Pricing Section is designed for comparing plans and supporting conversion decisions. Key features include plan comparison blocks and conversion-oriented actions. It is suitable for subscription pricing pages and plan comparison experiences.
+
+forma STUDIO GALLERY PRICING CONTACT SIGN IN GET STARTED 100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 100 200 300 400 500 600 700 800 900 1000 Precision Where vision meets flawle…
+## Composition
+Use the attached HTML reference as the source of truth. Preserve the visible hierarchy, first-screen composition, section rhythm, density, and interaction tone before adapting copy or content.
+Key visible headings include: Where vision meets flawless execution..
+## Colors
+Anchor the palette in primary #DC3232, secondary #FFFFFF, accent #DC3232, background #E2D8CA, surface #1A1917, text-primary #111827. Keep background, surface, text, and border roles distinct so generated layouts retain the same contrast pattern as the source.
+## Typography
+Use Inter for display moments and Playfair Display for body copy unless the HTML clearly demands a compatible fallback. Labels and technical metadata should use JetBrains Mono or an equivalent mono face.
+## Layout
+Keep spacing deliberate and stable. Favor the same grid direction, max-width behavior, card density, and responsive stacking seen in the HTML. Do not replace distinctive source structures with generic SaaS sections.
+## Components
+Authentication and CTA controls should preserve the source button hierarchy, input density, and focused conversion path.
+## Motion
+Preserve existing motion cues such as masked reveals, staggered entrance, hover lift, scroll-triggered transitions, and ambient movement. Keep easing smooth and restrained.
+## WebGL & Effects
+
+If the source includes canvas, WebGL, Three.js, gradients, particles, or atmospheric effects, rebuild them as supporting layers behind the content. Keep effects performant, responsive, and secondary to the interface.
+
+## Guardrails
+- Do not flatten the source into a generic card grid.
+- Do not swap the color mode unless the source clearly supports it.
+- Preserve the first viewport signal, focal object, and visual density.
+- Keep buttons, cards, and badges aligned to the same radius and border language.

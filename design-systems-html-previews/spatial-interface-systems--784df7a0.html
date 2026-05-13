@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Interface Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        background: '#050505',
+                        surface: '#09090b',
+                        accent: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-white font-sans overflow-x-hidden selection:bg-accent/30 selection:text-white" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 24px);">
+
+    <!-- WebGL Lazer Background -->
+    <canvas id="lazer-canvas" class="fixed top-0 left-0 w-full h-[800px] pointer-events-none z-0" style="-webkit-mask-image: linear-gradient(to bottom, black 50%, transparent); mask-image: linear-gradient(to bottom, black 50%, transparent);"></canvas>
+
+    <!-- Global Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/[0.05] bg-background/50 backdrop-blur-xl">
+        <div class="max-w-[1400px] mx-auto px-6 h-14 flex items-center justify-between text-xs tracking-[0.02em] uppercase text-white/50">
+            <div class="flex items-center gap-2 text-white">
+                <iconify-icon icon="solar:box-linear" width="16" height="16" style="stroke-width: 1.5px;"></iconify-icon>
+                <span class="font-medium tracking-tight normal-case text-sm">System.io</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#" class="hover:text-white transition-colors">Architecture</a>
+                <a href="#" class="hover:text-white transition-colors">Schemas</a>
+                <a href="#" class="hover:text-white transition-colors">Deploy</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(59,130,246,0.8)]"></span> V 2.4.1</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container Framed Layout -->
+    <main class="relative z-10 max-w-[1400px] mx-auto pt-32 pb-24 px-6 md:px-12 border-x border-white/[0.05] min-h-screen flex flex-col">
+
+        <!-- Corner Brackets -->
+        <div class="absolute top-0 left-0 w-6 h-6 border-t border-l border-white/20"></div>
+        <div class="absolute top-0 right-0 w-6 h-6 border-t border-r border-white/20"></div>
+        <div class="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-white/20"></div>
+        <div class="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-white/20"></div>
+
+        <!-- Hero Section -->
+        <header class="text-center flex flex-col items-center justify-center pt-12 pb-24 relative">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs text-white/70 mb-8 backdrop-blur-md">
+                <iconify-icon icon="solar:code-circle-linear" width="14" style="stroke-width: 1.5px;"></iconify-icon>
+                <span>Initialize Workspace Environment</span>
+            </div>
+
+            <h1 class="text-5xl md:text-[72px] font-medium tracking-tight leading-[1.05] text-white hero-title flex flex-col items-center">
+                <div style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);" class="pb-2">
+                    <span class="inline-block transform translate-y-[120%] title-word">Spatial</span>
+                    <span class="inline-block transform translate-y-[120%] title-word">Interface</span>
+                </div>
+                <div style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);" class="pb-2 text-white/40">
+                    <span class="inline-block transform translate-y-[120%] title-word">Orchestration</span>
+                </div>
+            </h1>
+            <p class="mt-8 text-white/50 text-sm md:text-base max-w-xl text-center leading-relaxed hero-subtitle opacity-0">
+                A high-fidelity generation system for enterprise SaaS interfaces characterized by deep charcoal environments and complex volumetric schema coordination.
+            </p>
+        </header>
+
+        <!-- Schematic Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/[0.05] border border-white/[0.05] relative schema-grid">
+            <!-- Grid Center Crosshair -->
+            <div class="absolute top-1/2 left-1/2 w-4 h-4 -mt-2 -ml-2 border border-white/20 rounded-full z-20 hidden lg:block"></div>
+            <div class="absolute top-1/2 left-1/2 w-[1px] h-full bg-white/[0.05] -mt-[50%] z-10 hidden lg:block"></div>
+
+            <!-- Quadrant 1: Top Left -->
+            <div class="bg-background relative overflow-hidden flex items-center justify-center min-h-[500px] p-8 group">
+                <div class="text-[10px] text-white/30 uppercase tracking-widest absolute top-6 left-6 flex flex-col gap-1 z-10">
+                    <span>SEC_01</span>
+                    <span>COORD: 45.92, -12.0</span>
+                </div>
+
+                <!-- Isometric Scene Wrapper -->
+                <div class="relative w-[400px] h-[300px]" style="transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d;">
+
+                    <!-- Base Wireframe plane -->
+                    <div class="absolute inset-0 border border-white/[0.08] rounded-xl" style="transform: translateZ(0px);">
+                        <svg class="absolute inset-0 w-full h-full opacity-20" width="100%" height="100%">
+                            <defs>
+                                <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" stroke-width="0.5"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#grid1)" />
+                        </svg>
+                        <!-- Connecting Line -->
+                        <svg class="absolute -inset-20 w-[140%] h-[140%] overflow-visible pointer-events-none z-0" style="transform: translateZ(10px);">
+                            <path class="schema-line" d="M 50 350 L 50 250 L 200 250 L 200 150" fill="none" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                            <circle cx="200" cy="150" r="2" fill="#3b82f6" />
+                        </svg>
+                    </div>
+
+                    <!-- Main Floating Panel (Gradient Shell) -->
+                    <div class="absolute top-4 left-4 right-4 bottom-4 glass-shell float-element" style="transform: translateZ(40px); padding: 1px; border-radius: 12px; background: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0.02)); box-shadow: -20px 20px 40px rgba(0,0,0,0.8);">
+                        <div class="w-full h-full bg-surface/90 backdrop-blur-2xl rounded-[11px] p-4 flex flex-col border border-white/[0.02]">
+                            <!-- Header -->
+                            <div class="flex items-center gap-2 border-b border-white/[0.05] pb-2 mb-3">
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 rounded-full bg-white/20"></div>
+                                    <div class="w-2 h-2 rounded-full bg-white/20"></div>
+                                </div>
+                                <div class="h-1 w-16 bg-white/10 rounded-full ml-auto"></div>
+                            </div>
+                            <!-- List Items -->
+                            <div class="flex flex-col gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center border border-accent/30"><iconify-icon icon="solar:user-linear" class="text-accent"></iconify-icon></div>
+                                    <div class="flex flex-col gap-1.5 flex-1">
+                                        <div class="h-2 w-24 bg-white/80 rounded"></div>
+                                        <div class="h-1.5 w-16 bg-white/20 rounded"></div>
+                                    </div>
+                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-white/30"></iconify-icon>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center border border-white/10"><iconify-icon icon="solar:folder-with-files-linear" class="text-white/50"></iconify-icon></div>
+                                    <div class="flex flex-col gap-1.5 flex-1">
+                                        <div class="h-2 w-32 bg-white/60 rounded"></div>
+                                        <div class="h-1.5 w-20 bg-white/20 rounded"></div>
+                                    </div>
+                                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-white/30"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Small Overlay Panel -->
+                    <div class="absolute -bottom-8 -left-8 w-40 glass-shell float-element-delay" style="transform: translateZ(80px); padding: 1px; border-radius: 8px; background: linear-gradient(to bottom right, rgba(255,255,255,0.15), rgba(255,255,255,0.01));">
+                        <div class="w-full bg-surface/95 backdrop-blur-3xl rounded-[7px] p-3 flex items-center gap-3 border border-white/[0.02]">
+                            <div class="w-5 h-5 rounded bg-green-500/20 flex items-center justify-center"><iconify-icon icon="solar:check-circle-linear" class="text-green-400 text-xs"></iconify-icon></div>
+                            <div class="h-1.5 w-12 bg-white/50 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quadrant 2: Top Right -->
+            <div class="bg-background relative overflow-hidden flex items-center justify-center min-h-[500px] p-8 group">
+                 <div class="text-[10px] text-white/30 uppercase tracking-widest absolute top-6 right-6 flex flex-col gap-1 z-10 text-right">
+                    <span>SEC_02</span>
+                    <span>STATE: ACTIVE</span>
+                </div>
+
+                <div class="relative w-[360px] h-[280px]" style="transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d;">
+
+                    <!-- Background abstract shape -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10" style="transform: translateZ(-20px);">
+                        <iconify-icon icon="solar:settings-linear" class="text-9xl text-white"></iconify-icon>
+                    </div>
+
+                    <!-- Connecting Lines -->
+                    <svg class="absolute -inset-10 w-[120%] h-[120%] overflow-visible pointer-events-none" style="transform: translateZ(20px);">
+                        <path class="schema-line" d="M 100 100 L 100 -50 L 300 -50" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                        <circle cx="100" cy="100" r="3" fill="none" stroke="rgba(255,255,255,0.5)" />
+                    </svg>
+
+                    <!-- Main Video/Image Panel -->
+                    <div class="absolute top-0 left-8 right-0 bottom-8 glass-shell float-element" style="transform: translateZ(50px); padding: 1px; border-radius: 12px; background: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0.02)); box-shadow: -20px 20px 40px rgba(0,0,0,0.8);">
+                        <div class="w-full h-full bg-[#0a0a0c] backdrop-blur-xl rounded-[11px] overflow-hidden relative border border-white/[0.02]">
+                             <!-- Faux Image placeholder -->
+                             <div class="absolute inset-0 bg-gradient-to-tr from-accent/5 to-transparent opacity-50"></div>
+                             <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+                                 <div class="flex gap-2">
+                                     <div class="w-8 h-6 bg-white/10 rounded flex items-center justify-center"><iconify-icon icon="solar:play-linear" class="text-white/60 text-xs"></iconify-icon></div>
+                                     <div class="w-16 h-6 bg-white/5 rounded"></div>
+                                 </div>
+                                 <iconify-icon icon="solar:maximize-linear" class="text-white/40"></iconify-icon>
+                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Toolbars -->
+                    <div class="absolute -top-12 left-12 flex gap-2 float-element-delay" style="transform: translateZ(90px);">
+                        <div class="px-3 py-2 glass-shell" style="padding: 1px; border-radius: 6px; background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0.05));">
+                            <div class="bg-surface/90 rounded-[5px] flex gap-2 p-1.5 backdrop-blur-md">
+                                <div class="w-5 h-5 bg-white/10 rounded-sm"></div>
+                                <div class="w-5 h-5 bg-white rounded-sm shadow-[0_0_10px_rgba(255,255,255,0.5)]"></div>
+                                <div class="w-5 h-5 bg-accent rounded-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-0 -right-12 glass-shell float-element" style="transform: translateZ(70px); padding: 1px; border-radius: 8px; background: linear-gradient(to top left, rgba(255,255,255,0.1), transparent);">
+                         <div class="w-24 h-32 bg-surface/80 rounded-[7px] backdrop-blur-xl border border-white/[0.02] p-3 flex flex-col gap-2">
+                            <div class="h-2 w-full bg-white/10 rounded"></div>
+                            <div class="h-2 w-3/4 bg-white/10 rounded"></div>
+                            <div class="h-2 w-5/6 bg-white/10 rounded"></div>
+                         </div>
+                    </div>
+
+                    <!-- Cursors -->
+                    <div class="absolute top-10 -left-10 flex items-center gap-1 z-50 float-element" style="transform: translateZ(120px);">
+                        <iconify-icon icon="solar:cursor-linear" class="text-accent text-lg drop-shadow-[0_0_5px_rgba(59,130,246,0.8)]"></iconify-icon>
+                        <span class="bg-accent text-white text-[9px] px-1.5 py-0.5 rounded font-medium tracking-wide">Jordan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quadrant 3: Bottom Left (3D Shapes & Tools) -->
+            <div class="bg-background relative overflow-hidden flex items-center justify-center min-h-[500px] p-8 group">
+                <div class="text-[10px] text-white/30 uppercase tracking-widest absolute bottom-6 left-6 flex flex-col gap-1 z-10">
+                    <span>SEC_03</span>
+                    <span>MESH_RENDER</span>
+                </div>
+
+                <div class="relative w-[380px] h-[300px]" style="transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d;">
+
+                    <!-- Base Canvas Outline -->
+                    <div class="absolute inset-0 border border-white/10 rounded-xl bg-white/[0.01]" style="transform: translateZ(0px);">
+                        <div class="absolute bottom-0 left-0 w-full h-10 border-t border-white/[0.05] flex items-center px-4 gap-4">
+                            <iconify-icon icon="solar:slider-minimalistic-horizontal-linear" class="text-white/30"></iconify-icon>
+                            <div class="flex-1 h-1 bg-white/10 rounded-full relative"><div class="absolute left-0 top-0 h-full w-1/3 bg-accent rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div></div>
+                        </div>
+                        <div class="absolute top-0 left-0 h-full w-10 border-r border-white/[0.05] flex flex-col items-center py-4 gap-4">
+                             <div class="w-4 h-4 rounded-sm border border-white/20"></div>
+                             <div class="w-4 h-4 rounded-full border border-white/20"></div>
+                             <iconify-icon icon="solar:text-linear" class="text-white/40"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- 3D Composition Area -->
+                    <div class="absolute inset-12 border border-accent/20 border-dashed rounded flex items-center justify-center" style="transform: translateZ(20px); transform-style: preserve-3d;">
+
+                        <!-- Connecting Schema Line -->
+                        <svg class="absolute inset-0 w-full h-full overflow-visible pointer-events-none" style="transform: translateZ(-10px);">
+                            <path class="schema-line" d="M -50 150 L 50 150 L 150 50 L 250 50" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="2 4"/>
+                        </svg>
+
+                        <!-- Box -->
+                        <div class="absolute -ml-20 mt-10 w-16 h-16 bg-blue-600 border border-blue-400 float-element shadow-[0_0_30px_rgba(37,99,235,0.4)]" style="transform: translateZ(40px) rotateX(15deg) rotateY(20deg);">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent"></div>
+                        </div>
+
+                        <!-- Sphere (Simulated) -->
+                        <div class="absolute w-24 h-24 rounded-full float-element-delay" style="transform: translateZ(60px) rotateX(-60deg) rotateZ(45deg); background: radial-gradient(circle at 30% 30%, #3b82f6, #1e3a8a, #020617); box-shadow: inset -10px -10px 20px rgba(0,0,0,0.8), 0 20px 20px rgba(0,0,0,0.6);"></div>
+
+                        <!-- Pyramid/Cone (Simulated with SVG) -->
+                        <div class="absolute ml-24 mt-4 float-element" style="transform: translateZ(30px) rotateX(-60deg) rotateZ(45deg);">
+                            <svg width="60" height="80" viewBox="0 0 60 80">
+                                <polygon points="30,0 60,80 0,80" fill="#1e40af" stroke="#60a5fa" stroke-width="1"/>
+                                <polygon points="30,0 60,80 30,70" fill="rgba(0,0,0,0.4)" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Chat Bubbles Floating -->
+                    <div class="absolute -right-16 top-10 flex flex-col gap-2 float-element-delay" style="transform: translateZ(90px);">
+                        <div class="glass-shell" style="padding: 1px; border-radius: 8px; background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);">
+                            <div class="bg-surface/90 backdrop-blur-md px-3 py-2 rounded-[7px] border border-white/[0.02] flex items-center gap-2">
+                                <div class="w-4 h-4 bg-accent/20 rounded-full flex items-center justify-center"><iconify-icon icon="solar:user-linear" class="text-accent text-[10px]"></iconify-icon></div>
+                                <div class="w-16 h-1.5 bg-white/20 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="glass-shell self-end" style="padding: 1px; border-radius: 8px; background: linear-gradient(to bottom, rgba(59,130,246,0.5), transparent);">
+                            <div class="bg-accent/10 backdrop-blur-md px-3 py-2 rounded-[7px] border border-accent/20 flex items-center gap-2">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-accent"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cursor -->
+                    <div class="absolute top-1/4 left-1/4 flex items-center gap-1 z-50 float-element" style="transform: translateZ(140px);">
+                        <span class="bg-white/10 border border-white/20 text-white text-[9px] px-1.5 py-0.5 rounded font-medium tracking-wide backdrop-blur-sm mr-1">Daniel</span>
+                        <iconify-icon icon="solar:cursor-linear" class="text-white text-lg drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quadrant 4: Bottom Right (Device Outlines & Schema) -->
+            <div class="bg-background relative overflow-hidden flex items-center justify-center min-h-[500px] p-8 group">
+                <div class="text-[10px] text-white/30 uppercase tracking-widest absolute bottom-6 right-6 flex flex-col gap-1 z-10 text-right">
+                    <span>SEC_04</span>
+                    <span>RESPONSIVE_NODE</span>
+                </div>
+
+                <div class="relative w-[400px] h-[320px]" style="transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d;">
+
+                    <!-- Base Tablet Outline -->
+                    <div class="absolute bottom-0 right-0 w-64 h-80 glass-shell float-element" style="transform: translateZ(10px); padding: 1px; border-radius: 16px; background: linear-gradient(to top left, rgba(255,255,255,0.15), rgba(255,255,255,0.01)); box-shadow: -15px 15px 30px rgba(0,0,0,0.8);">
+                        <div class="w-full h-full bg-[#070708] backdrop-blur-xl rounded-[15px] border border-white/[0.02] p-4 flex flex-col relative overflow-hidden">
+                            <!-- Inner Schema grid -->
+                            <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                            <div class="flex justify-between items-center mb-4 z-10 border-b border-white/[0.05] pb-2">
+                                <div class="text-[10px] text-white/50">Dashboard</div>
+                                <div class="flex gap-1">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
+                                    <div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
+                                    <div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
+                                </div>
+                            </div>
+
+                            <!-- Internal layout blocks -->
+                            <div class="flex gap-3 z-10 h-full">
+                                <div class="w-1/3 h-full border border-white/10 rounded flex flex-col gap-2 p-2 bg-white/[0.02]">
+                                    <div class="h-8 w-full border border-accent/30 bg-accent/5 rounded"></div>
+                                    <div class="h-4 w-3/4 bg-white/5 rounded mt-2"></div>
+                                    <div class="h-4 w-1/2 bg-white/5 rounded"></div>
+                                </div>
+                                <div class="flex-1 h-full border border-accent/20 rounded bg-gradient-to-b from-accent/10 to-transparent relative">
+                                    <!-- Embedded cursor in tablet -->
+                                    <div class="absolute top-1/2 left-1/2 flex items-center gap-1 z-50">
+                                        <iconify-icon icon="solar:cursor-linear" class="text-white text-sm"></iconify-icon>
+                                        <span class="text-white/60 text-[8px]">Natalia</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Phone Outline -->
+                    <div class="absolute top-0 left-0 w-24 h-48 glass-shell float-element-delay" style="transform: translateZ(60px); padding: 1px; border-radius: 12px; background: linear-gradient(to bottom right, rgba(59,130,246,0.4), transparent);">
+                        <div class="w-full h-full bg-[#0a0a0c]/90 backdrop-blur-2xl rounded-[11px] border border-white/[0.02] p-2 flex flex-col">
+                            <div class="h-2 w-1/3 bg-white/20 rounded-full mx-auto mb-2"></div>
+                            <div class="flex-1 border border-white/5 rounded bg-white/[0.01] p-1.5 flex flex-col gap-1.5">
+                                <div class="h-2 w-full bg-accent/20 rounded"></div>
+                                <div class="h-1.5 w-full bg-white/10 rounded"></div>
+                                <div class="h-1.5 w-5/6 bg-white/10 rounded"></div>
+                                <div class="h-1.5 w-4/6 bg-white/10 rounded"></div>
+                            </div>
+                            <div class="mt-2 h-6 w-full border border-accent/30 rounded bg-accent/10 flex items-center justify-center">
+                                <div class="h-1 w-8 bg-accent/50 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Connecting Line from Phone to Tablet -->
+                    <svg class="absolute inset-0 w-full h-full overflow-visible pointer-events-none" style="transform: translateZ(35px);">
+                        <path class="schema-line" d="M 40 40 L 40 120 L 150 120 L 150 200" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        <rect x="38" y="38" width="4" height="4" fill="#3b82f6" />
+                        <rect x="148" y="198" width="4" height="4" fill="#3b82f6" />
+                    </svg>
+
+                    <!-- Abstract Floating wireframe plane -->
+                    <div class="absolute -top-10 -left-10 w-32 h-20 border border-accent/40 bg-accent/[0.02] float-element" style="transform: translateZ(100px);">
+                         <div class="absolute bottom-0 left-0 w-2 h-2 border-l border-b border-accent"></div>
+                         <div class="absolute top-0 right-0 w-2 h-2 border-r border-t border-accent"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bottom Border Frame element -->
+        <div class="w-full border-t border-white/[0.05] mt-24 py-8 flex items-center justify-between text-[10px] text-white/30 uppercase tracking-widest relative z-10">
+            <div>SYS_RENDER_OK</div>
+            <div class="flex gap-4">
+                <span>LATENCY: 12MS</span>
+                <span>FPS: 60.0</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // WebGL Lazer & FBM Background Implementation
+        const canvas = document.getElementById('lazer-canvas');
+        const gl = canvas.getContext('webgl');
+
+        if (gl) {
+            const resizeCanvas = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = 800; // Fixed height as per design
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            };
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const vertexShaderSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            // Fragment shader creating vertical beam and subtle noise
+            const fragmentShaderSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Simple pseudo-random hash
+                float hash(vec2 p) {
+                    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+                }
+
+                // Basic noise
+                float noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),
+                               mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x), u.y);
+                }
+
+                // Fractal Brownian Motion
+                float fbm(vec2 p) {
+                    float value = 0.0;
+                    float amplitude = 0.5;
+                    for (int i = 0; i < 4; i++) {
+                        value += amplitude * noise(p);
+                        p *= 2.0;
+                        amplitude *= 0.5;
+                    }
+                    return value;
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    uv = uv * 2.0 - 1.0;
+                    uv.x *= u_resolution.x / u_resolution.y;
+
+                    // Central Beam distance field
+                    float d = abs(uv.x);
+
+                    // Add FBM noise to drift the beam slightly
+                    float drift = fbm(vec2(uv.y * 2.0, u_time * 0.2)) * 0.2;
+                    d = abs(uv.x + drift * 0.5);
+
+                    // Glow calculation
+                    float glow = 0.015 / (d + 0.02);
+
+                    // Atmosphere smoke based on FBM
+                    float smoke = fbm(vec2(uv.x * 5.0, uv.y * 5.0 - u_time * 0.5)) * 0.05;
+                    glow += smoke * (1.0 - abs(uv.x*2.0));
+
+                    // Deep blue color palette matching reference accent
+                    vec3 color = vec3(0.1, 0.3, 1.0) * glow;
+
+                    // Core brightness
+                    color += vec3(0.8, 0.9, 1.0) * (0.005 / (d + 0.001));
+
+                    // Fade vertical edges to blend with HTML gradient mask
+                    color *= smoothstep(1.0, 0.2, abs(uv.y));
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            };
+
+            const vertexShader = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+            const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1.0, -1.0,  1.0, -1.0,  -1.0,  1.0,
+                -1.0,  1.0,  1.0, -1.0,   1.0,  1.0
+            ]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            const render = (time) => {
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeLocation, time * 0.001);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            };
+            requestAnimationFrame(render);
+        }
+
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Masked Word Reveal for Hero Title
+            gsap.to(".title-word", {
+                y: "0%",
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.15,
+                delay: 0.2
+            });
+
+            gsap.to(".hero-subtitle", {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power2.out",
+                delay: 0.8
+            });
+
+            // 2. Continuous Subtle Floating Animation for 3D elements
+            const floatElements = document.querySelectorAll('.float-element');
+            floatElements.forEach(el => {
+                // Parse current transform to keep it
+                const currentTransform = el.style.transform;
+                gsap.to(el, {
+                    z: "+=15",
+                    y: "+=5",
+                    duration: 3 + Math.random() * 2,
+                    ease: "sine.inOut",
+                    yoyo: true,
+                    repeat: -1,
+                    // Transform modifier is complex without a library, simpler approach:
+                    // Since we use inline transform translates, we animate specific properties.
+                    // However, standard GSAP overwrites inline transforms unless handled carefully.
+                    // For pure HTML/CSS without rewriting the transform string, CSS animations are better,
+                    // but we must use GSAP per requirements.
+                    // Workaround for preserve-3d setup: animate a wrapper or use GSAP's transform capabilities carefully.
+                });
+            });
+
+            // A safer float approach for complex transform strings:
+            gsap.utils.toArray('.float-element, .float-element-delay').forEach((el, i) => {
+                let delay = el.classList.contains('float-element-delay') ? 1.5 : 0;
+                gsap.to(el, {
+                    y: "-=8", // Slight vertical bobbing
+                    duration: 2.5 + (i % 2), // varied duration
+                    ease: "sine.inOut",
+                    yoyo: true,
+                    repeat: -1,
+                    delay: delay
+                });
+            });
+
+            // 3. Schema Grid Reveal & SVG Line Drawing on Scroll
+            const gridItems = gsap.utils.toArray('.schema-grid > div.bg-background');
+
+            gridItems.forEach((item, i) => {
+                ScrollTrigger.create({
+                    trigger: item,
+                    start: "top 80%",
+                    onEnter: () => {
+                        // Reveal container
+                        gsap.fromTo(item,
+                            { opacity: 0, y: 50 },
+                            { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
+                        );
+
+                        // Animate SVG Lines inside this container
+                        const lines = item.querySelectorAll('.schema-line');
+                        lines.forEach(line => {
+                            const length = line.getTotalLength();
+                            gsap.fromTo(line,
+                                { strokeDashoffset: length, strokeDasharray: length },
+                                { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut", delay: 0.5 }
+                            );
+                        });
+                    },
+                    once: true
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Interfaces | Canvas Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body class="bg-[#09090b] text-zinc-50 min-h-screen relative overflow-x-hidden selection:bg-zinc-800 selection:text-white">
+
+    <!-- Primary Container with technical vertical borders -->
+    <div class="max-w-6xl mx-auto border-x border-white/10 relative flex flex-col min-h-screen">
+
+        <!-- Top corners -->
+        <div class="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+        <div class="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+
+        <!-- Navigation -->
+        <nav class="h-16 border-b border-white/10 flex items-center justify-between px-6 md:px-10 relative z-20 bg-[#09090b]/80 backdrop-blur-md">
+            <!-- Nav Bottom Corners -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-gradient-to-tr from-zinc-200 to-zinc-500 flex items-center justify-center text-[#09090b]">
+                    <iconify-icon icon="solar:layers-minimalistic-linear" style="stroke-width: 1.5;" class="text-sm"></iconify-icon>
+                </div>
+                <span class="text-sm font-medium tracking-tight">Kinetics</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+                <a href="#" class="hover:text-zinc-50 transition-colors">Products</a>
+                <a href="#" class="hover:text-zinc-50 transition-colors">Solutions</a>
+                <a href="#" class="hover:text-zinc-50 transition-colors">Documentation</a>
+                <a href="#" class="hover:text-zinc-50 transition-colors">Pricing</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-sm text-zinc-400 hover:text-zinc-50 transition-colors hidden md:block">Sign in</a>
+                <a href="#" class="text-xs font-medium bg-white text-[#09090b] px-3 py-1.5 rounded-md hover:bg-zinc-200 transition-colors flex items-center gap-1.5">
+                    Start Building
+                    <iconify-icon icon="solar:arrow-right-linear" style="stroke-width: 1.5;"></iconify-icon>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section with Interactive Canvas -->
+        <main id="hero-wrapper" class="relative flex-1 flex flex-col items-center justify-center border-b border-white/10 overflow-hidden min-h-[40rem] py-32 px-6">
+            <!-- Hero Bottom Corners -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+
+            <!-- The Interactive Grid Canvas -->
+            <canvas id="interactiveGrid" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+            <!-- Radial fade to ensure text readability -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#09090b_100%)] z-0 pointer-events-none"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 flex flex-col items-center text-center max-w-3xl w-full mx-auto">
+
+                <a href="#" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs text-zinc-300 mb-8 hover:bg-white/10 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]"></span>
+                    Engine v2.0 is now live
+                    <iconify-icon icon="solar:alt-arrow-right-linear" style="stroke-width: 1.5;"></iconify-icon>
+                </a>
+
+                <h1 class="text-4xl md:text-6xl font-medium tracking-tight bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-6 leading-tight">
+                    Responsive intelligence <br class="hidden md:block"/> for modern surfaces.
+                </h1>
+
+                <p class="text-base md:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Create immersive digital experiences with lightweight, interactive mesh backgrounds. Engineered to react naturally to user intent without sacrificing performance.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
+                    <a href="#" class="w-full sm:w-auto px-5 py-2.5 rounded-md bg-white text-[#09090b] text-sm font-medium hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2">
+                        Deploy Infrastructure
+                        <iconify-icon icon="solar:rocket-linear" style="stroke-width: 1.5;"></iconify-icon>
+                    </a>
+                    <a href="#" class="w-full sm:w-auto px-5 py-2.5 rounded-md bg-transparent border border-white/10 text-white text-sm font-medium hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+                        <iconify-icon icon="solar:code-circle-linear" style="stroke-width: 1.5;" class="text-lg"></iconify-icon>
+                        View Documentation
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Feature Grid Section -->
+        <section class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-b border-white/10 relative bg-[#09090b]">
+            <!-- Features Bottom Corners -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+
+            <!-- Internal Intersection Corners (visible on desktop) -->
+            <div class="hidden md:block absolute -bottom-[3px] left-[33.333%] -ml-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+            <div class="hidden md:block absolute -bottom-[3px] left-[66.666%] -ml-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+            <div class="hidden md:block absolute -top-[3px] left-[33.333%] -ml-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+            <div class="hidden md:block absolute -top-[3px] left-[66.666%] -ml-[3px] w-1.5 h-1.5 border border-white/20 bg-[#09090b] z-30"></div>
+
+            <div class="p-8 md:p-10 flex flex-col items-start hover:bg-white/[0.02] transition-colors group">
+                <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center mb-6 text-zinc-300 group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:cpu-bolt-linear" style="stroke-width: 1.5;" class="text-xl"></iconify-icon>
+                </div>
+                <h3 class="text-lg font-medium tracking-tight mb-2 text-zinc-100">Hardware Accelerated</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Rendered purely via Canvas API. Experience 60fps animations that barely touch the main thread, leaving resources available for your application.
+                </p>
+            </div>
+
+            <div class="p-8 md:p-10 flex flex-col items-start hover:bg-white/[0.02] transition-colors group">
+                <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center mb-6 text-zinc-300 group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:cursor-square-linear" style="stroke-width: 1.5;" class="text-xl"></iconify-icon>
+                </div>
+                <h3 class="text-lg font-medium tracking-tight mb-2 text-zinc-100">Spatial Reactivity</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Advanced proximity algorithms calculate cursor distance, gently pulling points and illuminating active regions to guide user focus.
+                </p>
+            </div>
+
+            <div class="p-8 md:p-10 flex flex-col items-start hover:bg-white/[0.02] transition-colors group">
+                <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center mb-6 text-zinc-300 group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:tuning-square-2-linear" style="stroke-width: 1.5;" class="text-xl"></iconify-icon>
+                </div>
+                <h3 class="text-lg font-medium tracking-tight mb-2 text-zinc-100">Absolute Control</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Configure node density, wave amplitude, tension coefficients, and luminosity drop-offs to perfectly align with your brand aesthetic.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 px-6 text-center text-xs text-zinc-500 flex flex-col md:flex-row items-center justify-between">
+            <p>&copy; 2026 Kinetics Architecture. All systems nominal.</p>
+            <div class="flex items-center gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-zinc-300 transition-colors">Privacy</a>
+                <a href="#" class="hover:text-zinc-300 transition-colors">Terms</a>
+                <a href="#" class="hover:text-zinc-300 transition-colors">System Status</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Interactive Grid Engine Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('hero-wrapper');
+            const canvas = document.getElementById('interactiveGrid');
+            const ctx = canvas.getContext('2d');
+
+            let width, height;
+            let grid = [];
+            const spacing = 45; // Space between grid nodes
+
+            // Mouse tracking
+            let mouseX = -1000;
+            let mouseY = -1000;
+            let targetMouseX = -1000;
+            let targetMouseY = -1000;
+
+            // Animation loop timer
+            let time = 0;
+
+            function resize() {
+                const rect = wrapper.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+
+                // High DPI display support
+                canvas.width = width * window.devicePixelRatio;
+                canvas.height = height * window.devicePixelRatio;
+                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+                initGrid();
+            }
+
+            function initGrid() {
+                grid = [];
+                // Add padding to avoid visible edges clipping
+                const cols = Math.ceil(width / spacing) + 2;
+                const rows = Math.ceil(height / spacing) + 2;
+
+                for (let i = 0; i < cols; i++) {
+                    let col = [];
+                    for (let j = 0; j < rows; j++) {
+                        col.push({
+                            baseX: (i - 1) * spacing,
+                            baseY: (j - 1) * spacing,
+                            x: (i - 1) * spacing,
+                            y: (j - 1) * spacing,
+                            glow: 0
+                        });
+                    }
+                    grid.push(col);
+                }
+            }
+
+            // Event Listeners for spatial tracking
+            wrapper.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                targetMouseX = e.clientX - rect.left;
+                targetMouseY = e.clientY - rect.top;
+            });
+
+            wrapper.addEventListener('mouseleave', () => {
+                targetMouseX = -1000;
+                targetMouseY = -1000;
+            });
+
+            window.addEventListener('resize', resize);
+
+            function drawConnection(p1, p2) {
+                const avgGlow = (p1.glow + p2.glow) / 2;
+                // Base subtle opacity + increased opacity where glowing
+                const alpha = 0.02 + (avgGlow * 0.4);
+
+                ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+                time += 0.015; // Speed of passive wave and pulse
+
+                // Smoothly interpolate mouse position (lerp)
+                mouseX += (targetMouseX - mouseX) * 0.1;
+                mouseY += (targetMouseY - mouseY) * 0.1;
+
+                const cols = grid.length;
+                if(cols === 0) return;
+                const rows = grid[0].length;
+
+                // Pass 1: Calculate physics and positions
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        let p = grid[i][j];
+
+                        // Soft continuous wave distortion (Perlin-noise substitute via sine)
+                        const waveX = Math.sin(time + p.baseY * 0.01) * 3;
+                        const waveY = Math.cos(time + p.baseX * 0.01) * 3;
+
+                        // Calculate interaction distance
+                        const dx = mouseX - p.baseX;
+                        const dy = mouseY - p.baseY;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const interactionRadius = 200;
+
+                        // Interaction calculations
+                        let force = Math.max(0, (interactionRadius - dist) / interactionRadius);
+                        // Ease the force curve for smooth bending
+                        force = force * force * (3 - 2 * force); // smoothstep
+
+                        // Repel points subtly away from cursor
+                        const bendMagnitude = 25;
+                        const bendX = (dx / (dist || 1)) * force * -bendMagnitude;
+                        const bendY = (dy / (dist || 1)) * force * -bendMagnitude;
+
+                        // Apply new coordinates
+                        p.x = p.baseX + waveX + bendX;
+                        p.y = p.baseY + waveY + bendY;
+
+                        // Calculate ambient pulse (moving light band)
+                        const ambientPulse = (Math.sin(time * 2 - (p.baseX + p.baseY) * 0.005) + 1) * 0.5;
+
+                        // Final glow is a mix of cursor proximity and ambient pulsing
+                        p.glow = (force * 0.8) + (ambientPulse * 0.15);
+                    }
+                }
+
+                // Pass 2: Draw connections
+                ctx.lineWidth = 1;
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        let p = grid[i][j];
+
+                        if (i < cols - 1) drawConnection(p, grid[i+1][j]);
+                        if (j < rows - 1) drawConnection(p, grid[i][j+1]);
+
+                        // Pass 3: Draw illuminated nodes if active
+                        if (p.glow > 0.08) {
+                            // Core point
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, 1 + p.glow * 1.5, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(255, 255, 255, ${p.glow})`;
+                            ctx.fill();
+
+                            // Soft radial glow halo
+                            const haloRadius = 4 + p.glow * 12;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, haloRadius, 0, Math.PI * 2);
+                            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloRadius);
+                            grad.addColorStop(0, `rgba(255, 255, 255, ${p.glow * 0.15})`);
+                            grad.addColorStop(1, `rgba(255, 255, 255, 0)`);
+                            ctx.fillStyle = grad;
+                            ctx.fill();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(render);
+            }
+
+            // Initialize and start loop
+            resize();
+            render();
+        });
+    </script>
+</body>
+</html>

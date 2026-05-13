@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrongX Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-neutral-950 text-white antialiased relative overflow-x-hidden min-h-screen selection:bg-white selection:text-black">
+
+    <!-- Procedural Dither Background (WebGL) -->
+    <canvas id="dither-bg" class="fixed inset-0 pointer-events-none z-0 w-full h-full opacity-90"></canvas>
+
+    <!-- Container Frame Lines with Subtle Gradients -->
+    <div class="fixed top-0 bottom-0 left-4 md:left-8 w-px z-50 pointer-events-none mix-blend-overlay" style="background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent);"></div>
+    <div class="fixed top-0 bottom-0 right-4 md:right-8 w-px z-50 pointer-events-none mix-blend-overlay" style="background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent);"></div>
+
+    <!-- Header Marquee Section -->
+    <header class="relative w-full h-[200px] md:h-[280px] overflow-hidden flex flex-col justify-center pt-8 z-10">
+
+        <!-- White Marquee Band -->
+        <div class="absolute w-[120%] left-[-10%] top-[30px] md:top-[50px] bg-white/95 backdrop-blur-md text-black py-2 md:py-3 z-10 shadow-xl border-b border-white/20" style="transform: rotate(4deg);">
+            <div id="marquee-reverse" class="flex items-center whitespace-nowrap text-lg md:text-2xl uppercase font-semibold tracking-tight" style="width: 200%; font-family: ui-sans-serif, system-ui, sans-serif;">
+                <span class="mx-6 md:mx-10">STRENGTH</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">CONDITIONING</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">MOBILITY</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">RECOVERY</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">ENDURANCE</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">STRENGTH</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">CONDITIONING</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">MOBILITY</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">RECOVERY</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+                <span class="mx-6 md:mx-10">ENDURANCE</span><span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-black"></span>
+            </div>
+        </div>
+
+        <!-- Dark Marquee Band -->
+        <div class="absolute w-[120%] left-[-10%] top-[70px] md:top-[100px] bg-neutral-900/95 backdrop-blur-md text-white py-3 md:py-4 z-20 shadow-2xl border-y border-white/10" style="transform: rotate(-3deg);">
+            <div id="marquee-forward" class="flex items-center whitespace-nowrap text-xl md:text-3xl uppercase font-semibold tracking-tight" style="width: 200%; font-family: ui-sans-serif, system-ui, sans-serif;">
+                <span class="mx-8 md:mx-12">ENDURANCE</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">RECOVERY</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">MOBILITY</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">CONDITIONING</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">STRENGTH</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">ENDURANCE</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">RECOVERY</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">MOBILITY</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">CONDITIONING</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+                <span class="mx-8 md:mx-12">STRENGTH</span><span class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-white"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full flex flex-col items-center pt-10 md:pt-16 pb-0 relative z-20">
+
+        <!-- Title Section with Masked Staggered Word Reveal -->
+        <section class="text-center px-4 max-w-3xl mx-auto mb-12 md:mb-20 reveal-text">
+            <h2 class="text-white text-3xl md:text-5xl font-semibold tracking-tight uppercase inline-flex flex-wrap justify-center gap-x-3 gap-y-1 mb-6" style="font-family: ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.02em;">
+                <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">OUR</span></span>
+                <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">EXPERTISE</span></span>
+            </h2>
+            <div class="mt-2">
+                <p class="text-neutral-400 text-sm md:text-base leading-relaxed max-w-lg mx-auto font-light inline-flex flex-wrap justify-center gap-x-1.5 gap-y-1">
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">Elevate</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">your</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">potential</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">with</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">five</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">core</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">disciplines</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">designed</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">to</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">optimize</span></span>
+                    <span class="inline-block overflow-hidden"><span class="reveal-word inline-block transform translate-y-[120%]">performance.</span></span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Image Gallery Grid -->
+        <section class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 h-auto md:h-[65vh] min-h-[500px]">
+
+            <!-- Panel 1 -->
+            <div class="relative w-full h-[300px] md:h-full overflow-hidden group cursor-pointer">
+                <!-- Gradient Borders -->
+                <div class="absolute right-0 top-0 bottom-0 w-px hidden md:block bg-gradient-to-b from-white/20 to-transparent z-20"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px md:hidden bg-gradient-to-r from-white/20 to-transparent z-20"></div>
+
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_3840w.webp'); filter: grayscale(60%) contrast(1.1) brightness(0.6);"></div>
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);"></div>
+                <div class="absolute bottom-8 left-0 w-full text-center z-30">
+                    <h3 class="text-xl md:text-2xl text-white uppercase tracking-tight font-semibold" style="font-family: ui-sans-serif, system-ui, sans-serif;">Strength</h3>
+                </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="relative w-full h-[300px] md:h-full overflow-hidden group cursor-pointer">
+                <div class="absolute right-0 top-0 bottom-0 w-px hidden md:block bg-gradient-to-b from-white/20 to-transparent z-20"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px md:hidden bg-gradient-to-r from-white/20 to-transparent z-20"></div>
+
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/3186f9ea-5f5a-49f7-8fcf-568ad52f515e_3840w.webp'); filter: grayscale(40%) contrast(1.05) brightness(0.55);"></div>
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);"></div>
+                <div class="absolute bottom-8 left-0 w-full text-center z-30">
+                    <h3 class="text-xl md:text-2xl text-white uppercase tracking-tight font-semibold" style="font-family: ui-sans-serif, system-ui, sans-serif;">Mobility</h3>
+                </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div class="relative w-full h-[300px] md:h-full overflow-hidden group cursor-pointer">
+                <div class="absolute right-0 top-0 bottom-0 w-px hidden md:block bg-gradient-to-b from-white/20 to-transparent z-20"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px md:hidden bg-gradient-to-r from-white/20 to-transparent z-20"></div>
+
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp'); filter: grayscale(50%) contrast(1.1) brightness(0.65);"></div>
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);"></div>
+                <div class="absolute bottom-8 left-0 w-full text-center z-30">
+                    <h3 class="text-xl md:text-2xl text-white uppercase tracking-tight font-semibold" style="font-family: ui-sans-serif, system-ui, sans-serif;">Combat</h3>
+                </div>
+            </div>
+
+            <!-- Panel 4 -->
+            <div class="relative w-full h-[300px] md:h-full overflow-hidden group cursor-pointer">
+                <div class="absolute right-0 top-0 bottom-0 w-px hidden md:block bg-gradient-to-b from-white/20 to-transparent z-20"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px md:hidden bg-gradient-to-r from-white/20 to-transparent z-20"></div>
+
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d063fd9-f7c1-4536-ade0-9fd133f07279_3840w.webp'); filter: grayscale(55%) contrast(1.15) brightness(0.6);"></div>
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);"></div>
+                <div class="absolute bottom-8 left-0 w-full text-center z-30">
+                    <h3 class="text-xl md:text-2xl text-white uppercase tracking-tight font-semibold" style="font-family: ui-sans-serif, system-ui, sans-serif;">Classes</h3>
+                </div>
+            </div>
+
+            <!-- Panel 5 -->
+            <div class="relative w-full h-[300px] md:h-full overflow-hidden group cursor-pointer">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-105" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/582afef4-b810-47b8-a047-8b3597c323e1_3840w.webp'); filter: grayscale(20%) contrast(1.05) brightness(0.7) hue-rotate(180deg) saturate(0.8);"></div>
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%);"></div>
+                <div class="absolute bottom-8 left-0 w-full text-center z-30">
+                    <h3 class="text-xl md:text-2xl text-white uppercase tracking-tight font-semibold" style="font-family: ui-sans-serif, system-ui, sans-serif;">Aquatics</h3>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Infinite Marquee Animations
+            gsap.to("#marquee-forward", {
+                xPercent: -50,
+                ease: "none",
+                duration: 25,
+                repeat: -1
+            });
+
+            gsap.fromTo("#marquee-reverse",
+                { xPercent: -50 },
+                { xPercent: 0, ease: "none", duration: 30, repeat: -1 }
+            );
+
+            // Staggered Masked Word Reveal on Scroll
+            gsap.fromTo(".reveal-word",
+                { y: "120%" },
+                {
+                    y: "0%",
+                    ease: "power4.out",
+                    duration: 1.2,
+                    stagger: 0.04,
+                    scrollTrigger: {
+                        trigger: ".reveal-text",
+                        start: "top 85%",
+                    }
+                }
+            );
+
+            // --- WebGL Dither Background Implementation ---
+            const canvas = document.getElementById('dither-bg');
+            const gl = canvas.getContext('webgl');
+            if (!gl) return;
+
+            const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const vs = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vs, `attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}`);
+            gl.compileShader(vs);
+
+            const fs = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fs, `
+            precision mediump float;
+            uniform vec2 r;
+            uniform float t;
+
+            vec3 hash3(vec2 p) {
+                vec3 q = vec3(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9)));
+                return fract(sin(q) * 43758.5453);
+            }
+
+            float noise(vec2 x) {
+                vec2 p = floor(x);
+                vec2 f = fract(x);
+                f = f * f * (3.0 - 2.0 * f);
+                float a = dot(hash3(p), vec3(1.0));
+                float b = dot(hash3(p + vec2(1.0, 0.0)), vec3(1.0));
+                float c = dot(hash3(p + vec2(0.0, 1.0)), vec3(1.0));
+                float d = dot(hash3(p + vec2(1.0, 1.0)), vec3(1.0));
+                return mix(mix(a, b, f.x), mix(c, d, f.x), f.y) / 3.0;
+            }
+
+            void main(){
+                float pSize = 8.0;
+                vec2 fc = floor(gl_FragCoord.xy / pSize) * pSize;
+                vec2 uv = fc / r;
+
+                // Vignette
+                vec2 center = uv - 0.5;
+                center.x *= r.x / r.y;
+                float dist = length(center);
+                float vig = smoothstep(0.9, 0.2, dist);
+
+                // Organic cloud-like noise
+                float n = noise(uv * 2.5 + t * 0.05) * 0.5 + noise(uv * 5.0 - t * 0.08) * 0.25;
+                n *= vig;
+
+                // 4x4 Bayer Matrix simulation without int arrays
+                float x = mod(fc.x / pSize, 4.0);
+                float y = mod(fc.y / pSize, 4.0);
+                float th = 0.0;
+                if(y < 1.0) {
+                    if(x < 1.0) th = 0.0; else if(x < 2.0) th = 0.5; else if(x < 3.0) th = 0.125; else th = 0.625;
+                } else if(y < 2.0) {
+                    if(x < 1.0) th = 0.75; else if(x < 2.0) th = 0.25; else if(x < 3.0) th = 0.875; else th = 0.375;
+                } else if(y < 3.0) {
+                    if(x < 1.0) th = 0.1875; else if(x < 2.0) th = 0.6875; else if(x < 3.0) th = 0.0625; else th = 0.5625;
+                } else {
+                    if(x < 1.0) th = 0.9375; else if(x < 2.0) th = 0.4375; else if(x < 3.0) th = 0.8125; else th = 0.3125;
+                }
+
+                // Palette: near-black, charcoal, soft gray, white highlights
+                vec3 c1 = vec3(0.04, 0.04, 0.04);
+                vec3 c2 = vec3(0.12, 0.12, 0.12);
+                vec3 c3 = vec3(0.3, 0.3, 0.3);
+                vec3 c4 = vec3(0.8, 0.8, 0.8);
+
+                vec3 col = c1;
+                float spread = 0.45;
+                if(n > th * spread + 0.1) col = c2;
+                if(n > th * spread + 0.35) col = c3;
+                if(n > th * spread + 0.6) col = c4;
+
+                gl_FragColor = vec4(col, 1.0);
+            }
+            `);
+            gl.compileShader(fs);
+
+            const prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const pLoc = gl.getAttribLocation(prog, "p");
+            gl.enableVertexAttribArray(pLoc);
+            gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const rLoc = gl.getUniformLocation(prog, "r");
+            const tLoc = gl.getUniformLocation(prog, "t");
+
+            function render(time) {
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform2f(rLoc, canvas.width, canvas.height);
+                gl.uniform1f(tLoc, time * 0.001);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+
+            function resize(){
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            render(0);
+        });
+    </script>
+</body>
+</html>

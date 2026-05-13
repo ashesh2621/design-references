@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haven - Workspaces for Focus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#1B3B6F',
+                            accent: '#D97746',
+                            dark: '#0F172A'
+                        }
+                    },
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#1B3B6F] text-white font-sans antialiased overflow-x-hidden min-h-screen flex flex-col relative selection:bg-orange-500 selection:text-white">
+
+    <!-- Background Noise Texture -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-noise mix-blend-overlay opacity-40"></div>
+
+    <!-- Canvas Animation for Lines (Simulating WebGL) -->
+    <canvas id="linesCanvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-30"></canvas>
+
+    <!-- Side Panels (Visual Anchors) -->
+    <div class="fixed left-0 top-0 bottom-0 w-8 md:w-16 h-full z-10 border-r border-white/10 bg-[#152e57] hidden sm:flex flex-col justify-between py-10 items-center">
+        <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+    </div>
+    <div class="fixed right-0 top-0 bottom-0 w-8 md:w-16 h-full z-10 border-l border-white/10 bg-[#152e57] hidden sm:flex flex-col justify-between py-10 items-center">
+        <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-20 flex flex-col min-h-screen w-full max-w-7xl mx-auto px-6 sm:px-20 md:px-32 pt-8 pb-0">
+
+        <!-- Navigation -->
+        <header class="flex justify-between items-center w-full mb-16 md:mb-24 opacity-0 animate-fade-in-down" style="animation-fill-mode: forwards; animation-duration: 1s;">
+            <div class="flex items-center gap-2 text-white/90 hover:text-white transition-colors cursor-pointer group">
+                <iconify-icon icon="solar:paperclip-linear" width="20" height="20" class="text-white group-hover:rotate-45 transition-transform duration-300"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide uppercase">Haven™</span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#" class="text-xs font-medium tracking-wider text-white/70 hover:text-white transition-colors flex items-center gap-1 group">
+                    SPACES
+                    <iconify-icon icon="solar:alt-arrow-down-linear" width="12" class="group-hover:translate-y-0.5 transition-transform"></iconify-icon>
+                </a>
+                <a href="#" class="text-xs font-medium tracking-wider text-white/70 hover:text-white transition-colors flex items-center gap-1 group">
+                    LOCATIONS
+                    <iconify-icon icon="solar:alt-arrow-down-linear" width="12" class="group-hover:translate-y-0.5 transition-transform"></iconify-icon>
+                </a>
+                <a href="#" class="text-xs font-medium tracking-wider text-white/70 hover:text-white transition-colors flex items-center gap-1 group">
+                    MEMBERSHIP
+                    <iconify-icon icon="solar:alt-arrow-down-linear" width="12" class="group-hover:translate-y-0.5 transition-transform"></iconify-icon>
+                </a>
+            </nav>
+
+            <button class="md:hidden text-white/80">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex flex-col items-center text-center w-full max-w-3xl mx-auto mt-4 md:mt-12">
+
+            <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-white mb-6 leading-[1.1] opacity-0 animate-fade-in-up" style="animation-delay: 0.2s; animation-fill-mode: forwards; text-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                SANCTUARIES<br/>BUILT FOR CLARITY
+            </h1>
+
+            <p class="text-sm md:text-base text-blue-100/70 font-light max-w-lg mx-auto mb-10 leading-relaxed opacity-0 animate-fade-in-up" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+                Exclusive studios and executive suites crafted for creators who demand silence, serenity, and deep flow states.
+            </p>
+
+            <!-- Gradient Border Button -->
+            <button class="group relative inline-flex items-center justify-center px-8 py-3 text-xs font-semibold tracking-widest text-white uppercase transition-all duration-300 opacity-0 animate-fade-in-up hover:scale-105 active:scale-95" style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+                <!-- Gradient Border Container -->
+                <span class="absolute inset-0 rounded-sm bg-gradient-to-br from-orange-300 via-orange-500 to-orange-800 p-[1px] opacity-100">
+                    <!-- Inner Background -->
+                    <span class="absolute inset-0 rounded-sm bg-gradient-to-b from-[#D97746] to-[#A05025] opacity-90 group-hover:opacity-100 transition-opacity"></span>
+                </span>
+
+                <!-- Button Content -->
+                <span class="relative flex items-center gap-2 z-10 drop-shadow-sm">
+                    Schedule a Visit
+                    <iconify-icon icon="solar:arrow-right-linear" width="16" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </span>
+
+                <!-- Glow Effect -->
+                <div class="absolute inset-0 rounded-sm bg-orange-500 blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+            </button>
+
+        </main>
+
+        <!-- Bottom Visual (Couch Area) -->
+        <div class="relative w-full mt-auto pt-16 md:pt-24 flex justify-center opacity-0 animate-fade-in" style="animation-delay: 0.8s; animation-fill-mode: forwards; animation-duration: 1.5s;">
+
+            <!-- Furniture Image Composition -->
+            <div class="relative w-full max-w-4xl mx-auto">
+                <!-- Using a high quality Unsplash image that matches the vibe (blue wall, sofa) -->
+                <!-- Masking the bottom to blend if needed, but here we want the hard floor look -->
+                <div class="relative rounded-t-lg overflow-hidden shadow-2xl border-t border-white/5 bg-[#122b55]">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2070&auto=format&fit=crop"
+                         alt="Modern Office Lounge"
+                         class="w-full h-auto object-cover opacity-90 mix-blend-normal brightness-90 contrast-110 sepia-[.15] hue-rotate-180 saturate-[.8]"
+                         style="mask-image: linear-gradient(to bottom, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); max-height: 400px; object-position: center 60%;">
+
+                    <!-- Overlay to tint it towards the brand blue -->
+                    <div class="absolute inset-0 bg-[#1B3B6F] mix-blend-color opacity-60"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1B3B6F] via-transparent to-transparent opacity-100"></div>
+                </div>
+
+                <!-- Decorative Side Tables (CSS Shapes to mimic reference layout if image doesn't cover) -->
+                <!-- Note: The image above serves as the main visual anchor. Below are subtle UI hints of the "tables" from reference -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Custom Keyframe Animations -->
+    <style>
+        @keyframes fade-in-down {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-in-up {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-in {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .animate-fade-in-down { animation: fade-in-down 0.8s ease-out forwards; }
+        .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fade-in 1s ease-out forwards; }
+    </style>
+
+    <!-- WebGL-ish Line Animation Script -->
+    <script>
+        const canvas = document.getElementById('linesCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let lines = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initLines();
+        }
+
+        function initLines() {
+            lines = [];
+            const gap = 40; // Spacing between lines
+            const count = Math.ceil(width / gap);
+
+            for(let i = 0; i < count; i++) {
+                lines.push({
+                    x: i * gap,
+                    speed: Math.random() * 0.5 + 0.1,
+                    opacity: Math.random() * 0.1,
+                    targetOpacity: Math.random() * 0.15,
+                    heightMod: Math.random() * 100
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw subtle vertical lines
+            lines.forEach(line => {
+                // Update opacity
+                line.opacity += (line.targetOpacity - line.opacity) * 0.02;
+                if(Math.abs(line.targetOpacity - line.opacity) < 0.01) {
+                    line.targetOpacity = Math.random() * 0.15;
+                }
+
+                // Draw Line
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(255, 255, 255, ${line.opacity})`;
+                ctx.lineWidth = 1;
+                ctx.moveTo(line.x, 0);
+                ctx.lineTo(line.x, height);
+                ctx.stroke();
+
+                // Draw subtle moving particle on line
+                const particleY = (Date.now() * line.speed + line.heightMod) % height;
+                ctx.fillStyle = `rgba(255, 255, 255, ${line.opacity * 2})`;
+                ctx.fillRect(line.x - 0.5, particleY, 1, 20);
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    </script>
+</body>
+</html>

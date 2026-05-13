@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-orange-500 text-black font-sans antialiased overflow-hidden selection:bg-black selection:text-orange-500">
+
+    <!-- WebGL Background Canvas -->
+    <canvas id="bg-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-60"></canvas>
+
+    <!-- Container Lines & Border Gradients -->
+    <div class="absolute inset-4 md:inset-8 z-10 pointer-events-none"
+         style="border-left: 1px solid transparent; border-right: 1px solid transparent;
+                border-image: linear-gradient(to bottom, rgba(108, 102, 85, 0.05), rgba(108, 102, 85, 0.3), rgba(108, 102, 85, 0.05)) 1;">
+        <!-- Corner Mini Squares -->
+        <div class="absolute -top-[3px] -left-[3px] w-[5px] h-[5px] bg-orange-500" style="border: 1px solid rgba(108, 102, 85, 0.4);"></div>
+        <div class="absolute -bottom-[3px] -left-[3px] w-[5px] h-[5px] bg-orange-500" style="border: 1px solid rgba(108, 102, 85, 0.4);"></div>
+        <div class="absolute -top-[3px] -right-[3px] w-[5px] h-[5px] bg-orange-500" style="border: 1px solid rgba(108, 102, 85, 0.4);"></div>
+        <div class="absolute -bottom-[3px] -right-[3px] w-[5px] h-[5px] bg-orange-500" style="border: 1px solid rgba(108, 102, 85, 0.4);"></div>
+    </div>
+
+    <!-- Main Layout Wrapper -->
+    <div class="relative z-20 min-h-screen flex flex-col justify-between p-6 md:p-12 w-full max-w-[100vw] mx-auto">
+
+        <!-- Header Section -->
+        <header class="w-full flex justify-center text-center pt-2">
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-semibold uppercase tracking-widest leading-tight">
+                    For General Inquiries:
+                </span>
+                <span class="text-xs font-extrabold uppercase tracking-widest mt-1 flex items-center gap-1">
+                    <iconify-icon icon="solar:letter-linear" stroke-width="1.5" class="text-sm"></iconify-icon>
+                    hello@studio-neon.com
+                </span>
+            </div>
+        </header>
+
+        <!-- Hero Typography Section -->
+        <main class="flex-1 flex flex-col items-center justify-center w-full relative pt-12 pb-8">
+            <div class="flex flex-col items-center justify-center w-full font-extrabold uppercase tracking-tighter" style="line-height: 0.85;">
+
+                <!-- Line 1: D R E A M -->
+                <div class="flex items-center justify-center w-full z-10 relative">
+                    <div class="overflow-hidden inline-flex pb-[2vw]"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">D</span></div>
+                    <div class="overflow-hidden inline-flex pb-[2vw]"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">R</span></div>
+                    <div class="overflow-hidden inline-flex pb-[2vw]"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">E</span></div>
+
+                    <!-- Stylized Letter Container -->
+                    <div class="relative inline-flex items-center justify-center mx-[1vw] pb-[2vw]">
+                        <span class="opacity-0 text-[20vw] md:text-[16vw] block pointer-events-none select-none">A</span>
+                        <!-- Custom styled 'A' positioned absolutely -->
+                        <span class="stylized-letter absolute top-1/2 left-1/2 text-white z-30 pointer-events-none drop-shadow-2xl"
+                              style="font-size: clamp(8rem, 26vw, 30rem);
+                                     transform: translate(-50%, -45%) rotate(-6deg) scaleX(1.1);
+                                     text-shadow: 0 1vw 3vw rgba(108, 102, 85, 0.3);">
+                            A
+                        </span>
+                    </div>
+
+                    <div class="overflow-hidden inline-flex pb-[2vw]"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">M</span></div>
+                </div>
+
+                <!-- Line 2: T O  B U I L D ? -->
+                <div class="flex items-center justify-center w-full z-20 mt-[-4vw] md:mt-[-3vw] flex-wrap md:flex-nowrap gap-x-[3vw]">
+                    <div class="flex items-center pb-[2vw]">
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">T</span></div>
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">O</span></div>
+                    </div>
+                    <div class="flex items-center pb-[2vw]">
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">B</span></div>
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">U</span></div>
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">I</span></div>
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">L</span></div>
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">D</span></div>
+                        <div class="overflow-hidden inline-flex"><span class="reveal-char inline-block translate-y-[120%] text-[20vw] md:text-[16vw]">?</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="w-full flex flex-col md:flex-row justify-between items-center md:items-end gap-6 text-xs font-semibold uppercase tracking-widest pb-2">
+            <div class="w-full md:w-1/3 text-center md:text-left">
+                <p class="leading-tight opacity-80">Crafting Digital<br/>Experiences Daily</p>
+            </div>
+            <div class="w-full md:w-1/3 text-center flex flex-col items-center">
+                <span class="opacity-80">Project Briefs:</span>
+                <span class="font-extrabold mt-1">start@studio-neon.com</span>
+            </div>
+            <div class="w-full md:w-1/3 flex justify-center md:justify-end items-end gap-2">
+                <span class="lowercase text-sm font-extrabold tracking-normal flex items-center gap-1">
+                    <iconify-icon icon="solar:code-circle-linear" stroke-width="1.5"></iconify-icon>
+                    studio neon
+                </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts for Logic & Animations -->
+    <script>
+        // --- WebGL Background Animation ---
+        const canvas = document.getElementById('bg-canvas');
+        const gl = canvas.getContext('webgl', { alpha: true });
+
+        if (gl) {
+            const vsSource = `attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0.0, 1.0); }`;
+            const fsSource = `
+                precision mediump float;
+                uniform float u_time;
+                uniform vec2 u_resolution;
+
+                // Random function for WebGL dither
+                float rand(vec2 co) {
+                    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    // Create subtle wave noise based on time
+                    float wave = sin(uv.x * 6.0 + u_time * 0.4) * cos(uv.y * 4.0 + u_time * 0.3) * 0.04;
+                    // Base background color (orange-500 -> rgb(249, 115, 22)) + wave
+                    vec3 color = vec3(0.976 + wave, 0.451 + wave, 0.086 + wave*0.5);
+
+                    // Apply dither noise
+                    float dither = (rand(gl_FragCoord.xy) - 0.5) * 0.12;
+                    color += dither;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            }
+
+            const program = gl.createProgram();
+            gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vsSource));
+            gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "a_position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function render(time) {
+                gl.uniform1f(timeLocation, time * 0.001);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        // --- GSAP Masked Reveal Animations ---
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Staggered reveal for base letters
+            gsap.to('.reveal-char', {
+                y: '0%',
+                duration: 1.2,
+                stagger: 0.06,
+                ease: 'power4.out',
+                delay: 0.1
+            });
+
+            // Dramatic entrance for the stylized letter
+            gsap.fromTo('.stylized-letter',
+                { scale: 0.2, rotation: -45, opacity: 0 },
+                { scale: 1, rotation: -6, opacity: 1, duration: 1.8, ease: 'back.out(1.4)', delay: 0.8 }
+            );
+
+            // Continuous floating animation for the stylized letter
+            gsap.to('.stylized-letter', {
+                y: '-=1.5vw',
+                rotation: '-=2',
+                duration: 3,
+                yoyo: true,
+                repeat: -1,
+                ease: 'sine.inOut',
+                delay: 2.6
+            });
+        });
+    </script>
+</body>
+</html>

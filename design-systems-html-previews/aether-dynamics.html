@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Dynamics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Framed Grid Layout Assets */
+        .grid-pattern {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 3rem 3rem;
+            background-position: center center;
+        }
+
+        .diagonal-texture {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.01) 2px,
+                rgba(255, 255, 255, 0.01) 4px
+            );
+        }
+
+        /* L-shaped corner brackets */
+        .bracket {
+            position: absolute;
+            width: 0.75rem;
+            height: 0.75rem;
+            border-color: rgba(255, 255, 255, 0.4);
+            z-index: 10;
+        }
+        .bracket-tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+        .bracket-tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+        .bracket-bl { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+        .bracket-br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+
+        /* Subtle Gradient Border Surface */
+        .surface-gradient {
+            background: linear-gradient(180deg, rgba(20,20,20,0.4) 0%, rgba(10,10,10,0.8) 100%);
+            backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.05);
+        }
+
+        /* Grain Overlay */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.06;
+            mix-blend-mode: overlay;
+        }
+
+        /* GSAP Masking Classes */
+        .mask-wrapper {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            display: inline-block;
+            line-height: 0.9;
+            padding-bottom: 0.1em;
+        }
+        .mask-text {
+            transform: translateY(110%);
+            display: inline-block;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="selection:bg-white/20 selection:text-white">
+
+    <!-- Film Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- WebGL Background Canvas -->
+    <div id="canvas-container" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></div>
+
+    <!-- Main Layout Container -->
+    <main class="relative min-h-screen w-full flex flex-col p-4 sm:p-6 md:p-8 lg:p-12 z-10 box-border">
+
+        <!-- Framed Grid Section -->
+        <section class="relative w-full max-w-7xl mx-auto flex-grow flex flex-col border border-white/10 surface-gradient grid-pattern overflow-hidden">
+
+            <!-- Diagonal minimal texture overlay inside frame -->
+            <div class="absolute inset-0 diagonal-texture pointer-events-none"></div>
+
+            <!-- Frame Corners -->
+            <div class="bracket bracket-tl opacity-0 gsap-fade"></div>
+            <div class="bracket bracket-tr opacity-0 gsap-fade"></div>
+            <div class="bracket bracket-bl opacity-0 gsap-fade"></div>
+            <div class="bracket bracket-br opacity-0 gsap-fade"></div>
+
+            <!-- Internal Structure Lines -->
+            <div class="absolute top-0 bottom-0 left-1/2 w-px bg-white/5 transform -translate-x-1/2 hidden md:block opacity-0 gsap-fade"></div>
+            <div class="absolute left-0 right-0 top-1/2 h-px bg-white/5 transform -translate-y-1/2 hidden md:block opacity-0 gsap-fade"></div>
+
+            <!-- Header / Nav Area -->
+            <header class="w-full p-6 sm:p-8 flex justify-between items-center z-20 border-b border-white/5 opacity-0 gsap-fade">
+                <div class="text-xs font-medium tracking-widest uppercase text-white/50 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                    Terminal Node
+                </div>
+                <div class="text-xs font-medium tracking-widest uppercase text-white/50">
+                    ID: 88.42.1
+                </div>
+            </header>
+
+            <!-- Hero Center Content -->
+            <div class="flex-grow flex items-center justify-center relative z-20 p-8">
+                <div class="flex items-center gap-5 sm:gap-6 lg:gap-8">
+
+                    <!-- Geometric Logo -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 text-white flex-shrink-0 opacity-0 gsap-scale">
+                        <svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+                            <!-- Outer petals mirroring reference -->
+                            <path d="M50 4 C24.5 4 4 24.5 4 50 L50 50 Z" />
+                            <path d="M96 50 C96 24.5 75.5 4 50 4 L50 50 Z" />
+                            <path d="M4 50 C4 75.5 24.5 96 50 96 L50 50 Z" />
+                            <path d="M50 96 C75.5 96 96 75.5 96 50 L50 50 Z" />
+                            <!-- Inner negative space & star -->
+                            <circle cx="50" cy="50" r="24" fill="#050505" />
+                            <path d="M50 30 L55 45 L70 50 L55 55 L50 70 L45 55 L30 50 L45 45 Z" fill="#ffffff" />
+                        </svg>
+                    </div>
+
+                    <!-- Staggered Mask Reveal Typography -->
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-tight text-white flex flex-col">
+                        <span class="mask-wrapper"><span class="mask-text">Aether</span></span>
+                        <span class="mask-wrapper"><span class="mask-text">Dynamics</span></span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Footer Area -->
+            <footer class="w-full p-6 sm:p-8 mt-auto border-t border-white/5 z-20 flex justify-between items-end opacity-0 gsap-fade">
+                <div class="flex flex-col gap-1">
+                    <span class="text-xs text-white/40 uppercase tracking-wider font-medium">Status</span>
+                    <span class="text-sm text-white/80 flex items-center gap-2">
+                        <iconify-icon icon="solar:shield-check-linear" width="1.2em"></iconify-icon>
+                        Secure Connection
+                    </span>
+                </div>
+                <div class="text-xs text-white/40 uppercase tracking-widest text-right">
+                    Sys. Init &copy; 2024
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <script>
+        // --- WebGL Background Animation ---
+        const initShaderBackground = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+            camera.position.z = 1;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const vertexShader = `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = vec4(position, 1.0);
+                }
+            `;
+
+            const fragmentShader = `
+                uniform float uTime;
+                uniform vec2 uResolution;
+                varying vec2 vUv;
+
+                // Simplex 2D noise implementation
+                vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+                float snoise(vec2 v){
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy) );
+                    vec2 x0 = v -   i + dot(i, C.xx);
+                    vec2 i1;
+                    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod(i, 289.0);
+                    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m ;
+                    m = m*m ;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 ox = floor(x + 0.5);
+                    vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                    vec3 g;
+                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / uResolution.xy;
+                    // Correct aspect ratio
+                    uv.x *= uResolution.x / uResolution.y;
+
+                    // Base animated noise coordinates
+                    vec2 noiseUv1 = uv * 1.5 - vec2(uTime * 0.05, uTime * 0.08);
+                    vec2 noiseUv2 = uv * 2.5 + vec2(uTime * 0.07, uTime * 0.04);
+
+                    float n1 = snoise(noiseUv1);
+                    float n2 = snoise(noiseUv2);
+
+                    // Create flowing sweeping motion
+                    float flow = sin(uv.x * 2.0 + uv.y * 3.0 + n1 * 2.0 + uTime * 0.2);
+
+                    // Palette based on reference image (Dark greys, intense glowing orange/yellow)
+                    vec3 bgDark = vec3(0.02, 0.02, 0.03);
+                    vec3 bgMed = vec3(0.08, 0.09, 0.12);
+                    vec3 glowOrange = vec3(0.9, 0.25, 0.0);
+                    vec3 glowYellow = vec3(1.0, 0.6, 0.1);
+
+                    // Map flow and noise to colors
+                    vec3 color = mix(bgDark, bgMed, smoothstep(-1.0, 1.0, flow));
+
+                    // Add intense streaks
+                    float streakMask = smoothstep(0.4, 1.0, flow + n2 * 0.6);
+                    color = mix(color, glowOrange, streakMask * 0.8);
+
+                    // Core bright highlights
+                    float highlightMask = smoothstep(0.7, 1.0, flow + n1 * 0.5 + n2 * 0.5);
+                    color = mix(color, glowYellow, highlightMask * 0.9);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            const uniforms = {
+                uTime: { value: 0 },
+                uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            };
+
+            const material = new THREE.ShaderMaterial({
+                vertexShader,
+                fragmentShader,
+                uniforms,
+                depthWrite: false,
+                depthTest: false
+            });
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            let time = 0;
+            const animate = () => {
+                requestAnimationFrame(animate);
+                time += 0.01;
+                material.uniforms.uTime.value = time;
+                renderer.render(scene, camera);
+            };
+            animate();
+
+            window.addEventListener('resize', () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                material.uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // --- GSAP Animations ---
+        const initAnimations = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            // Initial fade in for frame elements
+            tl.to('.gsap-fade', {
+                opacity: 1,
+                duration: 1.5,
+                stagger: 0.1,
+                delay: 0.2
+            })
+            // Logo scaling in
+            .to('.gsap-scale', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.2,
+                ease: "back.out(1.2)"
+            }, "-=1.0")
+            // Masked word reveal stagger
+            .to('.mask-text', {
+                y: "0%",
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "power4.out"
+            }, "-=0.8");
+
+            // Set initial scale state for logo
+            gsap.set('.gsap-scale', { scale: 0.8 });
+        };
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            initShaderBackground();
+            initAnimations();
+        });
+    </script>
+</body>
+</html>

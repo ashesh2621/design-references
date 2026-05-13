@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Engine</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0a0a0a] text-white antialiased selection:bg-teal-500/30 selection:text-teal-100 overflow-x-hidden min-h-screen flex flex-col" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Background Canvas -->
+    <canvas id="canvas" class="fixed inset-0 w-full h-full z-0 touch-none pointer-events-auto"></canvas>
+
+    <!-- Subtle overlay to ensure text readability -->
+    <div class="fixed inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#0a0a0a]/80 z-0 pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/20 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-teal-500 shadow-[0_0_15px_rgba(45,212,191,0.3)]"></div>
+                <span class="text-sm font-medium tracking-wide">Aurora</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm text-gray-400 font-medium">
+                <a href="#" class="hover:text-white transition-colors">Features</a>
+                <a href="#" class="hover:text-white transition-colors">Documentation</a>
+                <a href="#" class="hover:text-white transition-colors">Showcase</a>
+                <a href="#" class="hover:text-white transition-colors">Pricing</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden sm:block text-sm font-medium text-gray-300 hover:text-white transition-colors">Log in</a>
+                <button class="px-4 py-2 rounded-full bg-white text-black text-xs font-medium hover:bg-gray-200 transition-colors">
+                    Sign up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Content -->
+    <main class="relative z-10 flex-grow flex flex-col justify-center items-center px-6 pt-32 pb-24 pointer-events-none">
+        <div class="max-w-4xl mx-auto w-full flex flex-col items-center pointer-events-auto">
+
+            <!-- Badge with Border Gradient -->
+            <div class="reveal-item inline-flex rounded-full p-[1px] bg-gradient-to-r from-amber-500/20 via-teal-500/40 to-amber-500/20 mb-8" style="opacity: 0; transform: translateY(20px);">
+                <div class="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-xl text-xs font-medium tracking-wide text-gray-300 flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+                    </span>
+                    Introducing Engine v2.0
+                </div>
+            </div>
+
+            <!-- Headline with Masked Reveal -->
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight text-center flex flex-wrap justify-center gap-x-3 gap-y-1 sm:gap-y-2 mb-8 w-full">
+                <div style="overflow: hidden; padding-bottom: 0.1em;"><span class="reveal-word block" style="transform: translateY(110%);">Architect</span></div>
+                <div style="overflow: hidden; padding-bottom: 0.1em;"><span class="reveal-word block text-gray-400" style="transform: translateY(110%);">the</span></div>
+                <div style="overflow: hidden; padding-bottom: 0.1em;"><span class="reveal-word block" style="transform: translateY(110%);">future</span></div>
+                <div class="w-full hidden md:block" style="height: 0;"></div>
+                <div style="overflow: hidden; padding-bottom: 0.1em;"><span class="reveal-word block text-gray-400" style="transform: translateY(110%);">of</span></div>
+                <div style="overflow: hidden; padding-bottom: 0.1em;">
+                    <span class="reveal-word block text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-white to-teal-100" style="transform: translateY(110%);">interaction.</span>
+                </div>
+            </h1>
+
+            <!-- Subcopy -->
+            <p class="reveal-item text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl text-center mb-10 leading-relaxed" style="opacity: 0; transform: translateY(20px);">
+                Harness the power of fluid dynamics in your browser. Build immersive, performant digital environments that respond to every touch with unprecedented elegance.
+            </p>
+
+            <!-- CTAs -->
+            <div class="reveal-item flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto" style="opacity: 0; transform: translateY(20px);">
+                <button class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white text-black font-medium text-sm hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 group shadow-[0_0_40px_rgba(255,255,255,0.1)]">
+                    Start creating for free
+                    <iconify-icon icon="solar:arrow-right-linear" width="18" class="group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+                </button>
+                <button class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/5 border border-white/10 text-white font-medium text-sm hover:bg-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-2">
+                    <iconify-icon icon="solar:book-linear" width="18" class="text-gray-400"></iconify-icon>
+                    Read the docs
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Masked word reveal
+            gsap.to('.reveal-word', {
+                y: "0%",
+                duration: 1.2,
+                stagger: 0.08,
+                ease: "power4.out",
+                delay: 0.2
+            });
+
+            // Fade up secondary elements
+            gsap.to('.reveal-item', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.15,
+                ease: "power3.out",
+                delay: 0.8
+            });
+        });
+
+        // WebGL Aurora Curtain Logic
+        (function () {
+            var canvas = document.getElementById('canvas');
+            var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var gl = canvas.getContext('webgl', { alpha: true, antialias: false, preserveDrawingBuffer: false });
+            if (!gl) return;
+
+            var vertSrc = [
+                'attribute vec2 a_pos;',
+                'void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }'
+            ].join('\n');
+
+            var fragSrc = [
+                'precision highp float;',
+                'uniform float u_time;',
+                'uniform vec2 u_res;',
+                'uniform float u_waveSpeed;',
+                'uniform float u_lineCount;',
+                'uniform float u_amplitude;',
+                'uniform float u_rotation;',
+                'uniform vec2 u_mouse;',
+                'uniform float u_dragAngle;',
+                '',
+                'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+                '',
+                'float noise(vec2 p) {',
+                '  vec2 i = floor(p);',
+                '  vec2 f = fract(p);',
+                '  f = f * f * (3.0 - 2.0 * f);',
+                '  float a = hash(i);',
+                '  float b = hash(i + vec2(1.0, 0.0));',
+                '  float c = hash(i + vec2(0.0, 1.0));',
+                '  float d = hash(i + vec2(1.0, 1.0));',
+                '  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);',
+                '}',
+                '',
+                '#define S smoothstep',
+                'mat2 rot2(float a) { float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }',
+                '',
+                'vec3 curtainLine(vec2 uv, float speed, float freq, vec3 c, float t) {',
+                '  uv.x += S(1.0, 0.0, abs(uv.y)) * sin(t * speed + uv.y * freq) * 0.2;',
+                '  float lw = 0.06 * S(0.2, 0.9, abs(uv.y));',
+                '  float l = S(lw, 0.0, abs(uv.x) - 0.004);',
+                '  float fade = S(1.0, 0.3, abs(uv.y));',
+                '  return l * c * fade;',
+                '}',
+                '',
+                'void main() {',
+                '  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res.xy) / u_res.y;',
+                '  uv = rot2(u_dragAngle + u_rotation) * uv;',
+                '  float mouseAmp = u_amplitude;',
+                '  float mouseFreq = 1.0;',
+                '  if (u_mouse.x > 0.0) {',
+                '    vec2 mUV = u_mouse / u_res;',
+                '    mouseAmp *= 0.3 + mUV.y * 1.4;',
+                '    mouseFreq = 0.5 + mUV.x * 1.0;',
+                '  }',
+                '  float t = u_time * u_waveSpeed;',
+                '  int lineCount = int(u_lineCount);',
+                '  vec3 col = vec3(0.0);',
+                '',
+                '  for (int i = 0; i < 12; i++) {',
+                '    if (i >= lineCount) break;',
+                '    float fi = float(i);',
+                '    float frac = fi / max(u_lineCount - 1.0, 1.0);',
+                '    float speed = (0.6 + frac * 0.5) * mouseFreq;',
+                '    float freq = (4.0 + frac * 2.0) * mouseAmp;',
+                '',
+                '    vec3 warmAmber = vec3(0.85, 0.55, 0.25);',
+                '    vec3 coolTeal = vec3(0.15, 0.55, 0.60);', // Slightly deeper teal to match UI
+                '    vec3 lineCol = mix(warmAmber, coolTeal, frac) * (0.5 + frac * 0.5);',
+                '    float yBlend = S(-0.4, 0.5, uv.y);',
+                '    vec3 pixelCol = mix(warmAmber, coolTeal, yBlend) * (0.4 + frac * 0.6);',
+                '    lineCol = mix(lineCol, pixelCol, 0.6);',
+                '',
+                '    float drift = sin(t * 0.15 + fi * 1.3) * 0.03;',
+                '    float nOff = noise(vec2(uv.y * 2.0 + fi * 3.7, t * 0.1 + fi)) * 0.015;',
+                '    col += curtainLine(uv + vec2(nOff + drift, 0.0), speed, freq, lineCol, t);',
+                '  }',
+                '',
+                '  float vig = 1.0 - dot(uv, uv) * 0.4;',
+                '  col *= max(vig, 0.0);',
+                '  gl_FragColor = vec4(col, 1.0);',
+                '}'
+            ].join('\n');
+
+            function compile(type, src) {
+                var s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+
+            var prog = gl.createProgram();
+            gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
+            gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            var buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            var aPos = gl.getAttribLocation(prog, 'a_pos');
+            gl.enableVertexAttribArray(aPos);
+            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+            var uTime = gl.getUniformLocation(prog, 'u_time');
+            var uRes = gl.getUniformLocation(prog, 'u_res');
+            var uWaveSpeed = gl.getUniformLocation(prog, 'u_waveSpeed');
+            var uLineCount = gl.getUniformLocation(prog, 'u_lineCount');
+            var uAmplitude = gl.getUniformLocation(prog, 'u_amplitude');
+            var uRotation = gl.getUniformLocation(prog, 'u_rotation');
+            var uMouse = gl.getUniformLocation(prog, 'u_mouse');
+            var uDragAngle = gl.getUniformLocation(prog, 'u_dragAngle');
+
+            var mouseXVal = -1.0, mouseYVal = -1.0;
+            var dragAngle = 0;
+            var mouseDown = false, lastMX = 0;
+
+            // Adjusted default values for a calmer background presence
+            var waveSpeedVal = 0.8;
+            var lineCountVal = 8.0;
+            var amplitudeVal = 1.2;
+            var rotationVal = 0.2;
+
+            var needsResize = true;
+            var running = true;
+
+            function resize() {
+                needsResize = false;
+                var w = Math.round(canvas.clientWidth * dpr);
+                var h = Math.round(canvas.clientHeight * dpr);
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                    gl.viewport(0, 0, w, h);
+                    gl.uniform2f(uRes, canvas.width, canvas.height);
+                }
+            }
+
+            function render(now) {
+                if (!running) { requestAnimationFrame(render); return; }
+                if (needsResize) resize();
+                gl.uniform1f(uTime, prefersReduced ? 0.0 : now * 0.001);
+                gl.uniform1f(uWaveSpeed, waveSpeedVal);
+                gl.uniform1f(uLineCount, lineCountVal);
+                gl.uniform1f(uAmplitude, amplitudeVal);
+                gl.uniform1f(uRotation, rotationVal);
+                gl.uniform2f(uMouse, mouseXVal, mouseYVal);
+                gl.uniform1f(uDragAngle, dragAngle);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+                requestAnimationFrame(render);
+            }
+
+            window.addEventListener('resize', function () { needsResize = true; });
+            resize();
+            requestAnimationFrame(render);
+
+            // Interaction
+            canvas.addEventListener('mousedown', function(e) { mouseDown = true; lastMX = e.clientX; });
+            canvas.addEventListener('mousemove', function(e) {
+                mouseXVal = e.clientX * dpr;
+                mouseYVal = (canvas.clientHeight - e.clientY) * dpr;
+                if (mouseDown) { dragAngle += (e.clientX - lastMX) * 0.004; lastMX = e.clientX; }
+            });
+            canvas.addEventListener('mouseup', function() { mouseDown = false; });
+            canvas.addEventListener('mouseleave', function() { mouseXVal = -1.0; mouseYVal = -1.0; mouseDown = false; });
+
+            canvas.addEventListener('touchstart', function(e) {
+                mouseDown = true;
+                var touch = e.touches[0];
+                lastMX = touch.clientX;
+                mouseXVal = touch.clientX * dpr;
+                mouseYVal = (canvas.clientHeight - touch.clientY) * dpr;
+            }, {passive: true});
+            canvas.addEventListener('touchmove', function(e) {
+                var touch = e.touches[0];
+                mouseXVal = touch.clientX * dpr;
+                mouseYVal = (canvas.clientHeight - touch.clientY) * dpr;
+                if (mouseDown) { dragAngle += (touch.clientX - lastMX) * 0.004; lastMX = touch.clientX; }
+            }, {passive: true});
+            canvas.addEventListener('touchend', function() { mouseDown = false; mouseXVal = -1.0; mouseYVal = -1.0; });
+
+            document.addEventListener('visibilitychange', function () { running = !document.hidden; });
+        })();
+    </script>
+</body>
+</html>

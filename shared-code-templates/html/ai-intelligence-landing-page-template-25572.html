@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS | The Only AI Signal You Need to Scale</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Iconify -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+:root {
+--bg-base: #070709;
+--surface-1: #111116;
+--surface-2: #1a1a24;
+--border-dim: #22222f;
+--text-main: #f4f4f5;
+--text-muted: #8a8a98;
+--accent: #ff4a1c;
+--accent-glow: rgba(255, 74, 28, 0.4);
+}
+/* Typography & Resets */
+body {
+font-family: 'Inter', sans-serif;
+font-size: clamp(0.875rem, 1vw, 1rem);
+line-height: 1.6;
+background-color: var(--bg-base);
+color: var(--text-main);
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, .font-display {
+font-family: 'Syne', sans-serif;
+letter-spacing: -0.04em;
+}
+.font-mono {
+font-family: 'JetBrains Mono', monospace;
+}
+/* Hide Scrollbar */
+::-webkit-scrollbar { display: none; }
+* { -ms-overflow-style: none; scrollbar-width: none; }
+/* Complex Button Styles (Cut Corners + Hover FX) */
+.btn-cyber {
+clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 1rem 100%, 0 calc(100% - 1rem));
+position: relative;
+isolation: isolate;
+transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-cyber::before {
+content: '';
+position: absolute;
+inset: 0;
+background: var(--accent);
+z-index: -2;
+}
+.btn-cyber::after {
+content: '';
+position: absolute;
+top: 0; left: -100%; width: 50%; height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+transform: skewX(-20deg);
+z-index: -1;
+transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-cyber:hover {
+transform: translateY(-0.125rem) scale(1.02);
+filter: drop-shadow(0 0 1rem var(--accent-glow));
+}
+.btn-cyber:hover::after {
+left: 200%;
+transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-cyber-ghost {
+background: transparent;
+border: 1px solid var(--border-dim);
+clip-path: polygon(1rem 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%, 0 1rem);
+position: relative;
+transition: all 0.3s ease;
+}
+.btn-cyber-ghost::before {
+content: '';
+position: absolute;
+bottom: 0; left: 0; width: 100%; height: 0%;
+background: var(--surface-2);
+z-index: -1;
+transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-cyber-ghost:hover {
+border-color: var(--accent);
+color: var(--accent);
+}
+.btn-cyber-ghost:hover::before {
+height: 100%;
+}
+/* Niche Accoutrements & Micro-Interactions */
+.accoutrement-bracket::before { content: '['; margin-right: 0.5rem; color: var(--accent); opacity: 0.6; }
+.accoutrement-bracket::after { content: ']'; margin-left: 0.5rem; color: var(--accent); opacity: 0.6; }
+.accoutrement-coord {
+position: absolute;
+font-size: 0.65rem;
+color: var(--border-dim);
+font-family: 'JetBrains Mono', monospace;
+pointer-events: none;
+}
+.hover-reveal-grid {
+background-image: radial-gradient(var(--border-dim) 1px, transparent 1px);
+background-size: 1.5rem 1.5rem;
+background-position: center;
+}
+/* Reveal Animations */
+.reveal {
+opacity: 0;
+transform: translateY(2rem) scale(0.98);
+filter: blur(4px);
+transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0) scale(1);
+filter: blur(0);
+}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+/* Custom Keyframes */
+@keyframes scanline {
+0% { transform: translateY(-100%); }
+100% { transform: translateY(1000%); }
+}
+.animate-scanline {
+animation: scanline 4s linear infinite;
+}
+@keyframes marquee {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+display: flex;
+width: 200%;
+animation: marquee 30s linear infinite;
+}
+@keyframes pulse-node {
+0%, 100% { transform: scale(1); opacity: 0.5; box-shadow: 0 0 0 0 var(--accent-glow); }
+50% { transform: scale(1.5); opacity: 1; box-shadow: 0 0 0.5rem 0.2rem var(--accent-glow); }
+}
+.animate-node { animation: pulse-node 2s infinite; }
+/* UI Dashboard specific styles */
+.dashboard-panel {
+background: linear-gradient(145deg, var(--surface-1), var(--bg-base));
+box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 2rem 4rem -1rem rgba(0,0,0,0.8);
+}
+.data-bar {
+transform-origin: left;
+animation: growBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes growBar {
+from { transform: scaleX(0); }
+to { transform: scaleX(1); }
+}
+/* Image treatment */
+.high-fi-img {
+filter: grayscale(100%) contrast(120%) brightness(80%);
+mix-blend-mode: luminosity;
+transition: all 0.5s ease;
+}
+.group:hover .high-fi-img {
+filter: grayscale(0%) contrast(100%) brightness(100%);
+mix-blend-mode: normal;
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="selection:bg-[#ff4a1c] selection:text-white relative">
+
+    <!-- WebGL-Style Flickering Grid + Beams Background -->
+    <canvas id="glCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80 mix-blend-screen"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#070709]/70 backdrop-blur-xl border-b border-[#22222f]/50">
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] flex items-center justify-between h-[4.5rem]">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-[#ff4a1c] group-hover:scale-110 transition-transform duration-300">
+                    <path d="M16 2L2 9L16 16L30 9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 23L16 30L30 23" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 16L16 23L30 16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display font-[800] text-xl tracking-tighter text-[#f4f4f5]">NEXUS</span>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-10 text-xs font-mono font-medium text-[#8a8a98]">
+                <a href="#intel" class="relative hover:text-[#f4f4f5] transition-colors accoutrement-bracket">Intelligence</a>
+                <a href="#dashboard" class="relative hover:text-[#f4f4f5] transition-colors accoutrement-bracket">Platform</a>
+                <a href="#manifesto" class="relative hover:text-[#f4f4f5] transition-colors accoutrement-bracket">Manifesto</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-4">
+                <span class="font-mono text-[0.625rem] text-[#ff4a1c] animate-pulse uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-[#ff4a1c] rounded-full"></span> Live Network
+                </span>
+                <button class="btn-cyber text-[#f4f4f5] font-semibold text-xs px-6 py-2.5 uppercase tracking-wide">Join Roster</button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <button class="md:hidden text-[#f4f4f5]">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="28" height="28"></iconify-icon>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 01 / HERO SECTION -->
+    <section class="relative pt-[clamp(8rem,18vw,14rem)] pb-[clamp(5rem,10vw,8rem)] min-h-screen flex flex-col justify-center overflow-hidden z-10">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#ff4a1c]/50 to-transparent opacity-50 animate-scanline"></div>
+        
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] relative z-10 flex flex-col items-start max-w-[56rem]">
+            
+            <div class="reveal active">
+                <div class="mb-6 flex items-center gap-4 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-[#8a8a98]">
+                    <span class="px-2 py-1 border border-[#22222f] bg-[#111116] rounded-sm text-[#ff4a1c]">SYS.01</span>
+                    <span>Aggressive Growth &bull; Zero Fluff</span>
+                </div>
+
+                <h1 class="font-display font-[800] text-[clamp(3.5rem,7vw,6.5rem)] leading-[0.95] text-[#f4f4f5] mb-8 drop-shadow-2xl">
+                    Stop Guessing <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff4a1c] to-[#ff8c42]">Dominate AI.</span>
+                </h1>
+
+                <p class="text-[#8a8a98] max-w-[38rem] mb-10 text-[clamp(1rem,1.2vw,1.125rem)] leading-relaxed font-medium">
+                    The only intelligence stream engineered for operators, builders, and decision-makers. We dissect frontier models, architectures, and market shifts so you can deploy faster than your competition.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-start gap-5">
+                    <button class="btn-cyber h-[3.5rem] px-10 flex items-center justify-center gap-3 text-sm font-semibold text-white uppercase tracking-wider">
+                        <iconify-icon icon="solar:bolt-linear" width="20"></iconify-icon> Get The Briefing
+                    </button>
+                    
+                    <button class="btn-cyber-ghost h-[3.5rem] px-8 flex items-center justify-center gap-3 text-sm font-semibold text-[#8a8a98] uppercase tracking-wider">
+                        Listen to Ep. 248 <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                    </button>
+                </div>
+
+                <div class="mt-12 flex items-center gap-6 border-t border-[#22222f] pt-6 max-w-[28rem]">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User" class="w-10 h-10 rounded-full border-2 border-[#070709] object-cover grayscale">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="User" class="w-10 h-10 rounded-full border-2 border-[#070709] object-cover grayscale">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="User" class="w-10 h-10 rounded-full border-2 border-[#070709] object-cover grayscale">
+                        <div class="w-10 h-10 rounded-full border-2 border-[#070709] bg-[#1a1a24] flex items-center justify-center text-[0.6rem] font-mono text-[#ff4a1c]">+1.2M</div>
+                    </div>
+                    <div class="font-mono text-[0.65rem] text-[#8a8a98] uppercase leading-tight">
+                        Active builders<br>tuning in weekly
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="accoutrement-coord" style="bottom: 2rem; right: 2rem;">LOC: 40.7128° N, 74.0060° W</span>
+    </section>
+
+    <!-- 02 / SOCIAL PROOF / TRUST STRIP -->
+    <section class="py-10 border-y border-[#22222f]/50 bg-[#0a0a0d] overflow-hidden relative z-10">
+        <div class="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#070709] to-transparent z-10"></div>
+        <div class="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#070709] to-transparent z-10"></div>
+        
+        <div class="flex flex-col items-center mb-6">
+            <span class="font-mono text-[0.6rem] uppercase tracking-widest text-[#8a8a98]">Tactical Intel Trusted By Operators At</span>
+        </div>
+
+        <div class="animate-marquee flex items-center gap-16 md:gap-32 px-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+            <!-- Repeated blocks for infinite scroll illusion -->
+            <div class="flex gap-16 md:gap-32 font-display font-[800] text-2xl text-[#f4f4f5]">
+                <span>OPENAI</span>
+                <span>ANTHROPIC</span>
+                <span>DEEPMIND</span>
+                <span>COHERE</span>
+                <span>MISTRAL</span>
+                <span>META</span>
+                <span>NVIDIA</span>
+            </div>
+            <div class="flex gap-16 md:gap-32 font-display font-[800] text-2xl text-[#f4f4f5]">
+                <span>OPENAI</span>
+                <span>ANTHROPIC</span>
+                <span>DEEPMIND</span>
+                <span>COHERE</span>
+                <span>MISTRAL</span>
+                <span>META</span>
+                <span>NVIDIA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 / HIGH-FIDELITY DASHBOARD / PLAYER -->
+    <section id="dashboard" class="py-[clamp(6rem,12vw,10rem)] relative z-10">
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)]">
+            
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <span class="font-mono text-[#ff4a1c] text-[0.6875rem] tracking-[0.2em] uppercase block mb-3">/ SYSTEM_DASHBOARD</span>
+                    <h2 class="font-display font-[800] text-[clamp(2rem,4vw,3rem)] text-[#f4f4f5] leading-tight">High-Signal Output.</h2>
+                </div>
+                <p class="text-[#8a8a98] max-w-[24rem] font-mono text-xs md:text-sm mt-4 md:mt-0">
+                    We don't just talk. We analyze transcripts, extract entities, and provide structural breakdowns of every paper and model discussed.
+                </p>
+            </div>
+
+            <!-- The Dashboard UI -->
+            <div class="dashboard-panel rounded-xl border border-[#22222f] p-2 md:p-4 reveal delay-100 relative group overflow-hidden">
+                <!-- Glitch decorative border -->
+                <div class="absolute inset-0 border border-[#ff4a1c]/0 group-hover:border-[#ff4a1c]/30 transition-colors duration-500 rounded-xl pointer-events-none"></div>
+                
+                <!-- Mac-like header -->
+                <div class="flex items-center gap-2 px-4 py-3 border-b border-[#22222f]/50 bg-[#070709]/50 rounded-t-lg">
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#ff4a1c]/50"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#8a8a98]/30"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#8a8a98]/30"></div>
+                    <div class="ml-auto font-mono text-[0.6rem] text-[#8a8a98] uppercase">Nexus.Player_v2.1</div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-px bg-[#22222f]/50">
+                    
+                    <!-- Main Player Area -->
+                    <div class="bg-[#0a0a0d] p-6 md:p-10 flex flex-col relative">
+                        <span class="accoutrement-coord" style="top: 1rem; left: 1rem;">SEC.01</span>
+                        
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-16 h-16 bg-[#111116] border border-[#22222f] rounded flex items-center justify-center text-[#ff4a1c]">
+                                <iconify-icon icon="solar:play-bold" width="28"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[0.65rem] text-[#ff4a1c] border border-[#ff4a1c]/30 bg-[#ff4a1c]/10 px-2 py-0.5 rounded-sm inline-block mb-1">LIVE NOW</div>
+                                <h3 class="font-display font-bold text-xl md:text-2xl text-[#f4f4f5]">Architecting the Llama 3 Infrastructure</h3>
+                            </div>
+                        </div>
+
+                        <!-- Abstract Waveform Visualization -->
+                        <div class="h-32 w-full flex items-end gap-1 mb-6 opacity-80">
+                            <!-- Generate bars via inline style for brevity -->
+                            <div class="w-full h-full flex items-end gap-[2px]">
+                                <script>
+                                    for(let i=0; i<60; i++) {
+                                        let h = Math.random() * 100;
+                                        document.write(`<div class="flex-1 bg-gradient-to-t from-[#ff4a1c]/20 to-[#ff4a1c] rounded-t-sm" style="height: ${h}%; opacity: ${0.3 + (h/100)}; transition: height 0.2s ease;"></div>`);
+                                    }
+                                </script>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center font-mono text-[0.65rem] text-[#8a8a98]">
+                            <span>12:45:01</span>
+                            <div class="flex-1 mx-4 h-px bg-[#22222f] relative">
+                                <div class="absolute left-0 top-0 h-full bg-[#ff4a1c] w-[35%]"></div>
+                                <div class="absolute left-[35%] top-1/2 -translate-y-1/2 w-2 h-2 bg-[#f4f4f5] rounded-full shadow-[0_0_10px_#ff4a1c]"></div>
+                            </div>
+                            <span>54:20:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Side Panel / Entity Extraction -->
+                    <div class="bg-[#0a0a0d] p-6 flex flex-col font-mono relative">
+                         <span class="accoutrement-coord" style="top: 1rem; right: 1rem;">SEC.02</span>
+                        
+                        <h4 class="text-xs text-[#f4f4f5] uppercase tracking-wider mb-6 pb-2 border-b border-[#22222f]">Entity Extraction</h4>
+                        
+                        <div class="flex flex-col gap-5 flex-1 overflow-y-auto hide-scrollbar">
+                            
+                            <!-- Data Item -->
+                            <div>
+                                <div class="flex justify-between text-[0.65rem] mb-1">
+                                    <span class="text-[#8a8a98]">GPU_UTILIZATION</span>
+                                    <span class="text-[#ff4a1c]">94.2%</span>
+                                </div>
+                                <div class="w-full h-1 bg-[#1a1a24] rounded-full overflow-hidden">
+                                    <div class="h-full bg-[#ff4a1c] data-bar" style="width: 94.2%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Data Item -->
+                            <div>
+                                <div class="flex justify-between text-[0.65rem] mb-1">
+                                    <span class="text-[#8a8a98]">PARAMETER_COUNT</span>
+                                    <span class="text-[#f4f4f5]">400B</span>
+                                </div>
+                                <div class="w-full h-1 bg-[#1a1a24] rounded-full overflow-hidden">
+                                    <div class="h-full bg-[#f4f4f5] data-bar" style="width: 80%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="mt-4">
+                                <div class="text-[0.6rem] text-[#8a8a98] mb-2">TOPICS_DETECTED</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-[#111116] border border-[#22222f] text-[#f4f4f5] text-[0.6rem] px-2 py-1">INFRASTRUCTURE</span>
+                                    <span class="bg-[#111116] border border-[#22222f] text-[#f4f4f5] text-[0.6rem] px-2 py-1">TRAINING_RUNS</span>
+                                    <span class="bg-[#111116] border border-[#22222f] text-[#ff4a1c] border-[#ff4a1c]/30 text-[0.6rem] px-2 py-1">HARDWARE</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Transcript snippet -->
+                            <div class="mt-auto pt-6 border-t border-[#22222f]">
+                                <div class="text-[0.6rem] text-[#ff4a1c] mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-[#ff4a1c] rounded-full animate-pulse"></span> TRANSCRIPT_SYNC
+                                </div>
+                                <p class="text-[0.7rem] text-[#8a8a98] leading-relaxed">
+                                    "...the bottleneck isn't the data anymore, it's how efficiently we can route gradients across the cluster without hitting memory walls..."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 / EPISODE REEL / INTELLIGENCE FEED -->
+    <section id="intel" class="py-[clamp(5rem,8vw,8rem)] bg-[#070709] border-y border-[#22222f]/50 relative z-10 overflow-hidden">
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(255,74,28,0.03)_0%,transparent_60%)] pointer-events-none"></div>
+
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] mb-10 reveal flex justify-between items-end">
+            <div>
+                 <span class="font-mono text-[#8a8a98] text-[0.6875rem] tracking-[0.2em] uppercase block mb-3">/ DATA_STREAM</span>
+                 <h2 class="font-display font-[800] text-3xl md:text-4xl text-[#f4f4f5]">Intelligence Feed</h2>
+            </div>
+            <a href="#" class="hidden md:flex font-mono text-xs text-[#ff4a1c] items-center gap-2 hover:gap-3 transition-all">
+                Access Archives <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+            </a>
+        </div>
+
+        <!-- Horizontal Scroll Reel -->
+        <div class="w-full reveal delay-100">
+            <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-6 px-[max(1.5rem,calc((100vw-clamp(20rem,92vw,80rem))/2))] pb-8 cursor-grab active:cursor-grabbing hover-reveal-grid">
+                
+                <!-- Card 1 -->
+                <a href="#" class="snap-start shrink-0 w-[22rem] bg-[#111116] border border-[#22222f] p-6 flex flex-col gap-6 relative group btn-cyber-ghost">
+                    <div class="absolute top-4 right-4 text-[#22222f] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:maximize-square-linear" width="20"></iconify-icon>
+                    </div>
+                    <div class="flex justify-between items-center font-mono text-[0.65rem] text-[#8a8a98]">
+                        <span class="text-[#ff4a1c]">EP_247</span>
+                        <span>DUR: 48M</span>
+                    </div>
+                    <div class="h-[6rem]">
+                        <h3 class="font-display font-bold text-lg text-[#f4f4f5] leading-snug group-hover:text-white transition-colors">The Economics of Agentic Automation</h3>
+                        <p class="text-sm text-[#8a8a98] mt-2 line-clamp-2">Why replacing seats with agents breaks traditional SaaS pricing models completely.</p>
+                    </div>
+                    <div class="mt-auto pt-4 border-t border-[#22222f] flex gap-2 font-mono text-[0.6rem]">
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">AGENTS</span>
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">MARKET</span>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="snap-start shrink-0 w-[22rem] bg-[#111116] border border-[#22222f] p-6 flex flex-col gap-6 relative group btn-cyber-ghost">
+                    <div class="absolute top-4 right-4 text-[#22222f] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:maximize-square-linear" width="20"></iconify-icon>
+                    </div>
+                    <div class="flex justify-between items-center font-mono text-[0.65rem] text-[#8a8a98]">
+                        <span class="text-[#ff4a1c]">EP_246</span>
+                        <span>DUR: 55M</span>
+                    </div>
+                    <div class="h-[6rem]">
+                        <h3 class="font-display font-bold text-lg text-[#f4f4f5] leading-snug group-hover:text-white transition-colors">Open Source Catch-up Myth</h3>
+                        <p class="text-sm text-[#8a8a98] mt-2 line-clamp-2">Analyzing the compute gap between frontier labs and the open source community.</p>
+                    </div>
+                    <div class="mt-auto pt-4 border-t border-[#22222f] flex gap-2 font-mono text-[0.6rem]">
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">MODELS</span>
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">COMPUTE</span>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="snap-start shrink-0 w-[22rem] bg-[#111116] border border-[#22222f] p-6 flex flex-col gap-6 relative group btn-cyber-ghost">
+                    <div class="absolute top-4 right-4 text-[#22222f] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:maximize-square-linear" width="20"></iconify-icon>
+                    </div>
+                    <div class="flex justify-between items-center font-mono text-[0.65rem] text-[#8a8a98]">
+                        <span class="text-[#ff4a1c]">EP_245</span>
+                        <span>DUR: 62M</span>
+                    </div>
+                    <div class="h-[6rem]">
+                        <h3 class="font-display font-bold text-lg text-[#f4f4f5] leading-snug group-hover:text-white transition-colors">Hardware Constraints in 2025</h3>
+                        <p class="text-sm text-[#8a8a98] mt-2 line-clamp-2">Deep dive into data center power limits and novel cooling infrastructures.</p>
+                    </div>
+                    <div class="mt-auto pt-4 border-t border-[#22222f] flex gap-2 font-mono text-[0.6rem]">
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">HARDWARE</span>
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">INFRA</span>
+                    </div>
+                </a>
+
+                 <!-- Card 4 -->
+                <a href="#" class="snap-start shrink-0 w-[22rem] bg-[#111116] border border-[#22222f] p-6 flex flex-col gap-6 relative group btn-cyber-ghost">
+                    <div class="absolute top-4 right-4 text-[#22222f] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:maximize-square-linear" width="20"></iconify-icon>
+                    </div>
+                    <div class="flex justify-between items-center font-mono text-[0.65rem] text-[#8a8a98]">
+                        <span class="text-[#ff4a1c]">EP_244</span>
+                        <span>DUR: 41M</span>
+                    </div>
+                    <div class="h-[6rem]">
+                        <h3 class="font-display font-bold text-lg text-[#f4f4f5] leading-snug group-hover:text-white transition-colors">EU AI Act: Founder Guide</h3>
+                        <p class="text-sm text-[#8a8a98] mt-2 line-clamp-2">How to architect your compliance layer without slowing down shipping velocity.</p>
+                    </div>
+                    <div class="mt-auto pt-4 border-t border-[#22222f] flex gap-2 font-mono text-[0.6rem]">
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">POLICY</span>
+                        <span class="bg-[#1a1a24] px-2 py-1 text-[#f4f4f5]">RISK</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 / THE MANIFESTO -->
+    <section id="manifesto" class="py-[clamp(6rem,12vw,10rem)] relative z-10">
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-12 md:gap-24">
+            
+            <div class="reveal">
+                <span class="font-mono text-[#ff4a1c] text-[0.6875rem] tracking-[0.2em] uppercase block mb-6">/ DOCTRINE</span>
+                <h2 class="font-display font-[800] text-[clamp(2.5rem,4vw,3.5rem)] text-[#f4f4f5] leading-tight mb-8">Reading papers takes 40 hours. <br>We extract the signal so you can ship.</h2>
+                <button class="btn-cyber h-[3rem] px-8 inline-flex items-center justify-center gap-3 text-sm font-semibold text-white uppercase tracking-wider">
+                    Read the Manifesto
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 reveal delay-100">
+                
+                <div class="border-l-2 border-[#ff4a1c] pl-6 py-2">
+                    <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-3">01 // VELOCITY</div>
+                    <h4 class="font-display text-xl text-[#f4f4f5] font-bold mb-2">Speed > Perfection</h4>
+                    <p class="text-sm text-[#8a8a98]">The market rewards execution. We filter out academic noise to focus entirely on actionable implementation data.</p>
+                </div>
+
+                <div class="border-l-2 border-[#22222f] pl-6 py-2 hover:border-[#ff4a1c] transition-colors duration-300">
+                    <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-3">02 // TRUTH</div>
+                    <h4 class="font-display text-xl text-[#f4f4f5] font-bold mb-2">Zero Hype</h4>
+                    <p class="text-sm text-[#8a8a98]">No fear-mongering. No AGI utopianism. Just the raw, brutal reality of compute limits, model degradation, and real-world costs.</p>
+                </div>
+
+                <div class="border-l-2 border-[#22222f] pl-6 py-2 hover:border-[#ff4a1c] transition-colors duration-300">
+                    <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-3">03 // UTILITY</div>
+                    <h4 class="font-display text-xl text-[#f4f4f5] font-bold mb-2">Build-Focused</h4>
+                    <p class="text-sm text-[#8a8a98]">Every episode ends with architectural recommendations. If it doesn't change how you code or scale, we don't air it.</p>
+                </div>
+
+                <div class="border-l-2 border-[#22222f] pl-6 py-2 hover:border-[#ff4a1c] transition-colors duration-300">
+                    <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-3">04 // NETWORK</div>
+                    <h4 class="font-display text-xl text-[#f4f4f5] font-bold mb-2">Elite Roster</h4>
+                    <p class="text-sm text-[#8a8a98]">Guests aren't thought leaders. They are the engineers writing the CUDA kernels and the founders allocating the compute budgets.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 06 / HOST / AUTHORITY -->
+    <section class="py-[clamp(5rem,8vw,8rem)] bg-[#0a0a0d] border-y border-[#22222f]/50 relative z-10">
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] flex flex-col md:flex-row items-center gap-[clamp(3rem,6vw,6rem)]">
+            
+            <!-- High-Fi Image Area -->
+            <div class="w-full md:w-1/2 relative reveal group">
+                <div class="absolute -inset-4 bg-gradient-to-r from-[#ff4a1c]/20 to-transparent blur-2xl z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                <div class="relative z-10 border border-[#22222f] p-2 bg-[#111116] rounded-sm cut-corners" style="clip-path: polygon(2rem 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%, 0 2rem);">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Host" class="w-full aspect-square object-cover high-fi-img rounded-sm">
+                    
+                    <!-- Overlay Tech UI -->
+                    <div class="absolute bottom-6 left-6 right-6 backdrop-blur-md bg-[#070709]/80 border border-[#22222f] p-4 font-mono">
+                        <div class="flex justify-between items-center text-[0.65rem] text-[#ff4a1c] mb-2">
+                            <span>ID: M.VEIL_01</span>
+                            <span class="animate-pulse">● RECORDING</span>
+                        </div>
+                        <h4 class="text-lg text-[#f4f4f5] font-display font-bold uppercase">Marcus Veil</h4>
+                        <p class="text-[#8a8a98] text-xs mt-1">Ex-DeepMind ML Engineer. Lead Analyst at NEXUS.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="w-full md:w-1/2 reveal delay-100">
+                <span class="font-mono text-[#8a8a98] text-[0.6875rem] tracking-[0.2em] uppercase block mb-4">/ THE_SOURCE</span>
+                <h2 class="font-display font-[800] text-[clamp(2rem,3vw,2.5rem)] text-[#f4f4f5] leading-tight mb-6">Engineered by someone who actually built the machine.</h2>
+                <p class="text-[#8a8a98] mb-8 text-[clamp(0.9375rem,1vw,1rem)] leading-relaxed">
+                    I spent 5 years optimizing neural networks before realizing the real bottleneck wasn't algorithms, it was information distribution. NEXUS is the exact briefing I wished I had when allocating $10M compute budgets. No fluff. Just the raw technical reality.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 font-mono text-xs">
+                    <div class="px-4 py-2 border border-[#22222f] bg-[#111116] text-[#f4f4f5]">
+                        <span class="text-[#ff4a1c]">1.2M</span> READERS
+                    </div>
+                    <div class="px-4 py-2 border border-[#22222f] bg-[#111116] text-[#f4f4f5]">
+                        <span class="text-[#ff4a1c]">248</span> EPISODES
+                    </div>
+                    <div class="px-4 py-2 border border-[#22222f] bg-[#111116] text-[#f4f4f5]">
+                        <span class="text-[#ff4a1c]">TOP 5</span> TECH PODCAST
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 07 / TOPICS MATRIX (BENTO) -->
+    <section class="py-[clamp(6rem,12vw,10rem)] relative z-10">
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)]">
+            
+            <div class="text-center mb-16 reveal flex flex-col items-center">
+                <span class="font-mono text-[#ff4a1c] text-[0.6875rem] tracking-[0.2em] uppercase block mb-3">/ DATA_MATRIX</span>
+                <h2 class="font-display font-[800] text-[clamp(2.5rem,4vw,3rem)] text-[#f4f4f5]">The entire AI stack, decoded.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[14rem]">
+                
+                <!-- Main Feature Cell -->
+                <div class="md:col-span-2 md:row-span-2 bg-[#111116] border border-[#22222f] p-8 flex flex-col justify-end relative group overflow-hidden btn-cyber-ghost" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 2rem 100%, 0 calc(100% - 2rem));">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,74,28,0.1),transparent_50%)]"></div>
+                    <div class="absolute top-6 right-6 w-12 h-12 bg-[#070709] border border-[#22222f] flex items-center justify-center text-[#ff4a1c] group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:cpu-bold-duotone" width="28"></iconify-icon>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="font-mono text-xs text-[#8a8a98] mb-2">SEC.A // 84 REPORTS</div>
+                        <h3 class="font-display font-[800] text-3xl text-[#f4f4f5] mb-2">Frontier Models</h3>
+                        <p class="text-[#8a8a98] max-w-md">Deep dives into transformer architectures, MoE routing, scaling laws, and the exact benchmarks that matter for production.</p>
+                    </div>
+                </div>
+
+                <!-- Secondary Cells -->
+                <div class="bg-[#111116] border border-[#22222f] p-6 flex flex-col justify-end relative group overflow-hidden hover:border-[#ff4a1c]/50 transition-colors">
+                     <div class="absolute top-4 right-4 text-[#8a8a98] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:server-square-linear" width="24"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-1">SEC.B // 52 REPORTS</div>
+                        <h3 class="font-display font-bold text-xl text-[#f4f4f5]">Infrastructure</h3>
+                        <p class="text-xs text-[#8a8a98] mt-1">Compute constraints, cooling, orchestration.</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#111116] border border-[#22222f] p-6 flex flex-col justify-end relative group overflow-hidden hover:border-[#ff4a1c]/50 transition-colors">
+                    <div class="absolute top-4 right-4 text-[#8a8a98] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:shield-keyhole-linear" width="24"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-1">SEC.C // 31 REPORTS</div>
+                        <h3 class="font-display font-bold text-xl text-[#f4f4f5]">Policy & Risk</h3>
+                        <p class="text-xs text-[#8a8a98] mt-1">Regulatory frameworks and compliance tech.</p>
+                    </div>
+                </div>
+
+                 <div class="bg-[#111116] border border-[#22222f] p-6 flex flex-col justify-end relative group overflow-hidden hover:border-[#ff4a1c]/50 transition-colors">
+                    <div class="absolute top-4 right-4 text-[#8a8a98] group-hover:text-[#ff4a1c] transition-colors">
+                        <iconify-icon icon="solar:rocket-linear" width="24"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="font-mono text-[0.65rem] text-[#8a8a98] mb-1">SEC.D // 48 REPORTS</div>
+                        <h3 class="font-display font-bold text-xl text-[#f4f4f5]">Applied AI</h3>
+                        <p class="text-xs text-[#8a8a98] mt-1">How enterprises are actually deploying.</p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-[#111116] border border-[#22222f] p-6 flex flex-col justify-center items-center text-center relative group overflow-hidden hover:border-[#ff4a1c] transition-colors cursor-pointer">
+                    <div class="absolute inset-0 bg-[#ff4a1c]/5 transform scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500"></div>
+                    <h3 class="font-display font-bold text-xl text-[#f4f4f5] relative z-10 flex items-center gap-3">
+                        Unlock the Full Archive <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 08 / CONVERSION / NEWSLETTER -->
+    <section class="py-[clamp(8rem,15vw,12rem)] relative z-10 bg-[#070709] border-t border-[#ff4a1c]/30 flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        
+        <!-- Radical glow behind -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#ff4a1c] opacity-[0.08] blur-[100px] pointer-events-none rounded-full"></div>
+
+        <div class="reveal max-w-[40rem] w-full relative z-10">
+            <div class="w-16 h-16 bg-[#111116] border border-[#ff4a1c]/50 rounded-full flex items-center justify-center text-[#ff4a1c] mx-auto mb-8 animate-node">
+                <iconify-icon icon="solar:bolt-bold" width="28"></iconify-icon>
+            </div>
+            
+            <h2 class="font-display font-[800] text-[clamp(2.5rem,5vw,4rem)] leading-[1] text-[#f4f4f5] mb-6">Growth doesn't wait.</h2>
+            <p class="text-[#8a8a98] mb-12 text-[clamp(1rem,1.2vw,1.125rem)] font-medium">Get the briefing every Thursday. What dropped, why it matters, how to architect it. Join 42,000 operators who build the future.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-0 w-full mb-8 relative group">
+                <!-- Input wrapper for complex border -->
+                <div class="flex-1 relative border border-[#22222f] bg-[#0a0a0d] p-1 group-focus-within:border-[#ff4a1c]/60 transition-colors flex items-center" style="clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%);">
+                    <iconify-icon icon="solar:letter-linear" width="20" class="text-[#8a8a98] ml-4"></iconify-icon>
+                    <input type="email" placeholder="ENTER_EMAIL_ADDRESS..." required class="w-full bg-transparent px-4 py-4 text-sm font-mono text-[#f4f4f5] placeholder:text-[#22222f] focus:outline-none focus:ring-0">
+                </div>
+                
+                <button type="submit" class="btn-cyber w-full sm:w-auto mt-4 sm:mt-0 sm:-ml-4 h-full py-5 px-10 text-sm font-bold text-white uppercase tracking-widest shrink-0 border-l border-[#070709]">
+                    Initialize
+                </button>
+            </form>
+            
+            <div class="font-mono text-[0.65rem] text-[#8a8a98] flex items-center justify-center gap-4 uppercase">
+                <span><span class="text-[#ff4a1c]">●</span> ZERO SPAM</span>
+                <span><span class="text-[#ff4a1c]">●</span> ONE CLICK UNSUBSCRIBE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#070709] pt-16 pb-8 border-t border-[#22222f] relative z-10 font-mono text-xs">
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            
+            <!-- Brand -->
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="flex items-center gap-2 mb-6 text-[#f4f4f5]">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-[#ff4a1c]">
+                        <path d="M16 2L2 9L16 16L30 9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M2 23L16 30L30 23" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M2 16L16 23L30 16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="font-display font-[800] text-lg tracking-tighter">NEXUS</span>
+                </a>
+                <p class="text-[#8a8a98] max-w-sm mb-6 leading-relaxed">The only AI intelligence stream engineered for operators, builders, and decision-makers. Execute with absolute clarity.</p>
+                <div class="flex gap-4">
+                     <a href="#" class="w-8 h-8 rounded border border-[#22222f] flex items-center justify-center text-[#8a8a98] hover:text-[#ff4a1c] hover:border-[#ff4a1c] transition-colors"><iconify-icon icon="solar:twitter-linear"></iconify-icon></a>
+                     <a href="#" class="w-8 h-8 rounded border border-[#22222f] flex items-center justify-center text-[#8a8a98] hover:text-[#ff4a1c] hover:border-[#ff4a1c] transition-colors"><iconify-icon icon="solar:play-circle-linear"></iconify-icon></a>
+                     <a href="#" class="w-8 h-8 rounded border border-[#22222f] flex items-center justify-center text-[#8a8a98] hover:text-[#ff4a1c] hover:border-[#ff4a1c] transition-colors"><iconify-icon icon="solar:podcast-linear"></iconify-icon></a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div>
+                <h5 class="text-[#f4f4f5] uppercase tracking-wider mb-4 border-b border-[#22222f] pb-2">Platform</h5>
+                <ul class="flex flex-col gap-3 text-[#8a8a98]">
+                    <li><a href="#" class="hover:text-[#ff4a1c] transition-colors">Intelligence Feed</a></li>
+                    <li><a href="#" class="hover:text-[#ff4a1c] transition-colors">Data Matrix</a></li>
+                    <li><a href="#" class="hover:text-[#ff4a1c] transition-colors">Manifesto</a></li>
+                    <li><a href="#" class="hover:text-[#ff4a1c] transition-colors">Sponsorships</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-[#f4f4f5] uppercase tracking-wider mb-4 border-b border-[#22222f] pb-2">System</h5>
+                <ul class="flex flex-col gap-3 text-[#8a8a98]">
+                    <li><span class="text-[#ff4a1c]">STATUS:</span> OPERATIONAL</li>
+                    <li><span class="text-[#ff4a1c]">LATENCY:</span> 12ms</li>
+                    <li><a href="#" class="hover:text-[#ff4a1c] transition-colors underline decoration-[#22222f]">Privacy Protocol</a></li>
+                    <li><a href="#" class="hover:text-[#ff4a1c] transition-colors underline decoration-[#22222f]">Terms of Service</a></li>
+                </ul>
+            </div>
+
+        </div>
+        
+        <div class="mx-auto w-[clamp(20rem,92vw,80rem)] flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[#22222f] text-[#22222f]">
+            <p>&copy; 2025 NEXUS INTELLIGENCE. ALL RIGHTS RESERVED.</p>
+            <p>DESIGNED FOR THE BUILDERS.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. WebGL-Style 2D Canvas Background (Flickering Grid + Data Beams)
+        const canvas = document.getElementById('glCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let points = [];
+        const spacing = 40; // Grid spacing
+        
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            points = [];
+            
+            // Create grid points
+            for(let x = 0; x <= width; x += spacing) {
+                for(let y = 0; y <= height; y += spacing) {
+                    points.push({
+                        x: x,
+                        y: y,
+                        baseX: x,
+                        baseY: y,
+                        offset: Math.random() * Math.PI * 2,
+                        speed: 0.02 + Math.random() * 0.03,
+                        pulse: Math.random() * 100
+                    });
+                }
+            }
+        }
+
+        let time = 0;
+        let mouseX = width / 2;
+        let mouseY = height / 2;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function drawBackground() {
+            ctx.clearRect(0, 0, width, height);
+            time += 0.01;
+
+            // Draw connecting lines and points
+            points.forEach(p => {
+                // Subtle organic movement
+                p.x = p.baseX + Math.sin(time + p.offset) * 2;
+                p.y = p.baseY + Math.cos(time + p.offset) * 2;
+                p.pulse += p.speed;
+
+                // Mouse interaction
+                let dx = mouseX - p.x;
+                let dy = mouseY - p.y;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                
+                let opacity = (Math.sin(p.pulse) * 0.5 + 0.5) * 0.15; // Base flicker
+                let size = 1;
+                
+                // Highlight nodes near mouse
+                if (dist < 150) {
+                    opacity += (150 - dist) / 150 * 0.5;
+                    size += (150 - dist) / 150 * 2;
+                    
+                    // Draw connections
+                    points.forEach(p2 => {
+                        let dx2 = p.x - p2.x;
+                        let dy2 = p.y - p2.y;
+                        let dist2 = Math.sqrt(dx2*dx2 + dy2*dy2);
+                        
+                        if (dist2 > 0 && dist2 < spacing * 1.5) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(255, 74, 28, ${(150-dist)/150 * 0.2})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    });
+                }
+
+                ctx.fillStyle = `rgba(244, 244, 245, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Draw moving data beams (vertical)
+            let beamCount = Math.floor(width / 200);
+            for(let i=0; i<beamCount; i++) {
+                let x = (i * 200 + (time * 50) % 200);
+                let grad = ctx.createLinearGradient(0, 0, 0, height);
+                grad.addColorStop(0, 'rgba(255, 74, 28, 0)');
+                grad.addColorStop(0.5, 'rgba(255, 74, 28, 0.03)');
+                grad.addColorStop(1, 'rgba(255, 74, 28, 0)');
+                
+                ctx.fillStyle = grad;
+                ctx.fillRect(x, 0, 2, height);
+            }
+
+            requestAnimationFrame(drawBackground);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        drawBackground();
+
+        // 2. Intersection Observer for Reveals
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 3. Horizontal Drag Scroll Helper
+        const sliders = document.querySelectorAll('.overflow-x-auto');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        sliders.forEach(slider => {
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.style.cursor = 'grabbing';
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        });
+
+    </script>
+</body>
+</html>

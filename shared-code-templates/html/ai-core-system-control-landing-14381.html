@@ -1,0 +1,791 @@
+<html lang="en" class="scroll-smooth"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite IO | MAXDESIGN</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&amp;family=JetBrains+Mono:wght@200;300;400&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+--neon-red: #ef4444;
+--mouse-x: 50%;
+--mouse-y: 50%;
+}
+body {
+font-family: 'Inter', sans-serif;
+background-color: #030303;
+color: #d4d4d4;
+overflow-x: hidden;
+cursor: default;
+}
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+/* --- ANIMATIONS --- */
+.glow-text {
+text-shadow: 0 0 30px rgba(239, 68, 68, 0.4), 0 0 10px rgba(239, 68, 68, 0.2);
+}
+/* NEW: Strong Pulsating Title Glow */
+@keyframes text-pulse-neon {
+0%, 100% {
+text-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+color: #e5e5e5;
+}
+50% {
+text-shadow: 0 0 25px rgba(239, 68, 68, 0.6), 0 0 10px rgba(239, 68, 68, 0.4);
+color: #ffffff;
+}
+}
+.title-pulse {
+animation: text-pulse-neon 3s ease-in-out infinite;
+}
+/* Warp Field Background */
+#universe-canvas {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+z-index: 0;
+opacity: 0.4;
+pointer-events: none;
+}
+/* 3D Scene - Enhanced Control */
+.scene-container {
+perspective: 1000px;
+transform-style: preserve-3d;
+height: 800px;
+cursor: grab; /* Indicates draggable */
+}
+.scene-container:active {
+cursor: grabbing;
+}
+.cyber-platform {
+/* Initial State set in JS */
+transform-style: preserve-3d;
+/* Remove transition for instant drag response */
+/* transition: transform 0.1s ease-out; */
+}
+.geo-ring {
+border: 1px solid rgba(239, 68, 68, 0.15);
+box-shadow: 0 0 20px rgba(239, 68, 68, 0.05), inset 0 0 20px rgba(239, 68, 68, 0.05);
+}
+/* NEW: Neon Box Hover Effects */
+.neon-box {
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+position: relative;
+}
+.neon-box::after {
+content: '';
+position: absolute;
+inset: -1px;
+border-radius: inherit;
+padding: 1px;
+background: linear-gradient(45deg, transparent, rgba(239,68,68,0.3), transparent);
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+opacity: 0.5;
+transition: opacity 0.4s;
+pointer-events: none;
+}
+.neon-box:hover {
+transform: translateY(-5px) scale(1.02);
+box-shadow: 0 10px 40px -10px rgba(239, 68, 68, 0.3);
+border-color: rgba(239, 68, 68, 0.5);
+background: rgba(20, 5, 5, 0.8);
+}
+.neon-box:hover::after {
+opacity: 1;
+background: linear-gradient(45deg, rgba(239,68,68,0), rgba(239,68,68,1), rgba(239,68,68,0));
+}
+/* Scanner Effect */
+.scanner-beam {
+position: absolute;
+top: 0; left: 0; right: 0; height: 100%;
+background: linear-gradient(to bottom, transparent, rgba(239,68,68,0.1) 50%, transparent);
+transform: translateZ(20px);
+animation: scan-vertical 4s ease-in-out infinite;
+pointer-events: none;
+opacity: 0.5;
+}
+@keyframes scan-vertical {
+0% { transform: translateY(-50%) translateZ(20px) rotateX(0deg); opacity: 0; }
+50% { opacity: 1; }
+100% { transform: translateY(50%) translateZ(20px) rotateX(0deg); opacity: 0; }
+}
+@keyframes orbit { from { transform: rotateZ(0deg); } to { transform: rotateZ(360deg); } }
+@keyframes float-y { 0%,100% { transform: translateY(0) translateZ(40px); } 50% { transform: translateY(-20px) translateZ(40px); } }
+/* Grid Floor */
+.grid-floor-perspective {
+background-image:
+linear-gradient(rgba(239, 68, 68, 0.4) 1px, transparent 1px),
+linear-gradient(90deg, rgba(239, 68, 68, 0.4) 1px, transparent 1px);
+background-size: 50px 50px;
+mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 70%);
+transform: translateZ(0px);
+opacity: 0.4;
+}
+/* Spotlight Card Logic */
+.spotlight-card {
+background: rgba(10,10,10,0.6);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.08);
+position: relative;
+overflow: hidden;
+}
+.spotlight-card::before {
+content:'';
+position: absolute;
+top:0; left:0; right:0; bottom:0;
+background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(239, 68, 68, 0.1), transparent 40%);
+opacity: 0;
+transition: opacity 0.5s;
+pointer-events: none;
+}
+.spotlight-card:hover::before { opacity: 1; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: #ef4444; }
+.energy-bg {
+background: radial-gradient(circle at center, #1a0505 0%, #000000 70%);
+}
+.power-orb {
+box-shadow: 0 0 60px 20px rgba(239,68,68,0.1), inset 0 0 40px 10px rgba(239,68,68,0.2);
+transition: all 0.5s ease;
+}
+.power-orb:hover {
+box-shadow: 0 0 100px 40px rgba(239,68,68,0.3), inset 0 0 60px 20px rgba(239,68,68,0.4);
+transform: scale(1.05);
+}
+/* CRT Effects */
+.crt-container {
+background: #050505;
+position: relative;
+overflow: hidden;
+border-top: 1px solid rgba(239,68,68,0.2);
+box-shadow: 0 -20px 60px rgba(0,0,0,1);
+}
+.crt-scanlines {
+background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+background-size: 100% 4px;
+position: absolute; inset: 0; pointer-events: none; z-index: 10;
+}
+</style>
+<style>
+/* 3D Transform utilities */
+</style>
+<script>
+// Configure Tailwind to include our custom 3D transform utilities
+tailwind.config = {
+theme: {
+extend: {
+// Add any custom theme extensions here if needed
+}
+},
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+// Generate rotate-x utilities
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateXUtilities[`.-rotate-x-${value}`] = {
+'--tw-rotate-x': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-y utilities
+rotateValues.forEach((value) => {
+rotateYUtilities[`.rotate-y-${value}`] = {
+'--tw-rotate-y': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateYUtilities[`.-rotate-y-${value}`] = {
+'--tw-rotate-y': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-z utilities
+rotateValues.forEach((value) => {
+rotateZUtilities[`.rotate-z-${value}`] = {
+'--tw-rotate-z': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateZUtilities[`.-rotate-z-${value}`] = {
+'--tw-rotate-z': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Perspective utilities
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+// Transform style utilities
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({
+...rotateXUtilities,
+...rotateYUtilities,
+...rotateZUtilities,
+...perspectiveUtilities,
+...transformStyleUtilities,
+});
+}
+]
+};
+</script></head>
+<body class="antialiased selection:bg-red-500/30 selection:text-white">
+
+    <!-- DEEP SPACE BACKGROUND -->
+    <canvas id="universe-canvas"></canvas>
+    
+    <div id="scroll-line" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-red-600 to-transparent w-0 z-[60] shadow-[0_0_15px_rgba(239,68,68,0.8)] transition-all duration-100 ease-out"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/70 backdrop-blur-xl supports-[backdrop-filter]:bg-black/40">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="relative w-5 h-5 flex items-center justify-center">
+                    <span class="absolute inset-0 border border-red-500 rounded-sm rotate-45 group-hover:rotate-90 transition-transform duration-500"></span>
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>
+                </div>
+                <span class="text-xs tracking-tighter font-medium text-white group-hover:text-red-500 transition-colors">MAXDESIGN <span class="text-neutral-600 group-hover:text-red-500/50">/// IO</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-[11px] font-medium tracking-wide uppercase text-neutral-500">
+                <a href="#home" class="hover:text-white transition-colors hover:scale-105 transform">Origins</a>
+                <a href="#how-it-works" class="hover:text-white transition-colors hover:scale-105 transform">System</a>
+                <a href="#power" class="hover:text-white transition-colors hover:scale-105 transform text-red-500/80">Power</a>
+                <a href="#demo" class="hover:text-white transition-colors hover:scale-105 transform">Terminal</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden md:flex items-center gap-2 px-3 py-1.5 text-[10px] font-mono border border-white/10 rounded bg-white/5 hover:bg-red-500 hover:border-red-500 hover:text-black transition-all group shadow-lg hover:shadow-red-500/50">
+                    <span>INITIALIZE</span>
+                    <span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right" data-width="12"></span>
+                </a>
+                <button class="md:hidden text-white">
+                    <span class="iconify" data-icon="lucide:menu" data-width="20"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        
+        <!-- HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex flex-col items-center justify-center pt-32 overflow-hidden">
+            
+            <div class="relative z-20 text-center flex flex-col items-center mb-4 pointer-events-none">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/20 bg-red-950/10 backdrop-blur-md text-red-500 text-[10px] font-mono tracking-widest mb-8 animate-[fadeIn_1s_ease-out]">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-ping"></span>
+                    SYSTEM ONLINE
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-thin tracking-tighter text-white mb-6 leading-[0.9] mix-blend-lighten title-pulse">
+                    Infinite <span class="relative inline-block text-transparent bg-clip-text bg-gradient-to-b from-white via-red-200 to-red-600 glow-text font-normal">IO</span>
+                </h1>
+                
+                <!-- Interaction Hint -->
+                <div class="flex items-center gap-2 text-[9px] text-neutral-500 uppercase tracking-widest bg-black/40 px-3 py-1 rounded-full border border-white/5 backdrop-blur-sm pointer-events-auto">
+                    <span class="iconify" data-icon="lucide:mouse" data-width="12"></span>
+                    <span>Drag to Rotate • Scroll to Zoom</span>
+                </div>
+            </div>
+
+            <!-- 3D INTERACTIVE SCENE -->
+            <div id="scene-wrapper" class="scene-container w-full flex items-center justify-center relative mt-10" title="Click &amp; Drag to Rotate">
+                <div id="hero-platform" class="cyber-platform relative w-[800px] h-[800px] flex items-center justify-center select-none">
+                    
+                    <!-- Perspective Grid -->
+                    <div class="absolute inset-0 grid-floor-perspective rounded-full border border-red-500/10"></div>
+                    
+                    <!-- Scanner Beam -->
+                    <div class="scanner-beam"></div>
+
+                    <!-- Floating Data Cards -->
+                    <div class="absolute top-[10%] right-[10%] w-48 p-4 bg-black/90 backdrop-blur-xl border border-red-900/60 rounded-sm shadow-[0_0_40px_rgba(239,68,68,0.1)] translate-z-[100px] animate-[float-y_6s_ease-in-out_infinite] hover:border-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.6)] transition-all duration-300">
+                        <div class="h-0.5 w-full bg-neutral-800 mb-2 overflow-hidden"><div class="h-full bg-red-500 w-[80%] animate-[width_2s_infinite]"></div></div>
+                        <div class="text-[10px] font-mono text-red-500">/// CONTEXT_INJECTION</div>
+                        <div class="text-[9px] font-mono text-neutral-500 mt-1">Uplinking to Neural Net...</div>
+                    </div>
+
+                    <div class="absolute bottom-[20%] left-[5%] w-56 p-4 bg-black/90 backdrop-blur-xl border border-white/10 rounded-sm shadow-[0_0_40px_rgba(0,0,0,1)] translate-z-[120px] animate-[float-y_8s_ease-in-out_infinite_1s] hover:border-red-500 hover:shadow-[0_0_30px_rgba(239,68,68,0.6)] transition-all duration-300">
+                        <div class="flex justify-between text-[10px] font-mono text-red-500 mb-2">
+                            <span>VECTOR_DB_NODE</span>
+                            <span>ACTIVE</span>
+                        </div>
+                        <div class="text-[9px] text-neutral-400 font-mono tracking-widest">0x4F92...A1 :: INDEXED</div>
+                    </div>
+
+                    <!-- CENTER CORE -->
+                    <div class="relative preserve-3d">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full geo-ring animate-[orbit_30s_linear_infinite] border-dashed border-white/5"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full geo-ring animate-[orbit_20s_linear_infinite_reverse] border-red-500/20"></div>
+                        
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-gradient-to-t from-red-500/10 to-transparent rounded-full blur-xl animate-pulse"></div>
+
+                        <!-- Cube -->
+                        <div class="relative w-40 h-40 transform-style-3d animate-[float-y_4s_ease-in-out_infinite]">
+                            <div class="absolute inset-0 bg-red-900/20 border border-red-500/40 backdrop-blur-sm rotate-45 shadow-[0_0_30px_rgba(239,68,68,0.2)]"></div>
+                            <div class="absolute inset-0 bg-red-500/5 border border-red-500/30 rotate-[60deg]"></div>
+                            <div class="absolute inset-4 bg-black border border-white/20 rotate-12 shadow-[0_0_60px_rgba(239,68,68,0.4)] flex items-center justify-center group hover:bg-red-900/20 transition-colors">
+                                <div class="w-3 h-3 bg-red-500 rounded-full shadow-[0_0_30px_rgba(239,68,68,1)] animate-ping absolute"></div>
+                                <div class="w-3 h-3 bg-white rounded-full shadow-[0_0_30px_rgba(255,255,255,0.8)] relative z-10"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM STATEMENT -->
+        <section class="max-w-7xl mx-auto px-6 py-32 border-t border-neutral-900 relative">
+            <div class="absolute left-0 top-0 w-[1px] h-full bg-neutral-900"></div>
+            <div class="absolute right-0 top-0 w-[1px] h-full bg-neutral-900"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-xs text-red-500 font-mono mb-6 uppercase tracking-widest">/// The Disconnect</h2>
+                    <h3 class="text-3xl md:text-5xl font-light text-white tracking-tight leading-tight mb-8 title-pulse">
+                        Your AI has <br> <span class="text-neutral-600">amnesia.</span>
+                    </h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed max-w-md border-l-2 border-red-900/30 pl-6">
+                        Every new chat creates a silo. Codebases, documentation, and logic are fragmented across tools. You are constantly re-explaining the context of your own creation.
+                    </p>
+                </div>
+                <div class="grid gap-4">
+                    <!-- Cards with enhanced NEON BOX effect -->
+                    <div class="spotlight-card neon-box p-6 rounded group border border-white/5">
+                        <div class="flex items-start gap-4">
+                            <span class="iconify text-neutral-600 group-hover:text-red-500 transition-colors" data-icon="lucide:brain-circuit" data-width="24"></span>
+                            <div>
+                                <h4 class="text-white text-sm font-medium mb-2 group-hover:text-red-400 transition-colors">Context Decay</h4>
+                                <p class="text-xs text-neutral-500">Traditional LLMs forget. Infinite IO indexes everything into a permanent graph.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spotlight-card neon-box p-6 rounded group translate-x-4 border border-white/5">
+                        <div class="flex items-start gap-4">
+                            <span class="iconify text-neutral-600 group-hover:text-red-500 transition-colors" data-icon="lucide:file-code-2" data-width="24"></span>
+                            <div>
+                                <h4 class="text-white text-sm font-medium mb-2 group-hover:text-red-400 transition-colors">Siloed Reality</h4>
+                                <p class="text-xs text-neutral-500">Your Git repo doesn't talk to your Jira. We bridge the gap.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spotlight-card neon-box p-6 rounded group border border-white/5">
+                        <div class="flex items-start gap-4">
+                            <span class="iconify text-neutral-600 group-hover:text-red-500 transition-colors" data-icon="lucide:zap-off" data-width="24"></span>
+                            <div>
+                                <h4 class="text-white text-sm font-medium mb-2 group-hover:text-red-400 transition-colors">Prompt Fatigue</h4>
+                                <p class="text-xs text-neutral-500">Stop pasting code. The system already knows the file you're thinking of.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="bg-neutral-950/30 py-32 border-y border-neutral-900 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(20,20,20,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(20,20,20,0.5)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="mb-20 text-center">
+                    <h2 class="text-xs text-red-500 font-mono mb-4 uppercase tracking-widest">/// Architecture</h2>
+                    <h3 class="text-4xl font-light text-white tracking-tight title-pulse">The Operating Layer</h3>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-4">
+                    <!-- Step 1 -->
+                    <div class="spotlight-card neon-box p-8 rounded-lg border border-neutral-800 transition-all duration-500 group">
+                        <div class="text-[10px] text-neutral-600 font-mono mb-6 group-hover:text-red-500 transition-colors">01_SOURCE</div>
+                        <div class="w-10 h-10 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 group-hover:text-red-500 group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all">
+                            <span class="iconify" data-icon="lucide:cable" data-width="20"></span>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Connect</h4>
+                        <p class="text-xs text-neutral-500 leading-relaxed">Passive ingestion from Git, Drive, Slack, and Databases.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="spotlight-card neon-box p-8 rounded-lg border border-neutral-800 transition-all duration-500 group">
+                        <div class="text-[10px] text-neutral-600 font-mono mb-6 group-hover:text-red-500 transition-colors">02_PROCESS</div>
+                        <div class="w-10 h-10 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 group-hover:text-red-500 group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all">
+                            <span class="iconify" data-icon="lucide:cpu" data-width="20"></span>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Vectorize</h4>
+                        <p class="text-xs text-neutral-500 leading-relaxed">Content is chunked, embedded, and stored in a semantic graph.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="spotlight-card neon-box p-8 rounded-lg border border-neutral-800 transition-all duration-500 group">
+                        <div class="text-[10px] text-neutral-600 font-mono mb-6 group-hover:text-red-500 transition-colors">03_THINK</div>
+                        <div class="w-10 h-10 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 group-hover:text-red-500 group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all">
+                            <span class="iconify" data-icon="lucide:network" data-width="20"></span>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Orchestrate</h4>
+                        <p class="text-xs text-neutral-500 leading-relaxed">The Orchestrator retrieves context and prompts the optimal LLM.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="spotlight-card neon-box p-8 rounded-lg border border-neutral-800 transition-all duration-500 group">
+                        <div class="text-[10px] text-neutral-600 font-mono mb-6 group-hover:text-red-500 transition-colors">04_EXECUTE</div>
+                        <div class="w-10 h-10 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 group-hover:text-red-500 group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all">
+                            <span class="iconify" data-icon="lucide:terminal-square" data-width="20"></span>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Output</h4>
+                        <p class="text-xs text-neutral-500 leading-relaxed">Code generation, documentation, or automated actions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POWER SECTION -->
+        <section id="power" class="energy-bg py-40 relative overflow-hidden flex flex-col items-center justify-center">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-900/10 rounded-full blur-[100px] animate-pulse"></div>
+            </div>
+
+            <div class="relative z-10 text-center max-w-2xl px-6">
+                <h2 class="text-sm md:text-base text-red-500 font-mono tracking-[0.5em] mb-8 animate-[pulse_3s_infinite]">/// FORCE MULTIPLIER</h2>
+                
+                <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tighter mb-8 leading-tight drop-shadow-[0_0_20px_rgba(239,68,68,0.5)] title-pulse">
+                    It Feels Like <br> <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-white">Magic.</span>
+                </h3>
+                
+                <div class="relative w-32 h-32 md:w-48 md:h-48 mx-auto cursor-pointer group">
+                    <div class="power-orb absolute inset-0 rounded-full bg-black border border-red-500/30 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--neon-red)_0%,_transparent_70%)] opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <span class="iconify text-white w-12 h-12 md:w-16 md:h-16 group-hover:scale-125 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]" data-icon="lucide:zap"></span>
+                    </div>
+                    <div class="absolute -inset-4 rounded-full border border-red-500/20 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+                    <div class="absolute -inset-8 rounded-full border border-red-500/10 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite_1s]"></div>
+                </div>
+                
+                <div class="mt-8 text-xs text-neutral-500 font-mono uppercase tracking-widest">Hover to synchronize</div>
+            </div>
+        </section>
+
+        <!-- TERMINAL -->
+        <section class="crt-container py-24 relative" id="demo">
+            <div class="crt-scanlines"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-20">
+                <div class="flex flex-col md:flex-row gap-12 items-end mb-12 border-b border-red-900/30 pb-6">
+                    <div>
+                        <div class="text-[10px] text-red-500 font-mono mb-2 animate-pulse">● LIVE CONNECTION</div>
+                        <h3 class="text-4xl text-white font-mono tracking-tighter uppercase title-pulse">SYSTEM_INTERFACE_V.9</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-black border border-neutral-800 p-1 rounded relative overflow-hidden group shadow-[0_0_30px_rgba(0,0,0,1)] hover:shadow-[0_0_30px_rgba(239,68,68,0.15)] transition-shadow">
+                        <div class="h-8 bg-neutral-900 flex items-center px-3 justify-between border-b border-neutral-800">
+                            <div class="flex gap-1.5">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-900/50"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-neutral-800"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-neutral-800"></div>
+                            </div>
+                            <div class="text-[9px] font-mono text-neutral-600">bash — 80x24</div>
+                        </div>
+                        
+                        <div id="terminal-output" class="h-[400px] p-6 font-mono text-xs text-neutral-400 overflow-y-auto space-y-2 scrollbar-thin">
+                            <div class="text-neutral-600"># Initializing MAX_CORE...</div>
+                            <div class="text-green-500/80">&gt; Connection established.</div>
+                            <br>
+                            <div class="flex gap-2">
+                                <span class="text-red-500">user@maxdesign:~$</span>
+                                <span class="text-white typing-effect">query --project="Sphere" --q="Explain the auth flow"</span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 border-t border-neutral-800 bg-neutral-900/20 flex gap-2 items-center">
+                            <span class="text-red-500 font-mono text-sm">❯</span>
+                            <input type="text" placeholder="Access the mainframe..." class="bg-transparent border-none outline-none text-white font-mono text-sm w-full placeholder:text-neutral-700 focus:placeholder:text-neutral-600">
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-black/50 border border-neutral-800 p-6 rounded relative hover:border-red-500/50 transition-colors">
+                            <div class="text-[9px] text-neutral-600 font-mono uppercase mb-4">Ingestion Rate</div>
+                            <canvas id="viz-canvas-1" class="w-full h-24 opacity-80"></canvas>
+                        </div>
+                        
+                        <div class="bg-red-900/10 border border-red-500/20 p-6 rounded shadow-[0_0_15px_rgba(239,68,68,0.1)]">
+                            <div class="flex items-center gap-3 text-red-500 mb-2">
+                                <span class="iconify animate-spin" data-icon="lucide:loader-2"></span>
+                                <span class="text-xs font-mono font-bold">PROCESSING</span>
+                            </div>
+                            <p class="text-[10px] text-red-200/50 font-mono leading-relaxed">
+                                Indexing job #992 active.<br>
+                                4,203 vectors embedded.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="bg-black border-t border-neutral-900 py-32">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <span class="iconify text-red-600 mx-auto mb-8 animate-bounce" data-icon="lucide:arrow-down" data-width="24"></span>
+                <h2 class="text-3xl md:text-5xl font-light text-white mb-8 tracking-tight title-pulse">Ready to build the <span class="text-red-500">brain</span>?</h2>
+                
+                <form id="footer-contact" class="max-w-lg mx-auto space-y-4 text-left">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="Name" class="bg-neutral-900/50 border border-neutral-800 rounded p-4 text-sm text-white focus:border-red-500 focus:shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all outline-none">
+                        <input type="email" placeholder="Work Email" class="bg-neutral-900/50 border border-neutral-800 rounded p-4 text-sm text-white focus:border-red-500 focus:shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all outline-none">
+                    </div>
+                    <textarea rows="4" placeholder="Describe your system..." class="w-full bg-neutral-900/50 border border-neutral-800 rounded p-4 text-sm text-white focus:border-red-500 focus:shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all outline-none"></textarea>
+                    
+                    <button type="submit" class="w-full bg-white text-black font-medium py-4 rounded hover:bg-red-500 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group hover:shadow-[0_0_30px_rgba(239,68,68,0.6)]">
+                        INITIALIZE SEQUENCE
+                        <span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right"></span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black border-t border-neutral-900 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                <span class="iconify text-red-500" data-icon="lucide:infinity" data-width="16"></span>
+                <span class="text-[10px] text-neutral-400 font-mono tracking-widest">MAXDESIGN /// INFINITE_IO /// 2025</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- WARP FIELD CANVAS ---
+        const canvas = document.getElementById('universe-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const particleCount = 400; 
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.z = Math.random() * 2; 
+                this.size = Math.random() * 1.5;
+                this.vx = (Math.random() - 0.5) * 0.2;
+                this.vy = (Math.random() - 0.5) * 0.2;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+            draw() {
+                const opacity = (this.z / 2) * 0.6; 
+                ctx.fillStyle = `rgba(200, 200, 200, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * this.z, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // --- SPOTLIGHT MOUSE TRACKING ---
+        document.addEventListener('mousemove', (e) => {
+            document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // --- FULL 3D CONTROL LOGIC (ZOOM & ROTATE) ---
+        const sceneWrapper = document.getElementById('scene-wrapper');
+        const platform = document.getElementById('hero-platform');
+        
+        let isDragging = false;
+        let previousMouseX = 0;
+        let previousMouseY = 0;
+        let rotationX = 60; // Initial Tilt
+        let rotationZ = -15; // Initial Rotation
+        let scale = 1.6; // Initial Scale
+
+        // Mouse Down
+        sceneWrapper.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            previousMouseX = e.clientX;
+            previousMouseY = e.clientY;
+            sceneWrapper.style.cursor = 'grabbing';
+        });
+
+        // Mouse Up / Leave
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            sceneWrapper.style.cursor = 'grab';
+        });
+
+        // Mouse Move (Rotate)
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            const deltaX = e.clientX - previousMouseX;
+            const deltaY = e.clientY - previousMouseY;
+            
+            rotationZ += deltaX * 0.5; // Rotate around Z axis based on X movement
+            rotationX -= deltaY * 0.5; // Tilt X axis based on Y movement
+            
+            // Clamp X rotation to prevent flipping upside down completely
+            if(rotationX > 85) rotationX = 85;
+            if(rotationX < 0) rotationX = 0;
+
+            updateTransform();
+            
+            previousMouseX = e.clientX;
+            previousMouseY = e.clientY;
+        });
+
+        // Scroll (Zoom)
+        sceneWrapper.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const zoomSpeed = 0.001;
+            scale += e.deltaY * -zoomSpeed;
+            // Clamp Zoom limits
+            if(scale < 0.5) scale = 0.5;
+            if(scale > 3.0) scale = 3.0;
+            
+            updateTransform();
+        }, { passive: false });
+
+        function updateTransform() {
+            if(platform) {
+                platform.style.transform = `rotateX(${rotationX}deg) rotateZ(${rotationZ}deg) scale(${scale})`;
+            }
+        }
+
+        // --- LCD VIZ ---
+        const vizCanvas = document.getElementById('viz-canvas-1');
+        if(vizCanvas) {
+            const vCtx = vizCanvas.getContext('2d');
+            let vW = vizCanvas.parentElement.clientWidth;
+            let vH = 96; 
+            vizCanvas.width = vW; vizCanvas.height = vH;
+            let dataPoints = new Array(50).fill(0);
+            function drawViz() {
+                dataPoints.shift();
+                dataPoints.push(Math.random() * 50 + 20); 
+                vCtx.clearRect(0,0,vW,vH);
+                vCtx.beginPath();
+                vCtx.moveTo(0, vH);
+                for(let i=0; i<dataPoints.length; i++) {
+                    const x = (i / (dataPoints.length -1)) * vW;
+                    const y = vH - dataPoints[i];
+                    vCtx.lineTo(x, y);
+                }
+                vCtx.strokeStyle = '#ef4444';
+                vCtx.lineWidth = 2;
+                vCtx.stroke();
+                requestAnimationFrame(drawViz);
+            }
+            drawViz();
+        }
+
+        // --- SCROLL PROGRESS ---
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-line").style.width = scrolled + "%";
+        });
+    </script>
+
+</body></html>

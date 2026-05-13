@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Environment Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Setup & Dither/Grid Background */
+        body {
+            background-color: #050505;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #d4d4d8;
+        }
+
+        .bg-dither {
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image:
+                linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111),
+                linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111);
+            background-size: 4px 4px;
+            background-position: 0 0, 2px 2px;
+            mix-blend-mode: screen;
+        }
+
+        .grid-frame {
+            position: absolute;
+            inset: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .grid-line-v {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .l-bracket {
+            position: absolute;
+            width: 12px; height: 12px;
+            border-color: rgba(255, 255, 255, 0.15);
+            border-style: solid;
+        }
+        .l-bracket.tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+        .l-bracket.tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+        .l-bracket.bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+        .l-bracket.br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+        /* Main Panel Skeuomorphism */
+        .glass-panel {
+            background: linear-gradient(135deg, #12131a 0%, #08090c 100%);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.08),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.8),
+                inset 1px 0 1px rgba(255, 255, 255, 0.03),
+                0 30px 60px -15px rgba(0, 0, 0, 0.9),
+                0 0 0 1px rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Widgets */
+        .widget-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.05),
+                0 4px 20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        /* The Physical Dial */
+        .dial-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Container shadow for ambient occlusion against the panel */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .dial-metal {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            /* High contrast metallic conic gradient */
+            background: conic-gradient(from 180deg at 50% 50%,
+                #23252b 0deg, #4b505c 45deg, #1a1c21 90deg, #111215 135deg,
+                #3a3e47 180deg, #111215 225deg, #1a1c21 270deg, #4b505c 315deg, #23252b 360deg);
+            box-shadow:
+                inset 0 2px 4px rgba(255,255,255,0.15),
+                inset 0 -5px 10px rgba(0,0,0,0.8),
+                0 15px 25px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(0,0,0,0.5);
+            /* Simulating sculpted edge detail */
+            border: 6px solid #1a1c21;
+        }
+
+        .dial-inner-screen {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #000;
+            box-shadow:
+                inset 0 5px 15px rgba(0,0,0,1),
+                0 0 0 2px #111;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .dial-screen-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            /* Dual color glow typical of climate control */
+            background: radial-gradient(circle at 30% 30%, rgba(30, 90, 255, 0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 70%, rgba(255, 40, 80, 0.1) 0%, transparent 60%);
+            box-shadow: inset 0 0 20px rgba(30, 90, 255, 0.4);
+        }
+
+        .dial-tick {
+            position: absolute;
+            width: 2px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 1px;
+            bottom: -15px;
+        }
+
+        /* WebGL Canvas */
+        #glcanvas {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 2px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border-radius: 1px;
+        }
+
+        /* Orb Glow */
+        .ai-orb {
+            box-shadow: 0 0 20px 2px rgba(30, 90, 255, 0.6), inset 0 0 10px rgba(255,255,255,0.8);
+            border: 3px solid rgba(30, 90, 255, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Environment Frame -->
+    <div class="bg-dither"></div>
+    <div class="grid-frame">
+        <div class="l-bracket tl"></div>
+        <div class="l-bracket tr"></div>
+        <div class="l-bracket bl"></div>
+        <div class="l-bracket br"></div>
+        <div class="grid-line-v" style="left: 20%;"></div>
+        <div class="grid-line-v" style="left: 50%;"></div>
+        <div class="grid-line-v" style="left: 80%;"></div>
+    </div>
+
+    <!-- Main Panel Container (Responsive scaling) -->
+    <div class="w-full max-w-[1000px] aspect-[21/9] p-4 relative flex items-center justify-center transform scale-95 md:scale-100 gs-reveal">
+
+        <!-- The Glass Panel -->
+        <div class="glass-panel w-full h-full rounded-[32px] relative overflow-visible flex text-xs md:text-sm font-light">
+
+            <!-- Top Status Bar -->
+            <div class="absolute top-5 left-8 flex items-center gap-4 text-zinc-400 text-xs gs-item">
+                <span class="font-medium text-zinc-200">10:42 AM</span>
+                <span>-</span>
+                <span>Tuesday, 24</span>
+                <iconify-icon icon="solar:sun-2-linear" class="text-yellow-500 ml-2" width="16"></iconify-icon>
+                <span>72°</span>
+            </div>
+
+            <div class="absolute top-5 right-8 flex items-center gap-4 text-zinc-400 gs-item">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/77415a2e-dcbc-4748-a29d-fced4821881a_800w.jpg" alt="User" class="w-6 h-6 rounded-full object-cover">
+            </div>
+
+            <!-- Left Edge Controls -->
+            <div class="absolute left-4 top-1/2 -translate-y-1/2 flex flex-col gap-8 text-zinc-500 gs-item">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="20" class="hover:text-white transition-colors cursor-pointer"></iconify-icon>
+                <iconify-icon icon="solar:lightbulb-minimalistic-linear" width="20" class="hover:text-white transition-colors cursor-pointer text-blue-400"></iconify-icon>
+                <iconify-icon icon="solar:volume-loud-linear" width="20" class="hover:text-white transition-colors cursor-pointer"></iconify-icon>
+            </div>
+
+            <!-- Bottom Left AI Area -->
+            <div class="absolute bottom-6 left-8 flex items-center gap-4 gs-item">
+                <div class="w-8 h-8 rounded-full ai-orb bg-black"></div>
+                <span class="text-zinc-300 font-medium tracking-wide">Good evening Alex!</span>
+            </div>
+
+            <!-- Right Edge Controls -->
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col gap-8 text-zinc-500 gs-item">
+                <div class="flex flex-col gap-2 items-center">
+                    <div class="w-1 h-1 rounded-full bg-zinc-600"></div>
+                    <div class="w-1 h-1 rounded-full bg-zinc-600"></div>
+                </div>
+            </div>
+            <div class="absolute bottom-6 right-6 text-zinc-500 gs-item">
+                <iconify-icon icon="solar:fan-linear" width="24" class="hover:text-white transition-colors cursor-pointer"></iconify-icon>
+            </div>
+
+            <!-- Content Area (3 Columns) -->
+            <div class="w-full h-full pt-20 pb-16 px-20 flex gap-8">
+
+                <!-- Col 1: Media Player -->
+                <div class="flex-1 flex items-center gs-col">
+                    <div class="widget-card w-full p-5 rounded-2xl flex flex-col gap-6">
+                        <div class="flex items-center gap-4">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_800w.jpg" class="w-14 h-14 rounded-full object-cover shadow-lg" alt="Album Art">
+                            <div class="flex flex-col">
+                                <span class="text-white font-medium text-base tracking-tight">Midnight City</span>
+                                <span class="text-zinc-400">M83</span>
+                                <div class="flex items-center gap-1 mt-1 text-zinc-500 text-[10px]">
+                                    <iconify-icon icon="solar:tv-linear" width="12"></iconify-icon>
+                                    <span>Living Room</span>
+                                </div>
+                            </div>
+                            <iconify-icon icon="solar:heart-linear" width="20" class="ml-auto text-zinc-500 hover:text-white cursor-pointer"></iconify-icon>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <input type="range" min="0" max="100" value="35">
+                            <div class="flex justify-between text-[10px] text-zinc-600 font-mono">
+                                <span>1:45</span>
+                                <span>4:03</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-8 text-zinc-300">
+                            <iconify-icon icon="solar:skip-previous-linear" width="24" class="hover:text-white cursor-pointer"></iconify-icon>
+                            <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+                                <iconify-icon icon="solar:pause-linear" width="20"></iconify-icon>
+                            </div>
+                            <iconify-icon icon="solar:skip-next-linear" width="24" class="hover:text-white cursor-pointer"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: Schedule -->
+                <div class="flex-1 flex flex-col justify-center px-4 gs-col">
+                    <div class="flex justify-between items-center mb-6 text-zinc-400">
+                        <span class="text-[10px] tracking-widest uppercase font-medium">Schedule</span>
+                        <iconify-icon icon="solar:add-circle-linear" width="18" class="hover:text-white cursor-pointer"></iconify-icon>
+                    </div>
+
+                    <div class="flex flex-col gap-5">
+                        <!-- Item 1 -->
+                        <div class="flex items-start gap-4 group cursor-pointer">
+                            <span class="text-zinc-300 font-mono mt-0.5">09:00</span>
+                            <div class="flex flex-col flex-1">
+                                <span class="text-white font-medium tracking-tight group-hover:text-blue-400 transition-colors">Focus Time</span>
+                                <span class="text-zinc-600 text-[10px]">Home Office</span>
+                            </div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shadow-[0_0_5px_rgba(16,185,129,0.5)]"></div>
+                        </div>
+
+                        <!-- Item 2 (Active context) -->
+                        <div class="flex items-start gap-4 group cursor-pointer relative">
+                            <span class="text-zinc-300 font-mono mt-0.5">11:30</span>
+                            <div class="flex flex-col flex-1">
+                                <span class="text-white font-medium tracking-tight">Design Sync</span>
+                            </div>
+                            <!-- Small avatar indicator -->
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d063fd9-f7c1-4536-ade0-9fd133f07279_800w.webp" class="w-5 h-5 rounded-full object-cover" alt="Colleague">
+                            <!-- Arrow indicator for active row as in ref -->
+                            <iconify-icon icon="solar:alt-arrow-right-linear" width="16" class="absolute -right-6 top-1 text-zinc-500"></iconify-icon>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex items-start gap-4 group cursor-pointer">
+                            <span class="text-zinc-300 font-mono mt-0.5">14:00</span>
+                            <div class="flex flex-col flex-1">
+                                <span class="text-white font-medium tracking-tight group-hover:text-blue-400 transition-colors">Project Review</span>
+                            </div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shadow-[0_0_5px_rgba(59,130,246,0.5)]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 3: The Dial & WebGL Lines -->
+                <div class="flex-1 relative flex items-center justify-center gs-col pl-4">
+
+                    <!-- WebGL Canvas for Radiating Lines -->
+                    <canvas id="glcanvas"></canvas>
+
+                    <!-- Skeuomorphic Dial -->
+                    <div class="dial-container gs-dial">
+                        <div class="dial-metal"></div>
+                        <div class="dial-inner-screen">
+                            <div class="dial-screen-glow"></div>
+
+                            <span class="text-[9px] tracking-[0.2em] text-zinc-300 uppercase z-10 mb-1">Living Room</span>
+                            <span class="text-5xl font-light text-white tracking-tighter z-10">72<span class="text-2xl text-zinc-400 align-top">°</span></span>
+
+                            <iconify-icon icon="solar:drop-linear" width="12" class="text-blue-400 z-10 mt-2"></iconify-icon>
+
+                            <!-- Bottom Tick -->
+                            <div class="dial-tick"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- WebGL Radiating Lines Shader ---
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (gl) {
+            // Resize canvas
+            function resizeCanvas() {
+                canvas.width = 500;
+                canvas.height = 500;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            resizeCanvas();
+
+            const vertexShaderSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                void main() {
+                    vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.y, u_resolution.x);
+                    float d = length(uv);
+
+                    vec3 color = vec3(0.0);
+
+                    // Parameters
+                    float speed = 0.2;
+                    float spacing = 0.12;
+                    float baseRadius = 0.25; // Don't draw inside the physical dial area
+
+                    // Only draw outside the dial
+                    if(d > baseRadius) {
+                        // Expanding rings logic
+                        float phase = fract((d - baseRadius) / spacing - u_time * speed);
+
+                        // Very thin crisp lines
+                        float ring = smoothstep(0.02, 0.0, abs(phase - 0.5));
+
+                        // Add some gaps/dashed effect based on angle
+                        float angle = atan(uv.y, uv.x);
+                        float dash = sin(angle * 12.0) * 0.5 + 0.5;
+                        dash = smoothstep(0.4, 0.6, dash);
+
+                        // Fade out towards edges
+                        float fadeOut = smoothstep(0.45, 0.25, d);
+
+                        // Deep blue glow matching the UI
+                        vec3 ringColor = vec3(0.1, 0.3, 1.0) * ring * (dash * 0.5 + 0.5) * fadeOut;
+
+                        // Inner ambient glow around the dial base
+                        float ambientGlow = exp(-(d - baseRadius) * 15.0) * 0.15;
+                        vec3 ambientColor = vec3(0.05, 0.1, 0.8) * ambientGlow;
+
+                        color = ringColor + ambientColor;
+                    }
+
+                    gl_FragColor = vec4(color, max(color.r, max(color.g, color.b))); // pre-multiplied alpha feel
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [
+                -1.0, -1.0,
+                 1.0, -1.0,
+                -1.0,  1.0,
+                -1.0,  1.0,
+                 1.0, -1.0,
+                 1.0,  1.0,
+            ];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            let startTime = Date.now();
+
+            function render() {
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeLocation, (Date.now() - startTime) / 1000.0);
+
+                // Enable blending for additive effect over the background
+                gl.enable(gl.BLEND);
+                gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+
+        // --- GSAP Animations ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const tl = gsap.timeline();
+
+            // Panel scales and fades in
+            tl.fromTo('.gs-reveal',
+                { scale: 0.9, opacity: 0, y: 20 },
+                { scale: 1, opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }
+            );
+
+            // Stagger top/side elements
+            tl.fromTo('.gs-item',
+                { opacity: 0, x: -10 },
+                { opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" },
+                "-=0.6"
+            );
+
+            // Stagger main columns
+            tl.fromTo('.gs-col',
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power2.out" },
+                "-=0.8"
+            );
+
+            // Subtle dial rotation entrance
+            tl.fromTo('.gs-dial',
+                { rotation: -15, scale: 0.95 },
+                { rotation: 0, scale: 1, duration: 1.5, ease: "elastic.out(1, 0.5)" },
+                "-=0.8"
+            );
+
+            // Hover effect on the dial
+            const dial = document.querySelector('.gs-dial');
+            if(dial) {
+                dial.addEventListener('mouseenter', () => {
+                    gsap.to(dial, { rotation: 5, duration: 0.5, ease: "power1.out" });
+                });
+                dial.addEventListener('mouseleave', () => {
+                    gsap.to(dial, { rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

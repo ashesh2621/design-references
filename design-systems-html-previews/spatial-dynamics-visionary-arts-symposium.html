@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Dynamics | Visionary Arts Symposium</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
+
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        neutral: {
+                            950: '#050505',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style>
+</head>
+<body class="bg-neutral-950 text-neutral-50 font-sans min-h-screen relative overflow-x-hidden selection:bg-neutral-800 selection:text-white antialiased">
+
+    <!-- WebGL Canvas Container -->
+    <div id="canvas-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0.6;"></div>
+
+    <!-- Container Lines & Corner Squares -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center w-full">
+        <div class="relative w-full max-w-7xl border-x border-white/[0.04] h-full hidden md:block">
+            <div class="absolute -left-[3px] top-12 w-1.5 h-1.5 border border-white/20 bg-neutral-950"></div>
+            <div class="absolute -left-[3px] bottom-12 w-1.5 h-1.5 border border-white/20 bg-neutral-950"></div>
+            <div class="absolute -right-[3px] top-12 w-1.5 h-1.5 border border-white/20 bg-neutral-950"></div>
+            <div class="absolute -right-[3px] bottom-12 w-1.5 h-1.5 border border-white/20 bg-neutral-950"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Layout -->
+    <main class="relative z-10 min-h-screen flex flex-col p-6 md:p-12 lg:p-16 max-w-7xl mx-auto w-full">
+
+        <!-- Header Section -->
+        <header class="flex items-center justify-between w-full mb-12 lg:mb-20">
+            <div class="flex items-center gap-4">
+                <div style="border: 1px solid rgba(255,255,255,0.15); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);">
+                    <iconify-icon icon="solar:layers-minimalistic-linear" class="text-white text-xl" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <div class="text-xs uppercase tracking-widest text-neutral-400 font-extralight font-sans">
+                    Vertex<br>Collective
+                </div>
+            </div>
+            <div class="text-xs uppercase tracking-widest text-right text-neutral-400 font-extralight font-sans hidden sm:block">
+                Global Design<br>Forum 2030
+            </div>
+        </header>
+
+        <!-- Grid Composition -->
+        <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
+
+            <!-- Left Column: Portrait -->
+            <div class="lg:col-span-5 flex flex-col justify-center items-center lg:items-start w-full order-2 lg:order-1">
+                <!-- Premium Gradient Border Treatment -->
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-full lg:max-w-md aspect-square" style="background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%); padding: 1px; border-radius: 9999px; box-shadow: 0 0 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,0,0,0.9);">
+                    <div class="rounded-full overflow-hidden bg-neutral-900 w-full h-full relative" style="mask-image: radial-gradient(white, black);">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixid=M3w3NTc5NzN8MHwxfHNlYXJjaHw0MHx8c3R1ZGlvJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc3NDE1MDQ1MHww&ixlib=rb-4.1.0&w=3840&fit=max&auto=format&q=80" alt="Aria Sterling" class="w-full h-full object-cover filter grayscale contrast-125 brightness-90 hover:scale-110 transition-transform duration-[1.5s] ease-out">
+                        <!-- Inner subtle vignette -->
+                        <div style="position: absolute; inset: 0; background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.8) 100%); pointer-events: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Typography & Content -->
+            <div class="lg:col-span-7 flex flex-col justify-center order-1 lg:order-2">
+
+                <!-- Title Section -->
+                <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl tracking-tight text-white leading-[0.9] mb-8">
+                    <span style="overflow: hidden; display: inline-block; vertical-align: top;">
+                        <span class="reveal-text inline-block tracking-tighter font-google-sans-flex" style="transform: translateY(100%);">Spatial</span>
+                    </span>
+                    <br>
+                    <span style="overflow: hidden; display: inline-block; vertical-align: top; margin-left: -0.05em;">
+                        <span class="reveal-text inline-block tracking-tighter font-google-sans-flex" style="transform: translateY(100%);">Dynamics</span>
+                    </span>
+                </h1>
+
+                <!-- Premium Gradient Divider -->
+                <div class="w-full h-px my-8 md:my-10" style="background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);"></div>
+
+                <!-- Big Interactive Text Bio (GSAP ScrollTrigger Reveal) -->
+                <div class="bio-container max-w-2xl text-2xl md:text-4xl text-neutral-300 font-sans font-light tracking-tight leading-snug space-y-1">
+                    <div style="overflow: hidden;"><div class="bio-line inline-block" style="transform: translateY(100%);">Pioneering immersive environments</div></div>
+                    <div style="overflow: hidden;"><div class="bio-line inline-block" style="transform: translateY(100%);">where physical architecture</div></div>
+                    <div style="overflow: hidden;"><div class="bio-line inline-block" style="transform: translateY(100%);">seamlessly blends with digital</div></div>
+                    <div style="overflow: hidden;"><div class="bio-line inline-block" style="transform: translateY(100%);">cognition. We engineer the unseen.</div></div>
+                </div>
+
+                <!-- Premium Gradient Divider -->
+                <div class="w-full h-px my-8 md:my-10" style="background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.2) 100%);"></div>
+
+                <!-- Footer Section -->
+                <footer class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div>
+                        <h2 class="text-xl md:text-2xl text-white mb-1 tracking-tight font-google-sans-flex">Aria Sterling</h2>
+                        <p class="text-xs md:text-sm text-neutral-400 font-light tracking-wide font-sans">Lead Experiential Designer</p>
+                    </div>
+                    <div class="text-sm md:text-base text-neutral-400 font-extralight leading-relaxed font-sans sm:text-right">
+                        Submissions close 12 November 2030.<br>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-white hover:text-neutral-300 transition-colors duration-300 font-sans mt-2" style="text-decoration: none;">
+                            <span>vertex.collective</span>
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-sm" style="stroke-width: 1.5;"></iconify-icon>
+                        </a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Interactions & Animations -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Masked Reveal for Main Title
+            gsap.to(".reveal-text", {
+                y: "0%",
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.15,
+                delay: 0.1
+            });
+
+            // 2. Interactive Masked Reveal for Big Text Bio
+            gsap.to(".bio-line", {
+                scrollTrigger: {
+                    trigger: ".bio-container",
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
+                },
+                y: "0%",
+                duration: 1.4,
+                ease: "power3.out",
+                stagger: 0.12,
+                delay: 0.4
+            });
+        });
+
+        // 3. WebGL Background Animation (Three.js)
+        const initWebGL = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+
+            // Setup Camera
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+            camera.position.x = 10;
+
+            // Setup Renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Create Geometry - Radiating Lines with custom length animation
+            const material = new THREE.LineBasicMaterial({
+                color: 0xeadbb8,
+                transparent: true,
+                opacity: 0.45,
+                blending: THREE.AdditiveBlending
+            });
+
+            const geometry = new THREE.BufferGeometry();
+            const points = [];
+            const lineCount = 300;
+            const radius = 40;
+
+            // Origin point for the starburst
+            const originX = 25;
+            const originY = 0;
+            const originZ = -10;
+
+            // Store directional vectors and phase offsets for pulsing length
+            const dirs = [];
+            const basePhases = new Float32Array(lineCount);
+
+            for (let i = 0; i < lineCount; i++) {
+                const phi = Math.acos( -1 + ( 2 * i ) / lineCount );
+                const theta = Math.sqrt( lineCount * Math.PI ) * phi;
+
+                const x = Math.cos(theta) * Math.sin(phi);
+                const y = Math.sin(theta) * Math.sin(phi);
+                const z = Math.cos(phi);
+
+                dirs.push({x, y, z});
+                basePhases[i] = Math.random() * Math.PI * 2;
+
+                points.push(originX, originY, originZ);
+                points.push(originX + x * radius, originY + y * radius, originZ + z * radius);
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+            const lines = new THREE.LineSegments(geometry, material);
+
+            lines.rotation.y = -Math.PI / 4;
+            scene.add(lines);
+
+            // Animation Loop
+            let time = 0;
+            const animate = () => {
+                requestAnimationFrame(animate);
+                time += 0.012;
+
+                const positions = lines.geometry.attributes.position.array;
+                for (let i = 0; i < lineCount; i++) {
+                    const pIdx = i * 6 + 3;
+
+                    const pulse = 0.3 + 0.7 * Math.abs(Math.sin(time + basePhases[i]));
+                    const currentRadius = radius * pulse;
+
+                    positions[pIdx]     = originX + dirs[i].x * currentRadius;
+                    positions[pIdx + 1] = originY + dirs[i].y * currentRadius;
+                    positions[pIdx + 2] = originZ + dirs[i].z * currentRadius;
+                }
+                lines.geometry.attributes.position.needsUpdate = true;
+
+                lines.rotation.z = time * 0.1;
+                lines.rotation.x = Math.sin(time * 0.5) * 0.1;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        initWebGL();
+    </script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Commerce Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Main Container with Border Lines -->
+    <main class="relative max-w-6xl mx-auto border-x border-slate-200 min-h-screen flex flex-col pt-32">
+
+        <!-- Corner Squares -->
+        <div class="absolute top-0 -left-[3px] w-1.5 h-1.5 bg-slate-200" style="content: ''"></div>
+        <div class="absolute top-0 -right-[3px] w-1.5 h-1.5 bg-slate-200" style="content: ''"></div>
+        <div class="absolute bottom-0 -left-[3px] w-1.5 h-1.5 bg-slate-200 z-20" style="content: ''"></div>
+        <div class="absolute bottom-0 -right-[3px] w-1.5 h-1.5 bg-slate-200 z-20" style="content: ''"></div>
+
+        <!-- Hero Heading -->
+        <section class="px-6 md:px-12 pb-24 text-center z-10 relative">
+            <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-slate-900 leading-[1.1] mx-auto max-w-3xl reveal-text" style="color: #0a2540;">
+                The backbone<br/>of global commerce
+            </h1>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="relative z-10 bg-white">
+            <!-- Top Separator Line base -->
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-slate-200"></div>
+            <!-- Dynamic Gradient Line (Controlled by JS on hover) -->
+            <div id="hover-gradient-line" class="absolute top-0 left-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500 to-transparent w-1/4 opacity-0 transition-all duration-500 ease-out pointer-events-none" style="transform: translateX(0%);"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100 text-center relative">
+
+                <!-- Stat 1 -->
+                <div class="stat-group py-12 px-6 flex flex-col items-center justify-center cursor-default transition-colors duration-300 hover:bg-slate-50/50" data-index="0">
+                    <div class="text-4xl md:text-5xl font-medium tracking-tight text-slate-900 mb-2 flex items-baseline justify-center" style="color: #0a2540;">
+                        <span class="counter" data-target="135" data-suffix="+">0</span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-normal leading-relaxed max-w-[180px]">
+                        currencies and payment methods supported
+                    </p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-group py-12 px-6 flex flex-col items-center justify-center cursor-default transition-colors duration-300 hover:bg-slate-50/50" data-index="1">
+                    <div class="text-4xl md:text-5xl font-medium tracking-tight text-slate-600 mb-2 flex items-baseline justify-center">
+                        <span class="text-3xl md:text-4xl mr-0.5 font-normal text-slate-500">US$</span>
+                        <span class="counter" data-target="1.9" data-decimals="1" data-suffix="tn">0.0</span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-normal leading-relaxed max-w-[180px]">
+                        in payments volume processed in 2025
+                    </p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-group py-12 px-6 flex flex-col items-center justify-center cursor-default transition-colors duration-300 hover:bg-slate-50/50" data-index="2">
+                    <div class="text-4xl md:text-5xl font-medium tracking-tight text-slate-400 mb-2 flex items-baseline justify-center">
+                        <span class="counter" data-target="99.999" data-decimals="3" data-suffix="%">0.000</span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-normal leading-relaxed max-w-[180px]">
+                        historical uptime for Stripe services
+                    </p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="stat-group py-12 px-6 flex flex-col items-center justify-center cursor-default transition-colors duration-300 hover:bg-slate-50/50" data-index="3">
+                    <div class="text-4xl md:text-5xl font-medium tracking-tight text-slate-400 mb-2 flex items-baseline justify-center">
+                        <span class="counter" data-target="200" data-suffix="M+">0</span>
+                    </div>
+                    <p class="text-sm text-slate-500 font-normal leading-relaxed max-w-[180px]">
+                        active subscriptions managed on Stripe Billing
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Separator Line -->
+            <div class="w-full h-[1px] bg-slate-200"></div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="relative flex-grow flex flex-col overflow-hidden min-h-[600px]" style="background: radial-gradient(100% 100% at 50% 100%, rgba(253, 230, 138, 0.4) 0%, rgba(191, 219, 254, 0.4) 50%, rgba(255, 255, 255, 0) 100%);">
+
+            <!-- Controls -->
+            <div class="absolute top-6 right-6 z-20 flex items-center gap-2">
+                <button class="w-8 h-8 rounded bg-white/80 backdrop-blur-sm border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-white transition-colors shadow-sm cursor-pointer" aria-label="Pause Animation" id="pause-btn">
+                    <iconify-icon icon="solar:pause-linear" width="16" height="16" stroke-width="1.5"></iconify-icon>
+                </button>
+                <button class="w-8 h-8 rounded bg-white/80 backdrop-blur-sm border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-white transition-colors shadow-sm cursor-pointer" aria-label="Toggle Theme">
+                    <iconify-icon icon="solar:sun-linear" width="18" height="18" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="absolute inset-0 z-10 w-full h-full flex items-end justify-center pointer-events-auto cursor-crosshair">
+                <canvas id="flower-canvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Ambient glow at bottom -->
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none"></div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- Masked Word Reveal Logic ---
+            const heading = document.querySelector('.reveal-text');
+            if (heading) {
+                // Manually split text into words while preserving line breaks
+                const htmlContent = heading.innerHTML;
+                const lines = htmlContent.split('<br>');
+                heading.innerHTML = '';
+
+                lines.forEach((line, lineIndex) => {
+                    const words = line.trim().split(/\s+/);
+                    words.forEach((word) => {
+                        if(!word) return;
+                        // Create mask container
+                        const wrapper = document.createElement('span');
+                        wrapper.style.display = 'inline-block';
+                        wrapper.style.overflow = 'hidden';
+                        wrapper.style.verticalAlign = 'top';
+                        wrapper.style.marginRight = '0.25em';
+                        wrapper.style.paddingBottom = '0.1em'; // Prevent clipping of descenders
+
+                        // Create inner animated element
+                        const inner = document.createElement('span');
+                        inner.style.display = 'inline-block';
+                        inner.style.transform = 'translateY(110%)';
+                        inner.classList.add('word-inner');
+                        inner.innerHTML = word;
+
+                        wrapper.appendChild(inner);
+                        heading.appendChild(wrapper);
+                    });
+
+                    // Add line break back except for last line
+                    if (lineIndex < lines.length - 1) {
+                        heading.appendChild(document.createElement('br'));
+                    }
+                });
+
+                // Animate words
+                gsap.to('.word-inner', {
+                    y: '0%',
+                    duration: 1,
+                    ease: 'power4.out',
+                    stagger: 0.05,
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: 'top 80%',
+                    }
+                });
+            }
+
+            // --- Number Counter Logic ---
+            const counters = document.querySelectorAll('.counter');
+            let hasAnimated = false;
+
+            const animateNumbers = () => {
+                if (hasAnimated) return;
+                hasAnimated = true;
+
+                counters.forEach(counter => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const decimals = parseInt(counter.getAttribute('data-decimals')) || 0;
+                    const suffix = counter.getAttribute('data-suffix') || '';
+
+                    let startVal = 0;
+
+                    gsap.to({ val: startVal }, {
+                        val: target,
+                        duration: 2,
+                        ease: 'power2.out',
+                        onUpdate: function() {
+                            // Format number with proper decimals
+                            let current = this.targets()[0].val;
+                            let formatted = current.toFixed(decimals);
+
+                            // Prevent floating point weirdness on .999
+                            if(decimals > 0 && current > target - 0.001) formatted = target.toFixed(decimals);
+
+                            counter.innerText = formatted + suffix;
+                        }
+                    });
+                });
+            };
+
+            // Trigger numbers when in view
+            ScrollTrigger.create({
+                trigger: '.stat-group',
+                start: 'top 90%',
+                onEnter: animateNumbers
+            });
+
+
+            // --- Hover Gradient Line Logic ---
+            const statGroups = document.querySelectorAll('.stat-group');
+            const gradientLine = document.getElementById('hover-gradient-line');
+
+            statGroups.forEach(group => {
+                group.addEventListener('mouseenter', (e) => {
+                    const index = group.getAttribute('data-index');
+                    // Move line to column
+                    gradientLine.style.transform = `translateX(${index * 100}%)`;
+                    gradientLine.style.opacity = '1';
+
+                    // Slightly highlight the number color
+                    const numWrap = group.querySelector('div.text-4xl');
+                    if(numWrap) numWrap.style.color = '#0a2540'; // force darkest color
+                });
+
+                group.addEventListener('mouseleave', () => {
+                    gradientLine.style.opacity = '0';
+                    // Reset color based on original classes
+                    const numWrap = group.querySelector('div.text-4xl');
+                    if(numWrap) numWrap.style.color = '';
+                });
+            });
+
+
+            // --- Canvas Flower Visualization Logic ---
+            const canvas = document.getElementById('flower-canvas');
+            const ctx = canvas.getContext('2d', { alpha: false }); // Optimize
+            let width, height;
+
+            // Particles/Rays array
+            let rays = [];
+            const numRays = 400; // Density of lines
+
+            // Mouse tracking
+            let mouse = { x: -1000, y: -1000, active: false };
+            let isPaused = false;
+
+            // Handle resize
+            function resize() {
+                // Get pixel ratio for sharp rendering
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.scale(dpr, dpr);
+
+                initRays();
+            }
+
+            window.addEventListener('resize', resize);
+
+            class Ray {
+                constructor() {
+                    // Origin is bottom center
+                    this.originX = width / 2;
+                    this.originY = height + 50;
+
+                    // Angle distribution (semi-circle pointing up)
+                    // Spread slightly more than 180 degrees for a fuller look
+                    this.angle = Math.PI + (Math.random() * Math.PI) * 1.2 - (Math.PI * 0.1);
+
+                    // Length variations
+                    this.baseLength = Math.random() * (height * 0.8) + (height * 0.2);
+                    this.currentLength = 0; // Starts at 0 for initial grow animation
+                    this.targetLength = this.baseLength;
+
+                    // Oscillation for breathing effect
+                    this.phase = Math.random() * Math.PI * 2;
+                    this.speed = 0.005 + Math.random() * 0.01;
+
+                    // Physics properties for cursor interaction
+                    this.vx = 0;
+                    this.vy = 0;
+
+                    // Base calculated end position
+                    this.baseEndX = this.originX + Math.cos(this.angle) * this.baseLength;
+                    this.baseEndY = this.originY + Math.sin(this.angle) * this.baseLength;
+
+                    // Actual dynamic end position
+                    this.endX = this.baseEndX;
+                    this.endY = this.baseEndY;
+                }
+
+                update(time) {
+                    if (isPaused) return;
+
+                    // 1. Natural Breathing (oscillate base length slightly)
+                    const breath = Math.sin(time * this.speed + this.phase) * 15;
+                    const animatedBaseLength = this.baseLength + breath;
+
+                    // Recalculate base end point with breathing
+                    this.baseEndX = this.originX + Math.cos(this.angle) * animatedBaseLength;
+                    this.baseEndY = this.originY + Math.sin(this.angle) * animatedBaseLength;
+
+                    // 2. Initial Grow Animation
+                    if (this.currentLength < animatedBaseLength) {
+                        this.currentLength += (animatedBaseLength - this.currentLength) * 0.05;
+                    }
+
+                    // Calculate point position based on current length
+                    let px = this.originX + Math.cos(this.angle) * this.currentLength;
+                    let py = this.originY + Math.sin(this.angle) * this.currentLength;
+
+                    // 3. Mouse Interaction (Distortion / Extrusion)
+                    if (mouse.active) {
+                        const dx = mouse.x - px;
+                        const dy = mouse.y - py;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        const interactionRadius = 150;
+
+                        if (distance < interactionRadius) {
+                            // Calculate force (closer = stronger push)
+                            const force = (interactionRadius - distance) / interactionRadius;
+                            // Push away from cursor
+                            const pushAngle = Math.atan2(dy, dx);
+
+                            // Apply force to velocity (spring physics)
+                            const pushFactor = 8;
+                            this.vx -= Math.cos(pushAngle) * force * pushFactor;
+                            this.vy -= Math.sin(pushAngle) * force * pushFactor;
+                        }
+                    }
+
+                    // 4. Spring back to base position
+                    const spring = 0.08;
+                    const friction = 0.85;
+
+                    this.vx += (this.baseEndX - this.endX) * spring;
+                    this.vy += (this.baseEndY - this.endY) * spring;
+
+                    this.vx *= friction;
+                    this.vy *= friction;
+
+                    this.endX += this.vx;
+                    this.endY += this.vy;
+
+                    // If not disturbed much, lock to natural breathing position for stability
+                    if (!mouse.active && Math.abs(this.vx) < 0.1 && Math.abs(this.vy) < 0.1) {
+                         this.endX = px;
+                         this.endY = py;
+                    }
+                }
+
+                draw() {
+                    // Gradient based on ray length/position to match reference
+                    // Orange/Yellow at base -> Light Blue -> Darker Blue at tips
+
+                    const gradient = ctx.createLinearGradient(this.originX, this.originY, this.endX, this.endY);
+                    gradient.addColorStop(0, 'rgba(251, 191, 36, 0.4)');   // amber-400
+                    gradient.addColorStop(0.5, 'rgba(96, 165, 250, 0.3)');  // blue-400
+                    gradient.addColorStop(1, 'rgba(37, 99, 235, 0.6)');     // blue-600
+
+                    ctx.beginPath();
+                    ctx.moveTo(this.originX, this.originY);
+
+                    // Draw curved line for natural feel (quadratic curve slightly offset)
+                    const cpX = this.originX + (this.endX - this.originX) * 0.5 + Math.cos(this.angle + Math.PI/2) * 20;
+                    const cpY = this.originY + (this.endY - this.originY) * 0.5 + Math.sin(this.angle + Math.PI/2) * 20;
+
+                    // Standard straight line looks cleaner for this specific visual
+                    ctx.lineTo(this.endX, this.endY);
+
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    // Draw dot at the end
+                    ctx.beginPath();
+                    ctx.arc(this.endX, this.endY, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(37, 99, 235, 0.8)'; // blue dot
+                    ctx.fill();
+                }
+            }
+
+            function initRays() {
+                rays = [];
+                for (let i = 0; i < numRays; i++) {
+                    rays.push(new Ray());
+                }
+            }
+
+            function animate(time) {
+                // Clear background with exact styling
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+
+                // Draw background radial gradient manually on canvas for performance
+                const bgGradient = ctx.createRadialGradient(width/2, height, 0, width/2, height, height);
+                bgGradient.addColorStop(0, 'rgba(253, 230, 138, 0.2)'); // amber
+                bgGradient.addColorStop(0.5, 'rgba(191, 219, 254, 0.15)'); // blue
+                bgGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = bgGradient;
+                ctx.fillRect(0, 0, width, height);
+
+                // Update and draw rays
+                // Sort by base length so shorter ones draw on top (cleaner center)
+                rays.sort((a, b) => b.baseLength - a.baseLength).forEach(ray => {
+                    ray.update(time);
+                    ray.draw();
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            // Initialization
+            resize();
+            requestAnimationFrame(animate);
+
+            // Event Listeners for Interaction
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+                mouse.active = true;
+            });
+
+            canvas.addEventListener('mouseleave', () => {
+                mouse.active = false;
+                mouse.x = -1000;
+                mouse.y = -1000;
+            });
+
+            // Controls logic
+            const pauseBtn = document.getElementById('pause-btn');
+            pauseBtn.addEventListener('click', () => {
+                isPaused = !isPaused;
+                pauseBtn.innerHTML = isPaused
+                    ? '<iconify-icon icon="solar:play-linear" width="16" height="16" stroke-width="1.5"></iconify-icon>'
+                    : '<iconify-icon icon="solar:pause-linear" width="16" height="16" stroke-width="1.5"></iconify-icon>';
+            });
+
+        });
+    </script>
+</body>
+</html>

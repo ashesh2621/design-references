@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Recreaton</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#03010a',
+                            glow: '#d946ef',
+                            moon: '#a855f7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-bg text-white font-sans antialiased overflow-x-hidden min-h-screen relative selection:bg-fuchsia-500/30">
+
+    <!-- Skill Directive: Container Lines -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center">
+        <div class="w-full max-w-6xl h-full border-x border-white/[0.03] relative">
+            <!-- Corner Squares -->
+            <div class="absolute -top-1 -left-1 w-2 h-2 bg-brand-bg border border-white/20"></div>
+            <div class="absolute -top-1 -right-1 w-2 h-2 bg-brand-bg border border-white/20"></div>
+            <div class="absolute -bottom-1 -left-1 w-2 h-2 bg-brand-bg border border-white/20"></div>
+            <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-brand-bg border border-white/20"></div>
+        </div>
+    </div>
+
+    <!-- Main Scroll Container -->
+    <main class="relative z-10 w-full min-h-screen flex flex-col items-center">
+
+        <!-- Skill Directive: Masked Reveal Heading -->
+        <section class="w-full pt-32 pb-16 flex justify-center">
+            <h1 id="reveal-heading" class="flex flex-wrap justify-center gap-x-2 text-2xl sm:text-3xl font-medium tracking-tight text-white/90">
+                <span class="overflow-hidden inline-flex"><span class="reveal-word inline-block translate-y-full opacity-0">Elevate</span></span>
+                <span class="overflow-hidden inline-flex"><span class="reveal-word inline-block translate-y-full opacity-0">your</span></span>
+                <span class="overflow-hidden inline-flex"><span class="reveal-word inline-block translate-y-full opacity-0">workflow</span></span>
+                <span class="overflow-hidden inline-flex"><span class="reveal-word inline-block translate-y-full opacity-0">today.</span></span>
+            </h1>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="relative w-full max-w-5xl mx-auto flex flex-col items-center pb-40">
+
+            <!-- Background Visuals: Mask Moon & Sparkles -->
+            <div class="absolute top-[8%] left-1/2 -translate-x-1/2 w-[800px] sm:w-[1000px] h-[800px] sm:h-[1000px] pointer-events-none flex flex-col items-center z-0">
+
+                <!-- The "Mask Moon" Container -->
+                <div class="relative w-full h-full rounded-full overflow-hidden"
+                     style="box-shadow: inset 0 -40px 100px -20px rgba(168,85,247,0.4), inset 0 -20px 40px -10px rgba(217,70,239,0.3);">
+
+                    <!-- Circular Pink Gradient with Subtle Fade -->
+                    <div class="absolute inset-0 opacity-60 mix-blend-screen"
+                         style="background: radial-gradient(circle at 50% 85%, rgba(217,70,239,0.5) 0%, rgba(168,85,247,0.2) 40%, transparent 75%);"></div>
+
+                    <!-- Faux 3D Globe SVG Lines -->
+                    <svg class="absolute inset-0 w-full h-full opacity-30 mix-blend-overlay" viewBox="0 0 400 400" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="0.3">
+                        <!-- Horizontal curves -->
+                        <path d="M -50 150 Q 200 230 450 150" />
+                        <path d="M -50 210 Q 200 310 450 210" />
+                        <path d="M -50 270 Q 200 390 450 270" />
+                        <path d="M -50 330 Q 200 470 450 330" />
+                        <!-- Vertical curves -->
+                        <path d="M 200 -50 L 200 450" />
+                        <path d="M 200 -50 Q 120 200 140 450" />
+                        <path d="M 200 -50 Q 280 200 260 450" />
+                        <path d="M 200 -50 Q 40 200 80 450" />
+                        <path d="M 200 -50 Q 360 200 320 450" />
+                        <path d="M 200 -50 Q -40 200 20 450" />
+                        <path d="M 200 -50 Q 440 200 380 450" />
+                    </svg>
+
+                    <!-- Sparkles Layer -->
+                    <div id="sparkles-container" class="absolute inset-0"></div>
+                </div>
+
+                <!-- Bright Bottom Edge Rim Highlight -->
+                <div class="absolute inset-0 rounded-full border-b-[2px] border-fuchsia-400/60 mix-blend-screen"
+                     style="clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%); box-shadow: 0 20px 60px -10px rgba(217,70,239,0.4);"></div>
+
+                <!-- Floor Reflection -->
+                <div class="absolute top-[90%] left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-[100%] bg-fuchsia-600/30 blur-[60px] opacity-40"></div>
+                <div class="absolute top-[92%] left-1/2 -translate-x-1/2 w-[400px] h-[150px] rounded-[100%] bg-purple-500/40 blur-[40px] opacity-50 mix-blend-screen"></div>
+            </div>
+
+            <!-- Foreground Content -->
+            <div class="relative z-10 flex flex-col items-center w-full px-6 pt-10">
+
+                <!-- Price Header -->
+                <div class="flex items-center gap-4 mb-16 sm:mb-20">
+                    <span class="text-7xl sm:text-[6rem] leading-none font-semibold tracking-tighter text-white drop-shadow-md">$10</span>
+                    <div class="flex flex-col text-sm text-slate-400/90 font-normal tracking-wide">
+                        <span>/month</span>
+                        <span>(billed annually)</span>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 sm:gap-x-20 gap-y-6 sm:gap-y-8 mb-16 sm:mb-20 w-full max-w-2xl mx-auto">
+                    <!-- Feature 1 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-shrink-0 items-center justify-center w-[22px] h-[22px] rounded-md bg-white/[0.03] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                            <div class="w-1.5 h-1.5 bg-white/90 rotate-45 rounded-[1px]"></div>
+                        </div>
+                        <span class="text-sm text-slate-200 font-normal">Networked note-taking</span>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-shrink-0 items-center justify-center w-[22px] h-[22px] rounded-md bg-white/[0.03] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                            <div class="w-1.5 h-1.5 bg-white/90 rotate-45 rounded-[1px]"></div>
+                        </div>
+                        <span class="text-sm text-slate-200 font-normal">End to end encryption</span>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-shrink-0 items-center justify-center w-[22px] h-[22px] rounded-md bg-white/[0.03] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                            <div class="w-1.5 h-1.5 bg-white/90 rotate-45 rounded-[1px]"></div>
+                        </div>
+                        <span class="text-sm text-slate-200 font-normal">Chrome and Safari web clipper</span>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-shrink-0 items-center justify-center w-[22px] h-[22px] rounded-md bg-white/[0.03] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                            <div class="w-1.5 h-1.5 bg-white/90 rotate-45 rounded-[1px]"></div>
+                        </div>
+                        <span class="text-sm text-slate-200 font-normal">Kindle highlights sync</span>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-shrink-0 items-center justify-center w-[22px] h-[22px] rounded-md bg-white/[0.03] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                            <div class="w-1.5 h-1.5 bg-white/90 rotate-45 rounded-[1px]"></div>
+                        </div>
+                        <span class="text-sm text-slate-200 font-normal">Kindle offline sync</span>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-shrink-0 items-center justify-center w-[22px] h-[22px] rounded-md bg-white/[0.03] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                            <div class="w-1.5 h-1.5 bg-white/90 rotate-45 rounded-[1px]"></div>
+                        </div>
+                        <span class="text-sm text-slate-200 font-normal">iOS app</span>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <button class="px-6 py-2.5 rounded-lg bg-[#211040] border border-purple-500/40 text-sm font-normal text-white/95 shadow-[0_0_15px_rgba(168,85,247,0.15)] hover:bg-[#2d1657] hover:border-purple-400/60 transition-all duration-300">
+                    Start your 14-day trial
+                </button>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Wait for DOM
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- Skill Directive: Masked Staggered Word Reveal ---
+            const words = document.querySelectorAll('.reveal-word');
+            gsap.to(words, {
+                y: "0%",
+                opacity: 1,
+                duration: 1,
+                ease: "power4.out",
+                stagger: 0.1,
+                scrollTrigger: {
+                    trigger: "#reveal-heading",
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+
+            // --- Animate Sparkles from Bottom to Top ---
+            const container = document.getElementById('sparkles-container');
+            const sparkleCount = 60;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                // Randomly assign small dot or tiny star look
+                const isStar = Math.random() > 0.7;
+                sparkle.className = `absolute rounded-full bg-white ${isStar ? 'w-1 h-1 shadow-[0_0_4px_1px_rgba(255,255,255,0.8)]' : 'w-[2px] h-[2px]'} sparkle-el`;
+
+                // Start positions anywhere in the circle horizontally, but concentrated towards the bottom vertically
+                const left = Math.random() * 100;
+                // Distribute starting Y heavily towards the bottom half
+                const startYOffset = 50 + (Math.random() * 60);
+
+                sparkle.style.left = `${left}%`;
+                sparkle.style.top = `${startYOffset}%`;
+
+                container.appendChild(sparkle);
+
+                // GSAP Animation for subtle fade and upward movement
+                gsap.to(sparkle, {
+                    y: () => -(300 + Math.random() * 400), // Move up significantly
+                    duration: () => 4 + Math.random() * 5, // Random slow speed
+                    repeat: -1,
+                    delay: () => Math.random() * 5,
+                    ease: "none", // Linear float
+                    keyframes: {
+                        // Opacity reduce fade per requirements
+                        "0%":   { opacity: 0, scale: 0.5 },
+                        "20%":  { opacity: 0.8, scale: 1 },
+                        "70%":  { opacity: 0.3, scale: 0.8 },
+                        "100%": { opacity: 0, scale: 0.5 }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Capture Interface</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0a0a0c',
+                            surface: '#18181a',
+                            inner: '#1e1e21',
+                            red: '#fa3e3e',
+                            orange: '#f55d2c',
+                            muted: '#6b6b70'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Ambient Background Texture */
+        .bg-texture {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.015) 0,
+                rgba(255, 255, 255, 0.015) 1px,
+                transparent 1px,
+                transparent 8px
+            );
+        }
+
+        /* Waveform Masking */
+        .mask-waveform {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40%, black 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 40%, black 100%);
+        }
+
+        /* GSAP Text Reveal Setup */
+        .reveal-word {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+        }
+        .reveal-word-inner {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        /* L-Bracket styling */
+        .l-bracket {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: rgba(255,255,255,0.15);
+            border-style: solid;
+        }
+        .bracket-tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+        .bracket-tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+        .bracket-bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+        .bracket-br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+        /* Custom Scrollbar for hidden overflows */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-brand-bg text-white min-h-screen relative overflow-x-hidden font-sans antialiased selection:bg-brand-red/30">
+
+    <!-- WebGL-style Ambient Canvas -->
+    <canvas id="ambient-canvas" class="fixed inset-0 z-0 opacity-40 pointer-events-none"></canvas>
+
+    <!-- Diagonal Texture Overlay -->
+    <div class="fixed inset-0 z-0 bg-texture pointer-events-none mix-blend-screen"></div>
+
+    <!-- Framed Grid Layout -->
+    <div class="fixed inset-0 pointer-events-none z-10 flex items-center justify-center p-4 sm:p-12">
+        <!-- Main Grid Container -->
+        <div class="w-full h-full max-w-6xl relative border border-white/5 flex items-center justify-center">
+
+            <!-- Grid Lines -->
+            <div class="absolute top-0 bottom-0 left-1/3 w-[1px] bg-white/5"></div>
+            <div class="absolute top-0 bottom-0 right-1/3 w-[1px] bg-white/5"></div>
+            <div class="absolute left-0 right-0 top-1/4 h-[1px] bg-white/5"></div>
+            <div class="absolute left-0 right-0 bottom-1/4 h-[1px] bg-white/5"></div>
+
+            <!-- Central Focus Frame -->
+            <div class="absolute inset-0 m-auto w-full max-w-md h-[500px] border border-white/5 hidden sm:block">
+                <div class="l-bracket bracket-tl"></div>
+                <div class="l-bracket bracket-tr"></div>
+                <div class="l-bracket bracket-bl"></div>
+                <div class="l-bracket bracket-br"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-20 min-h-screen flex flex-col items-center justify-center p-6">
+
+        <!-- Masked Reveal Title -->
+        <div class="mb-12 text-center relative">
+            <h1 id="reveal-title" class="text-sm sm:text-base font-normal tracking-widest uppercase text-white/60 mb-2">
+                Session Active
+            </h1>
+            <p id="reveal-subtitle" class="text-2xl sm:text-3xl font-light tracking-tight text-white">
+                Capturing spatial audio.
+            </p>
+        </div>
+
+        <!-- Central UI Component (Reference Match) -->
+        <!-- Gradient Border Wrapper -->
+        <div class="relative rounded-[3.5rem] p-[1px] bg-gradient-to-b from-white/15 via-white/5 to-transparent shadow-2xl backdrop-blur-sm transform transition-transform duration-700 hover:scale-[1.02]">
+
+            <!-- Outer Bezel Container -->
+            <div class="w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] rounded-[3.5rem] bg-[#1a1a1c] p-2 sm:p-[10px] relative shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]">
+
+                <!-- Inner Screen -->
+                <div class="w-full h-full rounded-[3rem] bg-gradient-to-b from-[#2a2a2e] to-[#121213] relative overflow-hidden flex flex-col shadow-[inset_0_2px_10px_rgba(255,255,255,0.05)] border border-black/50">
+
+                    <!-- Ambient Glow behind UI -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.08)_0%,transparent_60%)] pointer-events-none"></div>
+
+                    <!-- Top Section: Waveform -->
+                    <div class="h-[45%] w-full pt-10 sm:pt-12 px-6 flex items-center relative z-10">
+                        <!-- History Waveform (Left) -->
+                        <div class="flex items-center gap-[2px] h-14 w-[55%] mask-waveform justify-end pr-2" id="waveform-container">
+                            <!-- JS injected bars -->
+                        </div>
+
+                        <!-- Playhead -->
+                        <div class="w-[2px] h-[38px] bg-brand-orange rounded-full relative z-20 shadow-[0_0_12px_rgba(245,93,44,0.6)]"></div>
+
+                        <!-- Future Track (Right) -->
+                        <div class="flex-1 ml-3 h-[1px] border-b border-dotted border-white/20"></div>
+                    </div>
+
+                    <!-- Middle Section: Time & Info -->
+                    <div class="flex items-center px-8 gap-4 py-2 relative z-10">
+                        <!-- Recording Dot -->
+                        <div class="relative flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-red absolute animate-ping opacity-75"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-red relative shadow-[0_0_10px_rgba(250,62,62,0.8)]"></div>
+                        </div>
+
+                        <!-- Timer -->
+                        <div class="text-[2.75rem] font-light tracking-tighter leading-none text-white tabular-nums">
+                            02:34
+                        </div>
+
+                        <!-- Status Text -->
+                        <div class="text-[0.55rem] tracking-[0.2em] text-brand-muted uppercase leading-relaxed font-normal ml-1">
+                            Active Voice<br>Session...
+                        </div>
+                    </div>
+
+                    <!-- Bottom Section: Controls -->
+                    <div class="flex-1 flex items-center justify-between px-8 pb-6 relative z-10">
+                        <!-- Settings Button -->
+                        <button class="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-[#262628] flex items-center justify-center transition-all duration-300 hover:bg-[#303033] border border-white/5 shadow-lg group">
+                            <iconify-icon icon="solar:tuning-square-2-linear" class="text-[22px] text-white/60 group-hover:text-white transition-colors stroke-[1.5]"></iconify-icon>
+                        </button>
+
+                        <!-- Pause Button (Primary) -->
+                        <button class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] rounded-full bg-brand-red flex items-center justify-center transition-transform duration-300 hover:scale-105 shadow-[0_8px_30px_rgba(250,62,62,0.4)] relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-white/20 scale-0 group-active:scale-100 transition-transform duration-200 rounded-full origin-center"></div>
+                            <iconify-icon icon="solar:pause-linear" class="text-[28px] text-white relative z-10 stroke-[1.5]"></iconify-icon>
+                        </button>
+
+                        <!-- Stop Button -->
+                        <button class="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-[#262628] flex items-center justify-center transition-all duration-300 hover:bg-[#303033] border border-white/5 shadow-lg group">
+                            <div class="w-3.5 h-3.5 bg-white/60 group-hover:bg-white transition-colors rounded-[3px]"></div>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            /* --- 1. Waveform Generation & Animation --- */
+            const waveformContainer = document.getElementById('waveform-container');
+            const barCount = 35;
+            const bars = [];
+
+            // Generate bars
+            for (let i = 0; i < barCount; i++) {
+                const bar = document.createElement('div');
+                // Calculate base height (taller in middle, shorter on ends for visual interest)
+                const normalized = i / barCount;
+                const baseHeight = 10 + Math.sin(normalized * Math.PI) * 20 + Math.random() * 15;
+
+                bar.className = 'w-[2px] bg-white/80 rounded-full transition-all duration-75 origin-bottom';
+                bar.style.height = `${baseHeight}px`;
+                // Opacity fades out towards the left edge via CSS mask, but we can add subtle inline opacity variation too
+                bar.style.opacity = 0.5 + (i/barCount) * 0.5;
+
+                waveformContainer.appendChild(bar);
+                bars.push({ el: bar, base: baseHeight });
+            }
+
+            // Animate waveform to simulate active audio
+            setInterval(() => {
+                bars.forEach(barObj => {
+                    // Only animate the rightmost bars actively, left ones settle
+                    const isRecent = bars.indexOf(barObj) > barCount - 15;
+                    if (isRecent && Math.random() > 0.4) {
+                        const jitter = (Math.random() - 0.5) * 20;
+                        const newHeight = Math.max(4, Math.min(38, barObj.base + jitter));
+                        barObj.el.style.height = `${newHeight}px`;
+                    } else if (!isRecent) {
+                         // Slowly return older bars to base
+                         const currentHeight = parseFloat(barObj.el.style.height);
+                         barObj.el.style.height = `${currentHeight + (barObj.base - currentHeight) * 0.1}px`;
+                    }
+                });
+            }, 100);
+
+
+            /* --- 2. GSAP Masked Word Reveal --- */
+            const wrapWords = (element) => {
+                const words = element.innerText.split(' ');
+                element.innerHTML = '';
+                words.forEach(word => {
+                    const outer = document.createElement('span');
+                    outer.className = 'reveal-word';
+                    const inner = document.createElement('span');
+                    inner.className = 'reveal-word-inner';
+                    inner.innerText = word + '\u00A0'; // Add non-breaking space
+                    outer.appendChild(inner);
+                    element.appendChild(outer);
+                });
+            };
+
+            const title = document.getElementById('reveal-title');
+            const subtitle = document.getElementById('reveal-subtitle');
+
+            wrapWords(title);
+            wrapWords(subtitle);
+
+            const tl = gsap.timeline({ delay: 0.2 });
+
+            tl.to('#reveal-title .reveal-word-inner', {
+                y: '0%',
+                duration: 0.8,
+                ease: 'power3.out',
+                stagger: 0.05
+            })
+            .to('#reveal-subtitle .reveal-word-inner', {
+                y: '0%',
+                duration: 0.8,
+                ease: 'power3.out',
+                stagger: 0.08
+            }, "-=0.6")
+            .fromTo('.shadow-2xl', {
+                y: 40,
+                opacity: 0
+            }, {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: 'expo.out'
+            }, "-=0.6");
+
+
+            /* --- 3. WebGL-style Ambient Canvas Animation --- */
+            const canvas = document.getElementById('ambient-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.speedY = (Math.random() - 0.5) * 0.3;
+                    this.alpha = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    // Wrap around
+                    if (this.x < 0) this.x = width;
+                    if (this.x > width) this.x = 0;
+                    if (this.y < 0) this.y = height;
+                    if (this.y > height) this.y = 0;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw connecting lines if close
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    for (let j = i; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 100) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${0.05 * (1 - dist/100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+        });
+    </script>
+</body>
+</html>

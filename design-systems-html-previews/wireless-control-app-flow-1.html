@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireless Control App Flow</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify Solar Linear Icons -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js for WebGL -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-transparent text-slate-100 font-sans antialiased min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 md:p-12 relative selection:bg-slate-900 selection:text-white overflow-x-hidden" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Fullscreen WebGL Laser Background -->
+    <canvas id="webgl-laser-bg" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+    <!-- Layout Container (Framing styling removed, layout preserved) -->
+    <div id="devices-container" class="relative z-10 w-full max-w-[1000px] mx-auto p-6 sm:p-10 md:p-16 gap-8 sm:gap-12 flex flex-col md:flex-row justify-center items-center">
+
+        <!-- Mobile Screen 1: Trackpad Module -->
+        <div class="mobile-device relative bg-[#0a0a0a] rounded-[2.5rem] flex flex-col overflow-hidden text-white w-full max-w-[360px] aspect-[390/844] shadow-2xl isolate border-[6px] border-[#0a0a0a] group transform transition-transform duration-700 hover:scale-[1.02]" style="background-image: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.05) 0%, transparent 60%); box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.1);">
+
+            <!-- Hardware Notch -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-[#0a0a0a] rounded-b-2xl z-50"></div>
+
+            <!-- WebGL Canvas -->
+            <canvas id="webgl-bg-1" class="absolute inset-0 z-0 pointer-events-none opacity-40 mix-blend-screen"></canvas>
+
+            <!-- App Bar / Progress -->
+            <div class="relative z-20 w-full px-6 pt-10 pb-4 flex items-center justify-between">
+                <div class="flex gap-1.5">
+                    <div class="h-1 w-8 bg-white rounded-full"></div>
+                    <div class="h-1 w-8 bg-white/20 rounded-full"></div>
+                </div>
+                <button class="text-white/50 text-xs font-normal uppercase tracking-wider hover:text-white transition-colors">Skip</button>
+            </div>
+
+            <!-- Mobile-Native Graphic (Trackpad Surface Representation) -->
+            <div class="relative z-10 flex-grow mt-4 flex flex-col justify-center items-center w-full" style="perspective: 1200px;">
+                <div class="w-[75%] aspect-square bg-[#121212] rounded-[2rem] relative overflow-hidden flex flex-col shadow-[0_20px_40px_-10px_rgba(0,0,0,1)] border border-white/5" style="transform: rotateX(25deg); transform-style: preserve-3d; background: linear-gradient(180deg, #1f1f1f 0%, #0a0a0a 100%);">
+
+                    <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none z-30"></div>
+                    <div class="absolute inset-0 opacity-40 z-0" style="background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 8px 8px;"></div>
+                    <canvas id="webgl-screen-1" class="absolute inset-0 z-10 pointer-events-none opacity-50"></canvas>
+
+                    <!-- Active Area Indicator with Border Gradient -->
+                    <div class="mt-auto mb-4 mx-4 p-[1px] rounded-2xl bg-gradient-to-br from-white/20 via-white/5 to-transparent z-20 group-hover:-translate-y-1 transition-transform duration-500 shadow-lg">
+                        <div class="bg-[#1e1e1e]/90 backdrop-blur-md rounded-[15px] p-2.5 flex items-center justify-between gap-2">
+                            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0">
+                                <iconify-icon icon="solar:mouse-linear" class="text-sm text-white/80"></iconify-icon>
+                            </div>
+                            <div class="flex-grow bg-white/5 rounded-full py-1.5 px-3 text-center overflow-hidden">
+                                <span class="text-xs font-normal text-white/80 truncate">Main Desk Rig</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Sheet Content & Actions -->
+            <div class="relative z-20 mt-auto bg-gradient-to-t from-black via-[#0a0a0a] to-transparent pt-16 pb-8 px-6 text-center flex flex-col items-center">
+                <div class="w-12 h-12 bg-white/5 rounded-2xl backdrop-blur-sm flex items-center justify-center mb-5 border border-white/10">
+                    <iconify-icon icon="solar:laptop-minimalistic-linear" class="text-xl text-white"></iconify-icon>
+                </div>
+                <h2 class="reveal-text text-xl font-normal tracking-tight leading-tight text-white mb-2">
+                    Wireless Surface
+                </h2>
+                <p class="reveal-text text-xs text-slate-400 font-normal leading-relaxed mb-8 max-w-[240px]">
+                    Drive your workstation pointer instantly through low-latency network protocols.
+                </p>
+                <button class="w-full bg-white text-slate-900 py-3.5 rounded-full font-normal text-sm flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors">
+                    Continue
+                    <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Screen 2: Volume Control Module -->
+        <div class="mobile-device relative bg-[#0a0a0a] rounded-[2.5rem] flex flex-col overflow-hidden text-white w-full max-w-[360px] aspect-[390/844] shadow-2xl isolate border-[6px] border-[#0a0a0a] group transform transition-transform duration-700 hover:scale-[1.02]" style="background-image: radial-gradient(circle at 50% 100%, rgba(255,255,255,0.05) 0%, transparent 60%); box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.1);">
+
+            <!-- Hardware Notch -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-[#0a0a0a] rounded-b-2xl z-50"></div>
+
+            <!-- WebGL Canvas -->
+            <canvas id="webgl-bg-2" class="absolute inset-0 z-0 pointer-events-none opacity-30 mix-blend-screen"></canvas>
+
+            <!-- App Bar / Progress -->
+            <div class="relative z-20 w-full px-6 pt-10 pb-4 flex items-center justify-between">
+                <div class="flex gap-1.5">
+                    <div class="h-1 w-8 bg-white/20 rounded-full"></div>
+                    <div class="h-1 w-8 bg-white rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Mobile-Native Graphic (Floating UI) -->
+            <div class="relative z-10 flex-grow mt-4 flex flex-col justify-center items-center w-full" style="perspective: 1000px;">
+
+                <!-- The Floating Control Bar with Border Gradient -->
+                <div class="relative z-30 w-[85%] p-[1px] rounded-2xl bg-gradient-to-br from-white/30 via-white/5 to-transparent shadow-[0_30px_60px_-10px_rgba(0,0,0,0.8),_0_0_20px_rgba(255,255,255,0.05)] transition-transform duration-1000 ease-out group-hover:translate-z-10" style="transform: rotate(-4deg) rotateY(-8deg) translateZ(60px); transform-style: preserve-3d;">
+                    <div class="bg-[#1a1a1a]/95 backdrop-blur-xl w-full h-full rounded-[15px] p-4 flex items-center gap-3">
+                        <iconify-icon icon="solar:volume-loud-linear" class="text-white text-base"></iconify-icon>
+                        <div class="h-2.5 flex-grow bg-black/50 rounded-full shadow-inner relative overflow-visible border border-white/5">
+                            <div class="absolute top-0 left-0 h-full w-[76%] rounded-full" style="background: linear-gradient(90deg, #3b82f6 0%, #22c55e 33%, #eab308 66%, #f97316 100%);"></div>
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[400%] opacity-20 blur-xl pointer-events-none rounded-full" style="background: linear-gradient(90deg, #3b82f6 0%, #22c55e 33%, #eab308 66%, #f97316 100%); mix-blend-mode: screen;"></div>
+                        </div>
+                        <span class="text-xs font-medium text-white tracking-wide">76%</span>
+                    </div>
+                </div>
+
+                <!-- Secondary Contextual Nav behind floating bar -->
+                <div class="mt-8 bg-[#1e1e1e]/60 backdrop-blur-sm rounded-full p-2 flex items-center justify-between gap-2 border border-white/5 w-[65%] z-20" style="transform: rotateX(20deg) scale(0.95); opacity: 0.8;">
+                    <button class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <iconify-icon icon="solar:rewind-back-linear" class="text-xs text-white"></iconify-icon>
+                    </button>
+                    <div class="flex-grow bg-white/5 rounded-full py-1.5 px-3 text-center">
+                        <span class="text-[10px] font-normal text-white/80">Lounge Setup</span>
+                    </div>
+                    <button class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <iconify-icon icon="solar:forward-linear" class="text-xs text-white"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Sheet Content & Actions -->
+            <div class="relative z-20 mt-auto bg-gradient-to-t from-black via-[#0a0a0a] to-transparent pt-16 pb-8 px-6 text-center flex flex-col items-center">
+                <div class="w-12 h-12 bg-white/5 rounded-2xl backdrop-blur-sm flex items-center justify-center mb-5 border border-white/10">
+                    <iconify-icon icon="solar:soundwave-linear" class="text-xl text-white"></iconify-icon>
+                </div>
+                <h2 class="reveal-text text-xl font-normal tracking-tight leading-tight text-white mb-2">
+                    Master Audio
+                </h2>
+                <p class="reveal-text text-xs text-slate-400 font-normal leading-relaxed mb-8 max-w-[240px]">
+                    Calibrate your global sound output seamlessly across localized access points.
+                </p>
+                <button class="w-full bg-blue-600 text-white py-3.5 rounded-full font-normal text-sm flex items-center justify-center gap-2 hover:bg-blue-500 transition-colors shadow-lg shadow-blue-500/20">
+                    Pair Hardware
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Initialization Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Masked Reveal Setup
+            function splitTextForReveal(selector) {
+                const elements = document.querySelectorAll(selector);
+                elements.forEach(el => {
+                    const text = el.innerText;
+                    const words = text.split(' ');
+                    el.innerHTML = '';
+                    words.forEach((word, i) => {
+                        const wordSpan = document.createElement('span');
+                        wordSpan.style.display = 'inline-block';
+                        wordSpan.style.overflow = 'hidden';
+                        wordSpan.style.verticalAlign = 'top';
+                        const space = i < words.length - 1 ? '&nbsp;' : '';
+
+                        const innerSpan = document.createElement('span');
+                        innerSpan.style.display = 'inline-block';
+                        innerSpan.style.transform = 'translateY(110%)';
+                        innerSpan.className = 'word-inner';
+                        innerSpan.innerHTML = word + space;
+
+                        wordSpan.appendChild(innerSpan);
+                        el.appendChild(wordSpan);
+                    });
+                });
+            }
+
+            splitTextForReveal('.reveal-text');
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate mobile UI containers sequentially
+            gsap.from(".mobile-device", {
+                y: 60,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out",
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: "#devices-container",
+                    start: "top 80%"
+                }
+            });
+
+            // Trigger internal card animations
+            const cards = document.querySelectorAll('.group');
+            cards.forEach((card, index) => {
+                const wordInners = card.querySelectorAll('.word-inner');
+                gsap.to(wordInners, {
+                    y: "0%",
+                    duration: 0.8,
+                    ease: "power3.out",
+                    stagger: 0.03,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+
+                const p3dElements = card.querySelectorAll('[style*="preserve-3d"]');
+                gsap.from(p3dElements, {
+                    y: 30,
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: "power2.out",
+                    delay: 0.3,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                    }
+                });
+            });
+
+            // Background WebGL Laser setup
+            function initLaserWebGL(canvasId) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                const scene = new THREE.Scene();
+                const geometry = new THREE.PlaneGeometry(2, 2);
+
+                const uniforms = {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2() }
+                };
+
+                const fragmentShader = `
+                    uniform float u_time;
+                    uniform vec2 u_resolution;
+
+                    float hash(vec2 p) {
+                        return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453123);
+                    }
+                    float noise(vec2 p) {
+                        vec2 i = floor(p);
+                        vec2 f = fract(p);
+                        f = f * f * (3.0 - 2.0 * f);
+                        float a = hash(i);
+                        float b = hash(i + vec2(1.0, 0.0));
+                        float c = hash(i + vec2(0.0, 1.0));
+                        float d = hash(i + vec2(1.0, 1.0));
+                        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+                    }
+                    float fbm(vec2 p) {
+                        float v = 0.0;
+                        float a = 0.5;
+                        for (int i = 0; i < 3; i++) {
+                            v += a * noise(p);
+                            p *= 2.0;
+                            a *= 0.5;
+                        }
+                        return v;
+                    }
+
+                    void main() {
+                        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                        vec2 centeredUv = uv * 2.0 - 1.0;
+                        vec2 aspectUv = centeredUv;
+                        aspectUv.x *= u_resolution.x / u_resolution.y;
+
+                        float dist = abs(centeredUv.x);
+
+                        // Thin crisp core
+                        float core = exp(-dist * 800.0);
+
+                        // Derived brand color halo (Blue to complement the Pair Hardware button)
+                        vec3 brandColor = vec3(0.145, 0.388, 0.922);
+                        vec3 haloColor = mix(brandColor, vec3(0.5, 0.7, 1.0), 0.2);
+
+                        float halo = exp(-dist * 12.0) * 0.7;
+                        halo += exp(-dist * 3.0) * 0.3;
+                        halo *= 0.85 + 0.15 * sin(u_time * 1.5);
+
+                        // Soft drifting smoke
+                        vec2 smokeUv = aspectUv * 2.5;
+                        smokeUv.y -= u_time * 0.15;
+                        float n = fbm(smokeUv + vec2(sin(u_time * 0.2) * 0.5, 0.0));
+
+                        float smokeFalloff = smoothstep(1.0, 0.0, dist);
+                        float smoke = n * smokeFalloff * 0.8;
+
+                        // Dark atmospheric background scene
+                        vec3 bgColor = vec3(0.02, 0.03, 0.05);
+
+                        vec3 finalColor = bgColor + (vec3(1.0) * core) + (haloColor * halo) + (haloColor * smoke);
+                        gl_FragColor = vec4(finalColor, 1.0);
+                    }
+                `;
+
+                const vertexShader = `
+                    void main() {
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `;
+
+                const material = new THREE.ShaderMaterial({
+                    vertexShader,
+                    fragmentShader,
+                    uniforms,
+                    depthWrite: false
+                });
+
+                const mesh = new THREE.Mesh(geometry, material);
+                scene.add(mesh);
+
+                function resize() {
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+                }
+
+                window.addEventListener('resize', resize);
+                resize();
+
+                const clock = new THREE.Clock();
+                function animate() {
+                    requestAnimationFrame(animate);
+                    uniforms.u_time.value = clock.getElapsedTime();
+                    renderer.render(scene, camera);
+                }
+                animate();
+            }
+
+            // Existing Screen Background WebGL Setup
+            function initWebGL(canvasId, shaderType) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                const scene = new THREE.Scene();
+                const geometry = new THREE.PlaneGeometry(2, 2);
+
+                const uniforms = {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2() }
+                };
+
+                let fragmentShader;
+
+                if (shaderType === 'rings') {
+                    fragmentShader = `
+                        uniform float u_time;
+                        uniform vec2 u_resolution;
+                        void main() {
+                            vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                            st.x *= u_resolution.x / u_resolution.y;
+                            vec2 center = vec2(0.5 * (u_resolution.x / u_resolution.y), 0.5);
+                            float d = distance(st, center);
+                            float rings = sin(d * 40.0 - u_time * 1.5);
+                            rings = smoothstep(0.9, 1.0, rings);
+                            float fade = 1.0 - smoothstep(0.1, 0.8, d);
+                            gl_FragColor = vec4(vec3(0.8), rings * fade * 0.15);
+                        }
+                    `;
+                } else if (shaderType === 'pulseMatrix') {
+                    fragmentShader = `
+                        uniform float u_time;
+                        uniform vec2 u_resolution;
+                        void main() {
+                            vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                            float line = smoothstep(0.0, 0.5, sin(st.y * 10.0 - u_time * 3.0));
+                            float alpha = line * 0.05 * (1.0 - st.y);
+                            gl_FragColor = vec4(vec3(1.0), alpha);
+                        }
+                    `;
+                } else if (shaderType === 'particles') {
+                    fragmentShader = `
+                        uniform float u_time;
+                        uniform vec2 u_resolution;
+                        float random (in vec2 _st) {
+                            return fract(sin(dot(_st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                        }
+                        void main() {
+                            vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                            st.y += u_time * 0.05;
+                            vec2 grid = floor(st * 30.0);
+                            float rnd = random(grid);
+                            float alpha = 0.0;
+                            if(rnd > 0.95) {
+                                vec2 fractSt = fract(st * 30.0);
+                                float d = distance(fractSt, vec2(0.5));
+                                alpha = smoothstep(0.4, 0.1, d) * (0.5 + 0.5*sin(u_time*2.0 + rnd*10.0));
+                            }
+                            float fade = smoothstep(0.0, 0.3, st.y) * smoothstep(1.0, 0.7, st.y);
+                            gl_FragColor = vec4(vec3(1.0), alpha * fade * 0.3);
+                        }
+                    `;
+                }
+
+                const vertexShader = `
+                    void main() {
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `;
+
+                const material = new THREE.ShaderMaterial({
+                    vertexShader,
+                    fragmentShader,
+                    uniforms,
+                    transparent: true,
+                    depthWrite: false
+                });
+
+                const mesh = new THREE.Mesh(geometry, material);
+                scene.add(mesh);
+
+                function resize() {
+                    const rect = canvas.parentElement.getBoundingClientRect();
+                    renderer.setSize(rect.width, rect.height);
+                    uniforms.u_resolution.value.set(rect.width, rect.height);
+                }
+
+                window.addEventListener('resize', resize);
+                resize();
+
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    uniforms.u_time.value = clock.getElapsedTime();
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            }
+
+            // Initialize all WebGL instances
+            initLaserWebGL('webgl-laser-bg');
+            initWebGL('webgl-bg-1', 'rings');
+            initWebGL('webgl-screen-1', 'pulseMatrix');
+            initWebGL('webgl-bg-2', 'particles');
+
+        });
+    </script>
+</body>
+</html>

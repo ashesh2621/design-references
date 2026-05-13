@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetica - Decoding Cognition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-[#050505] text-white font-sans relative w-full h-screen overflow-hidden text-base antialiased selection:bg-cyan-900 selection:text-cyan-50">
+
+    <!-- Subtle Diagonal Background Texture -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.02] z-0" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%); background-size: 6px 6px;"></div>
+
+    <!-- Main Framed Container -->
+    <div class="absolute inset-3 md:inset-6 border border-white/10 flex flex-col pointer-events-none z-10 bg-black/50 backdrop-blur-sm shadow-sm" style="box-shadow: inset 0 0 40px rgba(255,255,255,0.02);">
+
+        <!-- Frame Corner Brackets (L-shapes) -->
+        <div class="absolute -top-[1px] -left-[1px] w-4 h-4 border-t border-l border-white/40"></div>
+        <div class="absolute -top-[1px] -right-[1px] w-4 h-4 border-t border-r border-white/40"></div>
+        <div class="absolute -bottom-[1px] -left-[1px] w-4 h-4 border-b border-l border-white/40"></div>
+        <div class="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b border-r border-white/40"></div>
+
+        <!-- Frame Grid Lines -->
+        <div class="absolute top-20 left-0 w-full h-[1px] bg-white/10"></div>
+        <div class="absolute top-0 bottom-0 left-8 md:left-16 w-[1px] bg-white/10 hidden md:block"></div>
+
+        <!-- Header -->
+        <header class="h-20 px-6 md:px-12 flex items-center justify-between pointer-events-auto relative z-20">
+            <div class="flex items-center gap-3 opacity-0" id="logo-container">
+                <iconify-icon icon="solar:square-double-alt-arrow-right-linear" class="text-3xl text-white"></iconify-icon>
+                <span class="text-xl tracking-tight font-medium text-white">synthetica</span>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></div>
+                <div class="w-2 h-2 rounded-full bg-cyan-300 animate-pulse delay-100"></div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 relative pointer-events-auto overflow-hidden">
+
+            <!-- Aura Asset Background Image (Abstract Neon Wave) -->
+            <div class="absolute inset-0 z-0 opacity-20 bg-cover bg-center mix-blend-screen" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7886e3b6-d46b-45d9-9420-3c200c0c69e9_3840w.jpg');"></div>
+
+            <!-- Canvas for Animated Data Brain -->
+            <canvas id="neuralCanvas" class="absolute inset-0 w-full h-full object-cover z-0 mix-blend-screen"></canvas>
+
+            <!-- Typography / Content -->
+            <div class="absolute bottom-12 left-6 md:bottom-20 md:left-24 max-w-4xl z-20">
+                <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-medium tracking-tight leading-[1.1] text-white" id="hero-title">
+                    <span class="block overflow-hidden pb-1"><span class="block translate-y-full split-word font-light">decoding</span></span>
+                    <span class="block overflow-hidden pb-1"><span class="block translate-y-full split-word font-light">human</span></span>
+
+                    <span class="block overflow-hidden mt-2 pb-2">
+                        <span class="inline-block translate-y-full split-word relative group">
+                            <!-- Gradient Border Wrapper -->
+                            <span class="absolute -inset-[2px] rounded-sm opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" style="background: linear-gradient(120deg, #a855f7, #67e8f9, #a855f7); background-size: 200% 200%; animation: gradientShift 3s ease infinite;"></span>
+
+                            <!-- Highlight Box with custom pinstripes adapted for dark mode -->
+                            <span class="relative inline-block px-4 py-1 text-white font-light" style="background: linear-gradient(90deg, #0f172a 0%, #0f172a 15%, rgba(255,255,255,0.1) 15%, rgba(255,255,255,0.1) 16%, #0f172a 16%, #0f172a 84%, rgba(255,255,255,0.1) 84%, rgba(255,255,255,0.1) 85%, #0f172a 85%, #0f172a 100%);">
+                                cognition
+                            </span>
+                        </span>
+                    </span>
+                </h1>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+
+    <script>
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Intro Sequence
+            const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+            tl.to("#logo-container", {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                startAt: { y: -10 }
+            })
+            .to(".split-word", {
+                y: "0%",
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "expo.out"
+            }, "-=1.2");
+        });
+
+        // Canvas Data Brain Animation (Simulating WebGL Particle Grid)
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        let width, height;
+        let particles = [];
+
+        const config = {
+            cellSize: 14,
+            gap: 2,
+            colors: ['#8B5CF6', '#A78BFA', '#C4B5FD', '#7C3AED', '#67E8F9', '#93C5FD'], // Purples & Cyans
+            brainOffsetX: 0.65, // Position center X (percentage)
+            brainOffsetY: 0.45, // Position center Y (percentage)
+            scale: 0.8
+        };
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initGrid();
+        }
+
+        // Generates a shape map conceptually resembling a brain hemisphere
+        function isInsideBrainMap(x, y, cx, cy, radiusX, radiusY) {
+            // Main hemisphere
+            const dx = (x - cx) / radiusX;
+            const dy = (y - cy) / radiusY;
+            let dist = dx*dx + dy*dy;
+
+            // Add some noise/perturbation to the edges
+            const angle = Math.atan2(dy, dx);
+            const noise = Math.sin(angle * 5) * 0.15 + Math.cos(angle * 3) * 0.1;
+
+            // Brain stem area
+            const isStem = (x > cx - radiusX*0.2 && x < cx + radiusX*0.1 && y > cy && y < cy + radiusY * 1.5);
+
+            return dist + noise < 1 || isStem;
+        }
+
+        function initGrid() {
+            particles = [];
+            const cols = Math.floor(width / (config.cellSize + config.gap));
+            const rows = Math.floor(height / (config.cellSize + config.gap));
+
+            // Calculate pixel coordinates for the brain center
+            const centerX = width * config.brainOffsetX;
+            const centerY = height * config.brainOffsetY;
+
+            // Responsive radius based on screen size
+            const baseRadiusX = Math.min(width, height) * 0.4 * config.scale;
+            const baseRadiusY = Math.min(width, height) * 0.3 * config.scale;
+
+            for (let i = 0; i < cols; i++) {
+                for (let j = 0; j < rows; j++) {
+                    const x = i * (config.cellSize + config.gap);
+                    const y = j * (config.cellSize + config.gap);
+
+                    if (isInsideBrainMap(x, y, centerX, centerY, baseRadiusX, baseRadiusY)) {
+                        // Randomly drop some blocks to create the porous grid look
+                        if (Math.random() > 0.15) {
+                            // Assign color with heavy bias towards purples, occasional cyan
+                            const isCyan = Math.random() > 0.92;
+                            const colorPool = isCyan ? ['#67E8F9', '#A5F3FC'] : ['#8B5CF6', '#A78BFA', '#7C3AED', '#5B21B6'];
+                            const color = colorPool[Math.floor(Math.random() * colorPool.length)];
+
+                            particles.push({
+                                x: x,
+                                y: y,
+                                baseColor: color,
+                                alpha: Math.random() * 0.8 + 0.2, // Initial random alpha
+                                targetAlpha: Math.random() * 0.8 + 0.2,
+                                pulseSpeed: Math.random() * 0.02 + 0.005,
+                                timeOffset: Math.random() * Math.PI * 2,
+                                rx: config.cellSize / 2 // Rounded corner radius
+                            });
+                        }
+                    } else if (Math.random() > 0.995) {
+                        // Sparse floating "data points" outside the main brain
+                        particles.push({
+                            x: x,
+                            y: y,
+                            baseColor: '#67E8F9',
+                            alpha: Math.random() * 0.5,
+                            pulseSpeed: 0.05,
+                            timeOffset: Math.random() * 10
+                        });
+                    }
+                }
+            }
+        }
+
+        // Helper to draw rounded rect on canvas
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        let time = 0;
+        function animate() {
+            // Fill background (matching new dark container)
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, width, height);
+
+            time += 1;
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+
+                // Sine wave pulsing logic for alpha to simulate activity
+                const currentAlpha = p.alpha + Math.sin(time * p.pulseSpeed + p.timeOffset) * 0.3;
+                const clampedAlpha = Math.max(0.1, Math.min(1, currentAlpha));
+
+                ctx.globalAlpha = clampedAlpha;
+                ctx.fillStyle = p.baseColor;
+
+                // Draw cells as rounded squares
+                roundRect(ctx, p.x, p.y, config.cellSize, config.cellSize, 3);
+                ctx.fill();
+            }
+
+            ctx.globalAlpha = 1; // Reset alpha
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+    </script>
+
+</body></html>

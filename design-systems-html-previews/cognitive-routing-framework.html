@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Routing Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=JetBrains+Mono:wght@100;400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #c8c4bc;
+        }
+        .font-mono-custom {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar for stealth look */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b3a2a;
+        }
+        .flicker-text {
+            animation: flicker 4s infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+            51% { opacity: 0.9; }
+            52% { opacity: 0.5; }
+            53% { opacity: 1; }
+        }
+        /* Gradient border utility for the main shell */
+        .poster-shell {
+            background: linear-gradient(135deg, rgba(200, 196, 188, 0.2) 0%, rgba(26, 26, 26, 0.8) 40%, rgba(139, 58, 42, 0.3) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#8b3a2a] selection:text-[#c8c4bc] flex items-center justify-center p-4 sm:p-8">
+
+    <!-- Global Container Lines -->
+    <div class="fixed top-0 bottom-0 left-4 sm:left-12 w-[1px] bg-[#c8c4bc]/10 z-0 pointer-events-none"></div>
+    <div class="fixed top-0 bottom-0 right-4 sm:right-12 w-[1px] bg-[#c8c4bc]/10 z-0 pointer-events-none"></div>
+
+    <!-- Mini Corner Squares -->
+    <div class="fixed top-12 left-4 sm:left-12 w-1.5 h-1.5 border border-[#8b3a2a] bg-[#1a1a1a] -translate-x-[2px] z-10"></div>
+    <div class="fixed bottom-12 left-4 sm:left-12 w-1.5 h-1.5 border border-[#8b3a2a] bg-[#1a1a1a] -translate-x-[2px] z-10"></div>
+    <div class="fixed top-12 right-4 sm:right-12 w-1.5 h-1.5 border border-[#8b3a2a] bg-[#1a1a1a] -translate-x-[2px] z-10"></div>
+    <div class="fixed bottom-12 right-4 sm:right-12 w-1.5 h-1.5 border border-[#8b3a2a] bg-[#1a1a1a] -translate-x-[2px] z-10"></div>
+
+    <main class="w-[94vw] max-w-[1200px] relative z-20 gs-reveal opacity-0">
+
+        <!-- Premium Border Shell -->
+        <div class="poster-shell p-[1px] rounded-2xl shadow-2xl shadow-black/80">
+            <!-- Inner Poster Surface -->
+            <div class="bg-[#1a1a1a]/95 backdrop-blur-sm rounded-2xl h-[85vh] min-h-[700px] max-h-[900px] flex flex-col relative overflow-hidden">
+
+                <!-- Background Faint Grid -->
+                <div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: linear-gradient(to right, #c8c4bc 1px, transparent 1px); background-size: 48px 100%;"></div>
+
+                <!-- Radial Ambient Glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#c8c4bc]/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+                <!-- 1. Header Section -->
+                <header class="flex justify-between items-center p-6 border-b border-[#c8c4bc]/10 relative z-30">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="solar:cpu-linear" class="text-xl text-[#8b3a2a]"></iconify-icon>
+                        <span class="font-mono-custom text-xs uppercase tracking-widest text-[#c8c4bc]/70">
+                            [ OP-CORE // V.4.9 ]
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 font-mono-custom text-xs uppercase tracking-widest text-[#c8c4bc]/50">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#8b3a2a] flicker-text"></span>
+                        <span id="live-time">SYS.ACTIVE</span>
+                    </div>
+                </header>
+
+                <!-- 2. Hero Viewport (Live Signal Field) -->
+                <section id="hero-viewport" class="relative flex-grow flex items-center justify-center overflow-hidden border-b border-[#c8c4bc]/10">
+
+                    <!-- WebGL Container -->
+                    <div id="webgl-container" class="absolute inset-0 z-0 mix-blend-screen opacity-60"></div>
+
+                    <!-- Targeting Marks (Corners of viewport) -->
+                    <div class="absolute top-6 left-6 w-4 h-4 border-t border-l border-[#8b3a2a] z-20 pointer-events-none"></div>
+                    <div class="absolute top-6 right-6 w-4 h-4 border-t border-r border-[#8b3a2a] z-20 pointer-events-none"></div>
+                    <div class="absolute bottom-6 left-6 w-4 h-4 border-b border-l border-[#8b3a2a] z-20 pointer-events-none"></div>
+                    <div class="absolute bottom-6 right-6 w-4 h-4 border-b border-r border-[#8b3a2a] z-20 pointer-events-none"></div>
+
+                    <!-- Hero Content -->
+                    <div class="relative z-10 text-center flex flex-col items-center max-w-3xl px-4 pointer-events-none">
+                        <div class="font-mono-custom text-xs text-[#8b3a2a] tracking-[0.3em] uppercase mb-4 gs-text-up">
+                            Primary Execution Environment
+                        </div>
+                        <h1 class="font-sans font-extralight text-4xl sm:text-5xl lg:text-7xl tracking-tighter uppercase text-[#c8c4bc] leading-[0.9] gs-text-up">
+                            Cognitive <br> Topology
+                        </h1>
+                        <p class="mt-6 font-mono-custom text-xs text-[#c8c4bc]/40 tracking-wider uppercase max-w-md mx-auto leading-relaxed gs-text-up">
+                            Continuous mesh optimization mapping global logic vectors in real-time.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 3. Data Footer Grid -->
+                <section class="grid grid-cols-1 md:grid-cols-3 h-auto md:h-56 relative z-30 bg-[#1a1a1a]">
+
+                    <!-- Panel 01 -->
+                    <div class="p-6 md:p-8 border-b md:border-b-0 md:border-r border-[#c8c4bc]/10 flex flex-col justify-between gs-card relative overflow-hidden group hover:bg-[#c8c4bc]/[0.02] transition-colors duration-500">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-[#8b3a2a] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-700 ease-out"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-sans font-light text-sm sm:text-base tracking-tight uppercase text-[#8b3a2a]">
+                                Ingestion
+                            </h3>
+                            <span class="font-mono-custom text-[0.65rem] text-[#c8c4bc]/30">01</span>
+                        </div>
+                        <p class="font-mono-custom text-xs text-[#c8c4bc]/50 uppercase leading-relaxed pr-4">
+                            Parsing continuous heuristic streams from external nodes. Filtering noise algorithms dynamically.
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-[#8b3a2a]/60">
+                            <iconify-icon icon="solar:sort-from-bottom-to-top-linear"></iconify-icon>
+                            <span class="font-mono-custom text-[0.65rem] uppercase tracking-widest">Actively Syncing</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel 02 -->
+                    <div class="p-6 md:p-8 border-b md:border-b-0 md:border-r border-[#c8c4bc]/10 flex flex-col justify-between gs-card relative overflow-hidden group hover:bg-[#c8c4bc]/[0.02] transition-colors duration-500">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-[#8b3a2a] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-700 ease-out"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-sans font-light text-sm sm:text-base tracking-tight uppercase text-[#8b3a2a]">
+                                Consensus
+                            </h3>
+                            <span class="font-mono-custom text-[0.65rem] text-[#c8c4bc]/30">02</span>
+                        </div>
+                        <p class="font-mono-custom text-xs text-[#c8c4bc]/50 uppercase leading-relaxed pr-4">
+                            Algorithmic state resolution bypassing conventional latency corridors via local validation.
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-[#8b3a2a]/60">
+                            <iconify-icon icon="solar:network-linear"></iconify-icon>
+                            <span class="font-mono-custom text-[0.65rem] uppercase tracking-widest">Mesh Established</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel 03 -->
+                    <div class="p-6 md:p-8 flex flex-col justify-between gs-card relative overflow-hidden group hover:bg-[#c8c4bc]/[0.02] transition-colors duration-500">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-[#8b3a2a] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-700 ease-out"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-sans font-light text-sm sm:text-base tracking-tight uppercase text-[#8b3a2a]">
+                                Heuristics
+                            </h3>
+                            <span class="font-mono-custom text-[0.65rem] text-[#c8c4bc]/30">03</span>
+                        </div>
+                        <p class="font-mono-custom text-xs text-[#c8c4bc]/50 uppercase leading-relaxed pr-4">
+                            Predictive mathematical shielding neutralizing structural anomalies before execution logic fires.
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-[#8b3a2a]/60">
+                            <iconify-icon icon="solar:shield-warning-linear"></iconify-icon>
+                            <span class="font-mono-custom text-[0.65rem] uppercase tracking-widest">Threat Zero</span>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Bottom Metadata Bar -->
+                <div class="w-full bg-[#1a1a1a] border-t border-[#c8c4bc]/10 p-2 px-6 flex justify-between items-center z-30">
+                    <div class="font-mono-custom text-[0.6rem] text-[#c8c4bc]/30 uppercase tracking-[0.2em] flicker-text">
+                        AWAITING INSTRUCTION...
+                    </div>
+                    <div class="font-mono-custom text-[0.6rem] text-[#8b3a2a]/70 uppercase tracking-[0.2em]">
+                        SECURE TETHER : TRUE
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- WebGL 3D Globe Implementation ---
+        const container = document.getElementById('webgl-container');
+
+        // Scene setup
+        const scene = new THREE.Scene();
+
+        // Camera setup
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.z = 8;
+
+        // Renderer setup
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Perf optimization
+        container.appendChild(renderer.domElement);
+
+        // Geometry: Faceted Icosahedron (Tech/Cyber look)
+        const geometry = new THREE.IcosahedronGeometry(3, 2);
+
+        // Material: Physically based with metalness to catch light
+        const material = new THREE.MeshPhysicalMaterial({
+            color: 0x1a1a1a,
+            emissive: 0x000000,
+            roughness: 0.3,
+            metalness: 0.7,
+            flatShading: true,
+            transparent: true,
+            opacity: 0.9
+        });
+
+        const globe = new THREE.Mesh(geometry, material);
+
+        // Add wireframe overlay for precision instrument feel
+        const wireframeMaterial = new THREE.LineBasicMaterial({
+            color: 0x8b3a2a,
+            transparent: true,
+            opacity: 0.25,
+            linewidth: 1
+        });
+        const wireframe = new THREE.LineSegments(new THREE.WireframeGeometry(geometry), wireframeMaterial);
+        globe.add(wireframe);
+
+        scene.add(globe);
+
+        // Lighting System
+        const ambientLight = new THREE.AmbientLight(0xc8c4bc, 0.4); // Base stone light
+        scene.add(ambientLight);
+
+        const dirLight1 = new THREE.DirectionalLight(0x8b3a2a, 3); // Rust highlight
+        dirLight1.position.set(5, 3, 4);
+        scene.add(dirLight1);
+
+        const dirLight2 = new THREE.DirectionalLight(0xc8c4bc, 1); // Subtle rim light
+        dirLight2.position.set(-5, -4, -2);
+        scene.add(dirLight2);
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            // Slow, procedural drifting rotation
+            globe.rotation.y = elapsedTime * 0.1;
+            globe.rotation.x = Math.sin(elapsedTime * 0.05) * 0.2;
+
+            // Subtle floating effect
+            globe.position.y = Math.sin(elapsedTime * 0.5) * 0.1;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            if(container) {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+        });
+
+        // --- GSAP Animations ---
+        // Main structural reveal
+        gsap.to(".gs-reveal", {
+            opacity: 1,
+            duration: 1.5,
+            ease: "power2.inOut",
+            delay: 0.2
+        });
+
+        // Staggered text upward reveal
+        gsap.from(".gs-text-up", {
+            y: 30,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "expo.out",
+            delay: 0.6
+        });
+
+        // Data cards staggered reveal
+        gsap.from(".gs-card", {
+            y: 20,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out",
+            delay: 1.2
+        });
+
+        // Live timer update
+        setInterval(() => {
+            const now = new Date();
+            const timeStr = now.toISOString().split('T')[1].split('.')[0] + 'Z';
+            const el = document.getElementById('live-time');
+            if(el) el.innerText = `SYS.SYNC // ${timeStr}`;
+        }, 1000);
+    </script>
+</body>
+</html>

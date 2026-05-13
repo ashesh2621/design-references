@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Data Extraction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="bg-[#0f0f0f] text-white min-h-screen flex flex-col font-sans overflow-hidden selection:bg-white/20">
+
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between px-8 py-6 z-20 relative">
+        <div class="flex items-center gap-2">
+            <iconify-icon icon="solar:programming-linear" width="24" height="24" class="text-white"></iconify-icon>
+            <span class="text-sm font-medium tracking-wide uppercase">Nexus</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-10 text-xs font-medium text-neutral-400 tracking-wide uppercase">
+            <a href="#" class="hover:text-white transition-colors">Sandbox</a>
+            <a href="#" class="hover:text-white transition-colors">Rates</a>
+            <a href="#" class="hover:text-white transition-colors">About</a>
+            <a href="#" class="hover:text-white transition-colors">API</a>
+            <a href="#" class="hover:text-white transition-colors">Support</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <!-- Skill: Border Gradient -->
+            <div class="relative p-[1px] rounded-sm bg-gradient-to-r from-neutral-700 via-neutral-400 to-neutral-700 hidden sm:block">
+                <a href="#" class="block px-5 py-2.5 bg-[#0f0f0f] text-xs font-medium uppercase tracking-wide hover:bg-neutral-900 transition-colors rounded-[1px]">
+                    Start Free Trial
+                </a>
+            </div>
+            <a href="#" class="px-5 py-2.5 bg-white text-black text-xs font-medium uppercase tracking-wide rounded-sm hover:bg-neutral-200 transition-colors">
+                Login
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow relative flex flex-col justify-end pb-24 z-10">
+
+        <!-- Animation Canvas Container -->
+        <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+            <canvas id="data-canvas" class="w-full h-full"></canvas>
+
+            <!-- Central Document Graphic -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-80 bg-[#1a1a1a] rounded-xl shadow-2xl z-10 border border-white/5 flex flex-col p-8">
+                <div class="w-16 h-3 bg-neutral-600/50 rounded-sm mb-3"></div>
+                <div class="w-24 h-3 bg-neutral-600/50 rounded-sm"></div>
+                <div class="absolute top-5 right-5 w-5 h-5 bg-neutral-600/30 rounded-sm"></div>
+                <div class="mt-auto w-1 h-20 bg-neutral-700/50 rounded-full"></div>
+            </div>
+
+            <!-- Floating Data Blocks (Positioned via inline styles to sync with canvas lines) -->
+            <div class="absolute z-20 w-16 h-16 bg-yellow-400 rounded-sm shadow-lg flex items-end p-1 transform -translate-y-1/2" style="left: calc(50% + 180px); top: calc(50% - 60px);">
+                <span class="bg-white text-black text-xs font-mono px-1 leading-none uppercase">pdf</span>
+            </div>
+
+            <div class="absolute z-20 w-12 h-12 bg-green-400 rounded-sm shadow-lg flex items-end p-1 transform -translate-y-1/2" style="left: calc(50% + 240px); top: calc(50% + 15px);">
+                <span class="bg-white text-black text-xs font-mono px-1 leading-none uppercase">csv</span>
+            </div>
+
+            <div class="absolute z-20 w-14 h-14 bg-purple-400 rounded-sm shadow-lg flex items-end p-1 transform -translate-y-1/2" style="left: calc(50% + 160px); top: calc(50% + 80px);">
+                <span class="bg-white text-black text-xs font-mono px-1 leading-none uppercase">json</span>
+            </div>
+        </div>
+
+        <!-- Headline -->
+        <div class="px-8 md:px-16 z-20 relative max-w-4xl">
+            <h1 class="text-5xl md:text-6xl font-medium tracking-tight leading-[1.1] text-white">
+                Unlock structured data<br />from any source
+            </h1>
+        </div>
+    </main>
+
+    <!-- Canvas Animation Script -->
+    <script>
+        const canvas = document.getElementById('data-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Data stream configuration
+        const colors = ['#fde047', '#3b82f6', '#10b981', '#a855f7', '#ef4444', '#f97316', '#06b6d4'];
+        const numLines = 45;
+        const lines = Array.from({ length: numLines }, () => createLine(true));
+
+        function createLine(randomX = false) {
+            return {
+                x: randomX ? Math.random() * -width : -200,
+                length: Math.random() * 120 + 40,
+                speed: Math.random() * 4 + 2,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                thickness: Math.random() > 0.7 ? 6 : 3,
+                offsetY: (Math.random() - 0.5) * 140 // Spread vertically relative to center
+            };
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            const centerY = height / 2;
+            const centerX = width / 2;
+            const docLeft = centerX - 128; // Half of w-64 (256px)
+            const docRight = centerX + 128;
+
+            // 1. Draw Output Grid (Right Side)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+            const gridSpacing = 14;
+            const gridStartX = docRight + 40;
+
+            for (let x = gridStartX; x < width; x += gridSpacing) {
+                for (let y = centerY - 100; y < centerY + 100; y += gridSpacing) {
+                    // Fade out grid towards the right edge
+                    const opacity = Math.max(0, 1 - ((x - gridStartX) / (width - gridStartX)));
+                    if (opacity > 0) {
+                        ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.06})`;
+                        ctx.fillRect(x, y, 6, 6);
+                    }
+                }
+            }
+
+            // 2. Draw Connecting Lines (Document to Blocks)
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+
+            // Line to Yellow Block
+            ctx.moveTo(docRight, centerY - 60);
+            ctx.lineTo(centerX + 180, centerY - 60);
+
+            // Line to Green Block
+            ctx.moveTo(docRight, centerY + 15);
+            ctx.lineTo(centerX + 240, centerY + 15);
+
+            // Line to Purple Block
+            ctx.moveTo(docRight, centerY + 80);
+            ctx.lineTo(centerX + 160, centerY + 80);
+
+            ctx.stroke();
+
+            // 3. Draw Incoming Data Streams (Left Side)
+            ctx.lineCap = 'butt';
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const yPos = centerY + line.offsetY;
+
+                ctx.beginPath();
+                ctx.moveTo(line.x, yPos);
+
+                // Calculate end point, ensuring it doesn't cross into the document
+                const endX = Math.min(line.x + line.length, docLeft);
+
+                if (line.x < docLeft) {
+                    ctx.lineTo(endX, yPos);
+                    ctx.strokeStyle = line.color;
+                    ctx.lineWidth = line.thickness;
+                    ctx.stroke();
+                }
+
+                // Move line
+                line.x += line.speed;
+
+                // Reset line when it hits the document
+                if (line.x > docLeft) {
+                    lines[i] = createLine();
+                }
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        // Start animation loop
+        draw();
+    </script>
+</body>
+</html>

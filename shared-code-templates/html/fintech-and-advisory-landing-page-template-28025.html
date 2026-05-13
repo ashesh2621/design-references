@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E2747">
+<meta name="description"
+content="Finovatech delivers fintech infrastructure, market entry advisory, and cross-border partnerships across Laos, Vietnam, Thailand, and the wider ASEAN region.">
+<meta property="og:title" content="Finovatech — Fintech & Advisory for Southeast Asia">
+<meta property="og:description"
+content="Headquartered in Vientiane. Bridging financial infrastructure, technology, and cross-border expertise across ASEAN.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="icon"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E2747'/%3E%3Crect x='6' y='4' width='10' height='24' fill='%23FFFFFF'/%3E%3Crect x='18' y='4' width='9' height='10' fill='%23FFFFFF'/%3E%3Crect x='18' y='16' width='6' height='6' fill='%239BC9A5'/%3E%3C/svg%3E">
+<title>Finovatech — Fintech &amp; Advisory for Southeast Asia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['"Open Sans"', 'system-ui', 'sans-serif'],
+},
+colors: {
+navy: '#0E2747',
+'navy-2': '#142F55',
+'navy-3': '#1A3A65',
+mute: '#A8B6CC',
+'mute-2': '#7A8CA8',
+accent: '#9BC9A5',
+},
+},
+},
+};
+</script>
+<style>
+body {
+font-family: 'Open Sans', system-ui, sans-serif;
+background: #0E2747;
+color: #FFFFFF;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+.reveal {
+opacity: 0;
+transform: translateY(10px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+.field {
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 6px;
+padding: 11px 14px;
+width: 100%;
+color: #FFFFFF;
+font-size: 0.9rem;
+font-family: inherit;
+transition: border-color 0.2s ease, background 0.2s ease;
+}
+.field:focus {
+outline: none;
+border-color: #9BC9A5;
+background: rgba(255, 255, 255, 0.06);
+}
+.field::placeholder {
+color: #6F8AAB;
+}
+.mm-overlay {
+transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.mm-overlay[aria-hidden="true"] {
+opacity: 0;
+visibility: hidden;
+}
+.mm-overlay[aria-hidden="false"] {
+opacity: 1;
+visibility: visible;
+}
+::selection {
+background: #9BC9A5;
+color: #0E2747;
+}
+a:focus-visible,
+button:focus-visible {
+outline: 2px solid #9BC9A5;
+outline-offset: 3px;
+border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+.reveal {
+opacity: 1;
+transform: none;
+transition: none;
+}
+* {
+transition-duration: 0.01ms !important;
+animation-duration: 0.01ms !important;
+}
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+
+<body class="min-h-screen">
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-navy/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2.5" aria-label="Finovatech home">
+          <svg width="22" height="26" viewBox="0 0 28 32" aria-hidden="true">
+            <rect x="0" y="0" width="12" height="32" fill="#FFFFFF" />
+            <rect x="14" y="0" width="10" height="11" fill="#FFFFFF" />
+            <rect x="14" y="13" width="7" height="7" fill="#9BC9A5" />
+          </svg>
+          <span class="font-bold text-[15px] tracking-[0.12em]">FINOVA<span class="text-accent">TECH</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+          <a href="#services" class="text-sm text-mute hover:text-white transition-colors">Services</a>
+          <a href="#sectors" class="text-sm text-mute hover:text-white transition-colors">Sectors</a>
+          <a href="#about" class="text-sm text-mute hover:text-white transition-colors">About</a>
+          <a href="#contact" class="text-sm text-mute hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="#contact"
+            class="hidden md:inline-flex items-center px-4 py-2 rounded-md bg-white text-navy text-sm font-semibold hover:bg-mute transition-colors">
+            Get in touch
+          </a>
+          <button id="mm-toggle" class="md:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mm-overlay">
+            <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mm-overlay" class="mm-overlay fixed inset-0 z-50 bg-navy md:hidden" aria-hidden="true" role="dialog"
+    aria-label="Mobile menu">
+    <div class="flex items-center justify-between h-16 px-5 border-b border-white/10">
+      <span class="font-bold text-[15px] tracking-[0.12em]">FINOVA<span class="text-accent">TECH</span></span>
+      <button id="mm-close" class="p-2 -mr-2" aria-label="Close menu">
+        <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
+      </button>
+    </div>
+    <nav class="px-5 py-10 flex flex-col gap-5" aria-label="Mobile">
+      <a href="#services" class="text-2xl font-medium" data-mm-link>Services</a>
+      <a href="#sectors" class="text-2xl font-medium" data-mm-link>Sectors</a>
+      <a href="#about" class="text-2xl font-medium" data-mm-link>About</a>
+      <a href="#contact" class="text-2xl font-medium" data-mm-link>Contact</a>
+      <a href="#contact" data-mm-link
+        class="mt-6 inline-flex items-center justify-center px-5 py-3 rounded-md bg-white text-navy text-sm font-semibold">
+        Get in touch
+      </a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="pt-32 sm:pt-40 pb-20 sm:pb-24">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+
+        <div
+          class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/5 mb-8">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          <span class="text-xs text-mute">Headquartered in Vientiane, Lao PDR</span>
+        </div>
+
+        <h1
+          class="reveal text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.15] mb-6 max-w-3xl tracking-tight">
+          Fintech and advisory solutions for Southeast Asian markets
+        </h1>
+
+        <p class="reveal text-base sm:text-lg text-mute leading-relaxed max-w-2xl mb-10">
+          Bridging financial infrastructure, technology, and cross-border expertise across Laos, Vietnam, Thailand, and
+          the wider region.
+        </p>
+
+        <div class="reveal flex flex-col sm:flex-row gap-3">
+          <a href="#contact"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white text-navy text-sm font-semibold hover:bg-mute transition-colors">
+            Get in touch
+          </a>
+          <a href="#services"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-md border border-white/20 text-sm font-semibold hover:bg-white/5 transition-colors">
+            Our services
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="py-20 lg:py-24 border-t border-white/10">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+
+        <div class="reveal max-w-2xl mb-12 lg:mb-16">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-3">Expertise</p>
+          <h2 class="text-2xl lg:text-3xl font-semibold mb-4 tracking-tight">Comprehensive advisory &amp; execution</h2>
+          <p class="text-mute leading-relaxed">Five tightly integrated practices, built for the realities of Southeast
+            Asian finance.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <div
+            class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 transition-colors">
+            <div class="w-10 h-10 rounded-md bg-accent/15 flex items-center justify-center mb-5">
+              <iconify-icon icon="solar:card-transfer-linear" class="text-xl text-accent"></iconify-icon>
+            </div>
+            <h3 class="text-base font-semibold mb-2">Payment Infrastructure</h3>
+            <p class="text-sm text-mute leading-relaxed">Integration of advanced payment systems and digital banking
+              solutions tailored for regional compliance and scale.</p>
+          </div>
+
+          <div
+            class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 transition-colors">
+            <div class="w-10 h-10 rounded-md bg-accent/15 flex items-center justify-center mb-5">
+              <iconify-icon icon="solar:global-linear" class="text-xl text-accent"></iconify-icon>
+            </div>
+            <h3 class="text-base font-semibold mb-2">Market Entry Advisory</h3>
+            <p class="text-sm text-mute leading-relaxed">Strategic guidance on regulatory landscapes, licensing
+              requirements, and operational setup in emerging ASEAN markets.</p>
+          </div>
+
+          <div
+            class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 transition-colors">
+            <div class="w-10 h-10 rounded-md bg-accent/15 flex items-center justify-center mb-5">
+              <iconify-icon icon="lucide:handshake" class="text-xl text-accent"></iconify-icon>
+            </div>
+            <h3 class="text-base font-semibold mb-2">Cross-border Partnerships</h3>
+            <p class="text-sm text-mute leading-relaxed">Facilitating strategic alliances and managing complex licensing
+              processes across multiple jurisdictions.</p>
+          </div>
+
+          <div
+            class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 transition-colors">
+            <div class="w-10 h-10 rounded-md bg-accent/15 flex items-center justify-center mb-5">
+              <iconify-icon icon="solar:code-square-linear" class="text-xl text-accent"></iconify-icon>
+            </div>
+            <h3 class="text-base font-semibold mb-2">Technology Consulting</h3>
+            <p class="text-sm text-mute leading-relaxed">End-to-end system implementation, from architecture design to
+              deployment of secure financial technologies.</p>
+          </div>
+
+          <div
+            class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 transition-colors sm:col-span-2 lg:col-span-1">
+            <div class="w-10 h-10 rounded-md bg-accent/15 flex items-center justify-center mb-5">
+              <iconify-icon icon="solar:city-linear" class="text-xl text-accent"></iconify-icon>
+            </div>
+            <h3 class="text-base font-semibold mb-2">Public Sector Advisory</h3>
+            <p class="text-sm text-mute leading-relaxed">Supporting government digital transformation, financial
+              infrastructure modernization, and policy implementation.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTORS ============ -->
+    <section id="sectors" class="py-20 lg:py-24 border-t border-white/10">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+
+        <div class="reveal max-w-2xl mb-12 lg:mb-16">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-3">Coverage</p>
+          <h2 class="text-2xl lg:text-3xl font-semibold mb-4 tracking-tight">Sectors we serve</h2>
+          <p class="text-mute leading-relaxed">Specialized expertise across the financial and public spectrum.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+          <div class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10">
+            <iconify-icon icon="solar:banknote-linear" class="text-2xl text-accent mb-4"></iconify-icon>
+            <h3 class="text-sm font-semibold mb-2">Banks &amp; Financial Institutions</h3>
+            <p class="text-xs text-mute leading-relaxed">Modernization, compliance, and core platform partnerships.</p>
+          </div>
+
+          <div class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10">
+            <iconify-icon icon="solar:cpu-linear" class="text-2xl text-accent mb-4"></iconify-icon>
+            <h3 class="text-sm font-semibold mb-2">Fintech &amp; Tech Companies</h3>
+            <p class="text-xs text-mute leading-relaxed">Licensing, infrastructure, and regional go-to-market.</p>
+          </div>
+
+          <div class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10">
+            <iconify-icon icon="solar:buildings-linear" class="text-2xl text-accent mb-4"></iconify-icon>
+            <h3 class="text-sm font-semibold mb-2">Government &amp; Public Sector</h3>
+            <p class="text-xs text-mute leading-relaxed">Digital infrastructure and policy implementation support.</p>
+          </div>
+
+          <div class="reveal p-6 rounded-lg bg-white/[0.04] border border-white/10">
+            <iconify-icon icon="solar:case-linear" class="text-2xl text-accent mb-4"></iconify-icon>
+            <h3 class="text-sm font-semibold mb-2">Enterprises Expanding in ASEAN</h3>
+            <p class="text-xs text-mute leading-relaxed">Entry strategy, partnerships, and operational setup.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT + WHY US ============ -->
+    <section id="about" class="py-20 lg:py-24 border-t border-white/10">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+
+          <div class="reveal">
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-3">About Finovatech</p>
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6 tracking-tight">Regional reach, local execution</h2>
+            <p class="text-mute leading-relaxed mb-4">
+              Finovatech is the coordinating entity for select international fintech platforms in Lao PDR, with a strong
+              regional reach across Southeast Asia.
+            </p>
+            <p class="text-mute leading-relaxed">
+              We work closely with banks, regulators, government agencies, and expanding enterprises — delivering robust
+              financial infrastructure, strategic advisory, and flawless execution in complex regulatory environments.
+            </p>
+          </div>
+
+          <div class="reveal p-6 lg:p-8 rounded-lg bg-white/[0.04] border border-white/10">
+            <h3 class="text-lg font-semibold mb-6">Why partner with us</h3>
+            <ul class="space-y-5">
+              <li class="flex items-start gap-3">
+                <iconify-icon icon="solar:check-circle-linear"
+                  class="text-xl text-accent shrink-0 mt-0.5"></iconify-icon>
+                <div>
+                  <h4 class="text-sm font-semibold mb-1">On-the-ground presence</h4>
+                  <p class="text-sm text-mute leading-relaxed">Headquartered in Vientiane with extensive regional
+                    networks across ASEAN.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <iconify-icon icon="solar:check-circle-linear"
+                  class="text-xl text-accent shrink-0 mt-0.5"></iconify-icon>
+                <div>
+                  <h4 class="text-sm font-semibold mb-1">Deep regulatory expertise</h4>
+                  <p class="text-sm text-mute leading-relaxed">Specialized knowledge in ASEAN payment systems and
+                    evolving financial compliance.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <iconify-icon icon="solar:check-circle-linear"
+                  class="text-xl text-accent shrink-0 mt-0.5"></iconify-icon>
+                <div>
+                  <h4 class="text-sm font-semibold mb-1">Established relationships</h4>
+                  <p class="text-sm text-mute leading-relaxed">Strong ties bridging public authorities and private
+                    sector innovators.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <iconify-icon icon="solar:check-circle-linear"
+                  class="text-xl text-accent shrink-0 mt-0.5"></iconify-icon>
+                <div>
+                  <h4 class="text-sm font-semibold mb-1">Proven track record</h4>
+                  <p class="text-sm text-mute leading-relaxed">Successful implementations with top-tier banking,
+                    fintech, and government partners.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-20 lg:py-24 border-t border-white/10">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+
+          <div class="reveal">
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-3">Contact</p>
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6 tracking-tight">Let's discuss your regional strategy</h2>
+            <p class="text-mute leading-relaxed mb-10 max-w-md">
+              Whether you're entering new markets, modernizing infrastructure, or navigating regulatory landscapes — our
+              team is ready to assist.
+            </p>
+
+            <div class="space-y-6">
+              <div class="flex items-start gap-3">
+                <iconify-icon icon="solar:map-point-linear" class="text-xl text-accent shrink-0 mt-0.5"></iconify-icon>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-mute mb-1">Headquarters</p>
+                  <p class="text-sm">Vientiane, Lao PDR</p>
+                  <p class="text-sm text-mute">Serving Southeast Asia</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <iconify-icon icon="solar:letter-linear" class="text-xl text-accent shrink-0 mt-0.5"></iconify-icon>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-mute mb-1">Email</p>
+                  <a href="mailto:connect@finovatech.info"
+                    class="text-sm hover:text-accent transition-colors">connect@finovatech.info</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <form id="contact-form" novalidate class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="first-name" class="block text-xs font-semibold mb-2">First name</label>
+                  <input class="field" type="text" id="first-name" name="first-name" required placeholder="Jane">
+                  <p class="text-xs text-accent mt-1.5 hidden" data-error="first-name">Please enter your first name.</p>
+                </div>
+                <div>
+                  <label for="last-name" class="block text-xs font-semibold mb-2">Last name</label>
+                  <input class="field" type="text" id="last-name" name="last-name" required placeholder="Smith">
+                  <p class="text-xs text-accent mt-1.5 hidden" data-error="last-name">Please enter your last name.</p>
+                </div>
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold mb-2">Work email</label>
+                <input class="field" type="email" id="email" name="email" required placeholder="jane@company.com">
+                <p class="text-xs text-accent mt-1.5 hidden" data-error="email">Please enter a valid email.</p>
+              </div>
+              <div>
+                <label for="company" class="block text-xs font-semibold mb-2">Company</label>
+                <input class="field" type="text" id="company" name="company" placeholder="Company Inc.">
+              </div>
+              <div>
+                <label for="message" class="block text-xs font-semibold mb-2">Message</label>
+                <textarea class="field resize-none" id="message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
+                <p class="text-xs text-accent mt-1.5 hidden" data-error="message">A short message helps us route your
+                  request.</p>
+              </div>
+              <div class="pt-2">
+                <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-white text-navy text-sm font-semibold hover:bg-mute transition-colors">
+                  Send message
+                </button>
+              </div>
+
+              <div id="form-success" class="hidden p-4 rounded-md border border-accent/40 bg-accent/10">
+                <p class="text-sm font-semibold mb-1">Thank you — message received.</p>
+                <p class="text-xs text-mute">We'll be in touch shortly from connect@finovatech.info.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <svg width="22" height="26" viewBox="0 0 28 32" aria-hidden="true">
+            <rect x="0" y="0" width="12" height="32" fill="#FFFFFF" />
+            <rect x="14" y="0" width="10" height="11" fill="#FFFFFF" />
+            <rect x="14" y="13" width="7" height="7" fill="#9BC9A5" />
+          </svg>
+          <span class="font-bold text-[13px] tracking-[0.12em]">FINOVA<span class="text-accent">TECH</span></span>
+        </div>
+        <p class="text-xs text-mute text-center md:text-right">
+          © 2026 Finovatech. All rights reserved. Vientiane, Lao PDR.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    (function () {
+      const toggle  = document.getElementById('mm-toggle');
+      const close   = document.getElementById('mm-close');
+      const overlay = document.getElementById('mm-overlay');
+      const links   = document.querySelectorAll('[data-mm-link]');
+      if (!toggle || !overlay) return;
+
+      function open() {
+        overlay.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function shut() {
+        overlay.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+      toggle.addEventListener('click', open);
+      close.addEventListener('click', shut);
+      links.forEach(l => l.addEventListener('click', shut));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && overlay.getAttribute('aria-hidden') === 'false') shut();
+      });
+    })();
+
+    // Scroll-reveal
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => io.observe(el));
+    })();
+
+    // Form validation
+    (function () {
+      const form = document.getElementById('contact-form');
+      if (!form) return;
+      const success = document.getElementById('form-success');
+
+      function setError(name, show) {
+        const err = form.querySelector(`[data-error="${name}"]`);
+        const fld = form.querySelector(`#${name}`);
+        if (!err || !fld) return;
+        err.classList.toggle('hidden', !show);
+        fld.style.borderColor = show ? '#9BC9A5' : '';
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let ok = true;
+
+        const required = ['first-name', 'last-name', 'email', 'message'];
+        required.forEach(n => {
+          const v = (form.elements[n].value || '').trim();
+          if (!v) { setError(n, true); ok = false; } else { setError(n, false); }
+        });
+        const email = form.elements['email'].value.trim();
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          setError('email', true); ok = false;
+        }
+
+        if (!ok) return;
+
+        form.querySelectorAll('.field').forEach(f => f.value = '');
+        success.classList.remove('hidden');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      form.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t && t.id) setError(t.id, false);
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Pricing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#030308] text-white antialiased selection:bg-indigo-500/30 font-sans overflow-x-hidden">
+
+    <!-- WebGL Background Container (Laser Beam) -->
+    <canvas id="canvas-bg" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <!-- Instrument Panel Grid -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+
+    <!-- Global Glow Element -->
+    <div class="fixed top-[40%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none z-0 mix-blend-screen"></div>
+
+    <!-- Main Container with Lines & Corner Squares -->
+    <div class="relative z-10 max-w-6xl mx-auto min-h-screen border-x border-white/5 flex flex-col">
+        <!-- Corner Squares -->
+        <div class="absolute top-0 -left-1.5 w-3 h-3 border border-white/20 bg-[#030308]"></div>
+        <div class="absolute top-0 -right-1.5 w-3 h-3 border border-white/20 bg-[#030308]"></div>
+        <div class="absolute bottom-0 -left-1.5 w-3 h-3 border border-white/20 bg-[#030308]"></div>
+        <div class="absolute bottom-0 -right-1.5 w-3 h-3 border border-white/20 bg-[#030308]"></div>
+
+        <!-- Navbar -->
+        <nav class="flex items-center justify-between py-6 px-6 md:px-12 border-b border-white/5 relative bg-[#030308]/50 backdrop-blur-md">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <iconify-icon icon="solar:programming-linear" class="text-xl text-indigo-400"></iconify-icon>
+                <span class="font-normal tracking-tight text-base">Nexus</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-normal text-gray-400">
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-1">Platform <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs"></iconify-icon></a>
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-1">Use Cases <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs"></iconify-icon></a>
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-1">Developers <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs"></iconify-icon></a>
+                <a href="#" class="text-white relative">
+                    Plans
+                    <div class="absolute -bottom-7 left-0 right-0 h-[2px] bg-indigo-400"></div>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-6 text-sm">
+                <a href="#" class="font-normal text-gray-400 hover:text-white transition-colors hidden md:block">Sign in</a>
+                <a href="#" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-normal backdrop-blur-sm">Talk to sales</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex flex-col items-center pt-24 pb-12 px-6 relative">
+
+            <h1 class="text-4xl md:text-6xl font-normal tracking-tight text-center max-w-3xl mb-6 leading-[1.1]" id="hero-title">
+                <span style="display: inline-block; overflow: hidden; vertical-align: bottom;">
+                    <span class="reveal-word inline-block" style="transform: translateY(100%);">Scale</span>
+                </span>
+                <span style="display: inline-block; overflow: hidden; vertical-align: bottom;">
+                    <span class="reveal-word inline-block" style="transform: translateY(100%);">your</span>
+                </span>
+                <span style="display: inline-block; overflow: hidden; vertical-align: bottom;">
+                    <span class="reveal-word inline-block" style="transform: translateY(100%);">infrastructure</span>
+                </span>
+                <span style="display: inline-block; overflow: hidden; vertical-align: bottom;">
+                    <span class="reveal-word inline-block" style="transform: translateY(100%);">smarter</span>
+                </span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-gray-400 text-center mb-10 max-w-xl font-light">
+                Predictable billing designed to adapt dynamically alongside your growing organization.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="flex flex-wrap justify-center gap-3 mb-16 relative z-20">
+                <!-- Decorative lines connecting pills to center node -->
+                <div class="hidden md:block absolute top-full left-1/2 -translate-x-1/2 w-[1px] h-12 bg-gradient-to-b from-white/10 to-transparent"></div>
+
+                <div class="px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs text-gray-300 backdrop-blur-md relative shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                    Zero setup cost
+                </div>
+                <div class="px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs text-gray-300 backdrop-blur-md relative shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                    Pay as you go
+                </div>
+                <div class="px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs text-gray-300 backdrop-blur-md relative shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                    SLA guaranteed
+                </div>
+            </div>
+
+            <!-- Pricing Grid Container -->
+            <div class="w-full max-w-5xl relative z-10 pb-20">
+                <!-- Localized glow for pricing -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[120%] bg-indigo-700/5 blur-[100px] rounded-[100%] pointer-events-none -z-10"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- Basic Tier -->
+                    <div class="relative rounded-[20px] p-[1px] h-full" style="background: linear-gradient(135deg, rgba(99,102,241,0.4) 0%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0) 100%);">
+                        <div class="h-full rounded-[19px] bg-[#05040a]/90 backdrop-blur-xl p-8 flex flex-col relative overflow-hidden">
+                            <!-- Inner subtle glow -->
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 blur-3xl rounded-full"></div>
+
+                            <h3 class="text-indigo-300 text-lg font-normal tracking-tight mb-2">Basic</h3>
+                            <p class="text-sm text-gray-400 font-light mb-8 h-10">Essential tools to kickstart your automated pipelines.</p>
+
+                            <button class="w-fit px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-normal transition-colors mb-8 backdrop-blur-sm">Start for free</button>
+
+                            <ul class="space-y-5 flex-grow">
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-300">1 workspace included</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">Upgrade for multiple environments</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-300">First 10,000 requests free</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">Standard compute tiers</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-300">Community support</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">Access to discord and forums</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Standard API access</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Email authentication</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Pro Tier -->
+                    <div class="relative rounded-[20px] p-[1px] h-full" style="background: linear-gradient(135deg, rgba(99,102,241,0.7) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.02) 100%);">
+                        <div class="h-full rounded-[19px] bg-[#080712]/90 backdrop-blur-xl p-8 flex flex-col relative overflow-hidden" style="box-shadow: inset 0 0 60px rgba(99,102,241,0.05);">
+                            <!-- Inner subtle glow -->
+                            <div class="absolute top-0 left-0 w-48 h-48 bg-indigo-500/10 blur-[50px] rounded-full pointer-events-none"></div>
+
+                            <h3 class="text-indigo-300 text-lg font-normal tracking-tight mb-2 relative z-10">Pro</h3>
+                            <p class="text-sm text-gray-400 font-light mb-8 h-10 relative z-10">Advanced compute capabilities for scaling teams.</p>
+
+                            <button class="w-fit px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-normal transition-colors mb-8 relative z-10 backdrop-blur-sm shadow-[0_0_15px_rgba(99,102,241,0.1)]">Start free trial</button>
+
+                            <ul class="space-y-5 flex-grow relative z-10">
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-indigo-400 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-200">5 workspaces included</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">Volume discounts available</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-indigo-400 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-200">First 100,000 requests free</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">High-performance compute</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-indigo-400 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-200">Priority email support</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">24 hour response time</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-indigo-400 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-200">Advanced rate limits</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-indigo-400 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-200">Social login integrations</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Custom Tier -->
+                    <div class="relative rounded-[20px] p-[1px] h-full" style="background: linear-gradient(135deg, rgba(99,102,241,0.4) 0%, rgba(255,255,255,0.05) 60%, rgba(255,255,255,0) 100%);">
+                        <div class="h-full rounded-[19px] bg-[#05040a]/90 backdrop-blur-xl p-8 flex flex-col relative overflow-hidden">
+                             <!-- Inner subtle glow -->
+                             <div class="absolute bottom-0 right-0 w-32 h-32 bg-indigo-500/5 blur-3xl rounded-full"></div>
+
+                            <h3 class="text-indigo-300 text-lg font-normal tracking-tight mb-2">Custom</h3>
+                            <p class="text-sm text-gray-400 font-light mb-8 h-10">Tailored deployments with dedicated engineering support.</p>
+
+                            <button class="w-fit px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-normal transition-colors mb-8 backdrop-blur-sm">Contact sales</button>
+
+                            <ul class="space-y-5 flex-grow">
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Unlimited workspaces</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Custom usage contracts</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Dedicated account manager</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Custom webhooks & endpoints</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <div>
+                                        <p class="text-sm text-gray-300">White-glove migration</p>
+                                        <p class="text-xs text-gray-500 mt-0.5">End-to-end setup assistance</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="solar:check-circle-linear" class="text-base text-gray-500 mt-0.5 shrink-0"></iconify-icon>
+                                    <p class="text-sm text-gray-300">Enterprise SSO (SAML, OIDC)</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Logo Strip Footer -->
+            <div class="w-full border-t border-white/5 py-8 mt-auto flex flex-col lg:flex-row items-center justify-between gap-6 px-4">
+                <span class="text-xs tracking-wider text-gray-500 uppercase font-normal">Trusted by leading technical teams globally</span>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 md:gap-10 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex items-center gap-1.5 font-normal text-sm tracking-tight"><iconify-icon icon="solar:box-linear"></iconify-icon> BasePlate</div>
+                    <div class="flex items-center gap-1.5 font-normal text-sm tracking-tight"><iconify-icon icon="solar:layers-linear"></iconify-icon> StackSync</div>
+                    <div class="flex items-center gap-1.5 font-normal text-sm tracking-tight"><iconify-icon icon="solar:cloud-check-linear"></iconify-icon> CloudMesh</div>
+                    <div class="flex items-center gap-1.5 font-normal text-sm tracking-tight italic"><iconify-icon icon="solar:code-scan-linear"></iconify-icon> /DataFlow</div>
+                    <div class="flex items-center gap-1.5 font-normal text-sm tracking-tight"><iconify-icon icon="solar:database-linear"></iconify-icon> CoreDB</div>
+                    <div class="flex items-center gap-1.5 font-normal text-sm tracking-tight"><iconify-icon icon="solar:shield-check-linear"></iconify-icon> SafeGuard</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // GSAP Masked Reveal for Title
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(".reveal-word", {
+            y: "0%",
+            ease: "power4.out",
+            duration: 1.2,
+            stagger: 0.1,
+            delay: 0.2
+        });
+
+        // Three.js Abstract Background (Vertical Laser & Smoke)
+        const initWebGL = () => {
+            const canvas = document.getElementById('canvas-bg');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            const uniforms = {
+                u_time: { value: 0.0 },
+                u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            };
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: uniforms,
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float u_time;
+                    uniform vec2 u_resolution;
+                    varying vec2 vUv;
+
+                    float random(vec2 st) {
+                        return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                    }
+
+                    float noise(vec2 st) {
+                        vec2 i = floor(st);
+                        vec2 f = fract(st);
+                        float a = random(i);
+                        float b = random(i + vec2(1.0, 0.0));
+                        float c = random(i + vec2(0.0, 1.0));
+                        float d = random(i + vec2(1.0, 1.0));
+                        vec2 u = f*f*(3.0-2.0*f);
+                        return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                    }
+
+                    float fbm(vec2 st) {
+                        float value = 0.0;
+                        float amplitude = 0.5;
+                        vec2 shift = vec2(100.0);
+                        mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.50));
+                        for (int i = 0; i < 4; i++) {
+                            value += amplitude * noise(st);
+                            st = rot * st * 2.0 + shift;
+                            amplitude *= 0.5;
+                        }
+                        return value;
+                    }
+
+                    void main() {
+                        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                        float aspect = u_resolution.x / u_resolution.y;
+
+                        // Center laser line precisely at the horizontal midpoint
+                        float dist = abs(uv.x - 0.5) * aspect;
+
+                        // Crisp white-hot core
+                        float core = exp(-dist * 1000.0);
+
+                        // Hairline beams flanking the core
+                        float hairlines = exp(-abs(dist - 0.02) * 4000.0) * 0.5 +
+                                          exp(-abs(dist - 0.05) * 2500.0) * 0.3 +
+                                          exp(-abs(dist - 0.12) * 1500.0) * 0.15;
+                        core += hairlines;
+
+                        // Soft pulsing halo around the beam
+                        float pulse = 1.0 + 0.1 * sin(u_time * 2.0);
+                        float glow = exp(-dist * 25.0) * 0.9 * pulse;
+
+                        // Atmospheric volumetric smoke
+                        vec2 smokeUv = uv * vec2(3.0, 2.0) - vec2(0.0, u_time * 0.15);
+                        float n = fbm(smokeUv);
+
+                        // Localize smoke to the beam
+                        float smokeMask = exp(-dist * 12.0);
+                        float smoke = smoothstep(0.1, 0.9, n) * smokeMask * 0.6 * pulse;
+
+                        // Deriving tint from brand color (Indigo)
+                        vec3 coreColor = vec3(1.0, 1.0, 1.0);
+                        vec3 brandColor = vec3(0.39, 0.40, 0.94); // #6366f1 roughly
+                        vec3 smokeColor = vec3(0.51, 0.55, 0.97);
+
+                        vec3 color = core * coreColor + glow * brandColor + smoke * smokeColor;
+
+                        // Output alpha for additive blending effect without fully overwriting bg
+                        float alpha = max(core, max(glow, smoke));
+                        gl_FragColor = vec4(color, alpha);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                uniforms.u_time.value = clock.getElapsedTime();
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                if(uniforms.u_resolution) {
+                    uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+                }
+            });
+        };
+
+        // Initialize WebGL when DOM is ready
+        document.addEventListener('DOMContentLoaded', initWebGL);
+    </script>
+</body>
+</html>

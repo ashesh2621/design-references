@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEKTOR | Omniscient Spatial Intelligence</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Essential Keyframes & Scrollbar overrides - All other styling is inline or Tailwind */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+@keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(2.5); opacity: 0; } }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+::selection { background-color: #D4FF00; color: #0E0E0C; }
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="font-['Inter'] text-[#0E0E0C] bg-[#F2F0EB] overflow-x-hidden selection:bg-[#D4FF00] selection:text-[#0E0E0C]" style="font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); line-height: 1.65;">
+
+    <!-- Global Threat Ticker -->
+    <div class="fixed bottom-0 left-0 w-full bg-[#0E0E0C] border-t border-[#6B6860]/30 z-[100] overflow-hidden flex items-center pointer-events-none" style="height: clamp(1.5rem, 3vw, 2rem);">
+        <div class="flex w-max" style="animation: ticker 40s linear infinite;">
+            <div class="flex items-center text-[#D4FF00] font-['JetBrains_Mono'] uppercase tracking-widest whitespace-nowrap" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem);">
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite;"></span></span>⬡ SECTOR 7 ALIVE · DENSITY +41%</span>
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite 0.5s;"></span></span>⬡ GRID 9 OBSCURED · INTERVENTION REQ</span>
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite 1s;"></span></span>⬡ ZONE ALPHA · FLUX NORMALIZED</span>
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite 1.5s;"></span></span>⬡ CORRIDOR B · ANOMALY DETECTED</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite;"></span></span>⬡ SECTOR 7 ALIVE · DENSITY +41%</span>
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite 0.5s;"></span></span>⬡ GRID 9 OBSCURED · INTERVENTION REQ</span>
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite 1s;"></span></span>⬡ ZONE ALPHA · FLUX NORMALIZED</span>
+                <span class="mx-8 flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#D4FF00] relative"><span class="absolute inset-0 bg-[#D4FF00]" style="animation: pulse-ring 2s infinite 1.5s;"></span></span>⬡ CORRIDOR B · ANOMALY DETECTED</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Coordinate Stamp -->
+    <div class="fixed bottom-10 left-6 z-[90] font-['JetBrains_Mono'] text-[#6B6860] mix-blend-difference pointer-events-none" id="coord-stamp" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem);">
+        [SYS.ONLINE] 37.7749° N, 122.4194° W
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F2F0EB]/90 backdrop-blur-xl border-b border-[#C8C4BB] transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto flex justify-between items-center h-[72px]" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            <a href="#" class="flex items-center gap-3 text-[#0E0E0C] z-50 group">
+                <!-- High-tech sharp V SVG -->
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 4L16 28L30 4H22L16 16L10 4H2Z" fill="#0E0E0C"/>
+                    <path d="M10 4L16 16L22 4H30L16 28L2 4H10Z" stroke="#D4FF00" stroke-width="1" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300"/>
+                </svg>
+                <span class="font-['Space_Grotesk'] font-semibold tracking-tighter leading-none mt-1" style="font-size: clamp(1.25rem, 1.5vw, 1.5rem);">VEKTOR</span>
+            </a>
+            
+            <div class="hidden md:flex gap-8 font-['JetBrains_Mono'] font-medium uppercase tracking-widest text-[#6B6860] items-center" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem);">
+                <a href="#platform" class="hover:text-[#0E0E0C] transition-colors relative group">
+                    <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4FF00] transition-all duration-300 group-hover:w-full"></span> Platform
+                </a>
+                <a href="#roi" class="hover:text-[#0E0E0C] transition-colors relative group">
+                    <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4FF00] transition-all duration-300 group-hover:w-full"></span> Impact
+                </a>
+                <a href="#applications" class="hover:text-[#0E0E0C] transition-colors relative group">
+                    <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4FF00] transition-all duration-300 group-hover:w-full"></span> Sectors
+                </a>
+                <a href="#evidence" class="hover:text-[#0E0E0C] transition-colors relative group">
+                    <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4FF00] transition-all duration-300 group-hover:w-full"></span> Proof
+                </a>
+            </div>
+
+            <div class="hidden md:block">
+                <!-- Custom Geometric Button -->
+                <button class="relative inline-flex items-center justify-center bg-[#0E0E0C] text-[#F2F0EB] font-['Space_Grotesk'] font-semibold uppercase tracking-wide overflow-hidden group transition-all hover:text-[#D4FF00]" 
+                        style="height: 48px; padding: 0 1.5rem; font-size: clamp(0.75rem, 1vw, 0.875rem); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);">
+                    <div class="absolute inset-0 bg-[#D4FF00]/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-[#D4FF00] opacity-0 group-hover:opacity-100" style="animation: scanline 2s linear infinite;"></div>
+                    <span class="relative z-10 flex items-center gap-2">Deploy Radar <iconify-icon icon="solar:radar-linear" stroke-width="1.5"></iconify-icon></span>
+                </button>
+            </div>
+
+            <button class="md:hidden text-[#0E0E0C] text-2xl">
+                <iconify-icon icon="solar:hamburger-menu-linear" stroke-width="1.5"></iconify-icon>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO (WebGL-style Canvas + Dashboard) -->
+    <section class="relative min-h-[100svh] flex items-center bg-[#0E0E0C] overflow-hidden" style="padding-top: 104px; padding-bottom: clamp(5rem, 10vw, 10rem);">
+        <!-- High-End Canvas Background -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0 opacity-80 pointer-events-auto"></canvas>
+        
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent to-[#0E0E0C] pointer-events-none"></div>
+
+        <div class="max-w-[1440px] mx-auto w-full relative z-10" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-6 flex flex-col items-start text-[#F2F0EB]">
+                    <div class="inline-flex items-center gap-2 border border-[#D4FF00]/30 bg-[#D4FF00]/10 text-[#D4FF00] px-3 py-1 font-['JetBrains_Mono'] uppercase tracking-widest mb-6" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                        <iconify-icon icon="solar:target-linear"></iconify-icon> Unfair Advantage Online
+                    </div>
+                    
+                    <h1 class="font-['Space_Grotesk'] font-semibold tracking-tight leading-none mb-6" style="font-size: clamp(3rem, 6.5vw, 6rem);">
+                        Dominate Your Domain.<br><span class="text-[#D4FF00]">Zero Blind Spots.</span>
+                    </h1>
+                    
+                    <p class="font-['Inter'] text-[#C8C4BB] max-w-xl mb-10" style="font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.6;">
+                        While your competitors analyze yesterday's static maps, VEKTOR turns raw sensor feeds into live predictive engines. See the shift, measure the risk, and act before the market even knows what happened.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-12">
+                        <!-- Primary Cut-Corner Button -->
+                        <button class="relative inline-flex items-center justify-center bg-[#D4FF00] text-[#0E0E0C] font-['Space_Grotesk'] font-semibold uppercase tracking-wide overflow-hidden group transition-all shadow-[0_0_30px_rgba(212,255,0,0.2)] hover:shadow-[0_0_50px_rgba(212,255,0,0.4)]" 
+                                style="height: 64px; padding: 0 2rem; font-size: clamp(0.875rem, 1.1vw, 1rem); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                            <div class="absolute inset-0 bg-white/20 translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-in-out"></div>
+                            <span class="relative z-10 flex items-center gap-2">Command Your Terrain <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon></span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-x-8 gap-y-4 font-['JetBrains_Mono'] uppercase tracking-widest text-[#6B6860]" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem);">
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#D4FF00]"></span> Millisecond Latency</span>
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#D4FF00]"></span> AI-Fused Telemetry</span>
+                    </div>
+                </div>
+
+                <!-- Right High-Fidelity Dashboard UI -->
+                <div class="lg:col-span-6 relative w-full hidden lg:block">
+                    <!-- Tech overlay frame -->
+                    <div class="absolute -inset-4 border border-[#D4FF00]/20 pointer-events-none" style="clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);"></div>
+                    
+                    <div class="relative bg-[#1A1A18] border border-[#33312C] shadow-2xl flex flex-col group overflow-hidden" style="min-height: 540px; clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);">
+                        
+                        <!-- Header -->
+                        <div class="flex items-center justify-between px-4 py-3 border-b border-[#33312C] bg-[#0E0E0C]/80 backdrop-blur">
+                            <div class="flex gap-2">
+                                <div class="w-2 h-2 bg-[#D4FF00]/50" style="clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"></div>
+                                <div class="w-2 h-2 bg-[#D4FF00]" style="clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"></div>
+                            </div>
+                            <span class="font-['JetBrains_Mono'] uppercase tracking-widest text-[#C8C4BB]" style="font-size: 10px;">V-OS // ORBITAL FEED</span>
+                        </div>
+
+                        <!-- Main UI Area -->
+                        <div class="relative flex-1 bg-[#0E0E0C] overflow-hidden">
+                            <!-- Faux Satellite Map -->
+                            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-screen scale-105 group-hover:scale-100 transition-transform duration-[2000ms] ease-out">
+                            
+                            <!-- Grid Overlay -->
+                            <div class="absolute inset-0 opacity-20 bg-[linear-gradient(rgba(212,255,0,0.2)_1px,transparent_1px),linear-gradient(90deg,rgba(212,255,0,0.2)_1px,transparent_1px)]" style="background-size: 40px 40px;"></div>
+
+                            <!-- Targeting Reticle -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-[#D4FF00]/30 rounded-full flex items-center justify-center">
+                                <div class="w-full h-[1px] bg-[#D4FF00]/20 absolute"></div>
+                                <div class="h-full w-[1px] bg-[#D4FF00]/20 absolute"></div>
+                                <div class="w-32 h-32 border border-[#D4FF00]/50 rounded-full flex items-center justify-center relative">
+                                    <div class="absolute top-0 w-2 h-2 bg-[#D4FF00] -translate-y-1/2"></div>
+                                    <div class="absolute bottom-0 w-2 h-2 bg-[#D4FF00] translate-y-1/2"></div>
+                                    <div class="absolute left-0 w-2 h-2 bg-[#D4FF00] -translate-x-1/2"></div>
+                                    <div class="absolute right-0 w-2 h-2 bg-[#D4FF00] translate-x-1/2"></div>
+                                </div>
+                            </div>
+
+                            <!-- Data overlays -->
+                            <div class="absolute top-6 left-6 flex flex-col gap-2 font-['JetBrains_Mono'] text-[#D4FF00]" style="font-size: 10px;">
+                                <div class="bg-[#0E0E0C]/80 px-2 py-1 border border-[#D4FF00]/30 backdrop-blur">ALT: 420.5 KM</div>
+                                <div class="bg-[#0E0E0C]/80 px-2 py-1 border border-[#D4FF00]/30 backdrop-blur">VEL: 7.66 KM/S</div>
+                            </div>
+
+                            <div class="absolute bottom-6 right-6 flex flex-col items-end gap-2 font-['JetBrains_Mono']" style="font-size: 10px;">
+                                <div class="flex items-center gap-2 text-[#F2F0EB] bg-[#0E0E0C]/80 px-2 py-1 border border-[#33312C]"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span> THERMAL SPIKE</div>
+                                <div class="text-[#D4FF00] bg-[#0E0E0C]/80 px-2 py-1 border border-[#D4FF00]/30 backdrop-blur">LOCK ACQUIRED</div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Metrics -->
+                        <div class="flex border-t border-[#33312C] bg-[#1A1A18] text-[#F2F0EB] font-['JetBrains_Mono'] divide-x divide-[#33312C]">
+                            <div class="flex-1 p-4 flex justify-between items-center">
+                                <span class="text-[#6B6860] uppercase" style="font-size: 10px;">Bandwidth</span>
+                                <span class="text-sm font-semibold">1.4 TB/s</span>
+                            </div>
+                            <div class="flex-1 p-4 flex justify-between items-center">
+                                <span class="text-[#6B6860] uppercase" style="font-size: 10px;">Nodes</span>
+                                <span class="text-[#D4FF00] text-sm font-semibold">ACTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MARQUEE & TRUST METRICS -->
+    <section class="bg-[#D4FF00] text-[#0E0E0C] border-y border-[#0E0E0C] overflow-hidden" style="padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem);">
+        <div class="max-w-[1440px] mx-auto w-full mb-12" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            <p class="font-['JetBrains_Mono'] uppercase tracking-widest font-semibold mb-4" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem);">Trusted by Entities Demanding Absolute Certainty</p>
+        </div>
+
+        <div class="w-full overflow-hidden flex items-center">
+            <div class="flex w-max items-center font-['Space_Grotesk'] font-semibold uppercase tracking-tight gap-16 whitespace-nowrap opacity-80" style="font-size: clamp(1.5rem, 3vw, 2.5rem); animation: ticker 30s linear infinite;">
+                <span>DEPARTMENT OF DEFENSE</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>APEX INFRASTRUCTURE</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>GLOBAL LOGISTICS CORP</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>FEDERAL EMERGENCY AGENCY</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>AEROSPACE COMMAND</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <!-- Duplicate -->
+                <span>DEPARTMENT OF DEFENSE</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>APEX INFRASTRUCTURE</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>GLOBAL LOGISTICS CORP</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>FEDERAL EMERGENCY AGENCY</span>
+                <span><iconify-icon icon="solar:star-fall-linear"></iconify-icon></span>
+                <span>AEROSPACE COMMAND</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE PROBLEM (Aggressive Growth) -->
+    <section class="bg-[#F2F0EB] border-b border-[#C8C4BB] relative" style="padding-top: clamp(5rem, 10vw, 10rem); padding-bottom: clamp(5rem, 10vw, 10rem);">
+        <div class="max-w-[1440px] mx-auto w-full" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 border border-[#0E0E0C] text-[#0E0E0C] px-3 py-1 font-['JetBrains_Mono'] uppercase tracking-widest mb-8" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                        ◈ The Liability
+                    </div>
+                    
+                    <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight text-[#0E0E0C] leading-none mb-8" style="font-size: clamp(2.25rem, 4.5vw, 4.5rem);">
+                        Flying Blind Costs Millions.
+                    </h2>
+                    
+                    <p class="font-['Inter'] text-[#6B6860] mb-8" style="font-size: clamp(1rem, 1.2vw, 1.25rem); line-height: 1.6;">
+                        Every unmonitored corridor, undocumented density shift, and unread terrain anomaly is a catastrophic failure waiting to happen. If you rely on historical data to manage physical assets, your response is already late.
+                    </p>
+
+                    <ul class="flex flex-col gap-6 font-['Inter'] text-[#0E0E0C]">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 shrink-0 flex items-center justify-center bg-[#0E0E0C] text-[#D4FF00]" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+                                <iconify-icon icon="solar:danger-triangle-linear" style="font-size: 12px;"></iconify-icon>
+                            </div>
+                            <div>
+                                <strong class="font-semibold block mb-1">Reactive Paralysis</strong>
+                                <span class="text-[#6B6860] text-sm block">Reacting to physical events costs 7x more than predicting them.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 shrink-0 flex items-center justify-center bg-[#0E0E0C] text-[#D4FF00]" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+                                <iconify-icon icon="solar:map-linear" style="font-size: 12px;"></iconify-icon>
+                            </div>
+                            <div>
+                                <strong class="font-semibold block mb-1">Siloed Geodata</strong>
+                                <span class="text-[#6B6860] text-sm block">Spreadsheets cannot model three-dimensional, high-velocity space.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Aggressive Stat Graphic -->
+                <div class="relative bg-[#0E0E0C] p-8 md:p-12 text-[#F2F0EB]" style="clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px);">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#D4FF00] opacity-10 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-red-500 opacity-10 blur-3xl"></div>
+                    
+                    <span class="font-['JetBrains_Mono'] uppercase tracking-widest text-[#D4FF00] block mb-12" style="font-size: 10px;">// SYSTEMIC RISK ANALYSIS</span>
+                    
+                    <div class="mb-8">
+                        <div class="text-[80px] md:text-[120px] font-['Space_Grotesk'] font-semibold leading-none text-red-500 tracking-tighter">6.2<span class="text-4xl">hrs</span></div>
+                        <p class="font-['JetBrains_Mono'] text-[#C8C4BB] uppercase mt-2 text-xs">Average latency of standard enterprise GIS tools.</p>
+                    </div>
+
+                    <div class="w-full h-[1px] bg-[#33312C] my-8"></div>
+
+                    <div>
+                        <div class="text-[40px] md:text-[60px] font-['Space_Grotesk'] font-semibold leading-none text-[#D4FF00] tracking-tighter">1.4<span class="text-2xl">sec</span></div>
+                        <p class="font-['JetBrains_Mono'] text-[#C8C4BB] uppercase mt-2 text-xs">VEKTOR predictive anomaly detection speed.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: PLATFORM BENTO (High Fidelity) -->
+    <section id="platform" class="bg-[#0E0E0C] text-[#F2F0EB] relative" style="padding-top: clamp(5rem, 10vw, 10rem); padding-bottom: clamp(5rem, 10vw, 10rem);">
+        <!-- Subtle noise overlay -->
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+
+        <div class="max-w-[1440px] mx-auto w-full relative z-10" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 border border-[#D4FF00] text-[#D4FF00] px-3 py-1 font-['JetBrains_Mono'] uppercase tracking-widest mb-6" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                        ◈ The Platform
+                    </div>
+                    <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight leading-none" style="font-size: clamp(2.25rem, 4.5vw, 4rem);">
+                        The Omniscient Layer.
+                    </h2>
+                </div>
+                <p class="font-['Inter'] text-[#C8C4BB] max-w-md" style="font-size: clamp(0.875rem, 1vw, 1rem);">
+                    A unified engine fusing real-time satellite imagery, ground-truth IoT, and algorithmic risk scoring into human-readable tactical briefings.
+                </p>
+            </div>
+
+            <!-- Complex Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:auto-rows-[320px]">
+                
+                <!-- Main Feature -->
+                <div class="md:col-span-2 md:row-span-2 relative bg-[#1A1A18] border border-[#33312C] group overflow-hidden flex flex-col justify-between p-8" style="clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);">
+                    <div class="relative z-10 max-w-md pointer-events-none">
+                        <iconify-icon icon="solar:layers-linear" class="text-4xl text-[#D4FF00] mb-4"></iconify-icon>
+                        <h3 class="font-['Space_Grotesk'] font-semibold text-2xl mb-2">Sub-Meter Terrain Parsing</h3>
+                        <p class="text-[#C8C4BB] text-sm">LiDAR + optical satellite fusion updated every 15 minutes. See physical changes instantly.</p>
+                    </div>
+                    
+                    <div class="absolute bottom-0 right-0 w-3/4 h-3/4 bg-[#0E0E0C] border-t border-l border-[#33312C] transition-transform duration-700 group-hover:translate-x-4 group-hover:translate-y-4 flex items-center justify-center overflow-hidden" style="clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px);">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-luminosity">
+                        <!-- Simulated Topographic lines via SVG -->
+                        <svg class="absolute inset-0 w-full h-full opacity-30 text-[#D4FF00]" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                            <path d="M0,60 Q25,40 50,60 T100,60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                            <path d="M0,70 Q25,50 50,70 T100,70" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="relative bg-[#1A1A18] border border-[#33312C] group overflow-hidden p-8 flex flex-col justify-between" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <div class="relative z-10">
+                        <iconify-icon icon="solar:users-group-two-rounded-linear" class="text-3xl text-[#6B6860] group-hover:text-[#D4FF00] transition-colors mb-4"></iconify-icon>
+                        <h3 class="font-['Space_Grotesk'] font-semibold text-xl mb-2">Population Flux</h3>
+                        <p class="text-[#C8C4BB] text-sm">Live movement modeling across 200+ distinct signal types to predict crowding.</p>
+                    </div>
+                    <!-- Abstract Heatmap Graphic -->
+                    <div class="h-24 w-full mt-6 flex items-end gap-1 opacity-60">
+                        <div class="w-full bg-[#33312C] h-[20%] group-hover:h-[40%] group-hover:bg-[#D4FF00] transition-all duration-300"></div>
+                        <div class="w-full bg-[#33312C] h-[40%] group-hover:h-[80%] group-hover:bg-red-500 transition-all duration-500"></div>
+                        <div class="w-full bg-[#33312C] h-[30%] group-hover:h-[60%] group-hover:bg-[#D4FF00] transition-all duration-300 delay-75"></div>
+                        <div class="w-full bg-[#33312C] h-[70%] group-hover:h-[100%] group-hover:bg-red-500 transition-all duration-500 delay-75"></div>
+                        <div class="w-full bg-[#33312C] h-[50%] group-hover:h-[30%] group-hover:bg-[#D4FF00] transition-all duration-300 delay-100"></div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="relative bg-[#1A1A18] border border-[#33312C] group overflow-hidden p-8 flex flex-col justify-between" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <div class="relative z-10">
+                        <iconify-icon icon="solar:shield-warning-linear" class="text-3xl text-[#6B6860] group-hover:text-[#D4FF00] transition-colors mb-4"></iconify-icon>
+                        <h3 class="font-['Space_Grotesk'] font-semibold text-xl mb-2">Infrastructure Risk</h3>
+                        <p class="text-[#C8C4BB] text-sm">Algorithmic failure scoring mapped precisely to your high-value assets.</p>
+                    </div>
+                    <div class="mt-6 font-['JetBrains_Mono'] text-xs text-[#6B6860]">
+                        <div class="flex justify-between border-b border-[#33312C] py-2"><span>NODE_01</span><span class="text-[#D4FF00]">SECURE</span></div>
+                        <div class="flex justify-between border-b border-[#33312C] py-2"><span>NODE_02</span><span class="text-red-500">CRITICAL</span></div>
+                        <div class="flex justify-between py-2"><span>NODE_03</span><span class="text-[#D4FF00]">SECURE</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ROI / BUSINESS IMPACT (Conversion Focus) -->
+    <section id="roi" class="bg-[#D4FF00] text-[#0E0E0C] relative" style="padding-top: clamp(5rem, 10vw, 8rem); padding-bottom: clamp(5rem, 10vw, 8rem);">
+        <div class="max-w-[1440px] mx-auto w-full" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight leading-none mb-6" style="font-size: clamp(2.25rem, 4vw, 3.5rem);">
+                    Growth Through Absolute Precision.
+                </h2>
+                <p class="font-['Inter'] text-[#0E0E0C]/80" style="font-size: clamp(1rem, 1.2vw, 1.125rem);">
+                    VEKTOR doesn't just draw maps; we manufacture time. See the direct operational impact across our enterprise deployments.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-[#F2F0EB] p-8 border border-[#0E0E0C] flex flex-col items-start transition-transform hover:-translate-y-2" style="clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);">
+                    <div class="text-5xl font-['Space_Grotesk'] font-semibold tracking-tighter mb-2">3.4x</div>
+                    <div class="w-8 h-[2px] bg-[#0E0E0C] mb-4"></div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl mb-2">Asset Utilization</h4>
+                    <p class="text-sm text-[#6B6860]">Increase in successful routing efficiency for field operations via dynamic avoidance.</p>
+                </div>
+                
+                <div class="bg-[#F2F0EB] p-8 border border-[#0E0E0C] flex flex-col items-start transition-transform hover:-translate-y-2" style="clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);">
+                    <div class="text-5xl font-['Space_Grotesk'] font-semibold tracking-tighter mb-2">-81%</div>
+                    <div class="w-8 h-[2px] bg-[#0E0E0C] mb-4"></div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl mb-2">Unplanned Downtime</h4>
+                    <p class="text-sm text-[#6B6860]">Reduction in critical infrastructure failure through predictive environmental tracking.</p>
+                </div>
+
+                <div class="bg-[#F2F0EB] p-8 border border-[#0E0E0C] flex flex-col items-start transition-transform hover:-translate-y-2" style="clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);">
+                    <div class="text-5xl font-['Space_Grotesk'] font-semibold tracking-tighter mb-2">$14M</div>
+                    <div class="w-8 h-[2px] bg-[#0E0E0C] mb-4"></div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl mb-2">Avg. Annual Savings</h4>
+                    <p class="text-sm text-[#6B6860]">Calculated across Top 10 logistics and defense partners purely from optimized routing.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6: APPLICATIONS (Horizontal Scroll) -->
+    <section id="applications" class="bg-[#F2F0EB] border-b border-[#C8C4BB] overflow-hidden" style="padding-top: clamp(5rem, 10vw, 10rem); padding-bottom: clamp(5rem, 10vw, 10rem);">
+        <div class="max-w-[1440px] mx-auto w-full mb-12" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            <div class="inline-flex items-center gap-2 border border-[#0E0E0C] text-[#0E0E0C] px-3 py-1 font-['JetBrains_Mono'] uppercase tracking-widest mb-6" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                ◈ Deployments
+            </div>
+            <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight text-[#0E0E0C] max-w-2xl" style="font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.1;">
+                Engineered for Entities Where Wrong is Not an Option.
+            </h2>
+        </div>
+
+        <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-6" style="padding-left: max(1rem, calc((100vw - 1440px) / 2 + 1rem)); padding-right: 10vw; padding-bottom: 2rem;">
+            
+            <!-- Card 1 -->
+            <div class="snap-center shrink-0 w-[300px] md:w-[400px] bg-white border border-[#C8C4BB] p-8 min-h-[400px] flex flex-col hover:border-[#0E0E0C] transition-colors group cursor-grab" style="clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);">
+                <div class="flex justify-between items-start mb-8 border-b border-[#C8C4BB] pb-4">
+                    <span class="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest text-[#0E0E0C]">Defense & Intel</span>
+                    <iconify-icon icon="solar:shield-bold-duotone" class="text-2xl text-[#0E0E0C]"></iconify-icon>
+                </div>
+                <ul class="space-y-4 text-sm text-[#6B6860] flex-1">
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Terrain advantage modeling</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Force movement simulation</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Contested zone mapping</li>
+                </ul>
+                <div class="mt-8 font-['Space_Grotesk'] font-semibold uppercase tracking-wide text-[#0E0E0C] group-hover:text-[#D4FF00] group-hover:bg-[#0E0E0C] inline-flex items-center justify-between px-4 py-3 transition-all" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                    Explore Sector →
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="snap-center shrink-0 w-[300px] md:w-[400px] bg-white border border-[#C8C4BB] p-8 min-h-[400px] flex flex-col hover:border-[#0E0E0C] transition-colors group cursor-grab" style="clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);">
+                <div class="flex justify-between items-start mb-8 border-b border-[#C8C4BB] pb-4">
+                    <span class="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest text-[#0E0E0C]">Critical Infra</span>
+                    <iconify-icon icon="solar:transmission-circle-bold-duotone" class="text-2xl text-[#0E0E0C]"></iconify-icon>
+                </div>
+                <ul class="space-y-4 text-sm text-[#6B6860] flex-1">
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Grid resilience mapping</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Cascade failure prediction</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Automated site geofencing</li>
+                </ul>
+                <div class="mt-8 font-['Space_Grotesk'] font-semibold uppercase tracking-wide text-[#0E0E0C] group-hover:text-[#D4FF00] group-hover:bg-[#0E0E0C] inline-flex items-center justify-between px-4 py-3 transition-all" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                    Explore Sector →
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="snap-center shrink-0 w-[300px] md:w-[400px] bg-white border border-[#C8C4BB] p-8 min-h-[400px] flex flex-col hover:border-[#0E0E0C] transition-colors group cursor-grab" style="clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);">
+                <div class="flex justify-between items-start mb-8 border-b border-[#C8C4BB] pb-4">
+                    <span class="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest text-[#0E0E0C]">Urban Mobility</span>
+                    <iconify-icon icon="solar:city-bold-duotone" class="text-2xl text-[#0E0E0C]"></iconify-icon>
+                </div>
+                <ul class="space-y-4 text-sm text-[#6B6860] flex-1">
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Density forecasting</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Mobility corridor analytics</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Zoning risk scoring</li>
+                </ul>
+                <div class="mt-8 font-['Space_Grotesk'] font-semibold uppercase tracking-wide text-[#0E0E0C] group-hover:text-[#D4FF00] group-hover:bg-[#0E0E0C] inline-flex items-center justify-between px-4 py-3 transition-all" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                    Explore Sector →
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="snap-center shrink-0 w-[300px] md:w-[400px] bg-white border border-[#C8C4BB] p-8 min-h-[400px] flex flex-col hover:border-[#0E0E0C] transition-colors group cursor-grab" style="clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);">
+                <div class="flex justify-between items-start mb-8 border-b border-[#C8C4BB] pb-4">
+                    <span class="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-widest text-[#0E0E0C]">Disaster Response</span>
+                    <iconify-icon icon="solar:medical-kit-bold-duotone" class="text-2xl text-[#0E0E0C]"></iconify-icon>
+                </div>
+                <ul class="space-y-4 text-sm text-[#6B6860] flex-1">
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Live perimeter tracking</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Evacuation corridor modeling</li>
+                    <li class="flex items-start gap-2"><iconify-icon icon="solar:alt-arrow-right-linear" class="mt-1 text-[#D4FF00] bg-[#0E0E0C] rounded-full p-0.5"></iconify-icon> Real-time resource routing</li>
+                </ul>
+                <div class="mt-8 font-['Space_Grotesk'] font-semibold uppercase tracking-wide text-[#0E0E0C] group-hover:text-[#D4FF00] group-hover:bg-[#0E0E0C] inline-flex items-center justify-between px-4 py-3 transition-all" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                    Explore Sector →
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 7: EVIDENCE / CASE STUDIES -->
+    <section id="evidence" class="bg-[#0E0E0C] text-[#F2F0EB]">
+        <!-- Case 1 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 group border-b border-[#33312C]">
+            <div class="relative min-h-[400px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-105 group-hover:opacity-70 transition-all duration-[1500ms] ease-out">
+                <div class="absolute inset-0 bg-[#0E0E0C] mix-blend-color"></div>
+                <!-- HUD element overlay -->
+                <div class="absolute top-8 left-8 border border-[#D4FF00]/50 p-2 backdrop-blur-sm hidden md:block" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                    <div class="font-['JetBrains_Mono'] text-[10px] text-[#D4FF00]">TARGET: PORT_ROTTERDAM</div>
+                    <div class="font-['JetBrains_Mono'] text-[10px] text-[#F2F0EB]">STATUS: OPTIMIZED</div>
+                </div>
+            </div>
+            <div class="flex flex-col justify-center bg-[#0E0E0C]" style="padding: clamp(2rem, 5vw, 4rem);">
+                <div class="font-['JetBrains_Mono'] text-xs text-[#6B6860] uppercase tracking-widest mb-4 flex items-center gap-3">
+                    <span class="w-8 h-[1px] bg-[#6B6860]"></span> Port of Rotterdam
+                </div>
+                <h3 class="font-['Space_Grotesk'] font-semibold text-3xl md:text-4xl mb-6 text-[#F2F0EB] tracking-tight">61% Reduction in Unplanned Logistics Events</h3>
+                <p class="text-[#C8C4BB] text-sm md:text-base leading-relaxed mb-8">Deploying VEKTOR's predictive risk mapping allowed port authorities to shift from reactive maintenance to automated asset geo-fencing, isolating high-stress nodes before failure cascades.</p>
+                <a href="#" class="font-['Space_Grotesk'] font-semibold uppercase tracking-wide text-[#D4FF00] hover:text-[#F2F0EB] transition-colors flex items-center gap-2 w-max text-sm group/link">
+                    Access Intelligence Brief <iconify-icon icon="solar:arrow-right-linear" class="group-hover/link:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 group border-b border-[#33312C]">
+            <div class="flex flex-col justify-center bg-[#1A1A18] order-2 md:order-1" style="padding: clamp(2rem, 5vw, 4rem);">
+                <div class="font-['JetBrains_Mono'] text-xs text-[#6B6860] uppercase tracking-widest mb-4 flex items-center gap-3">
+                    <span class="w-8 h-[1px] bg-[#6B6860]"></span> Singapore Land Authority
+                </div>
+                <h3 class="font-['Space_Grotesk'] font-semibold text-3xl md:text-4xl mb-6 text-[#F2F0EB] tracking-tight">Emergency Response Cut to 6.4 Minutes</h3>
+                <p class="text-[#C8C4BB] text-sm md:text-base leading-relaxed mb-8">Utilizing live population flux modeling, emergency routing was untethered from static maps. Routing algorithms now automatically bypass invisible bottlenecks.</p>
+                <a href="#" class="font-['Space_Grotesk'] font-semibold uppercase tracking-wide text-[#D4FF00] hover:text-[#F2F0EB] transition-colors flex items-center gap-2 w-max text-sm group/link">
+                    Access Intelligence Brief <iconify-icon icon="solar:arrow-right-linear" class="group-hover/link:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+            <div class="relative min-h-[400px] overflow-hidden order-1 md:order-2">
+                <img src="https://images.unsplash.com/photo-1542361345-89e58247f2d5?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-105 group-hover:opacity-70 transition-all duration-[1500ms] ease-out">
+                <div class="absolute inset-0 bg-[#0E0E0C] mix-blend-color"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: ARCHITECTURE (Process) -->
+    <section class="bg-[#F2F0EB] relative" style="padding-top: clamp(5rem, 10vw, 10rem); padding-bottom: clamp(5rem, 10vw, 10rem);">
+        <div class="max-w-[1440px] mx-auto w-full" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center gap-2 border border-[#0E0E0C] text-[#0E0E0C] px-3 py-1 font-['JetBrains_Mono'] uppercase tracking-widest mb-6" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                    ◈ The Pipeline
+                </div>
+                <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight text-[#0E0E0C] max-w-3xl mx-auto" style="font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.1;">
+                    From Raw Signal to Strategic Action in 4 Minutes.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line Desktop -->
+                <div class="hidden md:block absolute top-6 left-0 w-full h-[2px] bg-[#C8C4BB] z-0"></div>
+
+                <div class="relative z-10 bg-white p-6 border border-[#C8C4BB] hover:border-[#0E0E0C] transition-colors group" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <div class="w-12 h-12 bg-[#0E0E0C] text-[#F2F0EB] font-['JetBrains_Mono'] font-semibold flex items-center justify-center mb-6" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">01</div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl uppercase tracking-wide mb-3">Ingest</h4>
+                    <p class="text-sm text-[#6B6860]">Connect satellite, LiDAR, IoT, and proprietary feeds via VEKTOR API. Sub-5-min onboarding.</p>
+                </div>
+
+                <div class="relative z-10 bg-white p-6 border border-[#C8C4BB] hover:border-[#0E0E0C] transition-colors group" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <div class="w-12 h-12 bg-[#0E0E0C] text-[#F2F0EB] font-['JetBrains_Mono'] font-semibold flex items-center justify-center mb-6" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">02</div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl uppercase tracking-wide mb-3">Parse</h4>
+                    <p class="text-sm text-[#6B6860]">Fusion engine classifies 200+ spatial signals, removes noise, and flags anomalies autonomously.</p>
+                </div>
+
+                <div class="relative z-10 bg-white p-6 border border-[#C8C4BB] hover:border-[#0E0E0C] transition-colors group" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <div class="w-12 h-12 bg-[#0E0E0C] text-[#F2F0EB] font-['JetBrains_Mono'] font-semibold flex items-center justify-center mb-6" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">03</div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl uppercase tracking-wide mb-3">Score</h4>
+                    <p class="text-sm text-[#6B6860]">Predictive scores applied across predefined custom zones. Immediate risk quantification.</p>
+                </div>
+
+                <div class="relative z-10 bg-[#0E0E0C] p-6 text-[#F2F0EB] transition-transform hover:-translate-y-2 group" style="clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);">
+                    <div class="w-12 h-12 bg-[#D4FF00] text-[#0E0E0C] font-['JetBrains_Mono'] font-semibold flex items-center justify-center mb-6" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">04</div>
+                    <h4 class="font-['Space_Grotesk'] font-semibold text-xl uppercase tracking-wide mb-3 text-[#D4FF00]">Execute</h4>
+                    <p class="text-sm text-[#C8C4BB]">Narrative briefings and webhook alerts delivered instantly to operational tools.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: TRUST / SECURITY (Objections) -->
+    <section class="bg-[#1A1A18] text-[#F2F0EB] border-t border-[#33312C]" style="padding-top: clamp(5rem, 10vw, 8rem); padding-bottom: clamp(5rem, 10vw, 8rem);">
+        <div class="max-w-[1440px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            
+            <div class="lg:col-span-4">
+                <div class="inline-flex items-center gap-2 border border-[#6B6860] text-[#C8C4BB] px-3 py-1 font-['JetBrains_Mono'] uppercase tracking-widest mb-6" style="font-size: clamp(0.625rem, 0.8vw, 0.75rem); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                    ◈ Military-Grade Baseline
+                </div>
+                <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight leading-none mb-6" style="font-size: clamp(2rem, 3.5vw, 3rem);">
+                    Engineered for Complete Sovereignty.
+                </h2>
+                <div class="flex gap-4 mt-8">
+                    <div class="px-4 py-2 border border-[#33312C] font-['JetBrains_Mono'] text-xs text-[#6B6860]">ISO 27001</div>
+                    <div class="px-4 py-2 border border-[#33312C] font-['JetBrains_Mono'] text-xs text-[#6B6860]">SOC 2 TYPE II</div>
+                    <div class="px-4 py-2 border border-[#33312C] font-['JetBrains_Mono'] text-xs text-[#6B6860]">ITAR</div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col gap-2">
+                <details class="group border-b border-[#33312C] pb-6 mb-6" open>
+                    <summary class="flex justify-between items-center cursor-pointer font-['Space_Grotesk'] font-semibold text-xl md:text-2xl hover:text-[#D4FF00] transition-colors outline-none list-none [&::-webkit-details-marker]:hidden">
+                        "Is our intelligence sovereign and air-gapped?"
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-2xl text-[#6B6860] group-open:rotate-180 group-open:text-[#D4FF00] transition-transform"></iconify-icon>
+                    </summary>
+                    <div class="pt-6 text-[#C8C4BB] text-sm md:text-base pr-8 leading-relaxed">
+                        Absolute sovereignty is guaranteed. VEKTOR operates entirely within your preferred boundary—whether on-premise air-gapped hardware, or your dedicated sovereign cloud. No raw data or derived models ever ping external servers.
+                    </div>
+                </details>
+
+                <details class="group border-b border-[#33312C] pb-6 mb-6">
+                    <summary class="flex justify-between items-center cursor-pointer font-['Space_Grotesk'] font-semibold text-xl md:text-2xl hover:text-[#D4FF00] transition-colors outline-none list-none [&::-webkit-details-marker]:hidden">
+                        "How painful is integration with existing legacy GIS?"
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-2xl text-[#6B6860] group-open:rotate-180 group-open:text-[#D4FF00] transition-transform"></iconify-icon>
+                    </summary>
+                    <div class="pt-6 text-[#C8C4BB] text-sm md:text-base pr-8 leading-relaxed">
+                        We don't replace your stack; we supercharge it. VEKTOR provides native zero-code connectors for ESRI ArcGIS, QGIS, Palantir Foundry, and 14 standard enterprise platforms. Full integration averages 72 hours.
+                    </div>
+                </details>
+
+                <details class="group border-b border-[#33312C] pb-6 mb-6">
+                    <summary class="flex justify-between items-center cursor-pointer font-['Space_Grotesk'] font-semibold text-xl md:text-2xl hover:text-[#D4FF00] transition-colors outline-none list-none [&::-webkit-details-marker]:hidden">
+                        "Who owns the custom algorithmic models?"
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-2xl text-[#6B6860] group-open:rotate-180 group-open:text-[#D4FF00] transition-transform"></iconify-icon>
+                    </summary>
+                    <div class="pt-6 text-[#C8C4BB] text-sm md:text-base pr-8 leading-relaxed">
+                        You retain 100% intellectual property rights over any model trained on your proprietary data. VEKTOR explicitly disclaims all rights to derived intelligence.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: CTA -->
+    <section class="bg-[#0E0E0C] text-[#F2F0EB] relative flex items-center justify-center overflow-hidden" style="min-height: 80svh; padding-top: clamp(5rem, 10vw, 10rem); padding-bottom: clamp(5rem, 10vw, 10rem);">
+        
+        <!-- Radar Sweep Background -->
+        <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-20">
+            <div class="w-[800px] h-[800px] border border-[#D4FF00] rounded-full absolute"></div>
+            <div class="w-[600px] h-[600px] border border-[#D4FF00] rounded-full absolute"></div>
+            <div class="w-[400px] h-[400px] border border-[#D4FF00] rounded-full absolute"></div>
+            <!-- Sweep line -->
+            <div class="absolute w-[400px] h-[400px] origin-bottom-right bottom-1/2 right-1/2 bg-gradient-to-t from-transparent to-[#D4FF00] opacity-30" style="animation: spin 4s linear infinite; clip-path: polygon(100% 100%, 0 0, 100% 0);"></div>
+        </div>
+
+        <div class="max-w-[800px] mx-auto text-center relative z-10 flex flex-col items-center px-4">
+            
+            <h2 class="font-['Space_Grotesk'] font-semibold tracking-tight leading-none mb-6" style="font-size: clamp(3rem, 6vw, 5rem);">
+                The Map is Only the Beginning.
+            </h2>
+            <p class="font-['Inter'] text-[#C8C4BB] max-w-2xl mb-12" style="font-size: clamp(1rem, 1.2vw, 1.25rem);">
+                Stop reacting. Start commanding. Request a briefing and we will demonstrate total spatial awareness tailored to your exact operational theater.
+            </p>
+
+            <form class="w-full max-w-xl flex flex-col md:flex-row gap-4 mb-8" onsubmit="event.preventDefault(); alert('Briefing Requested.');">
+                <input type="email" placeholder="ENTER CLASSIFIED EMAIL" required class="flex-1 bg-[#1A1A18] border border-[#33312C] text-[#F2F0EB] px-6 py-4 font-['JetBrains_Mono'] text-sm focus:outline-none focus:border-[#D4FF00] placeholder-[#6B6860] transition-colors" style="clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);">
+                
+                <button type="submit" class="relative inline-flex items-center justify-center bg-[#D4FF00] text-[#0E0E0C] font-['Space_Grotesk'] font-semibold uppercase tracking-wide overflow-hidden group shrink-0" style="height: 56px; padding: 0 2rem; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);">
+                    <div class="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                    <span class="relative z-10 flex items-center gap-2">Request Briefing <iconify-icon icon="solar:lock-keyhole-linear"></iconify-icon></span>
+                </button>
+            </form>
+
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-3 font-['JetBrains_Mono'] text-xs text-[#6B6860] uppercase tracking-widest">
+                <span><span class="text-[#D4FF00]">◈</span> Secure Demo</span>
+                <span><span class="text-[#D4FF00]">◈</span> NDA Default</span>
+                <span><span class="text-[#D4FF00]">◈</span> 2Hr SLA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0E0E0C] text-[#F2F0EB] border-t border-[#33312C] relative z-50 pt-20 pb-12">
+        <div class="max-w-[1440px] mx-auto w-full" style="padding: 0 clamp(1rem, 2vw, 1.5rem);">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand -->
+                <div class="flex flex-col gap-6">
+                    <a href="#" class="flex items-center gap-3 text-[#F2F0EB] group">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 4L16 28L30 4H22L16 16L10 4H2Z" fill="#F2F0EB"/>
+                            <path d="M10 4L16 16L22 4H30L16 28L2 4H10Z" stroke="#D4FF00" stroke-width="1" class="opacity-0 group-hover:opacity-100 transition-opacity"/>
+                        </svg>
+                        <span class="font-['Space_Grotesk'] font-semibold text-lg tracking-tighter leading-none mt-1">VEKTOR</span>
+                    </a>
+                    <p class="font-['JetBrains_Mono'] text-[#6B6860] text-xs max-w-[200px]">Omniscient Spatial Intelligence. Dominate your domain.</p>
+                </div>
+
+                <!-- Links 1 -->
+                <div class="flex flex-col gap-4">
+                    <span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-[#6B6860] mb-2">Platform</span>
+                    <a href="#" class="text-sm text-[#C8C4BB] hover:text-[#D4FF00] transition-colors w-max">Core Engine</a>
+                    <a href="#" class="text-sm text-[#C8C4BB] hover:text-[#D4FF00] transition-colors w-max">API Docs</a>
+                    <a href="#" class="text-sm text-[#C8C4BB] hover:text-[#D4FF00] transition-colors w-max flex items-center gap-2">Network Status <span class="w-1.5 h-1.5 rounded-full bg-[#D4FF00]" style="animation: pulse-ring 2s infinite;"></span></a>
+                </div>
+
+                <!-- Links 2 -->
+                <div class="flex flex-col gap-4">
+                    <span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-[#6B6860] mb-2">Company</span>
+                    <a href="#" class="text-sm text-[#C8C4BB] hover:text-[#D4FF00] transition-colors w-max">About</a>
+                    <a href="#" class="text-sm text-[#C8C4BB] hover:text-[#D4FF00] transition-colors w-max">Careers</a>
+                    <a href="#" class="text-sm text-[#C8C4BB] hover:text-[#D4FF00] transition-colors w-max">Security</a>
+                </div>
+
+                <!-- Form -->
+                <div class="flex flex-col gap-4">
+                    <span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-[#6B6860] mb-2">Intel Feed</span>
+                    <p class="text-xs text-[#C8C4BB] mb-2">Weekly unclassified briefing on global spatial shifts.</p>
+                    <form class="flex gap-2" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="EMAIL" class="w-full bg-[#1A1A18] border border-[#33312C] text-[#F2F0EB] px-3 py-2 font-['JetBrains_Mono'] text-xs focus:outline-none focus:border-[#D4FF00]" style="clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">
+                        <button type="submit" class="bg-[#33312C] text-[#F2F0EB] px-4 py-2 font-['JetBrains_Mono'] text-xs hover:bg-[#D4FF00] hover:text-[#0E0E0C] transition-colors" style="clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);">→</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-[#33312C] pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[#6B6860] font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest">
+                <span>© 2025 VEKTOR SYSTEMS. ALL RIGHTS RESERVED.</span>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-[#F2F0EB] transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-[#F2F0EB] transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Astonishing WebGL-style Canvas Script -->
+    <script>
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let points = [];
+        let mouse = { x: -1000, y: -1000 };
+        const spacing = 35; // Grid density
+        let time = 0;
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = canvas.offsetHeight;
+            points = [];
+
+            const cols = Math.floor(width / spacing) + 2;
+            const rows = Math.floor(height / spacing) + 2;
+
+            for (let i = 0; i < cols; i++) {
+                for (let j = 0; j < rows; j++) {
+                    points.push({
+                        x: i * spacing,
+                        y: j * spacing,
+                        baseX: i * spacing,
+                        baseY: j * spacing,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            time += 0.02;
+
+            // Radar Sweep Angle
+            const sweepAngle = (time * 0.5) % (Math.PI * 2);
+
+            points.forEach(p => {
+                // Wave motion
+                const wave = Math.sin(p.x * 0.01 + time) * Math.cos(p.y * 0.01 + time) * 15;
+                p.x = p.baseX + Math.sin(p.phase + time) * 2;
+                p.y = p.baseY + wave;
+
+                // Mouse Repulsion
+                const dx = mouse.x - p.x;
+                const dy = mouse.y - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                
+                if (dist < 150) {
+                    const force = (150 - dist) / 150;
+                    p.x -= (dx / dist) * force * 20;
+                    p.y -= (dy / dist) * force * 20;
+                }
+
+                // Radar Illumination Logic
+                const centerDx = p.x - width / 2;
+                const centerDy = p.y - height / 2;
+                let angle = Math.atan2(centerDy, centerDx);
+                if (angle < 0) angle += Math.PI * 2;
+                
+                let angleDiff = sweepAngle - angle;
+                if (angleDiff < 0) angleDiff += Math.PI * 2;
+
+                // Default point
+                let radius = 1;
+                let opacity = 0.2;
+                let color = '#C8C4BB'; // Default grid color
+
+                // If caught in radar sweep
+                if (angleDiff < 0.3) {
+                    radius = 2;
+                    opacity = 1 - (angleDiff / 0.3);
+                    color = '#D4FF00'; // Accent color
+                }
+                
+                // If near mouse
+                if(dist < 100) {
+                    radius = 2.5;
+                    opacity = 0.8;
+                    color = '#D4FF00';
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.globalAlpha = opacity;
+                ctx.fill();
+            });
+
+            ctx.globalAlpha = 1;
+
+            // Draw scanning line
+            ctx.save();
+            ctx.translate(width / 2, height / 2);
+            ctx.rotate(sweepAngle);
+            const gradient = ctx.createLinearGradient(0, 0, width, 0);
+            gradient.addColorStop(0, 'rgba(212, 255, 0, 0.8)');
+            gradient.addColorStop(1, 'rgba(212, 255, 0, 0)');
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(width, 0);
+            ctx.lineTo(width, 50); // slight fan
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.globalAlpha = 0.05;
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(width, 0);
+            ctx.strokeStyle = '#D4FF00';
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = 0.4;
+            ctx.stroke();
+            ctx.restore();
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        window.addEventListener('mousemove', (e) => {
+            // Adjust for scroll position for absolute canvas
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+
+        init();
+        draw();
+    </script>
+</body>
+</html>

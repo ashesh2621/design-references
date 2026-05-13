@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Hero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#080c0a',
+                            panel: '#101613',
+                            accent: '#fde047',
+                            muted: '#87928c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-hidden h-screen w-full relative selection:bg-brand-accent selection:text-black">
+
+    <!-- Background Environment -->
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/005600e5-f6ab-4e59-bc86-eaeb02797dfa_1600w.jpg'); background-size: cover; background-position: center; opacity: 0.15; filter: contrast(1.2) grayscale(0.5);"></div>
+
+    <!-- Dark/Green Overlays for Mood -->
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 50% 50%, rgba(12, 25, 18, 0.4) 0%, #080c0a 80%);"></div>
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background: linear-gradient(to bottom, #080c0a 0%, transparent 20%, transparent 80%, #080c0a 100%);"></div>
+
+    <!-- Ambient Center Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] max-w-3xl aspect-square z-0 pointer-events-none rounded-full" style="background: radial-gradient(circle, rgba(253, 224, 71, 0.03) 0%, transparent 60%); filter: blur(60px);" id="ambient-glow"></div>
+
+    <!-- Floating Particles Container -->
+    <div id="particles-container" class="absolute inset-0 z-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- Header -->
+    <header class="absolute top-0 left-0 w-full p-6 md:p-10 flex justify-between items-start z-20">
+        <!-- Avatar & Info -->
+        <div class="flex items-center gap-4 group cursor-pointer">
+            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border border-white/10" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg'); background-size: cover; background-position: center;"></div>
+            <div class="flex flex-col">
+                <span class="text-sm font-medium tracking-tight text-gray-200 group-hover:text-white transition-colors" style="transition-duration: 300ms;">Avery Chen</span>
+                <span class="text-xs font-normal text-brand-muted">Product Designer</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-8">
+            <!-- Language Switch -->
+            <div class="hidden md:flex items-center gap-3 text-xs font-medium tracking-tight">
+                <span class="text-brand-muted hover:text-gray-300 cursor-pointer transition-colors" style="transition-duration: 300ms;">ua</span>
+                <span class="text-white cursor-pointer">en</span>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-2">
+                <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all text-gray-400 hover:text-white hover:shadow-[0_0_12px_rgba(255,255,255,0.1)]" style="transition-duration: 300ms;">
+                    <iconify-icon icon="solar:plain-linear" width="16"></iconify-icon>
+                </a>
+                <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all text-gray-400 hover:text-white hover:shadow-[0_0_12px_rgba(255,255,255,0.1)]" style="transition-duration: 300ms;">
+                    <iconify-icon icon="solar:basketball-linear" width="16"></iconify-icon>
+                </a>
+                <a href="#" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all text-gray-400 hover:text-white hover:shadow-[0_0_12px_rgba(255,255,255,0.1)]" style="transition-duration: 300ms;">
+                    <iconify-icon icon="solar:case-linear" width="16"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full h-full flex flex-col items-center justify-center px-4" id="parallax-container">
+
+        <!-- Terminal Panel -->
+        <div class="w-full max-w-2xl bg-brand-panel/60 border border-white/5 rounded-2xl p-6 md:p-10 mb-8 shadow-2xl relative overflow-hidden" style="backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+
+            <!-- Subtle internal glow -->
+            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.03) 0%, transparent 70%);"></div>
+
+            <div class="flex flex-col gap-3 font-mono text-xs md:text-sm tracking-tight" id="terminal-lines">
+                <!-- Line 1 -->
+                <div class="flex items-start gap-3 text-gray-400 terminal-line opacity-0" style="transform: translateY(10px);">
+                    <span class="opacity-50 min-w-[1.5rem]">01</span>
+                    <span class="opacity-50">&lt;</span>
+                    <div class="text-gray-300 flex flex-wrap gap-x-1.5 gap-y-1 text-container">
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">Hello,</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">I</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">design</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block text-brand-accent/90" style="transform: translateY(100%);">digital</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block text-brand-accent/90" style="transform: translateY(100%);">experiences</span></span>
+                    </div>
+                    <span class="opacity-50 ml-auto md:ml-0">&gt;</span>
+                </div>
+
+                <!-- Line 2 -->
+                <div class="flex items-start gap-3 text-gray-400 terminal-line opacity-0" style="transform: translateY(10px);">
+                    <span class="opacity-50 min-w-[1.5rem]">02</span>
+                    <span class="opacity-50">&lt;</span>
+                    <div class="text-gray-300 flex flex-wrap gap-x-1.5 gap-y-1 text-container">
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">From</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">idea</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">to</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block text-brand-accent/90" style="transform: translateY(100%);">fully</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block text-brand-accent/90" style="transform: translateY(100%);">built</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block text-brand-accent/90" style="transform: translateY(100%);">products</span></span>
+                    </div>
+                    <span class="opacity-50 ml-auto md:ml-0">&gt;</span>
+                </div>
+
+                <!-- Line 3 -->
+                <div class="flex items-start gap-3 text-gray-400 terminal-line opacity-0" style="transform: translateY(10px);">
+                    <span class="opacity-50 min-w-[1.5rem]">03</span>
+                    <span class="opacity-50">&lt;</span>
+                    <div class="text-gray-300 flex flex-wrap gap-x-1.5 gap-y-1 text-container">
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">No</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">templates,</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">only</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">custom</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">systems</span></span>
+                    </div>
+                    <span class="opacity-50 ml-auto md:ml-0">&gt;</span>
+                </div>
+
+                <!-- Line 4 -->
+                <div class="flex items-start gap-3 text-gray-400 terminal-line opacity-0" style="transform: translateY(10px);">
+                    <span class="opacity-50 min-w-[1.5rem]">04</span>
+                    <span class="opacity-50">&lt;</span>
+                    <div class="text-gray-300 flex flex-wrap gap-x-1.5 gap-y-1 text-container">
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">Fast</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">execution,</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">clean</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">structure</span></span>
+                    </div>
+                    <span class="opacity-50 ml-auto md:ml-0">&gt;</span>
+                </div>
+
+                <!-- Line 5 -->
+                <div class="flex items-start gap-3 text-gray-400 terminal-line opacity-0" style="transform: translateY(10px);">
+                    <span class="opacity-50 min-w-[1.5rem]">05</span>
+                    <span class="opacity-50">&lt;</span>
+                    <div class="text-gray-300 flex flex-wrap gap-x-1.5 gap-y-1 text-container">
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">Built</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">for</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">scale</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">and</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">performance</span></span>
+                    </div>
+                    <span class="opacity-50 ml-auto md:ml-0">&gt;</span>
+                </div>
+
+                <!-- Line 6 -->
+                <div class="flex items-start gap-3 text-brand-accent/80 terminal-line opacity-0" style="transform: translateY(10px);">
+                    <span class="opacity-50 min-w-[1.5rem]">06</span>
+                    <span class="opacity-50">&lt;</span>
+                    <div class="flex flex-wrap gap-x-1.5 gap-y-1 text-container items-center relative">
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">Ready</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">to</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">launch</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">something</span></span>
+                        <span style="overflow: hidden; display: inline-flex;"><span class="word inline-block" style="transform: translateY(100%);">new?</span></span>
+                        <div id="cursor" class="w-2 h-4 bg-brand-accent ml-1 opacity-0" style="transition: opacity 0.1s;"></div>
+                    </div>
+                    <span class="opacity-50 ml-auto md:ml-0">&gt;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="w-full max-w-sm flex flex-col gap-4 cta-container opacity-0" style="transform: translateY(20px);">
+            <button class="w-full bg-brand-accent text-[#1a1a1a] font-medium tracking-tight text-sm py-4 px-6 rounded-xl flex items-center justify-center gap-3 hover:bg-[#fef08a] transition-all relative overflow-hidden group shadow-[0_0_24px_rgba(253,224,71,0.15)] hover:shadow-[0_0_32px_rgba(253,224,71,0.25)]" style="transition-duration: 300ms;">
+                <span class="relative z-10">Start a Project</span>
+                <iconify-icon icon="solar:arrow-right-linear" width="18" class="relative z-10 group-hover:translate-x-1 transition-transform" style="transition-duration: 300ms;"></iconify-icon>
+                <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0 rounded-xl" style="transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"></div>
+            </button>
+
+            <button class="w-full bg-transparent border border-white/10 text-gray-300 font-medium tracking-tight text-sm py-4 px-6 rounded-xl hover:bg-white/5 hover:text-white hover:border-white/20 transition-all" style="transition-duration: 300ms;">
+                Explore Work
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", (event) => {
+
+            // 1. Initial Timeline: Masked Staggered Word Reveal
+            const tl = gsap.timeline({ delay: 0.2 });
+
+            const lines = document.querySelectorAll('.terminal-line');
+
+            lines.forEach((line, index) => {
+                const words = line.querySelectorAll('.word');
+
+                // Fade in the line container slightly
+                tl.to(line, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.1,
+                    ease: "power2.out"
+                }, index * 0.3); // Stagger lines
+
+                // Masked reveal for words inside the line
+                if(words.length > 0) {
+                    tl.to(words, {
+                        y: "0%",
+                        duration: 0.4,
+                        stagger: 0.04,
+                        ease: "power3.out"
+                    }, "<"); // Start slightly after line appears
+                }
+            });
+
+            // 2. Reveal CTAs after terminal text
+            tl.to('.cta-container', {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: "power3.out"
+            }, "-=0.2");
+
+            // 3. Blinking Cursor logic (starts after timeline completes)
+            tl.call(() => {
+                const cursor = document.getElementById('cursor');
+                let isVisible = false;
+                setInterval(() => {
+                    isVisible = !isVisible;
+                    cursor.style.opacity = isVisible ? '1' : '0';
+                }, 530);
+            });
+
+            // 4. Parallax & Particles (Vanilla JS implementation to avoid style tags)
+            const container = document.getElementById('parallax-container');
+            const ambientGlow = document.getElementById('ambient-glow');
+            const particlesContainer = document.getElementById('particles-container');
+
+            // Generate particles
+            const particleCount = 20;
+            const particles = [];
+
+            for(let i=0; i<particleCount; i++) {
+                const p = document.createElement('div');
+                p.className = 'absolute rounded-full pointer-events-none bg-brand-accent/20 blur-[1px]';
+
+                // Random properties
+                const size = Math.random() * 4 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const speedY = Math.random() * 0.3 + 0.1;
+                const opacity = Math.random() * 0.5 + 0.1;
+
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${x}vw`;
+                p.style.top = `${y}vh`;
+                p.style.opacity = opacity;
+
+                particlesContainer.appendChild(p);
+                particles.push({ element: p, y: y, speedY: speedY });
+            }
+
+            // Animation loop for particles and breathing glow
+            let time = 0;
+            function animate() {
+                time += 0.01;
+
+                // Move particles slowly up
+                particles.forEach(p => {
+                    p.y -= p.speedY;
+                    if(p.y < -10) p.y = 110; // reset to bottom
+                    p.element.style.top = `${p.y}vh`;
+                    // subtle horizontal drift
+                    p.element.style.transform = `translateX(${Math.sin(time + p.y) * 10}px)`;
+                });
+
+                // Breathing glow
+                const breathe = (Math.sin(time * 2) + 1) / 2; // 0 to 1
+                ambientGlow.style.opacity = 0.5 + (breathe * 0.5);
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            // Subtle mouse parallax
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX / window.innerWidth - 0.5;
+                const mouseY = e.clientY / window.innerHeight - 0.5;
+
+                gsap.to(container, {
+                    x: mouseX * -15,
+                    y: mouseY * -15,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+
+                gsap.to(ambientGlow, {
+                    x: mouseX * -30,
+                    y: mouseY * -30,
+                    duration: 1.5,
+                    ease: "power2.out"
+                });
+
+                gsap.to(particlesContainer, {
+                    x: mouseX * -40,
+                    y: mouseY * -40,
+                    duration: 2,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

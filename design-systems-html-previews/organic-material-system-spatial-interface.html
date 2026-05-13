@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Material System - Spatial Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-stone-100 text-stone-900 font-sans antialiased overflow-hidden w-screen h-screen m-0 p-0 selection:bg-orange-700 selection:text-white">
+
+    <!-- WebGL Background Layer -->
+    <canvas id="webgl-canvas" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-40"></canvas>
+
+    <!-- Master 3D Perspective Container -->
+    <main class="relative z-10 w-screen h-screen flex items-center justify-center" style="perspective: 1400px;">
+
+        <!-- Interactive Hint -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-stone-500 pointer-events-none z-50">
+            <iconify-icon icon="solar:cursor-hover-linear" stroke-width="1.5" class="text-3xl animate-pulse"></iconify-icon>
+            <span class="text-xs font-extralight tracking-widest uppercase">Engage Depth</span>
+        </div>
+
+        <!-- 3D Scene Wrapper -->
+        <div id="composition-container" class="relative w-[90vw] sm:w-[75vw] lg:w-[900px] h-[75vh] lg:h-[650px] cursor-crosshair" style="transform-style: preserve-3d;">
+
+            <!-- Layer 07: Onyx Stone (Deepest Base) -->
+            <div class="color-card absolute shadow-2xl shadow-stone-900/40 flex flex-col justify-between p-4 sm:p-5 bg-stone-900 border border-stone-800 rounded-sm"
+                 style="top: 8%; left: 2%; width: 32%; height: 28%; transform-style: preserve-3d;"
+                 data-ex="-90" data-ey="-70" data-ez="-250" data-erx="-8" data-ery="-6" data-erz="-12">
+                <div class="flex items-start gap-3">
+                    <span class="text-xs font-extralight text-stone-500 tracking-wider">LYR-07</span>
+                    <h2 class="text-sm sm:text-base lg:text-lg font-extralight tracking-tight text-stone-100 uppercase reveal-text leading-none">ONYX STONE</h2>
+                </div>
+                <div class="text-stone-400 flex justify-between items-end">
+                    <div>
+                        <p class="text-xs font-light text-stone-300">#1C1917</p>
+                        <p class="text-xs font-extralight mt-1 text-stone-500">R:28 G:25 B:23</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 05: Alabaster Matte -->
+            <div class="color-card absolute shadow-xl shadow-stone-300/50 flex flex-col justify-between p-4 sm:p-6 bg-stone-50 border border-stone-200/50 rounded-sm"
+                 style="top: 18%; left: 22%; width: 38%; height: 42%; transform-style: preserve-3d;"
+                 data-ex="-20" data-ey="-50" data-ez="-80" data-erx="-3" data-ery="2" data-erz="4">
+                <div class="flex justify-between items-start w-full">
+                    <h2 class="text-sm sm:text-lg lg:text-xl font-light tracking-tight text-stone-800 uppercase reveal-text max-w-[70%] leading-none">ALABASTER MATTE</h2>
+                    <span class="text-xs font-extralight text-stone-400 tracking-wider">LYR-05</span>
+                </div>
+                <div class="text-stone-600">
+                    <p class="text-xs font-light text-stone-800">#FAFAF9</p>
+                    <p class="text-xs font-extralight mt-1 text-stone-400">R:250 G:250 B:249</p>
+                </div>
+            </div>
+
+            <!-- Layer 02: Forest Canopy -->
+            <div class="color-card absolute shadow-2xl shadow-emerald-950/30 flex flex-col justify-between p-4 sm:p-5 bg-emerald-900 rounded-sm"
+                 style="top: 58%; left: 8%; width: 38%; height: 22%; transform-style: preserve-3d;"
+                 data-ex="-110" data-ey="90" data-ez="20" data-erx="8" data-ery="-12" data-erz="6">
+                <div class="flex justify-between items-start w-full">
+                    <h2 class="text-sm sm:text-base lg:text-lg font-extralight tracking-tight text-emerald-50 uppercase reveal-text max-w-[70%] leading-none">FOREST CANOPY</h2>
+                    <span class="text-xs font-extralight text-emerald-300/60 tracking-wider">LYR-02</span>
+                </div>
+                <div class="text-emerald-100/90">
+                    <p class="text-xs font-light">#064E3B</p>
+                    <p class="text-xs font-extralight mt-1 text-emerald-300/60">R:6 G:78 B:59</p>
+                </div>
+            </div>
+
+            <!-- Layer 01: Burnt Terracotta (Core Focus) -->
+            <div class="color-card absolute shadow-[0_20px_60px_rgba(194,65,12,0.25)] flex flex-col justify-between p-4 sm:p-6 lg:p-8 bg-orange-700 rounded-sm border border-orange-600/50"
+                 style="top: 28%; left: 32%; width: 38%; height: 44%; transform-style: preserve-3d;"
+                 data-ex="30" data-ey="15" data-ez="120" data-erx="4" data-ery="8" data-erz="-6">
+                <div class="flex justify-between items-start w-full">
+                    <h2 class="text-base sm:text-lg lg:text-3xl font-extralight tracking-tight text-white uppercase reveal-text max-w-[85%] leading-tight drop-shadow-sm">BURNT TERRACOTTA</h2>
+                    <span class="text-xs font-normal text-orange-950/80 tracking-wider bg-white/30 px-2 py-1 rounded-sm backdrop-blur-sm">LYR-01</span>
+                </div>
+                <div class="text-white mt-8">
+                    <p class="text-xs font-light tracking-wide">#C2410C</p>
+                    <p class="text-xs font-extralight mt-1 text-orange-100/80">R:194 G:65 B:12</p>
+                </div>
+            </div>
+
+            <!-- Layer 04: Golden Ochre -->
+            <div class="color-card absolute shadow-2xl shadow-amber-900/20 overflow-hidden bg-amber-400 rounded-sm"
+                 style="top: 12%; left: 65%; width: 22%; height: 55%; transform-style: preserve-3d;"
+                 data-ex="130" data-ey="-110" data-ez="180" data-erx="-12" data-ery="18" data-erz="12">
+                <span class="absolute top-5 left-5 text-xs font-extralight text-amber-900/60 tracking-wider z-10">LYR-04</span>
+                <div class="absolute right-6 sm:right-8 top-1/2 w-0 h-0 flex items-center justify-center pointer-events-none z-10">
+                    <h2 class="origin-center -rotate-90 text-sm sm:text-base lg:text-xl font-extralight tracking-tight text-amber-950 uppercase reveal-text whitespace-nowrap">GOLDEN OCHRE</h2>
+                </div>
+                <div class="absolute bottom-8 left-5 flex items-start justify-start w-0 h-0 pointer-events-none z-10">
+                    <div class="origin-bottom-left -rotate-90 whitespace-nowrap text-amber-900">
+                        <p class="text-xs font-light">#FBBF24</p>
+                        <p class="text-xs font-extralight mt-1 text-amber-800/80">R:251 G:191 B:36</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 03: Dusty Rose -->
+            <div class="color-card absolute shadow-xl shadow-stone-400/30 flex flex-col justify-between p-4 sm:p-6 bg-rose-200 rounded-sm border border-rose-100"
+                 style="top: 65%; left: 42%; width: 42%; height: 25%; transform-style: preserve-3d;"
+                 data-ex="150" data-ey="130" data-ez="280" data-erx="12" data-ery="8" data-erz="-8">
+                <div class="w-full flex justify-between items-center border-b border-rose-300/40 pb-3">
+                    <span class="text-xs font-light text-rose-900">#FECDD3</span>
+                    <span class="text-xs font-extralight text-rose-800 tracking-wider">LYR-03</span>
+                </div>
+                <div class="flex flex-col justify-end h-full pt-4">
+                     <p class="text-xs font-extralight text-rose-700 mb-2 self-end">R:254 G:205 B:211</p>
+                     <h2 class="text-base sm:text-lg lg:text-2xl font-light tracking-tight text-rose-950 uppercase reveal-text text-left">DUSTY ROSE</h2>
+                </div>
+            </div>
+
+            <!-- Layer 06: Midnight Clay (Apex Layer) -->
+            <div class="color-card absolute shadow-[0_15px_40px_rgba(69,10,10,0.2)] flex flex-col justify-between p-4 sm:p-5 bg-red-950 rounded-sm"
+                 style="top: 22%; left: 12%; width: 28%; height: 28%; transform-style: preserve-3d;"
+                 data-ex="-140" data-ey="-30" data-ez="450" data-erx="2" data-ery="-18" data-erz="18">
+                <div class="flex justify-between items-start w-full">
+                    <h2 class="text-sm sm:text-base lg:text-xl font-extralight tracking-tight text-red-50 uppercase reveal-text max-w-[80%] leading-none drop-shadow-sm">MIDNIGHT CLAY</h2>
+                    <span class="text-xs font-extralight text-red-300/60 tracking-wider">LYR-06</span>
+                </div>
+                <div class="text-red-100 mt-4">
+                    <p class="text-xs font-light">#450A0A</p>
+                    <p class="text-xs font-extralight mt-1 text-red-200/80">R:69 G:10 B:10</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const revealElements = document.querySelectorAll('.reveal-text');
+            revealElements.forEach(el => {
+                const text = el.innerText;
+                const words = text.split(' ');
+                el.innerHTML = '';
+                words.forEach(word => {
+                    const wordContainer = document.createElement('span');
+                    wordContainer.style.cssText = 'overflow: hidden; display: inline-flex; margin-right: 0.25em; vertical-align: top;';
+                    const wordInner = document.createElement('span');
+                    wordInner.innerText = word;
+                    wordInner.style.cssText = 'display: inline-block; transform: translateY(110%); will-change: transform; opacity: 0;';
+                    wordInner.className = 'reveal-word-inner';
+                    wordContainer.appendChild(wordInner);
+                    el.appendChild(wordContainer);
+                });
+            });
+
+            const cards = document.querySelectorAll('.color-card');
+            cards.forEach(card => {
+                const wordsInCard = card.querySelectorAll('.reveal-word-inner');
+                if(wordsInCard.length > 0) {
+                    gsap.to(wordsInCard, {
+                        y: '0%',
+                        opacity: 1,
+                        duration: 1.2,
+                        stagger: 0.1,
+                        ease: "power3.out",
+                        delay: 0.3,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top bottom",
+                        }
+                    });
+                }
+            });
+
+            const container = document.getElementById('composition-container');
+            const isMobile = window.innerWidth < 768;
+            const explodeFactor = isMobile ? 0.35 : 1.1;
+
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 2;
+                const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+                gsap.to(container, {
+                    rotationX: -y * 15,
+                    rotationY: x * 15,
+                    duration: 2,
+                    ease: "sine.out"
+                });
+            });
+
+            container.addEventListener('mouseenter', () => {
+                cards.forEach(card => {
+                    gsap.to(card, {
+                        x: parseFloat(card.dataset.ex) * explodeFactor,
+                        y: parseFloat(card.dataset.ey) * explodeFactor,
+                        z: parseFloat(card.dataset.ez) * explodeFactor,
+                        rotationX: parseFloat(card.dataset.erx),
+                        rotationY: parseFloat(card.dataset.ery),
+                        rotationZ: parseFloat(card.dataset.erz),
+                        duration: 1.4,
+                        ease: "back.out(1.2)"
+                    });
+                });
+            });
+
+            container.addEventListener('mouseleave', () => {
+                cards.forEach(card => {
+                    gsap.to(card, {
+                        x: 0,
+                        y: 0,
+                        z: 0,
+                        rotationX: 0,
+                        rotationY: 0,
+                        rotationZ: 0,
+                        duration: 1.2,
+                        ease: "power4.out"
+                    });
+                });
+            });
+        });
+
+        const canvas = document.querySelector('#webgl-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        camera.position.z = 45;
+
+        // Soft stone-colored network for light theme
+        const material = new THREE.LineBasicMaterial({
+            color: 0x78716C,
+            transparent: true,
+            opacity: 0.25,
+            blending: THREE.NormalBlending
+        });
+
+        const particleCount = 120;
+        const positions = new Float32Array(particleCount * 3);
+        const velocities = [];
+
+        for (let i = 0; i < particleCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 140;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 140;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+            velocities.push({
+                x: (Math.random() - 0.5) * 0.03,
+                y: (Math.random() - 0.5) * 0.03,
+                z: (Math.random() - 0.5) * 0.01
+            });
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const lineGroup = new THREE.Group();
+        scene.add(lineGroup);
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const maxDistance = 20;
+        const maxDistSq = maxDistance * maxDistance;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const posAttr = geometry.attributes.position;
+            const posArray = posAttr.array;
+
+            for (let i = 0; i < particleCount; i++) {
+                const i3 = i * 3;
+                posArray[i3] += velocities[i].x;
+                posArray[i3 + 1] += velocities[i].y;
+                posArray[i3 + 2] += velocities[i].z;
+
+                if (posArray[i3] > 70 || posArray[i3] < -70) velocities[i].x *= -1;
+                if (posArray[i3 + 1] > 70 || posArray[i3 + 1] < -70) velocities[i].y *= -1;
+                if (posArray[i3 + 2] > 20 || posArray[i3 + 2] < -20) velocities[i].z *= -1;
+            }
+
+            while(lineGroup.children.length > 0){
+                const child = lineGroup.children[0];
+                lineGroup.remove(child);
+                child.geometry.dispose();
+            }
+
+            const linePositions = [];
+            for (let i = 0; i < particleCount; i++) {
+                const i3 = i * 3;
+                for (let j = i + 1; j < particleCount; j++) {
+                    const j3 = j * 3;
+                    const dx = posArray[i3] - posArray[j3];
+                    const dy = posArray[i3 + 1] - posArray[j3 + 1];
+                    const dz = posArray[i3 + 2] - posArray[j3 + 2];
+                    const distSq = dx*dx + dy*dy + dz*dz;
+
+                    if (distSq < maxDistSq) {
+                        linePositions.push(
+                            posArray[i3], posArray[i3 + 1], posArray[i3 + 2],
+                            posArray[j3], posArray[j3 + 1], posArray[j3 + 2]
+                        );
+                    }
+                }
+            }
+
+            if(linePositions.length > 0) {
+                const lineGeom = new THREE.BufferGeometry();
+                lineGeom.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+                const lines = new THREE.LineSegments(lineGeom, material);
+                lineGroup.add(lines);
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

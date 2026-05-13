@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hadal Descent | Private Abyssal Exploration</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+--nightscape: #020B1A;
+--bioluminescence: #00F5FF;
+--void: #050505;
+--bone: #F9F9F9;
+}
+body {
+background-color: var(--void);
+color: var(--bone);
+font-family: 'JetBrains Mono', monospace;
+overflow-x: hidden;
+scroll-behavior: smooth;
+}
+h1, h2, .serif {
+font-family: 'Playfair Display', serif;
+letter-spacing: -0.02em;
+}
+/* Grain Overlay */
+.noise-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 50;
+opacity: 0.04;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 4px;
+}
+::-webkit-scrollbar-track {
+background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+background: var(--bioluminescence);
+}
+canvas#webgl {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+opacity: 0.7;
+}
+.pressure-gauge {
+position: fixed;
+right: 40px;
+top: 50%;
+transform: translateY(-50%);
+z-index: 100;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+}
+.gauge-bar {
+width: 2px;
+height: 200px;
+background: rgba(249, 249, 249, 0.1);
+position: relative;
+}
+.gauge-fill {
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+background: var(--bioluminescence);
+transition: height 0.1s ease-out;
+box-shadow: 0 0 15px var(--bioluminescence);
+}
+.section-tag {
+font-size: 0.7rem;
+text-transform: uppercase;
+letter-spacing: 0.3em;
+color: var(--bioluminescence);
+margin-bottom: 1rem;
+display: block;
+}
+.glass-panel {
+background: rgba(2, 11, 26, 0.4);
+backdrop-filter: blur(10px);
+border-left: 1px solid rgba(0, 245, 255, 0.2);
+padding: 2rem;
+transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.glass-panel:hover {
+border-left: 1px solid var(--bioluminescence);
+transform: translateX(10px);
+}
+.parallax-layer {
+transition: transform 0.1s ease-out;
+}
+.film-noir-img {
+filter: grayscale(1) contrast(1.2) brightness(0.8);
+mix-blend-mode: screen;
+transition: filter 0.5s ease;
+}
+.film-noir-img:hover {
+filter: grayscale(0.5) contrast(1.1) brightness(0.9);
+}
+.monospaced-label {
+font-size: 10px;
+color: rgba(249, 249, 249, 0.5);
+line-height: 1.2;
+}
+@keyframes pulse-cyan {
+0%, 100% { opacity: 0.8; }
+50% { opacity: 1; text-shadow: 0 0 10px var(--bioluminescence); }
+}
+.pulse {
+animation: pulse-cyan 3s infinite;
+}
+</style></head>
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+    <div class="noise-overlay"></div>
+    <canvas id="webgl"></canvas>
+
+    <!-- UI Elements -->
+    <div class="pressure-gauge hidden md:flex">
+        <span class="monospaced-label">PRESS.</span>
+        <div class="gauge-bar">
+            <div id="gaugeFill" class="gauge-fill" style="height: 0%"></div>
+        </div>
+        <span id="depthDisplay" class="text-[10px] text-[#00F5FF]">0000m</span>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full p-8 z-50 flex justify-between items-start pointer-events-none">
+        <div class="pointer-events-auto">
+            <span class="block text-xs font-light tracking-[0.4em] opacity-50">EST. 1924</span>
+            <div class="serif text-3xl font-bold">THE HADAL</div>
+        </div>
+        <div class="text-right pointer-events-auto hidden md:block">
+            <div class="monospaced-label">COORDINATES: 11.3493° N, 142.1996° E</div>
+            <div class="monospaced-label">STATUS: SUBMERGED</div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center px-8 md:px-24">
+            <div class="max-w-5xl">
+                <span class="section-tag pulse">Initiating Descent Protocol</span>
+                <h1 class="text-6xl md:text-[12rem] leading-[0.85] serif mb-12 italic">The Abyss <br>is <span class="text-[#00F5FF]">Calling.</span></h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-24">
+                    <div class="glass-panel">
+                        <p class="text-sm leading-relaxed opacity-80">
+                            Private Abyssal Exploration for the select few. We navigate the silence of the trenches where history dissolves and the weight of the ocean becomes the only reality.
+                        </p>
+                    </div>
+                    <div class="flex items-end justify-end">
+                        <div class="monospaced-label text-right border-r border-cyan-500 pr-4">
+                            CRUSH DEPTH: 11,000M<br>
+                            TEMPERATURE: 1°C<br>
+                            VISIBILITY: 0.00%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Asymmetrical Content Section 1 -->
+        <section class="min-h-screen py-32 px-8 md:px-24 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row gap-24 items-center">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute -top-10 -left-10 text-[10rem] serif opacity-5 pointer-events-none">01</div>
+                    <!-- Mock Image using Div -->
+                    <div class="w-full aspect-[4/5] bg-[#020B1A] border border-white/10 flex items-center justify-center overflow-hidden">
+                        <div class="w-full h-full film-noir-img bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1551244072-5d12893278ab?auto=format&fit=crop&q=80&w=1200');"></div>
+                    </div>
+                    <div class="mt-4 monospaced-label">FIG 1A: ARCHETYPAL SUBMERSIBLE V-01 "WRAITH"</div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <span class="section-tag">Engineering</span>
+                    <h2 class="text-5xl md:text-7xl serif mb-8">Titanium <br>Solitude</h2>
+                    <p class="text-lg leading-relaxed opacity-70 mb-12">
+                        Our vessels are forged from grade 5 titanium and reinforced synthetic diamonds. They are not built for observation; they are built for immersion. Experience the crushing pressure of the deep from within a cocoon of absolute silence.
+                    </p>
+                    <button class="px-8 py-4 border border-white/20 hover:border-cyan-400 transition-colors group">
+                        <span class="text-xs tracking-widest flex items-center gap-4">
+                            EXPLORE THE FLEET
+                            <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Annotation Section -->
+        <section class="min-h-screen py-32 px-8 md:px-24 bg-gradient-to-b from-transparent to-[#020B1A]">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="border-t border-white/10 pt-8">
+                    <h3 class="serif text-2xl mb-4">Bio-Luminescence</h3>
+                    <p class="text-xs opacity-60 leading-relaxed">
+                        Artificial light is an intrusion. We utilize bioluminescent simulation to map the abyss without disturbing the ancient inhabitants of the void.
+                    </p>
+                </div>
+                <div class="border-t border-white/10 pt-8">
+                    <h3 class="serif text-2xl mb-4">Pressure Mapping</h3>
+                    <p class="text-xs opacity-60 leading-relaxed">
+                        Real-time ultrasonic transducers provide 3D topography of the seabed, revealing secrets hidden for millions of years under 8 tons of pressure per square inch.
+                    </p>
+                </div>
+                <div class="border-t border-white/10 pt-8">
+                    <h3 class="serif text-2xl mb-4">The Silence</h3>
+                    <p class="text-xs opacity-60 leading-relaxed">
+                        Our acoustic dampening tech ensures that the only sound you hear is the rhythmic pulsing of your own heart. Total isolation is the ultimate luxury.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Parallax Layered Visual -->
+            <div class="mt-32 relative h-[600px] flex items-center justify-center">
+                <div class="absolute w-[300px] md:w-[600px] aspect-square rounded-full border border-cyan-500/10 parallax-layer" data-speed="0.05"></div>
+                <div class="absolute w-[200px] md:w-[400px] aspect-square rounded-full border border-cyan-500/20 parallax-layer" data-speed="0.1"></div>
+                <div class="absolute w-[100px] md:w-[200px] aspect-square rounded-full border border-cyan-500/30 parallax-layer pulse" data-speed="0.15"></div>
+                <div class="text-center z-20">
+                    <h2 class="serif text-7xl italic">Depth defines us.</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Call to Action -->
+        <section class="py-48 px-8 text-center bg-[#020B1A]">
+            <span class="section-tag">Apply for Membership</span>
+            <h2 class="text-6xl md:text-9xl serif mb-12 italic">Join the Descent</h2>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#" class="inline-block bg-[#F9F9F9] text-black px-12 py-5 text-xs font-bold tracking-widest hover:bg-[#00F5FF] transition-colors">THE VOYAGE</a>
+                <a href="#" class="inline-block border border-white/20 px-12 py-5 text-xs font-bold tracking-widest hover:border-white transition-colors">THE LEGACY</a>
+            </div>
+            <div class="mt-48 flex flex-col items-center gap-4">
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center opacity-30">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                </div>
+                <p class="monospaced-label">© 1924-2024 HADAL EXPLORATION CO. ALL RIGHTS RESERVED.</p>
+            </div>
+        </section>
+    </main>
+
+    <script id="vertexShader" type="x-shader/x-vertex">
+        varying vec2 vUv;
+        void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    </script>
+
+    <script id="fragmentShader" type="x-shader/x-fragment">
+        uniform float time;
+        uniform vec2 resolution;
+        uniform vec2 mouse;
+        varying vec2 vUv;
+
+        // Simple noise function
+        float noise(vec2 p) {
+            return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+        }
+
+        void main() {
+            vec2 uv = vUv;
+            
+            // Refraction/Liquid Effect
+            float distortion = sin(uv.y * 10.0 + time * 0.5) * 0.05;
+            distortion += sin(uv.x * 8.0 - time * 0.3) * 0.03;
+            
+            // Mouse interaction
+            float distToMouse = distance(uv, mouse);
+            float mouseEffect = smoothstep(0.4, 0.0, distToMouse);
+            
+            vec3 color1 = vec3(0.007, 0.043, 0.101); // African Nightscape
+            vec3 color2 = vec3(0.019, 0.019, 0.019); // Absolute Void
+            vec3 bio = vec3(0.0, 0.96, 1.0); // Bioluminescence
+            
+            float bgMix = smoothstep(0.0, 1.0, uv.y + distortion);
+            vec3 baseColor = mix(color1, color2, bgMix);
+            
+            // Add mouse trail "ink"
+            baseColor += bio * mouseEffect * 0.2;
+            
+            // Vignette
+            float vignette = 1.0 - smoothstep(0.5, 1.5, distance(uv, vec2(0.5)));
+            baseColor *= vignette;
+
+            gl_FragColor = vec4(baseColor, 1.0);
+        }
+    </script>
+
+    <script>
+        // WebGL Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl'), antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const uniforms = {
+            time: { value: 1.0 },
+            resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+            mouse: { value: new THREE.Vector2(0.5, 0.5) }
+        };
+
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        const material = new THREE.ShaderMaterial({
+            uniforms: uniforms,
+            vertexShader: document.getElementById('vertexShader').textContent,
+            fragmentShader: document.getElementById('fragmentShader').textContent
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        // Interaction state
+        let targetMouseX = 0.5;
+        let targetMouseY = 0.5;
+        let currentMouseX = 0.5;
+        let currentMouseY = 0.5;
+
+        window.addEventListener('mousemove', (e) => {
+            targetMouseX = e.clientX / window.innerWidth;
+            targetMouseY = 1.0 - (e.clientY / window.innerHeight);
+        });
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            uniforms.resolution.value.set(window.innerWidth, window.innerHeight);
+        });
+
+        // Scroll Tracking
+        const gaugeFill = document.getElementById('gaugeFill');
+        const depthDisplay = document.getElementById('depthDisplay');
+        const parallaxLayers = document.querySelectorAll('.parallax-layer');
+
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight));
+            const depth = Math.floor(scrollPercent * 10924);
+            
+            // Update Gauge
+            gaugeFill.style.height = `${scrollPercent * 100}%`;
+            depthDisplay.innerText = `${depth.toString().padStart(4, '0')}m`;
+
+            // Parallax
+            parallaxLayers.forEach(layer => {
+                const speed = parseFloat(layer.getAttribute('data-speed'));
+                layer.style.transform = `translateY(${window.scrollY * speed}px)`;
+            });
+        });
+
+        // Animation Loop
+        function animate(t) {
+            requestAnimationFrame(animate);
+            
+            // Smooth mouse movement
+            currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+            uniforms.mouse.value.set(currentMouseX, currentMouseY);
+
+            uniforms.time.value = t / 1000;
+            renderer.render(scene, camera);
+        }
+
+        window.onload = () => {
+            animate(0);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPERSTREAM | Infrastructure at the Speed of Thought</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--cursor-x: 50%;
+--cursor-y: 50%;
+}
+body {
+background-color: #050505;
+color: #E0E6ED;
+font-family: 'Inter', sans-serif;
+background-image:
+linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-size: 40px 40px;
+overflow-x: hidden;
+}
+.font-mono {
+font-family: 'Fira Code', monospace;
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: #050505;
+}
+::-webkit-scrollbar-thumb {
+background: #1f1f1f;
+border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #333;
+}
+/* 3D Tilt for Editor */
+.editor-container {
+perspective: 1000px;
+}
+.editor-window {
+transform: rotateY(-10deg) rotateX(5deg);
+transition: transform 0.5s ease-out;
+transform-style: preserve-3d;
+}
+.editor-window:hover {
+transform: rotateY(-5deg) rotateX(2deg);
+}
+/* Beam Animation */
+@keyframes beam-border {
+0%, 100% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+}
+.beam-border {
+position: relative;
+z-index: 0;
+overflow: hidden;
+}
+.beam-border::before {
+content: '';
+position: absolute;
+z-index: -2;
+left: -50%;
+top: -50%;
+width: 200%;
+height: 200%;
+background-color: transparent;
+background-repeat: no-repeat;
+background-position: 0 0;
+background-image: conic-gradient(transparent, rgba(138, 43, 226, 0.8), transparent 30%);
+animation: rotate 4s linear infinite;
+}
+@keyframes rotate {
+100% { transform: rotate(1turn); }
+}
+/* Spotlight Effect */
+.spotlight-card {
+position: relative;
+overflow: hidden;
+}
+.spotlight-card::before {
+content: '';
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+z-index: 1;
+opacity: 0;
+transition: opacity 0.5s;
+pointer-events: none;
+}
+.spotlight-card:hover::before {
+opacity: 1;
+}
+.spotlight-card-border {
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(138, 43, 226, 0.4), transparent 40%);
+z-index: 0;
+opacity: 0;
+transition: opacity 0.5s;
+pointer-events: none;
+}
+.spotlight-card:hover .spotlight-card-border {
+opacity: 1;
+}
+/* Cursor Blink */
+.cursor-blink {
+animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+0%, 100% { opacity: 1; }
+50% { opacity: 0; }
+}
+/* Zigzag Line simulation */
+.pipeline-line {
+background-image: linear-gradient(to bottom, #333 50%, transparent 50%);
+background-size: 2px 20px;
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="antialiased selection:bg-[#8A2BE2] selection:text-white">
+
+    <!-- Gradient Globs -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-[-1]">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#8A2BE2] rounded-full mix-blend-screen opacity-[0.03] blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#00F0FF] rounded-full mix-blend-screen opacity-[0.03] blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation: The Command Palette -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl">
+        <div class="group relative flex items-center justify-between px-2 py-2 rounded-full border border-white/10 bg-[#050505]/60 backdrop-blur-md shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all hover:border-white/20">
+            <!-- Glow effect on hover container -->
+            <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none"></div>
+
+            <div class="flex items-center gap-1 pl-4">
+                <span class="font-bold tracking-tighter text-lg mr-4">HYPERSTREAM</span>
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#" class="px-3 py-1.5 text-xs text-gray-400 hover:text-white transition-colors rounded-md hover:bg-white/5">Docs</a>
+                    <a href="#" class="px-3 py-1.5 text-xs text-gray-400 hover:text-white transition-colors rounded-md hover:bg-white/5">API</a>
+                    <a href="#" class="px-3 py-1.5 text-xs text-gray-400 hover:text-white transition-colors rounded-md hover:bg-white/5">Pricing</a>
+                    <a href="#" class="px-3 py-1.5 text-xs text-gray-400 hover:text-white transition-colors rounded-md hover:bg-white/5">Changelog</a>
+                </div>
+            </div>
+
+            <button class="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-xs font-medium transition-all group-hover:shadow-[0_0_15px_rgba(138,43,226,0.3)]">
+                <span class="text-[#8A2BE2]"><span class="iconify" data-icon="lucide:terminal-square" data-width="14"></span></span>
+                Deploy
+                <kbd class="hidden sm:inline-block font-mono bg-black/50 px-1.5 py-0.5 rounded border border-white/10 text-[10px] text-gray-400">⌘+D</kbd>
+            </button>
+        </div>
+    </nav>
+
+    <main class="w-full max-w-7xl mx-auto px-6 pt-32 md:pt-48 pb-20">
+        
+        <!-- Hero Section: The Compiler -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-32">
+            <div class="space-y-8 z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8A2BE2]/10 border border-[#8A2BE2]/20 text-[#8A2BE2] text-xs font-mono">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8A2BE2] opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-[#8A2BE2]"></span>
+                    </span>
+                    v2.4.0 is live
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-semibold tracking-tighter leading-[1.1] text-transparent bg-clip-text bg-gradient-to-br from-white via-gray-200 to-gray-500">
+                    INFRASTRUCTURE<br>
+                    AT THE SPEED OF<br>
+                    <span id="typewriter" class="text-white"></span><span class="cursor-blink text-[#8A2BE2]">_</span>
+                </h1>
+
+                <p class="text-lg text-gray-400 max-w-md leading-relaxed">
+                    Hyperstream eliminates DevOps friction. Provision, scale, and monitor your backend with a single CLI command.
+                </p>
+
+                <div class="group relative inline-flex items-center">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-[#8A2BE2] to-[#00F0FF] rounded-lg blur opacity-30 group-hover:opacity-75 transition duration-200"></div>
+                    <button onclick="copyCommand()" class="relative flex items-center gap-4 bg-[#0A0A0A] border border-white/10 px-6 py-4 rounded-lg font-mono text-sm hover:bg-[#0f0f0f] transition-colors w-full sm:w-auto">
+                        <span class="text-[#00F0FF]">$</span>
+                        <span class="text-gray-300">npm install hyperstream</span>
+                        <span class="ml-4 text-gray-500 group-hover:text-white transition-colors">
+                            <span class="iconify" data-icon="lucide:copy" data-width="16"></span>
+                        </span>
+                    </button>
+                    <div id="copy-toast" class="absolute left-full ml-4 px-3 py-1 bg-white text-black text-xs font-medium rounded opacity-0 transition-opacity">Copied!</div>
+                </div>
+            </div>
+
+            <!-- Code Editor Window -->
+            <div class="editor-container hidden lg:block relative h-[500px]">
+                <div class="editor-window absolute inset-0 bg-[#0A0A0A] border border-white/10 rounded-xl shadow-2xl overflow-hidden beam-border">
+                    <!-- Title Bar -->
+                    <div class="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/5">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 font-mono">deploy.config.ts</div>
+                        <div class="w-10"></div>
+                    </div>
+                    <!-- Code Body -->
+                    <div class="p-6 font-mono text-sm leading-relaxed overflow-hidden">
+                        <div class="flex gap-4 group/code">
+                            <div class="flex flex-col text-right text-gray-600 select-none">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+                            </div>
+                            <div class="flex flex-col text-gray-400">
+                                <span class="text-[#8A2BE2]">import</span> { Stream } <span class="text-[#8A2BE2]">from</span> <span class="text-[#00F0FF]">'@hyperstream/core'</span>;
+                                <span>&nbsp;</span>
+                                <span class="text-gray-500">// Initialize instant cluster</span>
+                                <span><span class="text-[#8A2BE2]">const</span> <span class="text-yellow-200">app</span> = <span class="text-[#8A2BE2]">new</span> Stream({</span>
+                                <span class="pl-4 group-hover/code:text-[#00F0FF] transition-colors duration-300">region: <span class="text-[#00F0FF]">'us-east-1'</span>,</span>
+                                <span class="pl-4 group-hover/code:text-[#00F0FF] transition-colors duration-300">scaling: <span class="text-[#8A2BE2]">true</span>,</span>
+                                <span class="pl-4 group-hover/code:text-[#00F0FF] transition-colors duration-300">security: <span class="text-[#00F0FF]">'strict'</span></span>
+                                <span>});</span>
+                                <span>&nbsp;</span>
+                                <span>app.<span class="text-blue-400">deploy</span>(() => {</span>
+                                <span class="pl-4">console.<span class="text-yellow-200">log</span>(<span class="text-[#00F0FF]">'System Operational'</span>);</span>
+                                <span>});</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Glowing backdrop behind editor -->
+                <div class="absolute inset-0 bg-[#8A2BE2] opacity-20 blur-[100px] z-[-1] rounded-full"></div>
+            </div>
+        </section>
+
+        <!-- Social Proof: The Network -->
+        <section class="mb-32 border-y border-white/5 bg-white/[0.01]">
+            <div class="py-8 overflow-hidden relative">
+                <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#050505] to-transparent z-10"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#050505] to-transparent z-10"></div>
+                
+                <div class="text-center mb-6">
+                    <span class="text-xs font-mono text-gray-500 tracking-widest uppercase">Powering Next-Gen Stacks</span>
+                </div>
+
+                <div class="flex gap-12 justify-center flex-wrap items-center opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <!-- Placeholder Logos using simple text for strict adherence to "no images" if possible, but icons work better -->
+                    <div class="flex items-center gap-2 group cursor-default">
+                        <span class="iconify text-3xl group-hover:text-white transition-colors" data-icon="lucide:box"></span>
+                        <span class="font-bold tracking-tight text-xl text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-600 group-hover:from-white group-hover:to-gray-200">ACME</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-default">
+                        <span class="iconify text-3xl group-hover:text-blue-400 transition-colors" data-icon="lucide:hexagon"></span>
+                        <span class="font-bold tracking-tight text-xl text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-600 group-hover:from-blue-400 group-hover:to-blue-200">NEXUS</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-default">
+                        <span class="iconify text-3xl group-hover:text-emerald-400 transition-colors" data-icon="lucide:triangle"></span>
+                        <span class="font-bold tracking-tight text-xl text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-600 group-hover:from-emerald-400 group-hover:to-emerald-200">VERTEX</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-default">
+                        <span class="iconify text-3xl group-hover:text-purple-400 transition-colors" data-icon="lucide:circle-dashed"></span>
+                        <span class="font-bold tracking-tight text-xl text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-600 group-hover:from-purple-400 group-hover:to-purple-200">ORBIT</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-default">
+                        <span class="iconify text-3xl group-hover:text-orange-400 transition-colors" data-icon="lucide:zap"></span>
+                        <span class="font-bold tracking-tight text-xl text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-600 group-hover:from-orange-400 group-hover:to-orange-200">BOLT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Prop: The Pipeline -->
+        <section class="mb-32 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tighter mb-4">Zero-Config Deployments.</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Stop wrestling with YAML files. Push to git, and we handle the containerization, load balancing, and SSL automagically.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-px pipeline-line -translate-x-1/2 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+                    <div class="md:text-right md:pr-12 order-2 md:order-1">
+                        <h3 class="text-xl font-semibold text-white mb-2">Build</h3>
+                        <p class="text-gray-400 text-sm">Automatic detection of Node, Go, Rust, or Python environments. We construct the container image in < 500ms.</p>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#050505] border border-white/20 flex items-center justify-center text-[#8A2BE2] shadow-[0_0_20px_rgba(138,43,226,0.2)]">
+                        <span class="iconify" data-icon="lucide:package"></span>
+                    </div>
+                    <div class="pl-12 md:pl-0 order-3 md:order-2 md:hidden"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+                    <div class="hidden md:block order-1"></div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#050505] border border-white/20 flex items-center justify-center text-[#00F0FF] shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                        <span class="iconify" data-icon="lucide:upload-cloud"></span>
+                    </div>
+                    <div class="pl-12 md:pl-12 order-2">
+                        <h3 class="text-xl font-semibold text-white mb-2">Ship</h3>
+                        <p class="text-gray-400 text-sm">Global propagation to 35 edge locations. Zero-downtime rollouts with instant rollback capability.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:text-right md:pr-12 order-2 md:order-1">
+                        <h3 class="text-xl font-semibold text-white mb-2">Scale</h3>
+                        <p class="text-gray-400 text-sm">Predictive autoscaling based on request velocity. Scale to zero when idle, scale to infinity during spikes.</p>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#050505] border border-white/20 flex items-center justify-center text-white shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        <span class="iconify" data-icon="lucide:bar-chart-2"></span>
+                    </div>
+                    <div class="pl-12 md:pl-0 order-3 md:order-2 md:hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Changelog Section -->
+        <section class="mb-32 max-w-3xl mx-auto">
+            <h3 class="text-2xl font-semibold tracking-tight mb-8 flex items-center gap-3">
+                <span class="iconify" data-icon="lucide:git-commit-horizontal"></span>
+                Shipping Daily
+            </h3>
+            
+            <div class="relative border-l border-white/10 ml-3 space-y-8 pl-8">
+                <!-- Item 1 -->
+                <div class="group">
+                    <div class="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full border border-[#050505] bg-gray-600 group-hover:bg-[#8A2BE2] transition-colors"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 mb-2">
+                        <span class="font-mono text-sm text-[#8A2BE2]">v2.4.0</span>
+                        <span class="text-xs text-gray-500">Oct 24, 2023</span>
+                        <span class="text-[10px] uppercase tracking-wider font-semibold bg-[#8A2BE2]/10 text-[#8A2BE2] px-2 py-0.5 rounded border border-[#8A2BE2]/20">Feature</span>
+                    </div>
+                    <p class="text-gray-300 text-sm group-hover:text-white transition-colors">Reduced cold-start latency by 40% using new V8 isolate snapshots.</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group">
+                    <div class="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full border border-[#050505] bg-gray-600 group-hover:bg-[#00F0FF] transition-colors"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 mb-2">
+                        <span class="font-mono text-sm text-gray-400">v2.3.9</span>
+                        <span class="text-xs text-gray-500">Oct 22, 2023</span>
+                        <span class="text-[10px] uppercase tracking-wider font-semibold bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20">Fix</span>
+                    </div>
+                    <p class="text-gray-300 text-sm group-hover:text-white transition-colors">Patched SSL handshake timeout on Asia-Pacific edge nodes.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group">
+                    <div class="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full border border-[#050505] bg-gray-600 group-hover:bg-orange-400 transition-colors"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 mb-2">
+                        <span class="font-mono text-sm text-gray-400">v2.3.8</span>
+                        <span class="text-xs text-gray-500">Oct 20, 2023</span>
+                        <span class="text-[10px] uppercase tracking-wider font-semibold bg-gray-100/10 text-gray-300 px-2 py-0.5 rounded border border-white/10">Improvement</span>
+                    </div>
+                    <p class="text-gray-300 text-sm group-hover:text-white transition-colors">CLI build output is now 3x faster and supports localized caching.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing: The Resources -->
+        <section class="mb-32">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tighter">Predictable compute pricing.</h2>
+            </div>
+
+            <div id="cards" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Hobby -->
+                <div class="spotlight-card group rounded-2xl bg-[#0A0A0A] border border-white/10 p-1">
+                    <div class="spotlight-card-border rounded-2xl"></div>
+                    <div class="relative h-full bg-[#0A0A0A] rounded-xl p-8 flex flex-col z-10">
+                        <h3 class="text-lg font-medium text-gray-200">Hobby</h3>
+                        <div class="mt-4 mb-6">
+                            <span class="text-3xl font-bold text-white">$0</span>
+                            <span class="text-gray-500">/mo</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm text-gray-400">
+                                <span class="iconify text-gray-600" data-icon="lucide:check"></span> 100GB Bandwidth
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-400">
+                                <span class="iconify text-gray-600" data-icon="lucide:check"></span> 1 Project
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-400">
+                                <span class="iconify text-gray-600" data-icon="lucide:check"></span> Community Support
+                            </li>
+                        </ul>
+                        <button class="w-full py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/10 transition-colors">Start Instance</button>
+                    </div>
+                </div>
+
+                <!-- Pro -->
+                <div class="spotlight-card group rounded-2xl bg-[#0A0A0A] border border-[#8A2BE2]/50 p-1 shadow-[0_0_40px_rgba(138,43,226,0.1)]">
+                    <div class="spotlight-card-border rounded-2xl"></div>
+                    <div class="relative h-full bg-[#0A0A0A] rounded-xl p-8 flex flex-col z-10">
+                        <div class="absolute top-0 right-0 transform translate-x-2 -translate-y-2">
+                             <span class="inline-flex items-center gap-1 bg-[#8A2BE2] text-white text-[10px] font-bold px-2 py-1 rounded shadow-lg uppercase tracking-wider">
+                                <span class="iconify" data-icon="lucide:git-branch" data-width="10"></span> Popular
+                             </span>
+                        </div>
+                        <h3 class="text-lg font-medium text-[#E0E6ED]">Pro</h3>
+                        <div class="mt-4 mb-6">
+                            <span class="text-3xl font-bold text-white">$29</span>
+                            <span class="text-gray-500">/seat/mo</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <span class="iconify text-[#8A2BE2]" data-icon="lucide:check"></span> 1TB Bandwidth
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <span class="iconify text-[#8A2BE2]" data-icon="lucide:check"></span> Unlimited Projects
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <span class="iconify text-[#8A2BE2]" data-icon="lucide:check"></span> Edge Functions
+                            </li>
+                        </ul>
+                        <button class="w-full py-2 rounded-lg bg-[#8A2BE2] text-white text-sm font-semibold hover:bg-[#7a22cc] transition-colors shadow-lg shadow-[#8A2BE2]/25">Start Instance</button>
+                    </div>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="spotlight-card group rounded-2xl bg-[#0A0A0A] border border-white/10 p-1">
+                    <div class="spotlight-card-border rounded-2xl"></div>
+                    <div class="relative h-full bg-[#0A0A0A] rounded-xl p-8 flex flex-col z-10">
+                        <h3 class="text-lg font-medium text-gray-200">Enterprise</h3>
+                        <div class="mt-4 mb-6">
+                            <span class="text-3xl font-bold text-white">Custom</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm text-gray-400">
+                                <span class="iconify text-gray-600" data-icon="lucide:check"></span> Unlimited Bandwidth
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-400">
+                                <span class="iconify text-gray-600" data-icon="lucide:check"></span> SSO & SAML
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-400">
+                                <span class="iconify text-gray-600" data-icon="lucide:check"></span> Dedicated Support
+                            </li>
+                        </ul>
+                        <button class="w-full py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/10 transition-colors">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ: System Queries -->
+        <section class="mb-32 max-w-2xl mx-auto font-mono">
+            <h3 class="text-lg font-semibold mb-6 border-b border-white/10 pb-2">System Queries</h3>
+            
+            <div class="space-y-4">
+                <details class="group bg-[#0A0A0A] border border-white/10 rounded-lg open:border-[#00F0FF]/30 transition-colors">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer list-none text-sm text-gray-300 hover:text-white">
+                        <span><span class="text-gray-600 mr-2">></span> Is there an on-premise option?</span>
+                        <span class="iconify transform group-open:rotate-180 transition-transform text-gray-500" data-icon="lucide:chevron-down"></span>
+                    </summary>
+                    <div class="px-4 pb-4 pt-0 text-xs text-gray-400 leading-relaxed">
+                        <span class="text-[#00F0FF]">root@hyperstream:~$</span> Enterprise plans support VPC peering and self-hosted runners. Contact sales for the Docker image.<span class="cursor-blink">_</span>
+                    </div>
+                </details>
+
+                <details class="group bg-[#0A0A0A] border border-white/10 rounded-lg open:border-[#00F0FF]/30 transition-colors">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer list-none text-sm text-gray-300 hover:text-white">
+                        <span><span class="text-gray-600 mr-2">></span> Does it support Deno?</span>
+                        <span class="iconify transform group-open:rotate-180 transition-transform text-gray-500" data-icon="lucide:chevron-down"></span>
+                    </summary>
+                    <div class="px-4 pb-4 pt-0 text-xs text-gray-400 leading-relaxed">
+                        <span class="text-[#00F0FF]">root@hyperstream:~$</span> Yes. Runtime detection is automatic. Just include your deno.json config file.<span class="cursor-blink">_</span>
+                    </div>
+                </details>
+
+                <details class="group bg-[#0A0A0A] border border-white/10 rounded-lg open:border-[#00F0FF]/30 transition-colors">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer list-none text-sm text-gray-300 hover:text-white">
+                        <span><span class="text-gray-600 mr-2">></span> How do you handle DDoS?</span>
+                        <span class="iconify transform group-open:rotate-180 transition-transform text-gray-500" data-icon="lucide:chevron-down"></span>
+                    </summary>
+                    <div class="px-4 pb-4 pt-0 text-xs text-gray-400 leading-relaxed">
+                        <span class="text-[#00F0FF]">root@hyperstream:~$</span> Layer 3/4 and Layer 7 mitigation is active by default on all edges. No extra config required.<span class="cursor-blink">_</span>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer: System Status -->
+    <footer class="border-t border-white/10 bg-[#050505] relative z-20">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-12">
+                <div>
+                    <h2 class="text-2xl font-semibold tracking-tight mb-2">Ready to upgrade your workflow?</h2>
+                    <p class="text-gray-500 text-sm">Join 10,000+ developers shipping better software.</p>
+                </div>
+                <div class="flex gap-2 w-full md:max-w-md">
+                    <input type="email" placeholder="dev@company.com" class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#8A2BE2] transition-colors">
+                    <button class="px-6 py-2 bg-white text-black font-semibold text-sm rounded-lg hover:bg-gray-200 transition-colors">Initialize</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-xs font-mono text-green-500">All Systems Operational</span>
+                </div>
+                
+                <div class="flex gap-6 text-xs text-gray-600">
+                    <a href="#" class="hover:text-gray-400 transition-colors">Terms</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors">Security</a>
+                    <span class="text-gray-700">© 2023 Hyperstream Inc.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Typewriter Effect
+        const words = ["THOUGHT", "LIGHT", "CODE"];
+        const el = document.getElementById("typewriter");
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                el.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                el.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+            }
+
+            const speed = isDeleting ? 50 : 150;
+            setTimeout(type, speed);
+        }
+        type();
+
+        // Spotlight Effect
+        document.getElementById("cards").onmousemove = e => {
+            for(const card of document.getElementsByClassName("spotlight-card")) {
+                const rect = card.getBoundingClientRect(),
+                      x = e.clientX - rect.left,
+                      y = e.clientY - rect.top;
+
+                card.style.setProperty("--mouse-x", `${x}px`);
+                card.style.setProperty("--mouse-y", `${y}px`);
+            };
+        };
+
+        // Copy Command
+        function copyCommand() {
+            const text = "npm install hyperstream";
+            navigator.clipboard.writeText(text);
+            const toast = document.getElementById("copy-toast");
+            toast.style.opacity = "1";
+            setTimeout(() => toast.style.opacity = "0", 2000);
+        }
+    </script>
+</body>
+</html>

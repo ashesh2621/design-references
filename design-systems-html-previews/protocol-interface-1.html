@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- GSAP for sequenced motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Importing Geist for specific display/technical use -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-mono/style.css">
+    <style>
+        /* Minimal custom scrollbar for dark environment */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="bg-[#050505] text-white min-h-screen relative overflow-x-hidden selection:bg-[#9EFF00]/20 selection:text-[#9EFF00]" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Layer 0: Animated Particle Network (Motion / Telemetry) -->
+    <canvas id="particle-network" class="fixed inset-0 z-0 pointer-events-none opacity-80"></canvas>
+
+    <!-- Layer 0.5: Corner Laser Composition (WebGL) -->
+    <canvas id="corner-laser" class="fixed inset-0 z-[1] pointer-events-none mix-blend-screen opacity-30"></canvas>
+
+    <!-- Layer 1: Oversized Segmented Background Typography -->
+    <div class="fixed inset-0 z-[1] flex items-center justify-center pointer-events-none opacity-[0.02] overflow-hidden mix-blend-screen">
+        <h1 style="font-family: 'Geist', sans-serif;" class="text-[28vw] font-bold uppercase tracking-tighter leading-none whitespace-nowrap select-none">SYSTEM</h1>
+    </div>
+
+    <!-- Layer 2: Rigid Four-Column Grid Overlay -->
+    <div class="fixed inset-0 z-[2] flex justify-between pointer-events-none max-w-[1600px] mx-auto px-6 md:px-12 w-full border-x border-white/[0.04]">
+        <div class="w-px h-full bg-white/[0.04]"></div>
+        <div class="w-px h-full bg-white/[0.04]"></div>
+        <div class="w-px h-full bg-white/[0.04]"></div>
+        <div class="w-px h-full bg-white/[0.04]"></div>
+        <div class="w-px h-full bg-white/[0.04]"></div>
+    </div>
+
+    <!-- Layer 3: Foreground Content -->
+    <div class="relative z-10 w-full max-w-[1600px] mx-auto flex flex-col min-h-screen">
+
+        <!-- Navigation -->
+        <nav class="flex items-center justify-between px-6 md:px-12 py-5 border-b border-white/[0.08] backdrop-blur-sm bg-[#050505]/80 relative z-50 invisible">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <iconify-icon icon="solar:box-linear" width="24" stroke-width="1.5" class="text-[#9EFF00]"></iconify-icon>
+                <span style="font-family: 'Geist', sans-serif;" class="text-sm font-semibold tracking-wider uppercase">Routable_</span>
+            </div>
+
+            <!-- Links -->
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-[#9EFF00] transition-colors">Product</a>
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-[#9EFF00] transition-colors">Solutions</a>
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-[#9EFF00] transition-colors">Developers</a>
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-[#9EFF00] transition-colors">Customers</a>
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-[#9EFF00] transition-colors">Resources</a>
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-[#9EFF00] transition-colors">Pricing</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-6">
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="hidden md:block text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-white transition-colors">Auth_In</a>
+                <a href="#" style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-[0.1em] text-[#9EFF00] border border-[#9EFF00]/30 hover:border-[#9EFF00] bg-[#9EFF00]/5 px-5 py-2.5 transition-all relative group overflow-hidden">
+                    <div class="absolute inset-0 w-full h-full bg-[#9EFF00]/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                    <span class="relative z-10">Initialize Sequence</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Body -->
+        <main class="flex-grow flex flex-col px-6 md:px-12 pt-16 md:pt-24 pb-20">
+
+            <!-- Hero Top: Giant Typography -->
+            <div class="w-full mb-16 md:mb-24 gsap-hero-title invisible">
+                <h1 style="font-family: 'Geist', sans-serif;" class="text-[3rem] sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem] leading-[0.85] font-semibold uppercase tracking-tighter text-white max-w-5xl">
+                    Financial Routing<br>
+                    <span class="text-white/40 italic pr-4">Optimized.</span>
+                </h1>
+            </div>
+
+            <!-- Hero Mid: Split Content & Logos -->
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-24 md:mb-32">
+                <!-- Left: Messaging -->
+                <div class="lg:col-span-5 flex flex-col justify-start max-w-sm gsap-hero-left invisible">
+                    <p class="text-white/60 text-sm leading-relaxed mb-8">
+                        Execute automated invoice telemetry, synchronize distributed vendor nodes, and deploy custom validation vectors — reducing operational latency by 30%.
+                    </p>
+                    <div>
+                        <a href="#" style="font-family: 'Geist Mono', monospace;" class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.1em] bg-[#9EFF00] text-black px-6 py-3 hover:bg-[#b0ff33] transition-colors font-medium">
+                            Initialize Sequence
+                            <iconify-icon icon="solar:arrow-right-linear" width="16" stroke-width="2"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Client Grid (Mimicking logo layout) -->
+                <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 grid-rows-2 border-l border-t border-white/[0.08] gsap-hero-right">
+                    <div class="invisible flex items-center justify-center p-8 border-r border-b border-white/[0.08] relative group">
+                        <span style="font-family: 'Geist', sans-serif;" class="text-lg uppercase tracking-widest text-white/30 group-hover:text-white transition-colors">Apex</span>
+                        <div class="absolute top-2 left-2 w-1 h-1 bg-white/10 group-hover:bg-[#9EFF00] transition-colors"></div>
+                    </div>
+                    <div class="invisible flex items-center justify-center p-8 border-r border-b border-white/[0.08] relative group">
+                        <span style="font-family: 'Geist', sans-serif;" class="text-lg uppercase tracking-widest text-white/30 group-hover:text-white transition-colors font-semibold">Vertex</span>
+                        <div class="absolute top-2 left-2 w-1 h-1 bg-white/10 group-hover:bg-[#9EFF00] transition-colors"></div>
+                    </div>
+                    <div class="invisible flex items-center justify-center p-8 border-r border-b border-white/[0.08] relative group">
+                        <span style="font-family: 'Geist', sans-serif;" class="text-lg uppercase tracking-widest text-white/30 group-hover:text-white transition-colors italic">Nexus</span>
+                        <div class="absolute top-2 left-2 w-1 h-1 bg-white/10 group-hover:bg-[#9EFF00] transition-colors"></div>
+                    </div>
+                    <div class="invisible flex items-center justify-center p-8 border-r border-b border-white/[0.08] relative group">
+                        <span style="font-family: 'Geist', sans-serif;" class="text-lg uppercase tracking-widest text-white/30 group-hover:text-white transition-colors">Strata</span>
+                        <div class="absolute top-2 left-2 w-1 h-1 bg-white/10 group-hover:bg-[#9EFF00] transition-colors"></div>
+                    </div>
+                    <div class="invisible flex items-center justify-center p-8 border-r border-b border-white/[0.08] relative group">
+                        <span style="font-family: 'Geist', sans-serif;" class="text-lg uppercase tracking-widest text-white/30 group-hover:text-white transition-colors font-medium">Echo</span>
+                        <div class="absolute top-2 left-2 w-1 h-1 bg-white/10 group-hover:bg-[#9EFF00] transition-colors"></div>
+                    </div>
+                    <div class="invisible flex items-center justify-center p-8 border-r border-b border-white/[0.08] relative group">
+                        <span style="font-family: 'Geist', sans-serif;" class="text-lg uppercase tracking-widest text-white/30 group-hover:text-white transition-colors">Helios</span>
+                        <div class="absolute top-2 left-2 w-1 h-1 bg-white/10 group-hover:bg-[#9EFF00] transition-colors"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero App UI Mockup -->
+            <div class="w-full relative z-20 mb-24 md:mb-32 gsap-ui-mockup invisible">
+                <!-- UI Container -->
+                <div class="w-full border border-white/[0.15] bg-[#0A0A0A]/95 backdrop-blur-xl shadow-[0_0_60px_rgba(158,255,0,0.03)] flex flex-col">
+
+                    <!-- App Header -->
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between p-4 border-b border-white/[0.08] bg-[#050505]/50 gap-4">
+                        <div class="flex items-center gap-2 cursor-pointer group">
+                            <span style="font-family: 'Geist Mono', monospace;" class="text-xs uppercase tracking-wide text-white group-hover:text-[#9EFF00] transition-colors">Sequence ID: #TX-8842-A</span>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" width="14" class="text-white/50 group-hover:text-[#9EFF00]"></iconify-icon>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <!-- Status Indicator -->
+                            <div class="flex items-center gap-2 bg-[#9EFF00]/10 border border-[#9EFF00]/20 px-3 py-1.5 rounded-none">
+                                <div class="w-1.5 h-1.5 bg-[#9EFF00] rounded-full shadow-[0_0_8px_#9EFF00] animate-pulse"></div>
+                                <span style="font-family: 'Geist Mono', monospace;" class="text-[9px] uppercase tracking-widest text-[#9EFF00]">Mainframe Synced</span>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex items-center gap-2">
+                                <button style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-widest text-white/60 hover:text-white border border-white/[0.08] bg-transparent hover:bg-white/5 px-4 py-2 transition-all">Purge</button>
+                                <button style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-widest text-white/60 hover:text-white border border-white/[0.08] bg-transparent hover:bg-white/5 px-4 py-2 transition-all">Abort</button>
+                                <button style="font-family: 'Geist Mono', monospace;" class="text-[10px] uppercase tracking-widest text-black bg-[#9EFF00] hover:bg-[#b0ff33] px-4 py-2 transition-all shadow-[0_0_15px_rgba(158,255,0,0.2)]">Execute Routing</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Body Split -->
+                    <div class="flex flex-col lg:flex-row w-full bg-[#050505]">
+
+                        <!-- Left Pane: Document / Invoice -->
+                        <div class="w-full lg:w-1/2 p-6 md:p-10 border-b lg:border-b-0 lg:border-r border-white/[0.08] relative">
+                            <!-- Subtle scanline effect on document -->
+                            <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.2)_50%)] bg-[length:100%_4px] opacity-20"></div>
+
+                            <div class="relative z-10 max-w-md mx-auto">
+                                <h2 style="font-family: 'Geist', sans-serif;" class="text-2xl font-semibold text-white tracking-tight mb-8">Apex Logistics Node</h2>
+
+                                <div class="grid grid-cols-2 gap-8 mb-10">
+                                    <div>
+                                        <p style="font-family: 'Geist Mono', monospace;" class="text-[10px] text-white/40 uppercase tracking-widest mb-3">Origin Target:</p>
+                                        <p style="font-family: 'Geist Mono', monospace;" class="text-xs text-white/80 leading-relaxed">
+                                            Genesis Matrix<br>
+                                            Sector 7, Datacenter B<br>
+                                            Neo-Tokyo, Zone 4<br>
+                                            31134
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p style="font-family: 'Geist Mono', monospace;" class="text-[10px] text-white/40 uppercase tracking-widest mb-3">Telemetry Data:</p>
+                                        <div class="flex justify-between text-xs mb-1.5" style="font-family: 'Geist Mono', monospace;">
+                                            <span class="text-white/60">Vector ID</span>
+                                            <span class="text-white">#VCR00123</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs mb-1.5" style="font-family: 'Geist Mono', monospace;">
+                                            <span class="text-white/60">Timestamp</span>
+                                            <span class="text-white">Aug 30</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs mb-1.5" style="font-family: 'Geist Mono', monospace;">
+                                            <span class="text-white/60">Deadline</span>
+                                            <span class="text-white">Sep 29</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs" style="font-family: 'Geist Mono', monospace;">
+                                            <span class="text-white/60">Protocol</span>
+                                            <span class="text-white">Net 30</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Data Table -->
+                                <div class="w-full border border-white/[0.08] mb-8">
+                                    <div class="flex bg-white/[0.02] border-b border-white/[0.08] p-2">
+                                        <div style="font-family: 'Geist Mono', monospace;" class="w-1/2 text-[10px] uppercase text-[#9EFF00] tracking-widest">Module</div>
+                                        <div style="font-family: 'Geist Mono', monospace;" class="w-1/6 text-[10px] uppercase text-[#9EFF00] tracking-widest text-right">Qty</div>
+                                        <div style="font-family: 'Geist Mono', monospace;" class="w-1/6 text-[10px] uppercase text-[#9EFF00] tracking-widest text-right">Rate</div>
+                                        <div style="font-family: 'Geist Mono', monospace;" class="w-1/6 text-[10px] uppercase text-[#9EFF00] tracking-widest text-right">Output</div>
+                                    </div>
+                                    <div class="flex p-3 text-xs border-b border-white/[0.04]">
+                                        <div class="w-1/2 text-white/80 truncate pr-2">Bandwidth Allocation T1</div>
+                                        <div class="w-1/6 text-white/60 text-right" style="font-family: 'Geist Mono', monospace;">2505</div>
+                                        <div class="w-1/6 text-white/60 text-right" style="font-family: 'Geist Mono', monospace;">$22.50</div>
+                                        <div class="w-1/6 text-white text-right" style="font-family: 'Geist Mono', monospace;">$56,362.00</div>
+                                    </div>
+                                    <div class="flex p-3 text-xs border-b border-white/[0.04]">
+                                        <div class="w-1/2 text-white/80 truncate pr-2">Processing Cycles T2</div>
+                                        <div class="w-1/6 text-white/60 text-right" style="font-family: 'Geist Mono', monospace;">420</div>
+                                        <div class="w-1/6 text-white/60 text-right" style="font-family: 'Geist Mono', monospace;">$35.75</div>
+                                        <div class="w-1/6 text-white text-right" style="font-family: 'Geist Mono', monospace;">$15,015.00</div>
+                                    </div>
+                                    <div class="flex p-3 text-xs border-b border-white/[0.04]">
+                                        <div class="w-1/2 text-white/80 truncate pr-2">Storage Persistence T3</div>
+                                        <div class="w-1/6 text-white/60 text-right" style="font-family: 'Geist Mono', monospace;">1800</div>
+                                        <div class="w-1/6 text-white/60 text-right" style="font-family: 'Geist Mono', monospace;">$18.25</div>
+                                        <div class="w-1/6 text-white text-right" style="font-family: 'Geist Mono', monospace;">$32,850.00</div>
+                                    </div>
+                                </div>
+
+                                <!-- Totals -->
+                                <div class="flex flex-col items-end gap-2 mb-10">
+                                    <div class="flex justify-between w-48 text-xs" style="font-family: 'Geist Mono', monospace;">
+                                        <span class="text-white/60">Subtotal:</span>
+                                        <span class="text-white">$104,227.00</span>
+                                    </div>
+                                    <div class="flex justify-between w-48 text-xs" style="font-family: 'Geist Mono', monospace;">
+                                        <span class="text-white/60">Tax(7.25%):</span>
+                                        <span class="text-white">$7,556.45</span>
+                                    </div>
+                                    <div class="flex justify-between w-48 text-sm mt-1 pt-2 border-t border-white/[0.08]" style="font-family: 'Geist Mono', monospace;">
+                                        <span class="text-white/80 uppercase">Total:</span>
+                                        <span class="text-[#9EFF00] font-medium">$111,783.45</span>
+                                    </div>
+                                </div>
+
+                                <!-- Metadata -->
+                                <div class="text-[10px] text-white/40 leading-relaxed" style="font-family: 'Geist Mono', monospace;">
+                                    <span class="uppercase tracking-widest text-white/60 block mb-1">System Logs:</span>
+                                    Transfer authorization pending.<br>
+                                    Node: Sector 9 Gateway<br>
+                                    Hash: 0x8F92...E4A1<br>
+                                    Route: Internal Protocol
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: Workflow Actions -->
+                        <div class="w-full lg:w-1/2 p-6 md:p-10 flex flex-col justify-between bg-[#0a0c10]/50 relative overflow-hidden">
+                            <!-- Background accent light -->
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-[#9EFF00]/5 blur-[100px] pointer-events-none rounded-full"></div>
+
+                            <div class="relative z-10 w-full max-w-md mx-auto lg:mx-0">
+                                <p style="font-family: 'Geist Mono', monospace;" class="text-[10px] text-white/40 uppercase tracking-widest mb-2">Target Node</p>
+                                <h3 style="font-family: 'Geist', sans-serif;" class="text-xl font-medium text-white mb-3">Apex Logistics</h3>
+                                <div class="inline-flex border border-white/10 bg-white/5 px-2 py-1 mb-8">
+                                    <span style="font-family: 'Geist Mono', monospace;" class="text-[9px] text-white/50 uppercase tracking-widest">Handshake missing or invalid</span>
+                                </div>
+
+                                <!-- Accordion Steps -->
+                                <div class="flex flex-col border border-white/[0.08] bg-[#050505]/80">
+                                    <!-- Step 1 Active/Completed -->
+                                    <div class="flex items-center justify-between p-4 border-b border-white/[0.08] cursor-pointer hover:bg-white/[0.02] transition-colors">
+                                        <div class="flex items-center gap-3">
+                                            <iconify-icon icon="solar:check-circle-linear" width="18" class="text-[#9EFF00]"></iconify-icon>
+                                            <span class="text-sm font-medium text-white">Data extraction</span>
+                                            <span class="bg-[#9EFF00]/10 border border-[#9EFF00]/30 text-[#9EFF00] text-[9px] uppercase tracking-widest px-2 py-0.5 ml-2 flex items-center gap-1" style="font-family: 'Geist Mono', monospace;">
+                                                <iconify-icon icon="solar:bolt-linear" width="10"></iconify-icon> Scanned
+                                            </span>
+                                        </div>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear" width="16" class="text-white/40"></iconify-icon>
+                                    </div>
+                                    <!-- Step 2 Completed -->
+                                    <div class="flex items-center justify-between p-4 border-b border-white/[0.08] cursor-pointer hover:bg-white/[0.02] transition-colors">
+                                        <div class="flex items-center gap-3">
+                                            <iconify-icon icon="solar:check-circle-linear" width="18" class="text-[#9EFF00]"></iconify-icon>
+                                            <span class="text-sm font-medium text-white">Vector match verified</span>
+                                        </div>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear" width="16" class="text-white/40"></iconify-icon>
+                                    </div>
+                                    <!-- Step 3 Completed -->
+                                    <div class="flex items-center justify-between p-4 border-b border-white/[0.08] cursor-pointer hover:bg-white/[0.02] transition-colors">
+                                        <div class="flex items-center gap-3">
+                                            <iconify-icon icon="solar:check-circle-linear" width="18" class="text-[#9EFF00]"></iconify-icon>
+                                            <span class="text-sm font-medium text-white">Routing details mapped</span>
+                                        </div>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear" width="16" class="text-white/40"></iconify-icon>
+                                    </div>
+                                    <!-- Step 4 Completed -->
+                                    <div class="flex items-center justify-between p-4 border-b border-white/[0.08] cursor-pointer hover:bg-white/[0.02] transition-colors">
+                                        <div class="flex items-center gap-3">
+                                            <iconify-icon icon="solar:check-circle-linear" width="18" class="text-[#9EFF00]"></iconify-icon>
+                                            <span class="text-sm font-medium text-white">Clearance authorized</span>
+                                        </div>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear" width="16" class="text-white/40"></iconify-icon>
+                                    </div>
+                                    <!-- Step 5 Completed -->
+                                    <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-white/[0.02] transition-colors">
+                                        <div class="flex items-center gap-3">
+                                            <iconify-icon icon="solar:check-circle-linear" width="18" class="text-[#9EFF00]"></iconify-icon>
+                                            <span class="text-sm font-medium text-white">Transmission scheduled</span>
+                                        </div>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear" width="16" class="text-white/40"></iconify-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Final Action Block (Creating a bill) -->
+                            <div class="w-full max-w-md mx-auto lg:mx-0 mt-8 border border-white/[0.15] bg-[#050505] p-5 relative overflow-hidden">
+                                <!-- Active Scanline inside block -->
+                                <div class="absolute left-0 top-0 w-1 h-full bg-[#9EFF00] shadow-[0_0_10px_#9EFF00]"></div>
+
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-4 h-4 border border-white/20 rounded-full flex items-center justify-center">
+                                        <div class="w-2 h-2 rounded-full bg-white/20"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-white">Constructing data payload</span>
+                                </div>
+
+                                <div class="flex items-end justify-between">
+                                    <div class="flex gap-8">
+                                        <div>
+                                            <p style="font-family: 'Geist Mono', monospace;" class="text-[10px] text-white/40 uppercase tracking-widest mb-1">Transfer Volume</p>
+                                            <p class="text-base text-white font-medium">$111,783.45 <span class="text-white/40 text-xs">USD</span></p>
+                                        </div>
+                                        <div>
+                                            <p style="font-family: 'Geist Mono', monospace;" class="text-[10px] text-white/40 uppercase tracking-widest mb-1">Network Fee</p>
+                                            <p class="text-base text-white font-medium">$10 <span class="text-white/40 text-xs">USD</span></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-col items-end">
+                                        <p style="font-family: 'Geist Mono', monospace;" class="text-[9px] text-white/40 uppercase tracking-widest mb-2">Signatures</p>
+                                        <div class="flex -space-x-2">
+                                            <!-- Technical avatrs / identicons -->
+                                            <div class="w-6 h-6 border border-white/10 bg-[#111] flex items-center justify-center text-[10px] font-mono text-white/60 z-30">A1</div>
+                                            <div class="w-6 h-6 border border-white/10 bg-[#111] flex items-center justify-center text-[10px] font-mono text-[#9EFF00] z-20 shadow-[0_0_10px_rgba(158,255,0,0.2)]">X4</div>
+                                            <div class="w-6 h-6 border border-white/10 bg-[#111] flex items-center justify-center text-[10px] font-mono text-white/60 z-10">B9</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Footer -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between p-3 border-t border-white/[0.08] bg-[#050505] text-[10px]" style="font-family: 'Geist Mono', monospace;">
+                        <div class="flex items-center gap-4 text-white/50 uppercase tracking-widest">
+                            <span class="flex items-center gap-1.5 text-[#9EFF00]">
+                                <iconify-icon icon="solar:bolt-linear" width="12"></iconify-icon> Cycles (3)
+                            </span>
+                            <span>Blocks (0)</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-white/40 uppercase tracking-widest mt-2 sm:mt-0">
+                            <span>Base: <span class="text-white/80">$104,227.00 USD</span></span>
+                            <span>Variance: <span class="text-white/80">$7,556.45 USD</span></span>
+                            <span>Net: <span class="text-white">$111,783.45 USD</span></span>
+                            <iconify-icon icon="solar:maximize-square-linear" width="14" class="text-white/40 hover:text-white cursor-pointer ml-2"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid Bottom -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pt-16 border-t border-white/[0.08] gsap-features">
+                <!-- Feature 1 -->
+                <div class="invisible flex flex-col items-start relative group">
+                    <div class="absolute -left-4 top-0 w-px h-full bg-[#9EFF00] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-6 h-6 border border-white/10 bg-white/5 flex items-center justify-center text-[#9EFF00]">
+                            <iconify-icon icon="solar:rocket-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h4 style="font-family: 'Geist', sans-serif;" class="text-sm font-semibold uppercase tracking-wider text-white">Accelerated Velocity</h4>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed max-w-sm">
+                        Execute massive-scale vendor disbursements globally at 2x baseline speed while minimizing protocol overhead by 30% compared to legacy architectures.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="invisible flex flex-col items-start relative group">
+                    <div class="absolute -left-4 top-0 w-px h-full bg-[#9EFF00] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-6 h-6 border border-white/10 bg-white/5 flex items-center justify-center text-[#9EFF00]">
+                            <iconify-icon icon="solar:branching-paths-up-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h4 style="font-family: 'Geist', sans-serif;" class="text-sm font-semibold uppercase tracking-wider text-white">Adaptive Architecture</h4>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed max-w-sm">
+                        Inject custom logic into our flexible environment. Modulate routing workflows to precisely align with your internal system topologies and requirements.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="invisible flex flex-col items-start relative group">
+                    <div class="absolute -left-4 top-0 w-px h-full bg-[#9EFF00] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-6 h-6 border border-white/10 bg-white/5 flex items-center justify-center text-[#9EFF00]">
+                            <iconify-icon icon="solar:shield-check-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h4 style="font-family: 'Geist', sans-serif;" class="text-sm font-semibold uppercase tracking-wider text-white">Verified Matrices</h4>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed max-w-sm">
+                        Enforce stringent internal permissions and conform to global regulatory standards via streamlined command paths and immutable audit logs.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Scripts: Animation, WebGL, Particle Network -->
+    <script>
+        // ----------------------------------------------------
+        // 1. WebGL Corner Laser Shader
+        // ----------------------------------------------------
+        const glCanvas = document.getElementById('corner-laser');
+        const gl = glCanvas.getContext('webgl');
+
+        if (gl) {
+            const vsSource = `
+                attribute vec4 aVertexPosition;
+                void main() { gl_Position = aVertexPosition; }
+            `;
+
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                float sdLine(vec2 p, vec2 a, vec2 b) {
+                    vec2 pa = p - a, ba = b - a;
+                    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+                    return length(pa - ba * h);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    uv.y = 1.0 - uv.y; // Match standard origin to top-left
+                    uv.x *= u_resolution.x / u_resolution.y;
+
+                    vec2 origin = vec2(0.0, 0.0);
+                    vec3 color = vec3(0.0);
+                    vec3 accent = vec3(158.0/255.0, 255.0/255.0, 0.0); // #9EFF00
+
+                    vec2 dir1 = normalize(vec2(1.0, 0.15));
+                    vec2 dir2 = normalize(vec2(1.0, 1.0));
+                    vec2 dir3 = normalize(vec2(0.15, 1.0));
+
+                    float len = 2.0;
+
+                    float d1 = sdLine(uv, origin, origin + dir1 * len);
+                    float d2 = sdLine(uv, origin, origin + dir2 * len);
+                    float d3 = sdLine(uv, origin, origin + dir3 * len);
+
+                    float pulse = sin(u_time * 1.5) * 0.15 + 0.85;
+                    float t1 = fract(u_time * 0.2);
+                    float t2 = fract(u_time * 0.15 + 0.4);
+                    float t3 = fract(u_time * 0.25 + 0.7);
+
+                    float e1 = max(0.0, 1.0 - abs(length(uv - origin) - t1 * len) * 2.0);
+                    float e2 = max(0.0, 1.0 - abs(length(uv - origin) - t2 * len) * 2.0);
+                    float e3 = max(0.0, 1.0 - abs(length(uv - origin) - t3 * len) * 2.0);
+
+                    float beam1 = 0.0008 / max(d1, 0.0001);
+                    float beam2 = 0.0008 / max(d2, 0.0001);
+                    float beam3 = 0.0008 / max(d3, 0.0001);
+
+                    float halo1 = 0.004 / max(d1, 0.001) * (1.0 + e1 * 3.0);
+                    float halo2 = 0.004 / max(d2, 0.001) * (1.0 + e2 * 3.0);
+                    float halo3 = 0.004 / max(d3, 0.001) * (1.0 + e3 * 3.0);
+
+                    float distToCorner = length(uv - origin);
+                    float bloom = 0.08 / max(distToCorner, 0.01);
+                    float haze = exp(-distToCorner * 2.5) * 0.4;
+
+                    vec3 coreColor = vec3(1.0);
+
+                    color += accent * (halo1 + halo2 + halo3) * pulse;
+                    color += coreColor * (beam1 + beam2 + beam3) * pulse;
+                    color += accent * bloom * pulse;
+                    color += accent * haze * pulse * 0.6;
+
+                    color *= smoothstep(2.5, 0.0, distToCorner);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            const vertexShader = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vertexShader, vsSource);
+            gl.compileShader(vertexShader);
+
+            const fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fragmentShader, fsSource);
+            gl.compileShader(fragmentShader);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 1, 1, 1, -1, -1, 1, -1]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, 'aVertexPosition');
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLocation = gl.getUniformLocation(program, 'u_time');
+            const resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
+
+            function renderWebGL(time) {
+                if (glCanvas.width !== window.innerWidth || glCanvas.height !== window.innerHeight) {
+                    glCanvas.width = window.innerWidth;
+                    glCanvas.height = window.innerHeight;
+                    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+                    gl.uniform2f(resolutionLocation, glCanvas.width, glCanvas.height);
+                }
+                gl.uniform1f(timeLocation, time * 0.001);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(renderWebGL);
+            }
+            requestAnimationFrame(renderWebGL);
+        }
+
+        // ----------------------------------------------------
+        // 2. GSAP Sequences
+        // ----------------------------------------------------
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Remove invisible classes before animation begins
+        const unhideElements = ["nav", ".gsap-hero-title", ".gsap-hero-left", ".gsap-hero-right > div", ".gsap-ui-mockup", ".gsap-features > div"];
+        unhideElements.forEach(selector => {
+            document.querySelectorAll(selector).forEach(el => el.classList.remove('invisible'));
+        });
+
+        const tl = gsap.timeline();
+
+        // Reveal Sequence
+        tl.from("nav", { y: -20, opacity: 0, duration: 0.8, ease: "power3.out" })
+          .from(".gsap-hero-title", { y: 40, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.4")
+          .from(".gsap-hero-left", { y: 20, opacity: 0, duration: 0.8, ease: "power2.out" }, "-=0.6")
+          .from(".gsap-hero-right > div", { opacity: 0, scale: 0.95, stagger: 0.1, duration: 0.6, ease: "power2.out" }, "-=0.6")
+          .from(".gsap-ui-mockup", { y: 40, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.4");
+
+        // Scroll Triggered Features
+        gsap.from(".gsap-features > div", {
+            scrollTrigger: {
+                trigger: ".gsap-features",
+                start: "top 85%"
+            },
+            y: 30,
+            opacity: 0,
+            stagger: 0.2,
+            duration: 0.8,
+            ease: "power2.out"
+        });
+
+        // ----------------------------------------------------
+        // 3. Background Particle Network (Original Script)
+        // ----------------------------------------------------
+        const canvas = document.getElementById('particle-network');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, particles;
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+
+            const numParticles = Math.min(Math.floor(width * height / 15000), 100);
+
+            for(let i = 0; i < numParticles; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    radius: Math.random() * 1.5 + 0.5
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            const connectionDistance = 150;
+
+            for(let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if(p.x < 0 || p.x > width) p.vx *= -1;
+                if(p.y < 0 || p.y > height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#9EFF00';
+                ctx.globalAlpha = 0.5;
+                ctx.fill();
+
+                for(let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+
+                    if(dist < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        let alpha = 1 - (dist / connectionDistance);
+                        ctx.strokeStyle = '#9EFF00';
+                        ctx.globalAlpha = alpha * 0.15;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        draw();
+    </script>
+</body>
+</html>

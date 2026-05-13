@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARES . infra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- GSAP for Masked Reveal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="text-[#3E2923] antialiased min-h-screen flex items-center justify-center p-4 md:p-8 lg:p-12 relative m-0 overflow-x-hidden bg-[#F4EEEA]" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Canvas for subtle rust-dust background effect -->
+    <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-60"></canvas>
+
+    <!-- Main Container -->
+    <main class="fade-in-up w-full max-w-[1440px] bg-[#FFFFFF] rounded-sm p-6 md:p-10 lg:p-14 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] relative z-10 flex flex-col min-h-[85vh] opacity-0 translate-y-5">
+
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12 lg:mb-20">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 bg-[#F9F6F4] rounded-sm pr-5 pl-1 py-1 w-max border border-[#EBE3DC]">
+                <div class="w-7 h-7 rounded-sm bg-[#CB4D22] flex items-center justify-center text-white shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                    <iconify-icon icon="solar:planet-linear" width="1.2em" stroke-width="1.5"></iconify-icon>
+                </div>
+                <span class="text-xs font-medium tracking-widest uppercase text-[#5D473F]">ARES . infra</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden lg:flex items-center gap-3">
+                <a href="#" class="flex items-center gap-1.5 border border-[#EAE0D6] rounded-sm px-5 py-1.5 text-xs font-light hover:border-[#CB4D22] hover:text-[#CB4D22] transition-colors">
+                    Sectors <iconify-icon icon="solar:arrow-right-up-linear" width="1.1em" stroke-width="1.5"></iconify-icon>
+                </a>
+                <a href="#" class="flex items-center gap-1.5 border border-[#EAE0D6] rounded-sm px-5 py-1.5 text-xs font-light hover:border-[#CB4D22] hover:text-[#CB4D22] transition-colors">
+                    Habitats <iconify-icon icon="solar:arrow-right-up-linear" width="1.1em" stroke-width="1.5"></iconify-icon>
+                </a>
+                <a href="#" class="flex items-center gap-1.5 border border-[#EAE0D6] rounded-sm px-5 py-1.5 text-xs font-light hover:border-[#CB4D22] hover:text-[#CB4D22] transition-colors">
+                    Command <iconify-icon icon="solar:arrow-right-up-linear" width="1.1em" stroke-width="1.5"></iconify-icon>
+                </a>
+            </nav>
+
+            <!-- CTA -->
+            <button class="bg-[#CB4D22] text-white rounded-sm px-1 pl-5 py-1 flex items-center gap-4 text-xs font-light hover:bg-[#B33F19] transition-colors group shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                Commence Operation
+                <div class="w-8 h-8 rounded-sm bg-white/10 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#CB4D22] transition-colors">
+                    <iconify-icon icon="solar:rocket-linear" width="1.2em" stroke-width="1.5"></iconify-icon>
+                </div>
+            </button>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 flex-1">
+
+            <!-- Left Column -->
+            <div class="lg:col-span-7 flex flex-col">
+
+                <!-- Headline (Masked Reveal Structure) -->
+                <h1 class="gsap-title text-4xl md:text-5xl lg:text-6xl leading-[1.08] tracking-tight font-extralight uppercase mb-10 text-[#2D1B11]">
+                    <span class="inline-flex overflow-hidden align-top mr-2"><span class="gsap-word inline-block translate-y-full text-[#CB4D22] font-light">//</span></span>
+                    <span class="inline-flex overflow-hidden align-top mr-3"><span class="gsap-word inline-block translate-y-full">ENGINEERING</span></span>
+                    <span class="inline-flex overflow-hidden align-top"><span class="gsap-word inline-block translate-y-full">MARTIAN</span></span>
+                    <br>
+                    <span class="inline-flex overflow-hidden align-top mr-3"><span class="gsap-word inline-block translate-y-full">INFRASTRUCTURE</span></span>
+                    <span class="inline-flex overflow-hidden align-top mr-3"><span class="gsap-word inline-block translate-y-full">FOR</span></span>
+                    <span class="inline-flex overflow-hidden align-top"><span class="gsap-word inline-block translate-y-full">THE</span></span>
+                    <br>
+                    <span class="inline-flex overflow-hidden align-top mr-3"><span class="gsap-word inline-block translate-y-full">INTERPLANETARY</span></span>
+                    <span class="inline-flex overflow-hidden align-top"><span class="gsap-word inline-block translate-y-full">AGE:</span></span>
+                    <br>
+                    <div class="inline-flex overflow-hidden align-middle mt-4">
+                        <span class="gsap-word inline-flex items-center gap-4 translate-y-full">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-sm bg-[#CB4D22] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] flex items-center justify-center text-white shrink-0 border border-[#B33F19]">
+                                <iconify-icon icon="solar:ruler-cross-pen-linear" width="1.4em" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <span class="text-[#CB4D22] font-medium tracking-widest text-sm">ARES FOUNDATION</span>
+                        </span>
+                    </div>
+                </h1>
+
+                <!-- Subtext Row -->
+                <div class="fade-in-up flex items-center gap-6 mb-12 w-full max-w-xl opacity-0 translate-y-5" style="animation-delay: 400ms;">
+                    <div class="h-[1px] bg-[#EAE0D6] flex-1"></div>
+                    <p class="text-xs text-[#7A6458] w-64 leading-relaxed font-light">
+                        Deploying robust life-support and scalable habitat frameworks for humanity's next frontier.
+                    </p>
+                </div>
+
+                <!-- Action Links Row -->
+                <div class="fade-in-up flex flex-wrap items-center gap-6 md:gap-10 mb-16 opacity-0 translate-y-5" style="animation-delay: 500ms;">
+                    <button class="bg-[#2D1B11] text-white rounded-sm px-1 pl-6 py-1 flex items-center gap-8 text-xs font-light hover:bg-[#CB4D22] transition-colors group shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        Establish Uplink
+                        <div class="w-8 h-8 rounded-sm bg-white/10 text-white flex items-center justify-center">
+                            <iconify-icon icon="solar:radar-linear" width="1.2em" stroke-width="1.5"></iconify-icon>
+                        </div>
+                    </button>
+
+                    <div class="flex items-center gap-6 text-[10px] font-medium tracking-widest uppercase text-[#7A6458]">
+                        <a href="#" class="flex items-center gap-2 hover:text-[#CB4D22] transition-colors">
+                            <span class="w-1 h-1 rounded-none bg-[#CB4D22]"></span> LOGS
+                        </a>
+                        <a href="#" class="flex items-center gap-2 hover:text-[#CB4D22] transition-colors">
+                            <span class="w-1 h-1 rounded-none bg-[#CB4D22]"></span> METRICS
+                        </a>
+                        <a href="#" class="flex items-center gap-2 hover:text-[#CB4D22] transition-colors">
+                            <span class="w-1 h-1 rounded-none bg-[#CB4D22]"></span> CH: 404.9
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Features with Subtle Border Gradients -->
+                <div class="fade-in-up grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-4 mt-auto mb-8 opacity-0 translate-y-5" style="animation-delay: 600ms;">
+                    <!-- Feature 1 -->
+                    <div class="relative p-[1px] rounded-sm overflow-hidden bg-gradient-to-br from-[#CB4D22]/20 via-[#EAE0D6] to-transparent shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] group hover:from-[#CB4D22]/40 transition-colors duration-500">
+                        <div class="bg-[#FDFBF9] rounded-sm p-4 pr-8 relative min-h-[85px] flex items-center h-full">
+                            <p class="text-xs text-[#5D473F] leading-relaxed w-5/6 font-light">Atmospheric regulation & synthesis systems</p>
+                            <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-sm bg-[#F4EEEA] text-[#CB4D22] flex items-center justify-center border border-[#EAE0D6] shadow-sm z-10 cursor-pointer group-hover:bg-[#CB4D22] group-hover:text-white transition-colors">
+                                <iconify-icon icon="solar:arrow-right-linear" width="1em" stroke-width="1.5"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="relative p-[1px] rounded-sm overflow-hidden bg-gradient-to-br from-[#CB4D22]/20 via-[#EAE0D6] to-transparent shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] group hover:from-[#CB4D22]/40 transition-colors duration-500">
+                        <div class="bg-[#FDFBF9] rounded-sm p-4 pr-8 relative min-h-[85px] flex items-center h-full">
+                            <p class="text-xs text-[#5D473F] leading-relaxed w-5/6 font-light">Sustainable mineral & regolith processing</p>
+                            <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-sm bg-[#F4EEEA] text-[#CB4D22] flex items-center justify-center border border-[#EAE0D6] shadow-sm z-10 cursor-pointer group-hover:bg-[#CB4D22] group-hover:text-white transition-colors">
+                                <iconify-icon icon="solar:arrow-right-linear" width="1em" stroke-width="1.5"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="relative p-[1px] rounded-sm overflow-hidden bg-gradient-to-br from-[#CB4D22]/20 via-[#EAE0D6] to-transparent shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] group hover:from-[#CB4D22]/40 transition-colors duration-500">
+                        <div class="bg-[#FDFBF9] rounded-sm p-4 pr-8 relative min-h-[85px] flex items-center h-full">
+                            <p class="text-xs text-[#5D473F] leading-relaxed w-5/6 font-light">Modular expansion architecture arrays</p>
+                            <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-sm bg-[#F4EEEA] text-[#CB4D22] flex items-center justify-center border border-[#EAE0D6] shadow-sm z-10 cursor-pointer group-hover:bg-[#CB4D22] group-hover:text-white transition-colors">
+                                <iconify-icon icon="solar:arrow-right-linear" width="1em" stroke-width="1.5"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Info -->
+                <div class="flex justify-between items-center text-[10px] text-[#A69389] uppercase tracking-widest mt-2 border-t border-[#EAE0D6] pt-4">
+                    <span>©2084 CYCLE</span>
+                    <span>ARES X HABITAT DYNAMICS</span>
+                </div>
+            </div>
+
+            <!-- Right Column (Visuals) -->
+            <div class="lg:col-span-5 relative flex flex-col h-full min-h-[500px] lg:min-h-0">
+
+                <!-- Top Right Text & Pagination -->
+                <div class="absolute top-0 right-0 w-52 text-right z-20 hidden md:block">
+                    <div class="flex justify-end gap-1.5 mb-4">
+                        <div class="w-1.5 h-1.5 bg-[#CB4D22] rounded-none"></div>
+                        <div class="w-1.5 h-1.5 bg-[#EAE0D6] rounded-none"></div>
+                        <div class="w-1.5 h-1.5 bg-[#EAE0D6] rounded-none"></div>
+                    </div>
+                    <p class="text-xs text-[#7A6458] leading-relaxed font-light">
+                        ARES Infra is a vanguard engineering conglomerate developing the fundamental infrastructure for long-term planetary settlement.
+                    </p>
+                </div>
+
+                <!-- Staggered Image Cards Container -->
+                <div class="flex items-end gap-3 h-full mt-16 lg:mt-24 relative z-10">
+
+                    <!-- Card 1 (Left, Medium) -->
+                    <div class="fade-in-up w-1/3 h-[55%] rounded-sm relative overflow-hidden group cursor-pointer mb-20 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] opacity-0 translate-y-5" style="animation-delay: 300ms;">
+                        <div class="absolute inset-0 bg-[url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg')] bg-cover bg-center transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#2D1B11] via-[#2D1B11]/40 to-transparent mix-blend-multiply"></div>
+                        <div class="absolute inset-0 p-4 flex flex-col justify-end">
+                            <h3 class="text-white text-sm font-light tracking-wide mb-2">Terrain Scanning</h3>
+                            <iconify-icon icon="solar:map-arrow-square-linear" class="text-[#CB4D22] text-lg"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Center, Tallest - Strongest Lift) -->
+                    <div class="fade-in-up w-1/3 h-[90%] rounded-sm relative overflow-hidden group cursor-pointer shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] opacity-0 translate-y-5" style="animation-delay: 400ms;">
+                        <div class="absolute inset-0 bg-[url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/724142aa-44a6-48d3-9cf3-761e00d05b78_1600w.jpg')] bg-cover bg-center transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#2D1B11] via-[#2D1B11]/50 to-transparent"></div>
+                        <div class="absolute inset-0 p-5 flex flex-col justify-end">
+                            <h3 class="text-white text-base font-medium tracking-wide mb-3">Colony Nexus</h3>
+                            <p class="text-[#EAE0D6] text-[10px] leading-relaxed mb-6 font-light opacity-90">
+                                Centralized pyramid structures designed to withstand extreme surface storms while housing key agricultural bio-domes.
+                            </p>
+                            <button class="w-full bg-black/30 backdrop-blur-sm border border-white/30 rounded-sm py-2 px-3 flex justify-between items-center text-white text-xs hover:bg-white hover:text-[#2D1B11] transition-colors group/btn font-light">
+                                View Schematics
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-[#CB4D22] group-hover/btn:text-[#2D1B11]"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 (Right, Smallest) -->
+                    <div class="fade-in-up w-1/3 h-[65%] rounded-sm relative overflow-hidden group cursor-pointer mb-8 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] opacity-0 translate-y-5" style="animation-delay: 500ms;">
+                        <div class="absolute inset-0 bg-[url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/fb6415fd-bf4d-4ccf-8e9d-7ab445e99207_1600w.jpg')] bg-cover bg-center transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#2D1B11] via-[#2D1B11]/50 to-transparent"></div>
+                        <div class="absolute inset-0 p-4 flex flex-col justify-end">
+                            <h3 class="text-white text-sm font-light tracking-wide mb-2 leading-snug">Modular Pods</h3>
+                            <iconify-icon icon="solar:box-minimalistic-linear" class="text-[#CB4D22] text-lg"></iconify-icon>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Style for basic keyframes not handled by GSAP -->
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+
+    <!-- Animation and Interaction Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. GSAP Masked Text Reveal
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Initial animation for the title words
+            gsap.to('.gsap-word', {
+                y: "0%",
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.05,
+                delay: 0.1,
+                scrollTrigger: {
+                    trigger: ".gsap-title",
+                    start: "top 90%",
+                }
+            });
+
+            // 2. Main Container Entrance
+            gsap.to('main', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power3.out"
+            });
+
+            // 3. Canvas Background Particles Script (Martian Dust Effect)
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 1.5 + 0.2;
+                    // Slow, drifting movement simulating thin atmosphere dust
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    this.life = Math.random() * 100;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.life += 0.02;
+
+                    // Wrap around edges seamlessly
+                    if (this.x > width) this.x = 0;
+                    if (this.x < 0) this.x = width;
+                    if (this.y > height) this.y = 0;
+                    if (this.y < 0) this.y = height;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    // Rust/Dust color #CB4D22 with oscillating opacity
+                    const opacity = Math.sin(this.life) * 0.2 + 0.1;
+                    ctx.fillStyle = `rgba(203, 77, 34, ${opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                particles = [];
+                // Fewer particles for a cleaner aesthetic
+                for (let i = 0; i < 70; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            init();
+            animate();
+        });
+    </script>
+</body>
+</html>

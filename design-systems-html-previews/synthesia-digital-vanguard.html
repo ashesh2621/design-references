@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthesia — Digital Vanguard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        /* CSS strictly contained within style attribute equivalent patterns where possible,
+           using style tag only for complex background patterns that are hard in inline styles */
+        body {
+            background-color: #09090b; /* zinc-950 */
+            color: #ffffff;
+            /* Diagonal subtle pattern */
+            background-image: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 4px,
+                rgba(255, 255, 255, 0.02) 4px,
+                rgba(255, 255, 255, 0.02) 5px
+            );
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="h-screen w-full overflow-hidden relative font-sans selection:bg-white selection:text-black">
+
+    <!-- WebGL Background Container -->
+    <canvas id="gl-canvas" class="absolute inset-0 z-0 pointer-events-none w-full h-full"></canvas>
+
+    <!-- Framed Grid Layout Overlay -->
+    <div class="absolute inset-4 lg:inset-8 z-10 pointer-events-none flex flex-col justify-between">
+
+        <!-- Perimeter Frame -->
+        <div class="absolute inset-0 border border-white/10"></div>
+
+        <!-- Corner L-Brackets -->
+        <!-- Top Left -->
+        <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+        <!-- Top Right -->
+        <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+        <!-- Bottom Left -->
+        <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+        <!-- Bottom Right -->
+        <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+        <!-- Inner Grid Lines (Container Lines Directive) -->
+        <!-- Vertical Left Third -->
+        <div class="absolute top-0 bottom-0 left-1/3 w-[1px] bg-white/5 hidden lg:block">
+            <div class="absolute -top-1 -left-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+            <div class="absolute -bottom-1 -left-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+        </div>
+        <!-- Vertical Right Third -->
+        <div class="absolute top-0 bottom-0 right-1/3 w-[1px] bg-white/5 hidden lg:block">
+            <div class="absolute -top-1 -left-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+            <div class="absolute -bottom-1 -left-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+        </div>
+        <!-- Horizontal Top Third -->
+        <div class="absolute left-0 right-0 top-[20%] h-[1px] bg-white/5">
+             <div class="absolute -left-1 -top-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+             <div class="absolute -right-1 -top-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+        </div>
+        <!-- Horizontal Bottom Third -->
+        <div class="absolute left-0 right-0 bottom-[25%] h-[1px] bg-white/5">
+             <div class="absolute -left-1 -top-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+             <div class="absolute -right-1 -top-1 w-2 h-2 border border-white/30 bg-zinc-950"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-20 h-full w-full p-6 lg:p-12 flex flex-col justify-between">
+
+        <!-- Header -->
+        <header class="flex justify-between items-center w-full">
+            <div class="text-xs font-medium tracking-widest uppercase text-white/50">Version 2.4</div>
+            <button class="flex items-center gap-3 text-xs font-medium tracking-widest uppercase hover:text-white/80 transition-colors group">
+                MENU
+                <div class="flex flex-col gap-[5px] items-end w-6">
+                    <span class="w-full h-[1.5px] bg-white transition-all duration-300 ease-out group-hover:w-4"></span>
+                    <span class="w-4 h-[1.5px] bg-white transition-all duration-300 ease-out group-hover:w-full"></span>
+                </div>
+            </button>
+        </header>
+
+        <!-- Hero Typography -->
+        <div class="flex-1 flex flex-col justify-center relative mt-8 lg:mt-0 z-10 pointer-events-none">
+            <div class="flex items-center w-full">
+                <h1 class="text-[14vw] lg:text-[11vw] leading-[0.85] font-bold tracking-tighter uppercase text-white drop-shadow-2xl">
+                    SYNTHESIA
+                </h1>
+                <div class="h-1 lg:h-2 bg-white flex-1 ml-4 lg:ml-8 max-w-[15vw] lg:max-w-[25vw] origin-left animate-pulse" style="animation-duration: 4s;"></div>
+            </div>
+            <h2 class="text-[12vw] lg:text-[10vw] leading-[0.85] font-semibold tracking-tighter text-white/90 drop-shadow-xl -mt-1 lg:-mt-3">
+                Digital Vanguard
+            </h2>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="flex flex-col lg:flex-row justify-between items-end gap-12 w-full pb-2 z-30 pointer-events-auto">
+
+            <!-- Left Promo Card (Border Gradients Directive) -->
+            <div class="relative w-full max-w-[280px] p-[1px] rounded-xl overflow-hidden group">
+                <!-- Gradient Border -->
+                <div class="absolute inset-0 bg-gradient-to-br from-white/40 via-white/5 to-white/20 opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                <!-- Card Content -->
+                <div class="relative bg-zinc-900 backdrop-blur-md rounded-[11px] p-5 h-full w-full flex flex-col shadow-2xl">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:stars-linear" width="20" class="text-amber-400"></iconify-icon>
+                        <span class="text-base font-semibold tracking-tight text-white">Nexus Core</span>
+                    </div>
+                    <button class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-lg py-2.5 text-xs font-medium tracking-wide transition-colors mb-2">
+                        Acquire License
+                    </button>
+                    <button class="w-full bg-amber-400 hover:bg-amber-500 text-black rounded-lg py-2.5 text-xs font-semibold tracking-wide transition-colors">
+                        Access Full Suite
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="max-w-md w-full lg:w-auto flex flex-col items-start">
+                <p class="text-base lg:text-lg font-medium tracking-tight text-white/80 leading-snug mb-8 max-w-sm">
+                    Forging new realities through code, refined aesthetics, and strategic vision to deliver unparalleled digital experiences.
+                </p>
+                <div class="flex flex-wrap gap-4 w-full sm:w-auto">
+                    <a href="#" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white text-zinc-950 px-6 py-3.5 text-xs font-semibold tracking-widest uppercase hover:bg-zinc-200 transition-colors">
+                        INITIATE PROJECT
+                        <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+                    </a>
+                    <a href="#" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-transparent border border-white/20 text-white px-6 py-3.5 text-xs font-semibold tracking-widest uppercase hover:bg-white/5 transition-colors">
+                        VIEW ARCHIVE
+                        <iconify-icon icon="solar:folder-linear" width="16"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Right Badge -->
+        <div class="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 z-40">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 text-white px-3 py-1.5 rounded text-xs font-medium tracking-wide flex items-center gap-2 shadow-lg">
+                <iconify-icon icon="solar:code-square-linear" width="14"></iconify-icon>
+                Built with Void
+            </div>
+        </div>
+
+    </main>
+
+    <!-- WebGL Script (WebGL 3D Object Directive) -->
+    <script type="module">
+        import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+        const canvas = document.querySelector('#gl-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+
+        // Camera setup for depth
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 20;
+
+        // Faceted 3D Object (Icosahedron for distinct geometric faces)
+        // Detail 2 creates enough complexity while keeping faces visible
+        const geometry = new THREE.IcosahedronGeometry(8, 2);
+
+        // Physically-based material
+        const material = new THREE.MeshStandardMaterial({
+            color: 0x111111,
+            metalness: 0.8,
+            roughness: 0.2,
+            flatShading: true, // Crucial for the faceted look
+            emissive: 0x0a0a0c,
+            emissiveIntensity: 0.5
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        // Position slightly off-center to create dynamic composition behind text
+        mesh.position.set(2, 0, -5);
+        scene.add(mesh);
+
+        // Dynamic Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+        scene.add(ambientLight);
+
+        // Main highlight light
+        const dirLight1 = new THREE.DirectionalLight(0xffffff, 3);
+        dirLight1.position.set(10, 10, 10);
+        scene.add(dirLight1);
+
+        // Secondary fill light with a cool tone
+        const dirLight2 = new THREE.DirectionalLight(0x4455aa, 2);
+        dirLight2.position.set(-10, -5, 5);
+        scene.add(dirLight2);
+
+        // Rim light from bottom
+        const dirLight3 = new THREE.DirectionalLight(0x222222, 5);
+        dirLight3.position.set(0, -10, -10);
+        scene.add(dirLight3);
+
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            // Subtle rotation and floating motion
+            mesh.rotation.x = time * 0.05;
+            mesh.rotation.y = time * 0.08;
+            mesh.position.y = Math.sin(time * 0.5) * 0.5;
+
+            // Animate light position slightly for dynamic highlights on facets
+            dirLight1.position.x = 10 + Math.sin(time * 0.2) * 2;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Responsive handling
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

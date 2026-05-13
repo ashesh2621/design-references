@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Curation Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Playfair+Display:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-start lg:justify-center px-4 lg:px-12 py-12 overflow-x-auto gap-4 md:gap-6 bg-[#E1E5DF] text-[#2C3B31] antialiased" style="font-family: 'Geist', sans-serif; -ms-overflow-style: none; scrollbar-width: none;">
+
+    <!-- Background WebGL Canvas -->
+    <canvas id="webgl-bg" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <!-- Snap Flow Container -->
+    <div class="flex flex-row gap-4 md:gap-6 snap-x snap-mandatory h-fit w-max z-10 relative">
+
+        <!-- Card 1: Artist Profile (Moved from Middle) -->
+        <div class="snap-center relative p-[1px] bg-gradient-to-br from-white/10 to-transparent rounded-sm shadow-sm w-[320px] md:w-[350px] h-[700px] shrink-0">
+            <main class="bg-[#181C19] w-full h-full rounded-sm overflow-hidden flex flex-col relative text-[#E1E5DF]">
+
+                <!-- Background Image Mask -->
+                <div class="absolute inset-0 z-0 opacity-40 mix-blend-luminosity">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_3840w.webp" alt="Vincent" class="w-full h-[60%] object-cover object-top">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#181C19]/80 to-[#181C19]"></div>
+                </div>
+
+                <header class="flex justify-between items-center p-8 z-10">
+                    <button aria-label="Back" class="text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300">
+                        <iconify-icon icon="solar:alt-arrow-left-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </button>
+                    <div class="flex gap-4">
+                        <button aria-label="Share" class="text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300">
+                            <iconify-icon icon="solar:share-linear" width="20" stroke-width="1.5"></iconify-icon>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="p-8 flex-1 flex flex-col justify-end z-10">
+                    <p class="text-[#7A9E7E] text-xs mb-2 tracking-widest uppercase font-light">1853 • 1890</p>
+                    <h1 class="text-4xl leading-tight text-[#E1E5DF] mb-6 reveal-text tracking-tight" style="font-family: 'Playfair Display', serif;">Vincent<br>van Gogh</h1>
+
+                    <p class="text-[#E1E5DF]/70 text-sm font-light leading-relaxed mb-10">
+                        A Dutch post-impressionist pioneer, utilizing sweeping, emotional colorscapes that laid the groundwork for modern expression.
+                    </p>
+
+                    <div class="flex justify-between items-end mb-4 border-b border-[#E1E5DF]/10 pb-2">
+                        <h2 class="text-xl text-[#E1E5DF] tracking-tight" style="font-family: 'Playfair Display', serif;">Signature Works</h2>
+                        <span class="text-xs tracking-widest text-[#E1E5DF]/50 uppercase">Archive</span>
+                    </div>
+
+                    <!-- Minimal Masterpieces List -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-12 h-12 rounded-sm overflow-hidden relative">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e534354d-c5f2-4399-a1d9-2f50338e8c47_1600w.jpg" alt="Starry Night" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-sm text-[#E1E5DF] font-light tracking-tight" style="font-family: 'Playfair Display', serif;">Starry Night</h3>
+                                <p class="text-xs text-[#E1E5DF]/40 mt-0.5">1889</p>
+                            </div>
+                            <iconify-icon icon="solar:arrow-right-linear" width="16" class="text-[#E1E5DF]/30 group-hover:text-[#7A9E7E] transition-colors duration-300"></iconify-icon>
+                        </div>
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-12 h-12 rounded-sm overflow-hidden relative">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d14dc069-558a-4c51-8aad-5cc237f9b61d_1600w.jpg" alt="Sunflowers" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-sm text-[#E1E5DF] font-light tracking-tight" style="font-family: 'Playfair Display', serif;">Sunflowers</h3>
+                                <p class="text-xs text-[#E1E5DF]/40 mt-0.5">1888</p>
+                            </div>
+                            <iconify-icon icon="solar:arrow-right-linear" width="16" class="text-[#E1E5DF]/30 group-hover:text-[#7A9E7E] transition-colors duration-300"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Card 2: Discover (Moved to Middle, modified with chart) -->
+        <div class="snap-center relative p-[1px] bg-gradient-to-br from-white/60 to-white/10 rounded-sm shadow-sm w-[320px] md:w-[350px] h-[700px] shrink-0">
+            <main class="bg-[#F4F6F2] w-full h-full rounded-sm overflow-hidden flex flex-col relative text-[#2C3B31]">
+
+                <header class="flex justify-between items-center p-8 pb-4">
+                    <div class="flex items-center gap-4">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_3840w.webp" alt="Avatar" class="w-10 h-10 rounded-sm object-cover grayscale opacity-90">
+                        <div>
+                            <h2 class="text-base text-[#2C3B31] tracking-tight font-light" style="font-family: 'Playfair Display', serif;">Elara Vance</h2>
+                            <p class="text-xs uppercase tracking-widest text-[#2C3B31]/50 mt-1">Curator</p>
+                        </div>
+                    </div>
+                    <button aria-label="Menu" class="text-[#2C3B31]/70 hover:text-[#7A9E7E] transition-colors duration-300">
+                        <iconify-icon icon="solar:hamburger-menu-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </button>
+                </header>
+
+                <div class="px-8 flex-1 flex flex-col justify-center">
+
+                    <div class="mb-10">
+                        <h1 class="text-3xl leading-tight text-[#2C3B31] reveal-text tracking-tight mb-2" style="font-family: 'Playfair Display', serif;">Collection<br>Insights</h1>
+                        <p class="text-sm font-light text-[#2C3B31]/60">Analyzing visitor engagement and chronological trends across contemporary exhibitions.</p>
+                    </div>
+
+                    <!-- Custom Visual Noise Chart -->
+                    <div class="mb-10 flex flex-col">
+                        <div class="flex justify-between items-end mb-4">
+                            <span class="text-xs uppercase tracking-widest text-[#2C3B31]/50">Engagement</span>
+                            <span class="text-xs text-[#7A9E7E]">View Details</span>
+                        </div>
+
+                        <div class="h-32 flex items-end justify-between gap-2 border-b border-[#2C3B31]/10 pb-2">
+                            <!-- Chart Bars -->
+                            <div class="w-full h-[40%] rounded-sm border border-dashed border-[#7A9E7E]/40" style="background: linear-gradient(45deg, transparent 25%, rgba(122,158,126,0.1) 25%, rgba(122,158,126,0.1) 50%, transparent 50%, transparent 75%, rgba(122,158,126,0.1) 75%, rgba(122,158,126,0.1) 100%); background-size: 4px 4px;"></div>
+                            <div class="w-full h-[65%] rounded-sm border border-dashed border-[#7A9E7E]/40" style="background: linear-gradient(45deg, transparent 25%, rgba(122,158,126,0.1) 25%, rgba(122,158,126,0.1) 50%, transparent 50%, transparent 75%, rgba(122,158,126,0.1) 75%, rgba(122,158,126,0.1) 100%); background-size: 4px 4px;"></div>
+                            <div class="w-full h-[30%] rounded-sm border border-dashed border-[#7A9E7E]/40" style="background: linear-gradient(45deg, transparent 25%, rgba(122,158,126,0.1) 25%, rgba(122,158,126,0.1) 50%, transparent 50%, transparent 75%, rgba(122,158,126,0.1) 75%, rgba(122,158,126,0.1) 100%); background-size: 4px 4px;"></div>
+                            <div class="w-full h-[85%] rounded-sm border border-dashed border-[#4A634D]/50 relative" style="background: linear-gradient(45deg, transparent 25%, rgba(74,99,77,0.15) 25%, rgba(74,99,77,0.15) 50%, transparent 50%, transparent 75%, rgba(74,99,77,0.15) 75%, rgba(74,99,77,0.15) 100%); background-size: 4px 4px;">
+                                <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-[#4A634D] font-medium tracking-tight">8.2k</div>
+                            </div>
+                            <div class="w-full h-[55%] rounded-sm border border-dashed border-[#7A9E7E]/40" style="background: linear-gradient(45deg, transparent 25%, rgba(122,158,126,0.1) 25%, rgba(122,158,126,0.1) 50%, transparent 50%, transparent 75%, rgba(122,158,126,0.1) 75%, rgba(122,158,126,0.1) 100%); background-size: 4px 4px;"></div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-[#2C3B31]/40 text-xs tracking-widest uppercase">
+                            <span>Q1</span>
+                            <span>Q2</span>
+                            <span>Q3</span>
+                            <span class="text-[#4A634D]">Q4</span>
+                            <span>Q1</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-[#E6EFE8] rounded-sm flex flex-col gap-3 group hover:bg-[#7A9E7E]/20 transition-colors duration-300 cursor-pointer">
+                            <iconify-icon icon="solar:gallery-minimalistic-linear" width="20" class="text-[#4A634D]"></iconify-icon>
+                            <div>
+                                <h3 class="text-sm font-medium tracking-tight text-[#2C3B31]" style="font-family: 'Playfair Display', serif;">Galleries</h3>
+                                <p class="text-xs text-[#2C3B31]/60 mt-1">12 Active</p>
+                            </div>
+                        </div>
+                        <div class="p-4 border border-[#2C3B31]/10 rounded-sm flex flex-col gap-3 group hover:border-[#7A9E7E]/40 transition-colors duration-300 cursor-pointer">
+                            <iconify-icon icon="solar:users-group-two-rounded-linear" width="20" class="text-[#2C3B31]/60 group-hover:text-[#4A634D] transition-colors"></iconify-icon>
+                            <div>
+                                <h3 class="text-sm font-medium tracking-tight text-[#2C3B31]" style="font-family: 'Playfair Display', serif;">Artists</h3>
+                                <p class="text-xs text-[#2C3B31]/60 mt-1">48 Profiles</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+
+        <!-- Card 3: Artwork Detail -->
+        <div class="snap-center relative p-[1px] bg-gradient-to-br from-[#4A634D]/30 to-transparent rounded-sm shadow-sm w-[320px] md:w-[350px] h-[700px] shrink-0">
+            <main class="bg-[#181C19] w-full h-full rounded-sm overflow-hidden flex flex-col relative text-[#E1E5DF]">
+
+                <div class="absolute inset-0 z-0">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c6f0b97d-2a5d-4687-a302-f188e06bfa15_3840w.jpg" alt="Abstract Canvas" class="w-full h-[65%] object-cover object-center opacity-80 mix-blend-screen grayscale-[0.3]">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#181C19]/20 via-[#181C19]/90 to-[#181C19]"></div>
+                </div>
+
+                <header class="flex justify-between items-center p-8 z-10">
+                    <button aria-label="Close" class="text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300">
+                        <iconify-icon icon="solar:close-circle-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </button>
+                    <button aria-label="Save" class="text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300">
+                        <iconify-icon icon="solar:bookmark-linear" width="20" stroke-width="1.5"></iconify-icon>
+                    </button>
+                </header>
+
+                <div class="p-8 flex-1 flex flex-col justify-end z-10 relative">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <p class="text-[#7A9E7E] text-xs mb-2 tracking-widest uppercase font-light">Exhibition • 1889</p>
+                            <h1 class="text-3xl leading-tight text-[#E1E5DF] reveal-text tracking-tight" style="font-family: 'Playfair Display', serif;">The Starry<br>Night</h1>
+                        </div>
+
+                        <button class="relative p-[1px] bg-gradient-to-br from-[#7A9E7E]/60 to-transparent rounded-sm group transition-transform duration-300 hover:scale-105 active:scale-95">
+                            <div class="bg-[#181C19] w-12 h-12 rounded-sm flex items-center justify-center text-[#E1E5DF] group-hover:bg-[#1a211c] transition-colors">
+                                 <iconify-icon icon="solar:play-linear" width="20" stroke-width="1.5"></iconify-icon>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-8 opacity-30">
+                        <div class="h-[1px] bg-[#E1E5DF] flex-1"></div>
+                        <iconify-icon icon="solar:star-linear" width="14" class="text-[#E1E5DF]"></iconify-icon>
+                        <div class="h-[1px] bg-[#E1E5DF] flex-1"></div>
+                    </div>
+
+                    <p class="text-[#E1E5DF]/70 text-sm font-light leading-relaxed reveal-text">
+                        An iconic manifestation of emotional turbulence, rendered through swirling night skies over a sleeping village. The heavy impasto technique immortalizes the artist's fragile yet brilliant psychological state.
+                    </p>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // WebGL Earth-Tone Gradient Background
+        const initWebGLBackground = () => {
+            const canvas = document.getElementById('webgl-bg');
+            const gl = canvas.getContext('webgl');
+            if (!gl) return;
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            const vsSource = `
+                attribute vec2 position;
+                varying vec2 vUv;
+                void main() {
+                    vUv = position * 0.5 + 0.5;
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fsSource = `
+                precision mediump float;
+                varying vec2 vUv;
+                uniform float uTime;
+                uniform vec2 uResolution;
+
+                // Simple pseudo-random noise
+                float rand(vec2 co){
+                    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+                }
+
+                void main() {
+                    // Base coordinates modified by sine wave and time
+                    vec2 pos = vUv;
+                    float wave = sin(pos.x * 3.0 + uTime * 0.5) * 0.5 + 0.5;
+                    float wave2 = cos(pos.y * 2.0 - uTime * 0.3) * 0.5 + 0.5;
+                    float mixVal = (wave + wave2) * 0.5;
+
+                    // #E3E6E0 (227, 230, 224)
+                    vec3 color1 = vec3(0.890, 0.902, 0.878);
+                    // #D5D9D0 (213, 217, 208)
+                    vec3 color2 = vec3(0.835, 0.851, 0.816);
+
+                    vec3 finalColor = mix(color1, color2, mixVal);
+
+                    // Add subtle film grain noise (0.03 intensity)
+                    float noise = rand(pos * uResolution + uTime) * 0.03;
+                    finalColor -= noise;
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            };
+
+            const program = gl.createProgram();
+            gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+            gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const posAttr = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(posAttr);
+            gl.vertexAttribPointer(posAttr, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLoc = gl.getUniformLocation(program, "uTime");
+            const resLoc = gl.getUniformLocation(program, "uResolution");
+
+            const startTime = Date.now();
+            const render = () => {
+                gl.uniform1f(timeLoc, (Date.now() - startTime) * 0.001);
+                gl.uniform2f(resLoc, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            };
+            render();
+        };
+
+        // GSAP Masked Text Reveal
+        const initTextReveal = () => {
+            gsap.registerPlugin();
+
+            const style = document.createElement('style');
+            style.textContent = `
+                .reveal-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+                .reveal-word-inner { display: inline-block; transform: translateY(100%); will-change: transform; }
+            `;
+            document.head.appendChild(style);
+
+            document.querySelectorAll('.reveal-text').forEach(el => {
+                const lines = el.innerHTML.split('<br>');
+                el.innerHTML = '';
+
+                lines.forEach((line, index) => {
+                    const words = line.split(' ');
+                    const lineSpan = document.createElement('span');
+                    lineSpan.className = 'block';
+
+                    words.forEach(word => {
+                        if(word.trim() === '') return;
+                        const wrapper = document.createElement('span');
+                        wrapper.className = 'reveal-word';
+                        const inner = document.createElement('span');
+                        inner.className = 'reveal-word-inner';
+                        inner.innerHTML = word + '&nbsp;';
+                        wrapper.appendChild(inner);
+                        lineSpan.appendChild(wrapper);
+                    });
+
+                    el.appendChild(lineSpan);
+                    if(index < lines.length - 1) {
+                         el.appendChild(document.createElement('br'));
+                    }
+                });
+            });
+
+            gsap.utils.toArray('.reveal-text').forEach(text => {
+                gsap.to(text.querySelectorAll('.reveal-word-inner'), {
+                    y: '0%',
+                    duration: 1.2,
+                    stagger: 0.04,
+                    ease: 'power3.out',
+                    delay: 0.3
+                });
+            });
+        };
+
+        window.addEventListener('load', () => {
+            initWebGLBackground();
+            initTextReveal();
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Analytics - System Monitor</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#000000] font-sans font-light text-gray-100 min-h-screen flex items-center justify-center p-4 md:p-12 antialiased selection:bg-[#FF0B0B]/30 selection:text-[#FF0B0B]" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Background WebGL Canvas -->
+    <canvas id="bg-canvas" class="fixed top-0 left-0 w-screen h-screen -z-10 pointer-events-none opacity-40"></canvas>
+
+    <div class="fixed inset-0 pointer-events-none opacity-[0.03] z-0" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,1) 0, rgba(255,255,255,1) 1px, transparent 1px, transparent 24px);"></div>
+
+    <main class="relative w-full max-w-[1280px] grid grid-cols-1 md:grid-cols-2 gap-[11.2px] items-stretch z-10 border-x border-white/10 p-[11.2px]" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1;">
+
+        <!-- Frame Brackets for Main Container -->
+        <div class="absolute top-0 left-0 w-[3px] h-[3px] border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+        <div class="absolute top-0 right-0 w-[3px] h-[3px] border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+        <div class="absolute bottom-0 left-0 w-[3px] h-[3px] border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+        <div class="absolute bottom-0 right-0 w-[3px] h-[3px] border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+        <!-- Left Section: Telemetry Analytics -->
+        <section class="relative bg-[#000000] aspect-square md:aspect-auto md:h-[600px] lg:h-[700px] border border-white/10 overflow-hidden group" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.03)) 1;">
+            <!-- Frame Brackets -->
+            <div class="absolute top-0 left-0 w-[3px] h-[3px] border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+            <div class="absolute top-0 right-0 w-[3px] h-[3px] border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+            <div class="absolute bottom-0 left-0 w-[3px] h-[3px] border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+            <div class="absolute bottom-0 right-0 w-[3px] h-[3px] border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+            <div class="absolute inset-0 opacity-20 mix-blend-screen pointer-events-none" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 1px, transparent 1px, transparent 24px);"></div>
+
+            <!-- ThreeJS Local Canvas Background -->
+            <div id="webgl-container" class="absolute inset-0 w-full h-full opacity-70 mix-blend-screen pointer-events-none"></div>
+
+            <!-- Structural Grid Lines -->
+            <div class="absolute left-0 right-0 h-[1px] bg-white/10 top-[25%]"></div>
+            <div class="absolute left-0 right-0 h-[1px] bg-white/10 bottom-[25%]"></div>
+            <div class="absolute left-0 right-0 h-[1px] bg-white/10 bottom-[15%]"></div>
+            <div class="absolute top-0 bottom-0 w-[1px] bg-white/10 left-[15%]"></div>
+            <div class="absolute top-0 bottom-0 w-[1px] bg-white/10 right-[15%]"></div>
+
+            <!-- Tactical Data Patterns -->
+            <div class="absolute top-[5%] left-[25%] right-[25%] h-[15%] opacity-40" style="background-image: repeating-linear-gradient(to bottom, transparent, transparent 8px, rgba(255,255,255,0.15) 8px, rgba(255,255,255,0.15) 9px);"></div>
+            <div class="absolute bottom-[5%] left-[25%] right-[25%] h-[15%] opacity-40" style="background-image: repeating-linear-gradient(to bottom, transparent, transparent 8px, rgba(255,255,255,0.15) 8px, rgba(255,255,255,0.15) 9px);"></div>
+
+            <div class="absolute top-[8%] left-[8%] w-[12%] h-[2px] bg-white/20"></div>
+            <div class="absolute top-[8%] right-[8%] w-[12%] h-[2px] bg-white/20"></div>
+            <div class="absolute bottom-[8%] left-[8%] w-[12%] h-[2px] bg-white/20"></div>
+            <div class="absolute bottom-[8%] right-[8%] w-[12%] h-[2px] bg-white/20"></div>
+
+            <!-- Content Container -->
+            <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-8 text-center mt-[-5%]">
+                <h1 class="font-light text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[-0.05em] max-w-[80%] flex flex-col items-center gap-[5.6px]">
+                    <span class="overflow-hidden inline-flex align-top"><span class="mask-text inline-block translate-y-[110%] will-change-transform block">Aggregating distributed</span></span>
+                    <span class="overflow-hidden inline-flex align-top"><span class="mask-text inline-block translate-y-[110%] will-change-transform block">signals for continuous</span></span>
+                    <span class="overflow-hidden inline-flex align-top"><span class="mask-text inline-block translate-y-[110%] will-change-transform block">forecasting</span></span>
+                </h1>
+            </div>
+
+            <!-- Logo Area -->
+            <div class="absolute bottom-[15%] left-0 w-full h-[10%] flex items-center justify-center z-10">
+                <div class="flex items-center gap-[11.2px]">
+                    <div class="w-6 h-6 flex flex-col justify-between opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="h-[1px] bg-[#FF0B0B] w-full"></div>
+                        <div class="h-[1px] bg-[#FF0B0B] w-[80%]"></div>
+                        <div class="h-[1px] bg-[#FF0B0B] w-[60%]"></div>
+                        <div class="h-[1px] bg-[#FF0B0B] w-[90%]"></div>
+                    </div>
+                    <span class="overflow-hidden inline-flex align-top">
+                        <span class="mask-text inline-block translate-y-[110%] will-change-transform font-light text-sm tracking-widest uppercase text-white/90">Aether Telemetry</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Section: Interface Node -->
+        <section class="relative bg-[#000000] aspect-square md:aspect-auto md:h-[600px] lg:h-[700px] border border-white/10 overflow-hidden group flex flex-col p-6 md:p-[96px]" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.03)) 1;">
+            <!-- Frame Brackets -->
+            <div class="absolute top-0 left-0 w-[3px] h-[3px] border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+            <div class="absolute top-0 right-0 w-[3px] h-[3px] border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+            <div class="absolute bottom-0 left-0 w-[3px] h-[3px] border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+            <div class="absolute bottom-0 right-0 w-[3px] h-[3px] border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+            <div class="absolute inset-0 opacity-10 mix-blend-screen" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0, rgba(255,255,255,0.3) 1px, transparent 1px, transparent 24px);"></div>
+
+            <!-- Structural Grid Lines -->
+            <div class="absolute left-0 right-0 h-[1px] bg-white/10 top-[55%]"></div>
+            <div class="absolute top-[55%] bottom-0 w-[1px] bg-white/10 left-[50%] h-[45%]"></div>
+            <div class="absolute bottom-[5%] w-[1px] bg-white/10 left-[5%] h-[20%] opacity-50"></div>
+
+            <!-- Curved Graphic replaced by tactical corner logic -->
+            <div class="absolute bottom-0 right-0 w-[40%] aspect-square border-t border-l border-white/10 rounded-tl-[2px] pointer-events-none"></div>
+
+            <!-- Lower Data Pattern -->
+            <div class="absolute bottom-0 left-0 w-[45%] h-[20%] opacity-30" style="background-image: repeating-linear-gradient(to bottom, transparent, transparent 4px, rgba(255,255,255,0.15) 4px, rgba(255,255,255,0.15) 5px); mask-image: linear-gradient(to top, black, transparent); -webkit-mask-image: linear-gradient(to top, black, transparent);"></div>
+
+            <!-- Content Area -->
+            <div class="relative z-10 h-full flex flex-col justify-between">
+
+                <!-- Glass Header -->
+                <div class="overflow-hidden inline-flex align-top mb-8 self-start">
+                    <div class="mask-text inline-block translate-y-[110%] will-change-transform flex items-center gap-[5.6px] text-xs font-medium tracking-widest uppercase text-white/80 backdrop-blur-md bg-white/5 border border-white/10 px-4 py-2 rounded-[2px]" style="border-image: linear-gradient(to right, rgba(255,255,255,0.2), rgba(255,255,255,0.05)) 1;">
+                        <span>Aether</span>
+                        <span class="text-[#FF0B0B] opacity-80">/</span>
+                        <span>Monitor</span>
+                    </div>
+                </div>
+
+                <!-- Main Copy -->
+                <h2 class="font-light text-2xl md:text-4xl lg:text-5xl leading-[1.15] tracking-[-0.05em] max-w-[90%] flex flex-col gap-[5.6px]">
+                    <span class="overflow-hidden inline-flex align-top"><span class="mask-text inline-block translate-y-[110%] will-change-transform block">Detecting latent</span></span>
+                    <span class="overflow-hidden inline-flex align-top"><span class="mask-text inline-block translate-y-[110%] will-change-transform block">irregularities via</span></span>
+                    <span class="overflow-hidden inline-flex align-top"><span class="mask-text inline-block translate-y-[110%] will-change-transform block text-white/60">deterministic logic.</span></span>
+                </h2>
+
+                <div class="flex-grow"></div>
+
+                <!-- Node Interface Card -->
+                <div class="relative mt-auto w-full z-20 translate-y-[20px]">
+                    <div class="border border-white/10 rounded-[2px] p-4 md:p-6 flex items-center gap-4 md:gap-[22.4px] backdrop-blur-md bg-white/5 transition-transform duration-500 hover:scale-[1.01]" style="border-image: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.02)) 1;">
+                        <!-- Node Graphic -->
+                        <div class="w-12 h-12 md:w-16 md:h-16 rounded-[2px] flex-shrink-0 border border-white/20 bg-black relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 opacity-40 mix-blend-screen scale-150" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 8px);"></div>
+                            <div class="absolute inset-0 bg-[#FF0B0B]/10 mix-blend-screen"></div>
+                            <div class="w-[3px] h-[3px] bg-[#FF0B0B] z-10 animate-pulse"></div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="flex-grow flex flex-col justify-between h-full py-1">
+                            <p class="font-light text-xs md:text-sm leading-tight text-white/90 max-w-[85%]">
+                                Real-time evaluation of 32 decentralized endpoints.
+                            </p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="text-xs uppercase tracking-widest text-white/40 font-medium">Network Health</span>
+                                <a href="#" class="flex items-center gap-[5.6px] text-xs font-medium uppercase tracking-wider text-black bg-white/90 hover:bg-[#FF0B0B] hover:text-white px-4 py-[5.6px] rounded-[2px] transition-colors duration-300">
+                                    Initialize <iconify-icon icon="solar:arrow-right-linear" width="14" stroke-width="1.5"></iconify-icon>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Background WebGL Atmospheric Grain Implementation
+            const bgCanvas = document.getElementById('bg-canvas');
+            if (bgCanvas) {
+                const gl = bgCanvas.getContext('webgl');
+                if (gl) {
+                    const vsSource = `
+                        attribute vec2 position;
+                        void main() {
+                            gl_Position = vec4(position, 0.0, 1.0);
+                        }
+                    `;
+                    const fsSource = `
+                        precision highp float;
+                        uniform float u_time;
+                        uniform vec2 u_resolution;
+
+                        mat2 rot(float a) {
+                            float s = sin(a), c = cos(a);
+                            return mat2(c, -s, s, c);
+                        }
+
+                        float random(vec2 st) {
+                            return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                        }
+
+                        float noise(vec2 st) {
+                            vec2 i = floor(st);
+                            vec2 f = fract(st);
+                            float a = random(i);
+                            float b = random(i + vec2(1.0, 0.0));
+                            float c = random(i + vec2(0.0, 1.0));
+                            float d = random(i + vec2(1.0, 1.0));
+                            vec2 u = f * f * (3.0 - 2.0 * f);
+                            return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                        }
+
+                        float sdOctahedron(vec3 p, float s) {
+                            p = abs(p);
+                            p.xz *= 1.2 + 0.2 * sin(u_time * 0.5 + p.y * 2.0);
+                            return (p.x + p.y + p.z - s) * 0.57735027;
+                        }
+
+                        float map(vec3 p) {
+                            vec3 q = p;
+                            q.xy *= rot(u_time * 0.1);
+                            q.xz *= rot(u_time * 0.15);
+                            q.y -= u_time * 0.2;
+                            q.z -= u_time * 0.1;
+                            q = mod(q + 2.0, 4.0) - 2.0;
+
+                            float d = sdOctahedron(q, 0.6);
+                            d += noise(q.xy * 5.0 + u_time) * 0.05;
+                            return d;
+                        }
+
+                        vec3 hueShift(vec3 color, float hue) {
+                            const vec3 k = vec3(0.57735);
+                            float cosAngle = cos(hue);
+                            return vec3(color * cosAngle + cross(k, color) * sin(hue) + k * dot(k, color) * (1.0 - cosAngle));
+                        }
+
+                        vec3 tanh_custom(vec3 x) {
+                            vec3 exp2x = exp(2.0 * x);
+                            return (exp2x - 1.0) / (exp2x + 1.0);
+                        }
+
+                        void main() {
+                            vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
+
+                            vec3 ro = vec3(0.0, 0.0, -3.0);
+                            vec3 rd = normalize(vec3(uv, 1.0));
+
+                            float t = 0.0;
+                            float d = 0.0;
+
+                            for(int i = 0; i < 40; i++) {
+                                vec3 p = ro + rd * t;
+                                d = map(p);
+                                if(d < 0.01 || t > 12.0) break;
+                                t += d * 0.8;
+                            }
+
+                            vec3 colEarth = vec3(0.36, 0.22, 0.13); // #5C3822 base
+                            vec3 colMoss  = vec3(0.18, 0.23, 0.18); // #2E3A2F base
+
+                            vec3 color = vec3(0.0);
+
+                            if(t < 12.0) {
+                                vec3 p = ro + rd * t;
+                                vec2 e = vec2(0.01, 0.0);
+                                vec3 n = normalize(vec3(
+                                    map(p + e.xyy) - map(p - e.xyy),
+                                    map(p + e.yxy) - map(p - e.yxy),
+                                    map(p + e.yyx) - map(p - e.yyx)
+                                ));
+
+                                float diff = max(dot(n, vec3(0.5, 0.8, -0.5)), 0.0);
+                                float pulse = sin(u_time * 0.5 + p.z) * 0.5 + 0.5;
+
+                                color = mix(colMoss, colEarth, diff + pulse * 0.2);
+                                color *= exp(-0.25 * t); // Depth fade
+                            } else {
+                                float pulse = sin(u_time * 0.2) * 0.5 + 0.5;
+                                color = mix(colMoss * 0.4, colEarth * 0.15, length(uv) + pulse * 0.2);
+                            }
+
+                            // Fragment-level grain
+                            float grain = random(gl_FragCoord.xy * 0.05 + u_time) * 0.12;
+                            color += vec3(grain);
+
+                            // Saturation boost & sepia mapping
+                            float lum = dot(color, vec3(0.299, 0.587, 0.114));
+                            color = mix(vec3(lum), color, 1.4);
+                            color = hueShift(color, 0.15);
+                            color += vec3(lum) * vec3(0.5, 0.3, 0.1) * 0.4;
+
+                            // Soft cinematic glow
+                            color = tanh_custom(color * 1.6);
+
+                            gl_FragColor = vec4(color, 1.0);
+                        }
+                    `;
+
+                    function createShader(gl, type, source) {
+                        const shader = gl.createShader(type);
+                        gl.shaderSource(shader, source);
+                        gl.compileShader(shader);
+                        return shader;
+                    }
+
+                    const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+                    const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+                    const program = gl.createProgram();
+                    gl.attachShader(program, vertexShader);
+                    gl.attachShader(program, fragmentShader);
+                    gl.linkProgram(program);
+                    gl.useProgram(program);
+
+                    const positionBuffer = gl.createBuffer();
+                    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                        -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+                        -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
+                    ]), gl.STATIC_DRAW);
+
+                    const positionLocation = gl.getAttribLocation(program, "position");
+                    gl.enableVertexAttribArray(positionLocation);
+                    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+                    const uTimeLocation = gl.getUniformLocation(program, "u_time");
+                    const uResolutionLocation = gl.getUniformLocation(program, "u_resolution");
+
+                    function resizeBg() {
+                        bgCanvas.width = window.innerWidth;
+                        bgCanvas.height = window.innerHeight;
+                        gl.viewport(0, 0, bgCanvas.width, bgCanvas.height);
+                        gl.uniform2f(uResolutionLocation, bgCanvas.width, bgCanvas.height);
+                    }
+                    window.addEventListener('resize', resizeBg);
+                    resizeBg();
+
+                    function renderBg(time) {
+                        gl.uniform1f(uTimeLocation, time * 0.001);
+                        gl.drawArrays(gl.TRIANGLES, 0, 6);
+                        requestAnimationFrame(renderBg);
+                    }
+                    requestAnimationFrame(renderBg);
+                }
+            }
+
+
+            // GSAP Masked Reveal Animation
+            gsap.registerPlugin(ScrollTrigger);
+
+            const maskTexts = document.querySelectorAll('.mask-text');
+            gsap.set(maskTexts, { y: '110%' });
+
+            ScrollTrigger.batch(maskTexts, {
+                start: "top 85%",
+                onEnter: batch => {
+                    gsap.to(batch, {
+                        y: '0%',
+                        duration: 1.2,
+                        ease: "power4.out",
+                        stagger: 0.1,
+                        overwrite: true
+                    });
+                }
+            });
+
+            // Three.js WebGL Vertical Stepped Columns Background
+            const container = document.getElementById('webgl-container');
+            if (container && typeof THREE !== 'undefined') {
+                const scene = new THREE.Scene();
+                const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                const uniforms = {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) }
+                };
+
+                const material = new THREE.ShaderMaterial({
+                    uniforms: uniforms,
+                    vertexShader: `
+                        varying vec2 vUv;
+                        void main() {
+                            vUv = uv;
+                            gl_Position = vec4(position, 1.0);
+                        }
+                    `,
+                    fragmentShader: `
+                        varying vec2 vUv;
+                        uniform float u_time;
+
+                        // Pseudo-random noise function
+                        float random(vec2 st) {
+                            return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                        }
+
+                        void main() {
+                            // Column logic
+                            float cols = 16.0;
+                            float id = floor(vUv.x * cols);
+
+                            // Stepped motion mapping
+                            float speed = random(vec2(id, 1.0)) * 0.15 + 0.05;
+                            float yOffset = u_time * speed;
+
+                            // Define discrete blocks
+                            float block = step(0.5, fract(vUv.y * 3.0 + yOffset + random(vec2(id))));
+
+                            // High-frequency grain perturbation
+                            float noise = random(vUv + u_time * 0.1) * 0.2;
+
+                            // Fade boundaries to keep it framing
+                            float edge = smoothstep(0.0, 0.15, vUv.x) * smoothstep(1.0, 0.85, vUv.x) * smoothstep(0.0, 0.2, vUv.y) * smoothstep(1.0, 0.8, vUv.y);
+
+                            // Dithered intensity
+                            float intensity = (block * 0.15 + noise) * edge;
+
+                            // Monochrome clinical white mapping
+                            gl_FragColor = vec4(vec3(0.9, 0.9, 0.95), intensity * 0.35);
+                        }
+                    `,
+                    transparent: true,
+                    blending: THREE.AdditiveBlending
+                });
+
+                const geometry = new THREE.PlaneGeometry(2, 2);
+                const mesh = new THREE.Mesh(geometry, material);
+                scene.add(mesh);
+
+                window.addEventListener('resize', () => {
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                    uniforms.u_resolution.value.set(container.clientWidth, container.clientHeight);
+                });
+
+                const animate = (time) => {
+                    requestAnimationFrame(animate);
+                    uniforms.u_time.value = time * 0.001;
+                    renderer.render(scene, camera);
+                };
+
+                animate(0);
+            }
+        });
+    </script>
+</body>
+</html>

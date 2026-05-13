@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#050505]">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM // True Wealth Control</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+:root {
+--bg: #050505;
+--primary: #FAFAFA;
+--secondary: #A1A1AA;
+--accent: #CCFF00;
+--border: #27272A;
+--border-light: rgba(255, 255, 255, 0.1);
+}
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--bg);
+color: var(--primary);
+overflow-x: hidden;
+}
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+/* Advanced Blueprint Grid */
+.bg-grid {
+background-size: clamp(4rem, 6vw, 6rem) clamp(4rem, 6vw, 6rem);
+background-image:
+linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-position: center top;
+position: relative;
+}
+.noise-overlay {
+position: fixed;
+top: 0; left: 0; width: 100vw; height: 100vh;
+pointer-events: none;
+z-index: 50;
+opacity: 0.04;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+/* UI Accoutrements */
+.ui-corners { position: relative; }
+.ui-corners::before, .ui-corners::after {
+content: ''; position: absolute; width: clamp(0.5rem, 1vw, 1rem); height: clamp(0.5rem, 1vw, 1rem);
+border-color: var(--accent); transition: all 0.3s ease;
+}
+.ui-corners::before { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.ui-corners::after { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+.ui-corners:hover::before { top: -4px; left: -4px; width: clamp(1rem, 2vw, 1.5rem); height: clamp(1rem, 2vw, 1.5rem); opacity: 0.5; }
+.ui-corners:hover::after { bottom: -4px; right: -4px; width: clamp(1rem, 2vw, 1.5rem); height: clamp(1rem, 2vw, 1.5rem); opacity: 0.5; }
+.crosshair { position: absolute; width: 1rem; height: 1rem; opacity: 0.3; pointer-events: none; }
+.crosshair::before { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: var(--primary); }
+.crosshair::after { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: var(--primary); }
+/* Micro-interactions & Effects */
+.hover-lift { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; }
+.hover-lift:hover { transform: translateY(-0.25rem); box-shadow: 0 20px 40px -20px rgba(204,255,0,0.15); border-color: rgba(204,255,0,0.3); z-index: 10; }
+.hover-target-arrow:hover iconify-icon { transform: translateX(0.25rem) scale(1.1); color: var(--accent); }
+iconify-icon { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.data-reveal-bg { position: relative; overflow: hidden; }
+.data-reveal-bg::after {
+content: '101001 011010 110011 001100 SYSTEM_OPTIMIZED ROOT_ACCESS_GRANTED PROTOCOL_ACTIVE';
+position: absolute; inset: 0;
+font-family: 'JetBrains Mono', monospace; font-size: clamp(0.75rem, 1vw, 1rem);
+color: rgba(204,255,0,0.03); word-break: break-all;
+opacity: 0; transition: opacity 0.5s ease; z-index: 0; pointer-events: none;
+line-height: 1; padding: 1rem;
+}
+.data-reveal-bg:hover::after { opacity: 1; }
+.scanline {
+position: absolute; width: 100%; height: 2px;
+background: linear-gradient(to right, transparent, var(--accent), transparent);
+opacity: 0.5; top: 0; left: 0;
+animation: scan 3s linear infinite; pointer-events: none;
+}
+@keyframes scan { 0% { top: -10%; opacity: 0; } 10% { opacity: 0.5; } 90% { opacity: 0.5; } 100% { top: 110%; opacity: 0; } }
+/* Reveal Animations */
+.reveal { opacity: 0; transform: translateY(2rem) scale(0.98); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); filter: blur(4px); }
+.reveal.active { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+.delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
+/* Industrial Input Sliders */
+input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; position: relative; z-index: 10;}
+input[type=range]::-webkit-slider-thumb {
+-webkit-appearance: none; height: clamp(1.5rem, 2vw, 2rem); width: clamp(0.5rem, 0.75vw, 0.75rem);
+border-radius: 0; background: var(--accent); cursor: crosshair; margin-top: clamp(-0.7rem, -0.9vw, -0.9rem);
+box-shadow: -100vw 0 0 100vw rgba(204,255,0,0.1); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2, 1.5); }
+input[type=range]::-webkit-slider-thumb:active { transform: scale(0.9, 1); background: var(--primary); }
+input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 1px; cursor: crosshair; background: var(--border); overflow: hidden; }
+input[type=range]:focus { outline: none; }
+/* Accordion */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] { background: rgba(204,255,0,0.02); border-color: rgba(204,255,0,0.2); }
+details[open] summary ~ * { animation: slideDown .5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes slideDown { 0% {opacity: 0; transform: translateY(-0.5rem); filter: blur(2px);} 100% {opacity: 1; transform: translateY(0); filter: blur(0);} }
+/* Marquee */
+.marquee-content { display: flex; animation: marquee 20s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+::-webkit-scrollbar { width: 2px; height: 2px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); }
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="bg-grid antialiased selection:bg-[#CCFF00] selection:text-[#050505] min-h-screen flex flex-col relative font-light">
+
+    <div class="noise-overlay"></div>
+
+    <!-- SYSTEM TOP BAR (Density) -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-[#CCFF00] z-50 shadow-[0_0_15px_rgba(204,255,0,0.5)] scale-x-0 origin-left transition-transform duration-1000 ease-out" id="load-bar"></div>
+    <div class="hidden md:flex justify-between items-center px-[clamp(1.5rem,5vw,4rem)] py-1 border-b border-[#27272A] bg-[#000] text-[#555] font-mono text-[clamp(0.6rem,0.6vw,0.7rem)] uppercase tracking-widest relative z-40">
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#CCFF00] rounded-full animate-pulse"></span> SYS.STAT: OPTIMAL</span>
+        <span>LAT: 34.0522° N / LON: 118.2437° W</span>
+        <span>DATA.RATE: 1.2 TB/S</span>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sticky top-0 z-40 bg-[#050505]/80 backdrop-blur-2xl border-b border-[#27272A] px-[clamp(1.5rem,5vw,4rem)] py-[clamp(1rem,1.5vw,1.5rem)] flex justify-between items-center group/nav">
+        <a href="#" class="font-mono font-medium text-[clamp(1.25rem,1.5vw,1.5rem)] tracking-tighter text-[#FAFAFA] hover:text-[#CCFF00] transition-colors relative flex items-center gap-2">
+            <span class="opacity-0 group-hover/nav:opacity-100 transition-opacity text-[#555] text-[clamp(0.75rem,1vw,1rem)] -ml-4 absolute -left-6">&gt;</span>
+            [AXIOM]
+        </a>
+        <div class="hidden md:flex gap-[clamp(2rem,3vw,3rem)] items-center font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest text-[#555]">
+            <a href="#thesis" class="hover:text-[#FAFAFA] hover:-translate-y-px transition-all duration-300">/ Problem</a>
+            <a href="#matrix" class="hover:text-[#FAFAFA] hover:-translate-y-px transition-all duration-300">/ Calculator</a>
+            <a href="#curriculum" class="hover:text-[#FAFAFA] hover:-translate-y-px transition-all duration-300">/ Protocol</a>
+            <a href="#alumni" class="hover:text-[#FAFAFA] hover:-translate-y-px transition-all duration-300">/ Data</a>
+        </div>
+        <a href="#enroll" class="relative px-[clamp(1.25rem,2vw,1.75rem)] py-[clamp(0.5rem,1vw,0.75rem)] text-[#CCFF00] text-[clamp(0.75rem,0.8vw,0.875rem)] font-mono font-medium uppercase tracking-widest transition-all active:scale-[0.98] group overflow-hidden border border-[#CCFF00]/30 hover:border-[#CCFF00]">
+            <span class="absolute inset-0 bg-[#CCFF00] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
+            <span class="relative z-10 group-hover:text-[#050505] transition-colors duration-300">Initialize</span>
+        </a>
+    </nav>
+
+    <main class="flex-grow">
+        <!-- /001/ HERO -->
+        <section class="border-b border-[#27272A] relative overflow-hidden flex flex-col justify-center min-h-[90vh] pb-[clamp(4rem,8vw,6rem)]">
+            <div class="absolute left-[clamp(1.5rem,5vw,4rem)] top-0 bottom-0 w-px bg-gradient-to-b from-[#27272A] to-transparent pointer-events-none opacity-50 z-0"></div>
+            <div class="absolute right-[clamp(1.5rem,5vw,4rem)] top-0 bottom-0 w-px bg-gradient-to-b from-[#27272A] to-transparent pointer-events-none opacity-50 z-0"></div>
+            <div class="crosshair top-[20%] left-[10%] hidden lg:block"></div>
+            <div class="crosshair bottom-[30%] right-[15%] hidden lg:block"></div>
+
+            <div class="px-[clamp(1.5rem,5vw,4rem)] py-[clamp(6rem,12vw,10rem)] relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-[clamp(2rem,4vw,4rem)] items-end">
+                <div class="lg:col-span-8 relative reveal z-20">
+                    <div class="ui-corners p-[clamp(1rem,2vw,1.5rem)] -ml-[clamp(1rem,2vw,1.5rem)] mb-[clamp(1rem,2vw,1.5rem)] inline-block">
+                        <div class="flex items-center gap-4 font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#555]">
+                            <span class="border border-[#27272A] px-2 py-1 text-[#CCFF00]">VOL. 01</span>
+                            <span>FINANCIAL SOVEREIGNTY</span>
+                            <span class="hidden sm:inline">|| REVISION 4.2</span>
+                        </div>
+                    </div>
+                    
+                    <h1 class="font-sans font-medium text-[clamp(4rem,8vw,8rem)] leading-[0.9] tracking-tighter text-[#FAFAFA] mb-[clamp(2rem,3vw,3rem)] uppercase group cursor-default">
+                        Wall Street <br/>
+                        <span class="relative inline-block text-[#333] group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#CCFF00] group-hover:to-[#FAFAFA] transition-all duration-700">
+                            Destroys
+                            <div class="absolute inset-0 bg-[#CCFF00] mix-blend-difference scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 pointer-events-none"></div>
+                        </span> <br/>
+                        Your Wealth.
+                    </h1>
+                    
+                    <div class="flex flex-col md:flex-row gap-[clamp(2rem,4vw,4rem)] items-start md:items-center">
+                        <p class="text-[clamp(1.125rem,1.5vw,1.5rem)] text-[#A1A1AA] max-w-xl font-light leading-[1.5] border-l border-[#CCFF00]/30 pl-[clamp(1rem,2vw,1.5rem)]">
+                            Stop paying millions in hidden fees for guesswork. We provide the structural blueprint to automate your portfolio with absolute mathematical certainty.
+                        </p>
+                    </div>
+
+                    <div class="mt-[clamp(3rem,5vw,4rem)] flex flex-wrap gap-[clamp(1rem,2vw,1.5rem)] items-center">
+                        <a href="#enroll" class="hover-target-arrow group px-[clamp(1.5rem,3vw,2.5rem)] py-[clamp(1rem,1.5vw,1.25rem)] bg-[#CCFF00] text-[#050505] font-mono font-medium text-[clamp(0.875rem,1vw,1rem)] uppercase tracking-widest transition-all flex items-center gap-3 relative overflow-hidden">
+                            <span class="absolute inset-0 w-full h-full bg-white/20 -translate-x-full group-hover:animate-[scan_1s_ease-in-out]"></span>
+                            Execute Protocol
+                            <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5"></iconify-icon>
+                        </a>
+                        <div class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] text-[#555] flex flex-col gap-1 uppercase tracking-widest">
+                            <span>Avg. Rescue: $485k</span>
+                            <span>Time Req: 2hr/yr</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-4 relative reveal delay-1">
+                    <div class="border border-[#27272A] bg-[#0A0A0A] p-[clamp(2rem,3vw,3rem)] relative data-reveal-bg hover-lift">
+                        <div class="scanline"></div>
+                        <div class="absolute top-0 right-0 p-3 font-mono text-[clamp(0.6rem,0.6vw,0.7rem)] text-[#555] border-b border-l border-[#27272A]">DATA.STREAM</div>
+                        
+                        <p class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#A1A1AA] mb-4 pb-2 border-b border-[#27272A]">Capital Extracted via Members</p>
+                        
+                        <div class="font-mono text-[clamp(3.5rem,4.5vw,5rem)] text-[#FAFAFA] tracking-tighter mb-2 leading-none flex items-start gap-1">
+                            <span class="text-[#CCFF00] text-[clamp(1.5rem,2vw,2rem)] mt-2">$</span>
+                            <span class="js-counter" data-target="140.75">0.00</span>
+                            <span class="text-[clamp(1.5rem,2vw,2rem)] text-[#555] mt-auto mb-2">M</span>
+                        </div>
+                        
+                        <div class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] text-[#555] leading-[1.6] uppercase pt-4 flex gap-2 items-start mt-4 bg-[#050505] p-3 border border-[#27272A]">
+                            <span class="text-[#CCFF00] animate-pulse">●</span>
+                            Funds permanently secured from advisory drain. Compound interest re-routed to user structure.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- /002/ PRESS MARQUEE (Density increased) -->
+        <section class="border-b border-[#27272A] overflow-hidden bg-[#CCFF00] py-[clamp(0.75rem,1vw,1rem)] relative z-20 shadow-[0_10px_30px_-15px_rgba(204,255,0,0.2)]">
+            <div class="marquee-content font-mono font-medium text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#050505] flex items-center">
+                <div class="flex items-center whitespace-nowrap px-4">
+                    <span>// PROTOCOL BACKED BY DATA FROM:</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>THE WALL STREET JOURNAL</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>FINANCIAL TIMES</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>BLOOMBERG TERMINAL</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>BARRON'S</span>
+                    <span class="mx-8 opacity-50">||</span>
+                </div>
+                <div class="flex items-center whitespace-nowrap px-4">
+                    <span>// PROTOCOL BACKED BY DATA FROM:</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>THE WALL STREET JOURNAL</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>FINANCIAL TIMES</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>BLOOMBERG TERMINAL</span>
+                    <span class="mx-8 opacity-50">||</span>
+                    <span>BARRON'S</span>
+                    <span class="mx-8 opacity-50">||</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- /003/ THE THESIS (Asymmetric Structural Grid) -->
+        <section id="thesis" class="px-[clamp(1.5rem,5vw,4rem)] py-[clamp(5rem,10vw,10rem)] border-b border-[#27272A] relative">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_right_center,rgba(204,255,0,0.02)_0%,transparent_50%)] pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-[clamp(1.5rem,2vw,2rem)]">
+                
+                <!-- Main Header Block -->
+                <div class="md:col-span-12 lg:col-span-7 p-[clamp(2rem,4vw,4rem)] border border-[#27272A] flex flex-col justify-between relative overflow-hidden group hover-lift bg-[#0A0A0A] reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#27272A] to-transparent opacity-20 pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex justify-between items-start mb-[clamp(3rem,5vw,4rem)]">
+                            <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#CCFF00] flex items-center gap-2">
+                                <iconify-icon icon="solar:target-linear"></iconify-icon> 01 // THE 2% ILLUSION
+                            </span>
+                            <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] text-[#555] uppercase tracking-widest border border-[#27272A] px-2 py-1">Critical Fault</span>
+                        </div>
+                        <h2 class="font-sans font-medium text-[clamp(3rem,4.5vw,5rem)] tracking-tighter text-[#FAFAFA] mb-[clamp(1.5rem,3vw,2rem)] leading-[0.95] uppercase">
+                            The Fee <br/>Destroying<br/> Your Future.
+                        </h2>
+                    </div>
+                    
+                    <div class="border-t border-[#27272A] pt-6 relative z-10">
+                        <p class="text-[clamp(1.125rem,1.2vw,1.25rem)] text-[#A1A1AA] leading-[1.6] max-w-[45ch] font-light">
+                            The financial industry engineers complexity solely to justify exorbitant fees. They sell the fiction of 'active management'—a mathematically flawed system designed to siphon your capital.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats Side Panel -->
+                <div class="md:col-span-12 lg:col-span-5 grid grid-rows-2 gap-[clamp(1.5rem,2vw,2rem)]">
+                    <div class="bg-[#050505] border border-[#27272A] p-[clamp(2rem,3vw,3rem)] relative flex flex-col justify-center hover-lift reveal delay-1 ui-corners">
+                        <div class="absolute top-4 right-4 font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555]">RISK_ALLOCATION</div>
+                        <p class="font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest text-[#A1A1AA] mb-4 flex items-center gap-2">
+                            <iconify-icon icon="solar:user-broken" class="text-[#555] text-lg"></iconify-icon> Who takes the risk?
+                        </p>
+                        <div class="font-mono text-[clamp(4rem,5vw,6rem)] text-[#FAFAFA] tracking-tighter leading-none mb-2">100<span class="text-[#555] text-[clamp(2rem,3vw,3rem)]">%</span></div>
+                        <p class="text-[clamp(0.875rem,0.9vw,1rem)] text-[#555] mt-auto pt-4 border-t border-[#27272A]">Risk assumed entirely by you.</p>
+                    </div>
+                    
+                    <div class="bg-[#0A0A0A] border border-[#FF3333]/20 relative flex flex-col justify-center hover-lift reveal delay-2 overflow-hidden group">
+                        <div class="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,rgba(255,51,51,0.02)_10px,rgba(255,51,51,0.02)_20px)]"></div>
+                        <div class="p-[clamp(2rem,3vw,3rem)] relative z-10 h-full flex flex-col">
+                            <div class="absolute top-4 right-4 font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#FF3333]">FEE_EXTRACTION</div>
+                            <p class="font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest text-[#A1A1AA] mb-4 flex items-center gap-2">
+                                <iconify-icon icon="solar:hand-money-linear" class="text-[#FF3333] text-lg"></iconify-icon> Who takes the reward?
+                            </p>
+                            <div class="font-mono text-[clamp(4rem,5vw,6rem)] text-[#FF3333] tracking-tighter leading-none mb-2 group-hover:scale-105 transition-transform origin-left">40<span class="text-[#555] text-[clamp(2rem,3vw,3rem)]">%</span></div>
+                            <p class="text-[clamp(0.875rem,0.9vw,1rem)] text-[#A1A1AA] mt-auto pt-4 border-t border-[#FF3333]/20">Of lifetime returns cannibalized by standard 2% fees.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Pillars (Data Blocks) -->
+                <div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-[clamp(1.5rem,2vw,2rem)] mt-[clamp(1rem,2vw,2rem)] reveal delay-3">
+                    
+                    <div class="p-[clamp(1.5rem,2vw,2rem)] bg-[#050505] border border-[#27272A] hover-lift group relative data-reveal-bg flex flex-col h-full">
+                        <div class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] text-[#555] flex justify-between mb-8 border-b border-[#27272A] pb-2">
+                            <span>MOD.01</span><span>SIMPLICITY</span>
+                        </div>
+                        <iconify-icon icon="solar:shield-check-linear" width="32" class="text-[#CCFF00] mb-6 group-hover:rotate-12 transition-transform"></iconify-icon>
+                        <h3 class="font-mono text-[clamp(1.1rem,1.2vw,1.25rem)] text-[#FAFAFA] mb-4 uppercase tracking-widest">Mechanics</h3>
+                        <p class="text-[clamp(0.875rem,0.9vw,0.95rem)] text-[#A1A1AA] leading-[1.6] font-light mt-auto">
+                            Exact, repeatable mechanics to manage a 7-figure portfolio with less than 2 hours of active management per year.
+                        </p>
+                    </div>
+                    
+                    <div class="p-[clamp(1.5rem,2vw,2rem)] bg-[#050505] border border-[#27272A] hover-lift group relative data-reveal-bg flex flex-col h-full">
+                        <div class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] text-[#555] flex justify-between mb-8 border-b border-[#27272A] pb-2">
+                            <span>MOD.02</span><span>CLARITY</span>
+                        </div>
+                        <iconify-icon icon="solar:chart-square-linear" width="32" class="text-[#CCFF00] mb-6 group-hover:scale-110 transition-transform"></iconify-icon>
+                        <h3 class="font-mono text-[clamp(1.1rem,1.2vw,1.25rem)] text-[#FAFAFA] mb-4 uppercase tracking-widest">Indexing</h3>
+                        <p class="text-[clamp(0.875rem,0.9vw,0.95rem)] text-[#A1A1AA] leading-[1.6] font-light mt-auto">
+                            Replace advisors with proven quantitative rules. Execute the exact asset allocation models used by elite institutions.
+                        </p>
+                    </div>
+                    
+                    <div class="p-[clamp(1.5rem,2vw,2rem)] bg-[#050505] border border-[#27272A] hover-lift group relative data-reveal-bg flex flex-col h-full">
+                        <div class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] text-[#555] flex justify-between mb-8 border-b border-[#27272A] pb-2">
+                            <span>MOD.03</span><span>CONTROL</span>
+                        </div>
+                        <iconify-icon icon="solar:key-minimalistic-linear" width="32" class="text-[#CCFF00] mb-6 group-hover:-translate-y-1 transition-transform"></iconify-icon>
+                        <h3 class="font-mono text-[clamp(1.1rem,1.2vw,1.25rem)] text-[#FAFAFA] mb-4 uppercase tracking-widest">Sovereignty</h3>
+                        <p class="text-[clamp(0.875rem,0.9vw,0.95rem)] text-[#A1A1AA] leading-[1.6] font-light mt-auto">
+                            Stop funding someone else's firm. Recapture your compound interest and engineer absolute financial independence.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- /004/ COMPARISON TERMINAL -->
+        <section class="py-[clamp(5rem,10vw,10rem)] border-b border-[#27272A] relative bg-[#050505] overflow-hidden">
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 text-[15vw] font-mono font-medium text-[#111] leading-none pointer-events-none tracking-tighter mix-blend-color-dodge">
+                DATA
+            </div>
+
+            <div class="px-[clamp(1.5rem,5vw,4rem)] mb-[clamp(3rem,5vw,4rem)] max-w-5xl relative z-10 reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-12 h-px bg-[#CCFF00]"></span>
+                    <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#CCFF00]">02 // COST ANALYSIS TERMINAL</span>
+                </div>
+                <h2 class="font-sans font-medium text-[clamp(3rem,5vw,5rem)] tracking-tighter text-[#FAFAFA] leading-[1] uppercase">Ignorance costs <br/> half your net worth.</h2>
+            </div>
+            
+            <div class="w-full overflow-x-auto px-[clamp(1.5rem,5vw,4rem)] pb-8 reveal delay-1 relative z-10">
+                <div class="min-w-[900px] border border-[#27272A] font-mono bg-[#0A0A0A] ui-corners shadow-2xl">
+                    <!-- Terminal Header -->
+                    <div class="flex items-center gap-2 px-4 py-2 border-b border-[#27272A] bg-[#050505]">
+                        <div class="w-3 h-3 rounded-full border border-[#555]"></div>
+                        <div class="w-3 h-3 rounded-full border border-[#555]"></div>
+                        <div class="w-3 h-3 rounded-full border border-[#CCFF00] bg-[#CCFF00]/20"></div>
+                        <span class="text-[#555] text-[clamp(0.6rem,0.65vw,0.7rem)] ml-4">root@axiom-matrix:~# ./compare_structures</span>
+                    </div>
+
+                    <!-- Table Header -->
+                    <div class="grid grid-cols-4 border-b border-[#27272A] bg-[#050505]">
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#555] border-r border-[#27272A]">Variable</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#A1A1AA] border-r border-[#27272A] flex items-center gap-2"><iconify-icon icon="solar:ghost-linear"></iconify-icon> DIY Default</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#A1A1AA] border-r border-[#27272A] flex items-center gap-2"><iconify-icon icon="solar:buildings-linear"></iconify-icon> Trad. Advisor</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#050505] bg-[#CCFF00] flex items-center gap-2"><iconify-icon icon="solar:shield-keyhole-linear"></iconify-icon> Axiom Protocol</div>
+                    </div>
+                    
+                    <!-- Rows -->
+                    <div class="grid grid-cols-4 border-b border-[#27272A] hover:bg-[#111] transition-colors group">
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,0.9vw,1rem)] text-[#FAFAFA] border-r border-[#27272A] flex items-center gap-4">
+                            <span class="text-[#555] text-xs opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Mgmt_Fee_Ann
+                        </div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#A1A1AA] border-r border-[#27272A]">0.00%</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#A1A1AA] border-r border-[#27272A]">1.00% - 2.00%</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#CCFF00] bg-[#CCFF00]/5 border-l border-[#CCFF00] group-hover:bg-[#CCFF00]/10 transition-colors">0.00%</div>
+                    </div>
+                    <div class="grid grid-cols-4 border-b border-[#27272A] hover:bg-[#111] transition-colors group">
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,0.9vw,1rem)] text-[#FAFAFA] border-r border-[#27272A] flex items-center gap-4">
+                            <span class="text-[#555] text-xs opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Fund_Exp_Ratio
+                        </div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#A1A1AA] border-r border-[#27272A]">~0.50%</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#A1A1AA] border-r border-[#27272A]">0.75% - 1.50%</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#CCFF00] bg-[#CCFF00]/5 border-l border-[#CCFF00] group-hover:bg-[#CCFF00]/10 transition-colors">0.03% - 0.05%</div>
+                    </div>
+                    <div class="grid grid-cols-4 border-b border-[#27272A] hover:bg-[#111] transition-colors group">
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,0.9vw,1rem)] text-[#FAFAFA] border-r border-[#27272A] flex items-center gap-4">
+                            <span class="text-[#555] text-xs opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Tax_Efficiency
+                        </div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#A1A1AA] border-r border-[#27272A]">Unstructured</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#A1A1AA] border-r border-[#27272A]">Standard</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(0.875rem,1vw,1rem)] text-[#CCFF00] bg-[#CCFF00]/5 border-l border-[#CCFF00] group-hover:bg-[#CCFF00]/10 transition-colors">Max_Shield</div>
+                    </div>
+                    <div class="grid grid-cols-4 hover:bg-[#1A1A1A] transition-colors group bg-[#0A0A0A]">
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(1rem,1.1vw,1.125rem)] text-[#FAFAFA] border-r border-[#27272A] font-medium flex items-center gap-4">
+                            <span class="text-[#FF3333] text-xs opacity-0 group-hover:opacity-100 transition-opacity animate-pulse">&gt;</span> 30YR_LOSS_PROJ
+                        </div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(1rem,1.1vw,1.125rem)] text-[#A1A1AA] border-r border-[#27272A]">$142,000</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(1rem,1.1vw,1.125rem)] text-[#FF3333] border-r border-[#27272A] font-medium">$485,000+</div>
+                        <div class="p-[clamp(1.25rem,2vw,1.5rem)] text-[clamp(1rem,1.1vw,1.125rem)] text-[#050505] bg-[#CCFF00] group-hover:bg-white transition-colors flex items-center justify-between">
+                            <span>< $15,000</span>
+                            <span class="text-[clamp(0.6rem,0.65vw,0.7rem)] border border-[#050505] px-1 bg-transparent hidden sm:inline-block">OPTIMAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-[clamp(1.5rem,5vw,4rem)] mt-4 reveal delay-2">
+                <p class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] text-[#555] uppercase border-l-2 border-[#555] pl-3">
+                    *SYS.NOTE: Base params: $100k init, $1k/mo contrib, 8% gross return over 360 months.
+                </p>
+            </div>
+        </section>
+
+        <!-- /005/ WEALTH TRAJECTORY MATRIX -->
+        <section id="matrix" class="px-[clamp(1.5rem,5vw,4rem)] py-[clamp(5rem,10vw,10rem)] border-b border-[#27272A] relative bg-[#0A0A0A]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(3rem,5vw,6rem)]">
+                <!-- Controls Side -->
+                <div class="lg:col-span-5 flex flex-col gap-[clamp(2rem,3vw,3rem)] reveal">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-1 border border-[#CCFF00]/20">03 // SIMULATOR</span>
+                        </div>
+                        <h2 class="font-sans font-medium text-[clamp(3rem,3.5vw,4rem)] tracking-tighter mb-4 leading-[1] text-[#FAFAFA] uppercase">Calculate<br/>The Bleed.</h2>
+                        <p class="text-[clamp(1rem,1.1vw,1.125rem)] text-[#A1A1AA] font-light leading-[1.6]">Input your parameters to reveal the exact volume of capital extracted by standard advisory fees.</p>
+                    </div>
+
+                    <div class="space-y-[clamp(2.5rem,3vw,3rem)] border border-[#27272A] p-[clamp(1.5rem,2vw,2.5rem)] bg-[#050505] ui-corners">
+                        
+                        <!-- Slider 1 -->
+                        <div class="space-y-6 relative group">
+                            <div class="flex justify-between font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest border-b border-[#27272A] pb-2">
+                                <span class="text-[#555] flex items-center gap-2"><iconify-icon icon="solar:wallet-linear"></iconify-icon> Initial_Cap</span>
+                                <span id="val-initial" class="text-[#FAFAFA] text-lg transition-colors group-hover:text-[#CCFF00]">$100,000</span>
+                            </div>
+                            <div class="relative">
+                                <input type="range" id="slider-initial" min="10000" max="1000000" step="10000" value="100000">
+                                <div class="absolute w-full flex justify-between top-4 px-1 pointer-events-none opacity-30">
+                                    <div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="space-y-6 relative group">
+                            <div class="flex justify-between font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest border-b border-[#27272A] pb-2">
+                                <span class="text-[#555] flex items-center gap-2"><iconify-icon icon="solar:round-transfer-horizontal-linear"></iconify-icon> Mo_Contrib</span>
+                                <span id="val-monthly" class="text-[#FAFAFA] text-lg transition-colors group-hover:text-[#CCFF00]">$1,000</span>
+                            </div>
+                            <div class="relative">
+                                <input type="range" id="slider-monthly" min="0" max="10000" step="100" value="1000">
+                                <div class="absolute w-full flex justify-between top-4 px-1 pointer-events-none opacity-30">
+                                    <div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="space-y-6 relative group">
+                            <div class="flex justify-between font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest border-b border-[#27272A] pb-2">
+                                <span class="text-[#555] flex items-center gap-2"><iconify-icon icon="solar:history-linear"></iconify-icon> Time_Horizon</span>
+                                <span id="val-years" class="text-[#FAFAFA] text-lg transition-colors group-hover:text-[#CCFF00]">30 YRS</span>
+                            </div>
+                            <div class="relative">
+                                <input type="range" id="slider-years" min="10" max="50" step="1" value="30">
+                                <div class="absolute w-full flex justify-between top-4 px-1 pointer-events-none opacity-30">
+                                    <div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div><div class="h-1 w-[1px] bg-[#FAFAFA]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#050505] p-[clamp(1.5rem,2vw,2rem)] border border-[#FF3333]/30 border-l-4 border-l-[#FF3333] hover:bg-[#111] transition-colors group relative overflow-hidden">
+                        <div class="absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-[#FF3333]/5 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <p class="font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest text-[#555] mb-2">Total Wealth Stolen</p>
+                        <div class="font-mono text-[clamp(2.5rem,3.5vw,4rem)] text-[#FF3333] tracking-tighter leading-none" id="val-lost">$0</div>
+                        <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mt-2 group-hover:text-[#FF3333]/70 transition-colors">&gt; Diverted to advisory firm</p>
+                    </div>
+                </div>
+
+                <!-- Chart Side -->
+                <div class="lg:col-span-7 bg-[#050505] border border-[#27272A] p-[clamp(1.5rem,3vw,3rem)] relative h-[500px] lg:h-auto flex flex-col reveal delay-1 ui-corners group">
+                    
+                    <!-- Chart Header -->
+                    <div class="flex justify-between font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest mb-8 border-b border-[#27272A] pb-4">
+                        <span class="flex items-center gap-3 text-[#FAFAFA]">
+                            <span class="w-2 h-2 bg-[#CCFF00] animate-pulse"></span> Axiom Trajectory
+                        </span>
+                        <span class="flex items-center gap-3 text-[#555]">
+                            <span class="w-2 h-2 bg-transparent border border-[#555]"></span> Std_Advisor
+                        </span>
+                    </div>
+                    
+                    <!-- Chart Background Grid -->
+                    <div class="absolute inset-0 top-[6rem] bottom-[4rem] left-[clamp(1.5rem,3vw,3rem)] right-[clamp(1.5rem,3vw,3rem)] pointer-events-none flex flex-col justify-between opacity-20">
+                        <div class="w-full border-t border-dashed border-[#555] relative"><span class="absolute -left-8 top-[-0.5rem] text-[0.5rem] font-mono text-[#555]">100%</span></div>
+                        <div class="w-full border-t border-dashed border-[#555] relative"><span class="absolute -left-8 top-[-0.5rem] text-[0.5rem] font-mono text-[#555]">75%</span></div>
+                        <div class="w-full border-t border-dashed border-[#555] relative"><span class="absolute -left-8 top-[-0.5rem] text-[0.5rem] font-mono text-[#555]">50%</span></div>
+                        <div class="w-full border-t border-dashed border-[#555] relative"><span class="absolute -left-8 top-[-0.5rem] text-[0.5rem] font-mono text-[#555]">25%</span></div>
+                        <div class="w-full border-t border-dashed border-[#555] relative"><span class="absolute -left-8 top-[-0.5rem] text-[0.5rem] font-mono text-[#555]">0%</span></div>
+                        
+                        <!-- Vertical Scanners -->
+                        <div class="absolute top-0 bottom-0 left-[25%] border-l border-[#27272A]"></div>
+                        <div class="absolute top-0 bottom-0 left-[50%] border-l border-[#27272A]"></div>
+                        <div class="absolute top-0 bottom-0 left-[75%] border-l border-[#27272A]"></div>
+                    </div>
+
+                    <!-- SVG Container -->
+                    <div class="flex-grow relative w-full h-full overflow-hidden" id="chart-container">
+                        <svg class="w-full h-full absolute inset-0 overflow-visible drop-shadow-[0_0_10px_rgba(204,255,0,0.3)]" preserveAspectRatio="none" viewBox="0 0 100 100" id="projection-svg">
+                            <!-- Area -->
+                            <path id="path-area" fill="url(#grad-loss)" d="M0,100 L100,100 Z" />
+                            <defs>
+                                <linearGradient id="grad-loss" x1="0" y1="1" x2="0" y2="0">
+                                    <stop offset="0%" stop-color="#FF3333" stop-opacity="0.05" />
+                                    <stop offset="100%" stop-color="#FF3333" stop-opacity="0.2" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Lines -->
+                            <path id="path-axiom" fill="none" stroke="#CCFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M0,100 L100,0" vector-effect="non-scaling-stroke"/>
+                            <path id="path-trad" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="4,4" stroke-linecap="round" stroke-linejoin="round" d="M0,100 L100,50" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                    </div>
+
+                    <!-- Chart Footer -->
+                    <div class="flex justify-between font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] mt-6 uppercase border-t border-[#27272A] pt-4">
+                        <span>T=0 (Init)</span>
+                        <span id="label-year-end" class="text-[#FAFAFA] bg-[#27272A] px-2 py-1">T=30</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- /006/ THE PROTOCOL (Asymmetric Dossier Grid) -->
+        <section id="curriculum" class="px-[clamp(1.5rem,5vw,4rem)] py-[clamp(5rem,10vw,10rem)] border-b border-[#27272A] relative bg-[#050505]">
+            <div class="max-w-4xl mb-[clamp(4rem,6vw,6rem)] reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-12 h-px bg-[#CCFF00]"></span>
+                    <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#CCFF00]">04 // SYSTEM ARCHITECTURE</span>
+                </div>
+                <h2 class="font-sans font-medium text-[clamp(3rem,4.5vw,5rem)] tracking-tighter text-[#FAFAFA] leading-[1] uppercase">Four steps to <br/>Sovereignty.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-[clamp(1.5rem,2vw,2rem)]">
+                
+                <!-- Step 1 -->
+                <article class="md:col-span-12 lg:col-span-7 group relative border border-[#27272A] bg-[#0A0A0A] p-[clamp(2rem,4vw,4rem)] hover-lift reveal">
+                    <div class="absolute top-0 right-0 p-4 font-mono text-[clamp(4rem,8vw,10rem)] text-[#111] group-hover:text-[#CCFF00]/10 transition-colors leading-[0.8] pointer-events-none tracking-tighter select-none">01</div>
+                    <div class="absolute bottom-4 right-4 crosshair"></div>
+                    
+                    <span class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] border border-[#27272A] px-2 py-1 text-[#555] mb-6 inline-block uppercase tracking-widest bg-[#050505]">Phase_One</span>
+                    <h3 class="font-sans font-medium text-[clamp(2rem,3vw,3.5rem)] text-[#FAFAFA] mb-8 uppercase tracking-tighter relative z-10 leading-[1.1]">Audit & <br/>Eradicate.</h3>
+                    
+                    <ul class="space-y-6 text-[clamp(0.95rem,1vw,1.1rem)] text-[#A1A1AA] font-light relative z-10 border-l border-[#27272A] pl-6 ml-2">
+                        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 w-2 h-2 bg-[#CCFF00]"></span> Realize 'beating the market' is a statistical myth designed to sell mutual funds.</li>
+                        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 w-2 h-2 bg-[#CCFF00]"></span> Audit current accounts to expose every hidden basis point draining the balance.</li>
+                        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 w-2 h-2 bg-[#CCFF00]"></span> Erase emotional biases causing sub-optimal buy/sell execution.</li>
+                    </ul>
+                </article>
+
+                <!-- Step 2 -->
+                <article class="md:col-span-12 lg:col-span-5 group relative border border-[#27272A] bg-[#0A0A0A] p-[clamp(2rem,4vw,4rem)] hover-lift reveal delay-1">
+                    <div class="absolute top-0 right-0 p-4 font-mono text-[clamp(4rem,6vw,8rem)] text-[#111] group-hover:text-[#CCFF00]/10 transition-colors leading-[0.8] pointer-events-none tracking-tighter select-none">02</div>
+                    
+                    <span class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] border border-[#27272A] px-2 py-1 text-[#555] mb-6 inline-block uppercase tracking-widest bg-[#050505]">Phase_Two</span>
+                    <h3 class="font-sans font-medium text-[clamp(1.5rem,2vw,2.5rem)] text-[#FAFAFA] mb-8 uppercase tracking-tighter relative z-10 leading-[1.1]">Structure <br/>Assembly.</h3>
+                    
+                    <ul class="space-y-4 text-[clamp(0.875rem,0.9vw,1rem)] text-[#A1A1AA] font-light relative z-10">
+                        <li class="flex items-start gap-3"><iconify-icon icon="solar:alt-arrow-right-linear" class="text-[#555] mt-1 shrink-0"></iconify-icon> Implement the elegant, 3-fund strategy.</li>
+                        <li class="flex items-start gap-3"><iconify-icon icon="solar:alt-arrow-right-linear" class="text-[#555] mt-1 shrink-0"></iconify-icon> Capture total market growth automatically.</li>
+                        <li class="flex items-start gap-3"><iconify-icon icon="solar:alt-arrow-right-linear" class="text-[#555] mt-1 shrink-0"></iconify-icon> Engineer unbreakable fixed-income buffers.</li>
+                    </ul>
+                </article>
+
+                <!-- Step 3 -->
+                <article class="md:col-span-12 lg:col-span-5 group relative border border-[#27272A] bg-[#0A0A0A] p-[clamp(2rem,4vw,4rem)] hover-lift reveal">
+                    <div class="absolute top-0 right-0 p-4 font-mono text-[clamp(4rem,6vw,8rem)] text-[#111] group-hover:text-[#CCFF00]/10 transition-colors leading-[0.8] pointer-events-none tracking-tighter select-none">03</div>
+                    
+                    <span class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] border border-[#27272A] px-2 py-1 text-[#555] mb-6 inline-block uppercase tracking-widest bg-[#050505]">Phase_Three</span>
+                    <h3 class="font-sans font-medium text-[clamp(1.5rem,2vw,2.5rem)] text-[#FAFAFA] mb-8 uppercase tracking-tighter relative z-10 leading-[1.1]">Tax <br/>Shielding.</h3>
+                    
+                    <ul class="space-y-4 text-[clamp(0.875rem,0.9vw,1rem)] text-[#A1A1AA] font-light relative z-10">
+                        <li class="flex items-start gap-3"><iconify-icon icon="solar:alt-arrow-right-linear" class="text-[#555] mt-1 shrink-0"></iconify-icon> Optimize asset location to zero taxes.</li>
+                        <li class="flex items-start gap-3"><iconify-icon icon="solar:alt-arrow-right-linear" class="text-[#555] mt-1 shrink-0"></iconify-icon> Harvest losses during market downturns.</li>
+                        <li class="flex items-start gap-3"><iconify-icon icon="solar:alt-arrow-right-linear" class="text-[#555] mt-1 shrink-0"></iconify-icon> Execute Backdoor Roth maneuvers.</li>
+                    </ul>
+                </article>
+
+                <!-- Step 4 -->
+                <article class="md:col-span-12 lg:col-span-7 group relative border border-[#CCFF00]/30 bg-[#0A0A0A] p-[clamp(2rem,4vw,4rem)] hover-lift reveal delay-1 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#CCFF00]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute top-0 right-0 p-4 font-mono text-[clamp(4rem,8vw,10rem)] text-[#111] group-hover:text-[#CCFF00]/20 transition-colors leading-[0.8] pointer-events-none tracking-tighter select-none">04</div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#CCFF00]"></div>
+                    
+                    <span class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] border border-[#CCFF00]/30 text-[#CCFF00] px-2 py-1 mb-6 inline-block uppercase tracking-widest bg-[#CCFF00]/5">Final_Phase</span>
+                    <h3 class="font-sans font-medium text-[clamp(2rem,3vw,3.5rem)] text-[#FAFAFA] mb-8 uppercase tracking-tighter relative z-10 leading-[1.1]">Full <br/>Autopilot.</h3>
+                    
+                    <ul class="space-y-6 text-[clamp(0.95rem,1vw,1.1rem)] text-[#A1A1AA] font-light relative z-10 border-l border-[#CCFF00]/30 pl-6 ml-2">
+                        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 w-2 h-2 bg-[#CCFF00]"></span> Transfer funds seamlessly without triggering massive tax events.</li>
+                        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 w-2 h-2 bg-[#CCFF00]"></span> Automate deposits so human intervention is removed from investing.</li>
+                        <li class="relative"><span class="absolute -left-[1.95rem] top-1.5 w-2 h-2 bg-[#CCFF00]"></span> Execute the 15-minute annual rebalancing protocol. Done.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- /007/ ALUMNI CASE FILES (Revamped Masonry) -->
+        <section id="alumni" class="py-[clamp(5rem,10vw,10rem)] border-b border-[#27272A] bg-[#0A0A0A] relative">
+            <div class="absolute top-0 left-[20%] w-px h-full bg-[#27272A] opacity-30 pointer-events-none hidden lg:block"></div>
+            <div class="absolute top-0 left-[80%] w-px h-full bg-[#27272A] opacity-30 pointer-events-none hidden lg:block"></div>
+
+            <div class="px-[clamp(1.5rem,5vw,4rem)] mb-[clamp(4rem,6vw,6rem)] reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-12 h-px bg-[#CCFF00]"></span>
+                    <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#CCFF00]">05 // DATA_LOGS</span>
+                </div>
+                <h2 class="font-sans font-medium text-[clamp(3rem,4.5vw,5rem)] tracking-tighter text-[#FAFAFA] leading-[1] uppercase">Verified <br/>Extractions.</h2>
+            </div>
+
+            <!-- Structural Grid for Testimonials -->
+            <div class="px-[clamp(1.5rem,5vw,4rem)] grid grid-cols-1 md:grid-cols-12 gap-[clamp(1.5rem,2vw,2rem)] max-w-7xl mx-auto">
+                
+                <!-- Large File -->
+                <div class="md:col-span-12 lg:col-span-7 border border-[#27272A] bg-[#050505] ui-corners hover-lift reveal flex flex-col group relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 text-[10rem] text-[#111] font-mono leading-none tracking-tighter group-hover:text-[#222] transition-colors pointer-events-none">F.01</div>
+                    <div class="p-[clamp(1.5rem,2vw,2.5rem)] border-b border-[#27272A] flex justify-between items-center bg-[#0A0A0A]">
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 h-8 rounded-full bg-[#111] border border-[#27272A] flex items-center justify-center font-mono text-xs text-[#555]">M.T.</span>
+                            <span class="font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#FAFAFA] uppercase tracking-widest">Marcus T.</span>
+                        </div>
+                        <span class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#050505] bg-[#CCFF00] px-2 py-1 uppercase tracking-widest flex items-center gap-2">
+                            <iconify-icon icon="solar:shield-check-bold"></iconify-icon> Verified_Node
+                        </span>
+                    </div>
+                    <div class="p-[clamp(2rem,3vw,3.5rem)] flex-grow relative z-10">
+                        <p class="text-[clamp(1.125rem,1.2vw,1.3rem)] text-[#A1A1AA] leading-[1.6] font-light italic">
+                            "I realized I was paying $9,000 a year for someone to simply put my money in underperforming mutual funds. Axiom gave me the exact structural steps to move my money and automate it myself in 4 hours. The clarity is brutal, in the best way."
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 border-t border-[#27272A] bg-[#0A0A0A]">
+                        <div class="p-4 border-r border-[#27272A]">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Extracted_Cap</p>
+                            <p class="font-mono text-[clamp(1rem,1.1vw,1.25rem)] text-[#CCFF00] tracking-tighter">$450k</p>
+                        </div>
+                        <div class="p-4 border-r border-[#27272A]">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Time_Req</p>
+                            <p class="font-mono text-[clamp(1rem,1.1vw,1.25rem)] text-[#FAFAFA] tracking-tighter">4 Hours</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Prev_System</p>
+                            <p class="font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#A1A1AA] tracking-tighter truncate">Edward Jones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medium File 1 -->
+                <div class="md:col-span-6 lg:col-span-5 border border-[#27272A] bg-[#050505] ui-corners hover-lift reveal delay-1 flex flex-col group relative overflow-hidden lg:mt-12">
+                     <div class="absolute -right-4 -top-4 text-[6rem] text-[#111] font-mono leading-none tracking-tighter group-hover:text-[#222] transition-colors pointer-events-none">F.02</div>
+                    <div class="p-[clamp(1.25rem,1.5vw,2rem)] border-b border-[#27272A] flex justify-between items-center bg-[#0A0A0A]">
+                        <span class="font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#FAFAFA] uppercase tracking-widest">Dr. Sarah L.</span>
+                        <iconify-icon icon="solar:shield-check-bold" class="text-[#CCFF00]"></iconify-icon>
+                    </div>
+                    <div class="p-[clamp(1.5rem,2vw,2.5rem)] flex-grow relative z-10">
+                        <p class="text-[clamp(1rem,1.1vw,1.125rem)] text-[#A1A1AA] leading-[1.6] font-light italic">
+                            "The section on tax optimization alone paid for this 50 times over. I had no idea how much drag my advisor's active trading was creating in taxable accounts. Pure, cold math."
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 border-t border-[#27272A] bg-[#0A0A0A]">
+                         <div class="p-4 border-r border-[#27272A]">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Extracted_Cap</p>
+                            <p class="font-mono text-[clamp(1rem,1.1vw,1.25rem)] text-[#CCFF00] tracking-tighter">$1.2M</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Prev_System</p>
+                            <p class="font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#A1A1AA] tracking-tighter truncate">Morgan Stanley</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medium File 2 -->
+                <div class="md:col-span-6 lg:col-span-5 border border-[#27272A] bg-[#050505] ui-corners hover-lift reveal delay-2 flex flex-col group relative overflow-hidden lg:-mt-12">
+                     <div class="absolute -right-4 -top-4 text-[6rem] text-[#111] font-mono leading-none tracking-tighter group-hover:text-[#222] transition-colors pointer-events-none">F.03</div>
+                    <div class="p-[clamp(1.25rem,1.5vw,2rem)] border-b border-[#27272A] flex justify-between items-center bg-[#0A0A0A]">
+                        <span class="font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#FAFAFA] uppercase tracking-widest">David K.</span>
+                        <iconify-icon icon="solar:shield-check-bold" class="text-[#CCFF00]"></iconify-icon>
+                    </div>
+                    <div class="p-[clamp(1.5rem,2vw,2.5rem)] flex-grow relative z-10">
+                        <p class="text-[clamp(1rem,1.1vw,1.125rem)] text-[#A1A1AA] leading-[1.6] font-light italic">
+                            "Finance always intimidated us. Axiom strips away all the jargon. We now run the portfolio ourselves, knowing exactly what every single dollar is doing within the architecture."
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 border-t border-[#27272A] bg-[#0A0A0A]">
+                         <div class="p-4 border-r border-[#27272A]">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Extracted_Cap</p>
+                            <p class="font-mono text-[clamp(1rem,1.1vw,1.25rem)] text-[#CCFF00] tracking-tighter">$800k</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase mb-1">Prev_System</p>
+                            <p class="font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#A1A1AA] tracking-tighter truncate">Fisher Inv.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Spacer for grid alignment -->
+                <div class="hidden lg:block lg:col-span-7"></div>
+
+            </div>
+        </section>
+
+        <!-- /008/ THE ARCHITECT -->
+        <section class="border-b border-[#27272A] grid grid-cols-1 lg:grid-cols-2 bg-[#050505] relative">
+            <div class="absolute inset-0 bg-grid pointer-events-none opacity-50"></div>
+            
+            <div class="h-[50vh] lg:h-auto border-b lg:border-b-0 lg:border-r border-[#27272A] relative overflow-hidden flex items-center justify-center p-[clamp(2rem,4vw,4rem)] group reveal z-10">
+                <!-- Data overlay -->
+                <div class="absolute top-4 left-4 font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] flex flex-col gap-1">
+                    <span>ID: ARCHITECT_001</span>
+                    <span>STAT: OFFLINE_MODE</span>
+                </div>
+                
+                <div class="absolute inset-0 bg-[#CCFF00] mix-blend-overlay opacity-0 group-hover:opacity-[0.05] transition-opacity duration-1000"></div>
+                
+                <svg class="w-full max-w-sm h-auto text-[#27272A] group-hover:text-[#444] transition-colors duration-1000 relative z-10" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5">
+                    <!-- Technical human head wireframe -->
+                    <path d="M100 20 C140 20, 160 50, 160 90 C160 130, 140 160, 100 180 C60 160, 40 130, 40 90 C40 50, 60 20, 100 20 Z" />
+                    <path d="M100 20 L100 180" stroke-dasharray="2 4"/>
+                    <path d="M40 90 L160 90" stroke-dasharray="2 4"/>
+                    <circle cx="100" cy="90" r="40" stroke-dasharray="1 6"/>
+                    <circle cx="100" cy="90" r="2" fill="currentColor"/>
+                    <!-- Data points around -->
+                    <g class="group-hover:opacity-100 opacity-0 transition-opacity duration-700 font-mono text-[4px] fill-[#CCFF00]" stroke="none">
+                        <text x="140" y="50">+2.4% ALPHA_LOST</text>
+                        <text x="40" y="140">SYS.DRAIN.DETECTED</text>
+                    </g>
+                </svg>
+                
+                <div class="absolute bottom-[clamp(1.5rem,3vw,3rem)] left-[clamp(1.5rem,3vw,3rem)] flex items-center gap-4">
+                    <div class="w-12 h-px bg-[#27272A]"></div>
+                    <span class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] text-[#FAFAFA] uppercase tracking-widest">
+                        System Architect
+                    </span>
+                </div>
+            </div>
+            
+            <div class="p-[clamp(3rem,6vw,6rem)] flex flex-col justify-center bg-[#050505]/80 backdrop-blur-sm relative z-10 reveal delay-1">
+                <h2 class="font-sans font-medium text-[clamp(3rem,4.5vw,5rem)] tracking-tighter text-[#FAFAFA] mb-[clamp(2rem,3vw,3rem)] leading-[1] uppercase">
+                    I built the <br/>system.<br/>
+                    <span class="text-[#555]">Then I walked.</span>
+                </h2>
+                
+                <div class="space-y-6 text-[clamp(1rem,1.1vw,1.125rem)] text-[#A1A1AA] leading-[1.6] font-light max-w-[45ch] relative">
+                    <div class="absolute -left-[clamp(1.5rem,3vw,3rem)] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#CCFF00] to-transparent"></div>
+                    <p>
+                        "I used to be the entity charging you 2%. For over a decade managing institutional capital, I watched hard-working people lose half their retirement to fees because they lacked the structural code."
+                    </p>
+                    <p>
+                        "The industry runs on an asymmetry of information. They sell 'peace of mind' while skimming the compound growth."
+                    </p>
+                    <p>
+                        "Axiom is the unredacted framework I use to manage my own 8-figure portfolio. No secrets. Just harsh math. Paying someone to hold your money is financial self-harm."
+                    </p>
+                </div>
+                
+                <div class="mt-[clamp(3rem,4vw,4rem)] font-mono text-[#FAFAFA] text-[clamp(1.5rem,2vw,2rem)] tracking-tighter flex items-center gap-4 border-t border-[#27272A] pt-6 inline-flex">
+                    <span class="text-[#CCFF00] text-sm">SIG //</span> J.R.
+                </div>
+            </div>
+        </section>
+
+        <!-- /009/ PRICING & ENROLLMENT (Premium) -->
+        <section id="enroll" class="px-[clamp(1.5rem,5vw,4rem)] py-[clamp(6rem,10vw,12rem)] border-b border-[#27272A] flex justify-center relative bg-[#0A0A0A]">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(204,255,0,0.03)_0%,transparent_70%)] pointer-events-none"></div>
+            
+            <div class="w-full max-w-5xl relative z-10 reveal">
+                
+                <div class="text-center mb-[clamp(4rem,5vw,5rem)]">
+                    <span class="inline-flex items-center gap-2 font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#050505] bg-[#CCFF00] px-4 py-1.5 mb-8 font-medium">
+                        <span class="w-2 h-2 bg-[#050505] rounded-full animate-pulse"></span> SYSTEM_ACCESS_OPEN
+                    </span>
+                    <h2 class="font-sans font-medium text-[clamp(3rem,6vw,6rem)] tracking-tighter text-[#FAFAFA] mb-6 leading-[0.9] uppercase">
+                        Stop Renting. <br/> Own The Protocol.
+                    </h2>
+                </div>
+
+                <!-- Premium Pricing Box -->
+                <div class="relative ui-corners p-1 bg-gradient-to-b from-[#27272A] to-[#111] hover-lift">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-0 bg-[#050505] relative overflow-hidden">
+                        <div class="absolute inset-0 bg-grid opacity-10 pointer-events-none"></div>
+                        
+                        <div class="md:col-span-5 p-[clamp(3rem,4vw,4rem)] bg-[#0A0A0A] border-b md:border-b-0 md:border-r border-[#27272A] flex flex-col justify-center items-center text-center relative z-10">
+                            <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] text-[#555] border border-[#27272A] px-2 py-1 mb-6 uppercase tracking-widest">LIFETIME_LICENSE</span>
+                            
+                            <div class="font-mono text-[clamp(4rem,6vw,7rem)] text-[#FAFAFA] tracking-tighter leading-none mb-2 relative">
+                                <span class="text-[#CCFF00] text-[clamp(2rem,3vw,3.5rem)] absolute -left-10 top-2">$</span>895
+                            </div>
+                            
+                            <p class="text-[#A1A1AA] font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest mt-6 border-t border-[#27272A] pt-4 w-full">
+                                Zero Recurring Fees. Ever.
+                            </p>
+                        </div>
+                        
+                        <div class="md:col-span-7 p-[clamp(3rem,4vw,4rem)] flex flex-col justify-center relative z-10">
+                            <ul class="space-y-6 font-mono text-[clamp(0.85rem,0.9vw,1rem)] text-[#FAFAFA] mb-10">
+                                <li class="flex items-start gap-4"><iconify-icon icon="solar:check-square-linear" class="text-[#CCFF00] text-xl shrink-0 mt-0.5"></iconify-icon> <span class="font-light">The complete 4-step structural blueprint</span></li>
+                                <li class="flex items-start gap-4"><iconify-icon icon="solar:check-square-linear" class="text-[#CCFF00] text-xl shrink-0 mt-0.5"></iconify-icon> <span class="font-light">Step-by-step account migration logic</span></li>
+                                <li class="flex items-start gap-4"><iconify-icon icon="solar:check-square-linear" class="text-[#CCFF00] text-xl shrink-0 mt-0.5"></iconify-icon> <span class="font-light">Automated rebalancing calculation models</span></li>
+                                <li class="flex items-start gap-4"><iconify-icon icon="solar:check-square-linear" class="text-[#CCFF00] text-xl shrink-0 mt-0.5"></iconify-icon> <span class="font-light">Advanced tax-shielding maneuvers (US)</span></li>
+                            </ul>
+                            
+                            <button class="w-full group px-[clamp(1.5rem,3vw,2.5rem)] py-[clamp(1.25rem,1.5vw,1.5rem)] bg-[#CCFF00] text-[#050505] font-mono font-medium text-[clamp(1rem,1.1vw,1.125rem)] tracking-widest uppercase transition-all active:scale-[0.99] flex justify-between items-center relative overflow-hidden hover:bg-[#FAFAFA]">
+                                <span class="absolute inset-0 w-full h-full bg-white/20 -translate-x-full group-hover:animate-[scan_1s_ease-in-out]"></span>
+                                <span class="relative z-10">Initialize Download</span>
+                                <iconify-icon icon="solar:download-square-linear" width="24" class="relative z-10"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-[clamp(3rem,4vw,4rem)] p-6 border border-[#27272A] bg-[#050505] max-w-3xl mx-auto flex items-start gap-6 relative overflow-hidden group">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#27272A] group-hover:bg-[#CCFF00] transition-colors"></div>
+                    <iconify-icon icon="solar:shield-warning-linear" class="text-[#555] text-4xl group-hover:text-[#CCFF00] transition-colors"></iconify-icon>
+                    <div>
+                        <p class="font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#FAFAFA] uppercase tracking-widest mb-2">Mathematical Guarantee</p>
+                        <p class="text-[clamp(0.9rem,0.95vw,1rem)] text-[#A1A1AA] font-light leading-[1.6]">
+                            If the architecture does not locate at least <span class="text-[#FAFAFA] font-medium border-b border-[#CCFF00]/50">$5,000</span> in extracted lifetime fees compared to your current setup, submit a ping within 100 days for an immediate protocol refund.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- /010/ FAQ ACCORDION -->
+        <section id="faq" class="px-[clamp(1.5rem,5vw,4rem)] py-[clamp(5rem,10vw,10rem)] border-b border-[#27272A] reveal bg-[#050505] relative">
+            <div class="crosshair top-[10%] right-[10%] hidden lg:block"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-[clamp(3rem,5vw,6rem)] max-w-7xl mx-auto">
+                <div class="md:col-span-5 md:sticky md:top-32 h-max">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-px bg-[#CCFF00]"></span>
+                        <span class="font-mono text-[clamp(0.7rem,0.75vw,0.8rem)] uppercase tracking-widest text-[#CCFF00]">06 // QUERY_DATABASE</span>
+                    </div>
+                    <h2 class="font-sans font-medium text-[clamp(3rem,4vw,5rem)] tracking-tighter text-[#FAFAFA] leading-[1] mb-6 uppercase">System <br/>Queries.</h2>
+                </div>
+                
+                <div class="md:col-span-7 border-t border-[#27272A]">
+                    <!-- FAQ 1 -->
+                    <details class="group border-b border-[#27272A] bg-[#0A0A0A] hover:bg-[#111] transition-colors" open>
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-[clamp(1.5rem,2vw,2rem)] text-[#FAFAFA] text-[clamp(1.1rem,1.2vw,1.25rem)] hover:text-[#CCFF00] transition-colors tracking-tight uppercase">
+                            <span class="flex items-center gap-4"><span class="text-[#555] font-mono text-sm group-open:text-[#CCFF00]">Q.01</span> Bank Migration Required?</span>
+                            <div class="relative w-4 h-4">
+                                <span class="absolute top-1/2 left-0 w-full h-px bg-current transition-transform group-open:rotate-180"></span>
+                                <span class="absolute top-0 left-1/2 w-px h-full bg-current transition-transform group-open:rotate-90"></span>
+                            </div>
+                        </summary>
+                        <div class="text-[#A1A1AA] text-[clamp(1rem,1.05vw,1.1rem)] leading-[1.6] px-[clamp(1.5rem,2vw,2rem)] pb-[clamp(1.5rem,2vw,2rem)] pl-[clamp(4.5rem,5vw,5rem)] font-light border-l-2 border-[#CCFF00]/0 group-open:border-[#CCFF00]/50 transition-colors">
+                            Usually, no. The protocol functions with major infrastructure like Fidelity, Vanguard, or Schwab. If trapped in a high-fee platform, we provide specific templates to transfer assets "in-kind" (without selling) to a zero-fee environment, nullifying tax events.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 2 -->
+                    <details class="group border-b border-[#27272A] bg-[#0A0A0A] hover:bg-[#111] transition-colors">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-[clamp(1.5rem,2vw,2rem)] text-[#FAFAFA] text-[clamp(1.1rem,1.2vw,1.25rem)] hover:text-[#CCFF00] transition-colors tracking-tight uppercase">
+                            <span class="flex items-center gap-4"><span class="text-[#555] font-mono text-sm group-open:text-[#CCFF00]">Q.02</span> International Viability?</span>
+                            <div class="relative w-4 h-4">
+                                <span class="absolute top-1/2 left-0 w-full h-px bg-current transition-transform group-open:rotate-180"></span>
+                                <span class="absolute top-0 left-1/2 w-px h-full bg-current transition-transform group-open:rotate-90"></span>
+                            </div>
+                        </summary>
+                        <div class="text-[#A1A1AA] text-[clamp(1rem,1.05vw,1.1rem)] leading-[1.6] px-[clamp(1.5rem,2vw,2rem)] pb-[clamp(1.5rem,2vw,2rem)] pl-[clamp(4.5rem,5vw,5rem)] font-light border-l-2 border-[#CCFF00]/0 group-open:border-[#CCFF00]/50 transition-colors">
+                            The core mathematics—fee eradication and global index ownership—are universally applicable. However, Phase 03 (Tax Shielding) references US tax codes (401k, IRA, Roth). Global nodes must apply local tax laws to the core strategy.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 3 -->
+                    <details class="group border-b border-[#27272A] bg-[#0A0A0A] hover:bg-[#111] transition-colors">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-[clamp(1.5rem,2vw,2rem)] text-[#FAFAFA] text-[clamp(1.1rem,1.2vw,1.25rem)] hover:text-[#CCFF00] transition-colors tracking-tight uppercase">
+                            <span class="flex items-center gap-4"><span class="text-[#555] font-mono text-sm group-open:text-[#CCFF00]">Q.03</span> Monthly Time Drain?</span>
+                            <div class="relative w-4 h-4">
+                                <span class="absolute top-1/2 left-0 w-full h-px bg-current transition-transform group-open:rotate-180"></span>
+                                <span class="absolute top-0 left-1/2 w-px h-full bg-current transition-transform group-open:rotate-90"></span>
+                            </div>
+                        </summary>
+                        <div class="text-[#A1A1AA] text-[clamp(1rem,1.05vw,1.1rem)] leading-[1.6] px-[clamp(1.5rem,2vw,2rem)] pb-[clamp(1.5rem,2vw,2rem)] pl-[clamp(4.5rem,5vw,5rem)] font-light border-l-2 border-[#CCFF00]/0 group-open:border-[#CCFF00]/50 transition-colors">
+                            Zero hours. The objective is absolute automation. Post-initialization, the protocol runs independently. A 15-minute annual checklist is provided for rebalancing. Day trading is a flawed variable we eliminate.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="px-[clamp(1.5rem,5vw,4rem)] pt-[clamp(6rem,10vw,12rem)] pb-[clamp(2rem,3vw,4rem)] border-t border-[#27272A] bg-[#050505] relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid opacity-30 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 text-[20vw] font-sans font-medium text-[#111] leading-none pointer-events-none tracking-tighter mix-blend-color-dodge uppercase">AXIOM</div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-[#27272A] pb-[clamp(4rem,8vw,6rem)] gap-[clamp(3rem,5vw,6rem)] relative z-10">
+            <div class="lg:col-span-5 pr-8 flex flex-col justify-between">
+                <div>
+                    <a href="#" class="font-mono font-medium text-[clamp(2rem,3vw,3.5rem)] tracking-tighter text-[#FAFAFA] mb-6 inline-block leading-none hover:text-[#CCFF00] transition-colors">
+                        [AXIOM]
+                    </a>
+                    <p class="font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] mb-12 max-w-sm uppercase tracking-widest leading-relaxed">
+                        Protocol For Absolute <br/>Financial Sovereignty.
+                    </p>
+                </div>
+                
+                <div class="border border-[#27272A] p-[clamp(1.5rem,2vw,2rem)] bg-[#0A0A0A] ui-corners">
+                    <p class="font-mono text-[clamp(0.65rem,0.7vw,0.75rem)] uppercase tracking-widest text-[#CCFF00] mb-4 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-[#CCFF00] animate-pulse"></span> Data_Stream_Sub
+                    </p>
+                    <p class="font-sans font-medium text-[clamp(1.25rem,1.5vw,1.5rem)] mb-2 tracking-tight text-[#FAFAFA] uppercase">The Raw Feed</p>
+                    <p class="text-[clamp(0.85rem,0.9vw,0.95rem)] text-[#555] mb-6 font-light">One undeniable market truth transmitted weekly.</p>
+                    <div class="flex gap-2 h-12 relative group">
+                        <input type="email" placeholder="ENTER_EMAIL" class="bg-[#050505] border border-[#27272A] px-4 font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] w-full focus:outline-none focus:border-[#CCFF00] text-[#FAFAFA] placeholder:text-[#333] transition-colors uppercase">
+                        <button class="bg-[#27272A] text-[#FAFAFA] px-6 text-[clamp(0.85rem,0.9vw,0.95rem)] uppercase font-mono tracking-widest group-hover:bg-[#CCFF00] group-hover:text-[#050505] transition-colors flex items-center justify-center">
+                            <iconify-icon icon="solar:alt-arrow-right-linear" width="20"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8 font-mono text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-widest">
+                <div>
+                    <span class="text-[#333] mb-6 block border-b border-[#27272A] pb-3">Sitemap</span>
+                    <ul class="space-y-4 text-[#A1A1AA]">
+                        <li><a href="#thesis" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Problem</a></li>
+                        <li><a href="#curriculum" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Protocol</a></li>
+                        <li><a href="#alumni" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Data_Logs</a></li>
+                        <li><a href="#enroll" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Initialize</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="text-[#333] mb-6 block border-b border-[#27272A] pb-3">Assets</span>
+                    <ul class="space-y-4 text-[#A1A1AA]">
+                        <li><a href="#matrix" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Simulator</a></li>
+                        <li><a href="#" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Tax_Shields</a></li>
+                        <li><a href="#" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> API_Docs</a></li>
+                        <li><a href="#faq" class="hover:text-[#CCFF00] flex items-center gap-2 group transition-colors"><span class="text-[#333] opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span> Queries</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <span class="text-[#333] mb-6 block border-b border-[#27272A] pb-3">Legal_Sys</span>
+                    <ul class="space-y-4 text-[#A1A1AA]">
+                        <li><a href="#" class="hover:text-[#CCFF00] transition-colors">T_O_S</a></li>
+                        <li><a href="#" class="hover:text-[#CCFF00] transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-[#CCFF00] transition-colors">Disclosures</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-[clamp(2rem,4vw,3rem)] flex flex-col lg:flex-row justify-between items-start gap-6 relative z-10">
+            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#555] uppercase tracking-widest flex-shrink-0 flex items-center gap-2">
+                <span class="w-1 h-1 bg-[#555]"></span> SYS_BUILD 4.2.0 // © 2026 AXIOM
+            </p>
+            <p class="font-mono text-[clamp(0.6rem,0.65vw,0.7rem)] text-[#333] text-left lg:text-right max-w-3xl leading-relaxed uppercase tracking-widest">
+                Axiom provides structural protocols. Not a registered advisor. Execution involves risk. Mathematics are sound, market variables fluctuate.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Load Bar Animation
+        setTimeout(() => { document.getElementById('load-bar').style.transform = 'scaleX(1)'; }, 100);
+
+        // Scroll Reveal (Enhanced with Stagger support via CSS)
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    const counters = entry.target.querySelectorAll('.js-counter');
+                    counters.forEach(counter => {
+                        if(!counter.classList.contains('counted')) {
+                            const target = parseFloat(counter.getAttribute('data-target'));
+                            animateValue(counter, 0, target, 2500);
+                            counter.classList.add('counted');
+                        }
+                    });
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Counter Animation
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Ease out expo
+                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                obj.innerHTML = (easeProgress * (end - start) + start).toFixed(2);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Wealth Matrix Logic
+        const sliderInit = document.getElementById('slider-initial');
+        const sliderMo = document.getElementById('slider-monthly');
+        const sliderYrs = document.getElementById('slider-years');
+        
+        const valInit = document.getElementById('val-initial');
+        const valMo = document.getElementById('val-monthly');
+        const valYrs = document.getElementById('val-years');
+        const valLost = document.getElementById('val-lost');
+        const labelYrEnd = document.getElementById('label-year-end');
+        
+        const pathArea = document.getElementById('path-area');
+        const pathAxiom = document.getElementById('path-axiom');
+        const pathTrad = document.getElementById('path-trad');
+
+        const formatCurrency = (num) => '$' + Math.round(num).toLocaleString('en-US');
+
+        function updateMatrix() {
+            const P = parseFloat(sliderInit.value);
+            const PMT = parseFloat(sliderMo.value) * 12;
+            const t = parseFloat(sliderYrs.value);
+            
+            valInit.innerText = formatCurrency(P);
+            valMo.innerText = formatCurrency(PMT/12);
+            valYrs.innerText = t + ' YRS';
+            labelYrEnd.innerText = `T=${t}`;
+
+            const rAxiom = 0.079;
+            const rTrad = 0.059;
+
+            let ptsAxiom = [];
+            let ptsTrad = [];
+            let maxVal = 0;
+
+            for(let i=0; i<=t; i++) {
+                const fvAxiom = P * Math.pow(1 + rAxiom, i) + PMT * ((Math.pow(1 + rAxiom, i) - 1) / rAxiom);
+                const fvTrad = P * Math.pow(1 + rTrad, i) + PMT * ((Math.pow(1 + rTrad, i) - 1) / rTrad);
+                ptsAxiom.push(fvAxiom);
+                ptsTrad.push(fvTrad);
+                if(fvAxiom > maxVal) maxVal = fvAxiom;
+            }
+
+            const lost = ptsAxiom[t] - ptsTrad[t];
+            valLost.innerText = formatCurrency(lost);
+
+            let dArea = `M0,100 `;
+            let dAxiom = ``;
+            let dTrad = ``;
+
+            for(let i=0; i<=t; i++) {
+                const x = (i / t) * 100;
+                const yAx = 100 - ((ptsAxiom[i] / maxVal) * 100);
+                const yTr = 100 - ((ptsTrad[i] / maxVal) * 100);
+                
+                if(i===0) {
+                    dAxiom += `M${x},${yAx} `;
+                    dTrad += `M${x},${yTr} `;
+                } else {
+                    dAxiom += `L${x},${yAx} `;
+                    dTrad += `L${x},${yTr} `;
+                }
+                dArea += `L${x},${yAx} `;
+            }
+
+            for(let i=t; i>=0; i--) {
+                const x = (i / t) * 100;
+                const yTr = 100 - ((ptsTrad[i] / maxVal) * 100);
+                dArea += `L${x},${yTr} `;
+            }
+            dArea += `Z`;
+
+            pathAxiom.setAttribute('d', dAxiom);
+            pathTrad.setAttribute('d', dTrad);
+            pathArea.setAttribute('d', dArea);
+        }
+
+        sliderInit.addEventListener('input', updateMatrix);
+        sliderMo.addEventListener('input', updateMatrix);
+        sliderYrs.addEventListener('input', updateMatrix);
+        
+        updateMatrix();
+    </script>
+</body>
+</html>

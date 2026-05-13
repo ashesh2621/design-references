@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Hardware Foundry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 sm:p-8 overflow-hidden font-sans text-white selection:bg-blue-500/30 bg-[#02040a] bg-[radial-gradient(circle_at_50%_0%,#0f172a_0%,#000_100%)]">
+
+    <!-- Flat Modern Outer Casing -->
+    <div class="relative w-full max-w-[1400px] h-[90vh] p-3 sm:p-5 rounded-[2.5rem] bg-[#0a0c14] border border-white/5 flex flex-col shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.05)]">
+
+        <!-- Inner Screen Bezel & Display -->
+        <main class="relative w-full h-full bg-[#03050a] rounded-[1.75rem] overflow-hidden border border-white/5 flex flex-col z-10 shadow-[inset_0_2px_20px_rgba(0,0,0,1)]">
+
+            <!-- Animated WebGL Background -->
+            <canvas id="webgl-canvas" class="absolute inset-0 z-0 pointer-events-none w-full h-full opacity-90 mix-blend-screen"></canvas>
+
+            <!-- Vignette Overlay -->
+            <div class="absolute inset-0 z-10 pointer-events-none shadow-[inset_0_0_100px_rgba(0,0,0,0.9)]"></div>
+
+            <!-- Flat Glass Guides -->
+            <div class="absolute inset-0 z-10 pointer-events-none flex justify-evenly px-[20%] opacity-30 mix-blend-overlay">
+                <div class="w-[1px] h-full bg-white/20 relative">
+                    <div class="absolute top-20 -left-1 text-white text-xs font-thin leading-none opacity-40">-</div>
+                </div>
+                <div class="w-[1px] h-full bg-white/20 relative">
+                    <div class="absolute top-20 -left-1 text-white text-xs font-thin leading-none opacity-40">-</div>
+                </div>
+            </div>
+
+            <!-- Top Navigation Panel -->
+            <header class="relative z-20 flex flex-wrap items-center justify-between px-6 sm:px-10 py-6 w-full">
+                <!-- Flat Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)] animate-pulse"></div>
+                    <div class="text-xs tracking-[0.2em] uppercase font-light text-white">Sys.Core</div>
+                </div>
+
+                <!-- Dark Mode Glass Nav -->
+                <nav class="hidden md:flex gap-4">
+                    <div class="p-[1px] rounded-full bg-white/5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <a href="#" class="block px-6 py-2 rounded-full bg-[#0a0c10] text-white/70 text-xs tracking-[0.2em] uppercase font-thin hover:bg-white/5 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md">
+                            Modules
+                        </a>
+                    </div>
+                    <div class="p-[1px] rounded-full bg-white/5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <a href="#" class="block px-6 py-2 rounded-full bg-[#0a0c10] text-white/70 text-xs tracking-[0.2em] uppercase font-thin hover:bg-white/5 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md">
+                            Telemetry
+                        </a>
+                    </div>
+                    <div class="p-[1px] rounded-full bg-white/5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <a href="#" class="block px-6 py-2 rounded-full bg-[#0a0c10] text-white/70 text-xs tracking-[0.2em] uppercase font-thin hover:bg-white/5 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md">
+                            Hardware
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Action Toggle -->
+                <div class="p-[1px] rounded-lg bg-white/5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                    <button class="px-6 py-2 bg-[#0a0c10] text-white/80 text-xs tracking-[0.15em] uppercase font-light rounded-[7px] hover:bg-white/5 hover:text-white transition-all flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md">
+                        <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-sm"></iconify-icon>
+                        Config
+                    </button>
+                </div>
+            </header>
+
+            <!-- Flat Title Area -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none mix-blend-screen">
+                <div class="mt-20 sm:mt-32 relative z-10 flex flex-col items-center gap-8 pointer-events-auto">
+                    <p class="text-xs sm:text-sm tracking-[0.4em] font-light text-blue-300 uppercase text-center drop-shadow-[0_0_12px_rgba(59,130,246,0.8)]">
+                        System Architecture Core
+                    </p>
+
+                    <!-- Added CTA Button -->
+                    <button class="p-[1px] rounded-full bg-gradient-to-b from-blue-400/30 to-blue-600/10 hover:from-blue-400/50 hover:to-blue-600/20 transition-all shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <span class="block px-8 py-3 rounded-full bg-[#050b14] text-blue-300 text-xs tracking-[0.2em] uppercase font-light shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]"></span>
+                            Discover Nexus Core
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lower Control Tray (Removed horizontal line border-t) -->
+            <div class="relative z-20 mt-auto bg-[#04060b]/80 backdrop-blur-xl px-6 sm:px-10 py-6 sm:py-8 flex flex-col sm:flex-row justify-between items-center gap-8 rounded-b-[1.75rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.02)]">
+
+                <div class="flex flex-col gap-5 max-w-[320px]">
+                    <p class="text-xs leading-relaxed text-white/80 font-thin">
+                        A hyper-physical foundry engineering tactile digital experiences. We sculpt interfaces with measurable depth and kinetic resonance.
+                    </p>
+                    <!-- Added CTA Button -->
+                    <button class="w-fit p-[1px] rounded-md bg-white/10 hover:bg-white/20 transition-all shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <span class="block px-6 py-2 rounded-[5px] bg-[#0a0c10] text-white text-[10px] tracking-[0.2em] uppercase font-light shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                            Deploy Infrastructure
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Custom Hardware Switch & Execute Button -->
+                <div class="flex items-center gap-6">
+                    <!-- Flat Toggle Switch -->
+                    <div class="hidden sm:flex items-center gap-3 bg-[#0a0c10] py-2 px-3 rounded-xl border border-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.02)]">
+                        <span class="text-xs tracking-[0.2em] text-white/70 font-thin uppercase">Link</span>
+                        <div class="w-10 h-5 rounded-full bg-[#030408] relative flex items-center p-0.5 border border-white/5 cursor-pointer shadow-inner">
+                            <div class="w-4 h-4 rounded-full bg-blue-500 ml-auto shadow-[0_0_8px_rgba(59,130,246,0.8),inset_0_1px_0_rgba(255,255,255,0.5)]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Flat Minimal Button -->
+                    <div class="p-[1px] rounded-xl bg-gradient-to-b from-white/10 to-transparent group relative z-30 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <button class="relative px-8 py-3.5 rounded-[10px] bg-[#0a0c10] text-white text-xs tracking-widest uppercase font-extralight flex items-center gap-3 group-hover:bg-[#0d1017] transition-all duration-200 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                            <span class="relative z-10">Engage Core</span>
+                            <!-- Removed hero-icon here as requested -->
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // WebGL Animated Hardware Interface Shader
+        document.addEventListener("DOMContentLoaded", () => {
+            const canvas = document.getElementById('webgl-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            const uniforms = {
+                u_time: { value: 0.0 },
+                u_resolution: { value: new THREE.Vector2() }
+            };
+
+            const fragmentShader = `
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Bayer pseudo-dither function for Dither Background Skill
+                float dither(vec2 pos) {
+                    pos *= 0.5;
+                    float d = dot(vec2(171.0, 231.0), pos);
+                    return fract(sin(d) * 43758.5453);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    vec2 st_aspect = st;
+                    st_aspect.x *= u_resolution.x / u_resolution.y;
+
+                    vec2 centerBottom = vec2(0.5 * (u_resolution.x / u_resolution.y), 0.1);
+
+                    // Slower, smoother time for fluid animation
+                    float t = u_time * 0.4;
+
+                    // 1. Animated Waving Line - Smoother motion
+                    float wave = sin(st.y * 6.0 - t) * 0.04;
+                    float lineDist = abs(st.x - 0.5 + wave);
+                    float lineWidth = mix(0.08, 0.005, st.y);
+                    float lineGlow = 1.0 - smoothstep(0.0, lineWidth, lineDist);
+                    lineGlow *= smoothstep(1.0, 0.1, st.y);
+
+                    // 2. Animated Pulsing Dome - Smoother motion
+                    float pulse = sin(t * 1.2) * 0.015;
+                    float domeDist = distance(st_aspect, centerBottom) - pulse;
+                    float domeCore = 1.0 - smoothstep(0.0, 0.25, domeDist);
+                    float domeHalo = 1.0 - smoothstep(0.05, 0.6, domeDist);
+
+                    float baseShape = max(lineGlow * 1.5, domeHalo);
+                    baseShape = max(baseShape, domeCore * 2.5);
+
+                    // 3. Sliding Halftone Pattern - Slower, fluid data flow
+                    float dotScale = 140.0;
+                    vec2 grid = fract(vec2(st_aspect.x, st_aspect.y - t * 0.05) * dotScale);
+                    float distToCenter = distance(grid, vec2(0.5));
+
+                    float dotRadius = baseShape * 0.45;
+                    float dotPattern = 1.0 - smoothstep(dotRadius - 0.05, dotRadius + 0.05, distToCenter);
+
+                    // 4. Hardware Electric Blue Colors - Updated per request
+                    vec3 darkBlue = vec3(0.0, 0.05, 0.25);
+                    vec3 electricBlue = vec3(0.0, 0.4, 1.0);
+                    vec3 cyanCore = vec3(0.3, 0.8, 1.0);
+
+                    vec3 color = mix(darkBlue, electricBlue, smoothstep(0.0, 0.5, baseShape));
+                    color = mix(color, cyanCore, smoothstep(0.4, 1.0, baseShape));
+
+                    // Dither Overlay for procedural texture feel
+                    vec2 ditherCoords = gl_FragCoord.xy * 0.5;
+                    float dNoise = mix(0.9, 1.1, dither(floor(ditherCoords)));
+
+                    // 5. Final Composition - Much more intense glow
+                    float finalAlpha = baseShape * dotPattern;
+                    float bloom = baseShape * 1.8; // Intensified glow modifier
+
+                    gl_FragColor = vec4(color * (finalAlpha + bloom) * dNoise, finalAlpha + bloom);
+                }
+            `;
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: uniforms,
+                vertexShader: `
+                    void main() {
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: fragmentShader,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            function resize() {
+                const parent = canvas.parentElement;
+                const width = parent.clientWidth;
+                const height = parent.clientHeight;
+                renderer.setSize(width, height, false);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                uniforms.u_resolution.value.set(width * renderer.getPixelRatio(), height * renderer.getPixelRatio());
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Active Animation Loop
+            function animate(time) {
+                requestAnimationFrame(animate);
+                uniforms.u_time.value = time * 0.001;
+                renderer.render(scene, camera);
+            }
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+</html>

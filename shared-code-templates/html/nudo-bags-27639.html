@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo Bags | Crea tu bolso japonés</title>
+<!-- FIX 4: METADATOS Y BRANDING: FAVICON -->
+<link rel="icon" type="image/png" href="https://i.postimg.cc/9FQ70qR0/maquina-coser-(7).png">
+<!-- WPO: Pre-carga de Asset Crítico (LCP) y Tipografías de Google -->
+<link rel="preload" href="https://i.postimg.cc/HnLd3ZWD/resized-1920x1080.png" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- WPO: Scripts no críticos diferidos (FIX 3: ASINCRONÍA AÑADIDA A TAILWIND) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer=""></script>
+<style>
+/* SISTEMA TIPOGRÁFICO Y COLORES BASE */
+:root {
+--color-bg: #fafbd1;
+--color-main: #7b2e47;
+}
+body {
+background-color: var(--color-bg);
+color: var(--color-main);
+font-family: 'Quicksand', sans-serif;
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+}
+p, span, li, div, .font-quicksand {
+font-family: 'Quicksand', sans-serif;
+}
+/* MANTENIMIENTO ESTRICTO DE FUENTE PARA TÍTULOS */
+h1, h2, h3, h4, h5, h6, .font-heading, .font-playfair {
+font-family: 'Playfair Display', serif !important;
+font-weight: 500;
+}
+.bg-main { background-color: var(--color-main); }
+.text-main { color: var(--color-main); }
+.bg-base { background-color: var(--color-bg); }
+.text-base-color { color: var(--color-bg); }
+.border-main { border-color: var(--color-main); }
+::selection {
+background-color: var(--color-main);
+color: var(--color-bg);
+}
+/* ANIMACIONES Y UX (Aceleradas por GPU) */
+.reveal {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+will-change: opacity, transform;
+}
+.reveal.reveal-visible {
+opacity: 1;
+transform: translateY(0);
+}
+.cookie-exit {
+opacity: 0 !important;
+transform: translateY(100%) !important;
+}
+/* 1. AISLAMIENTO TIPOGRÁFICO: CTAs Y FOOTER INDEX (CSS SCOPING) */
+footer ul li a,
+a[href="#checkout"],
+a[href^="https://buy.stripe.com"],
+button,
+.btn {
+font-family: 'Quicksand', sans-serif !important;
+}
+/* 2. FIX DE RESPONSIVIDAD: CONTADOR EN DESKTOP (OVERFLOW) */
+@media (min-width: 1024px) {
+#countdown-timer {
+transform: scale(0.80);
+transform-origin: center right;
+max-width: 100%;
+white-space: nowrap;
+}
+}
+</style>
+<link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap">
+<style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style>
+<link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap">
+<style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="flex flex-col min-h-screen text-base">
+
+    <!-- MODAL DE ENTRADA -->
+    <div class="fixed flex transition-opacity duration-500 bg-black/60 z-[100] top-0 right-0 bottom-0 left-0 items-center justify-center" id="entry-modal">
+        <div id="entry-modal-content" class="bg-[var(--color-bg)] rounded-3xl overflow-hidden max-w-4xl w-full mx-6 flex flex-col md:flex-row relative shadow-2xl transform transition-transform duration-500 will-change-transform">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 p-2 text-[var(--color-main)] bg-white/50 hover:bg-white rounded-full transition-colors flex items-center justify-center transform-gpu">
+                <iconify-icon icon="solar:close-circle-linear" class="text-2xl" width="24" height="24" style="color: rgb(123, 46, 71)"></iconify-icon>
+            </button>
+            <div class="md:w-1/2 h-64 md:h-auto">
+                <!-- WPO FIX: Lazy load para imágenes secundarias -->
+                <img src="https://i.postimg.cc/RFmDv6PQ/1.webp" loading="lazy" alt="Taller Madrid" class="w-full h-full object-cover">
+            </div>
+            <div class="md:w-1/2 md:p-12 flex flex-col bg-transparent pt-8 pr-8 pb-8 pl-8 justify-center">
+                <span class="uppercase tracking-widest text-xs font-semibold text-[var(--color-main)] opacity-70 mb-2">Madrid</span>
+                <h2 class="text-3xl lg:text-4xl tracking-tight mb-4 font-playfair text-[var(--color-main)]">Tarde de bolsos japoneses, vino o café…</h2>
+                <p class="mb-6 text-[var(--color-main)] opacity-90 text-sm lg:text-base">Talleres creativos en Madrid donde diseñas tus propios bolsos Japoneses con vino o café de especialidad ilimitado.</p>
+                <ul class="space-y-3 text-[var(--color-main)] text-sm lg:text-base mb-8">
+                    <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-xl"></iconify-icon> 3h00 de taller</li>
+                    <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-xl"></iconify-icon> Vino o café de especialidad incluido</li>
+                    <li class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-xl"></iconify-icon> Sin experiencia previa</li>
+                </ul>
+                <a href="#checkout" onclick="handleModalCTA(event)" class="w-full text-center bg-[#7b2e47] text-[#fafbd1] hover:bg-[#fafbd1] hover:text-[#7b2e47] border border-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu py-3 rounded-full uppercase tracking-widest font-semibold text-sm shadow-md">Ver Disponibilidad</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 w-full py-4 px-6 lg:px-12 flex justify-between items-center bg-main text-base-color shadow-lg transition-all">
+        <a href="#" class="flex items-center bg-transparent">
+            <img src="https://i.postimg.cc/fWGyKZ4H/cualquier-cosa.png" alt="Nudo Bags Logo" class="h-10 lg:h-12 w-auto object-contain brightness-0 invert">
+        </a>
+        <div class="flex gap-5 items-center bg-transparent">
+            <a href="https://www.instagram.com/nudo__bags?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform duration-300 transform-gpu bg-transparent">
+                <img src="https://i.postimg.cc/wvYjgQ6k/6.png" alt="Instagram" class="w-6 h-6 object-contain brightness-0 invert">
+            </a>
+            <a href="https://www.tiktok.com/@nudobags?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform duration-300 transform-gpu bg-transparent">
+                <img src="https://i.postimg.cc/13bDV5ww/maquina-coser-(5).png" alt="TikTok" class="w-6 h-6 object-contain brightness-0 invert">
+            </a>
+            <a href="https://wa.me/34609669014" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform duration-300 transform-gpu bg-transparent">
+                <img src="https://i.postimg.cc/QtZdhJXk/7.png" alt="WhatsApp" class="w-6 h-6 object-contain brightness-0 invert">
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="min-h-[85vh] flex bg-center reveal reveal-visible bg-cover relative items-center justify-center" style="background-image: url('https://i.postimg.cc/HnLd3ZWD/resized-1920x1080.png')">
+        <div class="bg-[#3a1320]/40 absolute inset-0"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center text-center px-6">
+            <img src="https://i.postimg.cc/QxnsXZsR/cualquier-cosa-(1).png" alt="Nudo Bags" class="h-24 md:h-32 lg:h-40 w-auto object-contain mb-12 drop-shadow-2xl">
+            
+            <a href="#checkout" class="bg-[#7b2e47] text-[#fafbd1] hover:bg-[#fafbd1] hover:text-[#7b2e47] border border-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu text-base lg:text-lg font-semibold tracking-widest rounded-full py-4 px-10 shadow-2xl uppercase">
+                Reserva ahora
+            </a>
+        </div>
+    </header>
+
+    <!-- INFO INICIAL & URGENCIA -->
+    <section class="lg:py-24 lg:px-12 flex flex-col-reverse lg:flex-row reveal reveal-visible max-w-7xl mr-auto ml-auto pt-16 px-6 pb-16 relative gap-x-12 gap-y-12 items-center min-h-[80vh]">
+        <div class="flex-1 flex flex-col lg:items-start lg:text-left z-10 text-center items-center">
+            <h2 id="taller" class="lg:text-5xl leading-tight text-4xl tracking-tight mb-6 font-playfair">Crear tu propio bolso japonés reversible</h2>
+            <p class="lg:text-xl text-lg font-medium opacity-90 max-w-lg mb-2">Un workshop donde diseñas, coses y te llevas un bolso reversible único, hecho por ti.</p>
+            <p class="text-base font-medium opacity-70 mb-8 italic">
+                Sin experiencia. Sin presión. Solo crear.
+            </p>
+            
+            <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-5xl tracking-tight font-playfair">46,95€</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 mb-8">
+                <div class="flex items-center gap-2 bg-transparent border border-main/20 py-3 px-6 rounded-full">
+                    <iconify-icon icon="solar:users-group-rounded-linear" stroke-width="1.5" class="text-lg"></iconify-icon>
+                    <span class="text-sm font-medium">Solo 8 plazas · Quedan <strong class="font-bold animate-pulse text-[#7b2e47] text-base">5</strong></span>
+                </div>
+                <a href="#checkout" class="bg-[#7b2e47] text-[#fafbd1] hover:bg-[#fafbd1] hover:text-[#7b2e47] border border-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu py-3 px-8 rounded-full text-sm uppercase tracking-widest font-semibold shadow-lg whitespace-nowrap">
+                    Reservar mi plaza ahora
+                </a>
+            </div>
+        </div>
+
+        <div class="flex-1 w-full relative max-w-sm lg:max-w-md mx-auto">
+            <div class="aspect-[4/5] max-h-[60vh] rounded-3xl overflow-hidden shadow-2xl relative">
+                <!-- WPO FIX: Lazy load para imágenes below the fold -->
+                <img src="https://i.postimg.cc/Y9Mb5TmL/Whats-App-Image-2026-04-22-at-14-28-29.jpg" loading="lazy" alt="Bolso Japonés Nudo Bags" class="object-center w-full h-full object-cover">
+                <div class="absolute inset-0 bg-[var(--color-bg)] mix-blend-color opacity-10 pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="border-y border-main/20 py-16 lg:py-24 reveal reveal-visible bg-transparent overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-24 w-full">
+            <div class="text-center lg:text-right shrink-0">
+                <h3 class="text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4 font-playfair">Próximo taller: domingo 3 de mayo</h3>
+                <p class="lg:text-xl uppercase text-base sm:text-lg font-medium tracking-widest font-playfair opacity-80">Plazas limitadas</p>
+            </div>
+            
+            <div class="flex gap-2 sm:gap-4 md:gap-6 lg:gap-8 font-heading text-3xl xs:text-4xl sm:text-6xl lg:text-7xl w-full justify-center" id="countdown-timer">
+                <div class="flex flex-col items-center">
+                    <span id="days" class="tracking-tight font-playfair">08</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest opacity-60 mt-1 sm:mt-2 font-quicksand">Días</span>
+                </div>
+                <span class="opacity-30 -translate-y-1 sm:-translate-y-2 lg:-translate-y-4 font-playfair">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="hours" class="tracking-tight font-playfair">22</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest opacity-60 mt-1 sm:mt-2 font-quicksand">Hrs</span>
+                </div>
+                <span class="opacity-30 -translate-y-1 sm:-translate-y-2 lg:-translate-y-4 font-playfair">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="minutes" class="tracking-tight font-playfair">22</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest opacity-60 mt-1 sm:mt-2 font-quicksand">Min</span>
+                </div>
+                <span class="opacity-30 -translate-y-1 sm:-translate-y-2 lg:-translate-y-4 font-playfair">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="seconds" class="tracking-tight font-playfair text-[#7b2e47]">49</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest opacity-60 mt-1 sm:mt-2 font-quicksand">Seg</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LO QUE VAS A VIVIR -->
+    <section id="experiencia" class="py-24 px-6 bg-transparent max-w-7xl mx-auto reveal reveal-visible">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            <h2 class="text-4xl lg:text-5xl tracking-tight mb-4 text-center font-playfair text-main">Lo que vas a vivir</h2>
+            <p class="text-center font-playfair text-xl lg:text-2xl mb-16 text-main flex items-center justify-center flex-wrap gap-2">
+                Café de especialidad o vino 
+                <span class="text-[#7b2e47] font-semibold tracking-widest font-quicksand">ILIMITADO</span>
+                <img src="https://i.postimg.cc/yxNzSVyD/maquina-coser-(1).png" alt="Vino" class="inline-block w-8 h-8 object-contain" loading="lazy">
+            </p>
+            
+            <div class="flex flex-col-reverse lg:flex-row gap-16 w-full items-center">
+                <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left gap-8">
+                    <div class="relative w-full aspect-[4/5] max-h-[60vh] lg:max-h-[70vh] rounded-3xl overflow-hidden shadow-xl group">
+                        <img src="https://i.postimg.cc/wMjJJtB4/17.png" loading="lazy" alt="Experiencia Nudo Bags Default" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 ease-in-out opacity-100 group-hover:opacity-0 transform-gpu will-change-transform">
+                        <img src="https://i.postimg.cc/j2SNNWjg/18.png" loading="lazy" alt="Experiencia Nudo Bags Hover" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 transform-gpu will-change-transform">
+                    </div>
+                    
+                    <div class="w-full flex justify-center">
+                        <a href="#checkout" class="bg-[#7b2e47] text-[#fafbd1] hover:bg-[#fafbd1] hover:text-[#7b2e47] border border-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu py-4 px-10 rounded-full tracking-widest uppercase text-sm shadow-md font-semibold mt-4">Reservar mi plaza</a>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 grid grid-cols-1 gap-12">
+                    <div class="flex items-start gap-6">
+                        <img src="https://i.postimg.cc/wvzG9yWJ/iconohiloaguja.webp" alt="Icono diseñar" class="w-12 h-12 mix-blend-multiply opacity-80 shrink-0" loading="lazy">
+                        <div>
+                            <h3 class="text-2xl tracking-tight mb-2 font-playfair text-main">Diseñas desde cero</h3>
+                            <p class="opacity-80 text-main">Crea tu bolso japonés reversible. Seleccionas tus telas favoritas, las combinas, lo haces tuyo.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <img src="https://i.postimg.cc/NfgKpTpX/maquina-coser.png" alt="Icono máquina" class="w-12 h-12 mix-blend-multiply opacity-80 shrink-0" loading="lazy">
+                        <div>
+                            <h3 class="text-2xl tracking-tight mb-2 font-playfair text-main">Aprendes a coser</h3>
+                            <p class="opacity-80 text-main">Te enseñamos a usar la máquina de coser, paso a paso, aunque nunca lo hayas hecho antes.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <img src="https://i.postimg.cc/QtDyj96K/iconodoscopas.webp" alt="Icono copas" class="w-12 h-12 mix-blend-multiply opacity-80 shrink-0" loading="lazy">
+                        <div>
+                            <h3 class="text-2xl tracking-tight mb-2 font-playfair text-main">3 horas de desconexión</h3>
+                            <p class="opacity-80 text-main">Un tiempo dedicado a ti, en un ambiente relajado con café de especialidad o vino ilimitado.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <img src="https://i.postimg.cc/LXSbmYyP/icono-rollo-de-hilo.webp" alt="Icono hilo" class="w-12 h-12 mix-blend-multiply opacity-80 shrink-0" loading="lazy">
+                        <div>
+                            <h3 class="text-2xl tracking-tight mb-2 font-playfair text-main">Creas una pieza única</h3>
+                            <p class="opacity-80 text-main">Te llevas tu bolso terminado ese mismo día. Algo personalizado y hecho totalmente por ti.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA REVERSIBLE -->
+    <section class="py-24 px-6 max-w-7xl mx-auto reveal reveal-visible">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl lg:text-5xl tracking-tight mb-4 font-playfair">La magia de lo reversible</h2>
+            <p class="text-lg opacity-80">Pasa el ratón para ver la otra cara de tu creación.</p>
+        </div>
+        
+        <div class="max-w-lg mx-auto relative group aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl cursor-crosshair">
+            <img src="https://i.postimg.cc/Gh1ZcSnp/Whats-App-Image-2026-04-22-at-14-23-27.jpg" loading="lazy" alt="Bolso Frontal" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out opacity-100 group-hover:opacity-0 transform-gpu will-change-transform">
+            <img src="https://i.postimg.cc/9FjvWNHQ/Whats-App-Image-2026-04-22-at-14-32-35.jpg" loading="lazy" alt="Bolso Reverso" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 transform-gpu will-change-transform">
+        </div>
+    </section>
+
+    <!-- TODO PENSADO -->
+    <section id="incluye" class="py-16 lg:py-24 px-6 max-w-7xl mx-auto reveal reveal-visible h-auto lg:min-h-0">
+        <div class="flex flex-col lg:flex-row gap-16 items-center">
+            <div class="flex-1 w-full">
+                <h2 class="text-4xl tracking-tight mb-8 font-playfair">Todo está pensado para que disfrutes</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-4 text-lg">
+                        <iconify-icon icon="solar:check-circle-linear" stroke-width="1.5" class="text-2xl opacity-70"></iconify-icon>
+                        Todas las telas y materiales incluidos
+                    </li>
+                    <li class="flex items-center gap-4 text-lg">
+                        <iconify-icon icon="solar:check-circle-linear" stroke-width="1.5" class="text-2xl opacity-70"></iconify-icon>
+                        Máquinas de coser listas para ti
+                    </li>
+                    <li class="flex items-center gap-4 text-lg">
+                        <iconify-icon icon="solar:check-circle-linear" stroke-width="1.5" class="text-2xl opacity-70"></iconify-icon>
+                        Acompañamiento paso a paso
+                    </li>
+                </ul>
+                <div class="mt-12">
+                    <a href="#checkout" class="bg-[#7b2e47] text-[#fafbd1] hover:bg-[#fafbd1] hover:text-[#7b2e47] border border-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu py-3 px-8 rounded-full text-sm uppercase tracking-widest font-semibold shadow-md inline-block">Ver fechas disponibles</a>
+                </div>
+            </div>
+
+            <div class="flex-1 w-full relative group cursor-pointer max-w-md mx-auto lg:max-w-none">
+                <div class="aspect-square lg:aspect-[4/5] max-h-[60vh] rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://i.postimg.cc/CxkzmNbR/Whats-App-Image-2026-04-22-at-14-46-12.jpg" loading="lazy" alt="Materiales taller" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] transform-gpu will-change-transform">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA UBICACIÓN -->
+    <section id="ubicacion" class="w-full border-y border-main/10 py-16 lg:py-24 reveal reveal-visible min-h-[80vh] flex items-center justify-center">
+        <div class="max-w-4xl mx-auto px-6 text-center flex flex-col items-center w-full">
+            <h2 class="text-2xl lg:text-3xl tracking-tight mb-2 font-playfair text-main max-w-3xl">Crea tu bolso japonés en el corazón de Madrid: A solo 1 minuto de Metro Callao</h2>
+            <p class="text-sm lg:text-base text-main mb-6 opacity-80">Cafetería RUT Café, Calle de la Luna</p>
+            
+            <a href="https://maps.app.goo.gl/WWVTnHw2ZTWZr8hn6" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 mb-8 group hover:opacity-70 transition-opacity">
+                <iconify-icon icon="solar:map-point-linear" class="text-2xl text-main"></iconify-icon>
+                <span class="text-sm uppercase tracking-widest border-b border-main text-main font-semibold">Cómo llegar</span>
+            </a>
+            
+            <div class="w-full max-w-3xl h-[350px] rounded-3xl overflow-hidden shadow-xl border border-main/10">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.3944374149396!2d-3.708514925264763!3d40.42226405530453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4229129d1ef1cf%3A0xc163737e3d4a5cfc!2zUnV0IENhZsOp!5e0!3m2!1ses-419!2ses!4v1776980401326!5m2!1ses-419!2ses" loading="lazy" width="100%" height="350" style="border:0;" allowfullscreen=""></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKOUT FINAL -->
+    <section id="checkout" class="py-24 px-6 bg-main text-base-color text-center reveal reveal-visible">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl lg:text-5xl tracking-tight mb-6 font-playfair">Reserva tu lugar</h2>
+            
+            <p class="text-lg lg:text-xl opacity-90 mb-2 font-playfair text-[#fafbd1] no-underline">El próximo taller es el domingo 3 de mayo.</p>
+            <p class="text-lg lg:text-xl opacity-90 mb-10 font-playfair text-[#fafbd1] no-underline">Si lo estás viendo y hay plazas, aún estás a tiempo.</p>
+            
+            <a href="https://buy.stripe.com/3cI3cvbgwgVW73T6KzaEE06" target="_blank" rel="noopener noreferrer" class="bg-[#fafbd1] text-[#7b2e47] hover:bg-white hover:text-[#7b2e47] border border-[#fafbd1] hover:border-white transition-all duration-300 ease-in-out transform-gpu px-10 py-5 rounded-full text-lg lg:text-xl flex items-center justify-center gap-3 shadow-xl mx-auto w-fit font-bold tracking-wide">
+                Reservar mi plaza por 46,95€
+            </a>
+            
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-between max-w-lg mx-auto gap-6 bg-white/5 p-5 rounded-2xl border border-white/10">
+                <div class="flex items-center gap-3 opacity-90 text-sm">
+                    <iconify-icon icon="solar:lock-password-linear" stroke-width="1.5" class="text-2xl text-[var(--color-bg)]"></iconify-icon>
+                    <span class="font-medium text-[var(--color-bg)]">Pago seguro - Acceso garantizado</span>
+                </div>
+                <div>
+                    <img src="https://i.postimg.cc/hGht998d/maquina-coser-(3).png" loading="lazy" alt="Métodos de pago - Powered by Stripe" class="h-10 lg:h-12 w-auto object-contain scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 px-6 max-w-4xl mx-auto reveal reveal-visible">
+        <h2 class="text-3xl lg:text-4xl tracking-tight mb-12 text-center font-playfair text-main">Preguntas Frecuentes</h2>
+        
+        <div class="space-y-6">
+            <div class="border-b border-main/20 pb-6">
+                <h4 class="text-xl tracking-tight mb-2 font-playfair text-main">¿Necesito experiencia?</h4>
+                <p class="opacity-80 text-main">No necesitas experiencia previa. El taller es para todos los niveles; contarás con acompañamiento y guía constante para crear tu bolso desde cero.</p>
+            </div>
+            <div class="border-b border-main/20 pb-6">
+                <h4 class="text-xl tracking-tight mb-2 font-playfair text-main">¿Me llevo el bolso terminado?</h4>
+                <p class="opacity-80 text-main">Sí, sales con él ese mismo día.</p>
+            </div>
+            <div class="border-b border-main/20 pb-6">
+                <h4 class="text-xl font-medium tracking-tight font-playfair mb-2 text-main">¿Voy solo o acompañado?</h4>
+                <p class="opacity-80 text-main">¡Eres más que bienvenido! El ambiente es muy cercano y cómodo. Puedes venir solo para desconectar o con amigos para disfrutar de una experiencia grupal única.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CORPORATIVO -->
+    <footer class="bg-[#7b2e47] text-[#fafbd1] py-16 px-6 flex flex-col items-center justify-center w-full min-h-[30vh]">
+        <div class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-start reveal reveal-visible mb-12">
+            
+            <div class="flex flex-col gap-6 md:gap-8 items-center md:items-start text-center md:text-left">
+                <ul class="flex flex-col gap-3 text-sm lg:text-base font-semibold text-[#fafbd1]">
+                    <li><a href="#" class="hover:opacity-70 transition-opacity">1. Inicio</a></li>
+                    <li><a href="#taller" class="hover:opacity-70 transition-opacity">2. Taller</a></li>
+                    <li><a href="#countdown-timer" class="hover:opacity-70 transition-opacity">3. Fecha disponible</a></li>
+                    <li><a href="#experiencia" class="hover:opacity-70 transition-opacity">4. Experiencia</a></li>
+                    <li><a href="#incluye" class="hover:opacity-70 transition-opacity">5. ¿Qué incluye?</a></li>
+                    <li><a href="#ubicacion" class="hover:opacity-70 transition-opacity">6. Ubicación</a></li>
+                    <li><a href="#checkout" class="hover:opacity-70 transition-opacity">7. Reservar mi plaza</a></li>
+                    <li><a href="#faq" class="hover:opacity-70 transition-opacity">8. FAQ</a></li>
+                </ul>
+                <img src="https://i.postimg.cc/QxnsXZsR/cualquier-cosa-(1).png" alt="Nudo Bags Logo" class="h-20 md:h-24 w-auto object-contain brightness-0 invert opacity-90 mt-2" loading="lazy">
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-6 w-full">
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/nudo__bags?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform duration-300 transform-gpu bg-transparent">
+                        <img src="https://i.postimg.cc/wvYjgQ6k/6.png" alt="Instagram" class="w-8 h-8 object-contain brightness-0 invert" loading="lazy">
+                    </a>
+                    <a href="https://www.tiktok.com/@nudobags?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform duration-300 transform-gpu bg-transparent">
+                        <img src="https://i.postimg.cc/13bDV5ww/maquina-coser-(5).png" alt="TikTok" class="w-8 h-8 object-contain brightness-0 invert" loading="lazy">
+                    </a>
+                    <a href="https://wa.me/34609669014" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform duration-300 transform-gpu bg-transparent">
+                        <img src="https://i.postimg.cc/QtZdhJXk/7.png" alt="WhatsApp" class="w-8 h-8 object-contain brightness-0 invert" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="w-full max-w-[300px] bg-white rounded-2xl overflow-hidden shadow-xl">
+                    <blockquote class="tiktok-embed m-0" cite="https://www.tiktok.com/@nudobags" data-unique-id="nudobags" data-embed-type="creator" style="max-width: 300px;"> 
+                        <section> <a target="_blank" href="https://www.tiktok.com/@nudobags">@nudobags</a> </section> 
+                    </blockquote> 
+                    <script async="" defer="" src="https://www.tiktok.com/embed.js"></script>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-5xl mx-auto flex flex-col items-center text-center gap-4 pt-8 border-t border-[#fafbd1]/20">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-xs md:text-sm font-medium">
+                <a href="#" class="hover:opacity-70 transition-opacity">Política de privacidad</a>
+                <a href="#" class="hover:opacity-70 transition-opacity">Términos y condiciones</a>
+                <a href="#" class="hover:opacity-70 transition-opacity">Derechos de autor (Copyright)</a>
+                <a href="#" class="hover:opacity-70 transition-opacity">Política de cookies</a>
+            </div>
+            <p class="text-xs opacity-70 mt-2">©2026 nudo bags. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BANNER COOKIES -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-main text-base-color p-6 z-50 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_-20px_40px_rgba(0,0,0,0.15)] transition-all duration-700 ease-in-out translate-y-0">
+        <div class="text-sm opacity-90 max-w-3xl text-center sm:text-left text-[var(--color-bg)] bg-transparent font-quicksand">
+            Utilizamos cookies propias y de terceros para mejorar tu experiencia y analizar el tráfico. Al continuar navegando, consideramos que aceptas su uso.
+        </div>
+        <div class="flex gap-4 shrink-0 w-full sm:w-auto justify-center bg-transparent">
+            <button onclick="handleCookieConsent()" class="text-[var(--color-bg)] bg-transparent border border-[var(--color-bg)] hover:bg-[var(--color-bg)] hover:text-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu sm:w-auto text-xs font-medium tracking-widest w-full rounded-full py-2 px-6 uppercase">Rechazar</button>
+            <button onclick="handleCookieConsent()" class="bg-[#7b2e47] text-[#fafbd1] hover:bg-[#fafbd1] hover:text-[#7b2e47] border border-[#7b2e47] transition-all duration-300 ease-in-out transform-gpu sm:w-auto text-xs font-bold tracking-widest w-full rounded-full py-2 px-6 uppercase shadow-lg">Aceptar</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('entry-modal');
+            const modalContent = document.getElementById('entry-modal-content');
+            
+            if (modal) {
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modalContent.classList.remove('scale-95');
+                }, 400); 
+            }
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('entry-modal');
+            const modalContent = document.getElementById('entry-modal-content');
+            if(modal) {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => modal.remove(), 500);
+            }
+        }
+
+        function handleModalCTA(event) {
+            event.preventDefault();
+            const targetSection = document.querySelector('#checkout');
+            if(targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            closeModal();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const targetDate = new Date(today.getFullYear(), 4, 3);
+            if (today > targetDate) targetDate.setFullYear(today.getFullYear() + 1);
+
+            function updateCountdown() {
+                const now = new Date();
+                const difference = targetDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+                    const minutes = Math.floor((difference / 1000 / 60) % 60);
+                    const seconds = Math.floor((difference / 1000) % 60);
+
+                    document.getElementById('days').innerText = days.toString().padStart(2, '0');
+                    document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+                }
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        function handleCookieConsent() {
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.add('cookie-exit');
+            setTimeout(() => {
+                banner.remove();
+            }, 700); 
+        }
+    </script>
+
+
+</body></html>

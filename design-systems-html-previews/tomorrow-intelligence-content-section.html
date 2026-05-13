@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Deck Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#e5e5e5] min-h-screen flex items-center justify-center p-4 md:p-8 lg:p-12 font-['Inter',sans-serif] text-white antialiased selection:bg-gray-500 selection:text-white">
+
+    <div class="max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
+
+        <!-- Left Panel: Data Visualization -->
+        <div class="relative rounded-2xl p-[1px] bg-gradient-to-b from-gray-400/60 to-gray-800/20 shadow-2xl group">
+            <div class="relative bg-[#050505] rounded-[calc(1rem-1px)] h-[600px] lg:h-[750px] overflow-hidden flex flex-col">
+
+                <!-- Canvas Container -->
+                <canvas id="canvas-network" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+                <!-- Content Overlay -->
+                <div class="absolute inset-0 z-10 flex flex-col justify-end p-8 lg:p-10 pointer-events-none">
+                    <h2 class="font-['Playfair_Display',serif] text-5xl lg:text-[4.5rem] tracking-tight leading-none text-gray-50 font-normal">
+                        Tomorrow<br>is calling
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Particle Canvas -->
+        <div class="relative rounded-2xl p-[1px] bg-gradient-to-b from-gray-400/60 to-gray-800/20 shadow-2xl group">
+            <div class="relative bg-[#050505] rounded-[calc(1rem-1px)] h-[600px] lg:h-[750px] overflow-hidden">
+
+                <!-- Canvas Container -->
+                <canvas id="canvas-particles" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+                <!-- Content Overlay -->
+                <div class="absolute inset-0 z-10 p-8 lg:p-10 pointer-events-none">
+                    <h2 class="text-3xl lg:text-[2.5rem] tracking-tight text-gray-100 leading-[1.15] font-light max-w-[85%]">
+                        Intelligence is an<br>uncharted territory
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Left Canvas: Network Flow Animation ---
+        const canvasNet = document.getElementById('canvas-network');
+        const ctxNet = canvasNet.getContext('2d');
+
+        let netW, netH;
+        let time = 0;
+
+        function resizeNet() {
+            netW = canvasNet.clientWidth;
+            netH = canvasNet.clientHeight;
+            canvasNet.width = netW * window.devicePixelRatio;
+            canvasNet.height = netH * window.devicePixelRatio;
+            ctxNet.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        window.addEventListener('resize', resizeNet);
+        resizeNet();
+
+        // Data points for curves
+        const curves = [];
+        for(let i=0; i<60; i++) {
+            curves.push({
+                angle: Math.random() * Math.PI * 2,
+                length: 100 + Math.random() * 200,
+                speed: 0.01 + Math.random() * 0.02,
+                offset: Math.random() * Math.PI * 2,
+                color: Math.random() > 0.5 ? 'rgba(0, 255, 200, 0.4)' : 'rgba(100, 150, 255, 0.4)',
+                thickness: 0.5 + Math.random() * 1.5
+            });
+        }
+
+        // Random numbers
+        const numbers = [];
+        for(let i=0; i<25; i++) {
+            numbers.push({
+                x: Math.random() * 0.8 + 0.1, // relative position
+                y: Math.random() * 0.5 + 0.1,
+                val: (Math.random() * 900 + 100).toFixed(1)
+            });
+        }
+
+        function drawNetwork() {
+            ctxNet.clearRect(0, 0, netW, netH);
+
+            // 1. Draw vertical grid
+            ctxNet.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+            ctxNet.lineWidth = 1;
+            for(let x = 0; x < netW; x += 30) {
+                ctxNet.beginPath();
+                ctxNet.moveTo(x, 0);
+                ctxNet.lineTo(x, netH);
+                ctxNet.stroke();
+            }
+
+            const centerX = netW * 0.45;
+            const centerY = netH * 0.35;
+            const boxW = 280;
+            const boxH = 320;
+            const boxX = centerX - boxW/2;
+            const boxY = centerY - boxH/2;
+
+            // 2. Draw glowing curves
+            ctxNet.globalCompositeOperation = 'screen';
+            curves.forEach((c, i) => {
+                const currentAngle = c.angle + Math.sin(time * c.speed + c.offset) * 0.2;
+                const endX = centerX + Math.cos(currentAngle) * c.length;
+                const endY = centerY + Math.sin(currentAngle) * c.length;
+
+                // Control point for bezier
+                const cpX = centerX + Math.cos(currentAngle - 0.5) * (c.length * 0.5);
+                const cpY = centerY + Math.sin(currentAngle - 0.5) * (c.length * 0.5);
+
+                ctxNet.beginPath();
+                ctxNet.moveTo(centerX, centerY);
+                ctxNet.quadraticCurveTo(cpX, cpY, endX, endY);
+
+                ctxNet.strokeStyle = c.color;
+                ctxNet.lineWidth = c.thickness;
+                ctxNet.stroke();
+
+                // Draw small dots at ends occasionally
+                if(Math.sin(time * c.speed * 5 + i) > 0.8) {
+                    ctxNet.beginPath();
+                    ctxNet.arc(endX, endY, 1.5, 0, Math.PI*2);
+                    ctxNet.fillStyle = '#fff';
+                    ctxNet.fill();
+                }
+            });
+            ctxNet.globalCompositeOperation = 'source-over';
+
+            // 3. Draw bounding box (Green)
+            ctxNet.strokeStyle = 'rgba(0, 255, 100, 0.5)';
+            ctxNet.lineWidth = 1;
+            ctxNet.strokeRect(boxX, boxY, boxW, boxH);
+
+            // 4. Draw bottom perspective lines & label
+            const labelY = boxY + boxH + 120;
+            const labelW = 80;
+            const labelH = 24;
+            const labelX = centerX - labelW/2;
+
+            // Lines connecting box corners to label
+            ctxNet.strokeStyle = 'rgba(150, 100, 255, 0.4)';
+            ctxNet.beginPath();
+            ctxNet.moveTo(boxX, boxY + boxH); // Bottom left
+            ctxNet.lineTo(labelX, labelY);
+            ctxNet.moveTo(boxX + boxW, boxY + boxH); // Bottom right
+            ctxNet.lineTo(labelX + labelW, labelY);
+
+            // Cross lines
+            ctxNet.moveTo(boxX, boxY + boxH);
+            ctxNet.lineTo(labelX + labelW, labelY);
+            ctxNet.moveTo(boxX + boxW, boxY + boxH);
+            ctxNet.lineTo(labelX, labelY);
+
+            ctxNet.stroke();
+
+            // Additional white perspective lines
+            ctxNet.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctxNet.beginPath();
+            ctxNet.moveTo(boxX + boxW/2, boxY + boxH);
+            ctxNet.lineTo(labelX + labelW/2, labelY);
+            ctxNet.stroke();
+
+            // Label Box
+            ctxNet.strokeStyle = 'rgba(0, 255, 100, 0.6)';
+            ctxNet.strokeRect(labelX, labelY, labelW, labelH);
+            ctxNet.fillStyle = 'rgba(0, 255, 100, 0.8)';
+            ctxNet.font = '10px Inter';
+            ctxNet.textAlign = 'center';
+            ctxNet.textBaseline = 'middle';
+            ctxNet.fillText('NeuralNet', labelX + labelW/2, labelY + labelH/2);
+
+            // 5. Draw scattered numbers
+            ctxNet.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctxNet.font = '9px Inter';
+            ctxNet.textAlign = 'left';
+            numbers.forEach(n => {
+                const nx = boxX + n.x * boxW;
+                const ny = boxY + n.y * boxH;
+                // Add slight floating motion
+                const floatY = ny + Math.sin(time + n.x * 10) * 2;
+                ctxNet.fillText(n.val, nx, floatY);
+                // Draw tiny dot next to number
+                ctxNet.beginPath();
+                ctxNet.arc(nx - 4, floatY, 0.8, 0, Math.PI*2);
+                ctxNet.fill();
+            });
+
+            time += 0.05;
+            requestAnimationFrame(drawNetwork);
+        }
+        drawNetwork();
+
+
+        // --- Right Canvas: Particle Swarm Animation ---
+        const canvasPart = document.getElementById('canvas-particles');
+        const ctxPart = canvasPart.getContext('2d');
+
+        let partW, partH;
+
+        function resizePart() {
+            partW = canvasPart.clientWidth;
+            partH = canvasPart.clientHeight;
+            canvasPart.width = partW * window.devicePixelRatio;
+            canvasPart.height = partH * window.devicePixelRatio;
+            ctxPart.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        window.addEventListener('resize', resizePart);
+        resizePart();
+
+        const particles = [];
+        const colors = ['#f97316', '#eab308', '#06b6d4', '#ef4444', '#10b981']; // Tailwind orange, yellow, cyan, red, emerald
+
+        for(let i=0; i<150; i++) {
+            particles.push({
+                x: Math.random() * partW,
+                y: Math.random() * partH,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3 - 0.2, // slight upward drift
+                radius: Math.random() * 1.5 + 0.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                alpha: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        function drawParticles() {
+            ctxPart.clearRect(0, 0, partW, partH);
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Wrap around
+                if(p.y < -10) p.y = partH + 10;
+                if(p.x < -10) p.x = partW + 10;
+                if(p.x > partW + 10) p.x = -10;
+
+                ctxPart.beginPath();
+                ctxPart.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctxPart.fillStyle = p.color;
+                ctxPart.globalAlpha = p.alpha;
+                ctxPart.fill();
+            });
+
+            ctxPart.globalAlpha = 1; // reset
+
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+    </script>
+</body>
+</html>

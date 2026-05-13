@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus — The Architecture of Capital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Skeuomorphic Glass Surfaces */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.15),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.8),
+                0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Gradient Highlight Overlay */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Structural Grid Lines */
+        .grid-line-v {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.03) 20%, rgba(255,255,255,0.03) 80%, transparent);
+            pointer-events: none;
+        }
+
+        .grid-line-h {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.03) 20%, rgba(255,255,255,0.03) 80%, transparent);
+            pointer-events: none;
+        }
+
+        /* Corner Markers */
+        .corner-marker {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+        }
+
+        /* Button Glow */
+        .btn-glow {
+            position: relative;
+        }
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(90deg, rgba(59,130,246,0.5), rgba(96,165,250,0.5));
+            filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: inherit;
+            z-index: -1;
+        }
+        .btn-glow:hover::after {
+            opacity: 1;
+        }
+
+        /* Subtle Background Texture */
+        .bg-texture {
+            background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 10px);
+        }
+
+        /* Soft Glow behind cards */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            right: -10%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(60px);
+        }
+    </style>
+</head>
+<body class="bg-texture">
+
+    <!-- WebGL Background -->
+    <canvas id="webgl-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <!-- Structural Grid Frame -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center">
+        <div class="w-full max-w-7xl h-full relative">
+            <!-- Vertical Rails -->
+            <div class="grid-line-v left-0"></div>
+            <div class="grid-line-v left-1/4 opacity-50"></div>
+            <div class="grid-line-v left-2/4"></div>
+            <div class="grid-line-v left-3/4 opacity-50"></div>
+            <div class="grid-line-v right-0"></div>
+
+            <!-- Horizontal Rails (Top/Bottom safe areas) -->
+            <div class="grid-line-h top-24"></div>
+            <div class="grid-line-h bottom-24"></div>
+
+            <!-- Frame Corner L-Brackets -->
+            <div class="corner-marker top-0 left-0 border-t border-l"></div>
+            <div class="corner-marker top-0 right-0 border-t border-r"></div>
+            <div class="corner-marker bottom-0 left-0 border-b border-l"></div>
+            <div class="corner-marker bottom-0 right-0 border-b border-r"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative z-10 flex flex-col min-h-screen w-full max-w-7xl mx-auto px-6 lg:px-12">
+
+        <!-- Navigation -->
+        <header class="flex items-center justify-between h-24 gsap-fade-in">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer group">
+                <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center group-hover:border-blue-500/50 transition-colors duration-500">
+                    <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
+                </div>
+                <span class="text-lg font-medium tracking-tight">Nexus</span>
+            </div>
+
+            <!-- Links -->
+            <nav class="hidden md:flex items-center gap-8 glass-panel px-8 py-3 rounded-full">
+                <a href="#" class="text-sm font-light text-slate-400 hover:text-white transition-colors">Platform</a>
+                <a href="#" class="text-sm font-light text-slate-400 hover:text-white transition-colors">Architecture</a>
+                <a href="#" class="text-sm font-light text-slate-400 hover:text-white transition-colors">Nodes</a>
+                <a href="#" class="text-sm font-light text-slate-400 hover:text-white transition-colors">Protocol</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden sm:block text-sm font-medium text-slate-300 hover:text-white transition-colors">Sign In</a>
+                <button class="glass-panel btn-glow rounded-full px-6 py-2.5 text-sm font-medium text-white transition-transform hover:scale-105 active:scale-95">
+                    Initialize
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12 lg:py-0">
+
+            <!-- Left: Typography & Actions -->
+            <div class="flex flex-col items-start z-20">
+                <div class="gsap-hero-text flex items-center gap-4 mb-6">
+                    <div class="w-12 h-[1px] bg-blue-500"></div>
+                    <span class="text-blue-400 font-mono text-xs tracking-[0.2em] uppercase">Core Infrastructure</span>
+                </div>
+
+                <h1 class="gsap-hero-text text-5xl lg:text-7xl font-medium tracking-tighter leading-[1.05] text-white mb-6">
+                    The Architecture <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200">of Capital.</span>
+                </h1>
+
+                <p class="gsap-hero-text text-lg font-light text-slate-400 max-w-md mb-10 leading-relaxed">
+                    Deploy decentralized financial primitives with institutional-grade telemetry. A skeuomorphic interface for the next iteration of value transfer.
+                </p>
+
+                <div class="gsap-hero-text flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                    <button class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl text-sm font-medium transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_20px_rgba(59,130,246,0.4)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_30px_rgba(59,130,246,0.6)] hover:-translate-y-0.5">
+                        Deploy Node
+                    </button>
+
+                    <!-- Social Proof -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_800w.webp" alt="User" class="w-10 h-10 rounded-full border-2 border-slate-950 object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all z-30">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/3186f9ea-5f5a-49f7-8fcf-568ad52f515e_800w.webp" alt="User" class="w-10 h-10 rounded-full border-2 border-slate-950 object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all z-20">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_800w.webp" alt="User" class="w-10 h-10 rounded-full border-2 border-slate-950 object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all z-10">
+                            <div class="w-10 h-10 rounded-full border-2 border-slate-950 bg-slate-800 flex items-center justify-center text-xs font-mono text-slate-300 z-0">
+                                +8k
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-medium text-slate-300">Active Operators</span>
+                            <a href="#" class="text-xs text-blue-400 hover:text-blue-300 underline underline-offset-4 decoration-blue-500/30">View Telemetry</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: 3D Floating Skeuomorphic Cards -->
+            <div class="relative h-[600px] w-full hidden lg:block z-20 perspective-[2000px]">
+                <div class="ambient-glow"></div>
+
+                <!-- Card 1 (Top / Lightest) -->
+                <div class="gsap-card absolute top-[10%] right-[15%] w-[340px] h-[215px] rounded-[24px] glass-panel p-6 flex flex-col justify-between transform rotate-x-[15deg] rotate-y-[-20deg] rotate-z-[10deg] hover:scale-105 transition-transform duration-500 z-30 group cursor-pointer" style="background: rgba(30, 41, 59, 0.4);">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-6 bg-slate-400/20 rounded flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                            <iconify-icon icon="solar:sim-card-linear" class="text-slate-300 text-lg group-hover:text-blue-400 transition-colors"></iconify-icon>
+                        </div>
+                        <iconify-icon icon="solar:card-2-linear" class="text-slate-400 text-2xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 font-mono uppercase tracking-widest mb-1">Node Address</div>
+                        <div class="text-lg font-mono text-slate-200 tracking-widest mb-4">4A90 8B21 00X1 77F4</div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="text-[8px] text-slate-500 font-mono uppercase tracking-widest mb-0.5">Valid Thru</div>
+                                <div class="text-xs font-mono text-slate-300">12/28</div>
+                            </div>
+                            <div class="flex relative w-8 h-5">
+                                <div class="absolute right-3 w-5 h-5 rounded-full bg-slate-400/50 mix-blend-screen"></div>
+                                <div class="absolute right-0 w-5 h-5 rounded-full bg-slate-300/50 mix-blend-screen"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Middle) -->
+                <div class="gsap-card absolute top-[35%] right-[5%] w-[340px] h-[215px] rounded-[24px] glass-panel p-6 flex flex-col justify-between transform rotate-x-[20deg] rotate-y-[-15deg] rotate-z-[0deg] hover:scale-105 transition-transform duration-500 z-20 group cursor-pointer" style="background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(32px);">
+                    <div class="flex justify-between items-start w-full">
+                        <span class="text-xl font-medium tracking-tight text-slate-200">AETHER</span>
+                        <iconify-icon icon="solar:routing-linear" class="text-blue-400 text-2xl"></iconify-icon>
+                    </div>
+                    <div class="flex justify-center my-4">
+                         <iconify-icon icon="solar:cpu-linear" class="text-slate-500/50 text-5xl group-hover:text-blue-500/40 transition-colors"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                            <span>Hash Rate</span>
+                            <span class="text-blue-400">Optimal</span>
+                        </div>
+                        <div class="text-sm font-mono text-slate-300 tracking-widest">
+                            0x71C...89A4
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Bottom / Darkest) -->
+                <div class="gsap-card absolute top-[55%] right-[25%] w-[340px] h-[215px] rounded-[24px] glass-panel p-6 flex flex-col justify-between transform rotate-x-[25deg] rotate-y-[-10deg] rotate-z-[-10deg] hover:scale-105 transition-transform duration-500 z-10 group cursor-pointer" style="background: rgba(2, 6, 23, 0.8);">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-600/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-colors"></div>
+                    <div class="relative z-10 flex flex-col h-full justify-between">
+                        <div class="flex justify-end">
+                             <div class="px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-[10px] font-mono text-blue-400 flex items-center gap-2">
+                                 <div class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></div>
+                                 Live Sync
+                             </div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-500 font-mono uppercase tracking-widest mb-1">Contract Execution</div>
+                            <div class="text-sm font-mono text-slate-300 break-all leading-relaxed">
+                                function transfer(address _to, uint256 _value) public returns (bool success)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- WebGL Background (Three.js) ---
+        const initWebGL = () => {
+            const canvas = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+
+            // Camera setup
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 20;
+            camera.position.y = 5;
+            camera.lookAt(0, 0, 0);
+
+            // Renderer setup
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // DPR clamp
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Particles (Dot Matrix Grid)
+            const geometry = new THREE.BufferGeometry();
+            const particlesCount = 2500;
+            const positions = new Float32Array(particlesCount * 3);
+            const randomOffsets = new Float32Array(particlesCount); // For staggered pulsing
+
+            // Create a structured but slightly organic grid
+            let i = 0;
+            const spread = 40;
+            for(let x = -spread/2; x < spread/2; x += 1.5) {
+                for(let z = -spread/2; z < spread/2; z += 1.5) {
+                    // Randomly skip some points for a sparser look
+                    if(Math.random() > 0.6 && i < particlesCount * 3) {
+                        positions[i] = x + (Math.random() - 0.5) * 0.5; // slight irregularity
+
+                        // Y height based on distance from center (creates a slight bowl/wave shape)
+                        const dist = Math.sqrt(x*x + z*z);
+                        positions[i+1] = Math.sin(dist * 0.2) * 2 - dist * 0.1;
+
+                        positions[i+2] = z + (Math.random() - 0.5) * 0.5;
+                        randomOffsets[i/3] = Math.random() * Math.PI * 2;
+                        i += 3;
+                    }
+                }
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('aOffset', new THREE.BufferAttribute(randomOffsets, 1));
+
+            // Custom Shader Material for soft dots and pulse
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uColor: { value: new THREE.Color('#3B82F6') } // Electric Blue
+                },
+                vertexShader: `
+                    uniform float uTime;
+                    attribute float aOffset;
+                    varying float vAlpha;
+
+                    void main() {
+                        vec4 modelPosition = modelMatrix * vec4(position, 1.0);
+
+                        // Slow breathing pulse motion based on position and time
+                        modelPosition.y += sin(uTime * 0.5 + aOffset) * 0.5;
+
+                        vec4 viewPosition = viewMatrix * modelPosition;
+                        vec4 projectedPosition = projectionMatrix * viewPosition;
+                        gl_Position = projectedPosition;
+
+                        // Size attenuation and pulsing size
+                        gl_PointSize = (12.0 + sin(uTime + aOffset) * 4.0) * (1.0 / -viewPosition.z);
+
+                        // Fade alpha based on depth
+                        vAlpha = smoothstep(30.0, 5.0, -viewPosition.z) * 0.6;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 uColor;
+                    varying float vAlpha;
+
+                    void main() {
+                        // Create circular dot with soft edge
+                        vec2 cxy = 2.0 * gl_PointCoord - 1.0;
+                        float r = dot(cxy, cxy);
+                        if (r > 1.0) discard;
+
+                        float alpha = (1.0 - r) * vAlpha;
+                        gl_FragColor = vec4(uColor, alpha);
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // Interaction state
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - window.innerWidth / 2) * 0.001;
+                mouseY = (event.clientY - window.innerHeight / 2) * 0.001;
+            });
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                const elapsedTime = clock.getElapsedTime();
+                material.uniforms.uTime.value = elapsedTime;
+
+                // Subtle pointer drift (Parallax)
+                targetX = mouseX * 2;
+                targetY = mouseY * 2;
+
+                camera.position.x += (targetX - camera.position.x) * 0.02;
+                camera.position.y += (-targetY + 5 - camera.position.y) * 0.02; // Keep base Y at 5
+                camera.lookAt(0, 0, 0);
+
+                // Very slow rotation of the whole field
+                particles.rotation.y = elapsedTime * 0.02;
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            });
+        };
+
+        // --- GSAP Animations ---
+        const initGSAP = () => {
+            const tl = gsap.timeline();
+
+            // Fade in navigation
+            tl.fromTo(".gsap-fade-in",
+                { opacity: 0, y: -20 },
+                { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
+            );
+
+            // Stagger hero text
+            tl.fromTo(".gsap-hero-text",
+                { opacity: 0, y: 30 },
+                { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power3.out" },
+                "-=0.5"
+            );
+
+            // Animate Cards entering
+            tl.fromTo(".gsap-card",
+                { opacity: 0, x: 100, y: 50, rotateY: 10 },
+                { opacity: 1, x: 0, y: 0, rotateY: (i, el) => el.style.transform.match(/rotate-y-\[([^\]]+)\]/)?.[1] || 0, duration: 1.2, stagger: 0.2, ease: "expo.out" },
+                "-=0.8"
+            );
+
+            // Continuous floating animation for cards
+            gsap.utils.toArray(".gsap-card").forEach((card, i) => {
+                gsap.to(card, {
+                    y: "+=15",
+                    rotationZ: "+=1",
+                    duration: 3 + i, // different durations to desync
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut",
+                    delay: i * 0.5
+                });
+            });
+        };
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initWebGL();
+            initGSAP();
+        });
+    </script>
+</body>
+</html>

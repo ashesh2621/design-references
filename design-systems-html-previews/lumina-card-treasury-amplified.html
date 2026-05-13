@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-neutral-950 text-neutral-200 antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Card | Treasury Amplified</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="relative min-h-screen overflow-x-hidden font-sans bg-neutral-950">
+
+    <!-- WebGL Dither Background -->
+    <canvas id="dither-canvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full opacity-80"></canvas>
+
+    <!-- Diagonal Line Texture Overlay -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-20 mix-blend-overlay" style="background-image: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 6px);"></div>
+
+    <!-- Main Framed Grid Layout -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto flex flex-col min-h-screen border-x border-neutral-800/60">
+
+        <!-- Navigation Frame -->
+        <nav class="flex items-center justify-between px-8 py-6 border-b border-neutral-800/60 relative">
+            <div class="absolute bottom-[-1px] right-0 w-2 h-2 border-b border-r border-neutral-500 z-20" style="transform: translate(50%, 50%);"></div>
+
+            <div class="flex items-center gap-2 text-neutral-300">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-emerald-500">
+                    <path d="M12 2L2 22H22L12 2Z" fill="url(#paint0_linear)"/>
+                    <path d="M12 10L7 20H17L12 10Z" fill="#171717"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#10B981"/>
+                            <stop offset="1" stop-color="#059669"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="text-sm font-medium tracking-tight">LUMINA</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-400">
+                <a href="#" class="hover:text-neutral-100 transition-colors">Products</a>
+                <a href="#" class="hover:text-neutral-100 transition-colors">Solutions</a>
+                <a href="#" class="hover:text-neutral-100 transition-colors">Benefits</a>
+            </div>
+
+            <button class="relative group px-4 py-2 text-xs font-medium text-neutral-100 overflow-hidden rounded-md bg-neutral-900 border border-neutral-700 hover:border-neutral-500 transition-colors">
+                <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1s_infinite]"></div>
+                Apply Now
+            </button>
+        </nav>
+
+        <!-- Hero Section Frame -->
+        <section class="flex-1 grid grid-cols-1 lg:grid-cols-2 relative border-b border-neutral-800/60">
+            <div class="absolute bottom-[-1px] left-0 w-2 h-2 border-b border-l border-neutral-500 z-20" style="transform: translate(-50%, 50%);"></div>
+            <div class="absolute bottom-[-1px] right-0 w-2 h-2 border-b border-r border-neutral-500 z-20" style="transform: translate(50%, 50%);"></div>
+            <div class="absolute top-0 left-1/2 w-[1px] h-full bg-neutral-800/60 hidden lg:block z-0 transform -translate-x-1/2"></div>
+            <div class="absolute bottom-[-1px] left-1/2 w-2 h-2 border-b border-r border-neutral-500 z-20 hidden lg:block" style="transform: translate(-50%, 50%) rotate(45deg);"></div>
+
+            <!-- Left Content: Typography & Reveal -->
+            <div class="flex flex-col justify-center px-8 py-20 lg:py-32 relative z-10">
+                <div class="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900/50 text-xs font-medium text-emerald-500/80 backdrop-blur-sm w-fit">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Early Access
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl tracking-tight font-medium text-neutral-100 leading-[1.1] mb-8">
+                    <div class="overflow-hidden inline-block"><span class="gsap-reveal inline-block transform translate-y-full opacity-0">Amplify</span></div>
+                    <div class="overflow-hidden inline-block"><span class="gsap-reveal inline-block transform translate-y-full opacity-0">your</span></div><br/>
+                    <div class="overflow-hidden inline-block"><span class="gsap-reveal inline-block transform translate-y-full opacity-0 text-neutral-400">treasury</span></div>
+                    <div class="overflow-hidden inline-block"><span class="gsap-reveal inline-block transform translate-y-full opacity-0">growth.</span></div>
+                </h1>
+
+                <p class="text-neutral-400 text-sm lg:text-base max-w-md mb-10 leading-relaxed font-normal">
+                    <span class="gsap-fade opacity-0">The elite financial instrument built for scaling enterprises. Experience seamless global transactions and autonomous capital management.</span>
+                </p>
+
+                <div class="flex items-center gap-4 gsap-fade opacity-0">
+                    <button class="px-6 py-3 rounded-md bg-neutral-100 text-neutral-950 text-sm font-semibold hover:bg-neutral-300 transition-colors flex items-center gap-2">
+                        Open Account <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </button>
+                    <button class="px-6 py-3 rounded-md bg-transparent text-neutral-300 border border-neutral-700 text-sm font-medium hover:bg-neutral-900 transition-colors">
+                        See Pricing
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content: The Reference Card -->
+            <div class="flex items-center justify-center p-8 lg:p-20 relative z-10 perspective-[1000px]">
+
+                <!-- Atmospheric glow behind card -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/20 blur-[100px] rounded-full pointer-events-none"></div>
+
+                <!-- Card Container with JS tilt and CSS reflection -->
+                <div id="card-container" class="relative transition-transform duration-200 ease-out cursor-pointer" style="transform-style: preserve-3d; -webkit-box-reflect: below 20px linear-gradient(transparent, transparent 60%, rgba(255,255,255,0.15));">
+
+                    <!-- Gradient Border Treatment (Padding Wrapper) -->
+                    <div class="p-[1px] rounded-[18px] bg-gradient-to-br from-emerald-200/40 via-neutral-700/50 to-emerald-700/30 w-[340px] h-[214px] md:w-[420px] md:h-[264px] shadow-2xl shadow-black/80">
+
+                        <!-- Inner Card Body -->
+                        <div class="relative w-full h-full rounded-[17px] bg-[#1a1a1a] overflow-hidden flex flex-col justify-between p-6 md:p-8" style="background-image: radial-gradient(circle at 80% 20%, #2a2a2a 0%, #111 80%);">
+
+                            <!-- Top row: Empty left, Logo right -->
+                            <div class="flex justify-between items-start w-full">
+                                <div></div>
+                                <!-- Reference Abstract Logo -->
+                                <div class="flex flex-col items-center">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="md:w-10 md:h-10">
+                                        <path d="M12 2L2 22H22L12 2Z" fill="url(#paint_logo)"/>
+                                        <path d="M12 12L8 20H16L12 12Z" fill="#1a1a1a"/>
+                                        <defs>
+                                            <linearGradient id="paint_logo" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#A7F3D0"/>
+                                                <stop offset="0.5" stop-color="#10B981"/>
+                                                <stop offset="1" stop-color="#047857"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Middle: Chip -->
+                            <div class="relative mt-auto mb-4 md:mb-8 w-12 h-9 md:w-14 md:h-10 rounded-[4px] border border-emerald-500/30 overflow-hidden" style="background: linear-gradient(135deg, #10b981 0%, #059669 40%, #047857 100%);">
+                                <!-- Chip lines -->
+                                <div class="absolute inset-0 opacity-40 mix-blend-multiply border-[0.5px] border-black/50" style="background-image:
+                                    linear-gradient(to right, transparent 20%, rgba(0,0,0,0.5) 20%, rgba(0,0,0,0.5) 22%, transparent 22%, transparent 78%, rgba(0,0,0,0.5) 78%, rgba(0,0,0,0.5) 80%, transparent 80%),
+                                    linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.5) 30%, rgba(0,0,0,0.5) 35%, transparent 35%, transparent 65%, rgba(0,0,0,0.5) 65%, rgba(0,0,0,0.5) 70%, transparent 70%);">
+                                </div>
+                                <div class="absolute inset-0 border border-emerald-200/50 rounded-[4px]"></div>
+                            </div>
+
+                            <!-- Bottom row: Text -->
+                            <div class="flex justify-end items-end w-full">
+                                <div class="text-right">
+                                    <p class="text-[10px] md:text-xs font-medium tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 to-emerald-500 mb-0.5" style="-webkit-text-stroke: 0.2px rgba(255,255,255,0.1);">CHARGE</p>
+                                    <p class="text-2xl md:text-3xl font-medium tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-emerald-100 via-emerald-400 to-emerald-700" style="-webkit-text-stroke: 0.5px rgba(255,255,255,0.2);">LUMINA</p>
+                                </div>
+                            </div>
+
+                            <!-- Subtle card gloss overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-white/5 via-transparent to-transparent pointer-events-none rounded-[17px]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secondary Section Frame -->
+        <section class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-800/60 relative">
+             <div class="p-8 lg:p-12 relative group">
+                <iconify-icon icon="solar:shield-check-linear" class="text-2xl text-neutral-500 mb-6 group-hover:text-emerald-500 transition-colors"></iconify-icon>
+                <h3 class="text-sm font-medium text-neutral-200 mb-2 tracking-tight">Military-grade Encryption</h3>
+                <p class="text-xs text-neutral-500 leading-relaxed">Advanced cryptographic protocols with zero-liability coverage on all unauthorized transactions worldwide.</p>
+             </div>
+             <div class="p-8 lg:p-12 relative group">
+                <iconify-icon icon="solar:chart-square-linear" class="text-2xl text-neutral-500 mb-6 group-hover:text-emerald-500 transition-colors"></iconify-icon>
+                <h3 class="text-sm font-medium text-neutral-200 mb-2 tracking-tight">Intelligent Ledger</h3>
+                <p class="text-xs text-neutral-500 leading-relaxed">Real-time synchronization with your ERP stack. Eliminate manual reconciliation completely.</p>
+             </div>
+             <div class="p-8 lg:p-12 relative group">
+                <iconify-icon icon="solar:global-linear" class="text-2xl text-neutral-500 mb-6 group-hover:text-emerald-500 transition-colors"></iconify-icon>
+                <h3 class="text-sm font-medium text-neutral-200 mb-2 tracking-tight">Global Liquidity</h3>
+                <p class="text-xs text-neutral-500 leading-relaxed">Deploy virtual instruments instantly across 150+ fiat currencies with wholesale market rates.</p>
+             </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- WebGL Dither Background Implementation ---
+        const canvas = document.getElementById('dither-canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+        if (gl) {
+            // Resize handler
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Shaders
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            // Complex fragment shader for organic noise and 4x4 Bayer dither
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Random function
+                float random (in vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                // 2D Noise based on Morgan McGuire @morgan3d
+                float noise (in vec2 st) {
+                    vec2 i = floor(st);
+                    vec2 f = fract(st);
+                    float a = random(i);
+                    float b = random(i + vec2(1.0, 0.0));
+                    float c = random(i + vec2(0.0, 1.0));
+                    float d = random(i + vec2(1.0, 1.0));
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                }
+
+                // Fractional Brownian Motion
+                float fbm (in vec2 st) {
+                    float value = 0.0;
+                    float amplitude = 0.5;
+                    float frequency = 0.0;
+                    for (int i = 0; i < 5; i++) {
+                        value += amplitude * noise(st);
+                        st *= 2.0;
+                        amplitude *= 0.5;
+                    }
+                    return value;
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    st.x *= u_resolution.x / u_resolution.y;
+
+                    // Enlarge pixels for visible dither effect
+                    float pixelScale = max(u_resolution.x, u_resolution.y) / 120.0;
+                    vec2 pixelCoord = floor(gl_FragCoord.xy / pixelScale);
+                    vec2 pixelUV = pixelCoord * pixelScale / u_resolution.xy;
+                    pixelUV.x *= u_resolution.x / u_resolution.y;
+
+                    // Organic fluid motion (Remixed animation logic)
+                    vec2 q = vec2(0.0);
+                    q.x = fbm(pixelUV + 0.03 * u_time);
+                    q.y = fbm(pixelUV + vec2(2.4) - 0.01 * u_time);
+
+                    vec2 r = vec2(0.0);
+                    r.x = fbm(pixelUV + 1.2 * q + vec2(2.1, 8.4) + 0.12 * u_time);
+                    r.y = fbm(pixelUV + 1.2 * q + vec2(7.3, 3.1) + 0.10 * u_time);
+
+                    float f = fbm(pixelUV + r * 1.5);
+
+                    // 4x4 Bayer Matrix
+                    int x = int(mod(pixelCoord.x, 4.0));
+                    int y = int(mod(pixelCoord.y, 4.0));
+                    float dither = 0.0;
+                    if(x==0) {
+                             if(y==0) dither = 0.0/16.0; else if(y==1) dither = 8.0/16.0; else if(y==2) dither = 2.0/16.0; else dither = 10.0/16.0;
+                    } else if(x==1) {
+                             if(y==0) dither = 12.0/16.0; else if(y==1) dither = 4.0/16.0; else if(y==2) dither = 14.0/16.0; else dither = 6.0/16.0;
+                    } else if(x==2) {
+                             if(y==0) dither = 3.0/16.0; else if(y==1) dither = 11.0/16.0; else if(y==2) dither = 1.0/16.0; else dither = 9.0/16.0;
+                    } else {
+                             if(y==0) dither = 15.0/16.0; else if(y==1) dither = 7.0/16.0; else if(y==2) dither = 13.0/16.0; else dither = 5.0/16.0;
+                    }
+
+                    // Vignette to darken edges
+                    vec2 screenUV = gl_FragCoord.xy / u_resolution.xy;
+                    float dist = distance(screenUV, vec2(0.5));
+                    float vignette = smoothstep(1.0, 0.2, dist);
+
+                    // Modulate noise intensity with vignette
+                    f = (f * 1.2) * vignette;
+
+                    // Quantize based on dither threshold
+                    float finalVal = f > (dither * 0.8 + 0.1) ? 1.0 : 0.0;
+
+                    // Restrained Monochrome Palette
+                    vec3 colorDark = vec3(0.04, 0.04, 0.05);  // Near-black base
+                    vec3 colorLight = vec3(0.25, 0.25, 0.28); // Soft charcoal highlight
+
+                    vec3 color = mix(colorDark, colorLight, finalVal);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [-1.0, -1.0,  1.0, -1.0,  -1.0, 1.0,  1.0, 1.0];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            function render(time) {
+                gl.useProgram(program);
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeLocation, time * 0.001); // Slow down time for subtle drift
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        // --- GSAP Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Masked word reveal
+        gsap.to(".gsap-reveal", {
+            y: "0%",
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        // Fade elements
+        gsap.to(".gsap-fade", {
+            opacity: 1,
+            duration: 1.5,
+            stagger: 0.2,
+            ease: "power2.out",
+            delay: 1.0
+        });
+
+        // --- 3D Card Hover Effect ---
+        const cardContainer = document.getElementById('card-container');
+
+        cardContainer.addEventListener('mousemove', (e) => {
+            const rect = cardContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Calculate rotation amount
+            const rotateX = ((y - centerY) / centerY) * -15; // Max 15deg tilt
+            const rotateY = ((x - centerX) / centerX) * 15;
+
+            cardContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+        });
+
+        cardContainer.addEventListener('mouseleave', () => {
+            cardContainer.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+
+    </script>
+</body>
+</html>

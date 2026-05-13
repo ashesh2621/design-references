@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Transformation Engine</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#050505] text-neutral-300 font-sans antialiased overflow-x-hidden selection:bg-orange-500/30 selection:text-white" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Outer Frame Container -->
+    <main class="relative w-full max-w-[1440px] mx-auto min-h-screen flex flex-col items-center">
+
+        <!-- Global Vertical Boundaries -->
+        <div class="anim-frame absolute inset-y-0 left-6 lg:left-24 border-l border-neutral-800/40 z-0 pointer-events-none"></div>
+        <div class="anim-frame absolute inset-y-0 right-6 lg:right-24 border-r border-neutral-800/40 z-0 pointer-events-none"></div>
+
+        <!-- Corner Markers (Outer Frame) -->
+        <div class="anim-frame absolute top-16 left-6 lg:left-24 -translate-x-1/2 -translate-y-1/2 text-neutral-700 text-xs font-mono pointer-events-none">+</div>
+        <div class="anim-frame absolute top-16 right-6 lg:right-24 translate-x-1/2 -translate-y-1/2 text-neutral-700 text-xs font-mono pointer-events-none">+</div>
+        <div class="anim-frame absolute bottom-16 left-6 lg:left-24 -translate-x-1/2 translate-y-1/2 text-neutral-700 text-xs font-mono pointer-events-none">+</div>
+        <div class="anim-frame absolute bottom-16 right-6 lg:right-24 translate-x-1/2 translate-y-1/2 text-neutral-700 text-xs font-mono pointer-events-none">+</div>
+
+        <!-- Inner Inset Content Area -->
+        <div class="relative w-full px-12 lg:px-40 py-32 z-10 flex flex-col gap-24">
+
+            <!-- Hero header for Masked Reveal -->
+            <div class="w-full max-w-4xl flex flex-col gap-8" id="hero-section">
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-normal tracking-tight text-white flex flex-wrap gap-x-4 gap-y-2">
+                    <div class="inline-block overflow-hidden align-bottom pb-2">
+                        <span class="reveal-word inline-block" style="transform: translateY(110%);">Refining</span>
+                    </div>
+                    <div class="inline-block overflow-hidden align-bottom pb-2">
+                        <span class="reveal-word inline-block" style="transform: translateY(110%);">chaos</span>
+                    </div>
+                    <div class="inline-block overflow-hidden align-bottom pb-2">
+                        <span class="reveal-word inline-block" style="transform: translateY(110%);">into</span>
+                    </div>
+                    <div class="inline-block overflow-hidden align-bottom pb-2">
+                        <span class="reveal-word inline-block" style="transform: translateY(110%);">clear</span>
+                    </div>
+                    <div class="inline-block overflow-hidden align-bottom pb-2">
+                        <span class="reveal-word inline-block text-transparent bg-clip-text" style="transform: translateY(110%); background-image: linear-gradient(to right, #ffffff, #f97316);">signals.</span>
+                    </div>
+                </h1>
+                <p class="anim-fade-up text-base lg:text-lg text-neutral-500 font-light max-w-2xl leading-relaxed">
+                    Our adaptive processing engine ingests unstructured, unpredictable streams and delivers pristine, validated objects instantly. Witness the conversion.
+                </p>
+            </div>
+
+            <!-- Main Transformation Split Section -->
+            <!-- Border Gradient Wrapper -->
+            <div id="main-box" class="relative w-full rounded-2xl p-[1px]" style="background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 100%);">
+
+                <!-- Inner Layout Frame -->
+                <div class="relative bg-[#0a0a0a] rounded-[15px] overflow-hidden flex flex-col lg:flex-row w-full min-h-[500px] shadow-2xl shadow-black/50">
+
+                    <!-- Left Container: Chaotic Raw Data -->
+                    <div id="raw-data-container" class="relative flex-1 p-8 lg:p-12 bg-[#0d0d0d] flex flex-col overflow-hidden">
+
+                        <!-- WebGL Canvas Injection Point -->
+                        <canvas id="webgl-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-50 mix-blend-screen"></canvas>
+
+                        <!-- SVG Noise Texture -->
+                        <div class="absolute inset-0 z-0 mix-blend-overlay pointer-events-none" style="opacity: 0.15; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+                        <!-- Header -->
+                        <div class="anim-header relative z-10 flex items-center gap-3 mb-12">
+                            <iconify-icon icon="solar:server-square-linear" class="text-neutral-500 text-xl" style="stroke-width: 1.5;"></iconify-icon>
+                            <span class="text-xs font-normal tracking-wide text-neutral-500 uppercase">Raw Ingestion</span>
+                        </div>
+
+                        <!-- Scattered Elements -->
+                        <div class="relative flex-1 w-full h-full text-xs font-mono text-neutral-600">
+                            <span class="anim-raw absolute top-[5%] left-[5%] rotate-[-6deg] opacity-50 transition-colors duration-1000 hover:text-white">{"code": "nil_ref"}</span>
+
+                            <span class="anim-raw absolute top-[20%] right-[10%] rotate-[14deg] opacity-40 blur-[1px]">0x00F8E31B_fragment</span>
+
+                            <div class="anim-raw absolute top-[35%] left-[15%] rotate-[3deg] p-3 bg-neutral-900/60 border border-neutral-800/80 rounded-lg backdrop-blur-sm shadow-xl z-20 transition-colors hover:border-neutral-700">
+                                <span class="text-neutral-500">session_token:</span> <span class="text-red-900/60">null</span><br>
+                                <span class="text-neutral-500">payload:</span> nil<br>
+                                <span class="text-neutral-500">timestamp:</span> err
+                            </div>
+
+                            <span class="anim-raw absolute top-[55%] right-[20%] rotate-[-8deg] opacity-30 text-sm tracking-tighter">null undefined [Array array]</span>
+
+                            <span class="anim-raw absolute bottom-[25%] left-[10%] rotate-[12deg] opacity-60 blur-[0.5px] text-red-900/40">SyntaxError: Unexpected token <</span>
+
+                            <span class="anim-raw absolute bottom-[10%] right-[5%] rotate-[-4deg] opacity-40">buffer_stream_99x.log</span>
+
+                            <span class="anim-raw absolute top-[75%] left-[40%] rotate-[6deg] opacity-70 border border-neutral-800 border-dashed p-1.5 rounded text-neutral-500">[[record: Map]]</span>
+                        </div>
+                    </div>
+
+                    <!-- Middle Container: Transformation Zone -->
+                    <div class="relative w-full lg:w-48 h-32 lg:h-auto border-y lg:border-y-0 lg:border-x border-neutral-800/50 bg-[#0a0a0a] flex items-center justify-center overflow-hidden z-10 shadow-[0_0_40px_rgba(0,0,0,0.5)_inset]">
+                        <!-- Grid Background -->
+                        <div class="anim-grid absolute inset-0 z-0 opacity-40" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 16px 16px;"></div>
+
+                        <!-- Animated Lines Setup -->
+                        <div class="relative z-10 w-full h-full flex flex-col lg:flex-row items-center justify-center py-8 lg:py-0 px-0 lg:px-4">
+
+                            <!-- Desktop Flow (Horizontal Lines) -->
+                            <div class="hidden lg:flex flex-col w-full h-full justify-center gap-10 relative">
+                                <div class="w-full h-[1px] bg-neutral-800/50 relative overflow-hidden rounded-full">
+                                    <div class="absolute top-0 bottom-0 w-1/2 flow-anim-desktop" data-delay="0" style="background: linear-gradient(90deg, transparent 0%, #f97316 50%, transparent 100%);"></div>
+                                </div>
+                                <div class="w-full h-[1px] bg-neutral-800/50 relative overflow-hidden rounded-full">
+                                    <div class="absolute top-0 bottom-0 w-1/2 flow-anim-desktop" data-delay="0.6" style="background: linear-gradient(90deg, transparent 0%, #fb923c 50%, transparent 100%);"></div>
+                                </div>
+                                <div class="w-full h-[1px] bg-neutral-800/50 relative overflow-hidden rounded-full">
+                                    <div class="absolute top-0 bottom-0 w-1/2 flow-anim-desktop" data-delay="1.2" style="background: linear-gradient(90deg, transparent 0%, #ffedd5 50%, transparent 100%);"></div>
+                                </div>
+                            </div>
+
+                            <!-- Mobile Flow (Vertical Lines) -->
+                            <div class="flex lg:hidden w-full h-full justify-center gap-10 relative">
+                                <div class="h-full w-[1px] bg-neutral-800/50 relative overflow-hidden rounded-full">
+                                    <div class="absolute left-0 right-0 h-1/2 flow-anim-mobile" data-delay="0" style="background: linear-gradient(180deg, transparent 0%, #f97316 50%, transparent 100%);"></div>
+                                </div>
+                                <div class="h-full w-[1px] bg-neutral-800/50 relative overflow-hidden rounded-full">
+                                    <div class="absolute left-0 right-0 h-1/2 flow-anim-mobile" data-delay="0.8" style="background: linear-gradient(180deg, transparent 0%, #fb923c 50%, transparent 100%);"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Container: Clean Processed Output -->
+                    <div class="relative flex-1 p-8 lg:p-12 bg-neutral-900/10 flex flex-col overflow-hidden">
+                        <!-- Premium subtle glow top right -->
+                        <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-orange-500/5 blur-[100px] pointer-events-none"></div>
+
+                        <!-- Header -->
+                        <div class="anim-header relative z-10 flex items-center gap-3 mb-12">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-white text-xl" style="stroke-width: 1.5;"></iconify-icon>
+                            <span class="text-xs font-normal tracking-wide text-white uppercase">Verified Entities</span>
+                        </div>
+
+                        <!-- Clean UI Components -->
+                        <div class="relative flex-1 w-full flex flex-col gap-6 z-10">
+
+                            <!-- Resolved Entity Card -->
+                            <div class="anim-clean w-full p-5 rounded-xl border border-neutral-800 bg-[#111111] flex flex-col sm:flex-row sm:items-center gap-5 shadow-lg">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neutral-800 to-neutral-900 flex items-center justify-center border border-neutral-700/50 shrink-0">
+                                    <iconify-icon icon="solar:user-linear" class="text-neutral-300 text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-sm font-normal text-white">Alex Chen</span>
+                                    <span class="text-xs text-neutral-500 font-mono">usr_99zX772</span>
+                                </div>
+                                <div class="sm:ml-auto flex items-center gap-2 px-2.5 py-1 rounded bg-orange-500/10 border border-orange-500/20 w-fit">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)]"></div>
+                                    <span class="text-xs text-orange-500 font-normal">Authenticated User</span>
+                                </div>
+                            </div>
+
+                            <!-- Structured Data Table -->
+                            <div class="w-full rounded-xl border border-neutral-800 bg-[#111111] overflow-hidden shadow-lg">
+                                <div class="anim-clean grid grid-cols-3 border-b border-neutral-800 p-3.5 bg-neutral-900/50">
+                                    <span class="text-xs font-normal text-neutral-400">Attribute</span>
+                                    <span class="text-xs font-normal text-neutral-400">Extracted Value</span>
+                                    <span class="text-xs font-normal text-neutral-400 text-right">Certainty</span>
+                                </div>
+
+                                <div class="anim-clean grid grid-cols-3 border-b border-neutral-800 p-3.5 items-center hover:bg-neutral-800/20 transition-colors">
+                                    <span class="text-xs text-neutral-400 font-mono">action.type</span>
+                                    <span class="text-xs text-neutral-200">Enterprise Access Granted</span>
+                                    <span class="text-xs text-neutral-500 text-right font-mono">0.998</span>
+                                </div>
+
+                                <div class="anim-clean grid grid-cols-3 border-b border-neutral-800 p-3.5 items-center hover:bg-neutral-800/20 transition-colors">
+                                    <span class="text-xs text-neutral-400 font-mono">trace.hash</span>
+                                    <span class="text-xs text-neutral-200">req_88b21kl</span>
+                                    <span class="text-xs text-neutral-500 text-right font-mono">1.000</span>
+                                </div>
+
+                                <div class="anim-clean grid grid-cols-3 p-3.5 items-center hover:bg-neutral-800/20 transition-colors">
+                                    <span class="text-xs text-neutral-400 font-mono">threat.level</span>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-full bg-neutral-800 rounded-full h-1 max-w-[60px]">
+                                            <div class="bg-orange-500 h-1 rounded-full w-[12%]"></div>
+                                        </div>
+                                        <span class="text-xs text-orange-400">Low Risk</span>
+                                    </div>
+                                    <span class="text-xs text-neutral-500 text-right font-mono">0.945</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Inline Scripts for Animations and WebGL -->
+    <script>
+        // -------------------------
+        // GSAP Scroll Animations
+        // -------------------------
+        gsap.registerPlugin(ScrollTrigger);
+
+        let htmlFloatingActive = false;
+
+        gsap.from(".anim-frame", { opacity: 0, duration: 2, ease: "power2.inOut" });
+
+        const words = gsap.utils.toArray('.reveal-word');
+        gsap.to(words, {
+            y: "0%", duration: 0.8, stagger: 0.08, ease: "power3.out",
+            scrollTrigger: { trigger: "#hero-section", start: "top 80%", toggleActions: "play none none reverse" }
+        });
+
+        gsap.from(".anim-fade-up", {
+            y: 20, opacity: 0, duration: 0.8, delay: 0.5, ease: "power2.out",
+            scrollTrigger: { trigger: "#hero-section", start: "top 80%" }
+        });
+
+        gsap.from("#main-box", {
+            y: 40, opacity: 0, duration: 1.2, ease: "power3.out",
+            scrollTrigger: { trigger: "#hero-section", start: "top 50%" }
+        });
+
+        gsap.from(".anim-header", {
+            x: -20, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power2.out",
+            scrollTrigger: { trigger: "#main-box", start: "top 65%" }
+        });
+
+        gsap.from(".anim-raw", {
+            scale: 0.8, opacity: 0, rotation: () => gsap.utils.random(-15, 15),
+            duration: 0.8, stagger: 0.08, ease: "back.out(1.5)",
+            scrollTrigger: { trigger: "#main-box", start: "top 60%" },
+            onComplete: () => { htmlFloatingActive = true; }
+        });
+
+        gsap.from(".anim-clean", {
+            x: 20, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power2.out",
+            scrollTrigger: { trigger: "#main-box", start: "top 60%" }
+        });
+
+        gsap.to(".anim-grid", { opacity: 0.7, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+        gsap.utils.toArray('.flow-anim-desktop').forEach((el) => {
+            const delay = parseFloat(el.getAttribute('data-delay') || "0");
+            gsap.fromTo(el, { left: '-50%' }, { left: '150%', duration: 2.2, repeat: -1, ease: "none", delay: delay });
+        });
+
+        gsap.utils.toArray('.flow-anim-mobile').forEach((el) => {
+            const delay = parseFloat(el.getAttribute('data-delay') || "0");
+            gsap.fromTo(el, { top: '-50%' }, { top: '150%', duration: 2.2, repeat: -1, ease: "none", delay: delay });
+        });
+
+        // -------------------------
+        // Three.js / WebGL Integration
+        // -------------------------
+        const leftContainer = document.getElementById('raw-data-container');
+        const webglCanvas = document.getElementById('webgl-canvas');
+
+        // Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, leftContainer.clientWidth / leftContainer.clientHeight, 0.1, 1000);
+        camera.position.z = 25;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, alpha: true, antialias: true });
+        renderer.setSize(leftContainer.clientWidth, leftContainer.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Create chaotic background 3D data fragments
+        const fragmentsGroup = new THREE.Group();
+        scene.add(fragmentsGroup);
+
+        const geom = new THREE.BoxGeometry(1, 1, 1);
+        const mat = new THREE.MeshBasicMaterial({ color: 0x444444, wireframe: true, transparent: true, opacity: 0.2 });
+
+        for (let i = 0; i < 20; i++) {
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.position.set(
+                (Math.random() - 0.5) * 40,
+                (Math.random() - 0.5) * 40,
+                (Math.random() - 0.5) * 20 - 5
+            );
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+
+            // Store unique floating properties
+            mesh.userData = {
+                floatSpeed: Math.random() * 0.5 + 0.1,
+                rotSpeedX: (Math.random() - 0.5) * 0.02,
+                rotSpeedY: (Math.random() - 0.5) * 0.02,
+                yOffset: Math.random() * Math.PI * 2
+            };
+            fragmentsGroup.add(mesh);
+        }
+
+        // HTML elements to float
+        const rawHtmlElements = document.querySelectorAll('.anim-raw');
+        const floatData = Array.from(rawHtmlElements).map(() => ({
+            offsetX: Math.random() * Math.PI * 2,
+            offsetY: Math.random() * Math.PI * 2,
+            speed: 0.8 + Math.random() * 1.2
+        }));
+
+        const clock = new THREE.Clock();
+
+        function renderLoop() {
+            requestAnimationFrame(renderLoop);
+            const elapsedTime = clock.getElapsedTime();
+
+            // Animate WebGL objects
+            fragmentsGroup.children.forEach(mesh => {
+                mesh.rotation.x += mesh.userData.rotSpeedX;
+                mesh.rotation.y += mesh.userData.rotSpeedY;
+                mesh.position.y += Math.sin(elapsedTime * mesh.userData.floatSpeed + mesh.userData.yOffset) * 0.02;
+            });
+
+            renderer.render(scene, camera);
+
+            // Animate HTML elements safely (using independent `translate` property to avoid GSAP conflict)
+            if (htmlFloatingActive) {
+                rawHtmlElements.forEach((el, index) => {
+                    const data = floatData[index];
+                    const x = Math.cos(elapsedTime * (data.speed * 0.7) + data.offsetX) * 6;
+                    const y = Math.sin(elapsedTime * data.speed + data.offsetY) * 8;
+                    // Natively animate positioning over time post-GSAP
+                    el.style.translate = `${x}px ${y}px`;
+                });
+            }
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            if (!leftContainer) return;
+            const width = leftContainer.clientWidth;
+            const height = leftContainer.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+
+        // Start WebGL Loop
+        renderLoop();
+    </script>
+</body>
+</html>

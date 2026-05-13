@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temporal Resonance Array</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Great+Vibes&family=Space+Mono:wght@400;700&display=swap');
+
+        body {
+            background-color: #050505;
+            color: #8b92a5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 4px);
+        }
+
+        /* Prevent text selection during drag */
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Utility for dynamic skeuomorphic buttons */
+        .btn-active {
+            box-shadow: inset 2px 2px 6px rgba(0,0,0,0.8), inset -1px -1px 2px rgba(255,255,255,0.05) !important;
+            color: #fff !important;
+        }
+
+        .btn-active-orange { text-shadow: 0 0 8px rgba(255, 126, 0, 0.6); }
+        .btn-active-cyan { text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
+    </style>
+</head>
+<body class="relative min-h-screen w-full selection:bg-orange-500/30 selection:text-orange-200">
+
+    <!-- WebGL Background -->
+    <canvas id="glcanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Framed Grid Layout Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-10 flex justify-center w-full h-full p-4 sm:p-8">
+        <div class="relative w-full max-w-7xl h-full border border-white/5 box-border grid grid-cols-1 md:grid-cols-3">
+            <div class="absolute inset-y-0 left-1/3 w-[1px] bg-white/5 hidden md:block"></div>
+            <div class="absolute inset-y-0 left-2/3 w-[1px] bg-white/5 hidden md:block"></div>
+
+            <!-- Corner Brackets -->
+            <div class="absolute -top-[1px] -left-[1px] w-4 h-4 border-t border-l border-white/20"></div>
+            <div class="absolute -top-[1px] -right-[1px] w-4 h-4 border-t border-r border-white/20"></div>
+            <div class="absolute -bottom-[1px] -left-[1px] w-4 h-4 border-b border-l border-white/20"></div>
+            <div class="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b border-r border-white/20"></div>
+
+            <!-- Mini corner squares -->
+            <div class="absolute -top-1 -left-1 w-2 h-2 bg-[#050505] border border-white/10"></div>
+            <div class="absolute -top-1 -right-1 w-2 h-2 bg-[#050505] border border-white/10"></div>
+            <div class="absolute -bottom-1 -left-1 w-2 h-2 bg-[#050505] border border-white/10"></div>
+            <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-[#050505] border border-white/10"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-20 flex flex-col items-center justify-center min-h-screen p-4 py-20">
+
+        <!-- Header -->
+        <div class="gsap-reveal text-center mb-12 max-w-md pointer-events-none">
+            <h1 class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-2">Resonance Matrix</h1>
+            <h2 class="text-2xl text-white/90 tracking-tight font-medium font-mono" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">TEMPORAL SHIFT</h2>
+        </div>
+
+        <!-- Modular Rack -->
+        <div class="relative w-full max-w-[1100px] grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 z-20">
+
+            <!-- PANEL 1: ALPHA -->
+            <div class="gsap-ui-panel relative w-full h-[540px] rounded-[32px] p-8 flex flex-col items-center"
+                 style="background: linear-gradient(135deg, #2a2d38 0%, #1a1c23 100%);
+                        box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), inset -1px -1px 3px rgba(0,0,0,0.8), 0 30px 60px -10px rgba(0,0,0,0.9), 0 0 0 1px #111216;">
+                <div class="absolute inset-0 opacity-[0.03] rounded-[32px] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); mix-blend-mode: overlay;"></div>
+
+                <!-- Top Bar -->
+                <div class="relative z-10 flex w-full justify-start h-10">
+                    <button id="btn-power" class="gsap-btn w-10 h-10 rounded-full flex items-center justify-center text-orange-500 hover:text-orange-400 transition-all cursor-pointer"
+                            style="background: linear-gradient(180deg, #2a2d38 0%, #1e2028 100%);
+                                   box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 4px 8px rgba(0,0,0,0.6), 0 1px 0 rgba(0,0,0,0.8); border: 1px solid #15171c;">
+                        <iconify-icon icon="solar:power-button-linear" width="18" style="filter: drop-shadow(0 0 4px rgba(255, 126, 0, 0.5));"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Main Knob: Alpha -->
+                <div class="flex flex-col items-center relative mt-8 flex-1">
+                    <div id="ticks-left" class="absolute w-[220px] h-[220px] pointer-events-none rounded-full"></div>
+
+                    <!-- Knob Hit Area -->
+                    <div id="knob-alpha" class="gsap-knob relative w-[180px] h-[180px] rounded-full flex items-center justify-center mt-5 cursor-ns-resize touch-none no-select group"
+                         style="background: #20232b; box-shadow: inset 2px 2px 6px rgba(0,0,0,0.8), inset -1px -1px 2px rgba(255,255,255,0.05), 0 1px 0 rgba(255,255,255,0.05);">
+
+                        <!-- Dynamic Color Ring -->
+                        <div id="ring-alpha" class="absolute w-[150px] h-[150px] rounded-full pointer-events-none transition-transform duration-75"
+                             style="--deg: 90deg; background: conic-gradient(from 210deg, #ff7e00 0%, #ff7e00 var(--deg), transparent var(--deg)); mask-image: radial-gradient(circle, transparent 65%, black 66%); -webkit-mask-image: radial-gradient(circle, transparent 65%, black 66%); filter: drop-shadow(0 0 8px rgba(255, 126, 0, 0.6));"></div>
+
+                        <!-- Track Background -->
+                        <div class="absolute w-[150px] h-[150px] rounded-full pointer-events-none"
+                             style="background: conic-gradient(from 330deg, #15171d 0%, #15171d 120deg, transparent 120deg); mask-image: radial-gradient(circle, transparent 65%, black 66%); -webkit-mask-image: radial-gradient(circle, transparent 65%, black 66%);"></div>
+
+                        <!-- Rotating Grip -->
+                        <div id="grip-alpha" class="relative w-[110px] h-[110px] rounded-full flex items-center justify-center z-10 transition-transform duration-75 shadow-xl group-active:shadow-inner"
+                             style="--rot: -150deg; background: linear-gradient(135deg, #3a3f4e 0%, #20232b 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 10px 20px -5px rgba(0,0,0,0.9), 0 0 0 1px #111216; transform: rotate(var(--rot));">
+                            <div class="absolute top-[12px] w-2 h-2 rounded-full bg-orange-500" style="box-shadow: 0 0 6px #ff7e00, inset 0 1px 1px rgba(255,255,255,0.8);"></div>
+                            <div class="w-[80px] h-[80px] rounded-full flex items-center justify-center pointer-events-none"
+                                 style="background: linear-gradient(135deg, #242730 0%, #2d313d 100%); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.6), inset -1px -1px 2px rgba(255,255,255,0.03);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Readout -->
+                    <div class="mt-8 text-2xl font-mono text-white/90 tracking-tight" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                        <span id="val-alpha">0.25</span> <span class="text-xs text-white/40 tracking-widest uppercase ml-1">ms</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Slider: Drive -->
+                <div class="relative z-10 w-full flex flex-col items-center gap-3 mt-auto pt-6">
+                    <span class="text-[10px] uppercase tracking-widest font-semibold text-white/50" style="text-shadow: 0 -1px 1px rgba(0,0,0,0.8);">Drive</span>
+                    <div class="flex items-center w-full gap-3 text-xs font-mono text-white/30 px-2">
+                        <span>0</span>
+                        <div id="track-drive" class="relative flex-1 h-[8px] rounded-full cursor-ew-resize touch-none no-select" style="background: #111216; box-shadow: inset 1px 1px 4px rgba(0,0,0,0.9), inset -1px -1px 1px rgba(255,255,255,0.03);">
+                            <div id="fill-drive" class="absolute top-0 left-0 h-full w-[40%] rounded-full bg-orange-500 transition-all duration-75" style="box-shadow: 0 0 10px rgba(255,126,0,0.3);"></div>
+                            <div id="thumb-drive" class="absolute top-1/2 -translate-y-1/2 left-[40%] -translate-x-1/2 w-4 h-7 rounded-[4px] shadow-lg transition-transform duration-75"
+                                 style="background: linear-gradient(180deg, #4a5060 0%, #2a2d38 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(0,0,0,0.9); border: 1px solid #1a1c23;">
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[2px] bg-[#1a1c23] rounded-full opacity-50"></div>
+                            </div>
+                        </div>
+                        <span id="val-drive">40</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: MASTER -->
+            <div class="gsap-ui-panel relative w-full h-[540px] rounded-[32px] p-8 flex flex-col items-center"
+                 style="background: linear-gradient(135deg, #2a2d38 0%, #1a1c23 100%);
+                        box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), inset -1px -1px 3px rgba(0,0,0,0.8), 0 30px 60px -10px rgba(0,0,0,0.9), 0 0 0 1px #111216;">
+                <div class="absolute inset-0 opacity-[0.03] rounded-[32px] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); mix-blend-mode: overlay;"></div>
+
+                <!-- Top Bar: Preset -->
+                <div class="relative z-10 flex w-full justify-center h-10">
+                    <div id="btn-preset" class="gsap-elem relative w-full max-w-[240px] h-10 rounded-full flex items-center justify-between px-5 cursor-pointer no-select active:scale-[0.98] transition-transform"
+                         style="background: #1e2028; box-shadow: inset 2px 2px 6px rgba(0,0,0,0.8), inset -1px -1px 2px rgba(255,255,255,0.03), 0 1px 0 rgba(255,255,255,0.05);">
+                        <span class="uppercase text-[9px] tracking-[0.2em] font-semibold text-white/40 hidden sm:inline">Bank A</span>
+                        <span id="val-preset" class="font-mono text-xs text-white/80 mx-auto sm:mx-0 tracking-tight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">INIT DEFAULT</span>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" width="14" class="text-white/40 absolute right-4"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Logo -->
+                <div class="relative z-10 flex flex-col items-center justify-center my-auto pointer-events-none">
+                    <span style="font-family: 'Great Vibes', cursive; font-size: 42px; color: #8b92a5; text-shadow: 0 2px 6px rgba(0,0,0,0.9), 0 -1px 1px rgba(255,255,255,0.05); letter-spacing: -0.5px;">Resonance</span>
+                </div>
+
+                <!-- Mode Buttons -->
+                <div class="relative z-10 flex flex-wrap justify-center gap-4 w-full mb-8">
+                    <button class="toggle-btn px-6 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-semibold text-white/50 transition-all no-select"
+                            style="background: linear-gradient(180deg, #323642 0%, #242730 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 4px 6px rgba(0,0,0,0.4), 0 1px 0 rgba(0,0,0,0.8); border: 1px solid #1a1c23; text-shadow: 0 -1px 1px rgba(0,0,0,0.8);">
+                        SYNC
+                    </button>
+                    <button class="toggle-btn btn-active btn-active-orange px-6 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-semibold text-white transition-all no-select"
+                            style="background: #252832; border: 1px solid #1a1c23;">
+                        WARP
+                    </button>
+                    <button class="toggle-btn px-6 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-semibold text-white/50 transition-all no-select"
+                            style="background: linear-gradient(180deg, #323642 0%, #242730 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 4px 6px rgba(0,0,0,0.4), 0 1px 0 rgba(0,0,0,0.8); border: 1px solid #1a1c23; text-shadow: 0 -1px 1px rgba(0,0,0,0.8);">
+                        GATE
+                    </button>
+                </div>
+
+                <!-- Bottom Filter Section (Dual Slider) -->
+                <div class="relative z-10 w-full h-[100px] mt-auto rounded-2xl flex flex-col justify-center px-5"
+                     style="background: #1a1c23; box-shadow: inset 2px 2px 8px rgba(0,0,0,0.9), inset -1px -1px 2px rgba(255,255,255,0.03), 0 1px 0 rgba(255,255,255,0.05);">
+                    <div class="flex justify-between w-full mb-3 pointer-events-none">
+                        <span class="text-[9px] uppercase tracking-[0.2em] font-semibold text-white/40">HPF <span id="val-hpf" class="text-white/80 ml-1 font-mono">120Hz</span></span>
+                        <span class="text-[9px] uppercase tracking-[0.2em] font-semibold text-white/40">LPF <span id="val-lpf" class="text-white/80 ml-1 font-mono">15kHz</span></span>
+                    </div>
+
+                    <div class="relative w-full h-[8px] rounded-full no-select touch-none" id="track-filter" style="background: #111216; box-shadow: inset 1px 1px 4px rgba(0,0,0,0.9), inset -1px -1px 1px rgba(255,255,255,0.03);">
+                        <!-- Range Fill -->
+                        <div id="fill-filter" class="absolute top-0 left-[20%] h-full w-[60%] rounded-full pointer-events-none" style="background: linear-gradient(90deg, #ff7e00 0%, #00f0ff 100%); opacity: 0.6;"></div>
+
+                        <!-- HPF Thumb -->
+                        <div id="thumb-hpf" class="absolute top-1/2 -translate-y-1/2 left-[20%] -translate-x-1/2 w-4 h-7 rounded-[4px] cursor-ew-resize shadow-lg z-20"
+                             style="background: linear-gradient(180deg, #4a5060 0%, #2a2d38 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(0,0,0,0.9); border: 1px solid #1a1c23;"></div>
+
+                        <!-- LPF Thumb -->
+                        <div id="thumb-lpf" class="absolute top-1/2 -translate-y-1/2 left-[80%] -translate-x-1/2 w-4 h-7 rounded-[4px] cursor-ew-resize shadow-lg z-20"
+                             style="background: linear-gradient(180deg, #4a5060 0%, #2a2d38 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(0,0,0,0.9); border: 1px solid #1a1c23;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: OMEGA -->
+            <div class="gsap-ui-panel relative w-full h-[540px] rounded-[32px] p-8 flex flex-col items-center"
+                 style="background: linear-gradient(135deg, #2a2d38 0%, #1a1c23 100%);
+                        box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), inset -1px -1px 3px rgba(0,0,0,0.8), 0 30px 60px -10px rgba(0,0,0,0.9), 0 0 0 1px #111216;">
+                <div class="absolute inset-0 opacity-[0.03] rounded-[32px] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); mix-blend-mode: overlay;"></div>
+
+                <!-- Top Bar -->
+                <div class="relative z-10 flex w-full justify-end h-10 gap-3">
+                    <button class="momentary-btn w-10 h-10 rounded-full flex items-center justify-center text-cyan-400 no-select"
+                            style="background: linear-gradient(180deg, #2a2d38 0%, #1e2028 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 4px 8px rgba(0,0,0,0.6), 0 1px 0 rgba(0,0,0,0.8); border: 1px solid #15171c;">
+                        <iconify-icon icon="solar:round-alt-arrow-left-linear" width="20"></iconify-icon>
+                    </button>
+                    <button class="momentary-btn w-10 h-10 rounded-full flex items-center justify-center text-white/30 no-select"
+                            style="background: linear-gradient(180deg, #2a2d38 0%, #1e2028 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 4px 8px rgba(0,0,0,0.6), 0 1px 0 rgba(0,0,0,0.8); border: 1px solid #15171c;">
+                        <iconify-icon icon="solar:round-alt-arrow-right-linear" width="20"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Main Knob: Omega -->
+                <div class="flex flex-col items-center relative mt-8 flex-1">
+                     <div id="ticks-right" class="absolute w-[220px] h-[220px] pointer-events-none rounded-full"></div>
+
+                    <div id="knob-omega" class="gsap-knob relative w-[180px] h-[180px] rounded-full flex items-center justify-center mt-5 cursor-ns-resize touch-none no-select group"
+                         style="background: #20232b; box-shadow: inset 2px 2px 6px rgba(0,0,0,0.8), inset -1px -1px 2px rgba(255,255,255,0.05), 0 1px 0 rgba(255,255,255,0.05);">
+
+                        <div id="ring-omega" class="absolute w-[150px] h-[150px] rounded-full pointer-events-none transition-transform duration-75"
+                             style="--deg: 180deg; background: conic-gradient(from 210deg, #00f0ff 0%, #00f0ff var(--deg), transparent var(--deg)); mask-image: radial-gradient(circle, transparent 65%, black 66%); -webkit-mask-image: radial-gradient(circle, transparent 65%, black 66%); filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.5));"></div>
+
+                        <div class="absolute w-[150px] h-[150px] rounded-full pointer-events-none"
+                             style="background: conic-gradient(from 330deg, #15171d 0%, #15171d 120deg, transparent 120deg); mask-image: radial-gradient(circle, transparent 65%, black 66%); -webkit-mask-image: radial-gradient(circle, transparent 65%, black 66%);"></div>
+
+                        <div id="grip-omega" class="relative w-[110px] h-[110px] rounded-full flex items-center justify-center z-10 transition-transform duration-75 shadow-xl group-active:shadow-inner"
+                             style="--rot: -60deg; background: linear-gradient(135deg, #3a3f4e 0%, #20232b 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 10px 20px -5px rgba(0,0,0,0.9), 0 0 0 1px #111216; transform: rotate(var(--rot));">
+                            <div class="absolute top-[12px] w-2 h-2 rounded-full bg-cyan-400" style="box-shadow: 0 0 6px #00f0ff, inset 0 1px 1px rgba(255,255,255,0.8);"></div>
+                            <div class="w-[80px] h-[80px] rounded-full flex items-center justify-center pointer-events-none"
+                                 style="background: linear-gradient(135deg, #242730 0%, #2d313d 100%); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.6), inset -1px -1px 2px rgba(255,255,255,0.03);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-2xl font-mono text-white/90 tracking-tight" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                        <span id="val-omega">0.50</span> <span class="text-xs text-white/40 tracking-widest uppercase ml-1">ms</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Slider: Blend -->
+                <div class="relative z-10 w-full flex flex-col items-center gap-3 mt-auto pt-6">
+                    <span class="text-[10px] uppercase tracking-widest font-semibold text-white/50" style="text-shadow: 0 -1px 1px rgba(0,0,0,0.8);">Blend</span>
+                    <div class="flex items-center w-full gap-3 text-xs font-mono text-white/30 px-2">
+                        <span>0</span>
+                        <div id="track-blend" class="relative flex-1 h-[8px] rounded-full cursor-ew-resize touch-none no-select" style="background: #111216; box-shadow: inset 1px 1px 4px rgba(0,0,0,0.9), inset -1px -1px 1px rgba(255,255,255,0.03);">
+                            <div id="fill-blend" class="absolute top-0 left-0 h-full w-[65%] rounded-full transition-all duration-75" style="background: linear-gradient(90deg, #ff7e00 0%, #00f0ff 100%);"></div>
+                            <div id="thumb-blend" class="absolute top-1/2 -translate-y-1/2 left-[65%] -translate-x-1/2 w-4 h-7 rounded-[4px] shadow-lg transition-transform duration-75"
+                                 style="background: linear-gradient(180deg, #4a5060 0%, #2a2d38 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(0,0,0,0.9); border: 1px solid #1a1c23;">
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[2px] bg-[#1a1c23] rounded-full opacity-50"></div>
+                            </div>
+                        </div>
+                        <span id="val-blend">65</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-16 text-center text-[9px] text-white/30 uppercase tracking-[0.4em] font-semibold pointer-events-none">
+            Temporal Audio Engine &bull; System Online
+        </div>
+
+    </main>
+
+    <script>
+        // --- 1. UI Interaction Logic ---
+
+        // Utility: Generate Tick Marks
+        function createTicks(containerId, count, radius) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const center = 110;
+            for (let i = 0; i < count; i++) {
+                const angle = (i / count) * 360;
+                if (angle > 140 && angle < 220) continue; // Gap at bottom
+                const rad = (angle - 90) * (Math.PI / 180);
+                const x = center + radius * Math.cos(rad);
+                const y = center + radius * Math.sin(rad);
+                const tick = document.createElement('div');
+                tick.className = 'absolute w-[2px] bg-white/20 rounded-full';
+                const isMajor = i % 5 === 0;
+                tick.style.height = isMajor ? '6px' : '3px';
+                tick.style.backgroundColor = isMajor ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)';
+                tick.style.left = `${x}px`;
+                tick.style.top = `${y}px`;
+                tick.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+                container.appendChild(tick);
+            }
+        }
+        createTicks('ticks-left', 40, 95);
+        createTicks('ticks-right', 40, 95);
+
+        // Functional Knob Logic (Vertical Drag)
+        function initKnob(knobId, valId, initialVal, updateFn) {
+            const knob = document.getElementById(knobId);
+            const grip = document.getElementById(`grip-${knobId.split('-')[1]}`);
+            const ring = document.getElementById(`ring-${knobId.split('-')[1]}`);
+            const valOut = document.getElementById(valId);
+
+            let isDragging = false;
+            let startY = 0;
+            let currentVal = initialVal; // 0.0 to 1.0
+
+            const setKnobUI = (val) => {
+                // Map 0-1 to -150deg to 150deg (300deg total rotation)
+                const rot = -150 + (val * 300);
+                grip.style.setProperty('--rot', `${rot}deg`);
+                // Ring fill mapping (0 to 300deg)
+                ring.style.setProperty('--deg', `${val * 300}deg`);
+                if(updateFn) updateFn(val, valOut);
+            };
+
+            const startDrag = (e) => {
+                isDragging = true;
+                startY = e.touches ? e.touches[0].clientY : e.clientY;
+                document.body.style.cursor = 'ns-resize';
+            };
+
+            const doDrag = (e) => {
+                if (!isDragging) return;
+                const y = e.touches ? e.touches[0].clientY : e.clientY;
+                const deltaY = startY - y;
+                // Adjust sensitivity here (e.g., 200px drag = full rotation)
+                currentVal += deltaY / 200;
+                currentVal = Math.max(0, Math.min(1, currentVal));
+                startY = y;
+                setKnobUI(currentVal);
+            };
+
+            const endDrag = () => {
+                isDragging = false;
+                document.body.style.cursor = '';
+            };
+
+            knob.addEventListener('mousedown', startDrag);
+            knob.addEventListener('touchstart', startDrag, {passive: false});
+            window.addEventListener('mousemove', doDrag);
+            window.addEventListener('touchmove', (e) => { if(isDragging) e.preventDefault(); doDrag(e); }, {passive: false});
+            window.addEventListener('mouseup', endDrag);
+            window.addEventListener('touchend', endDrag);
+
+            setKnobUI(currentVal); // Init
+        }
+
+        // Functional Single Slider Logic
+        function initSlider(trackId, initialPct, updateFn) {
+            const track = document.getElementById(trackId);
+            const suffix = trackId.split('-')[1];
+            const thumb = document.getElementById(`thumb-${suffix}`);
+            const fill = document.getElementById(`fill-${suffix}`);
+            const valOut = document.getElementById(`val-${suffix}`);
+
+            let isDragging = false;
+            let currentPct = initialPct;
+
+            const setSliderUI = (pct) => {
+                thumb.style.left = `${pct * 100}%`;
+                fill.style.width = `${pct * 100}%`;
+                if(updateFn) updateFn(pct, valOut);
+            };
+
+            const updateFromEvent = (e) => {
+                const rect = track.getBoundingClientRect();
+                const x = e.touches ? e.touches[0].clientX : e.clientX;
+                currentPct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+                setSliderUI(currentPct);
+            };
+
+            const startDrag = (e) => {
+                isDragging = true;
+                updateFromEvent(e);
+            };
+
+            const doDrag = (e) => { if(isDragging) updateFromEvent(e); };
+            const endDrag = () => { isDragging = false; };
+
+            track.addEventListener('mousedown', startDrag);
+            track.addEventListener('touchstart', startDrag, {passive: false});
+            window.addEventListener('mousemove', doDrag);
+            window.addEventListener('touchmove', (e) => { if(isDragging) e.preventDefault(); doDrag(e); }, {passive: false});
+            window.addEventListener('mouseup', endDrag);
+            window.addEventListener('touchend', endDrag);
+
+            setSliderUI(currentPct);
+        }
+
+        // Functional Dual Slider Logic (Filter)
+        function initDualSlider(trackId) {
+            const track = document.getElementById(trackId);
+            const thumbHpf = document.getElementById('thumb-hpf');
+            const thumbLpf = document.getElementById('thumb-lpf');
+            const fill = document.getElementById('fill-filter');
+            const valHpf = document.getElementById('val-hpf');
+            const valLpf = document.getElementById('val-lpf');
+
+            let activeThumb = null;
+            let val1 = 0.2; // HPF initial (0-1)
+            let val2 = 0.8; // LPF initial (0-1)
+
+            // Logarithmic mapping for Hz (approximate for UI)
+            const mapHz = (val) => {
+                const minHz = 20, maxHz = 20000;
+                const hz = minHz * Math.pow(maxHz / minHz, val);
+                return hz >= 1000 ? (hz/1000).toFixed(1) + 'k' : Math.round(hz) + 'Hz';
+            };
+
+            const updateUI = () => {
+                thumbHpf.style.left = `${val1 * 100}%`;
+                thumbLpf.style.left = `${val2 * 100}%`;
+                fill.style.left = `${val1 * 100}%`;
+                fill.style.width = `${(val2 - val1) * 100}%`;
+                valHpf.innerText = mapHz(val1);
+                valLpf.innerText = mapHz(val2);
+            };
+
+            const handleDrag = (e) => {
+                if (!activeThumb) return;
+                const rect = track.getBoundingClientRect();
+                const x = e.touches ? e.touches[0].clientX : e.clientX;
+                let pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+
+                if (activeThumb === 'hpf') {
+                    val1 = Math.min(pct, val2 - 0.05); // prevent overlap
+                } else {
+                    val2 = Math.max(pct, val1 + 0.05);
+                }
+                updateUI();
+            };
+
+            const startHpf = (e) => { activeThumb = 'hpf'; e.stopPropagation(); };
+            const startLpf = (e) => { activeThumb = 'lpf'; e.stopPropagation(); };
+            const endDrag = () => { activeThumb = null; };
+
+            thumbHpf.addEventListener('mousedown', startHpf);
+            thumbHpf.addEventListener('touchstart', startHpf, {passive: false});
+            thumbLpf.addEventListener('mousedown', startLpf);
+            thumbLpf.addEventListener('touchstart', startLpf, {passive: false});
+
+            window.addEventListener('mousemove', handleDrag);
+            window.addEventListener('touchmove', (e) => { if(activeThumb) e.preventDefault(); handleDrag(e); }, {passive: false});
+            window.addEventListener('mouseup', endDrag);
+            window.addEventListener('touchend', endDrag);
+
+            updateUI();
+        }
+
+        // Initialize Controls
+        initKnob('knob-alpha', 'val-alpha', 0.25, (val, el) => el.innerText = (val * 2).toFixed(2));
+        initKnob('knob-omega', 'val-omega', 0.50, (val, el) => el.innerText = (val * 2).toFixed(2));
+
+        initSlider('track-drive', 0.4, (val, el) => el.innerText = Math.round(val * 100));
+        initSlider('track-blend', 0.65, (val, el) => el.innerText = Math.round(val * 100));
+
+        initDualSlider('track-filter');
+
+        // Button Toggles
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('btn-active');
+                if(btn.innerText === 'WARP') btn.classList.toggle('btn-active-orange');
+                // visual only for others, but functional structure is there
+            });
+        });
+
+        // Momentary Buttons (Undo/Redo style)
+        document.querySelectorAll('.momentary-btn').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('btn-active', 'btn-active-cyan'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('btn-active', 'btn-active-cyan'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('btn-active', 'btn-active-cyan'));
+        });
+
+        // Preset Dropdown cycle
+        const presets = ["INIT DEFAULT", "VOID REVERB", "CRISP DELAY", "TAPE DEGRADE"];
+        let presetIdx = 0;
+        document.getElementById('btn-preset').addEventListener('click', () => {
+            presetIdx = (presetIdx + 1) % presets.length;
+            document.getElementById('val-preset').innerText = presets[presetIdx];
+        });
+
+
+        // --- 2. GSAP Animations ---
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.set(".gsap-reveal", { y: 20, opacity: 0 });
+            gsap.set(".gsap-ui-panel", { y: 40, opacity: 0 });
+            gsap.set(".gsap-btn, .gsap-elem", { opacity: 0, y: 10 });
+
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            tl.to(".gsap-reveal", { y: 0, opacity: 1, duration: 1 })
+              .to(".gsap-ui-panel", { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", stagger: 0.15 }, "-=0.6")
+              .to(".gsap-btn, .gsap-elem", { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, "-=0.8");
+        });
+
+
+        // --- 3. WebGL Background (Dither + Laser) ---
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (gl) {
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const vertexShaderSource = `
+                attribute vec2 position;
+                void main() { gl_Position = vec4(position, 0.0, 1.0); }
+            `;
+
+            const fragmentShaderSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Noise
+                vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+                float snoise(vec2 v) {
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy) );
+                    vec2 x0 = v -   i + dot(i, C.xx);
+                    vec2 i1; i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1; i = mod289(i);
+                    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m ; m = m*m ;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5; vec3 ox = floor(x + 0.5); vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                    vec3 g; g.x  = a0.x  * x0.x  + h.x  * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+                float fbm(vec2 st) {
+                    float value = 0.0; float amplitude = .5;
+                    for (int i = 0; i < 4; i++) { value += amplitude * snoise(st); st *= 2.; amplitude *= .5; }
+                    return value;
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    vec2 aspectUV = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.y, u_resolution.x);
+
+                    // 1. Dither Background
+                    vec2 noiseUV = aspectUV * 1.5;
+                    noiseUV.y += u_time * 0.03; noiseUV.x += u_time * 0.01;
+                    float n = fbm(noiseUV) * 0.5 + 0.5;
+                    float dist = length(aspectUV);
+                    n *= smoothstep(1.3, 0.1, dist);
+
+                    float pixelSize = 4.0;
+                    vec2 coord = floor(gl_FragCoord.xy / pixelSize);
+                    int x = int(mod(coord.x, 4.0)); int y = int(mod(coord.y, 4.0));
+                    int index = y * 4 + x;
+                    float threshold = 0.0;
+                    if(index == 0) threshold = 0.0; else if(index == 1) threshold = 0.5; else if(index == 2) threshold = 0.125; else if(index == 3) threshold = 0.625;
+                    else if(index == 4) threshold = 0.75; else if(index == 5) threshold = 0.25; else if(index == 6) threshold = 0.875; else if(index == 7) threshold = 0.375;
+                    else if(index == 8) threshold = 0.1875; else if(index == 9) threshold = 0.6875; else if(index == 10) threshold = 0.0625; else if(index == 11) threshold = 0.5625;
+                    else if(index == 12) threshold = 0.9375; else if(index == 13) threshold = 0.4375; else if(index == 14) threshold = 0.8125; else if(index == 15) threshold = 0.3125;
+
+                    float dithered = step(threshold, n * 1.1);
+                    vec3 baseColor = vec3(0.02, 0.02, 0.03);
+                    vec3 ditherColor = vec3(0.08, 0.09, 0.11);
+                    vec3 finalBg = mix(baseColor, ditherColor, dithered * 0.4);
+
+                    // 2. Laser Skill (Orange/Cyan tint)
+                    float laserPos = 0.5 + sin(u_time * 0.1) * 0.15;
+                    float wobble = snoise(vec2(uv.y * 3.0, u_time)) * 0.015;
+                    float distanceToBeam = abs((uv.x - laserPos) + wobble);
+
+                    float core = 0.0003 / max(distanceToBeam, 0.0001);
+                    float haloWidth = 0.02 + sin(u_time*1.5)*0.005;
+                    float halo = exp(-distanceToBeam / haloWidth) * 0.4;
+                    // Tinting halo towards theme orange
+                    vec3 haloColor = vec3(0.8, 0.3, 0.0);
+
+                    float smokeNoise = fbm(vec2(aspectUV.x * 2.0, aspectUV.y * 2.0 - u_time * 0.15));
+                    float smokeFalloff = smoothstep(0.5, 0.0, distanceToBeam);
+                    float smoke = smokeNoise * smokeFalloff * 0.3;
+                    vec3 smokeColor = vec3(0.2, 0.1, 0.1); // warm dark smoke
+
+                    vec3 finalLaser = vec3(core) + (haloColor * halo) + (smokeColor * smoke);
+
+                    gl_FragColor = vec4(finalBg + finalLaser, 1.0);
+                }
+            `;
+
+            function compileShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
+                return shader;
+            }
+
+            const program = gl.createProgram();
+            gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, vertexShaderSource));
+            gl.attachShader(program, compileShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource));
+            gl.linkProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+            const posAttr = gl.getAttribLocation(program, "position");
+            const resUni = gl.getUniformLocation(program, "u_resolution");
+            const timeUni = gl.getUniformLocation(program, "u_time");
+
+            function render(time) {
+                gl.useProgram(program);
+                gl.enableVertexAttribArray(posAttr);
+                gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                gl.vertexAttribPointer(posAttr, 2, gl.FLOAT, false, 0, 0);
+                gl.uniform2f(resUni, canvas.width, canvas.height);
+                gl.uniform1f(timeUni, time * 0.001);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+    </script>
+</body>
+</html>

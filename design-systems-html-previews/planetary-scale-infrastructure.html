@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planetary Scale Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col relative overflow-hidden selection:bg-fuchsia-200 selection:text-fuchsia-900" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Interactive Canvas -->
+    <canvas id="globe-canvas" class="absolute inset-0 z-0 w-full h-full"></canvas>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col justify-between min-h-screen p-8 md:p-16 lg:p-24 max-w-[1800px] mx-auto w-full pointer-events-none">
+
+        <!-- Top Section -->
+        <div class="pointer-events-auto max-w-4xl mt-4 md:mt-12">
+            <h1 class="text-3xl md:text-5xl lg:text-5xl leading-tight md:leading-tight lg:leading-tight tracking-tight">
+                <span class="font-light text-slate-900 flex items-center gap-3">
+                    <iconify-icon icon="solar:earth-line-duotone" class="text-4xl" style="color: #d946ef; --icon-secondary-color: #6366f1; stroke-width: 1.5px;"></iconify-icon>
+                    Global reach, local speed.
+                </span>
+                <span class="font-extralight text-slate-500 block mt-2">Distribute your workloads across a planetary network with zero latency and flawless consistency.</span>
+            </h1>
+        </div>
+
+        <!-- Bottom Stats Section -->
+        <div class="pointer-events-auto grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 mt-32 md:mt-auto pb-8">
+
+            <div class="flex flex-col">
+                <div class="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-fuchsia-500 to-indigo-500 w-fit">
+                    50B+
+                </div>
+                <div class="text-sm md:text-base font-extralight text-slate-500 mt-3">
+                    Events routed daily
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+                <div class="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-fuchsia-500 to-indigo-500 w-fit">
+                    250K+
+                </div>
+                <div class="text-sm md:text-base font-extralight text-slate-500 mt-3">
+                    Concurrent nodes
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+                <div class="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-fuchsia-500 to-indigo-500 w-fit">
+                    99.99%
+                </div>
+                <div class="text-sm md:text-base font-extralight text-slate-500 mt-3">
+                    Uptime guarantee
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('globe-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let time = 0;
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let targetMouseX = window.innerWidth / 2;
+        let targetMouseY = window.innerHeight / 2;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+
+        window.addEventListener('mousemove', (e) => {
+            targetMouseX = e.clientX;
+            targetMouseY = e.clientY;
+        });
+
+        resize();
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            time += 0.003;
+
+            mouseX += (targetMouseX - mouseX) * 0.05;
+            mouseY += (targetMouseY - mouseY) * 0.05;
+
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#fb7185'); // rose-400
+            gradient.addColorStop(0.5, '#d946ef'); // fuchsia-500
+            gradient.addColorStop(1, '#6366f1'); // indigo-500
+
+            ctx.strokeStyle = gradient;
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.lineWidth = 1.2;
+
+            const R = Math.min(width, height) * 0.35;
+            const cx = width * 0.65;
+            const cy = height * 0.55;
+
+            // Interactive rotation
+            const pitch = (mouseY - cy) * 0.001 + 0.2;
+            const yaw = (mouseX - cx) * 0.001 + time * 0.4;
+
+            const lats = 24;
+            const lons = 48;
+
+            function project(phi, theta) {
+                let x = R * Math.sin(phi) * Math.cos(theta);
+                let y = R * Math.cos(phi);
+                let z = R * Math.sin(phi) * Math.sin(theta);
+
+                // Rotate Pitch
+                let cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+                let y1 = y * cosP - z * sinP;
+                let z1 = y * sinP + z * cosP;
+
+                // Rotate Yaw
+                let cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+                let x2 = x * cosY + z1 * sinY;
+                let z2 = -x * sinY + z1 * cosY;
+
+                // Perspective
+                const scale = 1200 / (1200 + z2);
+                return { x: cx + x2 * scale, y: cy + y1 * scale, z: z2 };
+            }
+
+            function drawSegment(p1, t1, p2, t2) {
+                const pt1 = project(p1, t1);
+                const pt2 = project(p2, t2);
+
+                // Depth fading
+                const avgZ = (pt1.z + pt2.z) / 2;
+                const normalizedZ = (R - avgZ) / (2 * R); // 1 is front, 0 is back
+                const alpha = Math.max(0.02, normalizedZ * 0.6);
+
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                ctx.moveTo(pt1.x, pt1.y);
+                ctx.lineTo(pt2.x, pt2.y);
+                ctx.stroke();
+            }
+
+            // Draw Latitudes
+            for (let i = 1; i < lats; i++) {
+                const phi = (i / lats) * Math.PI;
+                for (let j = 0; j < lons; j++) {
+                    const theta1 = (j / lons) * Math.PI * 2;
+                    const theta2 = ((j + 1) / lons) * Math.PI * 2;
+                    drawSegment(phi, theta1, phi, theta2);
+                }
+            }
+
+            // Draw Longitudes
+            for (let j = 0; j < lons; j++) {
+                const theta = (j / lons) * Math.PI * 2;
+                for (let i = 0; i < lats; i++) {
+                    const phi1 = (i / lats) * Math.PI;
+                    const phi2 = ((i + 1) / lats) * Math.PI;
+                    drawSegment(phi1, theta, phi2, theta);
+                }
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Telemetry Schema</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#050505] text-white/90 antialiased min-h-screen p-4 md:p-8 flex flex-col items-center selection:bg-white/20 relative overflow-x-hidden" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Background Blueprint Grid -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-20" style="background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 64px 64px;"></div>
+
+    <!-- Radial Ambient Glow -->
+    <div class="fixed top-[-20%] left-[-10%] w-[800px] h-[800px] rounded-full z-0 pointer-events-none" style="background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);"></div>
+
+    <main class="w-full max-w-[1400px] relative z-10 mx-auto flex flex-col gap-6 mt-4 mb-12">
+
+        <!-- Header / Telemetry Readouts -->
+        <header class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-4 border-b border-white/10 pb-8 gap-8">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.8)] GSAP-pulse"></div>
+                    <span class="text-xs uppercase tracking-widest text-white/50" style="font-family: 'JetBrains Mono', monospace;">Live Cluster // v4.0.2</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-medium tracking-tight text-white mb-4 reveal-text">Multidimensional Schema Orchestration.</h1>
+                <p class="text-sm text-white/50 leading-relaxed font-light reveal-text max-w-2xl">Visualizing distributed telemetry streams and synchronization states across decentralized nodes. Maintaining topological integrity through autonomous neural pathways.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-8 text-sm font-light w-full lg:w-auto">
+                <div class="flex flex-col border-l border-white/10 pl-4">
+                    <span class="text-white/40 text-xs mb-1 uppercase tracking-widest">Network Latency</span>
+                    <span class="text-white/90 text-base" style="font-family: 'JetBrains Mono', monospace;" id="metric-latency">14.02ms</span>
+                </div>
+                <div class="flex flex-col border-l border-white/10 pl-4">
+                    <span class="text-white/40 text-xs mb-1 uppercase tracking-widest">Active Nodes</span>
+                    <span class="text-white/90 text-base" style="font-family: 'JetBrains Mono', monospace;">12,844</span>
+                </div>
+                <div class="flex flex-col border-l border-white/10 pl-4">
+                    <span class="text-white/40 text-xs mb-1 uppercase tracking-widest">Data Flux</span>
+                    <span class="text-white/90 text-base text-emerald-400" style="font-family: 'JetBrains Mono', monospace;">Optimal</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Bento Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+
+            <!-- Left Side Log Panel -->
+            <article class="lg:col-span-4 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 relative flex flex-col justify-between overflow-hidden group p-6 lg:p-8">
+                <!-- Corner Accents -->
+                <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/40 pointer-events-none"></div>
+                <div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-white/40 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-white/40 pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-white/40 pointer-events-none"></div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="solar:command-linear" stroke-width="1.5" class="text-lg text-white/70"></iconify-icon>
+                            <span class="text-xs tracking-widest uppercase text-white/50" style="font-family: 'JetBrains Mono', monospace;">Execution Logs</span>
+                        </div>
+                        <span class="text-xs text-white/30 px-2 py-1 border border-white/10 rounded-sm" style="font-family: 'JetBrains Mono', monospace;">SEQ-01</span>
+                    </div>
+
+                    <div class="flex flex-col gap-5 text-xs text-white/60 font-light" id="log-container" style="font-family: 'JetBrains Mono', monospace;">
+                        <div class="log-line opacity-0 translate-y-3 transition-all duration-700 ease-out flex gap-4">
+                            <span class="text-white/30 shrink-0">00:00:12</span>
+                            <span class="text-white/80">> Initializing core routing matrix<span class="anim-dots"></span></span>
+                        </div>
+                        <div class="log-line opacity-0 translate-y-3 transition-all duration-700 ease-out flex gap-4">
+                            <span class="text-white/30 shrink-0">00:00:14</span>
+                            <span class="text-white/80">> Establishing orbital handshake<span class="anim-dots"></span></span>
+                        </div>
+                        <div class="log-line opacity-0 translate-y-3 transition-all duration-700 ease-out flex gap-4">
+                            <span class="text-white/30 shrink-0">00:00:15</span>
+                            <span class="text-emerald-400/80">> Connection verified. Synthesizing view.</span>
+                        </div>
+                        <div class="log-line opacity-0 translate-y-3 transition-all duration-700 ease-out flex gap-4">
+                            <span class="text-white/30 shrink-0">00:00:18</span>
+                            <span class="text-white/80">> Awaiting spatial mapping data<span class="anim-dots"></span></span>
+                        </div>
+                        <div class="log-line opacity-0 translate-y-3 transition-all duration-700 ease-out flex gap-4">
+                            <span class="text-white/30 shrink-0">00:00:22</span>
+                            <span class="text-white/50">> Sub-routines standing by...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-6 border-t border-white/10 relative">
+                    <div class="absolute top-0 left-0 w-1/4 h-px bg-gradient-to-r from-emerald-500/50 to-transparent"></div>
+                    <div class="flex justify-between items-end">
+                        <div class="flex flex-col gap-2">
+                            <span class="text-xs text-white/40 tracking-widest uppercase">Throughput</span>
+                            <span class="text-sm text-white/90 font-medium">99.98% Efficiency</span>
+                        </div>
+                        <div class="h-8 flex items-end justify-between gap-[2px]" id="mini-chart">
+                            <!-- JS Generated Bars -->
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Centerpiece 3D Canvas Panel -->
+            <article class="lg:col-span-8 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 relative min-h-[500px] flex flex-col overflow-hidden">
+                <!-- Top HUD elements -->
+                <div class="absolute top-6 left-6 z-20 flex items-center gap-3">
+                    <iconify-icon icon="solar:box-linear" stroke-width="1.5" class="text-lg text-white/70"></iconify-icon>
+                    <span class="text-xs tracking-widest uppercase text-white/50" style="font-family: 'JetBrains Mono', monospace;">Spatial Mapping // Interactive</span>
+                </div>
+
+                <div class="absolute top-6 right-6 z-20 flex gap-2">
+                    <div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+                    <div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+                    <div class="w-1.5 h-1.5 bg-white/80 rounded-full"></div>
+                </div>
+
+                <!-- Three.js Container -->
+                <div id="three-container" class="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing"></div>
+
+                <!-- Inner Glow for depth -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-white/[0.02] blur-[100px] rounded-full pointer-events-none z-0"></div>
+
+                <!-- Bottom overlay details -->
+                <div class="absolute bottom-6 left-6 right-6 z-20 pointer-events-none flex justify-between items-end">
+                    <p class="text-xs text-white/40 max-w-sm leading-relaxed font-light">Interactive particle matrix reflecting real-time topological shifts. Drag to manipulate coordinate viewing angles.</p>
+                    <iconify-icon icon="solar:maximize-square-minimalistic-linear" class="text-white/20 text-xl"></iconify-icon>
+                </div>
+
+                <!-- Subtle crosshairs -->
+                <div class="absolute top-1/2 left-0 w-4 h-px bg-white/20 z-20 pointer-events-none"></div>
+                <div class="absolute top-1/2 right-0 w-4 h-px bg-white/20 z-20 pointer-events-none"></div>
+                <div class="absolute top-0 left-1/2 w-px h-4 bg-white/20 z-20 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-1/2 w-px h-4 bg-white/20 z-20 pointer-events-none"></div>
+            </article>
+
+            <!-- Bottom Row: 3 Detail Cards -->
+            <article class="lg:col-span-4 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 p-6 flex flex-col gap-4 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-[40px] -translate-y-1/2 translate-x-1/2 pointer-events-none transition-transform duration-700 group-hover:scale-150"></div>
+                <header class="flex items-center gap-2 mb-2">
+                    <iconify-icon icon="solar:shield-keyhole-linear" stroke-width="1.5" class="text-white/60"></iconify-icon>
+                    <span class="text-xs text-white/40 tracking-widest uppercase">Protocol Alpha</span>
+                </header>
+                <h3 class="text-base font-normal tracking-tight text-white/90">Cryptographic Routing</h3>
+                <p class="text-xs text-white/40 leading-relaxed font-light mt-auto">End-to-end payload encapsulation securing active memory clusters against anomalous temporal drifts during transit.</p>
+            </article>
+
+            <article class="lg:col-span-4 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 p-6 flex flex-col gap-4 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-px h-full bg-gradient-to-b from-transparent via-emerald-500/20 to-transparent transform -translate-y-full group-hover:translate-y-full transition-transform duration-1000 ease-in-out pointer-events-none"></div>
+                <header class="flex items-center gap-2 mb-2">
+                    <iconify-icon icon="solar:cpu-linear" stroke-width="1.5" class="text-white/60"></iconify-icon>
+                    <span class="text-xs text-white/40 tracking-widest uppercase">Grid Dynamics</span>
+                </header>
+                <h3 class="text-base font-normal tracking-tight text-white/90">Elastic Workloads</h3>
+                <p class="text-xs text-white/40 leading-relaxed font-light mt-auto">Algorithmic load balancers expanding processing capabilities instantly to match surging local telemetry spikes.</p>
+            </article>
+
+            <article class="lg:col-span-4 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 p-6 flex flex-col gap-4 relative overflow-hidden group">
+                <div class="absolute bottom-0 right-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"></div>
+                <header class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <iconify-icon icon="solar:database-linear" stroke-width="1.5" class="text-white/60"></iconify-icon>
+                        <span class="text-xs text-white/40 tracking-widest uppercase">Data Structs</span>
+                    </div>
+                    <span class="text-[10px] text-white/30 px-1.5 py-0.5 border border-white/10 rounded-sm" style="font-family: 'JetBrains Mono', monospace;">1.2PB/s</span>
+                </header>
+                <h3 class="text-base font-normal tracking-tight text-white/90">Isomorphic Storage</h3>
+                <p class="text-xs text-white/40 leading-relaxed font-light mt-auto">Mirroring critical sector states across isolated planetary vaults to guarantee uncorrupted structural integrity.</p>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+        // Setup GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate text reveal
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            const words = el.innerText.trim().split(/\s+/);
+            el.innerHTML = '';
+            words.forEach(word => {
+                const wrapper = document.createElement('span');
+                wrapper.className = 'inline-block overflow-hidden align-bottom mr-[0.25em]';
+                const inner = document.createElement('span');
+                inner.innerText = word;
+                inner.className = 'inline-block translate-y-[110%]';
+                wrapper.appendChild(inner);
+                el.appendChild(wrapper);
+            });
+
+            gsap.to(el.querySelectorAll('span > span'), {
+                y: '0%',
+                ease: "power3.out",
+                duration: 1,
+                stagger: 0.02,
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 90%",
+                }
+            });
+        });
+
+        // Simple Pulse Animation Fallback using GSAP
+        gsap.to('.GSAP-pulse', {
+            opacity: 0.4,
+            scale: 0.8,
+            duration: 1,
+            repeat: -1,
+            yoyo: true,
+            ease: "power1.inOut"
+        });
+
+        // Sequence Loading Animations
+        const seqLines = document.querySelectorAll('.log-line');
+        let seqDelay = 600;
+        seqLines.forEach((line) => {
+            setTimeout(() => {
+                line.style.opacity = '1';
+                line.style.transform = 'translateY(0)';
+            }, seqDelay);
+            seqDelay += 800;
+        });
+
+        // Animated dots for logs
+        setInterval(() => {
+            document.querySelectorAll('.anim-dots').forEach(el => {
+                let text = el.innerText;
+                el.innerText = text.length >= 3 ? '' : text + '.';
+            });
+        }, 350);
+
+        // Metric Randomizer
+        const latencyEl = document.getElementById('metric-latency');
+        setInterval(() => {
+            const base = 14.00;
+            const fluctuation = (Math.random() - 0.5) * 1.5;
+            latencyEl.innerText = (base + fluctuation).toFixed(2) + 'ms';
+        }, 2000);
+
+        // Mini Chart Generation
+        const chartContainer = document.getElementById('mini-chart');
+        const bars = [];
+        for (let i = 0; i < 16; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'w-1 bg-white/20 transition-all duration-300 rounded-t-[1px]';
+            bar.style.height = `${20 + Math.random() * 80}%`;
+            chartContainer.appendChild(bar);
+            bars.push(bar);
+        }
+        setInterval(() => {
+            bars.forEach(bar => {
+                if (Math.random() > 0.4) {
+                    bar.style.height = `${20 + Math.random() * 80}%`;
+                    bar.style.backgroundColor = Math.random() > 0.8 ? 'rgba(16, 185, 129, 0.6)' : 'rgba(255,255,255,0.2)';
+                }
+            });
+        }, 400);
+
+        // Three.js Animated Schema Setup
+        const initThreeJS = () => {
+            const container = document.getElementById('three-container');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+
+            // Camera setup
+            const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 8;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // optimize performance
+            container.appendChild(renderer.domElement);
+
+            // Main group to hold everything and rotate together
+            const schemaGroup = new THREE.Group();
+            scene.add(schemaGroup);
+
+            // 1. Core Geometric Wireframe
+            const coreGeo = new THREE.IcosahedronGeometry(1.8, 1);
+            const coreMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15 });
+            const coreWireframe = new THREE.LineSegments(new THREE.WireframeGeometry(coreGeo), coreMat);
+            schemaGroup.add(coreWireframe);
+
+            const innerGeo = new THREE.OctahedronGeometry(1.2, 0);
+            const innerMat = new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.1 });
+            const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+            schemaGroup.add(innerMesh);
+
+            // 2. Point Cloud (Nodes)
+            const particleCount = 250;
+            const particlesGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                // Spherical distribution
+                const r = 2.5 + Math.random() * 2;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+
+                positions[i] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+                positions[i + 2] = r * Math.cos(phi);
+            }
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const pointsMat = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.03,
+                transparent: true,
+                opacity: 0.6,
+                sizeAttenuation: true
+            });
+            const particleSystem = new THREE.Points(particlesGeo, pointsMat);
+            schemaGroup.add(particleSystem);
+
+            // 3. Network Lines (Connecting close nodes)
+            const lineMat = new THREE.LineBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.08
+            });
+            const lineGeo = new THREE.BufferGeometry();
+            const linePositions = [];
+
+            // Connect nodes that are close to each other
+            for (let i = 0; i < particleCount; i++) {
+                for (let j = i + 1; j < particleCount; j++) {
+                    const dx = positions[i * 3] - positions[j * 3];
+                    const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
+                    const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
+                    const distSq = dx * dx + dy * dy + dz * dz;
+
+                    if (distSq < 1.8) {
+                        linePositions.push(
+                            positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
+                            positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
+                        );
+                    }
+                }
+            }
+            lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+            const networkLines = new THREE.LineSegments(lineGeo, lineMat);
+            schemaGroup.add(networkLines);
+
+            // Mouse Interaction Logic
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+
+            const onMouseDown = (e) => { isDragging = true; };
+            const onMouseUp = () => { isDragging = false; };
+            const onMouseMove = (e) => {
+                if (isDragging) {
+                    const deltaMove = {
+                        x: e.clientX - previousMousePosition.x,
+                        y: e.clientY - previousMousePosition.y
+                    };
+                    schemaGroup.rotation.y += deltaMove.x * 0.005;
+                    schemaGroup.rotation.x += deltaMove.y * 0.005;
+                }
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            };
+
+            container.addEventListener('mousedown', onMouseDown);
+            window.addEventListener('mouseup', onMouseUp);
+            window.addEventListener('mousemove', onMouseMove);
+
+            // Touch support for mobile interaction
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, {passive: true});
+            window.addEventListener('touchend', onMouseUp);
+            window.addEventListener('touchmove', (e) => {
+                if(isDragging) {
+                    const deltaMove = {
+                        x: e.touches[0].clientX - previousMousePosition.x,
+                        y: e.touches[0].clientY - previousMousePosition.y
+                    };
+                    schemaGroup.rotation.y += deltaMove.x * 0.005;
+                    schemaGroup.rotation.x += deltaMove.y * 0.005;
+                    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+            }, {passive: true});
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const delta = clock.getDelta();
+                const elapsedTime = clock.getElapsedTime();
+
+                // Autonomous idle rotation
+                if (!isDragging) {
+                    schemaGroup.rotation.y += 0.08 * delta;
+                    schemaGroup.rotation.x += 0.04 * delta;
+                }
+
+                // Breathing effect on inner mesh
+                innerMesh.scale.setScalar(1 + Math.sin(elapsedTime * 2) * 0.05);
+                coreWireframe.rotation.y -= 0.02 * delta;
+
+                renderer.render(scene, camera);
+            };
+            animate();
+
+            // Handle Resize
+            const resizeObserver = new ResizeObserver(() => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+            resizeObserver.observe(container);
+        };
+
+        // Initialize ThreeJS after a tiny delay to ensure layout is calculated
+        setTimeout(initThreeJS, 100);
+    </script>
+</body>
+</html>

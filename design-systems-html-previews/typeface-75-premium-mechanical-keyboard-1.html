@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typeface 75 - Premium Mechanical Keyboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#FAFAFA] text-gray-800 font-['Inter'] relative min-h-screen overflow-x-hidden selection:bg-orange-200 selection:text-orange-900" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Background Container -->
+    <div id="webgl-container" class="fixed inset-0 z-0 pointer-events-none opacity-40"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between bg-[#FAFAFA]/70 backdrop-blur-md border-b border-gray-200/50">
+        <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-gradient-to-br from-gray-700 to-gray-900 shadow-sm flex items-center justify-center text-white">
+                <iconify-icon icon="solar:keyboard-linear" width="14" height="14" stroke-width="1.5"></iconify-icon>
+            </div>
+            <span class="text-sm font-semibold tracking-tight text-gray-900">Typeface 75</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-xs font-medium text-gray-500">
+            <a href="#" class="hover:text-gray-900 transition-colors">Overview</a>
+            <a href="#" class="hover:text-gray-900 transition-colors">Design</a>
+            <a href="#" class="hover:text-gray-900 transition-colors">Tech Specs</a>
+        </div>
+        <div>
+            <button class="text-xs font-medium px-4 py-2 bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors shadow-sm">
+                Pre-order
+            </button>
+        </div>
+    </nav>
+
+    <!-- Container Lines & Mini Squares -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center w-full">
+        <div class="w-full max-w-6xl flex justify-between px-4 sm:px-8 relative h-full">
+            <!-- Line 1 -->
+            <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-gray-200 to-transparent relative">
+                <div class="absolute top-1/4 -left-[2.5px] w-1.5 h-1.5 border border-gray-300 bg-[#FAFAFA]"></div>
+                <div class="absolute top-3/4 -left-[2.5px] w-1.5 h-1.5 border border-gray-300 bg-[#FAFAFA]"></div>
+            </div>
+            <!-- Line 2 -->
+            <div class="hidden md:block w-[1px] h-full bg-gradient-to-b from-transparent via-gray-200 to-transparent relative">
+                <div class="absolute top-1/3 -left-[2.5px] w-1.5 h-1.5 border border-gray-300 bg-[#FAFAFA]"></div>
+            </div>
+            <!-- Line 3 -->
+            <div class="w-[1px] h-full bg-gradient-to-b from-transparent via-gray-200 to-transparent relative">
+                <div class="absolute top-1/4 -left-[2.5px] w-1.5 h-1.5 border border-gray-300 bg-[#FAFAFA]"></div>
+                <div class="absolute top-3/4 -left-[2.5px] w-1.5 h-1.5 border border-gray-300 bg-[#FAFAFA]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pt-32 pb-12">
+
+        <!-- Masked Reveal Header -->
+        <div class="mb-16 text-center px-4 max-w-3xl mx-auto flex flex-col items-center">
+
+            <!-- Added Eyebrow -->
+            <div id="reveal-eyebrow" class="opacity-0 translate-y-4 mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 bg-white/60 backdrop-blur-sm border border-gray-200/80 rounded-full shadow-sm">
+                    <iconify-icon icon="solar:crown-star-linear" width="14" height="14" stroke-width="1.5" class="text-orange-500"></iconify-icon>
+                    Award-winning layout
+                </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl tracking-tight font-medium text-gray-900 mb-4 flex flex-wrap justify-center gap-x-2 sm:gap-x-3 overflow-hidden" id="reveal-title">
+                <!-- Words will be injected here by JS for staggered reveal -->
+            </h1>
+            <p class="text-sm sm:text-base text-gray-500 font-normal max-w-md mx-auto opacity-0 translate-y-4" id="reveal-subtitle">
+                Engineered for tactile precision. A completely re-imagined seventy-five percent layout.
+            </p>
+        </div>
+
+        <!-- The Keyboard (Recreated exactly from reference) -->
+        <div class="w-full max-w-5xl px-4 flex justify-center overflow-x-auto pb-12 pt-4 hide-scrollbar">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="relative p-[1px] rounded-[18px] bg-gradient-to-b from-gray-300 via-gray-200 to-gray-100 shadow-2xl shadow-gray-200/50 flex-shrink-0 group">
+
+                <!-- Main Keyboard Case -->
+                <div class="bg-[#484A4E] rounded-[17px] p-2.5 shadow-inner" style="box-shadow: inset 0 2px 4px rgba(255,255,255,0.1), inset 0 -4px 8px rgba(0,0,0,0.4);">
+
+                    <!-- Inner Case Recess -->
+                    <div class="bg-[#3A3C3F] rounded-xl p-2 flex flex-col gap-1 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] border border-[#2A2B2D]">
+
+                        <!-- Row 1 -->
+                        <div class="flex gap-1 w-full justify-between">
+                            <div class="flex gap-1" id="row-1-group-1"></div>
+                            <div class="flex gap-1" id="row-1-group-2"></div>
+                            <div class="flex gap-1" id="row-1-group-3"></div>
+                            <div class="flex gap-1" id="row-1-group-4"></div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="flex gap-1 w-full" id="row-2"></div>
+
+                        <!-- Row 3 -->
+                        <div class="flex gap-1 w-full" id="row-3"></div>
+
+                        <!-- Row 4 -->
+                        <div class="flex gap-1 w-full" id="row-4"></div>
+
+                        <!-- Row 5 -->
+                        <div class="flex gap-1 w-full relative" id="row-5"></div>
+
+                        <!-- Row 6 -->
+                        <div class="flex gap-1 w-full" id="row-6"></div>
+
+                    </div>
+                </div>
+
+                <!-- Interactive Glow on Hover -->
+                <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[18px]"></div>
+            </div>
+        </div>
+
+        <!-- Footer Company Logos -->
+        <div class="mt-16 flex flex-col items-center gap-5 opacity-60 hover:opacity-100 transition-opacity duration-300">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-semibold">Featured In</span>
+            <div class="flex items-center gap-8 sm:gap-12 text-gray-400">
+                <div class="flex items-center gap-1.5 grayscale">
+                    <iconify-icon icon="solar:tuning-square-2-linear" width="22" height="22" stroke-width="1.5"></iconify-icon>
+                    <span class="text-sm font-semibold tracking-tight">The Verge</span>
+                </div>
+                <div class="flex items-center gap-1.5 grayscale">
+                    <iconify-icon icon="solar:widget-5-linear" width="22" height="22" stroke-width="1.5"></iconify-icon>
+                    <span class="text-sm font-bold tracking-tighter">Wired</span>
+                </div>
+                <div class="flex items-center gap-1.5 grayscale">
+                    <iconify-icon icon="solar:ghost-linear" width="22" height="22" stroke-width="1.5"></iconify-icon>
+                    <span class="text-sm font-medium tracking-wide">TechCrunch</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <style>
+        /* Custom hide scrollbar for mobile keyboard wrapper */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Key Base Class simulation for JS injection to keep HTML clean */
+        .key-base {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 4px 6px;
+            font-size: 0.65rem; /* ~10px equivalent to text-xs roughly but tighter for layout */
+            line-height: 1;
+            font-weight: 400;
+            border-radius: 6px;
+            border: 1px solid;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 38px;
+            box-sizing: border-box;
+        }
+
+        .key-base:active {
+            transform: translateY(3px);
+            box-shadow: none !important;
+        }
+
+        .key-base span.sub {
+            font-size: 0.5rem;
+            opacity: 0.7;
+            margin-bottom: 2px;
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .key-base span.main {
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .key-base.align-left { align-items: flex-start; justify-content: flex-end; padding-bottom: 6px; }
+        .key-base.align-left span.main { text-align: left; }
+        .key-base.align-right { align-items: flex-end; justify-content: flex-end; padding-bottom: 6px; }
+        .key-base.align-right span.main { text-align: right; }
+        .key-base.align-center { align-items: center; justify-content: center; }
+        .key-base.align-top-left { align-items: flex-start; justify-content: flex-start; }
+        .key-base.align-top-left span.main { text-align: left; }
+
+        /* Color Themes */
+        .key-orange { background-color: #ED724C; color: white; border-color: #D8613C; box-shadow: 0 3px 0 #C55533, 0 4px 4px rgba(0,0,0,0.15); }
+        .key-light { background-color: #F8F9FA; color: #374151; border-color: #E5E7EB; box-shadow: 0 3px 0 #D1D5DB, 0 4px 4px rgba(0,0,0,0.05); }
+        .key-dark { background-color: #7A7C80; color: #F3F4F6; border-color: #6B6D71; box-shadow: 0 3px 0 #5A5C60, 0 4px 4px rgba(0,0,0,0.15); }
+        .key-mod { background-color: #626468; color: #E5E7EB; border-color: #55575A; box-shadow: 0 3px 0 #4A4C50, 0 4px 4px rgba(0,0,0,0.15); }
+
+        /* Specific widths */
+        .w-1u { width: 38px; flex-shrink: 0; }
+        .w-1-25u { width: 48px; flex-shrink: 0; }
+        .w-1-5u { width: 58px; flex-shrink: 0; }
+        .w-1-75u { width: 68px; flex-shrink: 0; }
+        .w-2u { width: 78px; flex-shrink: 0; }
+        .w-2-25u { width: 88px; flex-shrink: 0; }
+        .w-2-75u { width: 108px; flex-shrink: 0; }
+        .w-6-25u { width: 242px; flex-shrink: 0; }
+
+    </style>
+
+    <script>
+        // --- Keyboard Layout Generation ---
+        const createKey = (text, type, widthCls, alignCls, subText = '') => {
+            const innerHtml = subText
+                ? `<span class="sub">${subText}</span><span class="main">${text}</span>`
+                : `<span class="main">${text}</span>`;
+            return `<div class="key-base ${type} ${widthCls} ${alignCls}">${innerHtml}</div>`;
+        };
+        const icon = (name) => `<iconify-icon icon="solar:${name}-linear" width="14" height="14" stroke-width="1.5"></iconify-icon>`;
+        const iconSml = (name) => `<iconify-icon icon="solar:${name}-linear" width="12" height="12" stroke-width="1.5"></iconify-icon>`;
+
+        // Row 1
+        document.getElementById('row-1-group-1').innerHTML =
+            createKey('esc', 'key-orange', 'w-1u', 'align-top-left');
+        document.getElementById('row-1-group-2').innerHTML =
+            createKey('F1', 'key-light', 'w-1u', 'align-center', iconSml('sun')) +
+            createKey('F2', 'key-light', 'w-1u', 'align-center', iconSml('sun-fog')) +
+            createKey('F3', 'key-light', 'w-1u', 'align-center', iconSml('monitor')) +
+            createKey('F4', 'key-light', 'w-1u', 'align-center', iconSml('card-search'));
+        document.getElementById('row-1-group-3').innerHTML =
+            createKey('F5', 'key-dark', 'w-1u', 'align-center', iconSml('microphone')) +
+            createKey('F6', 'key-dark', 'w-1u', 'align-center', iconSml('moon')) +
+            createKey('F7', 'key-dark', 'w-1u', 'align-center', iconSml('skip-previous')) +
+            createKey('F8', 'key-dark', 'w-1u', 'align-center', iconSml('play'));
+        document.getElementById('row-1-group-4').innerHTML =
+            createKey('F9', 'key-dark', 'w-1u', 'align-center', iconSml('skip-next')) +
+            createKey('F10', 'key-light', 'w-1u', 'align-center', iconSml('volume-cross')) +
+            createKey('F11', 'key-light', 'w-1u', 'align-center', iconSml('volume-small')) +
+            createKey('F12', 'key-light', 'w-1u', 'align-center', iconSml('volume-loud')) +
+            createKey(icon('hashtag'), 'key-mod', 'w-1u', 'align-center') +
+            createKey('del', 'key-mod', 'w-1u', 'align-center') +
+            createKey(icon('lightbulb'), 'key-mod', 'w-1u', 'align-center');
+
+        // Row 2
+        document.getElementById('row-2').innerHTML =
+            createKey('`', 'key-light', 'w-1u', 'align-top-left', '~') +
+            createKey('1', 'key-light', 'w-1u', 'align-top-left', '!') +
+            createKey('2', 'key-light', 'w-1u', 'align-top-left', '@') +
+            createKey('3', 'key-light', 'w-1u', 'align-top-left', '#') +
+            createKey('4', 'key-light', 'w-1u', 'align-top-left', '$') +
+            createKey('5', 'key-light', 'w-1u', 'align-top-left', '%') +
+            createKey('6', 'key-light', 'w-1u', 'align-top-left', '^') +
+            createKey('7', 'key-light', 'w-1u', 'align-top-left', '&') +
+            createKey('8', 'key-light', 'w-1u', 'align-top-left', '*') +
+            createKey('9', 'key-light', 'w-1u', 'align-top-left', '(') +
+            createKey('0', 'key-light', 'w-1u', 'align-top-left', ')') +
+            createKey('-', 'key-light', 'w-1u', 'align-top-left', '_') +
+            createKey('=', 'key-light', 'w-1u', 'align-top-left', '+') +
+            createKey(icon('arrow-left'), 'key-mod', 'w-2u', 'align-center') +
+            createKey('pgup', 'key-mod', 'w-1u', 'align-center');
+
+        // Row 3
+        document.getElementById('row-3').innerHTML =
+            createKey('tab', 'key-mod', 'w-1-5u', 'align-left') +
+            createKey('Q', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('W', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('E', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('R', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('T', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('Y', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('U', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('I', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('O', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('P', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('[', 'key-light', 'w-1u', 'align-top-left', '{') +
+            createKey(']', 'key-light', 'w-1u', 'align-top-left', '}') +
+            createKey('\\', 'key-mod', 'w-1-5u', 'align-top-left', '|') +
+            createKey('pgdn', 'key-mod', 'w-1u', 'align-center');
+
+        // Row 4
+        document.getElementById('row-4').innerHTML =
+            createKey('caps lock', 'key-mod', 'w-1-75u', 'align-left') +
+            createKey('A', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('S', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('D', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('F', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('G', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('H', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('J', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('K', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('L', 'key-light', 'w-1u', 'align-top-left') +
+            createKey(';', 'key-light', 'w-1u', 'align-top-left', ':') +
+            createKey('\'', 'key-light', 'w-1u', 'align-top-left', '"') +
+            createKey('return', 'key-mod', 'w-2-25u', 'align-right') +
+            createKey('home', 'key-mod', 'w-1u', 'align-center');
+
+        // Row 5
+        document.getElementById('row-5').innerHTML =
+            createKey('shift', 'key-mod', 'w-2-25u', 'align-left') +
+            createKey('Z', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('X', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('C', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('V', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('B', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('N', 'key-light', 'w-1u', 'align-top-left') +
+            createKey('M', 'key-light', 'w-1u', 'align-top-left') +
+            createKey(',', 'key-light', 'w-1u', 'align-top-left', '<') +
+            createKey('.', 'key-light', 'w-1u', 'align-top-left', '>') +
+            createKey('/', 'key-light', 'w-1u', 'align-top-left', '?') +
+            createKey('shift', 'key-mod', 'w-1-75u', 'align-right') +
+            createKey(icon('alt-arrow-up'), 'key-light', 'w-1u', 'align-center') +
+            createKey('end', 'key-mod', 'w-1u', 'align-center');
+
+        // Row 6
+        document.getElementById('row-6').innerHTML =
+            createKey('ctrl', 'key-mod', 'w-1-25u', 'align-left') +
+            createKey('option', 'key-mod', 'w-1-25u', 'align-left') +
+            createKey(icon('command'), 'key-mod', 'w-1-25u', 'align-left') +
+            createKey('', 'key-light', 'w-6-25u', 'align-center') +
+            createKey(icon('command'), 'key-mod', 'w-1-25u', 'align-right') +
+            createKey('fn', 'key-mod', 'w-1u', 'align-left') +
+            createKey('ctrl', 'key-mod', 'w-1u', 'align-left') +
+            createKey(icon('alt-arrow-left'), 'key-light', 'w-1u', 'align-center') +
+            createKey(icon('alt-arrow-down'), 'key-light', 'w-1u', 'align-center') +
+            createKey(icon('alt-arrow-right'), 'key-light', 'w-1u', 'align-center');
+
+
+        // --- GSAP Animations ---
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Staggered Word Reveal
+            const titleElement = document.getElementById('reveal-title');
+            const words = "Precision Layout. Engineered For Focus.".split(' ');
+            titleElement.innerHTML = '';
+
+            words.forEach(word => {
+                const spanContainer = document.createElement('span');
+                spanContainer.className = 'overflow-hidden inline-block';
+                const spanWord = document.createElement('span');
+                spanWord.className = 'reveal-word inline-block translate-y-full pb-1';
+                spanWord.innerText = word + '\u00A0';
+                spanContainer.appendChild(spanWord);
+                titleElement.appendChild(spanContainer);
+            });
+
+            const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+            tl.to('#reveal-eyebrow', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                delay: 0.1
+            })
+            .to('.reveal-word', {
+                y: 0,
+                duration: 1.2,
+                stagger: 0.1,
+            }, "-=0.8")
+            .to('#reveal-subtitle', {
+                y: 0,
+                opacity: 1,
+                duration: 1
+            }, "-=0.8");
+
+            // Keyboard floating animation
+            gsap.to('.group', {
+                y: -10,
+                duration: 3,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        });
+
+        // --- WebGL Background (Three.js) ---
+        const initWebGL = () => {
+            const container = document.getElementById('webgl-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Create subtle floating particles
+            const geometry = new THREE.BufferGeometry();
+            const particlesCount = 300;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const material = new THREE.PointsMaterial({
+                size: 0.015,
+                color: 0x9CA3AF,
+                transparent: true,
+                opacity: 0.5,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(geometry, material);
+            scene.add(particlesMesh);
+            camera.position.z = 3;
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+
+                particlesMesh.rotation.y += 0.002;
+                particlesMesh.rotation.x += 0.001;
+
+                // Parallax effect
+                particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
+                particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
+
+                // Gentle wave
+                const positions = particlesMesh.geometry.attributes.position.array;
+                for(let i = 1; i < particlesCount * 3; i+=3) {
+                    positions[i] += Math.sin(elapsedTime + positions[i-1]) * 0.001;
+                }
+                particlesMesh.geometry.attributes.position.needsUpdate = true;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // Initialize WebGL after load
+        window.addEventListener('load', initWebGL);
+
+    </script>
+</body>
+</html>

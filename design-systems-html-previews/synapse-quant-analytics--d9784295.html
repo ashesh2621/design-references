@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapse // Quant Analytics</title>
+
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        zinc: { 900: '#18181b', 950: '#09090b' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#030303] text-zinc-400 font-sans antialiased selection:bg-white/20 min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Global Grid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 4rem 4rem;">
+        <!-- Ambient Top Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-white/[0.03] blur-[120px] rounded-full"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="w-full relative z-20 bg-[#030303]/80 backdrop-blur-md">
+        <!-- Top subtle gradient line -->
+        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        <div class="absolute bottom-0 inset-x-0 h-px border-b border-white/5"></div>
+
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-sm font-medium text-white tracking-tight">
+                <iconify-icon icon="solar:cpu-linear" width="20" style="stroke-width: 1.5px;"></iconify-icon>
+                <span>SYNAPSE // CORE</span>
+            </div>
+            <div class="flex items-center gap-6 text-xs font-mono text-zinc-500">
+                <span class="hidden sm:block">BUILD_7.1.9</span>
+                <span class="flex items-center gap-2 text-zinc-400">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    SYNCED
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow w-full max-w-7xl mx-auto relative z-10 flex flex-col justify-center py-12 lg:py-24 px-4 sm:px-6">
+
+        <!-- Grid Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+
+            <!-- Panel 01: Topologies -->
+            <div class="card-panel group relative flex flex-col justify-between h-[500px] lg:h-[700px] bg-zinc-950/50 backdrop-blur-sm border border-white/5 overflow-hidden transition-colors duration-700 hover:bg-zinc-900/40">
+                <!-- Premium Border Gradient -->
+                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-white/20 via-white/5 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/5 to-white/20 opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                <div class="p-8 lg:p-10 flex flex-col h-full relative z-10">
+                    <!-- Header -->
+                    <div class="flex justify-between items-start font-mono text-xs text-zinc-500 uppercase">
+                        <span class="text-zinc-200 font-medium tracking-tight font-sans text-lg mask-word-reveal">Algorithmic Topologies</span>
+                        <span class="mask-word-reveal">01//</span>
+                    </div>
+
+                    <p class="mt-6 text-xs text-zinc-400 leading-relaxed max-w-[260px] mask-word-reveal font-light">
+                        Mapping multidimensional datasets to uncover hidden market structures. The topology engine continuously renders variance in real-time.
+                    </p>
+
+                    <!-- Visual -->
+                    <div class="relative flex-grow flex items-center justify-center py-8">
+                        <canvas id="quant-canvas-1" class="w-full max-w-[260px] aspect-square opacity-60 group-hover:opacity-100 transition-opacity duration-1000"></canvas>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="border-t border-white/5 pt-6 mt-auto">
+                        <h3 class="text-xs font-medium text-zinc-300 mb-2 mask-word-reveal">Protocol: Stochastic</h3>
+                        <p class="text-xs text-zinc-500 leading-relaxed font-light mask-word-reveal">
+                            Synapse identifies non-linear correlations previously invisible to standard analytics.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 02: Heuristics -->
+            <div class="card-panel group relative flex flex-col justify-between h-[500px] lg:h-[700px] bg-zinc-950/50 backdrop-blur-sm border border-white/5 overflow-hidden transition-colors duration-700 hover:bg-zinc-900/40">
+                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                <div class="p-8 lg:p-10 flex flex-col h-full relative z-10">
+                    <div class="flex justify-between items-start font-mono text-xs text-zinc-500 uppercase">
+                        <span class="text-zinc-200 font-medium tracking-tight font-sans text-lg mask-word-reveal">Heuristic Models</span>
+                        <span class="mask-word-reveal">02//</span>
+                    </div>
+
+                    <p class="mt-6 text-xs text-zinc-400 leading-relaxed max-w-[260px] mask-word-reveal font-light">
+                        Evaluating probabilistic outcomes through layered neural execution. Optimizing pathfinding across high-frequency trading networks.
+                    </p>
+
+                    <div class="relative flex-grow flex items-center justify-center py-8">
+                        <canvas id="quant-canvas-2" class="w-full max-w-[260px] aspect-square opacity-60 group-hover:opacity-100 transition-opacity duration-1000"></canvas>
+                        <!-- Center icon decoration -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20 group-hover:opacity-40 transition-opacity duration-700">
+                             <iconify-icon icon="solar:radar-linear" width="48" style="stroke-width: 1px;" class="animate-[spin_10s_linear_infinite]"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-6 mt-auto">
+                        <h3 class="text-xs font-medium text-zinc-300 mb-2 mask-word-reveal">State: Evaluation</h3>
+                        <p class="text-xs text-zinc-500 leading-relaxed font-light mask-word-reveal">
+                            Models adapt dynamically, bridging theoretical frameworks with empirical execution environments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 03: Vectors -->
+            <div class="card-panel group relative flex flex-col justify-between h-[500px] lg:h-[700px] bg-zinc-950/50 backdrop-blur-sm border border-white/5 overflow-hidden transition-colors duration-700 hover:bg-zinc-900/40">
+                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/5 to-white/20 opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-white/20 via-white/5 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                <div class="p-8 lg:p-10 flex flex-col h-full relative z-10">
+                    <div class="flex justify-between items-start font-mono text-xs text-zinc-500 uppercase">
+                        <span class="text-zinc-200 font-medium tracking-tight font-sans text-lg mask-word-reveal">Predictive Vectors</span>
+                        <span class="mask-word-reveal">03//</span>
+                    </div>
+
+                    <p class="mt-6 text-xs text-zinc-400 leading-relaxed max-w-[260px] mask-word-reveal font-light">
+                        Projecting future states by aggregating localized quantum fluctuations. Aligning capital deployment with emergent micro-trends.
+                    </p>
+
+                    <div class="relative flex-grow flex items-center justify-center py-8">
+                        <canvas id="quant-canvas-3" class="w-full max-w-[260px] aspect-square opacity-60 group-hover:opacity-100 transition-opacity duration-1000"></canvas>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-6 mt-auto">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h3 class="text-xs font-medium text-zinc-300 mb-2 mask-word-reveal">Output: Calibrated</h3>
+                                <p class="text-xs text-zinc-500 leading-relaxed font-light max-w-[200px] mask-word-reveal">
+                                    Vectors indicate confluence of momentum and fundamental shifts.
+                                </p>
+                            </div>
+                            <!-- Mini Data Graph Graphic -->
+                            <div class="flex items-end gap-[2px] h-8 opacity-40 group-hover:opacity-80 transition-opacity">
+                                <div class="w-1.5 bg-white/40 h-2"></div>
+                                <div class="w-1.5 bg-white/60 h-4"></div>
+                                <div class="w-1.5 bg-white/30 h-3"></div>
+                                <div class="w-1.5 bg-white/80 h-7"></div>
+                                <div class="w-1.5 bg-white/50 h-5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Interface -->
+    <footer class="w-full bg-[#030303]/90 backdrop-blur-md border-t border-white/5 relative z-20 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-xs text-zinc-600 uppercase tracking-wide">
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-2"><iconify-icon icon="solar:history-linear"></iconify-icon> Latency: 1.2ms</span>
+                <span class="hidden sm:flex items-center gap-2"><iconify-icon icon="solar:shield-keyhole-minimalistic-linear"></iconify-icon> Enc: SHA-3</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#" class="hover:text-zinc-300 transition-colors">Documentation</a>
+                <a href="#" class="hover:text-zinc-300 transition-colors">Nodes</a>
+                <a href="#" class="hover:text-zinc-300 transition-colors">Terminal</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive & Animation Logic -->
+    <script>
+        // --- 1. Topography Canvas Engine ---
+        class TopologyEngine {
+            constructor(canvasId, type) {
+                this.canvas = document.getElementById(canvasId);
+                if(!this.canvas) return;
+                this.ctx = this.canvas.getContext('2d');
+                this.width = this.canvas.offsetWidth;
+                this.height = this.canvas.offsetHeight;
+                this.canvas.width = this.width * 2;
+                this.canvas.height = this.height * 2;
+                this.ctx.scale(2, 2);
+                this.cx = this.width / 2;
+                this.cy = this.height / 2;
+                this.type = type;
+
+                this.nodes = [];
+                this.links = [];
+                this.time = 0;
+
+                this.initStructures();
+                this.render();
+            }
+
+            initStructures() {
+                const numNodes = this.type === 'complex' ? 40 : 25;
+                const radius = 65;
+
+                for(let i=0; i<numNodes; i++) {
+                    // Spherical distribution
+                    const phi = Math.acos(-1 + (2 * i) / numNodes);
+                    const theta = Math.sqrt(numNodes * Math.PI) * phi;
+
+                    let x = radius * Math.cos(theta) * Math.sin(phi);
+                    let y = radius * Math.sin(theta) * Math.sin(phi);
+                    let z = radius * Math.cos(phi);
+
+                    // Add variance based on type
+                    if(this.type === 'lattice') {
+                        x = (Math.random() - 0.5) * 140;
+                        y = (Math.random() - 0.5) * 140;
+                        z = (Math.random() - 0.5) * 140;
+                    }
+
+                    this.nodes.push({
+                        baseX: x, baseY: y, baseZ: z,
+                        x: x, y: y, z: z,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // Connect nearest neighbors
+                for(let i=0; i<this.nodes.length; i++) {
+                    for(let j=i+1; j<this.nodes.length; j++) {
+                        let d = Math.hypot(this.nodes[i].x - this.nodes[j].x, this.nodes[i].y - this.nodes[j].y, this.nodes[i].z - this.nodes[j].z);
+                        if(d < (this.type === 'complex' ? 55 : 85)) {
+                            this.links.push([i, j]);
+                        }
+                    }
+                }
+            }
+
+            project(node) {
+                // Gentle rotation
+                const rotX = this.time * 0.003;
+                const rotY = this.time * 0.005;
+
+                let x1 = node.x * Math.cos(rotY) - node.z * Math.sin(rotY);
+                let z1 = node.z * Math.cos(rotY) + node.x * Math.sin(rotY);
+                let y1 = node.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+                let z2 = z1 * Math.cos(rotX) + node.y * Math.sin(rotX);
+
+                const fov = 350;
+                const scale = fov / (fov + z2 + 100); // Push back slightly
+                return {
+                    x: x1 * scale + this.cx,
+                    y: y1 * scale + this.cy,
+                    z: z2,
+                    scale: scale
+                };
+            }
+
+            render() {
+                this.ctx.clearRect(0, 0, this.width, this.height);
+                this.time += 1;
+
+                // Animate nodes
+                this.nodes.forEach(n => {
+                    const wave = Math.sin(this.time * 0.02 + n.phase) * (this.type === 'lattice' ? 10 : 3);
+                    n.x = n.baseX + wave;
+                    n.y = n.baseY + wave;
+                    n.z = n.baseZ + wave;
+                });
+
+                const projected = this.nodes.map(n => this.project(n));
+
+                // Draw Links
+                this.ctx.lineWidth = 0.5;
+                this.links.forEach(l => {
+                    const p1 = projected[l[0]];
+                    const p2 = projected[l[1]];
+                    const zDepth = (p1.z + p2.z) / 2;
+                    const alpha = Math.max(0.05, 0.4 - (zDepth + 100) / 400);
+
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(p1.x, p1.y);
+                    this.ctx.lineTo(p2.x, p2.y);
+                    this.ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+                    this.ctx.stroke();
+                });
+
+                // Draw Nodes
+                projected.forEach(p => {
+                    const alpha = Math.max(0.1, 0.8 - (p.z + 100) / 400);
+                    const size = Math.max(0.5, 2 * p.scale);
+
+                    this.ctx.beginPath();
+                    this.ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+                    this.ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                    this.ctx.fill();
+                });
+
+                requestAnimationFrame(() => this.render());
+            }
+        }
+
+        // --- 2. GSAP Masked Word Reveal Logic ---
+        function initGSAPAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Utility to split text into wrapped words for masking
+            const revealElements = document.querySelectorAll('.mask-word-reveal');
+
+            revealElements.forEach(el => {
+                const words = el.innerText.trim().split(/\s+/);
+                el.innerHTML = '';
+
+                words.forEach(word => {
+                    // Outer mask wrapper
+                    const maskDiv = document.createElement('span');
+                    maskDiv.style.display = 'inline-block';
+                    maskDiv.style.overflow = 'hidden';
+                    maskDiv.style.verticalAlign = 'bottom';
+                    maskDiv.style.paddingRight = '0.25em'; // space between words
+                    maskDiv.style.lineHeight = '1.2'; // keep bounds tight
+
+                    // Inner animating element
+                    const innerDiv = document.createElement('span');
+                    innerDiv.style.display = 'inline-block';
+                    innerDiv.innerHTML = word;
+                    innerDiv.classList.add('reveal-inner');
+
+                    maskDiv.appendChild(innerDiv);
+                    el.appendChild(maskDiv);
+                });
+            });
+
+            // Setup Timelines per Panel
+            const panels = document.querySelectorAll('.card-panel');
+
+            panels.forEach((panel, index) => {
+                let tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: panel,
+                        start: "top 85%", // Trigger when top of panel hits 85% of viewport
+                        toggleActions: "play none none reverse"
+                    }
+                });
+
+                // Panel fade & slight slide up
+                tl.fromTo(panel,
+                    { opacity: 0, y: 40 },
+                    { opacity: 1, y: 0, duration: 1, ease: "power3.out" },
+                    0
+                );
+
+                // Word Stagger Reveal
+                const words = panel.querySelectorAll('.reveal-inner');
+                if(words.length) {
+                    tl.fromTo(words,
+                        { y: "120%", rotationZ: 2 }, // start below mask, slight tilt
+                        { y: "0%", rotationZ: 0, duration: 0.8, stagger: 0.015, ease: "power4.out" },
+                        0.2 // delay slightly after panel starts moving
+                    );
+                }
+            });
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            // Start Canvas
+            new TopologyEngine('quant-canvas-1', 'lattice');
+            new TopologyEngine('quant-canvas-2', 'sphere');
+            new TopologyEngine('quant-canvas-3', 'complex');
+
+            // Start Scroll Animations
+            initGSAPAnimations();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animated Network Pricing Section</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { margin: 0; background: #000000; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }</style>
+<!--
+  Aura component scrape
+  id: 2906
+  source: https://www.aura.build/components/1D649D
+  title: Animated Network Pricing Section
+  description: A futuristic Tailwind CSS pricing section with three animated plan cards, SVG network connections, scroll-triggered reveals, and a monthly/yearly billing toggle with live price counter updates. Ideal for SaaS, API, or infrastructure landing pages.
+  tags: ['pricing', 'section', 'tailwind', 'animated', 'interactive', 'dark', 'saas']
+  views: 52  featured: False  premium: True
+  credit:  
+-->
+</head>
+<body>
+<section class="overflow-hidden bg-[#02040A] pt-32 pb-40 relative" id="access">
+  <style>
+    #access.is-visible .core-node {
+      opacity: 1;
+      transform: scale(1);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #access:not(.is-visible) .core-node {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    #access.is-visible .connection-lines {
+      opacity: 1;
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+    }
+
+    #access:not(.is-visible) .connection-lines {
+      opacity: 0;
+    }
+
+    #access.is-visible .module-card {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #access:not(.is-visible) .module-card {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    #access.is-visible .module-card.card-1 {
+      transition-delay: 0.6s;
+    }
+
+    #access.is-visible .module-card.card-2 {
+      transition-delay: 0.8s;
+    }
+
+    #access.is-visible .module-card.card-3 {
+      transition-delay: 1s;
+    }
+
+    #access .module-line {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+
+    #access.is-visible .module-line {
+      animation: drawLine 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    }
+
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .module-card:hover .top-node-point {
+      background-color: #fff;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+      border-color: #fff;
+      transform: scale(1.2);
+    }
+
+    .core-glow {
+      transition: all 0.5s ease;
+    }
+
+    .module-card:hover~.desktop-architecture .core-container .core-glow {
+      opacity: 0.8;
+      filter: blur(50px);
+      transform: scale(1.1);
+    }
+
+    /* Billing Toggle Pulse Animations */
+    @keyframes modeSwitchCore {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(255, 255, 255, 1);
+      }
+
+      20% {
+        transform: scale(1.15);
+        box-shadow: 0 0 80px rgba(255, 255, 255, 1), inset 0 0 20px #fff;
+        background: #fff;
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(255, 255, 255, 1);
+      }
+    }
+
+    @keyframes modeSwitchLine {
+      0% {
+        stroke: rgba(255, 255, 255, 0.15);
+        filter: drop-shadow(0 0 0px #fff);
+        stroke-width: 1.5;
+      }
+
+      20% {
+        stroke: rgba(255, 255, 255, 1);
+        filter: drop-shadow(0 0 12px #fff);
+        stroke-width: 2.5;
+      }
+
+      100% {
+        stroke: rgba(255, 255, 255, 0.15);
+        filter: drop-shadow(0 0 0px #fff);
+        stroke-width: 1.5;
+      }
+    }
+
+    @keyframes centerLinePulse {
+      0% {
+        stroke: rgba(255, 255, 255, 0.28);
+        filter: drop-shadow(0 0 0px #fff);
+        stroke-width: 2;
+      }
+
+      20% {
+        stroke: rgba(255, 255, 255, 1);
+        filter: drop-shadow(0 0 12px #fff);
+        stroke-width: 3.5;
+      }
+
+      100% {
+        stroke: rgba(255, 255, 255, 0.28);
+        filter: drop-shadow(0 0 0px #fff);
+        stroke-width: 2;
+      }
+    }
+
+    .mode-switch-active .core-node {
+      animation: modeSwitchCore 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .mode-switch-active .module-line:not(.center-line) {
+      animation: modeSwitchLine 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .mode-switch-active .center-line {
+      animation: centerLinePulse 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+
+  <!-- Background Faint Grid -->
+  <div
+    class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)] pointer-events-none">
+  </div>
+
+  <div class="container mx-auto px-6 max-w-6xl relative z-10">
+    <!-- Header -->
+    <div class="text-center relative z-20 mb-8">
+      <div
+        class="inline-flex uppercase text-[10px] font-semibold text-gray-400 tracking-widest bg-white/5 border border-white/10 rounded-full mb-6 pt-1.5 pr-4 pb-1.5 pl-4 backdrop-blur-sm shadow-[0_0_15px_rgba(255,255,255,0.05)]">
+        System Access Tiers
+      </div>
+
+      <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-4 text-white">
+        Choose Your Network <span class="text-white/40">Layer.</span>
+      </h2>
+
+      <p class="text-gray-400 max-w-xl mx-auto font-light">
+        Select the infrastructure layer matching your scale. Seamless upgrades, instant network propagation.
+      </p>
+    </div>
+
+    <!-- Futuristic System Mode Selector -->
+    <div class="flex justify-center relative z-20 mb-10">
+      <div
+        class="relative flex items-center p-1.5 bg-[#060913]/60 backdrop-blur-xl border border-white/10 rounded-full shadow-[0_0_30px_rgba(255,255,255,0.03)]">
+        <!-- Sliding Glow Background -->
+        <div id="billing-slider"
+          class="absolute left-1.5 top-1.5 bottom-1.5 w-[100px] bg-white/10 border border-white/20 rounded-full shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        </div>
+
+        <!-- Toggle Buttons -->
+        <button id="btn-monthly" class="relative z-10 w-[100px] h-9 flex items-center justify-center text-sm font-medium text-white transition-colors duration-300">
+          Monthly
+        </button>
+        <button id="btn-yearly" class="relative z-10 w-[140px] h-9 flex items-center justify-center text-sm font-medium text-gray-500 hover:text-gray-300 transition-colors duration-300">
+          Yearly
+          <span class="ml-2 text-[9px] font-mono tracking-widest text-white/60 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded-full">SAVE 20%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative w-full mx-auto mt-12 md:mt-24">
+
+      <!-- Desktop architecture layer -->
+      <div class="desktop-architecture absolute inset-0 pointer-events-none z-0 hidden md:block">
+        <!-- Center Core Node -->
+        <div class="core-container absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 z-10">
+          <div class="absolute inset-0 bg-white/20 rounded-full blur-[40px] core-glow"></div>
+          <div class="absolute inset-2 border border-white/20 rounded-full animate-[spin_10s_linear_infinite]"
+            style="border-style:dashed;"></div>
+          <div class="absolute inset-6 border border-white/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"
+            style="border-style:dotted;"></div>
+          <div class="absolute inset-[38px] bg-white rounded-full shadow-[0_0_40px_rgba(255,255,255,1)] core-node">
+          </div>
+
+          <div class="absolute inset-0 animate-spin-slow">
+            <div
+              class="absolute top-[-4px] left-1/2 -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow-[0_0_8px_#fff]">
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Connections -->
+        <!-- Coordinates are aligned to the 3 card centers -->
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="none"
+          class="absolute top-[3.25rem] left-0 w-full h-[14rem] z-0 connection-lines">
+          <!-- left -->
+          <path class="module-line" d="M 600 0 C 600 92, 200 92, 200 220" fill="none" stroke="rgba(255,255,255,0.15)"
+            stroke-width="1.5"></path>
+
+          <circle r="2.5" fill="#fff" filter="drop-shadow(0 0 4px #fff)" class="">
+            <animateMotion dur="2.5s" repeatCount="indefinite" path="M 600 0 C 600 92, 200 92, 200 220" class="">
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite" class=""></animate>
+          </circle>
+
+          <!-- center -->
+          <path class="module-line center-line" d="M 600 0 C 600 100, 600 100, 600 220" fill="none"
+            stroke="rgba(255,255,255,0.28)" stroke-width="2"></path>
+
+          <circle r="3" fill="#fff" filter="drop-shadow(0 0 5px #fff)" class="">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M 600 0 C 600 100, 600 100, 600 220" class="">
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" class=""></animate>
+          </circle>
+
+          <!-- right -->
+          <path class="module-line" d="M 600 0 C 600 92, 1000 92, 1000 220" fill="none" stroke="rgba(255,255,255,0.15)"
+            stroke-width="1.5"></path>
+
+          <circle r="2.5" fill="#fff" filter="drop-shadow(0 0 4px #fff)" class="">
+            <animateMotion dur="3s" repeatCount="indefinite" path="M 600 0 C 600 92, 1000 92, 1000 220" class="">
+            </animateMotion>
+            <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite" class=""></animate>
+          </circle>
+
+          <!-- top connector dots above cards -->
+          <circle cx="200" cy="220" r="8" fill="#02040A" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" class="">
+          </circle>
+          <circle cx="600" cy="220" r="8" fill="#02040A" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" class="">
+          </circle>
+          <circle cx="1000" cy="220" r="8" fill="#02040A" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" class="">
+          </circle>
+        </svg>
+      </div>
+
+      <!-- Pricing Modules Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10 pt-4 md:pt-[16rem] items-start">
+
+        <!-- Node Card -->
+        <div
+          class="relative group module-card card-1 h-full cursor-pointer hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 will-change-transform">
+          <div
+            class="absolute inset-0 bg-white/5 rounded-[2rem] blur-xl transition-all duration-500 group-hover:bg-white/10 group-hover:blur-2xl">
+          </div>
+
+          <div
+            class="relative h-full glass-panel bg-[#060913]/60 backdrop-blur-xl rounded-[2rem] p-8 border border-white/10 transition-colors duration-500 group-hover:border-white/30 flex flex-col z-10">
+            <div
+              class="hidden md:block absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#060913] border border-white/30 rounded-full transition-all duration-300 top-node-point">
+            </div>
+
+            <h3 class="font-display text-xl font-semibold text-white mb-2 tracking-tight">Node</h3>
+
+            <div class="flex items-baseline gap-1 mb-8">
+              <span class="text-xl text-gray-500">$</span>
+              <span class="text-4xl text-white font-light tracking-tight price-count" data-monthly="49" data-yearly="39" data-target="49">0</span>
+              <span class="text-sm text-gray-500 ml-1 billing-cycle-label">/mo</span>
+            </div>
+
+            <ul class="space-y-4 mb-10 flex-1">
+              <li class="flex items-center gap-3 text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-white transition-colors">
+                  <path d="M20 6 9 17l-5-5" class=""></path>
+                </svg>
+                100k API Calls
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-white transition-colors">
+                  <path d="M20 6 9 17l-5-5" class=""></path>
+                </svg>
+                Standard Cache
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-white transition-colors">
+                  <path d="M20 6 9 17l-5-5" class=""></path>
+                </svg>
+                Basic Routing
+              </li>
+            </ul>
+
+            <button class="w-full py-3.5 rounded-full border border-white/10 text-sm font-medium text-white hover:bg-white/10 hover:border-white/30 transition-all">
+              Initialize Node
+            </button>
+          </div>
+        </div>
+
+        <!-- Cluster Card -->
+        <div
+          class="relative group module-card card-2 h-full cursor-pointer hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 will-change-transform md:-translate-y-6 z-20">
+          <div
+            class="absolute inset-[-40px] rounded-full bg-[conic-gradient(from_0deg,transparent_0_280deg,rgba(255,255,255,0.15)_360deg)] animate-spin-slow opacity-40 blur-[30px] z-0 pointer-events-none group-hover:opacity-70 transition-opacity duration-500">
+          </div>
+          <div
+            class="absolute inset-0 bg-white/10 rounded-[2rem] blur-xl transition-all duration-500 group-hover:bg-white/20 group-hover:blur-2xl">
+          </div>
+
+          <div
+            class="transition-colors duration-500 group-hover:border-white/50 flex flex-col bg-[#060913]/90 h-full z-10 border-white/20 border rounded-[2rem] pt-10 pr-10 pb-10 pl-10 relative shadow-[0_0_50px_rgba(255,255,255,0.05)] backdrop-blur-2xl">
+            <div
+              class="hidden md:block absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white/20 border border-white/80 rounded-full transition-all duration-300 top-node-point shadow-[0_0_10px_rgba(255,255,255,0.5)]">
+            </div>
+
+            <div
+              class="absolute top-0 left-1/2 -translate-x-1/2 bg-white text-black text-[9px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-b-lg shadow-[0_5px_15px_rgba(255,255,255,0.2)]">
+              Optimal Layer
+            </div>
+
+            <h3 class="font-display text-2xl font-semibold text-white mb-2 tracking-tight mt-2">Cluster</h3>
+
+            <div class="flex items-baseline gap-1 mb-8">
+              <span class="text-2xl text-gray-400">$</span>
+              <span class="text-5xl text-white font-semibold tracking-tight price-count" data-monthly="149" data-yearly="119" data-target="149">0</span>
+              <span class="text-base text-gray-500 ml-1 billing-cycle-label">/mo</span>
+            </div>
+
+            <ul class="space-y-5 mb-10 flex-1">
+              <li class="flex items-center gap-4 text-sm text-gray-200">
+                <div
+                  class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover:bg-white group-hover:text-black group-hover:border-white transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" class="">
+                    <path d="M20 6 9 17l-5-5" class=""></path>
+                  </svg>
+                </div>
+                1M API Calls
+              </li>
+              <li class="flex items-center gap-4 text-sm text-gray-200">
+                <div
+                  class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover:bg-white group-hover:text-black group-hover:border-white transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" class="">
+                    <path d="M20 6 9 17l-5-5" class=""></path>
+                  </svg>
+                </div>
+                Deep Memory Cache
+              </li>
+              <li class="flex items-center gap-4 text-sm text-gray-200">
+                <div
+                  class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover:bg-white group-hover:text-black group-hover:border-white transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" class="">
+                    <path d="M20 6 9 17l-5-5" class=""></path>
+                  </svg>
+                </div>
+                Neural Prediction Engine
+              </li>
+            </ul>
+
+            <button class="w-full py-4 rounded-full bg-white text-black text-sm font-semibold hover:bg-gray-200 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.2)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+              Deploy Cluster
+            </button>
+          </div>
+        </div>
+
+        <!-- Nebula Card -->
+        <div
+          class="relative group module-card card-3 h-full cursor-pointer hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 will-change-transform">
+          <div
+            class="absolute inset-0 bg-white/5 rounded-[2rem] blur-xl transition-all duration-500 group-hover:bg-white/10 group-hover:blur-2xl">
+          </div>
+
+          <div
+            class="relative h-full glass-panel bg-[#060913]/60 backdrop-blur-xl rounded-[2rem] p-8 border border-white/10 transition-colors duration-500 group-hover:border-white/30 flex flex-col z-10">
+            <div
+              class="hidden md:block absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#060913] border border-white/30 rounded-full transition-all duration-300 top-node-point">
+            </div>
+
+            <h3 class="font-display text-xl font-semibold text-white mb-2 tracking-tight">Nebula</h3>
+
+            <div class="flex items-baseline gap-1 mb-8">
+              <span class="text-4xl text-white font-light tracking-tight">Custom</span>
+            </div>
+
+            <ul class="space-y-4 mb-10 flex-1">
+              <li class="flex items-center gap-3 text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-white transition-colors">
+                  <path d="M20 6 9 17l-5-5" class=""></path>
+                </svg>
+                Unlimited Routing
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-white transition-colors">
+                  <path d="M20 6 9 17l-5-5" class=""></path>
+                </svg>
+                Custom Topology
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-white transition-colors">
+                  <path d="M20 6 9 17l-5-5" class=""></path>
+                </svg>
+                Dedicated Architect
+              </li>
+            </ul>
+
+            <button class="w-full py-3.5 rounded-full border border-white/10 text-sm font-medium text-white hover:bg-white/10 hover:border-white/30 transition-all">
+              Contact Core Team
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const accessSection = document.getElementById('access');
+        if (!accessSection) return;
+
+        const priceCounters = accessSection.querySelectorAll('.price-count');
+        const btnMonthly = document.getElementById('btn-monthly');
+        const btnYearly = document.getElementById('btn-yearly');
+        const slider = document.getElementById('billing-slider');
+        const billingLabels = accessSection.querySelectorAll('.billing-cycle-label');
+        const desktopArch = accessSection.querySelector('.desktop-architecture');
+        
+        let hasAnimated = false;
+        let isYearly = false;
+
+        // Easing interpolation
+        const animateCounters = () => {
+          priceCounters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'), 10);
+            const startValue = parseInt(counter.textContent) || 0;
+            const duration = 1200;
+            const startTimestamp = performance.now();
+
+            const step = (timestamp) => {
+              const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+              // easeOutExpo function
+              const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              
+              counter.textContent = Math.floor(startValue + (target - startValue) * easeOut);
+
+              if (progress < 1) {
+                window.requestAnimationFrame(step);
+              } else {
+                counter.textContent = target;
+              }
+            };
+
+            window.requestAnimationFrame(step);
+          });
+        };
+
+        // Scroll Observer
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !hasAnimated) {
+              hasAnimated = true;
+              setTimeout(() => {
+                accessSection.classList.add('is-visible');
+                setTimeout(animateCounters, 600);
+              }, 100);
+              observer.unobserve(accessSection);
+            }
+          });
+        }, { threshold: 0.2 });
+
+        observer.observe(accessSection);
+
+        // Billing Mode Switcher
+        function setBilling(yearly) {
+          if (isYearly === yearly) return;
+          isYearly = yearly;
+
+          if (yearly) {
+            slider.style.transform = 'translateX(100px)';
+            slider.style.width = '140px';
+            btnYearly.classList.remove('text-gray-500', 'hover:text-gray-300');
+            btnYearly.classList.add('text-white');
+            btnMonthly.classList.remove('text-white');
+            btnMonthly.classList.add('text-gray-500', 'hover:text-gray-300');
+          } else {
+            slider.style.transform = 'translateX(0)';
+            slider.style.width = '100px';
+            btnMonthly.classList.remove('text-gray-500', 'hover:text-gray-300');
+            btnMonthly.classList.add('text-white');
+            btnYearly.classList.remove('text-white');
+            btnYearly.classList.add('text-gray-500', 'hover:text-gray-300');
+          }
+
+          if (desktopArch) {
+            desktopArch.classList.remove('mode-switch-active');
+            void desktopArch.offsetWidth; // Reflow reset
+            desktopArch.classList.add('mode-switch-active');
+          }
+
+          priceCounters.forEach(counter => {
+            const target = parseInt(yearly ? counter.getAttribute('data-yearly') : counter.getAttribute('data-monthly'), 10);
+            counter.setAttribute('data-target', target);
+          });
+          
+          animateCounters();
+
+          billingLabels.forEach(label => {
+            label.textContent = yearly ? '/mo billed yearly' : '/mo';
+          });
+        }
+
+        if (btnMonthly && btnYearly) {
+          btnMonthly.addEventListener('click', () => setBilling(false));
+          btnYearly.addEventListener('click', () => setBilling(true));
+        }
+      });
+    </script>
+  </div>
+</section>
+</body>
+</html>

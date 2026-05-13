@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Sequence /// Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+</head>
+<body class="w-screen h-screen relative bg-[#020306] text-slate-200 overflow-hidden m-0 p-0 select-none antialiased" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Dithered Aurora Canvas -->
+    <canvas id="auroraCanvas" class="fixed inset-0 z-0 w-full h-full pointer-events-none gs-grid"></canvas>
+
+    <!-- Structural Framed Grid Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-10 gs-grid flex items-center justify-center">
+        <!-- Thin Boundary Lines -->
+        <div class="absolute left-10 top-0 bottom-0 w-[1px] bg-white/[0.03]"></div>
+        <div class="absolute right-10 top-0 bottom-0 w-[1px] bg-white/[0.03]"></div>
+        <div class="absolute top-10 left-0 right-0 h-[1px] bg-white/[0.03]"></div>
+        <div class="absolute bottom-10 left-0 right-0 h-[1px] bg-white/[0.03]"></div>
+
+        <!-- Central Crosshairs -->
+        <div class="absolute top-[30%] left-[50%] w-4 h-4 border-t border-l border-white/10 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-[30%] right-[30%] w-4 h-4 border-b border-r border-white/10"></div>
+
+        <!-- Mini Corner Squares at Intersections -->
+        <div class="absolute left-[38px] top-[38px] w-1.5 h-1.5 bg-white/10"></div>
+        <div class="absolute right-[38px] top-[38px] w-1.5 h-1.5 bg-white/10"></div>
+        <div class="absolute left-[38px] bottom-[38px] w-1.5 h-1.5 bg-white/10"></div>
+        <div class="absolute right-[38px] bottom-[38px] w-1.5 h-1.5 bg-white/10"></div>
+
+        <!-- Faint Diagonal Texture -->
+        <div class="absolute inset-0 opacity-[0.015] mix-blend-overlay" style="background-image: repeating-linear-gradient(-45deg, #fff, #fff 1px, transparent 1px, transparent 6px);"></div>
+    </div>
+
+    <!-- Interface Layer -->
+    <main class="absolute inset-0 z-20 pointer-events-none flex items-center justify-center p-4">
+
+        <!-- Floating Nodes (Top Left / Bottom Right) -->
+        <div class="absolute top-16 left-16 flex flex-col gap-2 gs-item pointer-events-auto">
+             <div class="text-xs tracking-widest text-slate-500 uppercase flex items-center gap-2" style="font-family: 'JetBrains Mono', monospace;">
+                 <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.6)]"></span> Sequence .01
+             </div>
+             <div class="w-16 h-[1px] bg-white/10"></div>
+        </div>
+
+        <div class="absolute bottom-16 right-16 flex items-center gap-4 gs-item pointer-events-auto">
+             <div class="w-24 h-[1px] bg-white/10 relative">
+                 <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-1 bg-white/30 rounded-sm"></div>
+             </div>
+             <div class="text-xs tracking-widest text-slate-500 uppercase" style="font-family: 'JetBrains Mono', monospace;">Net // Stable</div>
+        </div>
+
+        <!-- Main Hero Shell (Skeuomorphic & Gradient Bordered) -->
+        <div class="relative w-full max-w-5xl p-6 gs-shell pointer-events-auto">
+            <!-- Emphasized Frame Brackets -->
+            <div class="absolute -top-[1px] -left-[1px] w-6 h-6 border-t border-l border-white/30"></div>
+            <div class="absolute -bottom-[1px] -right-[1px] w-6 h-6 border-b border-r border-white/30"></div>
+            <div class="absolute -top-[1px] -right-[1px] w-6 h-6 border-t border-r border-white/10"></div>
+            <div class="absolute -bottom-[1px] -left-[1px] w-6 h-6 border-b border-l border-white/10"></div>
+
+            <!-- Outer Border Gradient -->
+            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-white/20 via-white/5 to-transparent shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] relative">
+
+                <!-- Inner Dark Shell Surface -->
+                <div class="bg-[#050810]/80 backdrop-blur-2xl rounded-[15px] p-8 md:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),inset_0_-1px_1px_rgba(0,0,0,0.6)] flex flex-col md:flex-row gap-10 overflow-hidden relative">
+
+                    <!-- Inner glow -->
+                    <div class="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent"></div>
+
+                    <!-- Left Content Column -->
+                    <div class="flex-1 flex flex-col justify-center relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-400 mb-6 w-fit shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] gs-item">
+                            <iconify-icon icon="solar:radar-linear" class="text-cyan-400" style="stroke-width: 1.5;"></iconify-icon>
+                            Atmospheric Protocol
+                        </div>
+
+                        <h1 class="text-4xl md:text-5xl tracking-tight font-medium text-white mb-4 leading-tight drop-shadow-sm gs-item">
+                            Aurora <span class="text-slate-400">Mesh</span><br>Synthesis.
+                        </h1>
+
+                        <p class="text-sm md:text-base text-slate-400 font-light max-w-md mb-10 leading-relaxed gs-item">
+                            Deploying procedural dark matter fields. Quantized light structures are rendering structural nodes within the operational perimeter.
+                        </p>
+
+                        <!-- Actions -->
+                        <div class="flex items-center gap-4 gs-item">
+                            <!-- Skeuomorphic Primary Button -->
+                            <button class="relative px-6 py-3 rounded-lg bg-gradient-to-b from-[#1e2b45] to-[#0c121e] border border-[#090d16] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),inset_0_0_8px_rgba(255,255,255,0.05),0_4px_12px_rgba(0,0,0,0.6)] text-xs text-white font-medium group transition-all hover:brightness-110 active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] active:translate-y-[1px] overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                                <span class="relative flex items-center gap-2 drop-shadow-md">
+                                    <iconify-icon icon="solar:play-circle-linear" class="text-lg"></iconify-icon>
+                                    Engage Sequence
+                                </span>
+                            </button>
+
+                            <!-- Skeuomorphic Ghost Button -->
+                            <button class="px-6 py-3 rounded-lg border border-white/10 bg-gradient-to-b from-white/5 to-transparent text-xs text-slate-300 font-light backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:bg-white/5 hover:text-white transition-all flex items-center gap-2 active:translate-y-[1px]">
+                                <iconify-icon icon="solar:settings-linear" class="text-lg"></iconify-icon>
+                                Parameters
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Asset/Data Column -->
+                    <div class="w-full md:w-80 flex flex-col gap-4 relative z-10">
+                        <!-- Asset Card Container -->
+                        <div class="p-[1px] rounded-xl bg-gradient-to-b from-white/15 to-transparent shadow-[0_8px_24px_rgba(0,0,0,0.4)] gs-item">
+                            <div class="rounded-[11px] overflow-hidden bg-black relative aspect-[4/3] group">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e534354d-c5f2-4399-a1d9-2f50338e8c47_1600w.jpg" alt="Abstract Blue Wave" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-700 mix-blend-luminosity hover:mix-blend-normal">
+
+                                <!-- Internal Skeuomorphic shadow to make it look embedded -->
+                                <div class="absolute inset-0 shadow-[inset_0_0_30px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] pointer-events-none"></div>
+
+                                <!-- Overlay UI -->
+                                <div class="absolute top-3 right-3 w-2 h-2 rounded-full border border-white/20 flex items-center justify-center">
+                                    <div class="w-1 h-1 rounded-full bg-white/50"></div>
+                                </div>
+
+                                <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-[10px] text-white/50 uppercase tracking-widest" style="font-family: 'JetBrains Mono', monospace;">Field State</span>
+                                        <div class="flex items-center gap-1.5 text-xs text-white/90">
+                                            <div class="w-1.5 h-1.5 rounded-sm bg-cyan-400 animate-pulse"></div> Active
+                                        </div>
+                                    </div>
+                                    <iconify-icon icon="solar:maximize-square-minimalistic-linear" class="text-white/40 hover:text-white/80 cursor-pointer transition-colors"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating User/Node Status -->
+                        <div class="p-4 rounded-xl bg-gradient-to-b from-[#0a0d16] to-[#05070a] border border-white/[0.06] flex items-center justify-between shadow-[inset_0_1px_1px_rgba(255,255,255,0.02),0_4px_12px_rgba(0,0,0,0.5)] gs-item">
+                             <div class="flex items-center gap-3">
+                                 <!-- Avatar with inner shadow ring -->
+                                 <div class="relative w-8 h-8 rounded-full p-[1px] bg-gradient-to-b from-slate-600 to-slate-900">
+                                     <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg" class="w-full h-full rounded-full object-cover grayscale opacity-80 inner-shadow-sm">
+                                 </div>
+                                 <div class="flex flex-col">
+                                     <span class="text-xs text-slate-300 font-medium">Operative Lead</span>
+                                     <span class="text-[10px] text-slate-500 font-light">Access: Level 4</span>
+                                 </div>
+                             </div>
+                             <div class="text-xs text-slate-600" style="font-family: 'JetBrains Mono', monospace;">0x7A9</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        /* Custom animation for button highlight */
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+    </style>
+
+    <script>
+        // --- WebGL Dithered Aurora Implementation ---
+        const canvas = document.getElementById('auroraCanvas');
+        const gl = canvas.getContext('webgl2');
+
+        if (!gl) {
+            console.error('WebGL2 not supported');
+        }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const vsSource = `#version 300 es
+            in vec4 a_position;
+            void main() {
+                gl_Position = a_position;
+            }
+        `;
+
+        const fsSource = `#version 300 es
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            out vec4 outColor;
+
+            // Simplex noise for organic shapes
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+            float snoise(vec2 v) {
+              const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+              vec2 i  = floor(v + dot(v, C.yy) );
+              vec2 x0 = v -   i + dot(i, C.xx);
+              vec2 i1; i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+              vec4 x12 = x0.xyxy + C.xxzz;
+              x12.xy -= i1;
+              i = mod289(i);
+              vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+              vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+              m = m*m ; m = m*m ;
+              vec3 x = 2.0 * fract(p * C.www) - 1.0;
+              vec3 h = abs(x) - 0.5;
+              vec3 ox = floor(x + 0.5);
+              vec3 a0 = x - ox;
+              m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+              vec3 g;
+              g.x  = a0.x  * x0.x  + h.x  * x0.y;
+              g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+              return 130.0 * dot(m, g);
+            }
+
+            void main() {
+                // Pixelate for dither effect
+                float pixelSize = 6.0;
+                vec2 fragCoord = floor(gl_FragCoord.xy / pixelSize);
+                vec2 uv = (fragCoord * pixelSize - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
+
+                float t = u_time * 0.15;
+
+                // Distort UVs for wavy aurora
+                vec2 distortedUv = uv;
+                distortedUv.x += snoise(vec2(uv.y * 1.5, t)) * 0.3;
+                distortedUv.y += snoise(vec2(uv.x * 2.0, t * 1.2)) * 0.2;
+
+                // Build Aurora ribbons
+                float aurora = 0.0;
+                for(float i = 1.0; i <= 3.0; i++) {
+                    float wave = sin(distortedUv.x * 2.5 * i - t * i * 2.0) * 0.3;
+                    float line = abs(distortedUv.y + wave + (i * 0.1 - 0.2));
+                    aurora += 0.012 / (line + 0.01) * (1.0 / i);
+                }
+
+                // Modulate with noise
+                aurora *= (snoise(uv * 4.0 - t) * 0.5 + 0.6);
+
+                // Base smooth color mapping (Dark blue mesh gradient vibe)
+                vec3 col = vec3(0.01, 0.015, 0.025); // Very dark base
+                col = mix(col, vec3(0.06, 0.12, 0.25), clamp(aurora * 0.4, 0.0, 1.0)); // Mid blue
+                col = mix(col, vec3(0.2, 0.5, 0.8), clamp(aurora * 0.15, 0.0, 1.0)); // Bright cyan highlight
+
+                // Heavy vignette for framing
+                float v = length(uv * 1.2);
+                col *= smoothstep(1.2, 0.3, v);
+
+                // 4x4 Bayer Dither Matrix Logic
+                int bx = int(mod(fragCoord.x, 4.0));
+                int by = int(mod(fragCoord.y, 4.0));
+
+                float threshold = 0.0;
+                if(bx==0 && by==0) threshold=0.0;   else if(bx==1 && by==0) threshold=8.0;   else if(bx==2 && by==0) threshold=2.0;   else if(bx==3 && by==0) threshold=10.0;
+                else if(bx==0 && by==1) threshold=12.0; else if(bx==1 && by==1) threshold=4.0;   else if(bx==2 && by==1) threshold=14.0;  else if(bx==3 && by==1) threshold=6.0;
+                else if(bx==0 && by==2) threshold=3.0;  else if(bx==1 && by==2) threshold=11.0;  else if(bx==2 && by==2) threshold=1.0;   else if(bx==3 && by==2) threshold=9.0;
+                else if(bx==0 && by==3) threshold=15.0; else if(bx==1 && by==3) threshold=7.0;   else if(bx==2 && by==3) threshold=13.0;  else if(bx==3 && by==3) threshold=5.0;
+
+                threshold /= 16.0;
+
+                // Quantize brightness (Monochrome / Blue restrained palette)
+                float luma = dot(col, vec3(0.299, 0.587, 0.114));
+
+                vec3 finalColor = vec3(0.01, 0.015, 0.02); // Near-black base
+
+                // Stepped build-up
+                if (luma > threshold * 0.7 + 0.03) finalColor = vec3(0.06, 0.10, 0.16); // Charcoal mid
+                if (luma > threshold * 0.5 + 0.15) finalColor = vec3(0.15, 0.25, 0.35); // Soft gray-blue build-up
+                if (luma > threshold * 0.3 + 0.40) finalColor = vec3(0.6, 0.8, 0.95); // Rare white highlights
+
+                outColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error(gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        // Setup full-screen quad
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        const positions = [ -1.0, -1.0,  1.0, -1.0,  -1.0, 1.0,  -1.0, 1.0,  1.0, -1.0,  1.0, 1.0 ];
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+        const positionAttributeLocation = gl.getAttribLocation(program, "a_position");
+        gl.enableVertexAttribArray(positionAttributeLocation);
+        gl.vertexAttribPointer(positionAttributeLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const u_resolution = gl.getUniformLocation(program, "u_resolution");
+        const u_time = gl.getUniformLocation(program, "u_time");
+
+        function render(time) {
+            gl.uniform2f(u_resolution, canvas.width, canvas.height);
+            gl.uniform1f(u_time, time * 0.001);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+
+        // --- GSAP Intro Animation ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline();
+
+            // Fade in grid and canvas gently
+            tl.fromTo(".gs-grid",
+                { opacity: 0 },
+                { opacity: 1, duration: 2, ease: "power2.inOut" }
+            )
+            // Bring in the main shell with a slight scale and blur
+            .fromTo(".gs-shell",
+                { y: 40, opacity: 0, scale: 0.97, filter: "blur(10px)" },
+                { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out" },
+                "-=1.2"
+            )
+            // Stagger internal elements and nodes
+            .fromTo(".gs-item",
+                { y: 20, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power2.out" },
+                "-=0.6"
+            );
+        });
+    </script>
+</body>
+</html>

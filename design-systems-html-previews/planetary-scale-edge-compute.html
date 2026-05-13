@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planetary-Scale Edge Compute</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="bg-[#030712] text-slate-200 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Ambient Background / Canvas -->
+    <canvas id="telemetryCanvas" class="fixed inset-0 w-full h-full z-0 block pointer-events-none"></canvas>
+
+    <!-- Vignette Overlay -->
+    <div class="fixed inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 50% 50%, transparent 20%, #030712 100%);"></div>
+
+    <!-- HUD Overlay Container -->
+    <div class="relative z-10 w-full min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-8 xl:p-12 gap-10">
+
+        <!-- Top Layer: Header & Controls -->
+        <header class="flex flex-col lg:flex-row justify-between items-start gap-6 w-full max-w-[1600px] mx-auto">
+
+            <!-- Left: Hero Information Panel -->
+            <div class="w-full lg:max-w-md xl:max-w-lg p-6 sm:p-8 rounded-3xl bg-slate-900/30 border border-white/[0.06] backdrop-blur-xl shadow-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+                    <iconify-icon icon="solar:cpu-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                    <span class="text-xs tracking-widest uppercase font-medium">Mainnet Alpha</span>
+                </div>
+
+                <h1 class="mt-8 text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.15]">
+                    Planetary-Scale <br> Edge Compute.
+                </h1>
+
+                <p class="mt-5 text-sm sm:text-base text-slate-400 leading-relaxed font-normal">
+                    The bedrock architecture for running, validating, and expanding trustless applications with absolute fault tolerance across decentralized regions.
+                </p>
+            </div>
+
+            <!-- Right: Status & Action Bar -->
+            <div class="flex flex-wrap items-center gap-3 self-start">
+                <div class="flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-slate-900/30 border border-white/[0.06] backdrop-blur-xl shadow-lg">
+                    <div class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </div>
+                    <span class="text-xs text-slate-300 font-medium tracking-wide">Network Synced</span>
+                </div>
+
+                <div class="flex gap-2 p-1 rounded-2xl bg-slate-900/30 border border-white/[0.06] backdrop-blur-xl shadow-lg">
+                    <button id="playbackToggle" class="w-10 h-10 rounded-xl bg-transparent flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer" aria-label="Toggle Animation">
+                        <iconify-icon icon="solar:pause-linear" width="20" style="stroke-width: 1.5;"></iconify-icon>
+                    </button>
+                    <button class="w-10 h-10 rounded-xl bg-transparent flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer" aria-label="Settings">
+                        <iconify-icon icon="solar:settings-linear" width="20" style="stroke-width: 1.5;"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Spacer -->
+        <div class="flex-grow"></div>
+
+        <!-- Bottom Layer: Metrics Dock -->
+        <footer class="w-full max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-2 lg:grid-cols-4 bg-slate-900/30 border border-white/[0.06] backdrop-blur-xl rounded-3xl overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-white/[0.06] shadow-2xl">
+
+                <!-- Metric 1 -->
+                <div class="p-6 sm:p-8 flex flex-col justify-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-3xl sm:text-4xl font-light text-white tracking-tight">420+</div>
+                    <div class="text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest flex items-center gap-2">
+                        <iconify-icon icon="solar:map-point-linear" width="14" style="stroke-width: 1.5;" class="text-indigo-400"></iconify-icon>
+                        Active Regions
+                    </div>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="p-6 sm:p-8 flex flex-col justify-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-3xl sm:text-4xl font-light text-white tracking-tight">$12.8T</div>
+                    <div class="text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest flex items-center gap-2">
+                        <iconify-icon icon="solar:wallet-linear" width="14" style="stroke-width: 1.5;" class="text-indigo-400"></iconify-icon>
+                        Value Secured
+                    </div>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="p-6 sm:p-8 flex flex-col justify-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-3xl sm:text-4xl font-light text-white tracking-tight">100%</div>
+                    <div class="text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest flex items-center gap-2">
+                        <iconify-icon icon="solar:shield-check-linear" width="14" style="stroke-width: 1.5;" class="text-indigo-400"></iconify-icon>
+                        Consensus Uptime
+                    </div>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="p-6 sm:p-8 flex flex-col justify-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-3xl sm:text-4xl font-light text-white tracking-tight">2.1B+</div>
+                    <div class="text-xs text-slate-500 mt-2 font-medium uppercase tracking-widest flex items-center gap-2">
+                        <iconify-icon icon="solar:bolt-linear" width="14" style="stroke-width: 1.5;" class="text-indigo-400"></iconify-icon>
+                        Daily TXNs
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('telemetryCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+        let dataStreams = [];
+        let isAnimating = true;
+        let reqFrameId;
+
+        function handleResize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            initializeStreams();
+        }
+
+        class DataStream {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                // Shifted to a vertical top-down flow for immersive backdrop
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -150;
+                this.speed = 1.5 + Math.random() * 4.0;
+                this.length = 40 + Math.random() * 200;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.thickness = 0.5 + Math.random() * 2.0;
+
+                // Color palette shifted to Indigo/Violet for new aesthetic
+                this.hue = 230 + Math.random() * 40;
+                this.lightness = 55 + Math.random() * 20;
+            }
+
+            update() {
+                this.y += this.speed;
+                if (this.y - this.length > height) {
+                    this.reset();
+                }
+            }
+
+            render() {
+                const headColor = `hsla(${this.hue}, 80%, ${this.lightness}%, ${this.opacity})`;
+                const tailColor = `hsla(${this.hue}, 80%, ${this.lightness}%, 0)`;
+
+                // Draw trail (vertical)
+                ctx.beginPath();
+                const gradient = ctx.createLinearGradient(this.x, this.y - this.length, this.x, this.y);
+                gradient.addColorStop(0, tailColor);
+                gradient.addColorStop(1, headColor);
+
+                ctx.moveTo(this.x, this.y - this.length);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = this.thickness;
+                ctx.stroke();
+
+                // Draw leading node
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.thickness * 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 100%, ${this.lightness + 20}%, ${this.opacity * 1.5})`;
+                ctx.fill();
+            }
+        }
+
+        function initializeStreams() {
+            dataStreams = [];
+            const streamCount = window.innerWidth < 1024 ? 80 : 180;
+            for(let i = 0; i < streamCount; i++) {
+                dataStreams.push(new DataStream());
+            }
+        }
+
+        function processFrame() {
+            if (!isAnimating) return;
+
+            // Subtle fade matching the #030712 background
+            ctx.fillStyle = 'rgba(3, 7, 18, 0.25)';
+            ctx.fillRect(0, 0, width, height);
+
+            dataStreams.forEach(stream => {
+                stream.update();
+                stream.render();
+            });
+
+            reqFrameId = requestAnimationFrame(processFrame);
+        }
+
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(reqFrameId);
+            handleResize();
+            if(isAnimating) {
+                ctx.clearRect(0, 0, width, height);
+                processFrame();
+            }
+        });
+
+        // Init
+        handleResize();
+        ctx.clearRect(0, 0, width, height);
+        processFrame();
+
+        // Controls
+        const toggleBtn = document.getElementById('playbackToggle');
+        toggleBtn.addEventListener('click', () => {
+            isAnimating = !isAnimating;
+            if (isAnimating) {
+                toggleBtn.innerHTML = '<iconify-icon icon="solar:pause-linear" width="20" style="stroke-width: 1.5;"></iconify-icon>';
+                processFrame();
+            } else {
+                toggleBtn.innerHTML = '<iconify-icon icon="solar:play-linear" width="20" style="stroke-width: 1.5;"></iconify-icon>';
+                cancelAnimationFrame(reqFrameId);
+            }
+        });
+    </script>
+</body>
+</html>

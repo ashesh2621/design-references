@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RStake - a decentralized application that automatically allocates your funds across the best DeFi strategies for maximum yield.">
+<title>RStake</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){
+m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108568997', 'ym');
+ym(108568997, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript>
+</noscript><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head><body class="flex flex-col antialiased selection:bg-teal-500/30 selection:text-white text-neutral-400 font-inter bg-black w-full h-screen"><div><img src="https://mc.yandex.ru/watch/108568997" style="position:absolute; left:-9999px;" alt=""></div>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer=""></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --color-bg: #090909;
+            --color-surface: #111111;
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-teal: #2dd4bf;
+            --scrollbar-thumb: #213632;
+            --scrollbar-thumb-hover: #2b4c48;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+            --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-hover: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        html,
+        body {
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+        }
+
+        #app-frame {
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) transparent;
+        }
+
+        #app-frame::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        #app-frame::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 40px 0;
+        }
+
+        #app-frame::-webkit-scrollbar-thumb {
+            background-color: var(--scrollbar-thumb);
+            border-radius: 100px;
+            border: 4px solid transparent;
+            background-clip: padding-box;
+        }
+
+        #app-frame::-webkit-scrollbar-thumb:hover {
+            background-color: var(--scrollbar-thumb-hover);
+        }
+
+        #app-frame::-webkit-scrollbar-button {
+            display: none;
+        }
+
+        .font-inter {
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        .animate-on-load {
+            opacity: 0;
+            transform: translateY(20px);
+
+            transition: opacity 0.7s var(--ease-out-expo),
+                transform 0.7s var(--ease-out-expo);
+        }
+
+        .animate-on-load.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-hero-title {
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+            transition: opacity 0.9s var(--ease-out-expo),
+                transform 0.9s var(--ease-out-expo);
+        }
+
+        .animate-hero-title.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s var(--ease-out-expo),
+                transform 0.8s var(--ease-out-expo);
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 {
+            transition-delay: 80ms;
+        }
+
+        .stagger-2 {
+            transition-delay: 160ms;
+        }
+
+        .stagger-3 {
+            transition-delay: 240ms;
+        }
+
+        .stagger-4 {
+            transition-delay: 320ms;
+        }
+
+        .vault-card {
+            transition: box-shadow 0.25s var(--ease-hover),
+                background-color 0.25s var(--ease-hover),
+                border-color 0.25s var(--ease-hover),
+                transform 0.25s var(--ease-hover);
+        }
+
+        .vault-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 50px rgba(45, 212, 191, 0.15);
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .vault-card-chart {
+            transition: opacity 0.4s var(--ease-hover),
+                height 0.4s var(--ease-hover);
+        }
+
+        .btn-primary {
+            transition: background-color 0.2s var(--ease-hover),
+                transform 0.25s var(--ease-snap),
+                box-shadow 0.25s var(--ease-hover);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.025);
+            background-color: #e5e5e5;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.975);
+            transition-duration: 0.1s;
+        }
+
+        details summary {
+            list-style: none;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-body {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.45s var(--ease-in-out-quart),
+                opacity 0.3s var(--ease-hover),
+                padding 0.3s var(--ease-hover);
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        details[open] .faq-body {
+            max-height: 400px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-icon {
+
+            transition: transform 0.35s var(--ease-in-out-quart);
+        }
+
+        details[open] .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .story-slide {
+            transition: opacity 0.45s var(--ease-out-expo),
+                transform 0.45s var(--ease-out-expo);
+        }
+
+        .story-slide.slide-hidden {
+            opacity: 0;
+            transform: translateX(24px) scale(0.99);
+            pointer-events: none;
+        }
+
+        .story-slide.slide-visible {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .story-slide.slide-exit-left {
+            opacity: 0;
+            transform: translateX(-24px) scale(0.99);
+            pointer-events: none;
+        }
+
+        @keyframes ping-slow {
+
+            75%,
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .animate-ping-slow {
+            animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .feature-panel {
+            transition: transform 0.5s var(--ease-in-out-quart);
+        }
+
+        .feature-card:hover .feature-panel {
+            transform: translateY(-12px);
+        }
+
+        .footer-link .arrow-icon {
+            display: inline-block;
+            transition: transform 0.2s var(--ease-out-expo), opacity 0.2s var(--ease-hover);
+            opacity: 0.4;
+        }
+
+        .footer-link:hover .arrow-icon {
+            transform: translate(3px, -3px);
+            opacity: 1;
+        }
+
+        #contact-input {
+            transition: border-color 0.2s var(--ease-hover),
+                box-shadow 0.2s var(--ease-hover);
+        }
+
+        #contact-input:focus {
+            outline: none;
+            border-color: rgba(45, 212, 191, 0.5);
+            box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.3);
+        }
+
+        .advantage-card {
+            transition: border-color 0.25s var(--ease-hover);
+        }
+
+        .advantage-card:hover {
+            border-color: rgb(64 64 64);
+        }
+
+        .nav-cta {
+            transition: background-color 0.2s var(--ease-hover),
+                transform 0.2s var(--ease-snap);
+        }
+
+        .nav-cta:hover {
+            background-color: #e5e5e5;
+            transform: scale(1.03);
+        }
+
+        .nav-cta:active {
+            transform: scale(0.97);
+        }
+
+        .hero-arrow {
+            display: inline-block;
+            transition: transform 0.25s var(--ease-out-expo);
+        }
+
+        .group:hover .hero-arrow {
+            transform: translateX(5px);
+        }
+    </style>
+    <link id="all-fonts-link-font-inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+
+
+
+
+    <div id="app-frame" class="relative flex-grow flex flex-col w-full h-full bg-[#090909] overflow-y-auto overflow-x-hidden transform-gpu scroll-smooth">
+
+        <div class="sticky top-0 w-full h-0 pointer-events-none z-0" aria-hidden="true">
+            <div class="aura-background-component absolute top-0 left-0 opacity-70 w-full h-screen hue-rotate-15 brightness-50">
+                <div data-us-project="qF3qXhdiOxdUeQYH8wCK" class="absolute inset-0 -z-10"></div>
+                <script>
+                    (function () {
+            const factor = 1 / 1.6;
+            const orig   = performance.now.bind(performance);
+            const start  = orig();
+            performance.now = () => start + (orig() - start) * factor;
+            const raf = window.requestAnimationFrame;
+            window.requestAnimationFrame = cb => raf(() => cb(performance.now()));
+          })();
+          !function(){
+            if(!window.UnicornStudio){
+              window.UnicornStudio={isInitialized:false};
+              const s=document.createElement('script');
+              s.src='https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js';
+              s.onload=function(){
+                if(!window.UnicornStudio.isInitialized){
+                  UnicornStudio.init();
+                  window.UnicornStudio.isInitialized=true;
+                }
+              };
+              (document.head||document.body).appendChild(s);
+            }
+          }();
+                </script>
+            </div>
+            <div class="absolute overflow-hidden flex top-0 inset-x-0 h-screen justify-center">
+                <div class="blur-[100px] bg-teal-500/10 w-[40rem] h-[40rem] rounded-full absolute top-[-20%]"></div>
+                <div class="absolute top-[40%] right-[-10%] w-[30rem] h-[30rem] rounded-full blur-[100px] bg-teal-500/5">
+                </div>
+            </div>
+        </div>
+
+        <nav class="z-50 border-white/[0.05] sticky w-full border-b top-0 inset-x-0 backdrop-blur-xl" aria-label="Main navigation">
+            <div class="flex md:px-8 md:h-20 h-16 max-w-7xl mr-auto ml-auto pr-4 pl-4 items-center justify-between">
+                <div class="flex gap-4 md:gap-12 items-center">
+                    <a href="/" class="flex items-center shrink-0 pl-1 md:pl-0 animate-on-load" aria-label="RStake - home">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/69070919-b621-471d-811c-a71473113748_800w.png" alt="RStake Logo" class="md:h-9 md:scale-110 w-auto h-7 object-contain" width="120" height="20">
+                    </a>
+                </div>
+                <div class="flex items-center gap-3 md:gap-4">
+                    <a href="#cta" class="nav-cta flex bg-white h-9 md:h-12 rounded-full px-4 md:px-6 shadow-sm items-center">
+                        <span class="whitespace-nowrap text-sm md:text-base font-medium text-black tracking-tight font-inter">Join</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-grow flex flex-col md:px-8 md:gap-y-32 md:pt-4 z-10 w-full pt-8 pr-4 pb-8 pl-4 relative gap-x-12 gap-y-12">
+            <div class="flex flex-col flex-grow md:gap-y-24 w-full max-w-7xl mr-auto ml-auto gap-x-16 gap-y-16">
+
+                <section class="flex flex-col justify-center w-full gap-8 md:gap-24 relative z-10 min-h-[calc(100vh-5rem)]">
+                    <div class="flex w-full flex-grow items-center justify-center">
+                        <div class="flex flex-col md:gap-12 text-center w-full max-w-7xl gap-x-6 gap-y-6 items-center">
+
+                            <div class="animate-on-load flex flex-col -mb-2 w-full gap-x-3 gap-y-4 items-center justify-center md:-mb-6 md:gap-y-1">
+                                <span class="text-xs md:text-xs uppercase font-medium text-neutral-500 tracking-[0.15em] font-inter">Available on</span>
+                                <div class="flex md:gap-12 scale-75 gap-x-8 gap-y-8 items-center justify-center text-neutral-500">
+                                    <div class="flex items-center gap-2">
+                                        <svg viewBox="0 0 256 417" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" class="md:h-8 w-[19px] h-[24px]" style="width:19px;height:24px;">
+                                            <path fill="currentColor" d="M127.961 0l-2.795 9.5v275.668l2.795 2.79 127.962-75.638z"></path>
+                                            <path fill="currentColor" fill-opacity=".7" d="M127.962 0L0 212.32l127.962 75.639V154.158z"></path>
+                                            <path fill="currentColor" fill-opacity=".5" d="M127.961 312.187l-1.575 1.92v98.199l1.575 4.6L256 236.587z"></path>
+                                            <path fill="currentColor" fill-opacity=".3" d="M127.962 416.905v-104.72L0 236.585z"></path>
+                                            <path fill="currentColor" fill-opacity=".8" d="M127.961 287.958l127.96-75.637-127.96-58.162z"></path>
+                                            <path fill="currentColor" fill-opacity=".4" d="M0 212.32l127.96 75.638v-133.8z"></path>
+                                        </svg>
+                                        <span class="md:text-2xl leading-none lowercase text-xl font-light tracking-[0.05em] font-inter">ethereum</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-4 h-4 md:w-5 md:h-5 bg-neutral-500 rounded-[2px]"></div>
+                                        <span class="text-2xl md:text-3xl font-semibold tracking-tighter leading-none font-inter lowercase">base</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h1 class="animate-hero-title leading-[1.1] bg-clip-text text-3xl font-medium text-transparent tracking-tighter font-inter bg-gradient-to-b from-white to-white/60 pt-6 pr-55 pb-1 pl-55 md:leading-[0.95] sm:text-4xl md:text-5xl lg:text-[4.9rem] md:pb-2 md:pt-8 sm:px-6 md:px-16 lg:px-24 xl:text-[5.8rem] xl:pr-55 xl:pl-55 xl:pb-5 xl:pt-11">
+                                RStake - your capital can do more
+                            </h1>
+
+                            <p class="animate-on-load stagger-2 leading-relaxed md:text-xl text-base font-normal text-neutral-400 font-inter max-w-2xl mx-auto">
+                                DeFi yield without the extra steps. Once you deposit your assets, the platform allocates
+                                them across
+                                trusted protocols with optimal returns.
+                            </p>
+
+                            <div class="animate-on-load stagger-3 flex flex-col sm:flex-row gap-3 md:gap-5 py-5 items-center justify-center">
+                                <a href="#cta" class="btn-primary group flex w-full sm:w-auto bg-white h-12 md:h-16 rounded-full px-10 md:px-14 shadow-sm items-center justify-center gap-2 md:gap-3">
+                                    <span class="whitespace-nowrap text-base md:text-lg font-medium text-black tracking-tight font-inter">Join</span>
+                                    <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="hero-arrow text-xl md:text-2xl text-black"></iconify-icon>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="vaults-heading" id="vaults" class="flex flex-col justify-center gap-8 md:gap-24 scroll-mt-20 md:scroll-mt-32 min-h-[calc(100vh-5rem)]">
+                    <div class="flex flex-col text-center items-center gap-4 md:gap-6 reveal-on-scroll w-full">
+                        <h2 class="text-[1.875rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 w-full max-w-6xl pb-2" id="vaults-heading">
+                            Yield on assets you already hold
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-col w-full gap-4 md:gap-12">
+                        <div class="grid grid-cols-2 gap-4 md:gap-10 lg:gap-12 w-full">
+
+                            <div class="reveal-on-scroll stagger-1">
+                                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-[9.6rem] w-full">
+                                    <article class="vault-card z-10 flex flex-col overflow-hidden cursor-pointer md:p-8 w-full h-full bg-white/[0.03] border-white/10 border rounded-[1.5rem] md:rounded-[2rem] p-5 relative shadow-2xl backdrop-blur-xl">
+                                        <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart group-hover:opacity-80 group-hover:h-full z-0 opacity-40 absolute bottom-0 left-0 w-full h-24 md:h-32" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="grad-eth" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                                                    <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M0,150 L0,100 C150,110 250,40 400,20 L400,150 Z" fill="url(#grad-eth)"></path>
+                                            <path d="M0,100 C150,110 250,40 400,20" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                                        </svg>
+                                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 h-full z-10 relative">
+                                            <div class="flex gap-3 md:gap-4 items-center">
+                                                <div class="flex w-12 h-12 md:w-14 md:h-14 rounded-full items-center justify-center shrink-0">
+                                                    <iconify-icon icon="cryptocurrency-color:eth" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                                                </div>
+                                                <h3 class="text-lg md:text-2xl font-medium text-white tracking-tight font-inter">
+                                                    ETH</h3>
+                                            </div>
+                                            <div class="flex flex-col items-start md:items-end gap-1 md:gap-2 shrink-0 mt-auto md:mt-0">
+                                                <div class="contents">
+                                                    <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                                                    <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">6.84%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="reveal-on-scroll stagger-2">
+                                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-[9.6rem] w-full">
+                                    <article class="vault-card relative z-10 flex flex-col overflow-hidden cursor-pointer h-full border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 bg-white/[0.03] backdrop-blur-xl shadow-2xl w-full">
+                                        <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart absolute bottom-0 left-0 w-full h-24 md:h-32 z-0 opacity-40 group-hover:opacity-80 group-hover:h-full" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="grad-usdc" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                                                    <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M0,150 L0,120 C100,130 150,20 400,10 L400,150 Z" fill="url(#grad-usdc)"></path>
+                                            <path d="M0,120 C100,130 150,20 400,10" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                                        </svg>
+                                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 h-full z-10 relative">
+                                            <div class="flex gap-3 md:gap-4 items-center">
+                                                <div class="flex w-12 h-12 md:w-14 md:h-14 rounded-full items-center justify-center shrink-0">
+                                                    <iconify-icon icon="cryptocurrency-color:usdc" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                                                </div>
+                                                <h3 class="text-lg md:text-2xl font-medium tracking-tight text-white font-inter">
+                                                    USDC</h3>
+                                            </div>
+                                            <div class="flex flex-col items-start md:items-end gap-1 md:gap-2 shrink-0 mt-auto md:mt-0">
+                                                <div class="contents">
+                                                    <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                                                    <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">14.3%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="reveal-on-scroll stagger-3">
+                                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-[9.6rem] w-full">
+                                    <article class="vault-card relative z-10 flex flex-col overflow-hidden cursor-pointer h-full border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 bg-white/[0.03] backdrop-blur-xl shadow-2xl w-full">
+                                        <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart absolute bottom-0 left-0 w-full h-24 md:h-32 z-0 opacity-40 group-hover:opacity-80 group-hover:h-full" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="grad-usdt" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                                                    <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M0,150 L0,130 C150,140 200,30 400,20 L400,150 Z" fill="url(#grad-usdt)"></path>
+                                            <path d="M0,130 C150,140 200,30 400,20" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                                        </svg>
+                                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 h-full z-10 relative">
+                                            <div class="flex gap-3 md:gap-4 items-center">
+                                                <div class="flex w-12 h-12 md:w-14 md:h-14 rounded-full items-center justify-center shrink-0">
+                                                    <iconify-icon icon="cryptocurrency-color:usdt" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                                                </div>
+                                                <h3 class="text-lg md:text-2xl font-medium tracking-tight text-white font-inter">
+                                                    USDT</h3>
+                                            </div>
+                                            <div class="flex flex-col items-start md:items-end gap-1 md:gap-2 shrink-0 mt-auto md:mt-0">
+                                                <div class="contents">
+                                                    <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                                                    <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">12.5%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="reveal-on-scroll stagger-4">
+                                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-[9.6rem] w-full">
+                                    <article class="vault-card relative z-10 flex flex-col overflow-hidden cursor-pointer h-full border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 bg-white/[0.03] backdrop-blur-xl shadow-2xl w-full">
+                                        <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart absolute bottom-0 left-0 w-full h-24 md:h-32 z-0 opacity-40 group-hover:opacity-80 group-hover:h-full" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="grad-btc" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                                                    <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M0,150 L0,70 C100,30 200,120 400,40 L400,150 Z" fill="url(#grad-btc)"></path>
+                                            <path d="M0,70 C100,30 200,120 400,40" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                                        </svg>
+                                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 h-full z-10 relative">
+                                            <div class="flex gap-3 md:gap-4 items-center">
+                                                <div class="flex w-12 h-12 md:w-14 md:h-14 rounded-full items-center justify-center shrink-0">
+                                                    <iconify-icon icon="cryptocurrency-color:btc" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                                                </div>
+                                                <h3 class="text-lg md:text-2xl font-medium tracking-tight text-white font-inter">
+                                                    WBTC</h3>
+                                            </div>
+                                            <div class="flex flex-col items-start md:items-end gap-1 md:gap-2 shrink-0 mt-auto md:mt-0">
+                                                <div class="contents">
+                                                    <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                                                    <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">4.8%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="advantages-heading" class="flex flex-col justify-center gap-8 md:gap-24 min-h-[calc(100vh-5rem)]">
+                    <div class="flex flex-col text-center items-center gap-4 md:gap-6 reveal-on-scroll w-full">
+                        <h2 class="text-[1.875rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 w-full max-w-6xl pb-2" id="advantages-heading">
+                            One tool instead of countless protocols
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 relative z-10">
+
+                        <div class="reveal-on-scroll stagger-1 h-full">
+                            <div class="advantage-card feature-card group flex flex-col h-full border border-neutral-800/50 rounded-[1.5rem] md:rounded-[2.5rem] bg-[#111]/50 overflow-hidden">
+                                <div class="flex overflow-hidden md:px-12 md:pt-12 md:h-[30rem] bg-neutral-900/30 h-[25rem] border-neutral-800/50 border-b pt-6 pr-4 pl-4 relative items-end justify-center">
+                                    <div class="feature-panel flex flex-col overflow-hidden h-[22rem] md:h-[26rem] translate-y-6 md:translate-y-8 bg-[#101010] w-full max-w-[420px] border-neutral-800 border rounded-t-[1.5rem] md:rounded-t-[2rem] shadow-2xl relative">
+                                        <div class="absolute inset-0 pointer-events-none flex items-center justify-center -top-16 opacity-40" aria-hidden="true">
+                                            <div class="w-[350px] h-[350px] border border-white/[0.04] rounded-full absolute">
+                                            </div>
+                                            <div class="w-[250px] h-[250px] border border-white/[0.04] rounded-full absolute">
+                                            </div>
+                                            <div class="w-[150px] h-[150px] border border-white/[0.04] rounded-full absolute">
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col md:gap-8 md:px-8 w-full h-full z-10 pt-5 px-6 relative gap-6">
+                                            <span class="text-xs text-neutral-500 uppercase tracking-widest font-semibold text-center mt-2">How it works</span>
+                                            <div class="md:h-[200px] w-full h-[180px] max-w-[280px] mt-4 mx-auto relative scale-125">
+                                                <div class="absolute top-[20px] left-[40px] right-[40px] h-[1px] bg-neutral-800 -z-10">
+                                                </div>
+                                                <div class="absolute top-[20px] h-[100px] md:h-[120px] right-[40px] w-[1px] bg-neutral-800 -z-10">
+                                                </div>
+                                                <div class="absolute top-[120px] md:top-[140px] left-[40px] right-[40px] h-[1px] bg-neutral-800 -z-10">
+                                                </div>
+                                                <div class="absolute top-[20px] left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#101010] px-2 text-neutral-600">
+                                                    <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                                                </div>
+                                                <div class="absolute top-[70px] md:top-[80px] right-[40px] translate-x-1/2 -translate-y-1/2 bg-[#101010] py-2 text-neutral-600">
+                                                    <iconify-icon icon="solar:arrow-down-linear" width="14"></iconify-icon>
+                                                </div>
+                                                <div class="absolute top-[120px] md:top-[140px] left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#101010] px-2 text-neutral-600">
+                                                    <iconify-icon icon="solar:arrow-left-linear" width="14"></iconify-icon>
+                                                </div>
+                                                <div class="absolute top-0 left-0 w-[5rem] flex flex-col items-center gap-2">
+                                                    <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                                                        <iconify-icon icon="solar:wallet-linear" class="text-neutral-400 w-[16px] h-[16px]" width="16" height="16" style="color: rgb(94, 234, 212);"></iconify-icon>
+                                                    </div>
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 text-center">Your<br> wallet</span>
+                                                </div>
+                                                <div class="absolute top-0 right-0 w-[5rem] flex flex-col items-center gap-2">
+                                                    <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                                                        <iconify-icon icon="solar:programming-linear" class="text-teal-300 w-[16px] h-[16px]"></iconify-icon>
+                                                    </div>
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 text-center">RStake<br>smart contract</span>
+                                                </div>
+                                                <div class="absolute top-[100px] md:top-[120px] right-0 w-[5rem] flex flex-col items-center gap-2">
+                                                    <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                                                        <iconify-icon icon="solar:layers-linear" class="text-neutral-400 w-[16px] h-[16px]" width="16" height="16" style="color: rgb(94, 234, 212);"></iconify-icon>
+                                                    </div>
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 text-center">DeFi<br>protocols</span>
+                                                </div>
+                                                <div class="absolute top-[100px] md:top-[120px] left-0 w-[5rem] flex flex-col items-center gap-2">
+                                                    <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                                                        <iconify-icon icon="solar:hand-money-linear" class="text-teal-400 w-[16px] h-[16px]"></iconify-icon>
+                                                    </div>
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 text-center">Yield<br>to you</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3 md:gap-5 md:p-10 text-left p-6">
+                                    <h3 class="md:text-2xl text-lg font-medium text-white tracking-tight font-inter">
+                                        Your funds stay under your control</h3>
+                                    <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">RStake has
+                                        no direct access to deposits. Funds are only allocated to audited, battle-tested
+                                        protocols.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reveal-on-scroll stagger-2 h-full">
+                            <div class="advantage-card feature-card group flex flex-col h-full border border-neutral-800/50 rounded-[1.5rem] md:rounded-[2.5rem] bg-[#111]/50 overflow-hidden">
+                                <div class="flex overflow-hidden md:px-12 md:pt-12 md:h-[30rem] bg-neutral-900/30 h-[25rem] border-neutral-800/50 border-b pt-6 pr-4 pl-4 relative items-end justify-center">
+                                    <div class="feature-panel flex flex-col overflow-hidden md:h-[26rem] md:translate-y-8 md:rounded-t-[2rem] md:p-6 bg-[#111111] w-full h-[22rem] max-w-[420px] border-neutral-800 border rounded-t-[1.5rem] pt-5 pr-5 pb-5 pl-5 relative shadow-2xl translate-y-6">
+                                        <div class="flex flex-col mb-5 md:mb-6 mt-1">
+                                            <span class="text-xs uppercase font-semibold text-neutral-500 tracking-widest text-center mb-3">Strategy allocation</span>
+                                            <div class="border border-white/5 rounded-2xl p-4 bg-white/[0.02] flex gap-3 md:gap-4 hover:bg-white/[0.04] transition-colors cursor-default">
+                                                <div class="flex flex-col gap-2 flex-[4.5]">
+                                                    <div class="flex items-center justify-between">
+                                                        <span class="text-xs font-medium">Staking</span>
+                                                        <span class="text-xs font-semibold">50%</span>
+                                                    </div>
+                                                    <div class="h-1.5 overflow-hidden bg-white/5 w-full border-white/5 border rounded-full">
+                                                        <div class="h-full bg-white/80 rounded-full w-[45%]"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex flex-col gap-2 flex-[3.5]">
+                                                    <div class="flex items-center justify-between">
+                                                        <span class="text-xs font-medium">Funding</span>
+                                                        <span class="text-xs font-semibold">30%</span>
+                                                    </div>
+                                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                                        <div class="bg-teal-500 w-[35%] h-full rounded-full"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex flex-col gap-2 flex-[2]">
+                                                    <div class="flex items-center justify-between">
+                                                        <span class="text-xs font-medium">Pools</span>
+                                                        <span class="text-xs font-semibold">20%</span>
+                                                    </div>
+                                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                                        <div class="h-full bg-white/30 rounded-full w-[20%]"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-col mb-5 md:mb-6 mt-2">
+                                            <span class="text-xs uppercase font-semibold text-neutral-500 tracking-widest text-center pt-3 pb-3 -translate-y-3 block">Protocols in use</span>
+                                            <div class="grid grid-cols-4 gap-2 md:gap-3">
+                                                <div class="flex flex-col gap-1.5 md:p-3 hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer border-white/5 border rounded-xl pt-2 pr-2 pb-2 pl-2 items-center justify-center text-xs">
+                                                    Lido</div>
+                                                <div class="flex flex-col items-center justify-center gap-1.5 p-2 md:p-3 border border-white/5 rounded-xl hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer">
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 tracking-tight text-center">yieldbasis</span>
+                                                </div>
+                                                <div class="flex flex-col gap-1.5 p-2 md:p-3 hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer border-white/5 border rounded-xl items-center justify-center">
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 tracking-tight text-center">HyperLiquid</span>
+                                                </div>
+                                                <div class="flex flex-col md:p-3 hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer border-white/5 border rounded-xl pt-2 pr-2 pb-2 pl-2 items-center justify-center">
+                                                    <span class="text-xs leading-tight font-medium text-neutral-400 tracking-tight text-center">UniSwap</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-col sm:flex-row gap-3 md:gap-4 mt-auto">
+                                            <div class="flex-1 flex flex-col hover:bg-white/[0.04] transition-colors cursor-default -translate-y-4 text-xs border-white/5 border rounded-2xl p-3 md:p-4 justify-center">
+                                                <div class="flex flex-col gap-3">
+                                                    <div class="flex items-center justify-between">
+                                                        <span class="text-sm font-normal text-neutral-300">Auto-compound</span>
+                                                        <div class="relative flex items-center justify-center w-6 h-6">
+                                                            <span class="absolute inline-flex h-full w-full rounded-md bg-teal-500 opacity-20 animate-ping-slow"></span>
+                                                            <div class="relative w-5 h-5 rounded-[4px] bg-teal-500/30 border border-teal-400/60 shadow-[0_0_12px_rgba(45,212,191,0.5)] flex items-center justify-center">
+                                                                <div class="w-1.5 h-1.5 rounded-full bg-teal-300"></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex justify-between items-center">
+                                                        <span class="text-sm font-normal text-neutral-300">Auto-rebalance</span>
+                                                        <div class="relative flex items-center justify-center w-6 h-6">
+                                                            <span class="absolute inline-flex h-full w-full rounded-md bg-teal-500 opacity-20 animate-ping-slow" style="animation-delay: 700ms;"></span>
+                                                            <div class="relative w-5 h-5 rounded-[4px] bg-teal-500/30 border border-teal-400/60 shadow-[0_0_12px_rgba(45,212,191,0.5)] flex items-center justify-center">
+                                                                <div class="w-1.5 h-1.5 rounded-full bg-teal-300"></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3 md:gap-5 p-6 md:p-10 text-left">
+                                    <h3 class="md:text-2xl text-lg font-medium text-white tracking-tight font-inter">
+                                        Yield without manual management</h3>
+                                    <p class="md:text-xl leading-relaxed text-lg text-neutral-400 font-inter">RStake
+                                        selects optimal strategies and automatically reinvests profits. Supported DeFi
+                                        activities: staking, restaking, lending, liquidity pools.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="stories-heading" class="flex flex-col justify-center md:gap-24 gap-8 min-h-[calc(100vh-5rem)]">
+                    <h2 class="reveal-on-scroll text-[1.875rem] leading-tight bg-clip-text font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 pb-2 md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem]" id="stories-heading">
+                        Three simple<br>steps to start
+                    </h2>
+
+                    <div class="reveal-on-scroll stagger-1 flex flex-col gap-6 md:gap-10">
+                        <div id="story-container" class="relative w-full overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] border border-neutral-800/80 bg-neutral-900/20 min-h-[36rem] md:min-h-[48rem] lg:min-h-[40rem] flex flex-col" role="tabpanel" aria-live="polite">
+
+                            <div class="absolute top-4 inset-x-4 z-40 flex md:hidden items-center justify-center gap-1.5" role="group">
+                                <button onclick="goToStory(0)" id="story-dot-mobile-0" class="h-1 rounded-full transition-all duration-300 bg-white flex-1 cursor-pointer"></button>
+                                <button onclick="goToStory(1)" id="story-dot-mobile-1" class="h-1 rounded-full transition-all duration-300 bg-white/30 flex-1 cursor-pointer"></button>
+                                <button onclick="goToStory(2)" id="story-dot-mobile-2" class="h-1 rounded-full transition-all duration-300 bg-white/30 flex-1 cursor-pointer"></button>
+                            </div>
+
+                            <div class="absolute inset-0 z-30 flex pointer-events-none" aria-hidden="true">
+                                <div class="pointer-events-auto cursor-pointer w-1/3 h-full" onclick="prevStory()">
+                                </div>
+                                <div class="w-1/3 h-full"></div>
+                                <div class="cursor-pointer pointer-events-auto w-1/3 h-full" onclick="nextStory()">
+                                </div>
+                            </div>
+
+                            <div class="story-slide slide-visible flex flex-col md:flex-row md:gap-12 lg:gap-24 md:pt-16 md:p-16 lg:p-20 pt-10 pr-6 pb-6 pl-6 absolute top-0 right-0 bottom-0 left-0 gap-x-6 gap-y-6 items-center justify-center" id="story-slide-0">
+                                <div class="flex-shrink-0 w-full max-w-sm md:max-w-[460px]">
+                                    <div class="bg-[#101010] border border-neutral-800 rounded-[1.5rem] md:rounded-3xl overflow-hidden shadow-2xl relative z-20">
+                                        <div class="bg-neutral-900/60 border-b border-neutral-800 px-4 py-3 md:px-6 md:py-5 flex items-center justify-between">
+
+                                        </div>
+                                        <div class="p-5 md:p-10 flex flex-col gap-5 md:gap-8">
+                                            <div class="text-center py-1 md:py-2">
+                                                <div class="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-white/10 to-white/0 border border-neutral-700 flex items-center justify-center mx-auto mb-4 md:mb-6">
+                                                    <iconify-icon icon="solar:wallet-linear" class="text-base md:text-2xl text-slate-50"></iconify-icon>
+                                                </div>
+                                                <p class="text-lg md:text-xl text-white font-normal font-inter">Connect
+                                                    wallet</p>
+                                            </div>
+                                            <div class="flex flex-col gap-2 md:gap-4">
+                                                <div class="flex items-center justify-between bg-white/5 border border-neutral-800 rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 cursor-pointer hover:bg-white/[0.08] transition-colors">
+                                                    <div class="flex items-center gap-3 md:gap-4">
+                                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTAgMTJDMCA1LjM3MjU4IDUuMzcyNTggMCAxMiAwQzE4LjYyNzQgMCAyNCA1LjM3MjU4IDI0IDEyQzI0IDE4LjYyNzQgMTguNjI3NCAyNCAxMiAyNEM1LjM3MjU4IDI0IDAgMTguNjI3NCAwIDEy
+     WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE4Ljc5ODcgNUwxMi45MDYxIDkuMzc2NDlMMTMuOTk1OCA2Ljc5NDQyTDE4Ljc5ODcgNVoiIGZpbGw9IiNFMjc2MUIiIHN0cm9rZT0iI0UyNzYxQiIgc3Ryb2tlLXdpZHRoPSIwLjA1OTIyMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNNS4xOTUzMiA1TDExLjA0MDUg
+     OS40MTc5NUwxMC4wMDQxIDYuNzk0NDJMNS4xOTUzMiA1Wk0xNi42Nzg0IDE1LjE0NDdMMTUuMTA5MSAxNy41NDkxTDE4LjQ2NjkgMTguNDczTDE5LjQzMjIgMTUuMTk4TDE2LjY3ODQgMTUuMTQ0N1pNNC41NzM0OSAxNS4xOThMNS41MzI4OCAxOC40NzNMOC44OTA3NiAxNy41NDkxTDcuMzIxMzggMTUuMTQ0N0w0LjU3MzQ5IDE1LjE5OFoiIGZpbGw9IiNFNDc2MUIiIHN0cm9rZT0i
+     I0U0NzYxQiIgc3Ryb2tlLXdpZHRoPSIwLjA1OTIyMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNOC43MDE0NSAxMS4wODIxTDcuNzY1NzUgMTIuNDk3NUwxMS4wOTk5IDEyLjY0NTVMMTAuOTgxNSA5LjA2MjU5TDguNzAxNDUgMTEuMDgyMVpNMTUuMjkyOCAxMS4wODIxTDEyLjk4MzIgOS4wMjExM0wxMi45MDYyIDEy
+     LjY0NTVMMTYuMjM0NSAxMi40OTc1TDE1LjI5MjggMTEuMDgyMVpNOC44OTA5NiAxNy41NDkxTDEwLjg5MjcgMTYuNTcxOUw5LjE2MzM4IDE1LjIyMTdMOC44OTA5NiAxNy41NDkxWk0xMy4xMDE2IDE2LjU3MTlMMTUuMTA5MyAxNy41NDkxTDE0LjgzMDkgMTUuMjIxN0wxMy4xMDE2IDE2LjU3MTlaIiBmaWxsPSIjRTQ3NjFCIiBzdHJva2U9IiNFNDc2MUIiIHN0cm9rZS13aWR0aD0i
+     MC4wNTkyMjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTE1LjEwOTIgMTcuNTQ5MUwxMy4xMDE1IDE2LjU3MkwxMy4yNjE0IDE3Ljg4MDhMMTMuMjQzNyAxOC40MzE1TDE1LjEwOTIgMTcuNTQ5MVpNOC44OTA4NyAxNy41NDkxTDEwLjc1NjQgMTguNDMxNUwxMC43NDQ1IDE3Ljg4MDhMMTAuODkyNiAxNi41NzJMOC44
+     OTA4NyAxNy41NDkxWiIgZmlsbD0iI0Q3QzFCMyIgc3Ryb2tlPSIjRDdDMUIzIiBzdHJva2Utd2lkdGg9IjAuMDU5MjIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMC43ODYgMTQuMzU3MUw5LjExNTk3IDEzLjg2NTVMMTAuMjk0NSAxMy4zMjY2TDEwLjc4NiAxNC4zNTcxWk0xMy4yMDgyIDE0LjM1NzFMMTMuNjk5
+     NyAxMy4zMjY2TDE0Ljg4NDIgMTMuODY1NUwxMy4yMDgyIDE0LjM1NzFaIiBmaWxsPSIjMjMzNDQ3IiBzdHJva2U9IiMyMzM0NDciIHN0cm9rZS13aWR0aD0iMC4wNTkyMjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTguODkwOTEgMTcuNTQ5Mkw5LjE3NTE4IDE1LjE0NDdMNy4zMjE1MyAxNS4xOThMOC44OTA5MSAx
+     Ny41NDkyWk0xNC44MjQ5IDE1LjE0NDdMMTUuMTA5MiAxNy41NDkyTDE2LjY3ODYgMTUuMTk4TDE0LjgyNDkgMTUuMTQ0N1pNMTYuMjM0NCAxMi40OTc1TDEyLjkwNjIgMTIuNjQ1NkwxMy4yMTQxIDE0LjM1NzFMMTMuNzA1NiAxMy4zMjY2TDE0Ljg5MDEgMTMuODY1NkwxNi4yMzQ0IDEyLjQ5NzVaTTkuMTE1OTUgMTMuODY1NkwxMC4zMDA0IDEzLjMyNjZMMTAuNzg2IDE0LjM1NzFM
+     MTEuMDk5OSAxMi42NDU2TDcuNzY1NyAxMi40OTc1TDkuMTE1OTUgMTMuODY1NloiIGZpbGw9IiNDRDYxMTYiIHN0cm9rZT0iI0NENjExNiIgc3Ryb2tlLXdpZHRoPSIwLjA1OTIyMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNNy43NjU3NSAxMi40OTc1TDkuMTYzMzggMTUuMjIxN0w5LjExNiAxMy44NjU2TDcuNzY1
+     NzUgMTIuNDk3NVpNMTQuODkwMSAxMy44NjU2TDE0LjgzMDkgMTUuMjIxN0wxNi4yMzQ1IDEyLjQ5NzVMMTQuODkwMSAxMy44NjU2Wk0xMS4wOTk5IDEyLjY0NTZMMTAuNzg2MSAxNC4zNTcxTDExLjE3NjkgMTYuMzc2NkwxMS4yNjU4IDEzLjcxNzVMMTEuMDk5OSAxMi42NDU2Wk0xMi45MDYyIDEyLjY0NTZMMTIuNzQ2MyAxMy43MTE2TDEyLjgxNzQgMTYuMzc2NkwxMy4yMTQyIDE0
+     LjM1NzFMMTIuOTA2MiAxMi42NDU2WiIgZmlsbD0iI0U0NzUxRiIgc3Ryb2tlPSIjRTQ3NTFGIiBzdHJva2Utd2lkdGg9IjAuMDU5MjIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMy4yMTQxIDE0LjM1NzFMMTIuODE3MyAxNi4zNzY2TDEzLjEwMTYgMTYuNTcyTDE0LjgzMDkgMTUuMjIxOEwxNC44OTAxIDEzLjg2
+     NTZMMTMuMjE0MSAxNC4zNTcxWk05LjExNTk3IDEzLjg2NTZMOS4xNjMzNCAxNS4yMjE4TDEwLjg5MjYgMTYuNTcyTDExLjE3NjkgMTYuMzc2NkwxMC43ODYgMTQuMzU3MUw5LjExNTk3IDEzLjg2NTZaIiBmaWxsPSIjRjY4NTFCIiBzdHJva2U9IiNGNjg1MUIiIHN0cm9rZS13aWR0aD0iMC4wNTkyMjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91
+     bmQiLz4KPHBhdGggZD0iTTEzLjI0MzcgMTguNDMxNUwxMy4yNjE0IDE3Ljg4MDdMMTMuMTEzNCAxNy43NTA0SDEwLjg4MDdMMTAuNzQ0NSAxNy44ODA3TDEwLjc1NjQgMTguNDMxNUw4Ljg5MDg3IDE3LjU0OTFMOS41NDIzMSAxOC4wODIxTDEwLjg2MyAxOUgxMy4xMzEyTDE0LjQ1NzcgMTguMDgyMUwxNS4xMDkyIDE3LjU0OTFMMTMuMjQzNyAxOC40MzE1WiIgZmlsbD0iI0MwQUQ5
+     RSIgc3Ryb2tlPSIjQzBBRDlFIiBzdHJva2Utd2lkdGg9IjAuMDU5MjIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMy4xMDE1IDE2LjU3MTlMMTIuODE3MyAxNi4zNzY1SDExLjE3NjhMMTAuODkyNiAxNi41NzE5TDEwLjc0NDUgMTcuODgwN0wxMC44ODA3IDE3Ljc1MDRIMTMuMTEzNEwxMy4yNjE0IDE3Ljg4MDdM
+     MTMuMTAxNSAxNi41NzE5WiIgZmlsbD0iIzE2MTYxNiIgc3Ryb2tlPSIjMTYxNjE2IiBzdHJva2Utd2lkdGg9IjAuMDU5MjIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOS4wNDc0IDkuNjYwNzZMMTkuNTUwOCA3LjI0NDUxTDE4Ljc5ODcgNUwxMy4xMDE1IDkuMjI4NDRMMTUuMjkyNyAxMS4wODIxTDE4LjM5IDEx
+     Ljk4ODJMMTkuMDc3IDExLjE4ODdMMTguNzgwOSAxMC45NzU1TDE5LjI1NDcgMTAuNTQzMkwxOC44ODc1IDEwLjI1ODlMMTkuMzYxMyA5Ljg5NzY1TDE5LjA0NzQgOS42NjA3NlpNNC40NDkyMiA3LjI0NDUxTDQuOTUyNiA5LjY2MDc2TDQuNjMyODEgOS44OTc2NUw1LjEwNjU4IDEwLjI1ODlMNC43NDUzMyAxMC41NDMyTDUuMjE5MSAxMC45NzU1TDQuOTIyOTkgMTEuMTg4N0w1LjYw
+     NDA0IDExLjk4ODJMOC43MDEzNSAxMS4wODIxTDEwLjg5MjYgOS4yMjg0NEw1LjE5NTQxIDVMNC40NDkyMiA3LjI0NDUxWiIgZmlsbD0iIzc2M0QxNiIgc3Ryb2tlPSIjNzYzRDE2IiBzdHJva2Utd2lkdGg9IjAuMDU5MjIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOC4zODk5IDExLjk4ODJMMTUuMjkyNiAxMS4w
+     ODIxTDE2LjIzNDMgMTIuNDk3NUwxNC44MzA3IDE1LjIyMTdMMTYuNjc4NCAxNS4xOThIMTkuNDMyMkwxOC4zODk5IDExLjk4ODJaTTguNzAxMjUgMTEuMDgyMUw1LjYwMzk1IDExLjk4ODJMNC41NzM0OSAxNS4xOThINy4zMjEzOEw5LjE2MzE4IDE1LjIyMTdMNy43NjU1NCAxMi40OTc1TDguNzAxMjUgMTEuMDgyMVpNMTIuOTA2IDEyLjY0NTZMMTMuMTAxNCA5LjIyODQ1TDE0LjAw
+     MTYgNi43OTQ0M0gxMC4wMDQxTDEwLjg5MjUgOS4yMjg0NUwxMS4wOTk3IDEyLjY0NTZMMTEuMTcwOCAxMy43MjM0TDExLjE3NjcgMTYuMzc2NUgxMi44MTcyTDEyLjgyOSAxMy43MjM0TDEyLjkwNiAxMi42NDU2WiIgZmlsbD0iI0Y2ODUxQiIgc3Ryb2tlPSIjRjY4NTFCIiBzdHJva2Utd2lkdGg9IjAuMDU5MjIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpv
+     aW49InJvdW5kIi8+Cjwvc3ZnPgo=" class="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover">
+                                                        <span class="text-base md:text-lg text-white font-medium font-inter">MetaMask</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-3 md:gap-4 bg-white/5 border border-neutral-800 rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 cursor-pointer hover:bg-white/[0.08] transition-colors">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2x
+  pcC1wYXRoPSJ1cmwoI2NsaXAwXzc0MV8yNzUxKSI+CjxtYXNrIGlkPSJtYXNrMF83NDFfMjc1MSIgc3R5bGU9Im1hc2stdHlwZTpsdW1pbmFuY2UiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiI+CjxwYXRoIGQ9Ik0zMiAxNkMzMiA3LjE2MzQ0IDI0LjgzNjYgMCAxNiAwQzcuMTYzNDQgMCAwIDcuMTYzNDQgMCAxNkMwIDI0Lj
+  gzNjYgNy4xNjM0NCAzMiAxNiAzMkMyNC44MzY2IDMyIDMyIDI0LjgzNjYgMzIgMTZaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfNzQxXzI3NTEpIj4KPHBhdGggZD0iTTMyIDE2QzMyIDcuMTYzNDQgMjQuODM2NiAwIDE2IDBDNy4xNjM0NCAwIDAgNy4xNjM0NCAwIDE2QzAgMjQuODM2NiA3LjE2MzQ0IDMyIDE2IDMyQzI0LjgzNjYgMzIgMzIgMjQuODM2N
+  iAzMiAxNloiIGZpbGw9IiM3MDg0RkYiLz4KPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjBfZF83NDFfMjc1MSkiPgo8cGF0aCBkPSJNMjcuNjAxOSAxNy4zODc2QzI4LjUyMTYgMTUuMzI2MSAyMy45NzQ4IDkuNTY2MzIgMTkuNjMxIDcuMTY2NzZDMTYuODkyOSA1LjMwNzc5IDE0LjAzOTkgNS41NjMxOCAxMy40NjIgNi4zNzkzOEMxMi4xOTQgOC4xNzA2OSAxNy42NjExIDkuNjg4NTEgMjEuMzE3
+  NCAxMS40NTk3QzIwLjUzMTQgMTEuODAyMiAxOS43OTA4IDEyLjQxNjkgMTkuMzU1MiAxMy4yMDI5QzE3Ljk5MjEgMTEuNzA5OCAxNS4wMDAzIDEwLjQyMzkgMTEuNDg5NyAxMS40NTk3QzkuMTIzOTcgMTIuMTU3NyA3LjE1NzkxIDEzLjgwMzIgNi4zOTgwNCAxNi4yODg1QzYuMjEzMzcgMTYuMjA2MiA2LjAwODk0IDE2LjE2MDQgNS43OTM4NyAxNi4xNjA0QzQuOTcxNDIgMTYuMTYwNCA0LjM
+  wNDY5IDE2LjgyOTQgNC4zMDQ2OSAxNy42NTQ2QzQuMzA0NjkgMTguNDc5OSA0Ljk3MTQyIDE5LjE0ODggNS43OTM4NyAxOS4xNDg4QzUuOTQ2MzIgMTkuMTQ4OCA2LjQyMjk4IDE5LjA0NjMgNi40MjI5OCAxOS4wNDYzTDE0LjAzOTkgMTkuMTAxNkMxMC45OTM3IDIzLjk1MDQgOC41ODYzNSAyNC42NTkxIDguNTg2MzUgMjUuNDk5MkM4LjU4NjM1IDI2LjMzOTIgMTAuODg5OCAyNi4xMTE2ID
+  ExLjc1NDcgMjUuNzk4NEMxNS44OTQ5IDI0LjI5OTUgMjAuMzQxNyAxOS42MjggMjEuMTA0OCAxOC4yODMzQzI0LjMwOTIgMTguNjg0NCAyNy4wMDIyIDE4LjczMTggMjcuNjAxOSAxNy4zODc2WiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzc0MV8yNzUxKSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIxLjMwMjkgMTEuNDUzOEMyMS4zM
+  DY3IDExLjQ1NTUgMjEuMzEwNiAxMS40NTcxIDIxLjMxNDQgMTEuNDU4OEMyMS40ODM5IDExLjM5MTggMjEuNDU2NSAxMS4xNDA3IDIxLjQwOTkgMTAuOTQzNUMyMS4zMDMgMTAuNDkwMSAxOS40NTc1IDguNjYxNjUgMTcuNzI0NSA3Ljg0MjY1QzE1LjM2MjkgNi43MjY2NSAxMy42MjQgNi43ODQyMSAxMy4zNjcyIDcuMjk4NjVDMTMuODQ3MiA4LjI4ODIxIDE2LjA3NzkgOS4yMTcyNyAxOC40
+  MDc3IDEwLjE4NzZDMTkuMzk3MSAxMC41OTk2IDIwLjQwNDMgMTEuMDE5MSAyMS4zMDI5IDExLjQ1MzhaIiBmaWxsPSJ1cmwoI3BhaW50MV9saW5lYXJfNzQxXzI3NTEpIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTguMzIyOCAyMS40MTY3QzE3Ljg0NTMgMjEuMjMzNyAxNy4zMDYgMjEuMDY1OCAxNi42OTI5IDIwLjkxMzNDMTcuMzQ2OSA
+  xOS43MzkzIDE3LjQ4NDEgMTguMDAxMSAxNi44NjY1IDE2LjkwMjJDMTUuOTk5OCAxNS4zNTk5IDE0LjkxMTcgMTQuNTM5MSAxMi4zODM0IDE0LjUzOTFDMTAuOTkyOCAxNC41MzkxIDcuMjQ4NzcgMTUuMDA5IDcuMTgyMjcgMTguMTQ1QzcuMTc1MzQgMTguNDczOCA3LjE4MjA5IDE4Ljc3NTEgNy4yMDU3NyAxOS4wNTIxTDE0LjA0MyAxOS4xMDE5QzEzLjEyMSAyMC41Njk0IDEyLjI1NzUgMj
+  EuNjU3NyAxMS41MDE2IDIyLjQ4NTJDMTIuNDA5MiAyMi43MTg2IDEzLjE1ODEgMjIuOTE0NCAxMy44NDU3IDIzLjA5NDNDMTQuNDk3OCAyMy4yNjQ4IDE1LjA5NDYgMjMuNDIwOSAxNS43MTkzIDIzLjU4MDlDMTYuNjYyIDIyLjg5MTggMTcuNTQ4MyAyMi4xNDA0IDE4LjMyMjggMjEuNDE2N1oiIGZpbGw9InVybCgjcGFpbnQyX2xpbmVhcl83NDFfMjc1MSkiLz4KPHBhdGggZD0iTTYuMzA4N
+  zQgMTguNzI4M0M2LjU4ODA1IDIxLjExMDUgNy45MzczNiAyMi4wNDQxIDEwLjY5NDYgMjIuMzIwNUMxMy40NTE5IDIyLjU5NjggMTUuMDMzNSAyMi40MTE0IDE3LjEzOTEgMjIuNjAzNkMxOC44OTc3IDIyLjc2NDEgMjAuNDY4IDIzLjY2MzMgMjEuMDUwNSAyMy4zNTI2QzIxLjU3NDcgMjMuMDczIDIxLjI4MTQgMjIuMDYyNiAyMC41Nzk5IDIxLjQxNDRDMTkuNjcwNiAyMC41NzQxIDE4LjQx
+  MjEgMTkuOTkgMTYuMTk3NyAxOS43ODI2QzE2LjYzOSAxOC41NzAyIDE2LjUxNTQgMTYuODcwMyAxNS44Mjk5IDE1Ljk0NTVDMTQuODM4OSAxNC42MDgyIDEzLjAwOTcgMTQuMDAzNiAxMC42OTQ2IDE0LjI2NzhDOC4yNzU4NiAxNC41NDM4IDUuOTU4MjEgMTUuNzM4NiA2LjMwODc0IDE4LjcyODNaIiBmaWxsPSJ1cmwoI3BhaW50M19saW5lYXJfNzQxXzI3NTEpIi8+CjwvZz4KPC9nPgo8L2c
+  +CjxkZWZzPgo8ZmlsdGVyIGlkPSJmaWx0ZXIwX2RfNzQxXzI3NTEiIHg9Ii03Ny42MTUzIiB5PSItNzYuMTYwMiIgd2lkdGg9IjE4Ny4yNTQiIGhlaWdodD0iMTg0LjE2MiIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPg
+  o8ZmVDb2xvck1hdHJpeCBpbj0iU291cmNlQWxwaGEiIHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAxMjcgMCIgcmVzdWx0PSJoYXJkQWxwaGEiLz4KPGZlT2Zmc2V0Lz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNDAuOTYiLz4KPGZlQ29tcG9zaXRlIGluMj0iaGFyZEFscGhhIiBvcGVyYXRvcj0ib3V0Ii8+CjxmZUNvb
+  G9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAuMTUxOTMzIDAgMCAwIDAgMC4yMzkyMzggMCAwIDAgMCAwLjQ5MDI0MSAwIDAgMCAwLjU0IDAiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJlZmZlY3QxX2Ryb3BTaGFkb3dfNzQxXzI3NTEiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3Jh
+  cGhpYyIgaW4yPSJlZmZlY3QxX2Ryb3BTaGFkb3dfNzQxXzI3NTEiIHJlc3VsdD0ic2hhcGUiLz4KPC9maWx0ZXI+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl83NDFfMjc1MSIgeDE9IjExLjIxNDIiIHkxPSIxNS41NjIiIHgyPSIyNy40MTE5IiB5Mj0iMjAuMTM5OSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSJ3aGl0ZSIvPgo
+  8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IndoaXRlIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQxX2xpbmVhcl83NDFfMjc1MSIgeDE9IjI0LjY3NDUiIHkxPSIxNS4yNTE4IiB4Mj0iMTIuOTUzNiIgeTI9IjMuNTQxNjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzg2OTdGRiIvPgo8c3RvcCBvZm
+  ZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4Njk3RkYiIHN0b3Atb3BhY2l0eT0iMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfNzQxXzI3NTEiIHgxPSIxOC42NDc4IiB5MT0iMjEuODI2MSIgeDI9IjcuNDA4MDIiIHkyPSIxNS4zODU5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4Njk3RkYiL
+  z4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODY5N0ZGIiBzdG9wLW9wYWNpdHk9IjAiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDNfbGluZWFyXzc0MV8yNzUxIiB4MT0iMTIuMTgyNyIgeTE9IjE1LjQzOTQiIHgyPSIxOS43OTkxIiB5Mj0iMjUuMDg0MyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9y
+  PSJ3aGl0ZSIvPgo8c3RvcCBvZmZzZXQ9IjAuOTgzODk1IiBzdG9wLWNvbG9yPSIjRDFEOEZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNzQxXzI3NTEiPgo8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Rabby Wallet" class="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover">
+                                                    <span class="text-base md:text-lg text-white font-medium font-inter">Rabby Wallet</span>
+                                                </div>
+                                                <div class="flex items-center gap-3 md:gap-4 bg-white/5 border border-neutral-800 rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 cursor-pointer hover:bg-white/[0.08] transition-colors">
+                                                    <img src="  data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIHdpZHRoPSI0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1
+  sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxjbGlwUGF0aCBpZD0iYSI+PHBhdGggZD0ibTAgMGg0MDB2NDAwaC00MDB6Ii8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjYSkiPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgZmlsbD0iIzMzOTZmZiIgcj0iMTk5LjUiIHN0cm9rZT0iIzY2YjFmZiIvPjxwYXRoIGQ9Im0xMjIuNTE5IDE0OC45NjVjNDIuNz
+  kxLTQxLjcyOSAxMTIuMTcxLTQxLjcyOSAxNTQuOTYyIDBsNS4xNSA1LjAyMmMyLjE0IDIuMDg2IDIuMTQgNS40NjkgMCA3LjU1NWwtMTcuNjE3IDE3LjE4Yy0xLjA3IDEuMDQzLTIuODA0IDEuMDQzLTMuODc0IDBsLTcuMDg3LTYuOTExYy0yOS44NTMtMjkuMTExLTc4LjI1My0yOS4xMTEtMTA4LjEwNiAwbC03LjU5IDcuNDAxYy0xLjA3IDEuMDQzLTIuODA0IDEuMDQzLTMuODc0IDBsLTE3L
+  jYxNy0xNy4xOGMtMi4xNC0yLjA4Ni0yLjE0LTUuNDY5IDAtNy41NTV6bTE5MS4zOTcgMzUuNTI5IDE1LjY3OSAxNS4yOWMyLjE0IDIuMDg2IDIuMTQgNS40NjkgMCA3LjU1NWwtNzAuNyA2OC45NDRjLTIuMTM5IDIuMDg3LTUuNjA4IDIuMDg3LTcuNzQ4IDBsLTUwLjE3OC00OC45MzFjLS41MzUtLjUyMi0xLjQwMi0uNTIyLTEuOTM3IDBsLTUwLjE3OCA0OC45MzFjLTIuMTM5IDIuMDg3LTUu
+  NjA4IDIuMDg3LTcuNzQ4IDBsLTcwLjcwMTUtNjguOTQ1Yy0yLjEzOTYtMi4wODYtMi4xMzk2LTUuNDY5IDAtNy41NTVsMTUuNjc5NS0xNS4yOWMyLjEzOTYtMi4wODYgNS42MDg1LTIuMDg2IDcuNzQ4MSAwbDUwLjE3ODkgNDguOTMyYy41MzUuNTIyIDEuNDAyLjUyMiAxLjkzNyAwbDUwLjE3Ny00OC45MzJjMi4xMzktMi4wODcgNS42MDgtMi4wODcgNy43NDggMGw1MC4xNzkgNDguOTMyYy4
+  1MzUuNTIyIDEuNDAyLjUyMiAxLjkzNyAwbDUwLjE3OS00OC45MzFjMi4xMzktMi4wODcgNS42MDgtMi4wODcgNy43NDggMHoiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" alt="WalletConnect" class="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover">
+                                                    <span class="text-base md:text-lg text-white font-medium font-inter">WalletConnect</span>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3 md:gap-6 max-w-lg text-left items-start z-20">
+                                    <h3 class="text-lg md:text-3xl font-medium text-white tracking-tight font-inter">1.
+                                        Connect your wallet</h3>
+                                    <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">MetaMask,
+                                        Rabby Wallet, Trust Wallet, Ledger, WalletConnect and more.</p>
+                                </div>
+                            </div>
+
+                            <div class="story-slide slide-hidden flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 lg:gap-24 p-6 pt-10 md:pt-16 md:p-16 lg:p-20 absolute inset-0" id="story-slide-1">
+                                <div class="flex-shrink-0 w-full max-w-sm md:max-w-[475px]">
+                                    <div class="bg-[#101010] border border-neutral-800 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-2xl w-full relative z-20">
+                                        <div class="bg-neutral-900/60 border-b border-neutral-800 px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
+                                        </div>
+                                        <div class="p-4 md:p-6 flex flex-col gap-3 md:gap-4">
+                                            <div class="flex gap-1 p-1 bg-[#161616] border border-white/[0.05] rounded-xl md:rounded-2xl">
+                                                <button class="flex-1 flex items-center justify-center gap-2 bg-white shadow-sm rounded-lg md:rounded-xl py-2.5 md:py-3.5 text-black">
+                          <iconify-icon icon="cryptocurrency-color:eth" width="20" class="md:w-[24px]"></iconify-icon>
+                          <span class="text-sm md:text-base font-medium tracking-tight font-inter">ETH</span>
+                        </button>
+                                                <button class="flex-1 flex items-center justify-center gap-2 hover:bg-white/[0.08] transition-colors rounded-lg md:rounded-xl py-2.5 md:py-3.5 text-neutral-400">
+                          <iconify-icon icon="cryptocurrency-color:btc" width="20" class="md:w-[24px]"></iconify-icon>
+                          <span class="text-sm md:text-base font-medium tracking-tight font-inter">BTC</span>
+                        </button>
+                                                <button class="flex-1 flex items-center justify-center gap-2 hover:bg-white/[0.08] transition-colors rounded-lg md:rounded-xl py-2.5 md:py-3.5 text-neutral-400">
+                          <iconify-icon icon="cryptocurrency-color:usdc" width="20" class="md:w-[24px]"></iconify-icon>
+                          <span class="text-sm md:text-base font-medium tracking-tight font-inter">USDC</span>
+                        </button>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-3 md:gap-4 mt-1 md:mt-2">
+                                                <div class="flex flex-col gap-3 md:gap-4">
+                                                    <div class="bg-[#161616] border border-white/[0.04] rounded-xl md:rounded-2xl p-4 md:p-5 flex items-center justify-between shadow-sm">
+                                                        <span class="text-sm md:text-base text-white font-normal font-inter">Est. APY</span>
+                                                        <span class="text-2xl md:text-3xl text-white font-medium font-inter tracking-tight">~17%</span>
+                                                    </div>
+                                                    <div class="bg-[#161616] border border-white/[0.04] rounded-xl md:rounded-2xl p-4 md:p-5 flex flex-col gap-4 shadow-sm h-full justify-between">
+                                                        <span class="text-sm md:text-base text-white font-normal font-inter">Your position</span>
+                                                        <div class="flex flex-col gap-1.5 md:gap-2">
+                                                            <div class="flex items-center gap-2">
+                                                                <span class="text-xs md:text-sm text-white font-medium font-inter">ETH</span>
+                                                                <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter">USD</span>
+                                                            </div>
+                                                            <div class="flex items-center gap-1.5 md:gap-2 mt-0.5">
+                                                                <span class="text-2xl md:text-3xl text-neutral-500 font-medium font-inter tracking-tight">0</span>
+                                                                <i data-lucide="arrow-right" stroke-width="1.5" class="w-4 h-4 md:w-5 md:h-5 text-neutral-600"></i>
+                                                                <span class="text-2xl md:text-3xl text-white font-medium font-inter tracking-tight">10.3</span>
+                                                                <span class="text-xs text-neutral-500 font-medium font-inter uppercase ml-0.5">ETH</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="bg-[#161616] border border-white/[0.04] rounded-xl md:rounded-2xl p-4 md:p-5 flex flex-col gap-5 md:gap-6 shadow-sm">
+                                                    <span class="text-sm md:text-base text-white font-normal font-inter">Projected rewards</span>
+                                                    <div class="flex flex-col gap-5 md:gap-6 mt-1 md:mt-2">
+                                                        <div class="flex flex-col gap-1 md:gap-1.5">
+                                                            <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter">per year</span>
+                                                            <div class="flex items-center gap-1.5 md:gap-2">
+                                                                <span class="text-2xl md:text-3xl text-neutral-500 font-medium font-inter tracking-tight">$0</span>
+                                                                <i data-lucide="arrow-right" stroke-width="1.5" class="w-4 h-4 md:w-5 md:h-5 text-neutral-600"></i>
+                                                                <span class="text-2xl md:text-3xl text-[#8ce231] font-medium font-inter tracking-tight drop-shadow-[0_0_10px_rgba(140,226,49,0.2)]">$5,307</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex flex-col gap-1 md:gap-1.5">
+                                                            <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter">per month</span>
+                                                            <div class="flex items-center gap-1.5 md:gap-2">
+                                                                <span class="text-2xl md:text-3xl text-neutral-500 font-medium font-inter tracking-tight">$0</span>
+                                                                <i data-lucide="arrow-right" stroke-width="1.5" class="w-4 h-4 md:w-5 md:h-5 text-neutral-600"></i>
+                                                                <span class="text-2xl md:text-3xl text-[#8ce231] font-medium font-inter tracking-tight drop-shadow-[0_0_10px_rgba(140,226,49,0.2)]">$530</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3 md:gap-6 max-w-lg text-left items-start z-20">
+                                    <h3 class="text-lg md:text-3xl font-medium text-white tracking-tight font-inter">2.
+                                        Choose a strategy</h3>
+                                    <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">Estimate
+                                        your earnings before you deposit.</p>
+                                </div>
+                            </div>
+
+                            <div class="story-slide slide-hidden flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 lg:gap-24 p-6 pt-10 md:pt-16 md:p-16 lg:p-20 absolute inset-0" id="story-slide-2">
+                                <div class="flex-shrink-0 w-full max-w-sm md:max-w-[460px]">
+                                    <div class="bg-[#101010] border border-neutral-800 rounded-[1.5rem] md:rounded-3xl overflow-hidden shadow-2xl relative z-20">
+                                        <div class="bg-neutral-900/60 border-b border-neutral-800 px-4 py-3 md:px-6 md:py-5 flex items-center justify-between">
+                                        </div>
+                                        <div class="p-5 md:p-10 flex flex-col gap-4 md:gap-6">
+                                            <div class="flex flex-col">
+                                                <span class="text-xs md:text-sm text-neutral-500 font-normal mb-1 md:mb-3 font-inter">Deposit change (PnL)</span>
+                                                <div class="flex items-center gap-3 md:gap-4">
+                                                    <span class="text-3xl md:text-4xl text-white tracking-tight font-inter font-medium">+$893</span>
+                                                    <span class="text-xs md:text-sm font-normal text-[#8ce231] bg-[#2c3f25] px-2 py-1 md:px-3 md:py-1.5 rounded-md leading-none font-inter mt-0.5">+25%</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-2 md:gap-3 mt-1 md:mt-3">
+                                                <div class="flex bg-[#161616] border border-white/[0.05] rounded-lg md:rounded-xl p-1 md:p-1.5">
+                                                    <button class="text-sm md:text-base text-black bg-white rounded-md md:rounded-lg px-3 py-1.5 md:px-4 md:py-2 font-inter font-medium shadow-sm">ETH</button>
+                                                    <button class="text-sm md:text-base text-neutral-500 px-3 py-1.5 md:px-4 md:py-2 font-inter font-medium">USD</button>
+                                                </div>
+                                            </div>
+                                            <div class="relative w-full flex gap-3 md:gap-4 pb-6 md:pb-8 mt-4 md:mt-6">
+                                                <div class="flex-1 relative h-[80px] md:h-[140px] border-b border-white/[0.05]">
+                                                    <svg class="w-full h-full absolute inset-0" viewBox="0 0 500 140" preserveAspectRatio="none">
+                                                        <defs>
+                                                            <linearGradient id="chart-grad-mini-slide" x1="0" y1="0" x2="0" y2="1">
+                                                                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"></stop>
+                                                                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                                                            </linearGradient>
+                                                        </defs>
+                                                        <path d="M0,120 L20,118 L40,110 L60,80 L80,100 L100,70 L120,90 L140,85 L160,105 L180,90 L200,100 L220,75 L240,80 L260,100 L280,80 L300,70 L320,80 L340,60 L360,65 L380,45 L400,35 L420,50 L440,30 L460,35 L480,25 L500,20 L500,140 L0,140 Z" fill="url(#chart-grad-mini-slide)"></path>
+                                                        <path d="M0,120 L20,118 L40,110 L60,80 L80,100 L100,70 L120,90 L140,85 L160,105 L180,90 L200,100 L220,75 L240,80 L260,100 L280,80 L300,70 L320,80 L340,60 L360,65 L380,45 L400,35 L420,50 L440,30 L460,35 L480,25 L500,20" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+                                                    </svg>
+                                                    <span class="absolute -bottom-6 left-0 text-xs md:text-sm text-neutral-500 font-normal font-inter">1m</span>
+                                                </div>
+                                                <div class="w-auto shrink-0 flex flex-col justify-between items-end text-xs md:text-sm text-neutral-500 h-[80px] md:h-[140px] font-normal">
+                                                    <span class="font-inter leading-none">100%</span>
+                                                    <span class="font-inter leading-none">50%</span>
+                                                    <span class="font-inter leading-none">0%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3 md:gap-6 max-w-lg text-left items-start z-20">
+                                    <h3 class="text-lg md:text-3xl font-medium text-white tracking-tight font-inter">3.
+                                        Earn yield</h3>
+                                    <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">
+                                        Transparent analytics and detailed portfolio tracking.</p>
+                                </div>
+                            </div>
+
+                            <button onclick="prevStory()" class="md:left-8 -translate-y-1/2 z-40 hidden md:flex hover:text-white transition-colors border-none outline-none cursor-pointer text-white/60 bg-transparent pt-3 pr-3 pb-3 pl-3 absolute top-1/2 left-4 items-center justify-center">
+                <iconify-icon icon="solar:alt-arrow-left-linear" class="text-5xl" width="48" height="48" style="color: rgb(255, 255, 255)"></iconify-icon>
+              </button>
+                            <button onclick="nextStory()" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex p-3 items-center justify-center text-white/60 hover:text-white transition-colors bg-transparent border-none outline-none cursor-pointer">
+                <iconify-icon icon="solar:alt-arrow-right-outline" class="text-5xl" width="48" height="48" style="color: rgb(255, 255, 255)"></iconify-icon>
+              </button>
+                        </div>
+
+                        <div class="hidden md:flex items-center justify-center gap-4 mt-2" role="group">
+                            <button onclick="goToStory(0)" id="story-dot-desktop-0" class="h-3 rounded-full transition-all duration-300 bg-white w-[32px] cursor-pointer"></button>
+                            <button onclick="goToStory(1)" id="story-dot-desktop-1" class="transition-all duration-300 cursor-pointer bg-white/30 w-[12px] h-3 rounded-full"></button>
+                            <button onclick="goToStory(2)" id="story-dot-desktop-2" class="h-3 rounded-full transition-all duration-300 bg-white/30 w-[12px] cursor-pointer"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="faq-heading" class="flex flex-col items-center gap-8 md:gap-12 w-full max-w-4xl mr-auto ml-auto px-4">
+                    <div class="flex flex-col text-center items-center gap-4 md:gap-6 reveal-on-scroll w-full">
+                        <h2 id="faq-heading" class="text-[1.875rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 w-full max-w-6xl pb-2">
+                            Frequently Asked Questions
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-col w-full reveal-on-scroll">
+
+                        <details class="group border-b border-white/[0.08] py-4 md:py-6">
+                            <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                                What fees are charged?
+                                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                                    <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                                </div>
+                            </summary>
+                            <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                                A management fee and a percentage of earned profits. Deposits and withdrawals are free.
+                            </div>
+                        </details>
+
+                        <details class="group border-b border-white/[0.08] py-4 md:py-6">
+                            <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                                Is there a minimum deposit?
+                                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                                    <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                                </div>
+                            </summary>
+                            <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                                No. You can deposit any amount without restrictions.
+                            </div>
+                        </details>
+
+                        <details class="group border-b border-white/[0.08] py-4 md:py-6">
+                            <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                                Is registration or KYC required?
+                                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                                    <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                                </div>
+                            </summary>
+                            <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                                No. Just connect your wallet - no sign-ups or verification.
+                            </div>
+                        </details>
+
+                        <details class="group border-b border-white/[0.08] py-4 md:py-6">
+                            <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                                Who manages the strategies?
+                                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                                    <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                                </div>
+                            </summary>
+                            <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                                The RStake team designs strategies based on market analysis and allocates assets across
+                                protocols with the best balance of yield and reliability.
+                            </div>
+                        </details>
+
+                        <details class="group border-b border-white/[0.08] py-4 md:py-6">
+                            <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                                How does asset allocation change?
+                                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                                    <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                                </div>
+                            </summary>
+                            <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                                Any change in allocation requires approval from multiple independent signers. Funds can
+                                only be moved to pre-approved protocols - adding new ones requires a mandatory waiting
+                                period and can be cancelled.
+                            </div>
+                        </details>
+
+                        <details class="group border-b border-white/[0.08] py-4 md:py-6">
+                            <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                                Is there a referral program?
+                                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                                    <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                                </div>
+                            </summary>
+                            <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                                Yes. Invite friends and earn rewards from their yield.
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="mt-4 md:mt-6 reveal-on-scroll">
+                        <button type="button" onclick="openQuestionModal()" class="flex items-center justify-center gap-2 rounded-xl py-3 px-6 text-sm md:text-base font-medium text-white bg-white/[0.03] border border-white/10 shadow-sm transition-all duration-200 hover:bg-white/[0.08] hover:border-white/20 hover:scale-[1.025] active:scale-[0.975] cursor-pointer">
+              Ask another question
+              <i data-lucide="mail" class="w-4 h-4 md:w-5 md:h-5"></i>
+            </button>
+                    </div>
+                </section>
+
+                <section id="cta" class="w-full relative">
+                    <div class="reveal-on-scroll p-6 md:p-20 overflow-hidden flex flex-col items-center justify-center gap-6 md:gap-12 bg-[#111]/50 border-neutral-800/50 border rounded-[2rem] md:rounded-[3rem] relative">
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                            <div class="w-full h-full max-w-3xl bg-teal-500/5 blur-[120px] rounded-full"></div>
+                        </div>
+
+                        <div class="flex flex-col items-center text-center max-w-5xl relative z-10">
+                            <h2 class="text-[1.875rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 mb-4 pb-2 md:mb-6 w-full max-w-6xl">
+                                Be among the first
+                            </h2>
+                            <p class="text-base md:text-2xl font-normal text-neutral-400 font-sans max-w-2xl">Get
+                                exclusive early access benefits</p>
+                        </div>
+
+                        <div class="flex flex-col w-full max-w-md mx-auto gap-6 md:gap-8 relative z-10">
+                            <form id="early-access-form" action="https://api.web3forms.com/submit" method="POST" class="flex flex-col gap-3 w-full">
+                                <input type="hidden" name="access_key" value="21dd0685-43c7-46be-9b08-6a50638a1ee7">
+                                <input type="hidden" name="subject" value="New early-access signup - RStake">
+                                <input type="hidden" name="from_name" value="RStake Landing">
+                                <div class="relative flex-grow">
+                                    <div class="absolute inset-y-0 left-0 pl-4 md:pl-5 flex items-center pointer-events-none text-neutral-500">
+                                        <iconify-icon icon="solar:letter-linear" width="24" class="md:w-[28px]"></iconify-icon>
+                                    </div>
+                                    <input type="email" id="contact-input" name="email" required="" placeholder="Your email" class="placeholder:text-neutral-600 text-base md:text-lg font-normal text-white bg-[#0a0a0a] w-full border-neutral-800 border rounded-xl md:rounded-2xl py-3 pl-12 pr-4 md:py-4 md:pl-14 md:pr-6 shadow-inner min-h-[56px] md:min-h-[64px]">
+                                </div>
+                                <button type="submit" class="btn-primary flex gap-2 md:gap-3 min-h-[56px] md:min-h-[64px] text-base md:text-lg font-medium text-black font-sans bg-white w-full rounded-xl md:rounded-2xl px-6 md:px-8 items-center justify-center shadow-sm">
+                  Join
+                </button>
+                            </form>
+
+                            <div class="flex items-center gap-4 w-full opacity-60">
+                                <div class="h-px bg-neutral-800 flex-1"></div>
+                                <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter lowercase">or</span>
+                                <div class="h-px bg-neutral-800 flex-1"></div>
+                            </div>
+
+                            <a href="https://t.me/rstakeio" target="_blank" class="flex gap-2 min-h-[56px] items-center justify-center md:gap-3 md:min-h-[64px] md:text-lg md:rounded-2xl md:px-6 text-base font-medium text-white font-sans bg-white/[0.03] border border-white/10 w-full rounded-xl px-4 shadow-sm transition-all duration-200 hover:bg-white/[0.08] hover:border-white/20 hover:scale-[1.025] active:scale-[0.975]">
+                                <iconify-icon icon="mdi:telegram" class="text-2xl md:text-3xl text-[#24A1DE]"></iconify-icon>
+                                Join via Telegram
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="flex flex-col md:flex-row md:text-lg md:pt-12 md:pb-12 md:gap-8 border-white/[0.05] text-sm text-neutral-400 w-full border-t pt-6 pb-8 gap-x-6 gap-y-6 items-center justify-between">
+                    <div class="flex flex-wrap gap-4 md:gap-12 items-center justify-center">
+                        <a href="#" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Discord
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+                        <a href="https://t.me/rstakeio" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Telegram
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+                        <a href="https://x.com/rstake_io" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">X
+                            / Twitter <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+                    </div>
+                    <div class="flex flex-wrap gap-4 md:gap-12 items-center justify-center">
+                        <a href="#" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Docs
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+                        <a href="#" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Terms
+                            of use <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+                    </div>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="question-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="question-modal-title">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeQuestionModal()"></div>
+        <div class="relative w-full max-w-lg bg-[#111] border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-10 shadow-2xl">
+            <button type="button" onclick="closeQuestionModal()" aria-label="Close" class="absolute top-4 right-4 md:top-6 md:right-6 w-9 h-9 flex items-center justify-center rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.08] transition-colors">
+        <i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i>
+      </button>
+            <h3 id="question-modal-title" class="text-xl md:text-2xl font-medium text-white tracking-tight font-inter mb-2">Ask a question</h3>
+            <p class="text-sm md:text-base text-neutral-400 font-inter mb-6">Leave your question and email - we'll get
+                back to you.</p>
+            <form id="question-form" action="https://api.web3forms.com/submit" method="POST" class="flex flex-col gap-3 md:gap-4">
+                <input type="hidden" name="access_key" value="449e7d6c-32cb-4b17-b376-73136515b0e6">
+                <input type="hidden" name="subject" value="New question from RStake landing">
+                <input type="hidden" name="from_name" value="RStake Landing">
+                <input type="email" name="email" required="" placeholder="Your email" class="placeholder:text-neutral-600 text-base text-white bg-[#0a0a0a] w-full border-neutral-800 border rounded-xl py-3 px-4 shadow-inner min-h-[52px] focus:outline-none focus:border-teal-500/50 focus:ring-1 focus:ring-teal-500/30 transition">
+                <textarea name="message" required="" rows="4" placeholder="Your question" class="placeholder:text-neutral-600 text-base text-white bg-[#0a0a0a] w-full border-neutral-800 border rounded-xl py-3 px-4 shadow-inner resize-none focus:outline-none focus:border-teal-500/50 focus:ring-1 focus:ring-teal-500/30 transition"></textarea>
+                <button type="submit" class="btn-primary flex gap-2 min-h-[52px] text-base font-medium text-black bg-white w-full rounded-xl px-6 items-center justify-center shadow-sm mt-2">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.openQuestionModal = function () {
+      const m = document.getElementById('question-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      m.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => m.querySelector('input[name="email"]').focus(), 50);
+    };
+    window.closeQuestionModal = function () {
+      const m = document.getElementById('question-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      m.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const m = document.getElementById('question-modal');
+        if (m && !m.classList.contains('hidden')) closeQuestionModal();
+      }
+    });
+    document.getElementById('question-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('Failed');
+        form.reset();
+        closeQuestionModal();
+      } catch (err) {
+        btn.textContent = 'Try again';
+      } finally {
+        setTimeout(() => { btn.disabled = false; btn.textContent = originalText; }, 2000);
+      }
+    });
+    document.getElementById('early-access-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent.trim();
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('Failed');
+        form.reset();
+        btn.textContent = 'Thanks!';
+        setTimeout(() => { btn.disabled = false; btn.textContent = originalText; }, 3000);
+      } catch (err) {
+        btn.textContent = 'Try again';
+        setTimeout(() => { btn.disabled = false; btn.textContent = originalText; }, 2000);
+      }
+    });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+
+      const loadEls = document.querySelectorAll('.animate-on-load, .animate-hero-title');
+
+      setTimeout(() => {
+        loadEls.forEach(el => {
+
+          let delay = 0;
+          if (el.classList.contains('stagger-1')) delay = 80;
+          if (el.classList.contains('stagger-2')) delay = 200;
+          if (el.classList.contains('stagger-3')) delay = 300;
+          if (el.classList.contains('stagger-4')) delay = 400;
+
+          if (el.classList.contains('animate-hero-title')) delay = 100;
+
+          setTimeout(() => el.classList.add('is-visible'), delay);
+        });
+      }, 30);
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+
+            let delay = 0;
+            if (el.classList.contains('stagger-1')) delay = 60;
+            if (el.classList.contains('stagger-2')) delay = 130;
+            if (el.classList.contains('stagger-3')) delay = 200;
+            if (el.classList.contains('stagger-4')) delay = 270;
+
+            setTimeout(() => el.classList.add('is-visible'), delay);
+            observer.unobserve(el);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+    });
+    </script>
+
+    <script>
+        if (typeof window.initSlider === 'undefined') {
+      window.currentStory = 0;
+      window.totalStories = 3;
+      window.prevDirection = 'next';
+
+      window.updateStory = function(index, direction) {
+        const slides = document.querySelectorAll('.story-slide');
+        slides.forEach((slide, i) => {
+          if (i === index) {
+
+            slide.classList.remove('slide-visible', 'slide-hidden', 'slide-exit-left');
+
+            void slide.offsetWidth;
+            slide.classList.add('slide-visible');
+          } else if (i === window.currentStory && i !== index) {
+
+            slide.classList.remove('slide-visible', 'slide-hidden', 'slide-exit-left');
+            if (direction === 'next') {
+              slide.classList.add('slide-exit-left');
+            } else {
+              slide.classList.add('slide-hidden');
+            }
+          } else {
+            slide.classList.remove('slide-visible', 'slide-exit-left');
+            slide.classList.add('slide-hidden');
+          }
+
+          const mDot = document.getElementById('story-dot-mobile-' + i);
+          const dDot = document.getElementById('story-dot-desktop-' + i);
+          if (i === index) {
+            if (mDot) mDot.className = 'h-1 rounded-full transition-all duration-300 bg-white flex-1 cursor-pointer';
+            if (dDot) dDot.className = 'h-3 rounded-full transition-all duration-300 bg-white w-[32px] cursor-pointer';
+          } else {
+            if (mDot) mDot.className = 'h-1 rounded-full transition-all duration-300 bg-white/30 flex-1 cursor-pointer';
+            if (dDot) dDot.className = 'h-3 rounded-full transition-all duration-300 bg-white/30 w-[12px] cursor-pointer';
+          }
+        });
+      };
+
+      window.nextStory = function() {
+        const prev = window.currentStory;
+        window.currentStory = (window.currentStory + 1) % window.totalStories;
+        window.updateStory(window.currentStory, 'next');
+      };
+
+      window.prevStory = function() {
+        const prev = window.currentStory;
+        window.currentStory = (window.currentStory - 1 + window.totalStories) % window.totalStories;
+        window.updateStory(window.currentStory, 'prev');
+      };
+
+      window.goToStory = function(index) {
+        const dir = index > window.currentStory ? 'next' : 'prev';
+        window.currentStory = index;
+        window.updateStory(window.currentStory, dir);
+      };
+
+      window.initSlider = true;
+    }
+    </script>
+
+    <script>
+        (function() {
+      const scroller = document.getElementById('app-frame');
+      if (!scroller) return;
+
+      function getConfig() {
+        const desktop = window.innerWidth >= 768;
+        return {
+          targetContentGap: desktop ? 200 : 120,
+          liftCap: desktop ? 600 : 320,
+          liftFloor: desktop ? 100 : 60,
+          endScroll: desktop ? 300 : 260,
+          leadFraction: desktop ? 1 : 0.8,
+          residualGap: 0,
+        };
+      }
+
+      const targets = [
+        document.getElementById('vaults'),
+        document.querySelector('[aria-labelledby="advantages-heading"]'),
+        document.querySelector('[aria-labelledby="stories-heading"]'),
+      ].filter(Boolean);
+
+      if (!targets.length) return;
+
+      const lastTarget = targets[targets.length - 1];
+
+      let starts = [];
+      let lifts = [];
+      let cfg = getConfig();
+
+      function edgeChild(el, side ) {
+        const pickProp = side === 'first' ? 'firstElementChild' : 'lastElementChild';
+        let cur = el[pickProp];
+        while (cur) {
+          const style = getComputedStyle(cur);
+          const grows = (parseFloat(style.flexGrow) || 0) > 0;
+          if (grows && cur[pickProp]) {
+            cur = cur[pickProp];
+          } else {
+            break;
+          }
+        }
+        return cur;
+      }
+      function measureEmptyAbove(el) {
+        const first = edgeChild(el, 'first');
+        if (!first) return 0;
+        const sRect = el.getBoundingClientRect();
+        const fRect = first.getBoundingClientRect();
+        return Math.max(0, fRect.top - sRect.top);
+      }
+      function measureEmptyBelow(el) {
+        const last = edgeChild(el, 'last');
+        if (!last) return 0;
+        const sRect = el.getBoundingClientRect();
+        const lRect = last.getBoundingClientRect();
+        return Math.max(0, sRect.bottom - lRect.bottom);
+      }
+      function mainGap() {
+        const parent = targets[0].parentElement;
+        const rowGap = parseFloat(getComputedStyle(parent).rowGap);
+        return isNaN(rowGap) ? 0 : rowGap;
+      }
+      function recomputeStarts() {
+        cfg = getConfig();
+        const scRect = scroller.getBoundingClientRect();
+        const scTop = scroller.scrollTop;
+        const prevMb = lastTarget.style.marginBottom;
+        lastTarget.style.marginBottom = '';
+        const prevTransforms = targets.map(el => el.style.transform);
+        targets.forEach(el => { el.style.transform = ''; });
+
+        const vh = scroller.clientHeight;
+        const gap = mainGap();
+
+        const naturals = targets.map(el => {
+          const top = el.getBoundingClientRect().top - scRect.top + scTop;
+          return Math.max(0, top - vh * cfg.leadFraction);
+        });
+
+        lifts = [];
+        let prevLift = 0;
+        for (let i = 0; i < targets.length; i++) {
+          const el = targets[i];
+          const prev = el.previousElementSibling;
+          const prevEmptyBelow = prev ? measureEmptyBelow(prev) : 0;
+          const emptyAbove = measureEmptyAbove(el);
+          const raw = prevLift + gap + prevEmptyBelow + emptyAbove - cfg.targetContentGap;
+          const lift = Math.max(cfg.liftFloor, Math.min(cfg.liftCap, Math.round(raw)));
+          lifts.push(lift);
+          prevLift = lift;
+        }
+
+        targets.forEach((el, i) => { el.style.transform = prevTransforms[i]; });
+        lastTarget.style.marginBottom = prevMb;
+
+        starts = [];
+        for (let i = 0; i < naturals.length; i++) {
+          const chained = i === 0 ? naturals[i] : Math.min(naturals[i], starts[i - 1] + cfg.endScroll);
+          starts.push(chained);
+        }
+      }
+
+      let ticking = false;
+      function update() {
+        const scrollTop = scroller.scrollTop;
+        let lastLift = 0;
+
+        targets.forEach((el, i) => {
+          const p = Math.min(Math.max((scrollTop - starts[i]) / cfg.endScroll, 0), 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const lift = eased * lifts[i];
+          el.style.transform = `translateY(-${lift}px)`;
+          lastLift = lift;
+        });
+
+        const compensate = Math.max(0, lastLift - cfg.residualGap);
+        lastTarget.style.marginBottom = `-${compensate}px`;
+        ticking = false;
+      }
+
+      scroller.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      const onResize = () => { recomputeStarts(); update(); };
+      window.addEventListener('resize', onResize);
+      window.addEventListener('load', onResize);
+
+      recomputeStarts();
+      update();
+    })();
+    </script>
+
+
+
+</body></html>

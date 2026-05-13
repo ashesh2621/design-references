@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Money Magics – Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script></head>
+  <body class="bg-[#0B0B0C] text-neutral-100 font-[Inter] antialiased selection:bg-[#FFCA00]/30">
+    <!-- App Container -->
+    <div class="min-h-screen flex">
+      <!-- Sidebar (Desktop) -->
+      <aside class="hidden lg:flex lg:flex-col lg:w-72 border-r border-white/10 bg-black/40 backdrop-blur-md">
+        <div class="px-5 py-5 flex items-center gap-3">
+          <div class="h-9 w-9 rounded-lg bg-[#FFCA00] flex items-center justify-center text-black font-semibold tracking-tight">MM</div>
+          <div class="flex-1">
+            <div class="text-sm text-white/80">Money Magics</div>
+            <div class="text-[11px] text-white/50 -mt-0.5">Smarter Finance. Seamless Control.</div>
+          </div>
+          <button id="replayOnboardingDesktop" class="px-2.5 py-1.5 rounded-md text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">Replay</button>
+        </div>
+
+        <div class="px-4">
+          <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+            <div class="text-xs text-white/60 mb-2">Company</div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🏢</span>
+                <div>
+                  <div class="text-sm">Acme Global LLC</div>
+                  <div class="text-[11px] text-white/50">ID: AC-23941</div>
+                </div>
+              </div>
+              <button class="text-xs px-2 py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10">Switch</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="mt-4 px-2 space-y-1" id="sidebarNav">
+          <!-- Nav Item Template -->
+          <button data-section="dashboard" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors aria-selected:bg-white/10 aria-selected:text-white" aria-selected="true">
+            <i data-lucide="home" class="w-4.5 h-4.5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button data-section="chart-of-accounts" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="folder-tree" class="w-4.5 h-4.5"></i>
+            <span>Chart of Accounts</span>
+          </button>
+          <button data-section="general-ledger" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="book-text" class="w-4.5 h-4.5"></i>
+            <span>Ledger</span>
+          </button>
+          <button data-section="billing" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="credit-card" class="w-4.5 h-4.5"></i>
+            <span>Billing</span>
+          </button>
+          <button data-section="reports" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="bar-chart-3" class="w-4.5 h-4.5"></i>
+            <span>Reports</span>
+          </button>
+          <button data-section="assets" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="boxes" class="w-4.5 h-4.5"></i>
+            <span>Assets</span>
+          </button>
+          <button data-section="reconciliation" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="refresh-ccw" class="w-4.5 h-4.5"></i>
+            <span>Reconciliation</span>
+          </button>
+          <button data-section="paymagics" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="zap" class="w-4.5 h-4.5 text-[#FFCA00]"></i>
+            <span>PayMagics</span>
+          </button>
+          <button data-section="settings" class="group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5 hover:text-white/90 transition-colors">
+            <i data-lucide="settings" class="w-4.5 h-4.5"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="mt-auto p-4">
+          <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+            <div class="text-xs text-white/60 mb-2">Shortcuts</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-quick="invoice" class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-[#FFCA00]/10 hover:bg-[#FFCA00]/15 text-[#FFCA00] border border-[#FFCA00]/20 text-xs transition-colors">
+                <i data-lucide="file-plus" class="w-4 h-4"></i> Invoice
+              </button>
+              <button data-quick="payment" class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                <i data-lucide="plus" class="w-4 h-4"></i> Payment
+              </button>
+              <button data-quick="asset" class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                <i data-lucide="plus-square" class="w-4 h-4"></i> Asset
+              </button>
+              <button data-quick="report" class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                <i data-lucide="bar-chart-big" class="w-4 h-4"></i> Report
+              </button>
+            </div>
+          </div>
+          <div class="mt-3 text-[11px] text-white/50 text-center">v1.0.0 • © 2025</div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Bar -->
+        <header class="sticky top-0 z-30 bg-[#0B0B0C]/80 backdrop-blur-md border-b border-white/10">
+          <div class="px-4 lg:px-6 py-3 flex items-center gap-3">
+            <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-white/10 border border-white/10">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div class="hidden lg:flex items-center gap-2 text-white/70">
+              <i data-lucide="sunrise" class="w-4.5 h-4.5"></i>
+              <span class="text-sm">Good Morning, Ajay 👋</span>
+            </div>
+
+            <div class="flex-1"></div>
+
+            <!-- FX Indicator -->
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+              <span class="text-base">🇺🇸</span>
+              <span class="text-xs text-white/70">USD</span>
+              <span class="text-white/30">•</span>
+              <span class="text-xs text-[#FFCA00]">1 USD = ₹83.2</span>
+            </div>
+
+            <!-- Currency Switch -->
+            <div class="relative">
+              <button id="currencyBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                <span class="text-base">🌍</span>
+                <span class="text-xs">Currency</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>
+              <div id="currencyMenu" class="hidden absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-[#121214] shadow-xl overflow-hidden">
+                <button data-currency="USD" class="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-white/5">
+                  <span class="text-lg">🇺🇸</span> USD
+                </button>
+                <button data-currency="EUR" class="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-white/5">
+                  <span class="text-lg">🇪🇺</span> EUR
+                </button>
+                <button data-currency="AED" class="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-white/5">
+                  <span class="text-lg">🇦🇪</span> AED
+                </button>
+                <button data-currency="INR" class="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-white/5">
+                  <span class="text-lg">🇮🇳</span> INR
+                </button>
+              </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="flex items-center gap-3 ml-2">
+              <button class="p-2 rounded-lg hover:bg-white/10 border border-white/10">
+                <i data-lucide="bell" class="w-4.5 h-4.5"></i>
+              </button>
+              <div class="h-8 w-8 rounded-lg overflow-hidden border border-white/10">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Avatar" class="h-full w-full object-cover"/>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content Sections -->
+        <main class="flex-1 p-4 lg:p-6 space-y-6">
+          <!-- Dashboard -->
+          <section id="section-dashboard" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+              <div>
+                <h1 class="text-2xl sm:text-3xl tracking-tight font-semibold">Dashboard</h1>
+                <p class="text-sm text-white/60 mt-0.5">Good Morning, Ajay 👋</p>
+              </div>
+              <div class="flex-1"></div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 rounded-lg bg-[#FFCA00]/10 border border-[#FFCA00]/25 text-[#FFCA00] hover:bg-[#FFCA00]/15 transition-colors text-sm">
+                  <i data-lucide="plus" class="inline w-4 h-4 mr-1"></i> New
+                </button>
+                <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">Customize</button>
+              </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <!-- Card -->
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 hover:border-white/20 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm text-white/70">Cash Flow Today</span>
+                  <i data-lucide="banknote" class="w-4.5 h-4.5 text-[#FFCA00]"></i>
+                </div>
+                <div class="text-2xl tracking-tight font-semibold">$24,380</div>
+                <div class="text-xs text-emerald-400 mt-1">+12.4% vs yesterday</div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 hover:border-white/20 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm text-white/70">Pending Receivables</span>
+                  <i data-lucide="inbox" class="w-4.5 h-4.5 text-[#FFCA00]"></i>
+                </div>
+                <div class="text-2xl tracking-tight font-semibold">$82,140</div>
+                <div class="text-xs text-white/60 mt-1">32 invoices</div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 hover:border-white/20 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm text-white/70">Payables Due</span>
+                  <i data-lucide="calendar-clock" class="w-4.5 h-4.5 text-[#FFCA00]"></i>
+                </div>
+                <div class="text-2xl tracking-tight font-semibold">$41,560</div>
+                <div class="text-xs text-orange-400 mt-1">7 due this week</div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 hover:border-white/20 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm text-white/70">Asset Value</span>
+                  <i data-lucide="boxes" class="w-4.5 h-4.5 text-[#FFCA00]"></i>
+                </div>
+                <div class="text-2xl tracking-tight font-semibold">$1.24M</div>
+                <div class="text-xs text-white/60 mt-1">Net of depreciation</div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+              <button class="group flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FFCA00]/10 hover:bg-[#FFCA00]/15 border border-[#FFCA00]/25 text-[#FFCA00] transition-colors text-sm">
+                <i data-lucide="file-plus" class="w-4.5 h-4.5"></i> + Invoice
+              </button>
+              <button class="group flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm">
+                <i data-lucide="wallet" class="w-4.5 h-4.5"></i> + Payment
+              </button>
+              <button class="group flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm">
+                <i data-lucide="plus-square" class="w-4.5 h-4.5"></i> + Asset
+              </button>
+              <button class="group flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm">
+                <i data-lucide="bar-chart-big" class="w-4.5 h-4.5"></i> + Report
+              </button>
+            </div>
+
+            <!-- Activity + Snapshot -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+              <div class="xl:col-span-2 rounded-xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-lg tracking-tight font-semibold">Recent Activity</h3>
+                  <button class="text-xs px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10">View All</button>
+                </div>
+                <div class="divide-y divide-white/10">
+                  <div class="flex items-center gap-3 py-2">
+                    <div class="h-9 w-9 rounded-lg bg-[#FFCA00]/10 border border-[#FFCA00]/20 flex items-center justify-center text-[#FFCA00]">
+                      <i data-lucide="file-text" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-sm">Invoice INV-1042 sent to Stark Industries</div>
+                      <div class="text-xs text-white/50">2m ago • $12,400</div>
+                    </div>
+                    <span class="text-xs px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Sent</span>
+                  </div>
+                  <div class="flex items-center gap-3 py-2">
+                    <div class="h-9 w-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+                      <i data-lucide="wallet" class="w-4.5 h-4.5 text-white/80"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-sm">Payment received from Wayne Enterprises</div>
+                      <div class="text-xs text-white/50">1h ago • $6,200</div>
+                    </div>
+                    <span class="text-xs px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Matched</span>
+                  </div>
+                  <div class="flex items-center gap-3 py-2">
+                    <div class="h-9 w-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+                      <i data-lucide="calendar-clock" class="w-4.5 h-4.5 text-white/80"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-sm">Payable due to Parker Supplies</div>
+                      <div class="text-xs text-white/50">Today • $3,950</div>
+                    </div>
+                    <span class="text-xs px-2 py-1 rounded bg-orange-500/15 text-orange-300 border border-orange-500/20">Due</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-lg tracking-tight font-semibold">Cash Position</h3>
+                  <div class="text-xs text-white/50">Last 7d</div>
+                </div>
+                <div class="relative">
+                  <div class="relative w-full h-40">
+                    <canvas id="cashChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chart of Accounts -->
+          <section id="section-chart-of-accounts" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Chart of Accounts</h2>
+                <p class="text-sm text-white/60">Flexible hierarchy with multi-company and currency.</p>
+              </div>
+              <div class="flex-1"></div>
+              <div class="flex items-center gap-2">
+                <!-- Multi-company switcher -->
+                <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 border border-white/10">
+                  <button class="text-xs px-2 py-1 rounded-md bg-[#FFCA00]/15 text-[#FFCA00] border border-[#FFCA00]/25">Acme</button>
+                  <button class="text-xs px-2 py-1 rounded-md hover:bg-white/10">Northwind</button>
+                </div>
+                <!-- Multi-currency -->
+                <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs">
+                  <i data-lucide="coins" class="w-4 h-4 text-[#FFCA00]"></i>
+                  <select class="bg-transparent outline-none">
+                    <option>USD</option>
+                    <option>EUR</option>
+                    <option>AED</option>
+                    <option>INR</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5">
+              <div class="p-3 border-b border-white/10 flex items-center justify-between">
+                <div class="text-sm text-white/70">Accounts Tree</div>
+                <div class="flex items-center gap-2">
+                  <button class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                    <i data-lucide="upload" class="w-4 h-4 inline mr-1"></i> Import
+                  </button>
+                  <button class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                    <i data-lucide="download" class="w-4 h-4 inline mr-1"></i> Export
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-2">
+                <ul class="space-y-1 text-sm">
+                  <!-- Level 0 -->
+                  <li class="rounded-lg hover:bg-white/5 px-2 py-1">
+                    <div class="flex items-center gap-2">
+                      <button class="toggle-node p-1 rounded hover:bg-white/10" data-target="#assetsNode">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                      </button>
+                      <i data-lucide="vault" class="w-4 h-4 text-[#FFCA00]"></i>
+                      <span class="font-medium">1000 · Assets</span>
+                      <span class="ml-auto text-white/50">$1,240,000</span>
+                    </div>
+                    <ul id="assetsNode" class="hidden pl-6 mt-1 border-l-2 border-[#FFCA00]/30">
+                      <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center gap-2">
+                        <i data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i>
+                        <span class="text-white/80">1100 · Cash & Cash Equivalents</span>
+                        <span class="ml-auto text-white/50">$240,000</span>
+                      </li>
+                      <li class="px-2 py-1 rounded hover:bg-white/5">
+                        <div class="flex items-center gap-2">
+                          <button class="toggle-node p-1 rounded hover:bg-white/10" data-target="#fixedNode">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                          </button>
+                          <span class="text-white/80">1200 · Fixed Assets</span>
+                          <span class="ml-auto text-white/50">$1,000,000</span>
+                        </div>
+                        <ul id="fixedNode" class="hidden pl-6 mt-1 border-l-2 border-[#FFCA00]/20">
+                          <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center">
+                            <span class="text-white/70">1210 · Machinery</span>
+                            <span class="ml-auto text-white/50">$700,000</span>
+                          </li>
+                          <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center">
+                            <span class="text-white/70">1220 · IT Equipment</span>
+                            <span class="ml-auto text-white/50">$300,000</span>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="rounded-lg hover:bg-white/5 px-2 py-1">
+                    <div class="flex items-center gap-2">
+                      <button class="toggle-node p-1 rounded hover:bg-white/10" data-target="#liabNode">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                      </button>
+                      <i data-lucide="scale" class="w-4 h-4 text-[#FFCA00]"></i>
+                      <span class="font-medium">2000 · Liabilities</span>
+                      <span class="ml-auto text-white/50">$520,000</span>
+                    </div>
+                    <ul id="liabNode" class="hidden pl-6 mt-1 border-l-2 border-[#FFCA00]/30">
+                      <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center">
+                        <span class="text-white/70">2100 · Accounts Payable</span>
+                        <span class="ml-auto text-white/50">$210,000</span>
+                      </li>
+                      <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center">
+                        <span class="text-white/70">2200 · Loans</span>
+                        <span class="ml-auto text-white/50">$310,000</span>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="rounded-lg hover:bg-white/5 px-2 py-1">
+                    <div class="flex items-center gap-2">
+                      <button class="toggle-node p-1 rounded hover:bg-white/10" data-target="#incomeNode">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                      </button>
+                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#FFCA00]"></i>
+                      <span class="font-medium">4000 · Income</span>
+                      <span class="ml-auto text-white/50">$3,120,000</span>
+                    </div>
+                    <ul id="incomeNode" class="hidden pl-6 mt-1 border-l-2 border-[#FFCA00]/30">
+                      <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center">
+                        <span class="text-white/70">4100 · Product Sales</span>
+                        <span class="ml-auto text-white/50">$2,720,000</span>
+                      </li>
+                      <li class="px-2 py-1 rounded hover:bg-white/5 flex items-center">
+                        <span class="text-white/70">4200 · Services</span>
+                        <span class="ml-auto text-white/50">$400,000</span>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Floating Add -->
+              <button class="fixed bottom-24 right-4 lg:bottom-8 lg:right-8 px-4 py-2 rounded-lg bg-[#FFCA00] text-black font-medium shadow-lg hover:shadow-xl hover:bg-[#ffd333] transition-all">
+                <i data-lucide="plus" class="w-4.5 h-4.5 inline mr-1"></i> Add Account / Ledger
+              </button>
+            </div>
+          </section>
+
+          <!-- General Ledger -->
+          <section id="section-general-ledger" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">General Ledger</h2>
+                <p class="text-sm text-white/60">Filter and drill down to transactions.</p>
+              </div>
+              <div class="flex-1"></div>
+              <div class="flex items-center gap-2">
+                <button class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs"><i data-lucide="file-down" class="w-4 h-4 inline mr-1"></i> PDF</button>
+                <button class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs"><i data-lucide="table" class="w-4 h-4 inline mr-1"></i> Excel</button>
+                <button class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs"><i data-lucide="printer" class="w-4 h-4 inline mr-1"></i> Print</button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div>
+                <div class="text-xs text-white/50 mb-1">Company</div>
+                <select class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm">
+                  <option>Acme Global LLC</option>
+                  <option>Northwind Traders</option>
+                </select>
+              </div>
+              <div>
+                <div class="text-xs text-white/50 mb-1">Period</div>
+                <input type="month" class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <div class="text-xs text-white/50 mb-1">Ledger</div>
+                <select class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm">
+                  <option>All</option>
+                  <option>Cash & Cash Equivalents</option>
+                  <option>Accounts Receivable</option>
+                </select>
+              </div>
+              <div>
+                <div class="text-xs text-white/50 mb-1">Currency</div>
+                <select class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm">
+                  <option>USD</option>
+                  <option>EUR</option>
+                  <option>AED</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="text-xs text-white/60">
+              <span class="hover:text-white cursor-pointer">General Ledger</span>
+              <span class="text-white/30">/</span>
+              <span class="hover:text-white cursor-pointer">Customer Ledger</span>
+              <span class="text-white/30">/</span>
+              <span class="text-white">Invoice INV-1042</span>
+            </div>
+
+            <!-- Table -->
+            <div class="rounded-xl border border-white/10 bg-white/5 overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                  <thead class="bg-white/5">
+                    <tr class="text-left text-white/70">
+                      <th class="px-4 py-3">Date</th>
+                      <th class="px-4 py-3">Account</th>
+                      <th class="px-4 py-3">Description</th>
+                      <th class="px-4 py-3 text-right">Debit</th>
+                      <th class="px-4 py-3 text-right">Credit</th>
+                      <th class="px-4 py-3 text-right">Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/10">
+                    <tr class="hover:bg-white/5">
+                      <td class="px-4 py-3">2025-08-25</td>
+                      <td class="px-4 py-3">Accounts Receivable</td>
+                      <td class="px-4 py-3">Invoice INV-1042</td>
+                      <td class="px-4 py-3 text-right">$12,400</td>
+                      <td class="px-4 py-3 text-right">—</td>
+                      <td class="px-4 py-3 text-right">$12,400</td>
+                    </tr>
+                    <tr class="hover:bg-white/5">
+                      <td class="px-4 py-3">2025-08-26</td>
+                      <td class="px-4 py-3">Sales</td>
+                      <td class="px-4 py-3">Revenue Recognition</td>
+                      <td class="px-4 py-3 text-right">—</td>
+                      <td class="px-4 py-3 text-right">$12,400</td>
+                      <td class="px-4 py-3 text-right">$0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Billing -->
+          <section id="section-billing" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Billing</h2>
+                <p class="text-sm text-white/60">Payables and Receivables at a glance.</p>
+              </div>
+              <div class="flex-1"></div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">+ Invoice</button>
+                <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Settings</button>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="rounded-xl border border-white/10 bg-white/5">
+              <div class="border-b border-white/10 flex">
+                <button data-billing-tab="overview" class="px-4 py-2 text-sm border-b-2 border-[#FFCA00] text-white">Overview</button>
+                <button data-billing-tab="payables" class="px-4 py-2 text-sm text-white/70 hover:text-white">Payables</button>
+                <button data-billing-tab="receivables" class="px-4 py-2 text-sm text-white/70 hover:text-white">Receivables</button>
+              </div>
+
+              <!-- Overview -->
+              <div id="billing-overview" class="p-4 grid grid-cols-1 xl:grid-cols-3 gap-4">
+                <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                  <div class="text-sm text-white/70 mb-1">Payables</div>
+                  <div class="text-2xl tracking-tight font-semibold">$41,560</div>
+                </div>
+                <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                  <div class="text-sm text-white/70 mb-1">Receivables</div>
+                  <div class="text-2xl tracking-tight font-semibold">$82,140</div>
+                </div>
+                <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                  <div class="text-sm text-white/70 mb-1">Overdue</div>
+                  <div class="text-2xl tracking-tight font-semibold text-red-300">$9,320</div>
+                </div>
+                <div class="xl:col-span-2 rounded-lg border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm text-white/80">Receivables Aging</div>
+                    <div class="text-xs text-white/50">As of today</div>
+                  </div>
+                  <div class="relative">
+                    <div class="relative w-full h-56">
+                      <canvas id="receivablesAgingChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                  <div class="text-sm text-white/80 mb-2">Aging Breakdown</div>
+                  <div class="space-y-2 text-sm">
+                    <div class="flex items-center justify-between"><span>0-30d</span><span class="text-white/60">$41,000</span></div>
+                    <div class="flex items-center justify-between"><span>31-60d</span><span class="text-white/60">$24,000</span></div>
+                    <div class="flex items-center justify-between"><span>61-90d</span><span class="text-white/60">$12,000</span></div>
+                    <div class="flex items-center justify-between"><span>90+d</span><span class="text-white/60">$5,140</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payables -->
+              <div id="billing-payables" class="hidden p-4 space-y-4">
+                <div class="flex items-center gap-2">
+                  <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-white/40"></i>
+                    <input placeholder="Search vendors…" class="w-full pl-9 pr-3 py-2 rounded-lg bg-black/30 border border-white/10 text-sm"/>
+                  </div>
+                  <button class="px-3 py-2 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">
+                    <i data-lucide="calendar-check-2" class="w-4 h-4 inline mr-1"></i> Schedule Payment
+                  </button>
+                </div>
+                <div class="rounded-xl border border-white/10 overflow-hidden">
+                  <table class="min-w-full text-sm">
+                    <thead class="bg-white/5">
+                      <tr class="text-left text-white/70">
+                        <th class="px-4 py-3">Vendor</th>
+                        <th class="px-4 py-3">Invoice</th>
+                        <th class="px-4 py-3">Due</th>
+                        <th class="px-4 py-3">Amount</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10">
+                      <tr class="hover:bg-white/5">
+                        <td class="px-4 py-3 flex items-center gap-2">
+                          <span class="h-8 w-8 rounded-md border border-white/10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?q=80&w=80&auto=format&fit=crop" class="h-full w-full object-cover" />
+                          </span> Parker Supplies
+                        </td>
+                        <td class="px-4 py-3">BILL-9032</td>
+                        <td class="px-4 py-3">Today</td>
+                        <td class="px-4 py-3">$3,950</td>
+                        <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-red-500/15 text-red-300 border border-red-500/20">Overdue</span></td>
+                        <td class="px-4 py-3 text-right"><button class="text-xs px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/10">Pay</button></td>
+                      </tr>
+                      <tr class="hover:bg-white/5">
+                        <td class="px-4 py-3 flex items-center gap-2">
+                          <span class="h-8 w-8 rounded-md border border-white/10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=80&auto=format&fit=crop" class="h-full w-full object-cover" />
+                          </span> Stark Logistics
+                        </td>
+                        <td class="px-4 py-3">BILL-9011</td>
+                        <td class="px-4 py-3">In 2d</td>
+                        <td class="px-4 py-3">$5,600</td>
+                        <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-orange-500/15 text-orange-300 border border-orange-500/20">Due Soon</span></td>
+                        <td class="px-4 py-3 text-right"><button class="text-xs px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/10">Pay</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Receivables -->
+              <div id="billing-receivables" class="hidden p-4 space-y-4">
+                <div class="flex items-center gap-2">
+                  <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-white/40"></i>
+                    <input placeholder="Search customers…" class="w-full pl-9 pr-3 py-2 rounded-lg bg-black/30 border border-white/10 text-sm"/>
+                  </div>
+                  <button class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">
+                    <i data-lucide="mail" class="w-4 h-4 inline mr-1"></i> Send Reminder
+                  </button>
+                </div>
+                <div class="rounded-xl border border-white/10 overflow-hidden">
+                  <table class="min-w-full text-sm">
+                    <thead class="bg-white/5">
+                      <tr class="text-left text-white/70">
+                        <th class="px-4 py-3">Customer</th>
+                        <th class="px-4 py-3">Invoice</th>
+                        <th class="px-4 py-3">Issued</th>
+                        <th class="px-4 py-3">Amount</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10">
+                      <tr class="hover:bg-white/5">
+                        <td class="px-4 py-3 flex items-center gap-2">
+                          <span class="h-8 w-8 rounded-md border border-white/10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=80&auto=format&fit=crop" class="h-full w-full object-cover" />
+                          </span> Stark Industries
+                        </td>
+                        <td class="px-4 py-3">INV-1042</td>
+                        <td class="px-4 py-3">Aug 24</td>
+                        <td class="px-4 py-3">$12,400</td>
+                        <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10">Sent</span></td>
+                        <td class="px-4 py-3 text-right"><button class="text-xs px-2 py-1 rounded bg-[#FFCA00]/10 text-[#FFCA00] border border-[#FFCA00]/20">Remind</button></td>
+                      </tr>
+                      <tr class="hover:bg-white/5">
+                        <td class="px-4 py-3 flex items-center gap-2">
+                          <span class="h-8 w-8 rounded-md border border-white/10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" class="h-full w-full object-cover" />
+                          </span> Wayne Enterprises
+                        </td>
+                        <td class="px-4 py-3">INV-1039</td>
+                        <td class="px-4 py-3">Aug 20</td>
+                        <td class="px-4 py-3">$6,200</td>
+                        <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-green-500/15 text-green-300 border border-green-500/20">Paid</span></td>
+                        <td class="px-4 py-3 text-right"><button class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10">View</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reports / Financial Statements -->
+          <section id="section-reports" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Reports</h2>
+                <p class="text-sm text-white/60">GL, TB, Balance Sheet, P&L, Cash Flow, Ratios.</p>
+              </div>
+              <div class="flex-1"></div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm"><i data-lucide="sliders" class="w-4 h-4 inline mr-1"></i> Filters</button>
+                <button class="px-3 py-1.5 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">Export</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-1 rounded-xl border border-white/10 bg-white/5">
+                <div class="p-3 border-b border-white/10 text-sm text-white/70">Available Reports</div>
+                <ul class="p-2 text-sm space-y-1">
+                  <li><button class="report-item w-full text-left px-3 py-2 rounded hover:bg-white/5" data-report="pl">Profit & Loss</button></li>
+                  <li><button class="report-item w-full text-left px-3 py-2 rounded hover:bg-white/5" data-report="bs">Balance Sheet</button></li>
+                  <li><button class="report-item w-full text-left px-3 py-2 rounded hover:bg-white/5" data-report="cf">Cash Flow</button></li>
+                  <li><button class="report-item w-full text-left px-3 py-2 rounded hover:bg-white/5" data-report="tb">Trial Balance</button></li>
+                  <li><button class="report-item w-full text-left px-3 py-2 rounded hover:bg-white/5" data-report="ratios">Ratios</button></li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-2 rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm text-white/80">Report Preview</div>
+                  <div class="flex items-center gap-2">
+                    <button id="toggleReportChart" class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                      <i data-lucide="activity" class="w-4 h-4 inline mr-1"></i> Graph
+                    </button>
+                    <button class="px-2.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs">
+                      <i data-lucide="download" class="w-4 h-4 inline mr-1"></i> Download
+                    </button>
+                  </div>
+                </div>
+                <!-- Filters -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <select class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-xs">
+                    <option>Company: Acme</option>
+                    <option>Northwind</option>
+                  </select>
+                  <input type="date" class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-xs" />
+                  <select class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-xs">
+                    <option>All Dimensions</option>
+                    <option>Online</option>
+                    <option>Retail</option>
+                  </select>
+                  <select class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-xs">
+                    <option>USD</option>
+                    <option>EUR</option>
+                    <option>AED</option>
+                  </select>
+                </div>
+
+                <div class="rounded-lg border border-white/10 overflow-hidden">
+                  <div class="bg-white/5 px-3 py-2 text-xs text-white/60">Table</div>
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm">
+                      <thead class="bg-white/5">
+                        <tr class="text-left text-white/70">
+                          <th class="px-3 py-2">Account</th>
+                          <th class="px-3 py-2 text-right">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-white/10">
+                        <tr class="hover:bg-white/5">
+                          <td class="px-3 py-2">Revenue</td>
+                          <td class="px-3 py-2 text-right">$210,000</td>
+                        </tr>
+                        <tr class="hover:bg-white/5">
+                          <td class="px-3 py-2">COGS</td>
+                          <td class="px-3 py-2 text-right">$120,000</td>
+                        </tr>
+                        <tr class="hover:bg-white/5">
+                          <td class="px-3 py-2">Gross Profit</td>
+                          <td class="px-3 py-2 text-right">$90,000</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div id="reportChartWrap" class="hidden">
+                  <div class="relative w-full h-56 mt-2 rounded-lg border border-white/10">
+                    <div class="relative w-full h-full">
+                      <canvas id="fsChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Assets -->
+          <section id="section-assets" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Assets</h2>
+                <p class="text-sm text-white/60">Register, lifecycle, and depreciation.</p>
+              </div>
+              <div class="flex-1"></div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">+ Asset</button>
+                <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Import</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+              <div class="xl:col-span-2 rounded-xl border border-white/10 bg-white/5">
+                <div class="p-3 border-b border-white/10 flex items-center gap-2">
+                  <div class="text-sm text-white/70">Asset Register</div>
+                  <div class="flex-1"></div>
+                  <select class="bg-black/30 border border-white/10 rounded-lg px-2 py-1.5 text-xs">
+                    <option>All Types</option>
+                    <option>Machinery</option>
+                    <option>IT</option>
+                    <option>Furniture</option>
+                  </select>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead class="bg-white/5">
+                      <tr class="text-left text-white/70">
+                        <th class="px-4 py-3">Asset</th>
+                        <th class="px-4 py-3">Type</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3">Value</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10">
+                      <tr class="hover:bg-white/5">
+                        <td class="px-4 py-3">Lathe Machine LM-200</td>
+                        <td class="px-4 py-3">Machinery</td>
+                        <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Active</span></td>
+                        <td class="px-4 py-3">$420,000</td>
+                      </tr>
+                      <tr class="hover:bg-white/5">
+                        <td class="px-4 py-3">MacBook Pro 16"</td>
+                        <td class="px-4 py-3">IT</td>
+                        <td class="px-4 py-3"><span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10">Active</span></td>
+                        <td class="px-4 py-3">$3,200</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+                <div class="text-sm text-white/80">Depreciation (Straight-line)</div>
+                <div class="relative w-full h-48">
+                  <canvas id="depreciationChart"></canvas>
+                </div>
+
+                <div class="text-sm text-white/80">Lifecycle</div>
+                <div class="relative pl-6">
+                  <div class="absolute left-2 top-0 bottom-0 w-px bg-white/10"></div>
+                  <div class="space-y-3">
+                    <div class="relative">
+                      <div class="absolute -left-3 top-1.5 h-2 w-2 rounded-full bg-[#FFCA00] shadow-[0_0_0_3px_rgba(255,202,0,0.15)]"></div>
+                      <div class="text-sm">Purchase</div>
+                      <div class="text-xs text-white/50">Jan 2024</div>
+                    </div>
+                    <div class="relative">
+                      <div class="absolute -left-3 top-1.5 h-2 w-2 rounded-full bg-white/30"></div>
+                      <div class="text-sm">Active</div>
+                      <div class="text-xs text-white/50">Since Feb 2024</div>
+                    </div>
+                    <div class="relative">
+                      <div class="absolute -left-3 top-1.5 h-2 w-2 rounded-full bg-white/30"></div>
+                      <div class="text-sm">Depreciation</div>
+                      <div class="text-xs text-white/50">Monthly</div>
+                    </div>
+                    <div class="relative">
+                      <div class="absolute -left-3 top-1.5 h-2 w-2 rounded-full bg-white/30"></div>
+                      <div class="text-sm">Disposal</div>
+                      <div class="text-xs text-white/50">Planned 2028</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reconciliation -->
+          <section id="section-reconciliation" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Account Reconciliation</h2>
+                <p class="text-sm text-white/60">Import statements and match transactions.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2 rounded-xl border border-white/10 bg-white/5 p-4 space-y-4">
+                <div class="text-sm text-white/80">Import Bank Statement (CSV)</div>
+                <label class="border-2 border-dashed border-white/10 hover:border-white/20 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-black/20">
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-white/70 mb-2"></i>
+                  <span class="text-sm">Drag & drop or click to upload</span>
+                  <input type="file" class="hidden" />
+                </label>
+
+                <div class="text-sm text-white/80">Match Transactions</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-white/10 p-3">
+                    <div class="text-xs text-white/60 mb-2">Bank Transactions</div>
+                    <div class="space-y-2">
+                      <div class="rounded-md bg-black/30 border border-white/10 p-2 flex items-center justify-between">
+                        <div>
+                          <div class="text-sm">+$6,200 • Wayne Ent.</div>
+                          <div class="text-xs text-white/50">Ref: 8812</div>
+                        </div>
+                        <button class="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-xs">Match</button>
+                      </div>
+                      <div class="rounded-md bg-black/30 border border-white/10 p-2 flex items-center justify-between">
+                        <div>
+                          <div class="text-sm">-$3,950 • Parker Supplies</div>
+                          <div class="text-xs text-white/50">Ref: 7741</div>
+                        </div>
+                        <button class="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-xs">Match</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-white/10 p-3">
+                    <div class="text-xs text-white/60 mb-2">Suggested Matches</div>
+                    <div class="space-y-2">
+                      <div class="rounded-md bg-black/30 border border-white/10 p-2 flex items-center justify-between">
+                        <div>
+                          <div class="text-sm">INV-1039 • Wayne Ent.</div>
+                          <div class="text-xs text-white/50">Amount: $6,200</div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Matched</span>
+                      </div>
+                      <div class="rounded-md bg-black/30 border border-white/10 p-2 flex items-center justify-between">
+                        <div>
+                          <div class="text-sm">BILL-9032 • Parker Supplies</div>
+                          <div class="text-xs text-white/50">Amount: $3,950</div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded bg-yellow-500/15 text-yellow-300 border border-yellow-500/20">Pending</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2">
+                  <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Skip</button>
+                  <button class="px-3 py-1.5 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 inline mr-1"></i> Confirm & Reconcile
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+                <div class="text-sm text-white/80">Status</div>
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-center justify-between"><span>Matched</span><span class="text-emerald-300">12</span></div>
+                  <div class="flex items-center justify-between"><span>Pending</span><span class="text-yellow-300">3</span></div>
+                  <div class="flex items-center justify-between"><span>Error</span><span class="text-red-300">1</span></div>
+                </div>
+                <div class="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-200 flex items-center gap-2">
+                  <i data-lucide="circle-check-big" class="w-4 h-4"></i> Reconciliation ready to finalize
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PayMagics -->
+          <section id="section-paymagics" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">PayMagics ⚡</h2>
+                <p class="text-sm text-white/60">Set up beneficiaries and generate payment files.</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm text-white/80">Beneficiaries</div>
+                    <button class="px-3 py-1.5 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]"><i data-lucide="user-plus" class="w-4 h-4 inline mr-1"></i> Add Beneficiary</button>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rounded-lg border border-white/10 bg-black/30 p-3 flex items-center gap-3">
+                      <div class="h-10 w-10 rounded-md bg-[#FFCA00]/10 border border-[#FFCA00]/20 flex items-center justify-center text-[#FFCA00]"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+                      <div class="flex-1">
+                        <div class="text-sm">Stark Industries</div>
+                        <div class="text-xs text-white/50">Bank • **** 2901</div>
+                      </div>
+                      <button class="px-2 py-1 text-xs rounded bg-white/5 hover:bg-white/10 border border-white/10">Pay</button>
+                    </div>
+                    <div class="rounded-lg border border-white/10 bg-black/30 p-3 flex items-center gap-3">
+                      <div class="h-10 w-10 rounded-md bg-[#FFCA00]/10 border border-[#FFCA00]/20 flex items-center justify-center text-[#FFCA00]"><i data-lucide="wallet-cards" class="w-5 h-5"></i></div>
+                      <div class="flex-1">
+                        <div class="text-sm">Wayne Enterprises</div>
+                        <div class="text-xs text-white/50">Wallet • UPI</div>
+                      </div>
+                      <button class="px-2 py-1 text-xs rounded bg-white/5 hover:bg-white/10 border border-white/10">Pay</button>
+                    </div>
+                  </div>
+
+                  <div class="rounded-lg border border-white/10 overflow-hidden">
+                    <div class="bg-white/5 px-3 py-2 text-sm text-white/70">Payment Setup</div>
+                    <div class="p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <select class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm">
+                        <option>Select Beneficiary</option>
+                        <option>Stark Industries</option>
+                        <option>Wayne Enterprises</option>
+                      </select>
+                      <input type="number" placeholder="Amount" class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm"/>
+                      <button class="px-3 py-2 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">
+                        <i data-lucide="file-cog" class="w-4 h-4 inline mr-1"></i> Generate Payment File
+                      </button>
+                    </div>
+                    <div class="px-3 pb-3 text-xs text-white/50">A small processing fee applies. Instant payments show a ⚡ confirmation.</div>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="text-sm text-white/80">Transaction History</div>
+                  <div class="space-y-2">
+                    <div class="rounded-lg border border-white/10 bg-black/30 p-3 flex items-center justify-between">
+                      <div>
+                        <div class="text-sm">Paid • Parker Supplies</div>
+                        <div class="text-xs text-white/50">$3,950 • Today</div>
+                      </div>
+                      <div class="text-[#FFCA00] text-sm">⚡ Instant</div>
+                    </div>
+                    <div class="rounded-lg border border-white/10 bg-black/30 p-3 flex items-center justify-between">
+                      <div>
+                        <div class="text-sm">Paid • Wayne Enterprises</div>
+                        <div class="text-xs text-white/50">$6,200 • Yesterday</div>
+                      </div>
+                      <div class="text-white/60 text-sm">File</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Taxes & Compliance -->
+          <section id="section-taxes" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Taxes & Compliance</h2>
+                <p class="text-sm text-white/60">Configure tax ledgers and generate e-invoices.</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-4">
+              <div class="text-sm text-white/80">Tax Ledger Setup Wizard</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <select class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm">
+                  <option>Choose Tax Regime</option>
+                  <option>GST</option>
+                  <option>VAT</option>
+                  <option>Regional</option>
+                </select>
+                <select class="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm">
+                  <option>Template</option>
+                  <option>Standard</option>
+                  <option>Reverse Charge</option>
+                </select>
+                <button class="px-3 py-2 rounded-lg bg-[#FFCA00] text-black font-medium hover:bg-[#ffd333]">Apply</button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="text-xs text-white/60">Automations enabled for invoice tagging.</div>
+                <button class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">
+                  <i data-lucide="file-badge-2" class="w-4 h-4 inline mr-1"></i> Generate e-Invoice
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cost Centers, Dimensions & Budgeting -->
+          <section id="section-cost-centers" class="hidden space-y-6">
+            <div class="flex items-end gap-3">
+              <div>
+                <h2 class="text-2xl tracking-tight font-semibold">Cost Centers & Budgeting</h2>
+                <p class="text-sm text-white/60">Track tags per transaction with budget alerts.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y

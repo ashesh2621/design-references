@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UnicornStudio WEBGL Background </title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { margin: 0; background: #000000; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }</style>
+<!--
+  Aura component scrape
+  id: 2875
+  source: https://www.aura.build/components/2FF5CA
+  title: UnicornStudio WEBGL Background 
+  description: Fullscreen UnicornStudio-powered animated background with lazy loading and one-time initialization. Uses absolute positioning, blend modes, and script loader to embed an interactive visual effect behind page content.
+  tags: ['background', 'animated', 'visual', 'effect', 'fullscreen', 'embed', 'integration']
+  views: 54  featured: False  premium: False
+  credit:  
+-->
+</head>
+<body>
+<!-- UnicornStudio Background -->
+<div class="unicorn-bg absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+  <div class="absolute inset-0 w-full h-full opacity-60 mix-blend-screen">
+    <div data-us-project="ywpMeQH9jueVeyngMZw0" data-us-dpi="1.5" data-us-fps="60" data-us-lazyload="true"
+      data-us-production="true" class="absolute inset-0 w-full h-full">
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+
+  function initUnicorn() {
+    if (window.UnicornStudio && window.UnicornStudio.init) {
+      if (!window.UnicornStudio.isInitialized) {
+        window.UnicornStudio.init();
+        window.UnicornStudio.isInitialized = true;
+      }
+    }
+  }
+
+  if (window.UnicornStudio && window.UnicornStudio.init) {
+    initUnicorn();
+    return;
+  }
+
+  if (!window.UnicornStudio) {
+    window.UnicornStudio = { isInitialized:false };
+  }
+
+  if (!document.querySelector("script[data-unicorn-loader]")) {
+
+    var s = document.createElement("script");
+    s.src =
+      "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.0-1/dist/unicornStudio.umd.js";
+
+    s.setAttribute("data-unicorn-loader","true");
+
+    s.onload = function () {
+      initUnicorn();
+    };
+
+    (document.head || document.body).appendChild(s);
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGMA | Radical Rationality</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Iconify -->
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<!-- Custom Config -->
+<style>
+:root {
+--bg-void: #050505;
+--bg-panel: #0F0F0F;
+--text-primary: #EDEDED;
+--text-muted: #666666;
+--accent: #00FF94;
+}
+body {
+background-color: var(--bg-void);
+color: var(--text-primary);
+font-family: 'Inter', sans-serif;
+-webkit-font-smoothing: antialiased;
+overflow-x: hidden;
+}
+/* Noise Overlay */
+.noise-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 40;
+opacity: 0.035;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+}
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: #00FF94; }
+@keyframes pulse-glow {
+0%, 100% { box-shadow: 0 0 0 0px rgba(0, 255, 148, 0.4); }
+50% { box-shadow: 0 0 0 4px rgba(0, 255, 148, 0); }
+}
+.pulse-green { animation: pulse-glow 2s infinite; }
+.terminal-text {
+display: inline-block;
+overflow: hidden;
+border-right: 2px solid #00FF94;
+white-space: nowrap;
+animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
+}
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #00FF94; } }
+.tab-content { transition: opacity 0.2s ease-in-out; }
+/* Mobile specific fixes for terminal */
+@media (max-width: 768px) {
+.terminal-tooltip {
+left: auto !important;
+right: 10px !important;
+transform: none !important;
+}
+}
+</style>
+<style>
+/* 3D Transform utilities */
+</style>
+<script>
+// Configure Tailwind to include our custom 3D transform utilities
+tailwind.config = {
+theme: {
+extend: {
+// Add any custom theme extensions here if needed
+}
+},
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+// Generate rotate-x utilities
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateXUtilities[`.-rotate-x-${value}`] = {
+'--tw-rotate-x': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-y utilities
+rotateValues.forEach((value) => {
+rotateYUtilities[`.rotate-y-${value}`] = {
+'--tw-rotate-y': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateYUtilities[`.-rotate-y-${value}`] = {
+'--tw-rotate-y': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-z utilities
+rotateValues.forEach((value) => {
+rotateZUtilities[`.rotate-z-${value}`] = {
+'--tw-rotate-z': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateZUtilities[`.-rotate-z-${value}`] = {
+'--tw-rotate-z': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Perspective utilities
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+// Transform style utilities
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({
+...rotateXUtilities,
+...rotateYUtilities,
+...rotateZUtilities,
+...perspectiveUtilities,
+...transformStyleUtilities,
+});
+}
+]
+};
+</script><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="relative min-h-screen selection:bg-[#00FF94] selection:text-black bg-[#050505]">
+
+    <!-- Noise Texture -->
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-2xl px-2 md:px-0">
+        <div class="flex items-center justify-between bg-[#0F0F0F]/80 backdrop-blur-xl border border-white/10 rounded-full px-5 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all hover:border-white/20 hover:shadow-[0_0_20px_rgba(0,255,148,0.1)]">
+            <div class="flex items-center gap-2 text-white tracking-tighter font-semibold text-lg cursor-pointer group">
+                <div class="relative">
+                    <span class="iconify text-[#00FF94] group-hover:rotate-180 transition-transform duration-700" data-icon="lucide:sigma" data-width="20"></span>
+                    <div class="absolute inset-0 bg-[#00FF94] blur-lg opacity-20 animate-pulse"></div>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[#EDEDED]">
+                <a href="#thesis" class="relative group opacity-70 hover:opacity-100 transition-opacity">
+                    Thesis
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#00FF94] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                </a>
+                <a href="#strategies" class="relative group opacity-70 hover:opacity-100 transition-opacity">
+                    Strategies
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#00FF94] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                </a>
+                <a href="#pricing" class="relative group opacity-70 hover:opacity-100 transition-opacity">
+                    Pricing
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#00FF94] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                </a>
+            </div>
+
+            <button class="font-mono text-xs uppercase tracking-wider border border-white/20 px-4 py-2 rounded-full hover:bg-[#00FF94] hover:text-black hover:border-[#00FF94] transition-all duration-300 text-[#EDEDED] font-semibold">
+                Start Engine
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Canvas Restricted Here) -->
+    <section id="hero-section" class="relative z-10 pt-32 pb-16 md:pt-40 md:pb-24 px-4 md:px-8 max-w-7xl mx-auto flex flex-col items-center overflow-hidden min-h-[90vh]">
+        
+        <!-- Animated Background Canvas (Scoped to Hero) -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40" style="mask-image: linear-gradient(to bottom, black 0%, transparent 90%);"></canvas>
+
+        <!-- Text Content -->
+        <div class="relative z-10 text-center mb-16 space-y-8 max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4 animate-fade-in-up backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00FF94] animate-pulse"></span>
+                <span class="text-[10px] font-mono text-[#00FF94] uppercase tracking-wider">V4.0 Algorithm Online</span>
+                <span class="w-[1px] h-3 bg-white/20 mx-1"></span>
+                <span class="text-[10px] font-mono text-[#666] uppercase">Latency: 4ms</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-medium tracking-tighter text-[#EDEDED] leading-[0.9] select-none">
+                MATH.<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40">NOT MOOD.</span>
+            </h1>
+            <p class="text-base md:text-lg text-[#666666] max-w-xl mx-auto font-normal leading-relaxed">
+                The first algorithmic wealth engine accessible to non-institutions. We simulated the next 10 years of market volatility. You win in <span class="text-[#EDEDED] border-b border-[#00FF94]/50">9,840</span> of them.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 pt-4">
+                <button onclick="document.getElementById('terminal-view').scrollIntoView({behavior: 'smooth'})" class="bg-[#EDEDED] text-black font-mono text-xs md:text-sm px-8 py-3.5 uppercase tracking-wide font-semibold hover:bg-[#00FF94] transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(0,255,148,0.4)] w-full md:w-auto">
+                    Initialize Sequence
+                </button>
+                <div class="flex items-center gap-4 w-full md:w-auto justify-center">
+                    <span class="text-[#666666] text-xs font-mono">v4.0.2-beta</span>
+                    <button class="text-[#666666] hover:text-[#EDEDED] font-mono text-xs md:text-sm flex items-center gap-2 transition-colors border-b border-transparent hover:border-[#EDEDED] pb-0.5">
+                        DOCUMENTATION <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Dashboard Terminal -->
+        <div id="terminal-view" class="w-full relative group perspective-1000 z-10 max-w-5xl">
+            <!-- Glass Glow -->
+            <div class="absolute -inset-0.5 bg-gradient-to-b from-[#00FF94]/30 to-transparent opacity-20 blur-2xl rounded-lg group-hover:opacity-40 transition-opacity duration-1000"></div>
+            
+            <div class="relative w-full bg-[#000000]/90 backdrop-blur-xl border border-white/15 rounded-xl overflow-hidden flex flex-col shadow-2xl ring-1 ring-white/5">
+                
+                <!-- Terminal Header -->
+                <div class="h-10 border-b border-white/10 flex items-center px-4 bg-[#0F0F0F] justify-between select-none shrink-0">
+                    <div class="flex gap-2">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F57] hover:bg-[#FF5F57]/80 cursor-pointer"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E] hover:bg-[#FEBC2E]/80 cursor-pointer"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#28C840] hover:bg-[#28C840]/80 cursor-pointer"></div>
+                    </div>
+                    <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-default absolute left-1/2 -translate-x-1/2">
+                        <span class="iconify text-[#00FF94]" data-icon="lucide:lock" data-width="10"></span>
+                        <span class="font-mono text-[10px] text-[#EDEDED] tracking-wide hidden md:inline">sigma_core_v4.exe</span>
+                        <span class="font-mono text-[10px] text-[#EDEDED] tracking-wide md:hidden">sigma_v4</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                         <span class="font-mono text-[10px] text-[#666666]" id="clock">00:00:00 UTC</span>
+                    </div>
+                </div>
+
+                <!-- Terminal Body -->
+                <div class="flex flex-col md:flex-row overflow-hidden h-auto md:h-[500px]">
+                    <!-- Sidebar Tabs (Top on Mobile, Left on Desktop) -->
+                    <div class="w-full md:w-16 h-12 md:h-full border-b md:border-b-0 md:border-r border-white/10 flex flex-row md:flex-col items-center justify-evenly md:justify-start py-0 md:py-6 gap-0 md:gap-6 bg-[#080808] z-20 shrink-0">
+                        <button class="nav-btn active text-[#00FF94] md:border-l-2 md:border-b-0 border-b-2 border-[#00FF94] md:pl-3 md:-ml-3.5 p-3 md:p-2 transition-all w-full md:w-auto flex justify-center" data-tab="graph">
+                            <span class="iconify" data-icon="lucide:activity" data-width="20"></span>
+                        </button>
+                        <button class="nav-btn text-[#666666] hover:text-[#EDEDED] md:border-l-2 border-transparent md:pl-3 md:-ml-3.5 p-3 md:p-2 transition-all w-full md:w-auto flex justify-center" data-tab="holdings">
+                            <span class="iconify" data-icon="lucide:pie-chart" data-width="20"></span>
+                        </button>
+                        <button class="nav-btn text-[#666666] hover:text-[#EDEDED] md:border-l-2 border-transparent md:pl-3 md:-ml-3.5 p-3 md:p-2 transition-all w-full md:w-auto flex justify-center" data-tab="terminal">
+                            <span class="iconify" data-icon="lucide:terminal-square" data-width="20"></span>
+                        </button>
+                        <div class="hidden md:flex flex-1"></div>
+                        <button class="text-[#666666] hover:text-[#00FF94] transition-colors pb-4 hidden md:block animate-spin-slow">
+                            <span class="iconify" data-icon="lucide:settings-2" data-width="20"></span>
+                        </button>
+                    </div>
+
+                    <!-- Main Viewport -->
+                    <div class="flex-1 relative bg-[#050505] overflow-hidden flex flex-col h-[300px] md:h-full">
+                        <!-- Tab: Graph -->
+                        <div id="tab-graph" class="tab-content w-full h-full relative flex flex-col">
+                             <!-- Grid Background -->
+                            <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;"></div>
+                            
+                            <!-- Graph SVG -->
+                            <div class="absolute inset-0 z-0">
+                                <svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="gradientGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#00FF94;stop-opacity:0.2" />
+                                            <stop offset="100%" style="stop-color:#00FF94;stop-opacity:0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M 0 350 Q 100 300, 200 330 T 400 250 T 600 150 T 800 100" fill="none" stroke="#666666" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" />
+                                    <path id="live-path" d="M 0 350 C 100 330, 200 300, 300 230 S 500 150, 800 80" fill="none" stroke="#00FF94" stroke-width="2" />
+                                    <path d="M 0 350 C 100 330, 200 300, 300 230 S 500 150, 800 80 L 800 400 L 0 400 Z" fill="url(#gradientGreen)" />
+                                    
+                                    <circle id="live-dot" cx="620" cy="128" r="4" fill="#050505" stroke="#00FF94" stroke-width="2">
+                                        <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                </svg>
+                            </div>
+
+                            <!-- Overlay Stats -->
+                            <div class="relative z-10 p-6">
+                                <div class="font-mono text-[10px] text-[#666666] mb-1 uppercase tracking-wider">Current Yield</div>
+                                <div class="text-4xl md:text-5xl text-[#EDEDED] font-medium tracking-tighter flex items-baseline gap-3">
+                                    <span id="apy-val">14.2</span><span class="text-2xl">%</span>
+                                    <span class="text-[10px] text-[#00FF94] font-mono translate-y-[-4px]">+2.4% (24h)</span>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Tooltip (Styled as in Image) -->
+                            <div class="terminal-tooltip absolute top-1/2 left-[60%] -translate-y-1/2 md:translate-y-0 bg-[#0F0F0F]/95 backdrop-blur border-l-2 border-[#00FF94] px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)] z-20 w-48">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-1.5 h-1.5 bg-[#00FF94] rounded-full animate-pulse shadow-[0_0_5px_#00FF94]"></span>
+                                    <span class="font-mono text-[9px] text-[#00FF94] uppercase tracking-wider font-bold">Optimization Active</span>
+                                </div>
+                                <div class="space-y-1.5 border-t border-white/10 pt-2">
+                                    <div class="flex justify-between gap-4 font-mono text-[9px] text-[#666666]">
+                                        <span>Sharpe</span>
+                                        <span class="text-[#EDEDED]">3.42</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4 font-mono text-[9px] text-[#666666]">
+                                        <span>Sortino</span>
+                                        <span class="text-[#EDEDED]">4.11</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4 font-mono text-[9px] text-[#666666]">
+                                        <span>Beta</span>
+                                        <span class="text-[#EDEDED]">0.02</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Holdings -->
+                        <div id="tab-holdings" class="tab-content w-full h-full hidden p-6 overflow-y-auto">
+                            <h3 class="font-mono text-[10px] text-[#666666] uppercase tracking-wider mb-4 border-b border-white/10 pb-2 flex justify-between">
+                                <span>Asset Allocation</span>
+                                <span>Weights</span>
+                            </h3>
+                            <div class="space-y-2">
+                                <!-- Item -->
+                                <div class="flex items-center justify-between p-3 border border-white/10 bg-white/5 rounded-sm hover:border-[#00FF94]/50 transition-colors group cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-6 h-6 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500 font-bold text-[10px]">₿</div>
+                                        <div>
+                                            <div class="text-xs font-bold text-[#EDEDED]">Bitcoin perp</div>
+                                            <div class="text-[9px] text-[#666666] font-mono">2x Leverage</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs font-mono text-[#EDEDED]">42%</div>
+                                        <div class="text-[9px] font-mono text-[#00FF94]">$42,102</div>
+                                    </div>
+                                </div>
+                                <!-- Item -->
+                                <div class="flex items-center justify-between p-3 border border-white/5 bg-transparent rounded-sm hover:border-[#00FF94]/50 transition-colors group cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-6 h-6 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 font-bold text-[10px]">Ξ</div>
+                                        <div>
+                                            <div class="text-xs font-bold text-[#EDEDED]">Ethereum Spot</div>
+                                            <div class="text-[9px] text-[#666666] font-mono">Liquid Staked</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs font-mono text-[#EDEDED]">28%</div>
+                                        <div class="text-[9px] font-mono text-[#00FF94]">$18,440</div>
+                                    </div>
+                                </div>
+                                <!-- Item -->
+                                <div class="flex items-center justify-between p-3 border border-white/5 bg-transparent rounded-sm hover:border-[#00FF94]/50 transition-colors group cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center text-green-500 font-bold text-[10px]">$</div>
+                                        <div>
+                                            <div class="text-xs font-bold text-[#EDEDED]">USDC Vault</div>
+                                            <div class="text-[9px] text-[#666666] font-mono">Aave V3</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs font-mono text-[#EDEDED]">30%</div>
+                                        <div class="text-[9px] font-mono text-[#00FF94]">$102,000</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Tab: Terminal -->
+                         <div id="tab-terminal" class="tab-content w-full h-full hidden bg-black p-4 font-mono text-[10px] overflow-auto">
+                            <div class="text-[#00FF94] mb-1">root@sigma:~$ ./init_sequence.sh</div>
+                            <div class="text-[#EDEDED] mb-1">Loading modules...</div>
+                            <div class="text-[#666666]">[OK] Market Data Feed</div>
+                            <div class="text-[#666666]">[OK] Execution Engine</div>
+                            <div class="text-[#666666]">[OK] Risk Management Layer</div>
+                            <div class="text-[#EDEDED] mt-2 mb-1">Connecting to Dark Pools...</div>
+                            <div class="text-[#666666]">> Route 1: Connected (12ms)</div>
+                            <div class="text-[#666666]">> Route 2: Connected (8ms)</div>
+                            <div class="mt-2">
+                                <span class="terminal-text text-[#00FF94]">System Ready. Awaiting instructions...</span>
+                            </div>
+                         </div>
+                    </div>
+
+                    <!-- Side Log Panel (Bottom on Mobile) -->
+                    <div class="w-full md:w-72 border-t md:border-t-0 md:border-l border-white/10 bg-[#080808] flex flex-col font-mono text-[10px] leading-relaxed relative overflow-hidden h-40 md:h-auto shrink-0 z-20">
+                        <div class="p-3 border-b border-white/5 text-[#666666] uppercase text-[9px] tracking-wider flex justify-between bg-[#0F0F0F]">
+                            <span>Live Execution Log</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#00FF94] animate-ping"></span>
+                                <span class="text-[8px] text-[#00FF94]">LIVE</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative overflow-hidden bg-black/50">
+                             <!-- Log Container -->
+                            <div id="log-container" class="absolute bottom-0 w-full flex flex-col justify-end px-3 pb-3 space-y-1.5 transition-all">
+                                <!-- JS will populate this -->
+                            </div>
+                            <div class="absolute top-0 left-0 w-full h-8 bg-gradient-to-b from-[#080808] to-transparent pointer-events-none z-10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticker Tape -->
+    <div class="w-full bg-[#0F0F0F] border-y border-white/5 overflow-hidden py-2">
+        <div class="whitespace-nowrap animate-marquee flex gap-12 text-[10px] font-mono text-[#666]">
+            <span>BTC/USD <span class="text-[#00FF94]">$64,202.10</span></span>
+            <span>ETH/USD <span class="text-[#00FF94]">$3,420.50</span></span>
+            <span>SOL/USD <span class="text-[#00FF94]">$145.20</span></span>
+            <span>US 10Y <span class="text-white">4.20%</span></span>
+            <span>VIX <span class="text-[#FF5F57]">13.20</span></span>
+            <span>SPX <span class="text-[#00FF94]">5,102.30</span></span>
+            <!-- Repeat -->
+            <span>BTC/USD <span class="text-[#00FF94]">$64,202.10</span></span>
+            <span>ETH/USD <span class="text-[#00FF94]">$3,420.50</span></span>
+            <span>SOL/USD <span class="text-[#00FF94]">$145.20</span></span>
+        </div>
+        <style>
+            @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+            .animate-marquee { animation: marquee 30s linear infinite; }
+        </style>
+    </div>
+
+    <!-- Bento Metrics -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-20 border-b border-white/5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-1 md:gap-0 bg-white/5 border border-white/10 rounded-lg overflow-hidden">
+            
+            <!-- Box 1 -->
+            <div class="col-span-1 md:col-span-2 p-8 md:p-10 border-b md:border-b-0 md:border-r border-white/10 bg-[#0F0F0F] hover:bg-[#141414] transition-colors group relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                     <span class="iconify text-[#00FF94]" data-icon="lucide:arrow-up-right"></span>
+                </div>
+                <div class="font-mono text-[10px] text-[#666666] uppercase tracking-wider font-bold mb-8 flex items-center gap-2">
+                    Performance vs Benchmark
+                    <span class="px-1.5 py-0.5 rounded-sm bg-white/5 text-[9px] text-[#999]">YTD</span>
+                </div>
+                <div class="flex items-end gap-8 md:gap-16 h-40">
+                    <div class="flex flex-col gap-3 w-20 md:w-24 group/bar">
+                        <div class="text-xs font-mono text-[#666666] group-hover/bar:text-white transition-colors">S&P 500</div>
+                        <div class="h-16 w-full bg-[#333333] relative rounded-t-sm transition-all group-hover/bar:bg-[#444]">
+                             <div class="absolute -top-6 left-0 font-mono text-sm text-[#666666]">1.0x</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-3 w-20 md:w-24 group/bar">
+                        <div class="text-xs font-mono text-[#00FF94]">SIGMA</div>
+                        <div class="h-40 w-full bg-[#00FF94] relative shadow-[0_0_30px_rgba(0,255,148,0.2)] rounded-t-sm animate-pulse group-hover/bar:shadow-[0_0_50px_rgba(0,255,148,0.4)] transition-all">
+                            <div class="absolute -top-6 left-0 font-mono text-sm text-[#00FF94] font-bold">3.2x</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="col-span-1 flex flex-col">
+                <div class="flex-1 p-8 bg-[#0F0F0F] border-b border-white/10 hover:bg-[#141414] transition-colors">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="font-mono text-[10px] text-[#666666] uppercase tracking-wider font-bold">System Uptime</span>
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#00FF94] shadow-[0_0_10px_#00FF94]"></div>
+                    </div>
+                    <div class="font-mono text-4xl md:text-5xl text-[#EDEDED] tracking-tighter">99.99<span class="text-[#333]">9%</span></div>
+                    <div class="mt-2 text-[10px] text-[#666] font-mono">Last outage: 420 days ago</div>
+                </div>
+                
+                <div class="flex-1 p-8 bg-[#0F0F0F] hover:bg-[#141414] transition-colors relative overflow-hidden group">
+                     <!-- Interactive Number -->
+                    <div class="font-mono text-[10px] text-[#666666] uppercase tracking-wider font-bold mb-4">Total Value Locked</div>
+                    <div class="font-mono text-2xl md:text-3xl text-[#00FF94] tracking-tight flex">
+                        $<span id="tvl-counter">4,203,101</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-[#00FF94] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                         <span class="text-[10px] text-[#00FF94] font-mono">View Contract ↗</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Black Box Process -->
+    <section id="thesis" class="max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-32 flex flex-col lg:flex-row gap-16 lg:gap-24">
+        <div class="lg:w-1/3 sticky top-32 h-fit">
+            <div class="text-[#00FF94] font-mono text-xs mb-4 flex items-center gap-2">
+                <span class="w-4 h-[1px] bg-[#00FF94]"></span> METHODOLOGY
+            </div>
+            <h2 class="text-3xl md:text-4xl font-medium tracking-tighter text-[#EDEDED] mb-6">THE BLACK BOX</h2>
+            <p class="text-[#666666] leading-relaxed mb-8">Deterministic execution in a probabilistic world. We removed the human element to create pure financial efficiency using advanced statistical modeling.</p>
+            <div class="space-y-4 font-mono text-xs text-[#666]">
+                <div class="flex items-center gap-2">
+                    <span class="iconify text-[#00FF94]" data-icon="lucide:cpu"></span>
+                    <span>10,000 simulations / sec</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="iconify text-[#00FF94]" data-icon="lucide:globe"></span>
+                    <span>Global liquidity access</span>
+                </div>
+            </div>
+            <button class="mt-8 text-[#00FF94] font-mono text-xs border border-[#00FF94]/50 px-5 py-2.5 hover:bg-[#00FF94] hover:text-black transition-all uppercase tracking-wide">
+                Read Whitepaper v1.2
+            </button>
+        </div>
+        
+        <div class="lg:w-2/3 relative pl-8 border-l border-white/10 space-y-20">
+            <!-- Animated Line -->
+            <div class="absolute top-0 left-[-1px] w-[1px] bg-gradient-to-b from-[#00FF94] to-transparent h-[50vh] sticky top-[20vh]"></div>
+            
+            <!-- Step 1 -->
+            <div class="group relative pl-4 transition-all duration-500 hover:pl-8">
+                <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#0F0F0F] border border-[#666] group-hover:border-[#00FF94] group-hover:bg-[#00FF94] rounded-full transition-colors z-10 -ml-[2.25rem]"></div>
+                <div class="text-[10px] font-mono font-bold text-[#666] group-hover:text-[#00FF94] mb-3 uppercase tracking-wider transition-colors">Phase 01</div>
+                <h3 class="text-2xl font-medium text-[#EDEDED] mb-3 group-hover:text-white">Mass Ingestion</h3>
+                <p class="text-[#666666] max-w-lg text-sm leading-relaxed group-hover:text-[#999] transition-colors">We scrape 40TB of global financial data daily. Sentiment analysis from 50k news sources, order book flows from 12 exchanges, and on-chain metrics are normalized instantly.</p>
+                <div class="grid grid-cols-4 gap-2 mt-6 max-w-md opacity-30 group-hover:opacity-80 transition-opacity">
+                     <div class="h-1 bg-[#00FF94]"></div><div class="h-1 bg-[#666]"></div><div class="h-1 bg-[#666]"></div><div class="h-1 bg-[#00FF94]"></div>
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="group relative pl-4 transition-all duration-500 hover:pl-8">
+                <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#0F0F0F] border border-[#666] group-hover:border-[#00FF94] group-hover:bg-[#00FF94] rounded-full transition-colors z-10 -ml-[2.25rem]"></div>
+                <div class="text-[10px] font-mono font-bold text-[#666] group-hover:text-[#00FF94] mb-3 uppercase tracking-wider transition-colors">Phase 02</div>
+                <h3 class="text-2xl font-medium text-[#EDEDED] mb-3 group-hover:text-white">Monte Carlo Simulation</h3>
+                <p class="text-[#666666] max-w-lg text-sm leading-relaxed group-hover:text-[#999] transition-colors">Your portfolio structure is run through 10,000 simulations per second. We identify the "Golden Path"—the statistical outlier with highest Sharpe ratio.</p>
+                <div class="mt-4 p-4 bg-[#0F0F0F] border border-white/5 rounded-sm font-mono text-[10px] text-[#00FF94] opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0 shadow-lg">
+                    > OPTIMIZING_WEIGHTS... [DONE]<br>
+                    > HEDGE_RATIO_CALC... [0.42]<br>
+                    > VARIANCE_TEST... [PASSED]
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="group relative pl-4 transition-all duration-500 hover:pl-8">
+                <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#0F0F0F] border border-[#666] group-hover:border-[#00FF94] group-hover:bg-[#00FF94] rounded-full transition-colors z-10 -ml-[2.25rem]"></div>
+                <div class="text-[10px] font-mono font-bold text-[#666] group-hover:text-[#00FF94] mb-3 uppercase tracking-wider transition-colors">Phase 03</div>
+                <h3 class="text-2xl font-medium text-[#EDEDED] mb-3 group-hover:text-white">Execution</h3>
+                <p class="text-[#666666] max-w-lg text-sm leading-relaxed group-hover:text-[#999] transition-colors">Orders are routed via TWAP/VWAP algorithms through dark pools to minimize slippage. No human trader touches the terminal. Zero emotion. Zero fatigue.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategies CMS -->
+    <section id="strategies" class="max-w-7xl mx-auto px-4 md:px-8 py-20 bg-[#080808]">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+            <div>
+                <h2 class="text-2xl font-medium tracking-tight text-[#EDEDED] mb-2">ACTIVE STRATEGIES</h2>
+                <p class="text-[#666666] text-sm">Modular vaults based on your risk tolerance.</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="px-3 py-1 text-[10px] font-mono uppercase border border-[#00FF94] text-[#00FF94] bg-[#00FF94]/10 hover:bg-[#00FF94]/20 transition-all">All</button>
+                <button class="px-3 py-1 text-[10px] font-mono uppercase border border-white/10 text-[#666] hover:text-white hover:border-white/30 transition-all">Delta Neutral</button>
+                <button class="px-3 py-1 text-[10px] font-mono uppercase border border-white/10 text-[#666] hover:text-white hover:border-white/30 transition-all">Long Only</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="group bg-[#0F0F0F] border border-white/10 p-6 flex flex-col h-80 hover:border-[#00FF94] transition-all hover:-translate-y-1 duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div class="w-2 h-2 bg-[#00FF94] rounded-full shadow-[0_0_10px_#00FF94]"></div>
+                </div>
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="font-mono text-sm text-[#EDEDED] font-bold group-hover:text-[#00FF94] transition-colors">Momentum Alpha V3</h3>
+                    <span class="bg-[#333] text-[#EDEDED] text-[10px] font-mono px-2 py-1 rounded-sm border border-white/5">MED RISK</span>
+                </div>
+                <p class="text-[11px] text-[#666] mb-4 line-clamp-2">Captures trends in top 20 crypto assets using volatility breakout models.</p>
+                
+                <!-- Risk Bar -->
+                <div class="w-full h-1 bg-white/10 mb-6 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#FEBC2E] w-[60%]"></div>
+                </div>
+
+                <div class="flex-1 flex items-end mb-6 relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F0F0F] to-transparent z-10"></div>
+                    <svg class="w-full h-20" viewBox="0 0 100 40">
+                        <path d="M0 35 L10 32 L20 36 L30 25 L40 28 L50 20 L60 22 L70 15 L80 18 L90 5 L100 2" fill="none" stroke="#666666" stroke-width="1.5" class="group-hover:stroke-[#00FF94] transition-colors" />
+                    </svg>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+                    <div>
+                         <div class="font-mono text-[10px] text-[#666]">APY (30D)</div>
+                         <div class="font-mono text-sm text-[#EDEDED]">12.4%</div>
+                    </div>
+                    <button class="font-mono text-[10px] bg-white/5 hover:bg-[#00FF94] hover:text-black text-[#EDEDED] px-3 py-2 rounded-sm uppercase transition-colors">deploy()</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group bg-[#0F0F0F] border border-white/10 p-6 flex flex-col h-80 hover:border-[#FF5F57] transition-all hover:-translate-y-1 duration-300 relative overflow-hidden">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="font-mono text-sm text-[#EDEDED] font-bold group-hover:text-[#FF5F57] transition-colors">DeFi Arbitrage</h3>
+                    <span class="bg-[#332020] text-[#FF5F57] text-[10px] font-mono px-2 py-1 rounded-sm border border-[#FF5F57]/20">HIGH RISK</span>
+                </div>
+                <p class="text-[11px] text-[#666] mb-4 line-clamp-2">Exploits price inefficiencies across DEXs and CEXs instantly. High frequency.</p>
+                
+                <!-- Risk Bar -->
+                <div class="w-full h-1 bg-white/10 mb-6 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#FF5F57] w-[90%]"></div>
+                </div>
+
+                <div class="flex-1 flex items-end mb-6 relative">
+                     <svg class="w-full h-20" viewBox="0 0 100 40">
+                        <path d="M0 20 L10 25 L20 15 L30 30 L40 10 L50 35 L60 5 L70 25 L80 10 L90 15 L100 0" fill="none" stroke="#666666" stroke-width="1.5" class="group-hover:stroke-[#FF5F57] transition-colors" />
+                    </svg>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+                    <div>
+                         <div class="font-mono text-[10px] text-[#666]">APY (30D)</div>
+                         <div class="font-mono text-sm text-[#EDEDED]">44.1%</div>
+                    </div>
+                    <button class="font-mono text-[10px] bg-white/5 hover:bg-[#FF5F57] hover:text-black text-[#EDEDED] px-3 py-2 rounded-sm uppercase transition-colors">deploy()</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group bg-[#0F0F0F] border border-white/10 p-6 flex flex-col h-80 hover:border-[#00FF94] transition-all hover:-translate-y-1 duration-300 relative overflow-hidden">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="font-mono text-sm text-[#EDEDED] font-bold group-hover:text-[#00FF94] transition-colors">Stablecoin Yield</h3>
+                    <span class="bg-[#203328] text-[#00FF94] text-[10px] font-mono px-2 py-1 rounded-sm border border-[#00FF94]/20">LOW RISK</span>
+                </div>
+                <p class="text-[11px] text-[#666] mb-4 line-clamp-2">Lending aggregation across Aave, Compound and Curve pools. Principal protected.</p>
+                
+                 <!-- Risk Bar -->
+                <div class="w-full h-1 bg-white/10 mb-6 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#00FF94] w-[20%]"></div>
+                </div>
+
+                <div class="flex-1 flex items-end mb-6 relative">
+                    <svg class="w-full h-20" viewBox="0 0 100 40">
+                        <path d="M0 38 L20 35 L40 32 L60 29 L80 26 L100 23" fill="none" stroke="#666666" stroke-width="1.5" class="group-hover:stroke-[#00FF94] transition-colors" />
+                    </svg>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+                    <div>
+                         <div class="font-mono text-[10px] text-[#666]">APY (30D)</div>
+                         <div class="font-mono text-sm text-[#EDEDED]">8.2%</div>
+                    </div>
+                    <button class="font-mono text-[10px] bg-white/5 hover:bg-[#00FF94] hover:text-black text-[#EDEDED] px-3 py-2 rounded-sm uppercase transition-colors">deploy()</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="max-w-7xl mx-auto px-4 md:px-8 py-20 mb-20 relative">
+        <div class="absolute left-1/2 top-10 -translate-x-1/2 w-1/2 h-1/2 bg-[#00FF94] blur-[150px] opacity-[0.05] pointer-events-none"></div>
+        
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-medium text-[#EDEDED] mb-4">FAIR PRICING</h2>
+            <div class="inline-flex items-center gap-4 bg-[#0F0F0F] border border-white/10 rounded-full p-1">
+                <button class="px-6 py-2 rounded-full bg-[#333] text-white text-xs font-mono transition-all shadow-sm">Yearly</button>
+                <button class="px-6 py-2 rounded-full text-[#666] hover:text-white text-xs font-mono transition-all">Monthly</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- Plan 1 -->
+            <div class="border border-white/10 bg-[#0F0F0F] p-8 flex flex-col hover:border-white/30 transition-colors">
+                <h3 class="font-mono text-sm text-[#666666] uppercase tracking-wider mb-4">Investor</h3>
+                <div class="text-4xl font-medium text-[#EDEDED] tracking-tight mb-2">2% <span class="text-lg text-[#666666] font-normal">Flat Fee</span></div>
+                <div class="text-[10px] text-[#666] mb-8 font-mono">Billed annually. No performance fee.</div>
+                
+                <ul class="space-y-4 mb-8 flex-1">
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                        <div class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                        Daily Rebalancing
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                         <div class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                         Long Only Strategies
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                         <div class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                         Weekly Reports
+                    </li>
+                </ul>
+                <button class="w-full py-3 border border-white/20 text-[#EDEDED] font-mono text-xs uppercase hover:bg-white/10 transition-colors">Start Trial</button>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="border border-[#00FF94] bg-[#0F0F0F] p-8 flex flex-col relative shadow-[0_0_30px_rgba(0,255,148,0.05)] transform hover:scale-[1.02] md:scale-105 transition-transform z-10">
+                <div class="absolute top-0 right-0 bg-[#00FF94] text-black font-mono text-[10px] font-bold px-2 py-1 uppercase">Recommended</div>
+                <h3 class="font-mono text-sm text-[#00FF94] uppercase tracking-wider mb-4">Quant</h3>
+                <div class="text-4xl font-medium text-[#EDEDED] tracking-tight mb-2">0% <span class="text-lg text-[#666666] font-normal">/ 20% Carry</span></div>
+                <div class="text-[10px] text-[#666] mb-8 font-mono">We only make money if you make money.</div>
+
+                <ul class="space-y-4 mb-8 flex-1">
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                         <div class="w-5 h-5 rounded-full bg-[#00FF94]/20 text-[#00FF94] flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                         L/S Strategies (Hedged)
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                         <div class="w-5 h-5 rounded-full bg-[#00FF94]/20 text-[#00FF94] flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                         Real-time Dashboard
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                         <div class="w-5 h-5 rounded-full bg-[#00FF94]/20 text-[#00FF94] flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                         API Access
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-[#EDEDED] group">
+                         <div class="w-5 h-5 rounded-full bg-[#00FF94]/20 text-[#00FF94] flex items-center justify-center group-hover:bg-[#00FF94] group-hover:text-black transition-colors"><span class="iconify" data-icon="lucide:check" data-width="12"></span></div>
+                         Tax-Loss Harvesting
+                    </li>
+                </ul>
+                <button class="w-full py-3 bg-[#00FF94] text-black font-mono text-xs uppercase hover:bg-[#00cc76] transition-colors font-semibold shadow-[0_0_20px_rgba(0,255,148,0.3)] hover:shadow-[0_0_30px_rgba(0,255,148,0.5)]">Apply for Access</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#080808]">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-sm">
+                <!-- Col 1 -->
+                <div class="col-span-2 md:col-span-1 space-y-4">
+                    <div class="flex items-center gap-2 text-white tracking-tighter font-semibold text-lg">
+                        <span class="iconify text-[#00FF94]" data-icon="lucide:sigma"></span> SIGMA
+                    </div>
+                    <p class="text-[#666666] font-mono text-xs">Decrypting the market through radical rationality.</p>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="space-y-4 flex flex-col">
+                    <span class="font-mono text-[10px] text-[#666666] uppercase tracking-wider font-bold">Protocol</span>
+                    <a href="#" class="text-[#EDEDED] hover:text-[#00FF94] transition-colors">Documentation</a>
+                    <a href="#" class="text-[#EDEDED] hover:text-[#00FF94] transition-colors">API Status</a>
+                    <a href="#" class="text-[#EDEDED] hover:text-[#00FF94] transition-colors">GitHub</a>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="space-y-4 flex flex-col">
+                    <span class="font-mono text-[10px] text-[#666666] uppercase tracking-wider font-bold">Legal</span>
+                    <a href="#" class="text-[#EDEDED] hover:text-[#00FF94] transition-colors">Terms of Service</a>
+                    <a href="#" class="text-[#EDEDED] hover:text-[#00FF94] transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-[#EDEDED] hover:text-[#00FF94] transition-colors">Risk Disclosure</a>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="col-span-2 md:col-span-1 space-y-4">
+                    <span class="font-mono text-[10px] text-[#666666] uppercase tracking-wider font-bold">Network Status</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-[#00FF94] pulse-green"></div>
+                        <span class="text-[#EDEDED] font-mono text-xs">System: Operational</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                         <div class="p-2 bg-white/5 rounded-sm">
+                             <div class="text-[9px] text-[#666]">Latency</div>
+                             <div class="text-[#EDEDED] font-mono text-xs">12ms</div>
+                         </div>
+                         <div class="p-2 bg-white/5 rounded-sm">
+                             <div class="text-[9px] text-[#666]">Nodes</div>
+                             <div class="text-[#EDEDED] font-mono text-xs">420</div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[#444] text-[10px] font-mono">
+                <div>© 2026 SIGMA Technologies Inc.</div>
+                <div class="mt-2 md:mt-0">Past performance is not indicative of future results.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // --- 1. Scoped Canvas Background (Hero Only) ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        const heroSection = document.getElementById('hero-section');
+        let width, height;
+        let squares = [];
+        const gridSize = 40;
+
+        function resize() {
+            // Resize to match the hero section container
+            width = canvas.width = heroSection.offsetWidth;
+            height = canvas.height = heroSection.offsetHeight;
+            initSquares();
+        }
+
+        function initSquares() {
+            squares = [];
+            const cols = Math.ceil(width / gridSize);
+            const rows = Math.ceil(height / gridSize);
+            for(let i=0; i<cols; i++){
+                for(let j=0; j<rows; j++){
+                    if(Math.random() > 0.85) { // Fewer squares
+                        squares.push({
+                            x: i * gridSize,
+                            y: j * gridSize,
+                            alpha: Math.random() * 0.1,
+                            speed: Math.random() * 0.005 + 0.002,
+                            direction: 1
+                        });
+                    }
+                }
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw subtle fixed grid
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for(let x=0; x<=width; x+=gridSize) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+            }
+            for(let y=0; y<=height; y+=gridSize) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+            }
+            ctx.stroke();
+
+            // Draw flickering squares
+            squares.forEach(sq => {
+                ctx.fillStyle = `rgba(0, 255, 148, ${sq.alpha})`;
+                ctx.fillRect(sq.x + 1, sq.y + 1, gridSize - 2, gridSize - 2);
+
+                sq.alpha += sq.speed * sq.direction;
+                if(sq.alpha >= 0.1 || sq.alpha <= 0) {
+                    sq.direction *= -1;
+                }
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        // Initial call
+        setTimeout(resize, 100); 
+        draw();
+
+
+        // --- 2. Dashboard Interaction Logic ---
+
+        // Clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toISOString().split('T')[1].split('.')[0] + " UTC";
+        }, 1000);
+
+        // Tabs
+        const tabs = document.querySelectorAll('.nav-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active classes
+                tabs.forEach(t => {
+                    t.classList.remove('text-[#00FF94]', 'border-[#00FF94]');
+                    t.classList.add('text-[#666666]', 'border-transparent');
+                });
+                
+                // Add active to clicked
+                tab.classList.remove('text-[#666666]', 'border-transparent');
+                tab.classList.add('text-[#00FF94]', 'border-[#00FF94]');
+
+                // Hide all content
+                contents.forEach(c => c.classList.add('hidden'));
+                
+                // Show target
+                const target = document.getElementById(`tab-${tab.dataset.tab}`);
+                target.classList.remove('hidden');
+            });
+        });
+
+        // Live Log Stream
+        const logContainer = document.getElementById('log-container');
+        const logMessages = [
+            { text: "> ALPHA_DETECTED: +0.4%", color: "text-[#00FF94]" },
+            { text: "Price: 64,203.40", color: "text-[#666] opacity-50" },
+            { text: "Optimizing Portfolio...", color: "text-[#EDEDED]" },
+            { text: "> ALPHA_DETECTED: +0.4%", color: "text-[#00FF94]" },
+            { text: "Latency: 12ms", color: "text-[#666] opacity-50" },
+            { text: "> DUMP_STRATEGY_B", color: "text-[#FF5F57]" },
+            { text: "Execution Complete.", color: "text-[#EDEDED]" },
+        ];
+
+        function addLog() {
+            const msg = logMessages[Math.floor(Math.random() * logMessages.length)];
+            const div = document.createElement('div');
+            div.className = `${msg.color} font-mono text-[9px]`;
+            div.innerText = msg.text;
+            
+            logContainer.appendChild(div);
+            
+            // Keep roughly 5-6 lines visible
+            if(logContainer.children.length > 6) {
+                logContainer.removeChild(logContainer.children[0]);
+            }
+        }
+        
+        // Initial population
+        for(let i=0; i<4; i++) addLog();
+        setInterval(addLog, 1500);
+
+        // Number Animation (TVL & APY)
+        const tvlEl = document.getElementById('tvl-counter');
+        let tvl = 4203101;
+        
+        setInterval(() => {
+            // Random walk
+            const delta = Math.floor(Math.random() * 500) - 200;
+            tvl += delta;
+            tvlEl.innerText = tvl.toLocaleString();
+            
+            // Randomize APY slightly
+            if(Math.random() > 0.7) {
+                const apyEl = document.getElementById('apy-val');
+                let cur = parseFloat(apyEl.innerText);
+                let change = (Math.random() * 0.1) - 0.05;
+                apyEl.innerText = (cur + change).toFixed(1);
+            }
+        }, 2000);
+
+    </script>
+</body>
+</html>

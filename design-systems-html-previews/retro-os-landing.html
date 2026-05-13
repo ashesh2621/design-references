@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro OS Landing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased relative min-h-screen w-full bg-[#E5E2D8] text-neutral-900 overflow-hidden font-['Inter'] selection:bg-black selection:text-white flex items-center justify-center">
+
+    <!-- WebGL Shader Background -->
+    <canvas id="shader-canvas" class="absolute inset-0 w-full h-full object-cover pointer-events-none -z-10"></canvas>
+
+    <!-- Skill Directive: Container Lines -->
+    <div class="absolute inset-x-8 md:inset-x-16 inset-y-8 pointer-events-none z-0 border-l border-r border-black/10 flex justify-between hidden md:flex">
+        <div class="absolute -top-1 -left-1 w-2 h-2 border border-black/20 bg-[#E5E2D8]"></div>
+        <div class="absolute -bottom-1 -left-1 w-2 h-2 border border-black/20 bg-[#E5E2D8]"></div>
+        <div class="absolute -top-1 -right-1 w-2 h-2 border border-black/20 bg-[#E5E2D8]"></div>
+        <div class="absolute -bottom-1 -right-1 w-2 h-2 border border-black/20 bg-[#E5E2D8]"></div>
+    </div>
+
+    <!-- Left Side Text (Skill Directive: Masked Reveal) -->
+    <div class="absolute left-8 md:left-24 xl:left-32 top-1/2 -translate-y-1/2 z-20 text-left w-48 lg:w-64 hidden md:block">
+        <div class="overflow-hidden pb-1"><h2 class="reveal-line font-serif text-base lg:text-lg tracking-tight translate-y-full text-[#111]">Computing Is</h2></div>
+        <div class="overflow-hidden pb-1"><h2 class="reveal-line font-serif text-base lg:text-lg tracking-tight translate-y-full text-[#111]">Reimagined For</h2></div>
+        <div class="overflow-hidden pb-1"><h2 class="reveal-line font-serif text-base lg:text-lg tracking-tight translate-y-full text-[#111]">A Modern Era.</h2></div>
+    </div>
+
+    <!-- Background Blur Element (Right) -->
+    <div class="absolute right-10 md:right-24 top-1/2 -translate-y-1/2 rotate-90 origin-center pointer-events-none select-none z-10 hidden lg:block" style="filter: blur(10px); opacity: 0.25;">
+        <h1 class="text-4xl font-serif tracking-tight whitespace-nowrap">Interface</h1>
+    </div>
+
+    <!-- Main Content Container (The Monitor) - Wider aspect ratio with stronger shadows -->
+    <main class="relative z-10 w-[95%] max-w-[840px] aspect-[4/5] md:aspect-[16/11] flex flex-col items-center justify-start pt-6 md:pt-10 px-4 md:px-10 rounded-t-[2rem] rounded-b-2xl border border-white/50" style="background-color: #e2ddd3; box-shadow: 0 60px 120px -20px rgba(0,0,0,0.4), inset 0 2px 12px rgba(255,255,255,0.9), inset 0 -6px 15px rgba(0,0,0,0.1);">
+
+        <!-- Screen Bezel - Stronger Shadow -->
+        <div class="w-full aspect-[4/3] md:aspect-[16/10] bg-[#1a1a1a] rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 relative" style="box-shadow: inset 0 15px 30px rgba(0,0,0,0.95), 0 2px 0 rgba(255,255,255,0.4), 0 -1px 2px rgba(0,0,0,0.3);">
+
+            <!-- CRT Glass Reflection Curve -->
+            <div class="absolute inset-3 md:inset-4 rounded-[1rem] md:rounded-[1.5rem] pointer-events-none z-30" style="box-shadow: inset 0 25px 50px rgba(255,255,255,0.04); border-radius: inherit;"></div>
+
+            <!-- Actual Screen Content -->
+            <div class="w-full h-full rounded-[1rem] md:rounded-[1.2rem] overflow-hidden relative flex items-center justify-center" style="background: linear-gradient(180deg, #6282C9 0%, #E29A88 60%, #F15A36 100%);">
+
+                <!-- Inner Screen Shadow -->
+                <div class="absolute inset-0 pointer-events-none z-10" style="box-shadow: inset 0 0 30px rgba(0,0,0,0.4);"></div>
+
+                <!-- macOS UI Window inside Screen -->
+                <div class="relative z-20 w-[90%] md:w-[85%] h-[85%] md:h-[80%] rounded-xl flex flex-col overflow-hidden bg-white/10 backdrop-blur-md shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)] border border-white/20 transition-transform duration-500 hover:scale-[1.01]">
+
+                    <!-- macOS Titlebar -->
+                    <div class="h-8 md:h-10 bg-white/10 backdrop-blur-sm border-b border-white/10 flex items-center px-3 md:px-4 gap-2 shrink-0 w-full relative">
+                        <!-- Traffic Lights -->
+                        <div class="flex gap-1.5 md:gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F56] shadow-sm border border-black/10"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] shadow-sm border border-black/10"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#27C93F] shadow-sm border border-black/10"></div>
+                        </div>
+                        <div class="absolute left-1/2 -translate-x-1/2 text-xs text-white/60 font-medium tracking-tight">Workspace.sys</div>
+                    </div>
+
+                    <!-- macOS Body -->
+                    <div class="flex flex-1 overflow-hidden">
+                        <!-- Sidebar -->
+                        <div class="hidden md:flex w-1/3 border-r border-white/10 bg-black/10 p-4 flex-col gap-6">
+                            <div class="flex flex-col gap-2">
+                                <span class="text-xs text-white/40 px-2 font-medium tracking-tight">Favorites</span>
+                                <a href="#" class="text-xs text-white/80 hover:bg-white/10 hover:text-white px-2 py-1.5 rounded-md transition-colors flex items-center gap-2">
+                                    <iconify-icon icon="solar:widget-linear" width="16"></iconify-icon> Capabilities
+                                </a>
+                                <a href="#" class="text-xs text-white/80 hover:bg-white/10 hover:text-white px-2 py-1.5 rounded-md transition-colors flex items-center gap-2 bg-white/10 shadow-sm">
+                                    <iconify-icon icon="solar:monitor-linear" width="16"></iconify-icon> Workspaces
+                                </a>
+                                <a href="#" class="text-xs text-white/80 hover:bg-white/10 hover:text-white px-2 py-1.5 rounded-md transition-colors flex items-center gap-2">
+                                    <iconify-icon icon="solar:folder-linear" width="16"></iconify-icon> Frameworks
+                                </a>
+                            </div>
+
+                            <div class="flex flex-col gap-2 mt-auto">
+                                <span class="text-xs text-white/40 px-2 font-medium tracking-tight">Network</span>
+                                <div class="flex gap-3 px-2 text-white/70">
+                                    <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:camera-linear" width="16"></iconify-icon></a>
+                                    <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:letter-linear" width="16"></iconify-icon></a>
+                                    <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:link-circle-linear" width="16"></iconify-icon></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Content Area -->
+                        <div class="flex-1 p-5 md:p-8 flex flex-col justify-center items-start relative bg-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center mb-4 md:mb-6 shadow-sm">
+                                <iconify-icon icon="solar:layers-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+
+                            <h3 class="font-serif text-sm md:text-xl leading-snug tracking-tight mb-3 md:mb-4 text-white max-w-[280px]">
+                                A seamless environment harmonizing powerful logic with intuitive visual design.
+                            </h3>
+
+                            <p class="text-xs text-white/60 mb-6 md:mb-8 max-w-[240px] leading-relaxed">
+                                Receive periodic updates on operating systems and modern interface patterns.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3 w-full max-w-[300px]">
+                                <div class="flex items-center gap-2 border-b border-white/30 pb-1.5 flex-1">
+                                    <iconify-icon icon="solar:letter-linear" width="14" class="text-white/50"></iconify-icon>
+                                    <input type="text" placeholder="Your Email" class="bg-transparent border-none outline-none text-xs text-white placeholder:text-white/40 w-full">
+                                </div>
+
+                                <!-- Skill Directive: Border Gradients -->
+                                <button class="relative px-5 py-2 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-medium hover:bg-white/20 transition-colors duration-300 shadow-sm shrink-0">
+                                    <span class="relative z-10">Unlock Access</span>
+                                    <div class="absolute inset-0 rounded-full pointer-events-none border border-transparent" style="background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1)) border-box; -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); -webkit-mask-composite: destination-out; mask-composite: exclude;"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Computer Lower Body Details (Monitor Chin) -->
+        <div class="w-full flex-1 flex flex-col justify-end pb-4 md:pb-6 relative mt-2 md:mt-4 px-6 md:px-12">
+
+            <!-- Horizontal Seam -->
+            <div class="w-full h-px bg-black/10 absolute top-0 left-0" style="box-shadow: 0 1px 0 rgba(255,255,255,0.6);"></div>
+
+            <div class="flex justify-between items-center w-full h-full mt-2">
+                <!-- Left Vents -->
+                <div class="flex gap-1.5 md:gap-2 opacity-60">
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                </div>
+
+                <!-- Central Abstract Logo -->
+                <div class="w-5 h-5 rounded-full relative overflow-hidden" style="box-shadow: inset 0 1px 4px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.6);">
+                    <div class="absolute inset-0" style="background: conic-gradient(from 180deg at 50% 50%, #FF9A9E 0deg, #FECFEF 90deg, #A18CD1 180deg, #FBC2EB 270deg, #FF9A9E 360deg); opacity: 0.8;"></div>
+                    <div class="absolute inset-[2px] bg-[#e2ddd3] rounded-full" style="box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                </div>
+
+                <!-- Right Vents -->
+                <div class="flex gap-1.5 md:gap-2 opacity-60">
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                    <div class="w-1 md:w-1.5 h-3 bg-black/30 rounded-full" style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Skill Directive: Masked Reveal with GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        const revealLines = document.querySelectorAll('.reveal-line');
+        if(revealLines.length > 0) {
+            gsap.to(revealLines, {
+                y: 0,
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.15,
+                scrollTrigger: {
+                    trigger: "main",
+                    start: "top center",
+                    toggleActions: "play none none none"
+                }
+            });
+        }
+
+        // WebGL Background Shader
+        const canvas = document.getElementById('shader-canvas');
+        const gl = canvas.getContext('webgl');
+
+        if (gl) {
+            const vertexShaderSource = `
+                attribute vec2 position;
+                varying vec2 vUv;
+                void main() {
+                    vUv = position * 0.5 + 0.5;
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision mediump float;
+                varying vec2 vUv;
+                uniform float uTime;
+
+                vec3 color1 = vec3(0.89, 0.88, 0.84); // Beige
+                vec3 color2 = vec3(0.98, 0.53, 0.82); // Pink
+                vec3 color3 = vec3(1.0, 0.6, 0.4);    // Orange
+                vec3 color4 = vec3(0.95, 0.88, 0.75); // Warm Beige
+
+                void main() {
+                    vec2 uv = vUv;
+
+                    float wave1 = sin(uv.x * 3.0 + uTime * 0.2) * 0.5 + 0.5;
+                    float wave2 = cos(uv.y * 2.0 - uTime * 0.15) * 0.5 + 0.5;
+                    float wave3 = sin((uv.x + uv.y) * 1.5 + uTime * 0.1) * 0.5 + 0.5;
+
+                    vec2 center = vec2(0.5, 0.5);
+                    float dist = distance(uv, center);
+                    float centralGlow = 1.0 - smoothstep(0.2, 0.8, dist);
+
+                    vec3 mixedColor = mix(color1, color2, wave1 * centralGlow);
+                    mixedColor = mix(mixedColor, color3, wave2 * centralGlow * 0.8);
+                    mixedColor = mix(mixedColor, color4, wave3 * (1.0 - centralGlow));
+
+                    float vignette = 1.0 - smoothstep(0.5, 1.5, dist);
+                    mixedColor *= vignette + 0.2;
+
+                    gl_FragColor = vec4(mixedColor, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [
+                -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+                -1.0,  1.0,  1.0, -1.0,  1.0,  1.0,
+            ];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            const positionAttributeLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionAttributeLocation);
+            gl.vertexAttribPointer(positionAttributeLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const timeUniformLocation = gl.getUniformLocation(program, "uTime");
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function render(time) {
+                time *= 0.001;
+                gl.uniform1f(timeUniformLocation, time);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        } else {
+            canvas.style.background = 'radial-gradient(circle at center, #f4c2e0 0%, #e2ddd3 50%, #e2ddd3 100%)';
+        }
+    </script>
+</body>
+</html>

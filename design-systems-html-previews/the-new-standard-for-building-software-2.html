@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The new standard for building software</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify for Icons -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Base styles */
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* 3D Transform Utilities */
+        .perspective-container {
+            perspective: 2000px;
+            transform-style: preserve-3d;
+        }
+
+        .transform-3d {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Text Mask Utility */
+        .mask-wrap {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .mask-inner {
+            display: inline-block;
+            will-change: transform;
+        }
+
+        /* Nebula Background Complex Gradients */
+        .nebula-layer {
+            position: absolute;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            filter: blur(80px);
+            opacity: 0.7;
+            will-change: transform;
+        }
+
+        /* Dither Matrix Overlay Skill */
+        .dither-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='transparent'/%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(255,255,255,0.05)'/%3E%3Crect x='2' y='2' width='1' height='1' fill='rgba(255,255,255,0.08)'/%3E%3Crect x='1' y='2' width='1' height='1' fill='rgba(0,0,0,0.15)'/%3E%3Crect x='3' y='0' width='1' height='1' fill='rgba(0,0,0,0.15)'/%3E%3C/svg%3E");
+            background-size: 12px 12px;
+            image-rendering: pixelated;
+        }
+
+        /* Custom Scrollbar for Mockup */
+        .mockup-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mockup-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .mockup-scroll::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen bg-black selection:bg-neutral-800 selection:text-white">
+
+    <!-- Navbar Spacer (Optional, for realistic layout) -->
+    <nav class="w-full absolute top-0 left-0 z-50 py-6 px-8 flex justify-between items-center mix-blend-difference">
+        <!-- Minimal placeholder for layout context -->
+    </nav>
+
+    <!-- Main Hero Section -->
+    <main class="relative w-full pt-32 pb-40 md:pt-48 lg:pt-56 overflow-hidden flex flex-col items-center">
+
+        <!-- SURGICAL ADDITION: Aura Asset Imagery for More Light -->
+        <div class="absolute top-0 left-0 w-full h-[900px] -z-10 overflow-hidden mix-blend-screen pointer-events-none opacity-40" style="mask-image: linear-gradient(to bottom, black 20%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%);">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/fa51902b-c2a4-4c33-a96e-a8f1ef67edc6_1600w.jpg" class="w-full h-full object-cover object-top" alt="">
+        </div>
+
+        <!-- SURGICAL ADDITION: Corner Lasers Skill (More Light) -->
+        <div class="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+            <!-- Top Left Corner Emitter -->
+            <div class="absolute top-0 left-0 w-full h-full">
+                <!-- Atmospheric Bloom -->
+                <div class="absolute -top-[10%] -left-[10%] w-[50vw] h-[50vw] bg-indigo-500/20 blur-[120px] rounded-full mix-blend-screen"></div>
+                <!-- Hotspot -->
+                <div class="absolute top-[-10px] left-[-10px] w-48 h-48 bg-white/50 blur-[40px] rounded-full mix-blend-screen"></div>
+                <!-- Laser Beams -->
+                <div class="laser-line-left-1 absolute top-0 left-0 w-[120vw] h-[1px] bg-gradient-to-r from-white via-indigo-200 to-transparent rotate-[20deg] origin-top-left shadow-[0_0_20px_3px_rgba(99,102,241,0.6)] mix-blend-screen opacity-90"></div>
+                <div class="laser-line-left-2 absolute top-0 left-0 w-[100vw] h-[2px] bg-gradient-to-r from-white via-indigo-100 to-transparent rotate-[40deg] origin-top-left shadow-[0_0_30px_5px_rgba(99,102,241,0.5)] mix-blend-screen opacity-70"></div>
+            </div>
+
+            <!-- Top Right Corner Emitter -->
+            <div class="absolute top-0 right-0 w-full h-full">
+                <!-- Atmospheric Bloom -->
+                <div class="absolute -top-[10%] -right-[10%] w-[40vw] h-[40vw] bg-purple-500/20 blur-[120px] rounded-full mix-blend-screen"></div>
+                <!-- Hotspot -->
+                <div class="absolute top-[-10px] right-[-10px] w-40 h-40 bg-white/40 blur-[40px] rounded-full mix-blend-screen"></div>
+                <!-- Laser Beams -->
+                <div class="laser-line-right-1 absolute top-0 right-0 w-[100vw] h-[1px] bg-gradient-to-l from-white via-purple-200 to-transparent -rotate-[15deg] origin-top-right shadow-[0_0_20px_3px_rgba(168,85,247,0.6)] mix-blend-screen opacity-80"></div>
+                <div class="laser-line-right-2 absolute top-0 right-0 w-[110vw] h-[2px] bg-gradient-to-l from-white via-purple-100 to-transparent -rotate-[35deg] origin-top-right shadow-[0_0_30px_5px_rgba(168,85,247,0.5)] mix-blend-screen opacity-60"></div>
+            </div>
+        </div>
+
+        <!-- Background Atmospheric Effects (Nebula) -->
+        <div class="absolute bottom-0 left-0 right-0 h-[1000px] w-full pointer-events-none -z-20 flex justify-center items-end overflow-hidden" id="nebula-bg">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-10"></div>
+
+            <!-- Colorful Orbs -->
+            <div class="nebula-layer bg-purple-600 w-[60vw] h-[400px] rounded-[100%] bottom-[-100px] left-[-10vw] blur-[120px] opacity-40"></div>
+            <div class="nebula-layer bg-blue-800 w-[70vw] h-[300px] rounded-[100%] bottom-[-50px] right-[-20vw] blur-[100px] opacity-50"></div>
+            <div class="nebula-layer bg-indigo-500 w-[50vw] h-[350px] rounded-[100%] bottom-[-150px] left-[20vw] blur-[140px] opacity-30"></div>
+            <div class="nebula-layer bg-fuchsia-600 w-[30vw] h-[250px] rounded-[100%] bottom-0 right-[10vw] blur-[90px] opacity-20"></div>
+
+            <!-- Faint grid texture overlay -->
+            <div class="absolute inset-0 z-0 opacity-[0.03]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        </div>
+
+        <!-- SURGICAL ADDITION: Dither Background Skill -->
+        <div class="absolute inset-0 dither-overlay z-[-5] pointer-events-none mix-blend-overlay opacity-60 mask-image-b" style="mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);"></div>
+
+        <!-- Top Radial Glow behind Header -->
+        <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[90vw] h-[60vh] bg-indigo-500/15 blur-[120px] rounded-[100%] -z-10 pointer-events-none mix-blend-screen"></div>
+
+        <!-- Content Container -->
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-6 flex flex-col items-center text-center">
+
+            <!-- Headline with Masked Reveal Structure -->
+            <h1 class="text-5xl md:text-7xl lg:text-8xl tracking-tighter font-semibold text-white leading-[1.05] flex flex-wrap justify-center gap-x-[0.25em] gap-y-2 mb-8 max-w-4xl" id="hero-title">
+                <!-- Group 1 -->
+                <span class="flex gap-x-[0.25em]">
+                    <span class="mask-wrap"><span class="mask-inner hero-text">The</span></span>
+                    <span class="mask-wrap"><span class="mask-inner hero-text">new</span></span>
+                    <span class="mask-wrap"><span class="mask-inner hero-text">standard</span></span>
+                    <span class="mask-wrap"><span class="mask-inner hero-text">for</span></span>
+                </span>
+                <!-- Group 2 -->
+                <span class="flex gap-x-[0.25em]">
+                    <span class="mask-wrap"><span class="mask-inner hero-text text-neutral-200">building</span></span>
+                    <span class="mask-wrap"><span class="mask-inner hero-text text-neutral-200">software</span></span>
+                </span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-lg md:text-xl text-neutral-400 max-w-2xl font-medium leading-relaxed mb-10 hero-fade-up opacity-0 translate-y-4">
+                Meet the system for modern software development. Streamline issues, projects, and product roadmaps.
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row items-center gap-6 hero-fade-up opacity-0 translate-y-4">
+                <!-- Primary Button (White) -->
+                <a href="#" class="group relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-black transition-all hover:bg-neutral-200 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-black">
+                    Start building
+                    <iconify-icon icon="solar:arrow-right-linear" width="18" height="18" class="transition-transform group-hover:translate-x-0.5"></iconify-icon>
+                </a>
+
+                <!-- Secondary Link -->
+                <a href="#" class="group inline-flex items-center gap-2 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+                    New: Axis agent for Slack
+                    <iconify-icon icon="solar:alt-arrow-right-linear" width="16" height="16" class="transition-transform group-hover:translate-x-0.5 text-neutral-500 group-hover:text-neutral-300"></iconify-icon>
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Mockup Wrapper for 3D Transform -->
+        <div class="relative w-full max-w-[1200px] mx-auto px-4 mt-20 md:mt-32 perspective-container z-20">
+
+            <!-- The Mockup Itself (Will be animated by GSAP) -->
+            <div id="hero-dashboard" class="transform-3d relative w-full aspect-[16/10] md:aspect-[16/9] rounded-2xl mx-auto origin-bottom shadow-2xl shadow-black/80">
+
+                <!-- Border Gradient Wrapper applied via padding -->
+                <div class="absolute inset-0 p-[1px] bg-gradient-to-b from-white/10 via-white/5 to-transparent rounded-2xl pointer-events-none z-30"></div>
+
+                <!-- Inner Mockup Container -->
+                <div class="w-full h-full bg-[#0a0a0a] rounded-2xl overflow-hidden flex flex-col relative z-20 border border-white/5 ring-1 ring-white/5">
+
+                    <!-- Top Bar -->
+                    <div class="h-12 w-full border-b border-white/5 bg-[#111111] flex items-center justify-between px-4 shrink-0">
+                        <!-- Window Controls -->
+                        <div class="flex items-center gap-2 w-1/3">
+                            <div class="w-3 h-3 rounded-full bg-neutral-700"></div>
+                            <div class="w-3 h-3 rounded-full bg-neutral-700"></div>
+                            <div class="w-3 h-3 rounded-full bg-neutral-700"></div>
+                        </div>
+                        <!-- Breadcrumbs / Title -->
+                        <div class="flex items-center justify-center gap-2 text-xs font-medium text-neutral-500 w-1/3">
+                            <iconify-icon icon="solar:box-minimalistic-linear" width="14" height="14" class="text-neutral-400"></iconify-icon>
+                            <span>Core Engine</span>
+                            <span class="text-neutral-700">/</span>
+                            <span class="text-neutral-300">Inbox</span>
+                        </div>
+                        <!-- Right Icons -->
+                        <div class="flex items-center justify-end gap-3 w-1/3 text-neutral-500">
+                            <div class="flex -space-x-1">
+                                <div class="w-6 h-6 rounded-full bg-neutral-800 border border-neutral-700"></div>
+                                <div class="w-6 h-6 rounded-full bg-neutral-700 border border-neutral-600"></div>
+                            </div>
+                            <button class="px-3 py-1 rounded bg-white/5 hover:bg-white/10 text-xs border border-white/5 transition-colors">Filter</button>
+                            <button class="w-7 h-7 flex items-center justify-center rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                                <iconify-icon icon="solar:pen-new-square-linear" width="14" height="14"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main App Area -->
+                    <div class="flex-1 flex overflow-hidden">
+
+                        <!-- Sidebar -->
+                        <div class="hidden md:flex flex-col w-56 bg-[#0a0a0a] border-r border-white/5 shrink-0 py-4 px-3 text-sm">
+
+                            <!-- Workspace Selector -->
+                            <div class="flex items-center justify-between px-2 py-1.5 rounded hover:bg-white/5 cursor-pointer mb-6 text-neutral-300">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-5 h-5 rounded bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-[10px] font-semibold border border-indigo-500/30">A</div>
+                                    <span class="font-medium text-xs">Axis Inc.</span>
+                                </div>
+                                <iconify-icon icon="solar:alt-arrow-down-linear" width="14" height="14" class="text-neutral-500"></iconify-icon>
+                            </div>
+
+                            <!-- Nav Links -->
+                            <div class="space-y-0.5">
+                                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-white/10 text-neutral-200 cursor-pointer">
+                                    <div class="flex items-center gap-2">
+                                        <iconify-icon icon="solar:inbox-linear" width="16" height="16"></iconify-icon>
+                                        <span class="text-xs font-medium">Inbox</span>
+                                    </div>
+                                    <span class="bg-indigo-500 text-white text-[10px] font-medium px-1.5 rounded-full">4</span>
+                                </div>
+                                <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-neutral-400 cursor-pointer transition-colors">
+                                    <iconify-icon icon="solar:user-circle-linear" width="16" height="16"></iconify-icon>
+                                    <span class="text-xs font-medium">My issues</span>
+                                </div>
+                                <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-neutral-400 cursor-pointer transition-colors">
+                                    <iconify-icon icon="solar:layers-linear" width="16" height="16"></iconify-icon>
+                                    <span class="text-xs font-medium">Views</span>
+                                </div>
+                            </div>
+
+                            <!-- Section: Favorites -->
+                            <div class="mt-8 mb-2 px-2 text-[10px] font-medium tracking-wider text-neutral-600 uppercase">Favorites</div>
+                            <div class="space-y-0.5">
+                                <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-neutral-400 cursor-pointer">
+                                    <div class="w-2 h-2 rounded-sm bg-purple-500/50"></div>
+                                    <span class="text-xs">Roadmap 2024</span>
+                                </div>
+                                <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-neutral-400 cursor-pointer">
+                                    <div class="w-2 h-2 rounded-sm bg-yellow-500/50"></div>
+                                    <span class="text-xs">Q4 Goals</span>
+                                </div>
+                            </div>
+
+                            <!-- Section: Your Teams -->
+                            <div class="mt-8 mb-2 px-2 text-[10px] font-medium tracking-wider text-neutral-600 uppercase">Your Teams</div>
+                            <div class="space-y-0.5">
+                                <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-neutral-400 cursor-pointer">
+                                    <div class="w-3 h-3 rounded text-[8px] flex items-center justify-center bg-blue-500/20 text-blue-400 border border-blue-500/30">C</div>
+                                    <span class="text-xs">Core Engine</span>
+                                </div>
+                                <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/5 text-neutral-400 cursor-pointer">
+                                    <div class="w-3 h-3 rounded text-[8px] flex items-center justify-center bg-green-500/20 text-green-400 border border-green-500/30">P</div>
+                                    <span class="text-xs">Platform</span>
+                                </div>
+                            </div>
+
+                            <!-- User Profile Bottom -->
+                            <div class="mt-auto flex items-center gap-2 px-2 py-2 hover:bg-white/5 rounded cursor-pointer border-t border-white/5 pt-4">
+                                <div class="w-6 h-6 rounded-full bg-neutral-800 border border-neutral-700"></div>
+                                <span class="text-xs font-medium text-neutral-300">Alicia V.</span>
+                            </div>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div class="flex-1 bg-[#0f0f0f] flex flex-col relative mockup-scroll overflow-y-auto">
+
+                            <!-- View Tabs -->
+                            <div class="flex items-center border-b border-white/5 px-6 h-12 shrink-0 text-xs gap-6 text-neutral-500 font-medium">
+                                <div class="flex items-center gap-2 text-white border-b-2 border-indigo-500 h-full pt-[2px]">
+                                    <iconify-icon icon="solar:list-linear" width="14" height="14"></iconify-icon>
+                                    <span>List</span>
+                                </div>
+                                <div class="flex items-center gap-2 hover:text-neutral-300 cursor-pointer transition-colors">
+                                    <iconify-icon icon="solar:black-hole-2-linear" width="14" height="14"></iconify-icon>
+                                    <span>Board</span>
+                                </div>
+                                <div class="flex items-center gap-2 hover:text-neutral-300 cursor-pointer transition-colors">
+                                    <iconify-icon icon="solar:calendar-linear" width="14" height="14"></iconify-icon>
+                                    <span>Calendar</span>
+                                </div>
+                            </div>
+
+                            <!-- List Header -->
+                            <div class="flex items-center px-6 py-4 text-[11px] font-medium text-neutral-500 border-b border-white/5">
+                                <div class="w-20 uppercase tracking-wider">ID</div>
+                                <div class="flex-1 uppercase tracking-wider">Title</div>
+                                <div class="w-32 uppercase tracking-wider">Priority</div>
+                                <div class="w-32 uppercase tracking-wider">Status</div>
+                                <div class="w-16 uppercase tracking-wider text-right">Assignee</div>
+                            </div>
+
+                            <!-- List Items -->
+                            <div class="flex flex-col">
+                                <!-- Item 1 -->
+                                <div class="flex items-center px-6 py-3 border-b border-white/5 hover:bg-white/5 transition-colors group cursor-pointer">
+                                    <div class="w-20 text-[11px] text-neutral-500 font-mono">ORD-181</div>
+                                    <div class="flex-1 text-xs font-medium text-neutral-200 flex items-center gap-2">
+                                        Refactor sync engine
+                                        <span class="px-1.5 py-0.5 rounded-sm bg-white/5 text-[10px] text-neutral-500 border border-white/5">Core</span>
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-red-400">
+                                            <iconify-icon icon="solar:danger-triangle-linear" width="14" height="14"></iconify-icon>
+                                            High
+                                        </div>
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-yellow-500">
+                                            <div class="w-2 h-2 rounded-full border border-yellow-500/50 bg-yellow-500/20"></div>
+                                            In Progress
+                                        </div>
+                                    </div>
+                                    <div class="w-16 flex justify-end">
+                                        <div class="w-5 h-5 rounded-full bg-neutral-700 border border-neutral-600"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 2 -->
+                                <div class="flex items-center px-6 py-3 border-b border-white/5 hover:bg-white/5 transition-colors group cursor-pointer">
+                                    <div class="w-20 text-[11px] text-neutral-500 font-mono">ORD-182</div>
+                                    <div class="flex-1 text-xs font-medium text-neutral-200">
+                                        Design new auth flow
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-orange-400">
+                                            <iconify-icon icon="solar:sort-from-bottom-to-top-linear" width="14" height="14"></iconify-icon>
+                                            Medium
+                                        </div>
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400">
+                                            <div class="w-2 h-2 rounded-full border border-neutral-500"></div>
+                                            Todo
+                                        </div>
+                                    </div>
+                                    <div class="w-16 flex justify-end">
+                                        <div class="w-5 h-5 rounded-full bg-neutral-800 border border-neutral-700"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 3 -->
+                                <div class="flex items-center px-6 py-3 border-b border-white/5 hover:bg-white/5 transition-colors group cursor-pointer">
+                                    <div class="w-20 text-[11px] text-neutral-500 font-mono">ORD-183</div>
+                                    <div class="flex-1 text-xs font-medium text-neutral-400 line-through">
+                                        Update API docs
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-neutral-500">
+                                            <iconify-icon icon="solar:arrow-down-linear" width="14" height="14"></iconify-icon>
+                                            Low
+                                        </div>
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-indigo-400">
+                                            <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                                            Done
+                                        </div>
+                                    </div>
+                                    <div class="w-16 flex justify-end">
+                                        <div class="w-5 h-5 rounded-full bg-neutral-700 border border-neutral-600 opacity-50"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 4 -->
+                                <div class="flex items-center px-6 py-3 border-b border-white/5 hover:bg-white/5 transition-colors group cursor-pointer">
+                                    <div class="w-20 text-[11px] text-neutral-500 font-mono">ORD-184</div>
+                                    <div class="flex-1 text-xs font-medium text-neutral-200">
+                                        Fix dark mode regression
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-red-400">
+                                            <iconify-icon icon="solar:danger-triangle-linear" width="14" height="14"></iconify-icon>
+                                            High
+                                        </div>
+                                    </div>
+                                    <div class="w-32 flex items-center">
+                                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-neutral-400">
+                                            <div class="w-2 h-2 rounded-full border border-neutral-500"></div>
+                                            Todo
+                                        </div>
+                                    </div>
+                                    <div class="w-16 flex justify-end">
+                                        <div class="w-5 h-5 rounded-full border border-neutral-600 border-dashed text-neutral-500 flex items-center justify-center text-[10px]">?</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Command Palette Overlay -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 bg-[#1a1a1a]/95 backdrop-blur-md rounded-xl border border-white/10 shadow-2xl p-[1px] z-30">
+                                <div class="bg-[#141414] rounded-[11px] overflow-hidden">
+                                    <div class="flex items-center px-3 py-2 border-b border-white/10">
+                                        <iconify-icon icon="solar:magnifer-linear" width="16" height="16" class="text-neutral-500 mr-2"></iconify-icon>
+                                        <input type="text" placeholder="Search issues..." class="bg-transparent border-none outline-none text-sm text-neutral-200 w-full placeholder:text-neutral-600">
+                                        <div class="flex gap-1 ml-2">
+                                            <span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/5 text-[9px] text-neutral-400 font-mono">⌘</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/5 text-[9px] text-neutral-400 font-mono">K</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1.5">
+                                        <div class="flex items-center gap-2 px-2 py-1.5 text-xs text-neutral-300 hover:bg-white/5 rounded cursor-pointer">
+                                            <iconify-icon icon="solar:pen-new-square-linear" width="14" height="14" class="text-neutral-500"></iconify-icon>
+                                            Create new issue
+                                        </div>
+                                        <div class="flex items-center gap-2 px-2 py-1.5 text-xs text-neutral-300 hover:bg-white/5 rounded cursor-pointer">
+                                            <iconify-icon icon="solar:eye-linear" width="14" height="14" class="text-neutral-500"></iconify-icon>
+                                            Change view
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Spacer to allow scrolling past hero -->
+    <section class="h-screen bg-black w-full"></section>
+
+    <!-- Scripts for Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Text Reveal Animation (Masked on ScrollTrigger as requested)
+            const heroTexts = document.querySelectorAll('.hero-text');
+
+            // Set initial state
+            gsap.set(heroTexts, { yPercent: 100 });
+
+            // Animate in on scroll trigger
+            gsap.to(heroTexts, {
+                scrollTrigger: {
+                    trigger: "#hero-title",
+                    start: "top 90%",
+                },
+                yPercent: 0,
+                duration: 1,
+                stagger: 0.05,
+                ease: "power4.out"
+            });
+
+            // Fade in subhead and buttons on scroll trigger
+            gsap.to(".hero-fade-up", {
+                scrollTrigger: {
+                    trigger: "#hero-title",
+                    start: "top 80%",
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // 2. Dashboard 3D Transform on Scroll
+            const dashboard = document.getElementById('hero-dashboard');
+
+            // Initial tilted state
+            gsap.set(dashboard, {
+                rotateX: 30,     // Tilted back
+                rotateY: 0,
+                rotateZ: -2,     // Slight angle
+                scale: 0.9,      // Slightly smaller
+                y: 80            // Pushed down slightly
+            });
+
+            // ScrollTrigger animation to flat
+            gsap.to(dashboard, {
+                scrollTrigger: {
+                    trigger: ".perspective-container",
+                    start: "top 70%", // Start when container is 70% down viewport
+                    end: "top 20%",   // End when container reaches near top
+                    scrub: 1,         // Smooth scrubbing
+                },
+                rotateX: 0,
+                rotateY: 0,
+                rotateZ: 0,
+                scale: 1,
+                y: 0,
+                ease: "none"
+            });
+
+            // 3. Subtle Parallax for Nebula Background
+            gsap.to(".nebula-layer", {
+                scrollTrigger: {
+                    trigger: "main",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: 0.5
+                },
+                y: (i, el) => -50 * (i + 1), // Move up slightly at different speeds
+                ease: "none"
+            });
+
+            // 4. Animate the line lasers
+            const lasers = [
+                { id: ".laser-line-left-1", rot: 20, rotOffset: 2, pulse: 0.4 },
+                { id: ".laser-line-left-2", rot: 40, rotOffset: -2, pulse: 0.2 },
+                { id: ".laser-line-right-1", rot: -15, rotOffset: -2, pulse: 0.3 },
+                { id: ".laser-line-right-2", rot: -35, rotOffset: 2, pulse: 0.1 }
+            ];
+
+            lasers.forEach((laser, index) => {
+                // Initialize explicitly so GSAP perfectly reads the starting matrix values applied by Tailwind
+                gsap.set(laser.id, { rotation: laser.rot });
+
+                // Continuous pulse and sweep
+                gsap.to(laser.id, {
+                    rotation: laser.rot + laser.rotOffset,
+                    opacity: laser.pulse,
+                    duration: 2 + (index * 0.5),
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut",
+                    delay: index * 0.2
+                });
+            });
+        });
+    </script>
+</body>
+</html>

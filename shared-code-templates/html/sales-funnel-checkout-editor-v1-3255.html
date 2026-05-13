@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checkout Designer — Sales Funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script></head>
+<body class="antialiased bg-neutral-50 text-slate-900 font-sans" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji;">
+  <!-- Hidden utility bucket to ensure Tailwind generates dynamic classes referenced by JS toggles -->
+  <div class="hidden">
+    <div class="ring-emerald-500 bg-emerald-50 text-emerald-700 border-emerald-300 shadow-emerald-200"></div>
+    <div class="ring-transparent border-transparent outline outline-emerald-600 outline-2 outline-offset-0"></div>
+    <div class="shadow-sm shadow-md shadow-lg"></div>
+    <div class="bg-white bg-neutral-100 bg-neutral-200 bg-emerald-100"></div>
+    <div class="text-slate-600 text-slate-700 text-slate-800"></div>
+    <div class="border-slate-200 border-slate-300"></div>
+  </div>
+
+  <div class="h-screen w-full flex">
+    <!-- Funnel Sidebar -->
+    <aside class="w-64 shrink-0 border-r border-slate-200 bg-white/80 backdrop-blur-sm">
+      <div class="px-5 pt-4 pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-md grid place-items-center bg-emerald-600 text-white font-semibold tracking-tight">SF</div>
+          <div>
+            <p class="text-sm text-slate-500">Sales Funnel</p>
+            <h1 class="text-[20px] tracking-tight font-semibold text-slate-900">Checkout Designer</h1>
+          </div>
+        </div>
+      </div>
+      <nav class="px-3 py-3">
+        <ol class="text-sm text-slate-600 flex items-center gap-1 px-2">
+          <li class="flex items-center gap-1">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-700"></i>
+            <span class="hover:text-slate-900 cursor-default">Funnel</span>
+          </li>
+          <li class="text-slate-400">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </li>
+          <li class="text-slate-900 font-medium tracking-tight">Checkout</li>
+        </ol>
+        <div class="mt-4 space-y-1">
+          <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+            <i data-lucide="gauge" class="w-4 h-4"></i>
+            Overview
+          </button>
+          <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+            <i data-lucide="link" class="w-4 h-4"></i>
+            Landing
+          </button>
+          <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            Checkout
+          </button>
+          <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Upsell
+          </button>
+          <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Thank You
+          </button>
+        </div>
+
+        <div class="mt-6 border-t border-slate-200 pt-4">
+          <p class="px-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Templates</p>
+          <div class="mt-2 space-y-1">
+            <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Minimal
+            </button>
+            <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Split
+            </button>
+            <button class="w-full flex items-center gap-2 px-3 py-2 rounded-md hover:bg-neutral-100 text-slate-700">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Brand Heavy
+            </button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Editor Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-sm">
+        <div class="h-14 px-4 md:px-6 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="hidden md:flex items-center gap-2">
+              <button id="undoBtn" class="inline-flex items-center gap-1.5 text-slate-700 px-3 py-1.5 rounded-md hover:bg-neutral-100 border border-slate-200">
+                <i data-lucide="undo" class="w-4 h-4"></i>
+                <span class="text-sm">Undo</span>
+              </button>
+              <button id="redoBtn" class="inline-flex items-center gap-1.5 text-slate-700 px-3 py-1.5 rounded-md hover:bg-neutral-100 border border-slate-200">
+                <i data-lucide="redo" class="w-4 h-4"></i>
+                <span class="text-sm">Redo</span>
+              </button>
+            </div>
+
+            <div class="h-6 w-px bg-slate-200"></div>
+
+            <div class="flex items-center gap-1 rounded-md border border-slate-200 overflow-hidden">
+              <button data-device="desktop" class="device-btn px-3 py-1.5 text-slate-700 hover:bg-neutral-100 flex items-center gap-1.5">
+                <i data-lucide="monitor" class="w-4 h-4"></i><span class="text-sm">Desktop</span>
+              </button>
+              <button data-device="tablet" class="device-btn px-3 py-1.5 text-slate-700 hover:bg-neutral-100 flex items-center gap-1.5">
+                <i data-lucide="tablet" class="w-4 h-4"></i><span class="text-sm">Tablet</span>
+              </button>
+              <button data-device="mobile" class="device-btn px-3 py-1.5 text-slate-700 hover:bg-neutral-100 flex items-center gap-1.5">
+                <i data-lucide="smartphone" class="w-4 h-4"></i><span class="text-sm">Mobile</span>
+              </button>
+            </div>
+
+            <div class="h-6 w-px bg-slate-200"></div>
+
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="gridToggle" type="checkbox" class="peer sr-only" />
+                <span class="inline-flex h-5 w-9 items-center rounded-full border border-slate-300 bg-white transition-colors peer-checked:bg-emerald-600">
+                  <span class="h-4 w-4 bg-white rounded-full translate-x-0 peer-checked:translate-x-4 shadow transition-transform"></span>
+                </span>
+                <span class="text-sm text-slate-700">Grid</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="snapToggle" type="checkbox" class="peer sr-only" />
+                <span class="inline-flex h-5 w-9 items-center rounded-full border border-slate-300 bg-white transition-colors peer-checked:bg-emerald-600">
+                  <span class="h-4 w-4 bg-white rounded-full translate-x-0 peer-checked:translate-x-4 shadow transition-transform"></span>
+                </span>
+                <span class="text-sm text-slate-700">Snap</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="previewBtn" class="inline-flex items-center gap-1.5 text-slate-700 px-3 py-1.5 rounded-md hover:bg-neutral-100 border border-slate-200">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              <span class="text-sm">Preview</span>
+            </button>
+            <button id="saveBtn" class="inline-flex items-center gap-1.5 text-white bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-md">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span class="text-sm font-medium">Save</span>
+            </button>
+            <button id="publishBtn" class="inline-flex items-center gap-1.5 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-md">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span class="text-sm">Publish</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Body: Library + Canvas + Inspector -->
+      <div class="flex-1 flex min-h-0">
+        <!-- Component Library -->
+        <aside class="w-72 shrink-0 border-r border-slate-200 bg-white overflow-y-auto">
+          <div class="p-4 pb-2">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="mouse-pointer" class="w-4 h-4 text-emerald-700"></i>
+              <h2 class="text-[18px] tracking-tight font-semibold text-slate-900">Components</h2>
+            </div>
+            <p class="text-sm text-slate-600">Drag elements into the checkout canvas</p>
+          </div>
+
+          <div class="px-3 pb-6 space-y-6">
+            <div>
+              <p class="px-1 text-xs font-medium text-slate-500 uppercase tracking-wide mb-2">Structure</p>
+              <div class="grid grid-cols-1 gap-2">
+                <div class="lib-item cursor-grab active:cursor-grabbing rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center justify-between" draggable="true" data-type="section">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="layout-template" class="w-4 h-4"></i>
+                    <span class="text-sm text-slate-800">Section</span>
+                  </div>
+                  <span class="text-xs text-slate-500">Full width</span>
+                </div>
+                <div class="lib-item cursor-grab active:cursor-grabbing rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center justify-between" draggable="true" data-type="row2">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="layout-template" class="w-4 h-4"></i>
+                    <span class="text-sm text-slate-800">Row 1/2</span>
+                  </div>
+                  <span class="text-xs text-slate-500">2 columns</span>
+                </div>
+                <div class="lib-item cursor-grab active:cursor-grabbing rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center justify-between" draggable="true" data-type="row3">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="layout-template" class="w-4 h-4"></i>
+                    <span class="text-sm text-slate-800">Row 1/3</span>
+                  </div>
+                  <span class="text-xs text-slate-500">3 columns</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="px-1 text-xs font-medium text-slate-500 uppercase tracking-wide mb-2">Checkout</p>
+              <div class="grid grid-cols-1 gap-2">
+                <div class="lib-item" draggable="true" data-type="headline">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="type" class="w-4 h-4"></i><span class="text-sm">Headline</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="subtext">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="type" class="w-4 h-4"></i><span class="text-sm">Subtext</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="product">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="receipt" class="w-4 h-4"></i><span class="text-sm">Product Summary</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="billing">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="user" class="w-4 h-4"></i><span class="text-sm">Billing Details</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="shipping">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="map" class="w-4 h-4"></i><span class="text-sm">Shipping Details</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="coupon">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="percent" class="w-4 h-4"></i><span class="text-sm">Coupon Field</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="payment">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="credit-card" class="w-4 h-4"></i><span class="text-sm">Payment Methods</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="orderbump">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="plus" class="w-4 h-4"></i><span class="text-sm">Order Bump</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="timer">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="clock" class="w-4 h-4"></i><span class="text-sm">Countdown</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="px-1 text-xs font-medium text-slate-500 uppercase tracking-wide mb-2">Trust & Social</p>
+              <div class="grid grid-cols-1 gap-2">
+                <div class="lib-item" draggable="true" data-type="testimonials">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="star" class="w-4 h-4"></i><span class="text-sm">Testimonials</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="guarantee">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i><span class="text-sm">Guarantee</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="faq">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i><span class="text-sm">FAQ</span>
+                  </div>
+                </div>
+                <div class="lib-item" draggable="true" data-type="footer">
+                  <div class="rounded-md border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 p-3 flex items-center gap-2 cursor-grab active:cursor-grabbing">
+                    <i data-lucide="image" class="w-4 h-4"></i><span class="text-sm">Footer</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Canvas Wrapper + Canvas -->
+        <main class="flex-1 min-w-0 bg-neutral-50 overflow-y-auto">
+          <div class="mx-auto p-4 md:p-6">
+            <div class="mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <h2 class="text-[20px] tracking-tight font-semibold">Canvas</h2>
+                <span class="text-sm text-slate-600">Build your checkout with drag & drop</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="clearCanvasBtn" class="text-slate-700 border border-slate-200 hover:bg-neutral-100 px-3 py-1.5 rounded-md text-sm flex items-center gap-1.5">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i> Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Device frame -->
+            <div id="frame" class="transition-all duration-300 mx-auto">
+              <div id="canvas"
+                   class="relative min-h-[580px] bg-white border border-slate-200 rounded-xl overflow-hidden"
+                   style="outline: 0;">
+                <!-- Grid overlay -->
+                <div id="gridOverlay" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200">
+                  <div class="w-full h-full" style="background-size: 24px 24px; background-image: linear-gradient(to right, rgba(16,24,40,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,24,40,0.06) 1px, transparent 1px);"></div>
+                </div>
+
+                <!-- Empty state -->
+                <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-600">
+                  <i data-lucide="mouse-pointer" class="w-6 h-6 text-emerald-700"></i>
+                  <p class="text-sm">Drag components here</p>
+                </div>
+
+                <!-- Drop hint -->
+                <div id="dropHint" class="hidden absolute inset-x-6 top-4 z-10">
+                  <div class="rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-emerald-800 text-sm flex items-center gap-2">
+                    <i data-lucide="hand" class="w-4 h-4"></i>
+                    Drop to add your component
+                  </div>
+                </div>
+
+                <!-- Content stack -->
+                <div id="stack" class="relative flex flex-col gap-3 p-6"></div>
+              </div>
+            </div>
+
+          </div>
+        </main>
+
+        <!-- Inspector -->
+        <aside class="w-80 shrink-0 border-l border-slate-200 bg-white overflow-y-auto">
+          <div class="p-4 pb-2">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="settings" class="w-4 h-4 text-emerald-700"></i>
+              <h2 class="text-[18px] tracking-tight font-semibold text-slate-900">Inspector</h2>
+            </div>
+            <p class="text-sm text-slate-600">Select an element to edit its content and style.</p>
+          </div>
+
+          <div id="noSelection" class="px-4 py-10 text-center text-slate-500">
+            <p class="text-sm">Nothing selected</p>
+            <p class="text-xs mt-1">Click a component in the canvas to edit</p>
+          </div>
+
+          <div id="inspector" class="hidden p-4 space-y-6">
+            <!-- Content -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="type" class="w-4 h-4"></i>
+                <h3 class="text-sm font-medium tracking-tight text-slate-800">Content</h3>
+              </div>
+              <div class="space-y-3">
+                <label class="block">
+                  <span class="text-xs text-slate-600">Text</span>
+                  <textarea id="propText" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-3 py-2 text-sm" rows="3" placeholder="Update text..."></textarea>
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-600">Subtext</span>
+                  <input id="propSubtext" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-3 py-2 text-sm" placeholder="Update subtext..." />
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-600">Image URL</span>
+                  <input id="propImg" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-3 py-2 text-sm" placeholder="https://images.unsplash.com/..." />
+                </label>
+              </div>
+            </section>
+
+            <div class="h-px bg-slate-200"></div>
+
+            <!-- Style -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="palette" class="w-4 h-4"></i>
+                <h3 class="text-sm font-medium tracking-tight text-slate-800">Style</h3>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block">
+                  <span class="text-xs text-slate-600">Font size</span>
+                  <input id="propFontSize" type="range" min="12" max="40" value="18" class="w-full" />
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-600">Weight</span>
+                  <select id="propWeight" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-2 py-2 text-sm">
+                    <option value="300">Light</option>
+                    <option value="400" selected>Regular</option>
+                    <option value="500">Medium</option>
+                    <option value="600">Semibold</option>
+                    <option value="700">Bold</option>
+                  </select>
+                </label>
+                <label class="block col-span-2">
+                  <span class="text-xs text-slate-600">Text color</span>
+                  <input id="propColor" type="color" value="#0f172a" class="mt-1 h-9 w-full rounded-md border border-slate-200" />
+                </label>
+                <label class="block col-span-2">
+                  <span class="text-xs text-slate-600">Background</span>
+                  <input id="propBg" type="color" value="#ffffff" class="mt-1 h-9 w-full rounded-md border border-slate-200" />
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-600">Padding (px)</span>
+                  <input id="propPadding" type="number" min="0" max="64" value="16" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-2 py-2 text-sm" />
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-600">Radius (px)</span>
+                  <input id="propRadius" type="number" min="0" max="24" value="8" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-2 py-2 text-sm" />
+                </label>
+                <label class="block col-span-2">
+                  <span class="text-xs text-slate-600">Border</span>
+                  <div class="flex items-center gap-2">
+                    <input id="propBorder" type="checkbox" class="peer sr-only" />
+                    <span class="inline-flex h-5 w-9 items-center rounded-full border border-slate-300 bg-white transition-colors peer-checked:bg-emerald-600">
+                      <span class="h-4 w-4 bg-white rounded-full translate-x-0 peer-checked:translate-x-4 shadow transition-transform"></span>
+                    </span>
+                    <input id="propBorderColor" type="color" value="#e2e8f0" class="h-9 rounded-md border border-slate-200" />
+                    <input id="propBorderWidth" type="number" min="0" max="8" value="1" class="w-20 rounded-md border border-slate-200 px-2 py-2 text-sm" />
+                  </div>
+                </label>
+                <label class="block col-span-2">
+                  <span class="text-xs text-slate-600">Shadow</span>
+                  <input id="propShadow" type="checkbox" class="peer sr-only" />
+                  <span class="inline-flex h-5 w-9 items-center rounded-full border border-slate-300 bg-white transition-colors peer-checked:bg-emerald-600">
+                    <span class="h-4 w-4 bg-white rounded-full translate-x-0 peer-checked:translate-x-4 shadow transition-transform"></span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <div class="h-px bg-slate-200"></div>
+
+            <!-- Checkout Options -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                <h3 class="text-sm font-medium tracking-tight text-slate-800">Checkout</h3>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block">
+                  <span class="text-xs text-slate-600">Currency</span>
+                  <select id="optCurrency" class="mt-1 w-full rounded-md border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 px-2 py-2 text-sm">
+                    <option value="USD">USD $</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-600">Tax (%)</span>
+                  <input id="optTax" type="number" value="0" class="mt-1 w-full rounded-md border border-slate-200 px-2 py-2 text-sm" />
+                </label>
+                <label class="block col-span-2">
+                  <span class="text-xs text-slate-600">Require Shipping</span>
+                  <input id="optRequireShipping" type="checkbox" class="peer sr-only" />
+                  <span class="inline-flex h-5 w-9 items-center rounded-full border border-slate-300 bg-white transition-colors peer-checked:bg-emerald-600">
+                    <span class="h-4 w-4 bg-white rounded-full translate-x-0 peer-checked:translate-x-4 shadow transition-transform"></span>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating selection toolbar template -->
+  <template id="nodeToolbarTpl">
+    <div class="absolute -top-3 right-3 z-20 inline-flex items-center gap-1 bg-white border border-slate-200 rounded-md shadow-sm px-1.5 py-1">
+      <button data-action="move" title="Drag to move" class="p-1 rounded hover:bg-neutral-100 text-slate-700 cursor-move">
+        <i data-lucide="move" class="w-4 h-4"></i>
+      </button>
+      <button data-action="up" title="Move up" class="p-1 rounded hover:bg-neutral-100 text-slate-700">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      </button>
+      <button data-action="down" title="Move down" class="p-1 rounded hover:bg-neutral-100 text-slate-700">
+        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </button>
+      <button data-action="duplicate" title="Duplicate" class="p-1 rounded hover:bg-neutral-100 text-slate-700">
+        <i data-lucide="copy" class="w-4 h-4"></i>
+      </button>
+      <button data-action="delete" title="Delete" class="p-1 rounded hover:bg-neutral-100 text-rose-600">
+        <i data-lucide="trash-2" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </template>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="fixed inset-0 hidden items-center justify-center bg-black/30 z-50">
+    <div class="bg-white rounded-xl shadow-lg border border-slate-200 w-[90vw] max-w-5xl max-h-[85vh] overflow-hidden flex flex-col">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="eye" class="w-4 h-4 text-emerald-700"></i>
+          <p class="text-sm text-slate-700">Preview</p>
+        </div>
+        <button id="closePreview" class="px-3 py-1.5 rounded-md border border-slate-200 hover:bg-neutral-100 text-slate-700 text-sm">Close</button>
+      </div>
+      <div class="p-4 overflow-auto">
+        <div class="mx-auto w-full md:w-[900px]">
+          <div id="previewRoot" class="border border-slate-200 rounded-xl overflow-hidden bg-white"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Icon init
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+    });
+
+    // State
+    const state = {
+      selectedId: null,
+      device: 'desktop',
+      history: [],
+      historyIndex: -1,
+      options: {
+        currency: 'USD',
+        tax: 0,
+        requireShipping: false
+      }
+    };
+
+    const qs = (sel, ctx = document) => ctx.querySelector(sel);
+    const qsa = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const uid = () => Math.random().toString(36).slice(2, 9);
+
+    const frame = qs('#frame');
+    const canvas = qs('#canvas');
+    const stack = qs('#stack');
+    const emptyState = qs('#emptyState');
+    const dropHint = qs('#dropHint');
+    const gridOverlay = qs('#gridOverlay');
+
+    // Device sizing
+    const deviceWidths = {
+      desktop: '1000px',
+      tablet: '768px',
+      mobile: '380px'
+    };
+
+    function setDevice(device) {
+      state.device = device;
+      frame.style.maxWidth = deviceWidths[device];
+      qsa('.device-btn').forEach(btn => {
+        btn.classList.toggle('bg-neutral-100', btn.dataset.device === device);
+      });
+    }
+
+    // History
+    function pushHistory() {
+      const snapshot = stack.innerHTML;
+      // truncate forward history on new change
+      state.history = state.history.slice(0, state.historyIndex + 1);
+      state.history.push(snapshot);
+      state.historyIndex++;
+      updateEmptyState();
+    }
+
+    function restoreFromHistory(index) {
+      if (index < 0 || index >= state.history.length) return;
+      stack.innerHTML = state.history[index];
+      state.historyIndex = index;
+      attachNodeBehaviors();
+      selectNone();
+      updateEmptyState();
+    }
+
+    // Templates
+    const TPL = {
+      section: () => {
+        const id = uid();
+        return `
+          <section data-node="${id}" data-kind="section" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 24px;">
+            ${nodeHeader('Section')}
+            <div class="flex flex-col gap-3">
+              <p class="text-sm text-slate-600">Drop elements here</p>
+            </div>
+          </section>
+        `;
+      },
+      row2: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="row2" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Row 1/2')}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="min-h-[60px] rounded-md border border-dashed border-slate-300 bg-neutral-50/60 flex items-center justify-center text-slate-500 text-sm">Drop here</div>
+              <div class="min-h-[60px] rounded-md border border-dashed border-slate-300 bg-neutral-50/60 flex items-center justify-center text-slate-500 text-sm">Drop here</div>
+            </div>
+          </div>
+        `;
+      },
+      row3: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="row3" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Row 1/3')}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="min-h-[60px] rounded-md border border-dashed border-slate-300 bg-neutral-50/60 flex items-center justify-center text-slate-500 text-sm">Drop here</div>
+              <div class="min-h-[60px] rounded-md border border-dashed border-slate-300 bg-neutral-50/60 flex items-center justify-center text-slate-500 text-sm">Drop here</div>
+              <div class="min-h-[60px] rounded-md border border-dashed border-slate-300 bg-neutral-50/60 flex items-center justify-center text-slate-500 text-sm">Drop here</div>
+            </div>
+          </div>
+        `;
+      },
+      headline: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="headline" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 20px;">
+            ${nodeHeader('Headline')}
+            <h2 class="tracking-tight" style="font-size: 26px; font-weight: 600; color: #0f172a;">Secure Checkout</h2>
+            <p class="text-slate-600 mt-1" style="font-size: 14px;">Complete your purchase below</p>
+          </div>
+        `;
+      },
+      subtext: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="subtext" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Subtext')}
+            <p class="text-slate-700" style="font-size: 16px;">Join thousands of happy customers using our product.</p>
+          </div>
+        `;
+      },
+      product: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="product" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Product Summary')}
+            <div class="flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=400&auto=format&fit=crop" alt="Product" class="h-16 w-16 rounded-md object-cover border border-slate-200" />
+              <div class="flex-1">
+                <h4 class="text-slate-900 tracking-tight" style="font-size: 18px; font-weight: 600;">Pro Plan</h4>
+                <p class="text-slate-600 text-sm">12 months access</p>
+              </div>
+              <div class="text-right">
+                <p class="text-slate-900" style="font-size: 18px; font-weight: 600;">$99</p>
+                <p class="text-slate-500 text-xs">Billed once</p>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+      billing: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="billing" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Billing Details')}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${textField('First name')}
+              ${textField('Last name')}
+              ${textField('Email')}
+              ${textField('Phone')}
+            </div>
+          </div>
+        `;
+      },
+      shipping: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="shipping" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Shipping Details')}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${textField('Address')}
+              ${textField('City')}
+              ${textField('State/Region')}
+              ${textField('Postal code')}
+              ${textField('Country')}
+            </div>
+          </div>
+        `;
+      },
+      coupon: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="coupon" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Coupon')}
+            <div class="flex gap-2">
+              <input class="flex-1 rounded-md border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="Enter coupon" />
+              <button class="rounded-md bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 text-sm">Apply</button>
+            </div>
+          </div>
+        `;
+      },
+      payment: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="payment" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Payment Methods')}
+            <div class="flex items-center gap-2 text-slate-700">
+              <i data-lucide="credit-card" class="w-5 h-5"></i>
+              <i data-lucide="lock" class="w-5 h-5"></i>
+              <span class="text-sm">256-bit SSL Secure</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+              ${textField('Cardholder name')}
+              ${textField('Card number')}
+              ${textField('Expiry')}
+              ${textField('CVC')}
+            </div>
+            <button class="w-full mt-4 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 text-sm font-medium">Pay Now</button>
+          </div>
+        `;
+      },
+      orderbump: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="orderbump" draggable="true"
+            class="relative group bg-emerald-50 border border-emerald-300 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Order Bump')}
+            <div class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 h-4 w-4 rounded border-emerald-300 text-emerald-700" />
+              <div class="flex-1">
+                <p class="text-slate-900" style="font-weight: 600;">Add Priority Support</p>
+                <p class="text-slate-700 text-sm">Get 24/7 priority assistance for just $15</p>
+              </div>
+              <p class="text-emerald-800 font-medium">$15</p>
+            </div>
+          </div>
+        `;
+      },
+      timer: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="timer" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Countdown')}
+            <div class="flex items-center gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-emerald-700"></i>
+              <p class="text-slate-700"><span class="font-medium">Offer ends in:</span> <span class="countdown" data-seconds="3600">00:59:59</span></p>
+            </div>
+          </div>
+        `;
+      },
+      testimonials: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="testimonials" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Testimonials')}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${testimonialCard('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop', 'Alex M.', 'Best purchase I made this year!')}
+              ${testimonialCard('https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=400&auto=format&fit=crop', 'Priya S.', 'Checkout was simple and fast.')}
+            </div>
+          </div>
+        `;
+      },
+      guarantee: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="guarantee" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Guarantee')}
+            <div class="flex items-center gap-3">
+              <i data-lucide="shield-check" class="w-6 h-6 text-emerald-700"></i>
+              <div>
+                <p class="text-slate-900" style="font-weight: 600;">30-Day Money Back Guarantee</p>
+                <p class="text-slate-700 text-sm">If you’re not satisfied, get a full refund within 30 days.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+      faq: () => {
+        const id = uid();
+        return `
+          <div data-node="${id}" data-kind="faq" draggable="true"
+            class="relative group bg-white border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('FAQ')}
+            <div class="space-y-2">
+              ${faqItem('Is my payment secure?', 'Yes, all payments are processed using SSL encryption.')}
+              ${faqItem('Can I cancel anytime?', 'Absolutely, you can cancel from your account settings.')}
+            </div>
+          </div>
+        `;
+      },
+      footer: () => {
+        const id = uid();
+        return `
+          <footer data-node="${id}" data-kind="footer" draggable="true"
+            class="relative group bg-neutral-100 border border-slate-200 rounded-lg"
+            style="padding: 16px;">
+            ${nodeHeader('Footer')}
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 text-slate-600 text-sm">
+              <p>© <span class="year">${new Date().getFullYear()}</span> Forest Labs</p>
+              <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-slate-900">Privacy</a>
+                <a href="#" class="hover:text-slate-900">Terms</a>
+                <a href="#" class="hover:text-slate-900">Support</a>
+              </div>
+            </div>
+          </footer>
+        `;
+      },
+    };
+
+    function nodeHeader(label) {
+      return `
+        <div class="absolute left-3 -top-3 bg-white border border-slate-200 text-slate-600 text-xs px-2 py-0.5 rounded-md">${label}</div>
+      `;
+    }
+    function textField(label) {
+      return `
+        <label class="block text-sm">
+          <span class="text-xs text-slate-600">${label}</span>
+          <input class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="${label}" />
+        </label>
+      `;
+    }
+    function testimonialCard(src, name, quote) {
+      return `
+        <div class="rounded-md border border-slate-200 p-3 bg-white flex gap-3">
+          <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" alt="${name}" class="h-10 w-10 rounded-full object-cover border border-slate-200" />
+          <div>
+            <p class="text-slate-900" style="font-weight: 600;">${name}</p>
+            <p class="text-slate-700 text-sm">“${quote}”</p>
+          </div>
+        </div>
+      `;
+    }
+    function faqItem(q, a) {
+      return `
+        <details class="rounded-md border border-slate-200 bg-white">
+          <summary class="px-3 py-2 cursor-pointer text-slate-900" style="font-weight: 600;">${q}</summary>
+          <div class="px-3 pb-3 text-slate-700 text-sm">${a}</div>
+        </details>
+      `;
+    }
+
+    // Drag & Drop from Library
+    qsa('.lib-item').forEach(item => {
+      item.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('component', e.currentTarget.dataset.type);
+        dropHint.classList.remove('hidden');
+      });
+      item.addEventListener('dragend', () => {
+        dropHint.classList.add('hidden');
+      });
+    });
+
+    // Canvas drop
+    canvas.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      canvas.classList.add('outline', 'outline-emerald-600', 'outline-2');
+    });
+    canvas.addEventListener('dragleave', () => {
+      canvas.classList.remove('outline', 'outline-emerald-600', 'outline-2');
+    });
+    canvas.addEventListener('drop', (e) => {
+      e.preventDefault();
+      canvas.classList.remove('outline', 'outline-emerald-600', 'outline-2');
+      const type = e.dataTransfer.getData('component');
+      const movingId = e.dataTransfer.getData('movingNode');
+      if (movingId) {
+        const node = qs(`[data-node="${movingId}"]`, stack);
+        if (node) {
+          stack.appendChild(node);
+          pushHistory();
+          attachNodeBehaviors();
+        }
+        return;
+      }
+      if (type && TPL[type]) {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = TPL[type]().trim();
+        const node = wrapper.firstElementChild;
+        stack.appendChild(node);
+        pushHistory();
+        attachNodeBehaviors();
+        selectNode(node.dataset.node);
+      }
+    });
+
+    function attachNodeBehaviors() {
+      // ensure lucide icons inside new nodes
+      if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+
+      qsa('[data-node]', stack).forEach(node => {
+        node.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectNode(node.dataset.node);
+        });
+        node.setAttribute('draggable', 'true');
+        node.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('movingNode', node.dataset.node);
+          e.stopPropagation();
+          removeAnyNodeToolbar();
+        });
+        node.addEventListener('dragend', () => {
+          // handled by drop
+        });
+      });
+      updateEmptyState();
+    }
+
+    function updateEmptyState() {
+      const hasNodes = qsa('[data-node]', stack).length > 0;
+      emptyState.classList.toggle('hidden', hasNodes);
+    }
+
+    // Selection + Inspector
+    const inspector = qs('#inspector');
+    const noSelection = qs('#noSelection');
+    const propText = qs('#propText');
+    const propSubtext = qs('#propSubtext');
+    const propImg = qs('#propImg');
+    const propFontSize = qs('#propFontSize');
+    const propWeight = qs('#propWeight');
+    const propColor = qs('#propColor');
+    const propBg = qs('#propBg');
+    const propPadding = qs('#propPadding');
+    const propRadius = qs('#propRadius');
+    const propBorder = qs('#propBorder');
+    const propBorderColor = qs('#propBorderColor');
+    const propBorderWidth = qs('#propBorderWidth');
+    const propShadow = qs('#propShadow');
+
+    function selectNone() {
+      state.selectedId = null;
+      qsa('[data-node]', stack).forEach(n => n.style.outline = 'none');
+      inspector.classList.add('hidden');
+      noSelection.classList.remove('hidden');
+      removeAnyNodeToolbar();
+    }
+
+    function removeAnyNodeToolbar() {
+      qsa('.node-toolbar', stack).forEach(t => t.remove());
+      qsa('[data-node]', stack).forEach(n => {
+        const tb = qs('.node-toolbar', n);
+        if (tb) tb.remove();
+      });
+      qsa('[data-node]', stack).forEach(n => n.classList.remove('relative'));
+    }
+
+    function selectNode(id) {
+      state.selectedId = id;
+      qsa('[data-node]', stack).forEach(n => n.style.outline = 'none');
+      const node = qs(`[data-node="${id}"]`, stack);
+      if (!node) return;
+
+      node.style.outline = '2px solid #059669';
+      node.style.outlineOffset = '0';
+
+      // Show inspector
+      noSelection.classList.add('hidden');
+      inspector.classList.remove('hidden');
+
+      // Prefill inspector based on node content
+      populateInspector(node);
+
+      // Add toolbar
+      makeToolbar(node);
+    }
+
+    function populateInspector(node) {
+      const kind = node.dataset.kind;
+
+      // Reset fields visibility/defaults
+      propText.value = '';
+      propSubtext.value = '';
+      propImg.value = '';
+      propFontSize.value = '18';
+      propWeight.value = '400';
+      propColor.value = '#0f172a';
+      propBg.value = rgbToHex(getComputedStyle(node).backgroundColor || '#ffffff');
+      propPadding.value = parseInt(getComputedStyle(node).paddingTop || 16);
+      propRadius.value = parseInt(getComputedStyle(node).borderTopLeftRadius || 8);
+
+      const borderWidth = parseInt(getComputedStyle(node).borderTopWidth || 0);
+      const borderColor = rgbToHex(getComputedStyle(node).borderTopColor || '#e2e8f0');
+      propBorder.checked = borderWidth > 0;
+      propBorderWidth.value = borderWidth || 1;
+      propBorderColor.value = borderColor;
+      propShadow.checked = (getComputedStyle(node).boxShadow || '').length > 0;
+
+      // Content fields by kind
+      if (kind === 'headline') {
+        const h = qs('h2', node);
+        const p = qs('p', node);
+        propText.value = h ? h.textContent.trim() : '';
+        propSubtext.value = p ? p.textContent.trim() : '';
+        propFontSize.value = h ? parseInt(getComputedStyle(h).fontSize) : 26;
+        propWeight.value = h ? String(parseInt(getComputedStyle(h).fontWeight)) : '600';
+        propColor.value = h ? rgbToHex(getComputedStyle(h).color) : '#0f172a';
+      } else if (kind === 'subtext') {
+        const p = qs('p', node);
+        propText.value = p ? p.textContent.trim() : '';
+        propFontSize.value = p ? parseInt(getComputedStyle(p).fontSize) : 16;
+        propWeight.value = p ? String(parseInt(getComputedStyle(p).fontWeight)) : '400';
+        propColor.value = p ? rgbToHex(getComputedStyle(p).color) : '#0f172a';
+      } else if (kind === 'product') {
+        const h = qs('h4', node);
+        const p = qs('p.text-slate-600', node);
+        const img = qs('img', node);
+        propText.value = h ? h.textContent.trim() : '';
+        propSubtext.value = p ? p.textContent.trim() : '';
+        propImg.value = img ? img.src : '';
+      } else if (kind === 'guarantee') {
+        const p = qs('div > p.text-slate-900', node);
+        const sub = qs('div > p.text-slate-700', node);
+        propText.value = p ? p.textContent.trim() : '';
+        propSubtext.value = sub ? sub.textContent.trim() : '';
+      } else {
+        // Generic: first p or h
+        const h = qs('h1,h2,h3,h4', node);
+        const p = qs('p', node);
+        propText.value = h ? h.textContent.trim() : (p ? p.textContent.trim() : '');
+      }
+    }
+
+    // Inspector bindings
+    function bindInspector() {
+      const apply = () => {
+        const node = getSelectedNode();
+        if (!node) return;
+
+        const kind = node.dataset.kind;
+
+        // Content apply
+        if (propText.value !== '') {
+          if (kind === 'headline') {
+            const h = qs('h2', node);
+            if (h) h.textContent = propText.value;
+          } else if (kind === 'subtext') {
+            const p = qs('p', node);
+            if (p) p.textContent = propText.value;
+          } else if (kind === 'product') {
+            const h = qs('h4', node);
+            if (h) h.textContent = propText.value;
+          } else {
+            const h = qs('h1,h2,h3,h4', node);
+            const p = qs('p', node);
+            if (h) h.textContent = propText.value;
+            else if (p) p.textContent = propText.value;
+          }
+        }
+        if (propSubtext.value !== '') {
+          const sub = qs('p.text-slate-600, p.text-slate-700', node);
+          if (sub) sub.textContent = propSubtext.value;
+        }
+        if (propImg.value) {
+          const img = qs('img', node);
+          if (img) img.src = propImg.value;
+        }
+
+        // Style apply
+        node.style.backgroundColor = propBg.value || '#ffffff';
+        node.style.padding = `${parseInt(propPadding.value || 0)}px`;
+        node.style.borderRadius = `${parseInt(propRadius.value || 0)}px`;
+        if (propBorder.checked) {
+          node.style.borderWidth = `${parseInt(propBorderWidth.value || 1)}px`;
+          node.style.borderStyle = 'solid';
+          node.style.borderColor = propBorderColor.value;
+        } else {
+          node.style.borderWidth = '0px';
+          node.style.borderStyle = 'none';
+        }
+        node.style.boxShadow = propShadow.checked ? '0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.10)' : 'none';
+
+        // Typography
+        if (propColor.value || propFontSize.value || propWeight.value) {
+          // try headline first
+          const target = qs('h1,h2,h3,h4,p', node);
+          if (target) {
+            if (propColor.value) target.style.color = propColor.value;
+            if (propFontSize.value) target.style.fontSize = `${parseInt(propFontSize.value)}px`;
+            if (propWeight.value) target.style.fontWeight = propWeight.value;
+          }
+        }
+
+        pushHistory();
+        attachNodeBehaviors(); // rebind for icons in case structure changes
+      };
+
+      [propText, propSubtext, propImg].forEach(el => el.addEventListener('input', debounce(apply, 300)));
+      [propFontSize, propWeight, propColor, propBg, propPadding, propRadius, propBorder, propBorderColor, propBorderWidth, propShadow]
+        .forEach(el => el.addEventListener('input', debounce(apply, 150)));
+    }
+
+    function getSelectedNode() {
+      if (!state.selectedId) return null;
+      return qs(`[data-node="${state.selectedId}"]`, stack);
+    }
+
+    function makeToolbar(node) {
+      removeAnyNodeToolbar();
+      node.classList.add('relative');
+
+      const tpl = qs('#nodeToolbarTpl').content.firstElementChild.cloneNode(true);
+      tpl.classList.add('node-toolbar');
+      node.appendChild(tpl);
+
+      if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+
+      const onAction = (action) => {
+        if (action === 'delete') {
+          node.remove();
+          pushHistory();
+          selectNone();
+        } else if (action === 'duplicate') {
+          const clone = node.cloneNode(true);
+          const newId = uid();
+          clone.dataset.node = newId;
+          stack.insertBefore(clone, node.nextSibling);
+          pushHistory();
+          attachNodeBehaviors();
+          selectNode(newId);
+        } else if (action === 'up') {
+          if (node.previousElementSibling) {
+            stack.insertBefore(node, node.previousElementSibling);
+            pushHistory();
+          }
+        } else if (action === 'down') {
+          if (node.nextElementSibling) {
+            stack.insertBefore(node.nextElementSibling, node);
+            pushHistory();
+          }
+        }
+      };
+
+      qsa('button', tpl).forEach(btn => {
+        const a = btn.dataset.action;
+        if (a === 'move') {
+          // already draggable by node; nothing extra
+        } else {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            onAction(a);
+          });
+        }
+      });
+    }
+
+    // Controls: device, grid, snap
+    qsa('.device-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setDevice(btn.dataset.device);
+      });
+    });
+    setDevice('desktop');
+
+    qs('#gridToggle').addEventListener('change', (e) => {
+      gridOverlay.style.opacity = e.target.checked ? '1' : '0';
+    });
+
+    // Snap is visual only in this demo
+    qs('#snapToggle').addEventListener('change', (e) => {
+      canvas.style.scrollBehavior = e.target.checked ? 'smooth' : 'auto';
+    });
+
+    // Save/Load/Publish/Preview
+    qs('#saveBtn').addEventListener('click', () => {
+      const payload = {
+        html: stack.innerHTML,
+        options: state.options,
+        device: state.device,
+        ts: Date.now()
+      };
+      localStorage.setItem('checkout-designer', JSON.stringify(payload));
+      toast('Saved');
+    });
+
+    // Load on start if available
+    (function loadFromStorage() {
+      const raw = localStorage.getItem('checkout-designer');
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        if (data.html) {
+          stack.innerHTML = data.html;
+          attachNodeBehaviors();
+          pushHistory();
+          setDevice(data.device || 'desktop');
+        }
+      } catch (_) {}
+    })();
+
+    qs('#publishBtn').addEventListener('click', async () => {
+      const exportHtml = stack.innerHTML;
+      try {
+        await navigator.clipboard.writeText(exportHtml);
+        toast('HTML copied to clipboard');
+      } catch (e) {
+        toast('Copy failed');
+      }
+    });
+
+    const previewModal = qs('#previewModal');
+    const previewRoot = qs('#previewRoot');
+    qs('#previewBtn').addEventListener('click', () => {
+      previewRoot.innerHTML = stack.innerHTML;
+      previewModal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+    });
+    qs('#closePreview').addEventListener('click', () => {
+      previewModal.classList.add('hidden');
+      previewRoot.innerHTML = '';
+    });
+
+    // Clear canvas
+    qs('#clearCanvasBtn').addEventListener('click', () => {
+      stack.innerHTML = '';
+      pushHistory();
+      attachNodeBehaviors();
+      selectNone();
+    });
+
+    // Undo/Redo
+    qs('#undoBtn').addEventListener('click', () => {
+      restoreFromHistory(state.historyIndex - 1);
+    });
+    qs('#redoBtn').addEventListener('click', () => {
+      restoreFromHistory(state.historyIndex + 1);
+    });
+
+    // Canvas click to deselect
+    canvas.addEventListener('click', (e) => {
+      if (e.target === canvas || e.target === stack) selectNone();
+    });
+
+    // Small toast
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-3 py-1.5 rounded-md shadow z-50';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1500);
+    }
+
+    // Debounce
+    function debounce(fn, delay = 200) {
+      let t = null;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+    // Color helpers
+    function rgbToHex(rgb) {
+      if (!rgb) return '#000000';
+      const res = rgb.match(/\d+/g);
+      if (!res) return '#000000';
+      const [r, g, b] = res.map(Number);
+      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Inspector apply bindings
+    bindInspector();
+
+    // Initialize history
+    pushHistory();
+
+    // Simple countdown update for timers
+    setInterval(() => {
+      qsa('.countdown', stack).forEach(el => {
+        let seconds = parseInt(el.dataset.seconds || '0', 10);
+        if (seconds <= 0) return;
+        seconds--;
+        el.dataset.seconds = String(seconds);
+        const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+      });
+    }, 1000);
+  </script>
+</body>
+</html>

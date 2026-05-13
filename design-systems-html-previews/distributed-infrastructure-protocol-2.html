@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Infrastructure Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="font-sans antialiased text-slate-900 min-h-screen flex flex-col" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 35%, #e2e8f0 75%, #cbd5e1 100%);">
+
+    <!-- Main Structural Container -->
+    <div class="max-w-6xl mx-auto w-full flex-grow flex flex-col border-x border-slate-300/60 relative bg-white/30 backdrop-blur-[3px]">
+
+        <!-- Top Corner Nodes -->
+        <div class="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+        <div class="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+
+        <!-- Header Section -->
+        <header class="pt-28 pb-24 px-6 text-center border-b border-slate-300/60 relative z-10">
+            <h1 class="text-5xl md:text-6xl font-light tracking-tight text-slate-900 max-w-3xl mx-auto leading-tight">
+                The heartbeat of <br> decentralized scale
+            </h1>
+
+            <!-- Header Bottom Corner Nodes -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+        </header>
+
+        <!-- Metrics Section -->
+        <section class="border-b border-slate-300/60 relative z-10 bg-white/20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-300/60 text-center">
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-light text-slate-900 tracking-tight">340+</div>
+                    <div class="text-sm text-slate-700/80 max-w-[160px] leading-relaxed">
+                        active edge locations mapped
+                    </div>
+                    <!-- Internal Grid Node -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-light text-slate-800/90 tracking-tight">
+                        <span class="text-indigo-500/80 font-extralight mr-1">€</span>8.2T
+                    </div>
+                    <div class="text-sm text-slate-700/80 max-w-[160px] leading-relaxed">
+                        total verified settling volume
+                    </div>
+                    <!-- Internal Grid Node -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-light text-slate-800/80 tracking-tight">99.999%</div>
+                    <div class="text-sm text-slate-700/80 max-w-[160px] leading-relaxed">
+                        system availability SLA
+                    </div>
+                    <!-- Internal Grid Node -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6">
+                    <div class="text-4xl font-light text-slate-700/90 tracking-tight">1.2B+</div>
+                    <div class="text-sm text-slate-700/80 max-w-[160px] leading-relaxed">
+                        daily compute executions
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Metrics Bottom Corner Nodes -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+        </section>
+
+        <!-- Visualization Section -->
+        <main class="flex-grow relative overflow-hidden min-h-[500px]">
+
+            <!-- Interface Controls -->
+            <div class="absolute top-6 right-6 flex gap-2 z-20">
+                <button id="playbackToggle" class="w-8 h-8 flex items-center justify-center bg-white/50 hover:bg-white/80 backdrop-blur-md border border-slate-300/60 rounded text-slate-700 transition-all cursor-pointer" aria-label="Toggle animation">
+                    <iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center bg-white/50 hover:bg-white/80 backdrop-blur-md border border-slate-300/60 rounded text-slate-700 transition-all cursor-pointer" aria-label="Configuration">
+                    <iconify-icon icon="solar:settings-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Visualization Canvas -->
+            <canvas id="telemetryCanvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
+
+            <!-- Bottom Corner Nodes -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-indigo-400/80 z-20"></div>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('telemetryCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+        let dataStreams = [];
+        let isAnimating = true;
+        let reqFrameId;
+
+        function handleResize() {
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            initializeStreams();
+        }
+
+        class DataStream {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                // Focus radiation outwards
+                this.angle = Math.PI + (Math.random() * Math.PI);
+                if (Math.random() > 0.25) {
+                    this.angle = Math.PI * 1.15 + (Math.random() * Math.PI * 0.7);
+                }
+
+                this.velocity = 0.8 + Math.random() * 3.0;
+                this.depth = initial ? Math.random() * (height * 1.2) : Math.random() * 40;
+                this.maxTrail = 25 + Math.random() * 200;
+                this.trail = 0;
+                this.opacity = 0;
+            }
+
+            update() {
+                this.depth += this.velocity;
+                this.trail = Math.min(this.maxTrail, this.depth * 0.85);
+
+                const ratio = this.depth / (height * 1.2);
+                this.opacity = Math.min(1, this.depth / 120) * Math.max(0, 1 - ratio);
+
+                if (this.depth > height * 1.6) {
+                    this.reset();
+                }
+            }
+
+            render() {
+                const centerX = width / 2;
+                const centerY = height + 60;
+
+                const startX = centerX + Math.cos(this.angle) * this.depth;
+                const startY = centerY + Math.sin(this.angle) * this.depth;
+                const endX = centerX + Math.cos(this.angle) * (this.depth + this.trail);
+                const endY = centerY + Math.sin(this.angle) * (this.depth + this.trail);
+
+                const depthRatio = Math.min(1, this.depth / height);
+                // Shifted hue to Indigo/Slate tones
+                const hue = 230 + (depthRatio * 30);
+                const lightness = 25 + (depthRatio * 40);
+
+                const headColor = `hsla(${hue}, 80%, ${lightness}%, ${this.opacity})`;
+                const tailColor = `hsla(${hue}, 80%, ${Math.max(10, lightness - 20)}%, ${this.opacity * 0.03})`;
+
+                ctx.beginPath();
+                const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+                gradient.addColorStop(0, tailColor);
+                gradient.addColorStop(1, headColor);
+
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 0.6 + (depthRatio * 2.2);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(endX, endY, 0.8 + (depthRatio * 1.8), 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${hue}, 100%, ${lightness + 15}%, ${this.opacity * 1.2})`;
+                ctx.fill();
+            }
+        }
+
+        function initializeStreams() {
+            dataStreams = [];
+            const streamCount = window.innerWidth < 768 ? 120 : 350;
+            for(let i = 0; i < streamCount; i++) {
+                dataStreams.push(new DataStream());
+            }
+        }
+
+        function processFrame() {
+            if (!isAnimating) return;
+
+            ctx.clearRect(0, 0, width, height);
+
+            dataStreams.forEach(stream => {
+                stream.update();
+                stream.render();
+            });
+
+            reqFrameId = requestAnimationFrame(processFrame);
+        }
+
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(reqFrameId);
+            handleResize();
+            if(isAnimating) processFrame();
+        });
+
+        handleResize();
+        processFrame();
+
+        const toggleBtn = document.getElementById('playbackToggle');
+        toggleBtn.addEventListener('click', () => {
+            isAnimating = !isAnimating;
+            if (isAnimating) {
+                toggleBtn.innerHTML = '<iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+                processFrame();
+            } else {
+                toggleBtn.innerHTML = '<iconify-icon icon="solar:play-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+                cancelAnimationFrame(reqFrameId);
+            }
+        });
+    </script>
+</body>
+</html>

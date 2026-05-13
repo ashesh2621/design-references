@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom - Payment Operations</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-[#FF0B0B] selection:text-white font-['Inter',sans-serif] bg-[#000000] text-white antialiased">
+
+    <!-- WebGL Background -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+    <!-- 45-degree Spatial Rhythm Grid -->
+    <div class="fixed inset-0 z-10 pointer-events-none opacity-[0.03]" style="background-image: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 24px);"></div>
+
+    <!-- Master Frame Grid Shell -->
+    <div class="relative z-20 max-w-7xl mx-auto flex flex-col min-h-screen px-[16.8px] md:px-[28px] border-x border-white/10" style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1;">
+
+        <!-- Tactical Corners -->
+        <div class="absolute top-0 left-0 w-[3px] h-[3px] border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px]"></div>
+        <div class="absolute top-0 right-0 w-[3px] h-[3px] border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px]"></div>
+        <div class="absolute bottom-0 left-0 w-[3px] h-[3px] border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px]"></div>
+        <div class="absolute bottom-0 right-0 w-[3px] h-[3px] border-b border-r border-white/40 translate-x-[1px] translate-y-[1px]"></div>
+
+        <!-- Navigation -->
+        <nav class="flex items-center justify-between py-[22.4px]">
+            <div class="text-lg md:text-xl font-normal tracking-tight">Axiom</div>
+
+            <div class="hidden md:flex items-center space-x-[33.6px]">
+                <a href="#" class="text-xs font-light text-gray-400 hover:text-white transition-colors">Endpoints</a>
+                <a href="#" class="text-xs font-light text-gray-400 hover:text-white transition-colors">Workflows</a>
+                <a href="#" class="text-xs font-light text-gray-400 hover:text-white transition-colors">Documentation</a>
+                <button class="bg-white/5 backdrop-blur-md border border-white/10 text-white px-[16.8px] py-[5.6px] text-xs font-normal rounded-[2px] hover:bg-white/10 hover:border-white/20 transition-colors">
+                    Console
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white" aria-label="Toggle Menu">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+            </button>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex flex-col justify-center pt-[96px] pb-[96px] max-w-3xl">
+            <!-- Eyebrow -->
+            <span class="text-xs font-medium tracking-wider text-[#FF0B0B] uppercase mb-[22.4px]">Financial Architecture</span>
+
+            <h1 class="gs-reveal text-5xl md:text-6xl lg:text-7xl font-light tracking-tighter text-white leading-[1.05] mb-[33.6px]">
+                Global treasury infrastructure synchronized for technical teams
+            </h1>
+
+            <p class="text-xs md:text-sm font-light text-gray-400 leading-relaxed max-w-md mb-[44.8px]">
+                Unify institutional accounts, high-frequency transfers, and capital flows inside a single environment. Provision your financial stack in milliseconds with programmatic API protocols.
+            </p>
+
+            <div>
+                <button class="bg-white text-black px-[22.4px] py-[11.2px] rounded-[2px] text-xs font-medium hover:bg-gray-200 transition-colors">
+                    Initialize Environment
+                </button>
+
+                <!-- Social Proof -->
+                <div class="mt-[28px] flex items-center gap-[11.2px] text-xs text-gray-400 font-light">
+                    <div class="flex items-center text-[#FF0B0B] gap-[2px]">
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <span>4.8/5 based on 3,200+ verified ratings</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Logo Band -->
+        <footer class="absolute bottom-[5.6px] md:bottom-[11.2px] left-[16.8px] md:left-[28px] right-[16.8px] md:right-[28px] z-30 flex items-end pb-[11.2px]">
+            <div class="w-full flex justify-between items-center opacity-30 text-white mix-blend-screen">
+                <div class="flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:nasa" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:spacex" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden sm:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:uber" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden sm:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:visa" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden md:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:grab" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden md:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:bose" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden lg:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:discover" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden lg:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:dji" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden xl:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:nikon" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden xl:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:craftsman" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden 2xl:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:sony" width="64" height="64"></iconify-icon>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- GSAP Masked Reveal Animation ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        const setupTextAnimation = () => {
+            const revealElements = document.querySelectorAll('.gs-reveal');
+
+            revealElements.forEach(el => {
+                const text = el.innerText;
+                const words = text.split(' ');
+                el.innerHTML = '';
+
+                words.forEach(word => {
+                    const wrap = document.createElement('span');
+                    wrap.className = 'overflow-hidden inline-block align-top';
+
+                    const inner = document.createElement('span');
+                    inner.className = 'word-inner inline-block';
+                    inner.style.transform = 'translateY(110%)';
+                    inner.innerHTML = word + '&nbsp;';
+
+                    wrap.appendChild(inner);
+                    el.appendChild(wrap);
+                });
+
+                gsap.to(el.querySelectorAll('.word-inner'), {
+                    y: '0%',
+                    duration: 1.2,
+                    stagger: 0.04,
+                    ease: 'power4.out',
+                    delay: 0.2
+                });
+            });
+        };
+
+        // --- Three.js WebGL Background ---
+        const initWebGL = () => {
+            const canvas = document.getElementById('bg-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            const fragmentShader = `
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Random noise function
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    float y = st.y;
+
+                    // 11 columns to match structure
+                    float numBars = 11.0;
+                    float barIndex = floor(st.x * numBars);
+                    float t = barIndex / (numBars - 1.0);
+
+                    // Calculate height of each step, adding subtle animation
+                    float anim = sin(u_time * 0.5 + t * 3.0) * 0.02;
+                    float targetHeight = 0.08 + pow(t, 1.3) * 0.55 + anim;
+
+                    // Deep black base field
+                    vec3 bgColor = vec3(0.0, 0.0, 0.0);
+
+                    if (y > targetHeight) {
+                        gl_FragColor = vec4(bgColor, 1.0);
+                        return;
+                    }
+
+                    // Tactical dark gradient mapping to high-chroma accent
+                    vec3 colDark = vec3(0.05, 0.05, 0.05);
+                    vec3 colMid = vec3(0.12, 0.12, 0.12);
+                    vec3 colAccent = vec3(1.0, 0.043, 0.043); // #FF0B0B
+
+                    float yNorm = y / 0.65;
+
+                    vec3 color = mix(colDark, colMid, smoothstep(0.0, 0.4, yNorm));
+                    color = mix(color, colAccent, smoothstep(0.65, 1.0, yNorm));
+
+                    // Add intense film grain effect and dithering
+                    float noise = random(st * u_time) * 0.15;
+                    color += noise;
+
+                    // Stepped dither effect
+                    color = floor(color * 16.0) / 16.0;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            const uniforms = {
+                u_resolution: { value: new THREE.Vector2() },
+                u_time: { value: 0.0 }
+            };
+
+            const material = new THREE.ShaderMaterial({
+                vertexShader: `void main() { gl_Position = vec4(position, 1.0); }`,
+                fragmentShader: fragmentShader,
+                uniforms: uniforms
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            const resize = () => {
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                renderer.setSize(width, height);
+                uniforms.u_resolution.value.set(width, height);
+            };
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            const animate = (time) => {
+                uniforms.u_time.value = time * 0.001;
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            };
+
+            requestAnimationFrame(animate);
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTextAnimation();
+            initWebGL();
+        });
+    </script>
+</body>
+</html>

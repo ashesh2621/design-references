@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSYCHO MAKER — Digital Systems Studio</title>
+<!-- Inter font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<meta name="disabled-font-classes" content="font-roboto,font-montserrat,font-poppins,font-playfair,font-instrument-serif,font-merriweather,font-bricolage,font-jakarta,font-manrope,font-space-grotesk,font-work-sans,font-pt-serif,font-geist-mono,font-space-mono,font-quicksand,font-nunito">
+<style>
+@keyframes parallaxElement {
+from { transform: translateY(-12%); }
+to { transform: translateY(12%); }
+}
+@keyframes fadeSlideIn {
+0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+/* Hide scrollbar for slider */
+.hide-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.hide-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+</style>
+<script>
+(function () {
+const style = document.createElement("style");
+style.textContent = `
+.animate-on-scroll { animation-play-state: paused !important; }
+.animate-on-scroll.animate { animation-play-state: running !important; }
+`;
+document.head.appendChild(style);
+const once = true;
+if (!window.__inViewIO) {
+window.__inViewIO = new IntersectionObserver((entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("animate");
+if (once) window.__inViewIO.unobserve(entry.target);
+}
+});
+}, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+}
+window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+document.querySelectorAll(selector).forEach((el) => {
+window.__inViewIO.observe(el);
+});
+};
+document.addEventListener("DOMContentLoaded", () => {
+initInViewAnimations();
+// Slider functionality
+const slider = document.getElementById('process-slider');
+const prevBtn = document.getElementById('slider-prev');
+const nextBtn = document.getElementById('slider-next');
+if(slider && prevBtn && nextBtn) {
+// Calculate scroll amount (card width + gap)
+const scrollAmount = 350 + 24;
+prevBtn.addEventListener('click', () => {
+slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+});
+nextBtn.addEventListener('click', () => {
+slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+});
+}
+});
+})();
+</script>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-bricolage">
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&display=swap"><style id="all-fonts-style-font-instrument-serif">
+.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }
+</style>  <style>
+/* 3D Transform utilities */
+</style>
+<script>
+// Configure Tailwind to include our custom 3D transform utilities
+tailwind.config = {
+theme: {
+extend: {
+// Add any custom theme extensions here if needed
+}
+},
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+// Generate rotate-x utilities
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateXUtilities[`.-rotate-x-${value}`] = {
+'--tw-rotate-x': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-y utilities
+rotateValues.forEach((value) => {
+rotateYUtilities[`.rotate-y-${value}`] = {
+'--tw-rotate-y': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateYUtilities[`.-rotate-y-${value}`] = {
+'--tw-rotate-y': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-z utilities
+rotateValues.forEach((value) => {
+rotateZUtilities[`.rotate-z-${value}`] = {
+'--tw-rotate-z': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateZUtilities[`.-rotate-z-${value}`] = {
+'--tw-rotate-z': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Perspective utilities
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+// Transform style utilities
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({
+...rotateXUtilities,
+...rotateYUtilities,
+...rotateZUtilities,
+...perspectiveUtilities,
+...transformStyleUtilities,
+});
+}
+]
+};
+</script><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+
+  <body class="h-full bg-slate-950 text-slate-100 antialiased relative" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+    <div class="relative h-screen overflow-hidden">
+      <!-- Global Particles Overlay constrained to Hero -->
+      <div class="absolute inset-0 z-[5] pointer-events-none mix-blend-screen opacity-100">
+        <div id="particles-js" class="absolute inset-0 w-full h-full">
+          <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 60, density: { enable: true, value_area: 800 } },
+                        color: { value: "#ffffff" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5, random: false },
+                        size: { value: 3, random: true },
+                        line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 },
+                        move: { enable: true, speed: 2, direction: "none", random: false, straight: false, out_mode: "out", bounce: false }
+                    },
+                    interactivity: {
+                        detect_on: "window",
+                        events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
+                        modes: { grab: { distance: 200, line_linked: { opacity: 0.8 } }, bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 }, repulse: { distance: 200, duration: 0.4 }, push: { particles_nb: 4 }, remove: { particles_nb: 2 } }
+                    },
+                    retina_detect: true
+                });
+            });
+          </script>
+          
+        <canvas class="particles-js-canvas-el" style="width: 100%; height: 100%;" width="2060" height="1760"></canvas></div>
+      </div>
+
+      <!-- Decorative grid lines -->
+      <div class="pointer-events-none absolute inset-0 z-0">
+        <div class="absolute inset-y-0 left-[12.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[25%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[37.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[50%] w-px bg-gradient-to-b from-transparent via-white/8 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[62.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[75%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[87.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+
+        <div class="absolute inset-x-0 top-[20%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-x-0 top-[40%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-x-0 top-[60%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-x-0 top-[80%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+      </div>
+
+      <!-- Background image -->
+      <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/92a4234b-15fa-4d5f-8821-48d3f9f7e2f1_3840w.jpg" alt="" class="pointer-events-none w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0">
+
+      <div class="absolute top-0 right-0 bottom-0 left-0 bg-slate-950/20"></div>
+
+      <!-- Header -->
+      <header class="z-20 border-white/5 border-b relative">
+        <div class="flex md:px-8 max-w-7xl mr-auto ml-auto pt-5 pr-6 pb-5 pl-6 items-center justify-between">
+          <div class="flex md:gap-6 ring-white/5 ring-1 [animation:fadeSlideIn_1s_ease-out_0.1s_both] rounded-full pt-1 pr-1 pb-1 pl-1 gap-x-4 gap-y-4 items-center">
+            <!-- Brand -->
+            <a href="#" aria-label="PSYCHO MAKER" class="inline-flex items-center justify-center bg-center w-[120px] h-[36px] bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f7466370-2832-4fdd-84c2-0932bb0dd850_800w.png)] bg-cover rounded-full"></a>
+
+            <nav class="hidden md:flex gap-2 gap-x-2 gap-y-2 items-center">
+              <a href="/#solutions" class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm">
+                <span data-i18n="nav.solutions" class="">Usługi</span>
+              </a>
+              <a href="/#showcase" class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm">
+                <span data-i18n="nav.product" class="">Portoflio</span>
+              </a>
+              <a href="/#resources" class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm">
+                <span data-i18n="nav.services" class="">Cennik</span>
+              </a>
+              <a href="/#restaurants" class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm">
+                <span data-i18n="nav.restaurants" class="">O nas</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="flex ring-white/5 ring-1 rounded-full pt-1 pr-1 pb-1 pl-1 gap-x-2 gap-y-2 items-center">
+            <!-- Language toggle -->
+            <button id="langToggle" type="button" class="hidden sm:inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 [animation:fadeSlideIn_1s_ease-out_0.2s_both] text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm cursor-pointer">
+              <span class="uppercase text-xs font-medium text-white tracking-wide font-geist" id="langLabel">
+                PL
+              </span>
+              <span class="text-white/40">/</span>
+              <span class="uppercase text-xs font-normal text-white/50 tracking-wide font-geist" id="langAltLabel">
+                EN
+              </span>
+            </button>
+
+            <a href="/#start" class="hidden sm:inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 [animation:fadeSlideIn_1s_ease-out_0.2s_both] text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm">
+              <span data-i18n="nav.getStarted" class="">
+                hello@figa-studio.com
+              </span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 transition hover:bg-white/15 hover:ring-white/25 ring-white/15 ring-1 [animation:fadeSlideIn_1s_ease-out_0.3s_both] text-sm font-medium text-white/90 font-geist bg-white/10 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm">
+              <span data-i18n="nav.contact" class="">Kontakt</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Content -->
+      <main class="flex h-[calc(100vh-80px)] z-20 relative items-end">
+        <section class="md:px-8 md:pb-16 lg:pb-20 w-full max-w-7xl mr-auto ml-auto pr-6 pb-12 pl-6">
+          <div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-12"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 gap-x-8 gap-y-8 items-center">
+            <div class="md:col-span-5 lg:col-span-5 relative">
+              <div class="inline-flex text-xs font-medium text-white/80 font-geist bg-white/5 ring-white/10 ring-1 rounded-full mb-5 pt-1.5 pr-3 pb-1.5 pl-3 backdrop-blur-sm gap-x-2 gap-y-2 items-center [animation:fadeSlideIn_1s_ease-out_0.1s_both]">
+                <iconify-icon icon="solar:sparkles-linear" width="16" height="16" class="text-white/80"></iconify-icon>
+                <span data-i18n="hero.pill" class="">
+                  Studio Projektowe • Figa Studio
+                </span>
+              </div>
+
+              <h1 class="leading-tight sm:text-5xl md:text-5xl lg:text-6xl [animation:fadeSlideIn_1s_ease-out_0.2s_both] text-4xl tracking-tighter font-geist">
+                <span data-i18n="hero.headline" class="">
+                  Zobacz swoją stronę zanim ją kupisz!
+                </span>
+              </h1>
+            </div>
+
+            <div class="hidden md:block md:col-span-1 lg:col-span-1 relative">
+              <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-white/20 via-white/10 to-white/5 -translate-x-1/2"></div>
+            </div>
+
+            <div class="md:col-span-4 lg:col-span-3 [animation:fadeSlideIn_1s_ease-out_0.3s_both] relative">
+              <p class="leading-relaxed md:text-lg text-base text-white/70 font-geist" data-i18n="hero.subheadline">
+                Projektujemy i wdrażamy nowoczesne strony B2B w stałej i jawnej
+                cenie. Zanim cokolwiek podpiszesz - otrzymasz darmową
+                wizualizację (MVP) swojej strony głównej.
+              </p>
+              <div class="border-white/10 border-t mt-6 pt-6">
+                <div class="flex gap-4 text-sm text-white/50 gap-x-4 gap-y-4 items-center">
+                  <div class="flex items-center gap-2">
+                    <iconify-icon icon="solar:bolt-linear" width="16" height="16" class="opacity-50"></iconify-icon>
+                    <span class="font-geist" data-i18n="hero.benefit">
+                      Gotowa w 30 dni
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden lg:block lg:col-span-1 relative">
+              <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-white/20 via-white/10 to-white/5 -translate-x-1/2"></div>
+            </div>
+
+            <div class="md:col-span-12 lg:col-span-2 relative">
+              <div class="flex flex-row lg:flex-col gap-x-3 gap-y-3">
+                <a href="/#start" class="inline-flex items-center justify-center gap-2 ring-1 ring-white/20 transition hover:bg-neutral-100 whitespace-nowrap [animation:fadeSlideIn_1s_ease-out_0.3s_both] text-sm font-medium text-neutral-900 font-geist bg-white rounded-full pt-2.5 pr-4 pb-2.5 pl-4">
+                  <span data-i18n="hero.ctaPrimary" class="">Darmowe MVP</span>
+                  <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" class=""></iconify-icon>
+                </a>
+                <a href="/#solutions" class="inline-flex items-center justify-center gap-2 transition hover:bg-white/15 hover:ring-white/25 whitespace-nowrap [animation:fadeSlideIn_1s_ease-out_0.5s_both] text-sm font-medium text-white/90 font-geist bg-white/10 ring-white/15 ring-1 rounded-full pt-2.5 pr-4 pb-2.5 pl-4 backdrop-blur-sm">
+                  <span data-i18n="hero.ctaSecondary" class="">
+                    Sprawdź pakiety
+                  </span>
+                  <iconify-icon icon="solar:calendar-linear" width="16" height="16" class=""></iconify-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Features Section (Client Logos) -->
+    <section class="z-10 fade-in fade-in-delay-4 animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.5s_both] sm:pt-6 sm:pb-6 pt-8 pb-8 relative bg-slate-950">
+      <style>
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        .ticker-track { animation: ticker 40s linear infinite; width: calc(200% + 16px); }
+        .ticker-track:hover { animation-play-state: paused; }
+      </style>
+      <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+        <div class="text-center mb-12">
+          <p class="uppercase text-xs font-medium text-zinc-500 tracking-wide" data-i18n="logos.title">
+            Zaufali nam
+          </p>
+        </div>
+
+        <div class="overflow-hidden relative" style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+          <div class="z-10 pointer-events-none bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent w-20 absolute top-0 bottom-0 left-0"></div>
+          <div class="z-10 pointer-events-none bg-gradient-to-l from-slate-950 via-slate-950/80 to-transparent w-20 absolute top-0 bottom-0 right-0"></div>
+
+          <div class="ticker-track flex gap-16 pt-2 pb-2 gap-x-16 gap-y-16 items-center">
+            <!-- First group -->
+            <div class="flex gap-16 shrink-0 gap-x-16 gap-y-16 items-center">
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+            </div>
+
+            <!-- Second group (Duplicate for infinite loop) -->
+            <div class="flex items-center gap-16 shrink-0">
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+              <div class="w-32 h-10 relative opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 flex items-center justify-center">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="Client Logo Placeholder" class="w-full h-full object-contain">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product / POV section -->
+    <section class="overflow-hidden lg:pt-32 lg:pb-32 bg-center bg-slate-950 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/fe193e72-4704-449d-afd8-3798ebc44c49_1600w.jpg)] bg-cover z-20 pt-24 pb-24 relative" id="showcase">
+      <!-- Seamless blending gradients -->
+      <div class="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-slate-950 to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-slate-950 to-transparent z-10 pointer-events-none"></div>
+
+      <!-- Left Side Dark Gradient for text readability -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent w-full md:w-3/4 lg:w-2/3 z-10 pointer-events-none"></div>
+
+      <div class="pointer-events-none z-0 absolute inset-0">
+        <div class="absolute inset-y-0 left-[12.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[37.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-transparent via-white/8 to-transparent"></div>
+        <div class="absolute inset-y-0 left-[62.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+        <div class="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+      </div>
+
+      <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 gap-x-8 gap-y-8 items-center">
+          <!-- Dlaczego warto section on the left -->
+          <div class="lg:col-span-6 relative z-10 flex flex-col justify-center animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.2s_both]">
+            <div class="max-w-md w-full">
+              <h3 class="uppercase flex items-center gap-2 text-xs font-semibold text-white/50 tracking-widest font-geist mb-6"><div class="w-8 h-px bg-white/20"></div> Dlaczego warto?</h3>
+
+              <div class="flex flex-col gap-4">
+                <!-- Point 1 -->
+                <div class="group flex items-start gap-5 p-5 rounded-2xl bg-[#0A0A0A]/80 border border-white/10 backdrop-blur-xl shadow-2xl hover:bg-[#111]/90 hover:border-white/20 transition-all duration-300">
+                  <div class="p-3 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-xl shrink-0 group-hover:scale-110 group-hover:bg-indigo-500/20 transition-all duration-300">
+                    <iconify-icon icon="solar:shield-check-linear" width="24" height="24"></iconify-icon>
+                  </div>
+                  <div class="">
+                    <h4 class="text-white font-medium text-lg font-geist tracking-tight">
+                      Zero ryzyka
+                    </h4>
+                    <p class="leading-relaxed text-sm text-white/60 font-geist mt-1">Płacisz za to co Ci się podoba</p>
+                  </div>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="group flex gap-5 hover:bg-[#111]/90 hover:border-white/20 transition-all duration-300 bg-[#0A0A0A]/80 border-white/10 border rounded-2xl pt-5 pr-5 pb-5 pl-5 shadow-2xl backdrop-blur-xl gap-x-5 gap-y-5 items-start">
+                  <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl shrink-0 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-all duration-300">
+                    <iconify-icon icon="solar:wad-of-money-linear" width="24" height="24"></iconify-icon>
+                  </div>
+                  <div class="">
+                    <h4 class="text-lg font-medium text-white tracking-tight font-geist">Stały i jawny cennik</h4>
+                    <p class="leading-relaxed text-sm text-white/60 font-geist mt-1">Dokładnie wiesz za co płacisz</p>
+                  </div>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="group flex items-start gap-5 p-5 rounded-2xl bg-[#0A0A0A]/80 border border-white/10 backdrop-blur-xl shadow-2xl hover:bg-[#111]/90 hover:border-white/20 transition-all duration-300">
+                  <div class="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl shrink-0 group-hover:scale-110 group-hover:bg-amber-500/20 transition-all duration-300">
+                    <iconify-icon icon="solar:box-linear" width="24" height="24"></iconify-icon>
+                  </div>
+                  <div class="">
+                    <h4 class="text-lg font-medium text-white tracking-tight font-geist">
+                      Twoja na zawsze
+                    </h4>
+                    <p class="leading-relaxed text-sm text-white/60 font-geist mt-1">Edytuj swoją stronę bez naszej pomocy</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side Content -->
+          <div class="lg:col-span-6 my-2">
+            <div class="inline-flex gap-2 animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.05s_both] text-xs font-medium text-white/80 font-geist bg-white/5 w-fit ring-white/10 ring-1 rounded-full pt-1.5 pr-3 pb-1.5 pl-3 gap-x-2 gap-y-2 items-center backdrop-blur-sm">
+              <span data-i18n="pov.pill" class="">Nasz Manifest</span>
+            </div>
+
+            <h2 class="animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.15s_both] sm:text-5xl md:text-6xl md:font-normal md:tracking-tighter text-4xl font-medium tracking-tight font-geist mt-5 drop-shadow-lg">
+              <span data-i18n="pov.title" class="">
+                Najpierw widzisz. Potem decydujesz.
+              </span>
+            </h2>
+
+            <p class="md:mt-6 md:text-lg leading-relaxed animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.25s_both] text-base text-white/80 font-geist mt-5" data-i18n="pov.desc">
+              Większość agencji pokazuje Ci stronę po miesiącach pracy i
+              wydanych pieniądzach. My odwracamy ten proces.
+            </p>
+            <p class="leading-relaxed animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.25s_both] md:text-lg md:mt-3 text-base font-extrabold text-white/90 font-geist mt-5" data-i18n="pov.desc">
+              Czym jest MVP?
+            </p>
+            <p class="md:mt-3 md:text-lg leading-relaxed animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.25s_both] text-base text-white/80 font-geist mt-2" data-i18n="pov.desc">
+              To gotowy fragment Twojej strony głównej - zaprojektowany
+              specjalnie dla Twojej firmy, widoczny na laptopie i telefonie. Z
+              Figa Studio otrzymujesz go za darmo i przed podpisaniem umowy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg:px-12 lg:pt-12 lg:pb-12 overflow-hidden bg-slate-950 z-10 pt-32 pr-6 pb-32 pl-6 relative">
+      <div class="max-w-[1440px] mr-auto ml-auto">
+        <!-- Header Area & Navigation -->
+        <div class="flex flex-col md:flex-row mb-12 gap-x-12 gap-y-8 items-end justify-between">
+          <div class="max-w-2xl">
+            <h2 class="md:text-6xl leading-[0.95] text-5xl font-medium text-white tracking-tighter" data-i18n="features.header">Nasze unikalne podejście</h2>
+            <p class="leading-relaxed text-lg font-light text-neutral-400 mt-6" data-i18n="features.sub">Zamawianie strony nie musi być skokiem w ciemno. U nas widzisz efekt zanim zapłacisz, wiesz ile kosztuje zanim podpiszesz i rozumiesz każdy etap po drodze. A gdy strona jest gotowa -  jest naprawdę Twoja.</p>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="flex gap-3 pb-2">
+            <button id="slider-prev" class="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all">
+              <iconify-icon icon="solar:arrow-left-linear" width="20" height="20" class=""></iconify-icon>
+            </button>
+            <button class="flex hover:text-white hover:bg-white/10 hover:border-white/20 transition-all text-white/70 bg-white/5 w-12 h-12 border-white/10 border rounded-full items-center justify-center" id="slider-next">
+              <iconify-icon icon="solar:arrow-right-linear" width="20" height="20" class="" style="color: rgb(255, 255, 255);"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards Slider (Single Row) -->
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-12 hide-scrollbar scroll-smooth" id="process-slider" style="mask-image: linear-gradient(to right, black 90%, transparent 100%);">
+          <!-- Card 1: MVP Brief -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="absolute inset-0 flex items-center justify-center opacity-80 perspective-[1000px]">
+              <div class="relative w-32 h-32 transform transition-transform duration-700 ease-out group-hover:scale-105 group-hover:translate-y-[-10px]">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent border border-white/10 rounded-2xl transform -translate-x-4 -translate-y-2 -rotate-[15deg] backdrop-blur-[2px] transition-transform duration-500 ease-out group-hover:-translate-x-8 group-hover:-rotate-[20deg]"></div>
+                <div class="absolute inset-0 bg-gradient-to-br from-white/15 to-transparent border border-white/15 rounded-2xl transform translate-x-0 translate-y-0 -rotate-[5deg] backdrop-blur-[4px] transition-transform duration-500 delay-75 ease-out group-hover:rotate-0"></div>
+                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent border border-white/20 rounded-2xl transform translate-x-4 translate-y-2 rotate-[5deg] backdrop-blur-[6px] shadow-2xl transition-transform duration-500 delay-150 ease-out group-hover:translate-x-8 group-hover:rotate-[15deg] flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-indigo-500/20 blur-xl"></div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-indigo-200 transition-colors">
+                  MVP Brief
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  Wypełniasz krótki formularz online. Pytamy o Twoją firmę,
+                  branżę, styl który Cię interesuje i pierwsze skojarzenia z z
+                  tym jak wyglądać ma Twoja nowa wymarzona strona.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: MVP -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="absolute inset-0 flex items-center justify-center opacity-80">
+              <div class="relative w-32 h-32 flex items-center justify-center group-hover:scale-110 transition-transform duration-700 ease-out">
+                <div class="absolute inset-0 border-2 border-dashed border-white/10 rounded-xl group-hover:border-amber-500/30 transition-colors duration-500 animate-[spin_20s_linear_infinite]"></div>
+                <div class="absolute inset-2 border border-white/5 rounded-lg group-hover:bg-amber-500/10 backdrop-blur-sm transition-all duration-500 group-hover:rotate-12"></div>
+                <div class="absolute w-12 h-12 bg-amber-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-8 h-8 bg-gradient-to-tr from-amber-500/40 to-white/20 border border-white/20 rounded-md shadow-lg transform group-hover:-rotate-12 transition-transform duration-500"></div>
+              </div>
+            </div>
+            <div class="flex z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20 pr-8 pb-8 pl-8 absolute right-0 bottom-0 left-0 items-end justify-between">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-amber-200 transition-colors">
+                  MVP
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  W ciągu 24–72h otrzymujesz darmową wizualizację strony głównej
+                  - zaprojektowaną specjalnie dla Twojej firmy. Oglądasz ją na
+                  laptopie i telefonie. Żadnych zobowiązań.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Brief Umowa i Oferta -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="absolute inset-0 flex items-center justify-center opacity-80">
+              <div class="relative w-24 h-32 border border-white/20 rounded-lg bg-white/5 overflow-hidden group-hover:-translate-y-2 transition-transform duration-500 shadow-2xl">
+                <div class="absolute top-6 left-5 right-5 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors duration-300"></div>
+                <div class="absolute top-10 left-5 right-10 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors duration-300 delay-75"></div>
+                <div class="absolute top-14 left-5 right-5 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors duration-300 delay-100"></div>
+                <div class="absolute top-18 left-5 right-12 h-1 bg-white/10 rounded-full group-hover:bg-white/30 transition-colors duration-300 delay-150"></div>
+
+                <div class="absolute left-0 right-0 h-16 bg-gradient-to-b from-transparent to-cyan-500/20 transform -translate-y-full group-hover:animate-[scan_2s_ease-in-out_infinite] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute left-0 right-0 h-px bg-cyan-400/50 transform -translate-y-full group-hover:animate-[scanLine_2s_ease-in-out_infinite] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+            </div>
+
+            <style>
+              @keyframes scan {
+                0%, 100% { transform: translateY(-100%); }
+                50% { transform: translateY(200%); }
+              }
+              @keyframes scanLine {
+                0%, 100% { transform: translateY(-100px); }
+                50% { transform: translateY(128px); }
+              }
+            </style>
+
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-cyan-200 transition-colors">
+                  Brief, Umowa i Oferta
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  Podoba Ci się? Idziemy dalej. Teraz poznajemy Twoją firmę
+                  głębiej - cele biznesowe, grupę docelową, konkurencję i to jak
+                  strona ma na stać się narzędziem w Twoim biznesie
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Design -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="absolute inset-0 overflow-hidden flex items-center justify-center">
+              <div class="relative w-full h-full opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                <div class="absolute top-1/4 left-[-20%] w-[140%] h-px bg-gradient-to-r from-transparent via-white/40 to-transparent transform -rotate-12 translate-x-[-10%] group-hover:translate-x-[10%] transition-transform duration-[2s] ease-in-out"></div>
+                <div class="absolute top-1/3 left-[-20%] w-[140%] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent transform -rotate-12 translate-x-[-20%] group-hover:translate-x-[5%] transition-transform duration-[2.5s] ease-in-out delay-75"></div>
+                <div class="absolute top-1/2 left-[-20%] w-[140%] h-px bg-gradient-to-r from-transparent via-white/50 to-transparent transform -rotate-12 translate-x-[-15%] group-hover:translate-x-[15%] transition-transform duration-[1.8s] ease-in-out delay-100"></div>
+                <div class="absolute top-2/3 left-[-20%] w-[140%] h-px bg-gradient-to-r from-transparent via-white/30 to-transparent transform -rotate-12 translate-x-[-5%] group-hover:translate-x-[20%] transition-transform duration-[2.2s] ease-in-out delay-150"></div>
+                <div class="absolute top-1/2 left-1/2 w-40 h-40 bg-emerald-500/10 rounded-full blur-[60px] transform -translate-x-1/2 -translate-y-1/2 group-hover:bg-emerald-500/20 transition-colors duration-500"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-emerald-200 transition-colors">
+                  Design
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  Projektujemy wszystkie podstrony w oparciu o MVP, główny brief
+                  i ustalenia z Tobą.Proces pozostaje jawny - widzisz każdy etap
+                  i zgłaszasz uwagi na bieżąco.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Development -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="absolute inset-0 flex items-center justify-center perspective-[800px] overflow-hidden">
+              <div class="relative transform rotate-x-[60deg] rotate-z-[45deg] scale-75 group-hover:scale-90 transition-transform duration-700 ease-out">
+                <div class="w-48 h-48 border border-white/10 bg-white/5 grid grid-cols-4 grid-rows-4 rounded-lg shadow-2xl">
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5 bg-rose-500/10 transition-colors duration-300 group-hover:bg-rose-500/20"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-r border-b border-white/5"></div>
+                  <div class="border-b border-white/5"></div>
+                  <div class="border-r border-white/5"></div>
+                  <div class="border-r border-white/5"></div>
+                  <div class="border-r border-white/5"></div>
+                  <div></div>
+                </div>
+                <div class="absolute -top-10 left-10 w-16 h-16 bg-[#1A1A1A] border border-white/20 rounded-xl shadow-2xl transform translate-z-20 group-hover:translate-z-40 transition-transform duration-500 ease-out flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-rose-400">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <div class="absolute top-1/2 left-1/2 w-0.5 h-20 bg-gradient-to-b from-rose-500/50 to-transparent transform -translate-x-1/2 -translate-y-1/2 group-hover:h-32 transition-all duration-700 ease-out origin-top"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-rose-200 transition-colors">
+                  Development
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  Budujemy stronę w technologii Framer lub Webflow -
+                  nowoczesnych narzędziach, które pozwolą Ci samodzielnie
+                  edytować treści oraz elementy strony bez znajomości kodu.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Integracje -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="flex opacity-80 absolute top-0 right-0 bottom-0 left-0 perspective-[800px] items-center justify-center">
+              <div class="relative w-32 h-32 group-hover:scale-110 transition-transform duration-700 ease-out" style="transform-style: preserve-3d;">
+                <!-- Center Core Node -->
+                <div class="absolute top-1/2 left-1/2 w-14 h-14 bg-fuchsia-500/10 border border-fuchsia-500/30 rounded-xl transform -translate-x-1/2 -translate-y-1/2 backdrop-blur-md group-hover:bg-fuchsia-500/20 shadow-[0_0_20px_transparent] group-hover:shadow-[0_0_30px_rgba(217,70,239,0.2)] transition-all duration-500 flex items-center justify-center z-20">
+                  <div class="w-4 h-4 bg-fuchsia-400 rounded-sm shadow-[0_0_15px_#d946ef] group-hover:scale-125 transition-transform duration-500"></div>
+                </div>
+
+                <!-- Connection Line & Node 1 -->
+                <div class="absolute top-1/2 left-1/2 w-16 h-px bg-gradient-to-r from-fuchsia-500/50 to-transparent transform -rotate-45 origin-left group-hover:w-20 transition-all duration-500 z-10"></div>
+                <div class="absolute top-[15%] left-[85%] w-8 h-8 bg-white/5 border border-white/10 rounded-lg transform -translate-x-1/2 -translate-y-1/2 group-hover:translate-x-2 group-hover:-translate-y-2 group-hover:border-fuchsia-500/30 transition-all duration-500 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 bg-white/40 rounded-full group-hover:bg-fuchsia-300 group-hover:shadow-[0_0_10px_#d946ef] transition-all duration-500"></div>
+                </div>
+
+                <!-- Connection Line & Node 2 -->
+                <div class="absolute top-1/2 left-1/2 w-16 h-px bg-gradient-to-r from-fuchsia-500/50 to-transparent transform rotate-[30deg] origin-left group-hover:w-20 transition-all duration-500 z-10"></div>
+                <div class="absolute top-[75%] left-[90%] w-10 h-10 bg-white/5 border border-white/10 rounded-lg transform -translate-x-1/2 -translate-y-1/2 group-hover:translate-x-2 group-hover:translate-y-2 group-hover:border-fuchsia-500/30 transition-all duration-500 flex items-center justify-center">
+                  <div class="w-2 h-2 bg-white/40 rounded-full group-hover:bg-fuchsia-300 group-hover:shadow-[0_0_10px_#d946ef] transition-all duration-500"></div>
+                </div>
+
+                <!-- Connection Line & Node 3 -->
+                <div class="absolute top-1/2 left-1/2 w-16 h-px bg-gradient-to-r from-fuchsia-500/50 to-transparent transform rotate-[160deg] origin-left group-hover:w-20 transition-all duration-500 z-10"></div>
+                <div class="absolute top-[65%] left-[5%] w-6 h-6 bg-white/5 border border-white/10 rounded-lg transform -translate-x-1/2 -translate-y-1/2 group-hover:-translate-x-2 group-hover:translate-y-1 group-hover:border-fuchsia-500/30 transition-all duration-500 flex items-center justify-center">
+                  <div class="w-1 h-1 bg-white/40 rounded-full group-hover:bg-fuchsia-300 group-hover:shadow-[0_0_10px_#d946ef] transition-all duration-500"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-fuchsia-200 transition-colors">
+                  Integracje
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  Twoja strona jest połączona z narzędziami, których używasz na
+                  co dzień. Wiesz skąd przychodzą klienci, formularze działają,
+                  reklamy się mierzą. Strona nie tylko wygląda dobrze - ona
+                  pracuje.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7: Szkolenie & Launch -->
+          <div class="group relative h-[380px] w-[85vw] min-w-[300px] md:w-[350px] md:min-w-[350px] snap-center shrink-0 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+            <div class="absolute inset-0 flex items-center justify-center opacity-80 perspective-[1000px]">
+              <div class="relative w-32 h-32 transform rotate-x-[60deg] group-hover:rotate-z-[45deg] transition-transform duration-1000 ease-in-out" style="transform-style: preserve-3d;">
+                <!-- Spinning Base Rings -->
+                <div class="absolute top-0 left-0 w-full h-full border-2 border-dashed border-blue-500/20 rounded-full animate-[spin_10s_linear_infinite] group-hover:border-blue-500/40"></div>
+                <div class="absolute top-2 left-2 w-[calc(100%-16px)] h-[calc(100%-16px)] border border-blue-400/30 rounded-full bg-blue-500/5 backdrop-blur-sm group-hover:bg-blue-500/10 transition-colors duration-500"></div>
+
+                <!-- Ascending Core -->
+                <div class="absolute top-1/2 left-1/2 w-16 h-16 transform -translate-x-1/2 -translate-y-1/2 translate-z-[10px] group-hover:translate-z-[60px] transition-transform duration-700 ease-out flex items-center justify-center" style="transform-style: preserve-3d;">
+                  <!-- Inner glow platform -->
+                  <div class="absolute inset-0 border-2 border-blue-400/50 rounded-full bg-blue-500/20 shadow-[0_0_30px_transparent] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-shadow duration-500"></div>
+
+                  <!-- Floating Core Light -->
+                  <div class="w-6 h-6 bg-blue-300 rounded-full shadow-[0_0_20px_#93c5fd] transform -rotate-x-[60deg] group-hover:-rotate-x-[60deg] group-hover:-rotate-y-[45deg] transition-transform duration-1000"></div>
+
+                  <!-- Vertical Laser Beam -->
+                  <div class="absolute top-1/2 left-1/2 w-2 h-32 bg-gradient-to-t from-blue-400/80 to-transparent transform -translate-x-1/2 -translate-y-full rotate-x-[90deg] origin-bottom opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out blur-[1px]"></div>
+                </div>
+
+                <!-- Floating Particles/Nodes -->
+                <div class="absolute top-0 left-1/2 w-2 h-2 bg-blue-400 rounded-full transform -translate-x-1/2 translate-z-[5px] group-hover:translate-z-[30px] shadow-[0_0_10px_#60a5fa] transition-transform duration-700 delay-100"></div>
+                <div class="absolute bottom-4 right-4 w-1.5 h-1.5 bg-blue-300 rounded-full transform translate-z-[5px] group-hover:translate-z-[40px] shadow-[0_0_10px_#93c5fd] transition-transform duration-700 delay-200"></div>
+              </div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent pt-20">
+              <div class="flex flex-col gap-2 w-full">
+                <h3 class="text-xl font-medium font-geist text-white tracking-tight leading-none group-hover:text-blue-200 transition-colors">
+                  Szkolenie &amp; Launch
+                </h3>
+                <p class="leading-relaxed text-xs text-neutral-400 font-geist mt-1">
+                  Przeprowadzamy szkolenie na żywo, nagrywamy je i dostarczamy
+                  transkrypcję. Od tej chwili zarządzasz stroną sam - bez
+                  agencji, bez dodatkowych kosztów.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Systems Section -->
+
+    <section class="lg:py-32 overflow-hidden bg-[#02040A] pt-24 pb-24 relative" id="systems">
+      <!-- Network Background Pattern -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center opacity-30">
+        <svg class="w-full h-full min-w-[1200px]" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.5">
+          <circle cx="150" cy="150" r="2" fill="white" stroke="none"></circle>
+          <circle cx="350" cy="100" r="2" fill="white" stroke="none"></circle>
+          <circle cx="250" cy="300" r="2" fill="white" stroke="none"></circle>
+          <circle cx="750" cy="200" r="2" fill="white" stroke="none"></circle>
+          <circle cx="550" cy="350" r="2" fill="white" stroke="none"></circle>
+          <circle cx="850" cy="550" r="2" fill="white" stroke="none"></circle>
+          <circle cx="300" cy="600" r="2" fill="white" stroke="none"></circle>
+          <circle cx="100" cy="500" r="2" fill="white" stroke="none"></circle>
+          <circle cx="950" cy="300" r="2" fill="white" stroke="none"></circle>
+
+          <path d="M150 150 L350 100 L250 300 Z" fill="rgba(255,255,255,0.01)"></path>
+          <path d="M350 100 L750 200 L550 350 L250 300" stroke-dasharray="2 4"></path>
+          <path d="M750 200 L950 300 L850 550 L550 350 Z" fill="rgba(255,255,255,0.01)"></path>
+          <path d="M250 300 L550 350 L300 600 Z" stroke-dasharray="3 6"></path>
+          <line x1="300" y1="600" x2="100" y2="500"></line>
+          <line x1="100" y1="500" x2="150" y2="150" stroke-dasharray="1 5"></line>
+          <line x1="550" y1="350" x2="850" y2="550"></line>
+        </svg>
+      </div>
+
+      <div class="max-w-[1280px] mx-auto px-6 relative z-10">
+        <!-- Header -->
+        <div class="flex flex-col text-center items-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-[#12141A] mb-8 shadow-sm">
+            <iconify-icon icon="solar:tag-linear" width="16" height="16" class="text-white/60"></iconify-icon>
+            <span class="text-xs font-medium text-white/60 font-geist uppercase tracking-widest">
+              Cennik
+            </span>
+          </div>
+          <h2 class="sm:text-5xl lg:text-6xl text-4xl font-medium text-white tracking-tight font-geist mb-6">
+            Przejrzysty cennik. Żadnych niespodzianek.
+          </h2>
+          <p class="leading-relaxed text-lg text-white/60 font-geist max-w-3xl mr-auto ml-auto">
+            Wszystkie pakiety zawierają darmowe MVP strony głównej przed
+            podpisaniem umowy.
+          </p>
+        </div>
+
+        <!-- Pricing Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 mt-16 lg:mt-24 items-stretch">
+          <!-- Card 1: Starter -->
+          <div class="flex flex-col rounded-[24px] bg-[#0A0D16]/80 border border-white/5 p-8 backdrop-blur-xl transition-all duration-300 hover:bg-[#0E121E]">
+            <h3 class="text-2xl font-medium tracking-tight text-white font-geist">
+              Starter
+            </h3>
+            <p class="mt-3 text-sm text-white/50 leading-relaxed font-geist min-h-[40px]">
+              Pierwsza strona online — prosto i szybko
+            </p>
+            <div class="mt-6 flex items-baseline gap-x-2">
+              <span class="text-4xl font-bold tracking-tight text-white font-geist whitespace-nowrap">
+                4 999 zł
+              </span>
+              <span class="text-sm text-white/40 font-geist">netto</span>
+            </div>
+
+            <a href="#start" class="mt-8 flex justify-center w-full rounded-2xl bg-[#222630] hover:bg-[#2C313D] border border-white/5 py-3.5 text-sm font-medium text-white transition-colors font-geist">
+              Wybieram Starter
+            </a>
+
+            <div class="flex flex-col gap-8 mt-10">
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Struktura &amp; Design
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      5 podstron
+                      <span class="text-white/40">
+                        (w tym 404, polityka prywatności, regulamin)
+                      </span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      2 tury poprawek do designu
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Kierunek wizualny ustalony w MVP
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Animacje reagujące na ruch (hover + scroll)
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Grafiki i ikonografia
+                      <span class="text-white/40">(AI lub od klienta)</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  System &amp; Treść
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Formularz kontaktowy
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      CMS — edycja treści bez kodowania
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      FAQ accordion
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      1 język
+                      <span class="text-white/40">(copy dostarcza klient)</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Integracje &amp; SEO
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Pomoc z zakupem domeny + hosting
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Google Analytics GA4
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Cookie consent RODO
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      H1, meta title, meta description, Sitemap, indeksacja GSC
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Wdrożenie &amp; Opieka
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Szkolenie live + nagranie + transkrypcja
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Przekazanie wszystkich dostępów
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      10 dni poprawek po wdrożeniu
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Growth -->
+          <div class="relative flex flex-col rounded-[24px] bg-[#0C1322]/90 border border-[#3B82F6]/30 p-8 backdrop-blur-xl shadow-[0_0_50px_-12px_rgba(59,130,246,0.2)]">
+            <div class="absolute top-8 right-8">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/20 text-[10px] font-semibold text-[#93C5FD] uppercase tracking-widest font-geist shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+                Polecane
+              </span>
+            </div>
+            <h3 class="text-2xl font-medium tracking-tight text-white pr-20 font-geist">
+              Growth
+            </h3>
+            <p class="mt-3 text-sm text-white/50 leading-relaxed font-geist min-h-[40px]">
+              Firma, która chce wyglądać poważnie i rosnąć
+            </p>
+            <div class="mt-6 flex items-baseline gap-x-2">
+              <span class="text-4xl font-bold tracking-tight text-white font-geist whitespace-nowrap">
+                6 499 zł
+              </span>
+              <span class="text-sm text-white/40 font-geist">netto</span>
+            </div>
+
+            <a href="#start" class="mt-8 flex justify-center w-full rounded-2xl bg-white hover:bg-gray-100 py-3.5 text-sm font-semibold text-slate-950 transition-colors shadow-lg font-geist">
+              Wybieram Growth
+            </a>
+
+            <div class="flex flex-col gap-8 mt-10">
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Struktura &amp; Design
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      7 podstron
+                      <span class="text-white/40">
+                        (w tym 404, polityka prywatności, regulamin)
+                      </span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      2 tury poprawek do designu
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Kierunek wizualny ustalony w MVP
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Animacje reagujące na ruch +
+                      <span class="text-white/60 font-medium">tło wideo</span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Grafiki i ikonografia
+                      <span class="text-white/40">(AI lub od klienta)</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  System &amp; Treść
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Formularz kontaktowy
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      CMS — edycja treści bez kodowania
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      FAQ accordion
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Opinie / Testimoniale
+                      <span class="text-white/40">(wtyczka zewnętrzna)</span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Kalendarz / Rezerwacje
+                      <span class="text-white/40">(embed)</span>
+                    </span>
+                  </li>
+                  
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Integracje &amp; SEO
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Pomoc z zakupem domeny + hosting
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Google Analytics GA4 + Cookie consent RODO
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Meta Pixel + LinkedIn Insight Tag
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Integracja z email marketingiem
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Alt text, robots.txt
+                    </span>
+                  </li>
+                  
+                  
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Wdrożenie &amp; Opieka
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Szkolenie live + nagranie + transkrypcja
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist">
+                      Przekazanie wszystkich dostępów
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/90 font-geist text-blue-200">
+                      30 dni poprawek po wdrożeniu
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Pro -->
+          <div class="flex flex-col rounded-[24px] bg-[#0A0D16]/80 border border-white/5 p-8 backdrop-blur-xl transition-all duration-300 hover:bg-[#0E121E]">
+            <h3 class="text-2xl font-medium tracking-tight text-white font-geist">
+              Pro
+            </h3>
+            <p class="mt-3 text-sm text-white/50 leading-relaxed font-geist min-h-[40px]">
+              Kompleksowy projekt dla ambitnych marek
+            </p>
+            <div class="mt-6 flex items-baseline gap-x-2">
+              <span class="text-4xl font-bold tracking-tight text-white font-geist whitespace-nowrap">
+                11 999 zł
+              </span>
+              <span class="text-sm text-white/40 font-geist">netto</span>
+            </div>
+            <p class="text-sm text-white/60 font-geist mt-2">
+              Czas realizacji: 30+ dni roboczych
+            </p>
+
+            <a href="#start" class="mt-6 flex justify-center w-full rounded-2xl bg-[#222630] hover:bg-[#2C313D] border border-white/5 py-3.5 text-sm font-medium text-white transition-colors font-geist">
+              Wybieram Pro
+            </a>
+
+            <div class="flex flex-col gap-8 mt-10">
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Struktura &amp; Design
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      10 podstron
+                      <span class="text-white/40">
+                        (w tym 404, polityka prywatności, regulamin)
+                      </span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Nielimitowane tury poprawek do designu
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Kierunek wizualny ustalony w MVP
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Pełne efekty wizualne
+                      <span class="text-white/40">
+                        (parallax, wejścia elementów, tło wideo)
+                      </span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Dark / Light mode
+                    </span>
+                  </li>
+                  
+                  
+                </ul>
+              </div>
+              <div class="">
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  System &amp; Treść
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Formularz kontaktowy
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      CMS — edycja treści bez kodowania
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      FAQ accordion
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Opinie / Testimoniale
+                      <span class="text-white/40">(wtyczka zewnętrzna)</span>
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Kalendarz / Rezerwacje
+                      <span class="text-white/40">(embed)</span>
+                    </span>
+                  </li>
+                  
+                  
+                  
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Integracje &amp; SEO
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Pomoc z zakupem domeny + hosting
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Google Analytics GA4 + Cookie consent RODO
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Meta Pixel + LinkedIn Insight Tag
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Integracja z email marketingiem
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Live chat integracja
+                    </span>
+                  </li>
+                  
+                  
+                  
+                  
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4 font-geist">
+                  Wdrożenie &amp; Opieka
+                </h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Szkolenie live + nagranie + transkrypcja
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist">
+                      Przekazanie wszystkich dostępów
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist text-blue-200/80 font-medium">
+                      2 miesiące poprawek po wdrożeniu
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <iconify-icon icon="solar:check-circle-bold" class="text-blue-400/80 w-5 h-5 shrink-0 mt-0.5"></iconify-icon>
+                    <span class="text-sm text-white/80 font-geist text-blue-200/80 font-medium">
+                      Dedykowany dashboard Notion
+                      <span class="text-white/40">(hasła, linki, zasoby)</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center mt-12 gap-8 px-6">
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+            <div class="flex items-center gap-2">
+              <span class="text-lg leading-none">✦</span>
+              <span class="text-sm text-white/70 font-geist font-medium">
+                Darmowe MVP przed zakupem
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg leading-none">✦</span>
+              <span class="text-sm text-white/70 font-geist font-medium">
+                Stała cena, bez ukrytych kosztów
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg leading-none">✦</span>
+              <span class="text-sm text-white/70 font-geist font-medium">
+                Gotowe w 30 dni (Pro: 30+ dni)
+              </span>
+            </div>
+          </div>
+
+          <a href="#contact" class="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors font-geist">
+            Masz niestandardowe potrzeby? Napisz do nas
+            <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="lg:py-32 overflow-hidden bg-slate-950 pt-24 pb-24 relative" id="portfolio">
+      <div class="max-w-[1280px] mx-auto px-6 relative z-10">
+        <div class="flex flex-col text-center mb-16 items-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 mb-6 shadow-sm">
+            <iconify-icon icon="solar:gallery-bold-duotone" width="16" height="16" class="text-white/60"></iconify-icon>
+            <span class="text-xs font-medium text-white/60 font-geist uppercase tracking-widest">
+              Portfolio
+            </span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white mb-6 font-geist">
+            Nasze realizacje
+          </h2>
+          <p class="leading-relaxed text-lg text-white/60 font-geist max-w-3xl mr-auto ml-auto">Strony które nie tylko wyglądają nowocześnie - ale również pracują na Twój biznes.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6 items-start">
+          <div class="flex flex-col gap-6">
+            <div class="group flex flex-col rounded-[24px] bg-[#0A0D16]/80 border border-white/5 overflow-hidden backdrop-blur-xl transition-all duration-500 hover:border-purple-500/50 hover:bg-[#0E121E]">
+              <div class="relative w-full h-[400px] overflow-hidden bg-[#111]">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="RPG Guild" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute top-6 left-6 z-10 w-12 h-12 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl flex items-center justify-center">
+                  <iconify-icon icon="solar:gamepad-bold-duotone" width="24" height="24" class="text-white/90"></iconify-icon>
+                </div>
+              </div>
+              <div class="border-t border-white/10 p-6 sm:p-8 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 class="text-xl font-medium tracking-tight text-white font-geist mr-2">
+                    RPG Guild
+                  </h3>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[10px] font-semibold text-purple-400 uppercase tracking-widest font-geist">
+                    Gaming &amp; Community
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-white/50 uppercase tracking-widest font-geist">
+                    Growth
+                  </span>
+                </div>
+                <p class="leading-relaxed text-sm text-white/60 font-geist">
+                  Platforma społecznościowa dla graczy RPG
+                </p>
+                <a href="#" class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors font-geist w-fit">
+                  Zobacz stronę
+                  <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+                </a>
+              </div>
+            </div>
+            <div class="group flex flex-col rounded-[24px] bg-[#0A0D16]/80 border border-white/5 overflow-hidden backdrop-blur-xl transition-all duration-500 hover:border-purple-500/50 hover:bg-[#0E121E]">
+              <div class="relative w-full h-[250px] overflow-hidden bg-[#111]">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/28e6893c-d488-4092-828d-f9b3091d6265_1600w.png" alt="Marketing Matchmaking" class="transition-transform duration-700 group-hover:scale-105 bg-center w-full h-full object-cover">
+                <div class="absolute top-6 left-6 z-10 w-12 h-12 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl flex items-center justify-center">
+                  <iconify-icon icon="solar:pie-chart-3-bold-duotone" width="24" height="24" class="text-white/90"></iconify-icon>
+                </div>
+              </div>
+              <div class="border-t border-white/10 p-6 sm:p-8 flex flex-col gap-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-3 items-center">
+                  <h3 class="text-xl font-medium tracking-tight text-white font-geist mr-2">
+                    Marketing Matchmaking
+                  </h3>
+                  <span class="inline-flex items-center text-[10px] uppercase font-semibold text-purple-400 tracking-widest font-geist bg-purple-500/10 border-purple-500/20 border rounded-full pt-1 pr-2.5 pb-1 pl-2.5">B2B Marketing Services</span>
+                  <span class="inline-flex items-center text-[10px] uppercase font-semibold text-white/50 tracking-widest font-geist bg-white/5 border-white/10 border rounded-full pt-1 pr-2.5 pb-1 pl-2.5">PRO</span>
+                </div>
+                <p class="leading-relaxed text-sm text-white/60 font-geist">Strona do generowania leadów dla rewolucyjnej usługi marketingu B2B.</p>
+                <a href="#" class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors font-geist w-fit">
+                  Zobacz stronę
+                  <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-6 md:mt-16">
+            <div class="group flex flex-col rounded-[24px] bg-[#0A0D16]/80 border border-white/5 overflow-hidden backdrop-blur-xl transition-all duration-500 hover:border-purple-500/50 hover:bg-[#0E121E]">
+              <div class="relative w-full h-[250px] overflow-hidden bg-[#111]">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a2c5f64b-c6e3-4d01-ad40-cdf44105ac1d_1600w.png" alt="WaterSip" class="transition-transform duration-700 group-hover:scale-105 w-full h-full object-cover bg-center">
+                <div class="absolute top-6 left-6 z-10 w-12 h-12 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl flex items-center justify-center">
+                  <iconify-icon icon="solar:cup-bold-duotone" width="24" height="24" class="text-white/90"></iconify-icon>
+                </div>
+              </div>
+              <div class="border-t border-white/10 p-6 sm:p-8 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 class="text-xl font-medium tracking-tight text-white font-geist mr-2">
+                    WaterSip
+                  </h3>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[10px] font-semibold text-purple-400 uppercase tracking-widest font-geist">
+                    FoodTech
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-white/50 uppercase tracking-widest font-geist">
+                    Starter
+                  </span>
+                </div>
+                <p class="text-sm text-white/60 leading-relaxed font-geist">
+                  Prosta strona dla startupu z branży napojów
+                </p>
+                <a href="#" class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors font-geist w-fit">
+                  Zobacz stronę
+                  <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+                </a>
+              </div>
+            </div>
+            <div class="group flex flex-col rounded-[24px] bg-[#0A0D16]/80 border border-white/5 overflow-hidden backdrop-blur-xl transition-all duration-500 hover:border-purple-500/50 hover:bg-[#0E121E]">
+              <div class="relative w-full h-[400px] overflow-hidden bg-[#111]">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d0c8218e-b8bd-4f24-abb0-ec2386c29e99_1600w.png" alt="Guzikowo" class="transition-transform duration-700 group-hover:scale-105 bg-center w-full h-full object-cover">
+                <div class="z-10 flex w-12 h-12 border-white/10 border rounded-xl absolute top-6 left-6 shadow-2xl backdrop-blur-md items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="cursor-pointer w-[24px] h-[24px]" style="width: 24px; height: 24px; color: rgb(255, 255, 255)" data-icon-set="solar" data-solar="shop-bold-duotone" stroke-width="2" data-icon-replaced="true" onclick="window.location.href='https://rpgguild.shop/cdn/shop/files/RPG_Guild_Logo.png?height=176&amp;v=1711114422'" role="button"><path fill="currentColor" d="M14.5 21.991V18.5c0-.935 0-1.402-.201-1.75a1.5 1.5 0 0 0-.549-.549C13.402 16 12.935 16 12 16s-1.402 0-1.75.201a1.5 1.5 0 0 0-.549.549c-.201.348-.201.815-.201 1.75v3.491z" class=""></path><path fill="currentColor" fill-rule="evenodd" d="M5.732 12c-.89 0-1.679-.376-2.232-.967V14c0 3.771 0 5.657 1.172 6.828c.943.944 2.348 1.127 4.828 1.163h5c2.48-.036 3.885-.22 4.828-1.163C20.5 19.657 20.5 17.771 20.5 14v-2.966a3.06 3.06 0 0 1-5.275-1.789l-.073-.728a3.167 3.167 0 1 1-6.307.038l-.069.69A3.06 3.06 0 0 1 5.732 12m8.768 6.5v3.491h-5V18.5c0-.935 0-1.402.201-1.75a1.5 1.5 0 0 1 .549-.549C10.598 16 11.065 16 12 16s1.402 0 1.75.201a1.5 1.5 0 0 1 .549.549c.201.348.201.815.201 1.75" clip-rule="evenodd" opacity=".5" class=""></path><path fill="currentColor" d="M9.5 2h5l.652 6.517a3.167 3.167 0 1 1-6.304 0z" class=""></path><path fill="currentColor" d="M3.33 5.351c.178-.89.267-1.335.448-1.696a3 3 0 0 1 1.889-1.548C6.057 2 6.51 2 7.418 2h2.083l-.725 7.245a3.06 3.06 0 1 1-6.044-.904zm17.34 0c-.178-.89-.267-1.335-.448-1.696a3 3 0 0 0-1.888-1.548C17.944 2 17.49 2 16.582 2H14.5l.725 7.245a3.06 3.06 0 1 0 6.043-.904z" opacity=".7" class=""></path></svg>
+                </div>
+              </div>
+              <div class="border-t border-white/10 p-6 sm:p-8 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 class="text-xl font-medium text-white tracking-tight font-geist mr-2">RPG Guild</h3>
+                  <span class="inline-flex items-center text-[10px] uppercase font-semibold text-purple-400 tracking-widest font-geist bg-purple-500/10 border-purple-500/20 border rounded-full pt-1 pr-2.5 pb-1 pl-2.5">E-commerce &amp; Board Games</span>
+                  <span class="inline-flex items-center text-[10px] uppercase font-semibold text-white/50 tracking-widest font-geist bg-white/5 border-white/10 border rounded-full pt-1 pr-2.5 pb-1 pl-2.5">Indywidualny</span>
+                </div>
+                <p class="leading-relaxed text-sm text-white/60 font-geist">Kompleksowy Ecommerce dla branży figurek fantasy do gier planszowych.</p>
+                <a href="#" class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors font-geist w-fit">
+                  Zobacz stronę
+                  <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Made in Aura Badge (Fixed Bottom Right) -->
+    <div class="fixed bottom-6 right-6 z-[100]">
+      <a href="#" class="flex items-center gap-2.5 rounded-full bg-[#161616] border border-white/10 px-4 py-2 hover:bg-[#222] transition-colors shadow-2xl backdrop-blur-md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/60">
+          <path d="M12 2L2 22h20L12 2z"></path>
+        </svg>
+        <span class="text-xs font-medium text-white/80 tracking-wide font-geist">
+          Made in Aura
+        </span>
+      </a>
+    </div>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-white/5 bg-[#02040A] pt-12 pb-8 relative z-10">
+      <div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-[100px] h-[30px] bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f7466370-2832-4fdd-84c2-0932bb0dd850_800w.png)] bg-contain bg-no-repeat bg-center opacity-40 hover:opacity-100 transition-opacity"></div>
+        </div>
+        <div class="flex items-center gap-6">
+          <p class="text-base text-white/40 font-geist">
+            © 2024 PSYCHO MAKER. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if(typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+      });
+    </script>
+  
+</body></html>

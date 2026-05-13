@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Remixed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+        }
+
+        /* Subtly animated gradient background */
+        .ambient-bg {
+            background: radial-gradient(circle at 50% 0%, rgba(30, 41, 59, 0.4) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 80%, rgba(15, 23, 42, 0.4) 0%, transparent 50%);
+            filter: blur(60px);
+        }
+
+        /* SVG stroke animation utilities */
+        .circle-progress {
+            transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .gradient-border-mask {
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white text-neutral-300 min-h-screen relative overflow-x-hidden flex flex-col items-center pt-24 pb-24 px-4 sm:px-8">
+
+    <!-- Global App Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 pointer-events-none flex justify-center">
+        <div class="max-w-7xl w-full flex items-center justify-between pointer-events-auto bg-[#050505]/60 backdrop-blur-md border border-white/5 rounded-2xl px-4 py-2 mt-2 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+            <div class="flex items-center gap-3 text-white text-sm tracking-tight cursor-pointer">
+                <div class="size-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
+                    <iconify-icon icon="solar:ghost-linear" stroke-width="1.5" class="text-white text-lg"></iconify-icon>
+                </div>
+                <span>Nexus App</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-xs text-white/60">
+                <a href="#" class="hover:text-white transition-colors">Platform</a>
+                <a href="#" class="hover:text-white transition-colors">Solutions</a>
+                <a href="#" class="hover:text-white transition-colors">Resources</a>
+                <a href="#" class="hover:text-white transition-colors">Pricing</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="#" class="text-xs text-white/60 hover:text-white transition-colors hidden sm:block">Log in</a>
+                <button class="text-xs text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg border border-white/10 transition-all shadow-sm">
+                    Deploy Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background Components -->
+    <div class="aura-background-component top-0 w-full -z-10 absolute h-screen" data-alpha-mask="80"
+        style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+        <div data-us-project="0WrRbFIPaKoWVkiQWBG0" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+        <script type="text/javascript">
+            !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+        </script>
+    </div>
+
+    <!-- Center blue glow -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center top-[-10%]">
+        <div class="w-[600px] sm:w-[900px] h-[600px] sm:h-[900px] rounded-full bg-[rgba(60,130,255,0.12)] blur-[120px] sm:blur-[180px]"></div>
+    </div>
+
+    <!-- Container Lines with mini intersection squares -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] flex justify-center opacity-40">
+        <div class="w-full max-w-7xl h-full flex justify-between px-8 relative">
+            <div class="w-px h-full bg-gradient-to-b from-transparent via-white/10 to-transparent relative">
+                <div class="absolute top-40 -left-[2px] size-[5px] border border-white/30 bg-[#050505]"></div>
+                <div class="absolute bottom-40 -left-[2px] size-[5px] border border-white/30 bg-[#050505]"></div>
+            </div>
+            <div class="w-px h-full bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+            <div class="w-px h-full bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+            <div class="w-px h-full bg-gradient-to-b from-transparent via-white/10 to-transparent relative">
+                <div class="absolute top-40 -right-[2px] size-[5px] border border-white/30 bg-[#050505]"></div>
+                <div class="absolute bottom-40 -right-[2px] size-[5px] border border-white/30 bg-[#050505]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="sm:px-6 lg:px-8 max-w-7xl z-0 mx-auto pt-24 sm:pt-32 relative w-full flex flex-col items-center text-center">
+        <div class="space-y-6 max-w-3xl fade-in-up opacity-0 transform translate-y-4">
+            <div class="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70 shadow-sm backdrop-blur hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer">
+                <iconify-icon icon="solar:star-fall-linear" stroke-width="1.5" class="text-blue-400"></iconify-icon>
+                Latest version available now
+                <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5"></iconify-icon>
+            </div>
+
+            <h1 id="hero-title" class="bg-clip-text text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-transparent bg-gradient-to-b from-white to-white/60 flex flex-wrap justify-center gap-x-3 gap-y-2 px-2">
+                <span class="overflow-hidden inline-block py-1"><span class="reveal-word inline-block transform translate-y-[110%]">Build</span></span>
+                <span class="overflow-hidden inline-block py-1"><span class="reveal-word inline-block transform translate-y-[110%]">systems.</span></span>
+                <span class="overflow-hidden inline-block py-1"><span class="reveal-word inline-block transform translate-y-[110%]">Ship</span></span>
+                <span class="overflow-hidden inline-block py-1"><span class="reveal-word inline-block transform translate-y-[110%]">faster.</span></span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-white/60 max-w-2xl mx-auto px-4 font-normal tracking-wide">
+                Craft pixel-perfect interfaces with absolute precision, seamless motion, and intelligent automation built into every layer.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center px-4 pt-4">
+                <button class="relative rounded-lg p-[1px] bg-gradient-to-b from-white/30 to-white/5 overflow-hidden group hover:scale-[1.02] transition-transform duration-300 w-full sm:w-auto">
+                    <div class="flex items-center justify-center gap-2 px-8 py-2.5 bg-[#111111] rounded-lg text-sm font-normal tracking-tight text-white shadow-[inset_0_1px_4px_rgba(255,255,255,0.1)]">
+                        Initialize Project
+                        <iconify-icon icon="solar:rocket-linear" stroke-width="1.5"></iconify-icon>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Dashboard Preview -->
+        <div class="mt-16 sm:mt-24 mb-20 relative w-full dashboard-container opacity-0 transform scale-[0.97]">
+
+            <!-- Premium Gradient Border Wrapper -->
+            <div class="rounded-2xl p-[1px] bg-gradient-to-b from-white/15 via-white/5 to-transparent mx-auto max-w-6xl shadow-[0_20px_80px_-20px_rgba(0,0,0,0.8)] relative group">
+
+                <div class="rounded-2xl bg-[#080808]/80 backdrop-blur-2xl p-3 sm:p-4 relative overflow-hidden">
+
+                    <!-- Dashboard Header -->
+                    <div class="mb-4 sm:mb-6 flex items-center justify-between stagger-detail opacity-0">
+                        <div class="flex items-center gap-2">
+                            <div class="flex gap-1.5 px-2">
+                                <span class="size-2.5 rounded-full bg-white/20 border border-white/10 hover:bg-red-400 transition-colors cursor-pointer"></span>
+                                <span class="size-2.5 rounded-full bg-white/20 border border-white/10 hover:bg-yellow-400 transition-colors cursor-pointer"></span>
+                                <span class="size-2.5 rounded-full bg-white/20 border border-white/10 hover:bg-emerald-400 transition-colors cursor-pointer"></span>
+                            </div>
+                            <span class="ml-3 text-xs tracking-tight text-white/50 hidden sm:block">
+                                workspace / project-alpha
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="hidden sm:flex items-center gap-2 rounded-lg bg-white/5 px-3 py-1.5 border border-white/5 hover:border-white/10 transition-colors backdrop-blur-md">
+                                <iconify-icon icon="solar:magnifer-linear" class="text-white/40 text-sm"></iconify-icon>
+                                <input class="w-32 bg-transparent text-xs text-white/80 placeholder:text-white/30 focus:outline-none sm:w-48" placeholder="Search commands...">
+                                <span class="text-[10px] text-white/30 border border-white/10 rounded px-1">⌘K</span>
+                            </div>
+                            <button class="rounded-lg bg-white/5 p-2 border border-white/5 transition-all hover:bg-white/10">
+                                <iconify-icon icon="solar:bell-linear" stroke-width="1.5" class="text-white/70 text-sm"></iconify-icon>
+                            </button>
+                            <img alt="avatar" class="border border-white/10 size-7 object-cover rounded-full hover:border-white/30 transition-all cursor-pointer" src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/986db8ed-1c5d-42fb-8c1d-4b3716d2e317_320w.jpg">
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 pb-16 sm:pb-2">
+
+                        <!-- Sidebar -->
+                        <aside class="rounded-xl border border-white/5 bg-white/[0.02] p-3 stagger-detail opacity-0 hover:bg-white/[0.04] transition-colors">
+                            <div class="mb-3 px-2 text-[10px] tracking-tight text-white/40 uppercase">
+                                Environment
+                            </div>
+                            <nav class="grid gap-1 font-normal text-xs">
+                                <button class="group flex items-center justify-between rounded-lg px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white/90 transition-all">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="solar:widget-2-linear" stroke-width="1.5" class="text-sm opacity-50 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                                        Overview
+                                    </span>
+                                </button>
+                                <button class="group flex items-center justify-between rounded-lg px-2 py-2 text-white/90 bg-white/5 transition-all border border-white/5 shadow-sm">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="solar:cpu-linear" stroke-width="1.5" class="text-sm text-blue-400"></iconify-icon>
+                                        Deployments
+                                    </span>
+                                    <span class="rounded bg-blue-500/10 text-blue-400 px-1.5 py-0.5 text-[9px] border border-blue-500/20">Active</span>
+                                </button>
+                                <button class="group flex items-center justify-between rounded-lg px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white/90 transition-all">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="solar:folder-with-files-linear" stroke-width="1.5" class="text-sm opacity-50 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                                        Resources
+                                    </span>
+                                    <span class="text-[10px] text-white/30 group-hover:text-white/60">24</span>
+                                </button>
+                                <button class="group flex items-center justify-between rounded-lg px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white/90 transition-all">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="solar:chart-square-linear" stroke-width="1.5" class="text-sm opacity-50 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                                        Analytics
+                                    </span>
+                                </button>
+                                <div class="h-px bg-white/5 my-2 mx-2"></div>
+                                <button class="group flex items-center justify-between rounded-lg px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white/90 transition-all">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-sm opacity-50 group-hover:opacity-100 transition-opacity"></iconify-icon>
+                                        Settings
+                                    </span>
+                                </button>
+                            </nav>
+                        </aside>
+
+                        <!-- Main Content Area (Spans 3 cols) -->
+                        <div class="col-span-1 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <!-- Activity Card -->
+                            <div class="rounded-xl border border-white/5 bg-white/[0.02] p-4 stagger-detail opacity-0 hover:bg-white/[0.04] transition-colors flex flex-col">
+                                <div class="mb-4 flex items-center justify-between">
+                                    <span class="text-xs font-normal text-white/50 tracking-tight">System Events</span>
+                                    <iconify-icon icon="solar:menu-dots-linear" class="text-white/30 cursor-pointer hover:text-white/70"></iconify-icon>
+                                </div>
+                                <div class="grid gap-2.5 flex-grow">
+                                    <div class="group flex items-center justify-between rounded-lg bg-white/[0.02] border border-white/5 px-3 py-2.5 hover:bg-white/[0.06] hover:border-white/10 transition-all cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <div class="relative">
+                                                <img src="https://i.pravatar.cc/100?img=1" class="size-6 rounded-full border border-white/10 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
+                                                <div class="absolute -bottom-0.5 -right-0.5 size-2.5 bg-[#050505] rounded-full flex items-center justify-center"><div class="size-1.5 bg-emerald-400 rounded-full"></div></div>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-xs text-white/80">Production Sync</span>
+                                                <span class="text-[10px] text-white/40">API Gateway updated</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] text-white/30">Just now</span>
+                                    </div>
+                                    <div class="group flex items-center justify-between rounded-lg bg-white/[0.02] border border-white/5 px-3 py-2.5 hover:bg-white/[0.06] hover:border-white/10 transition-all cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <div class="relative">
+                                                <div class="size-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 group-hover:text-white/80"><iconify-icon icon="solar:code-linear" class="text-xs"></iconify-icon></div>
+                                                <div class="absolute -bottom-0.5 -right-0.5 size-2.5 bg-[#050505] rounded-full flex items-center justify-center"><div class="size-1.5 bg-blue-400 rounded-full animate-pulse"></div></div>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-xs text-white/80">Build PR-402</span>
+                                                <span class="text-[10px] text-white/40">Compiling assets...</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] text-blue-400/80">In progress</span>
+                                    </div>
+                                    <div class="group flex items-center justify-between rounded-lg bg-white/[0.02] border border-white/5 px-3 py-2.5 hover:bg-white/[0.06] hover:border-white/10 transition-all cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <div class="relative">
+                                                <img src="https://i.pravatar.cc/100?img=3" class="size-6 rounded-full border border-white/10 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
+                                                <div class="absolute -bottom-0.5 -right-0.5 size-2.5 bg-[#050505] rounded-full flex items-center justify-center"><div class="size-1.5 bg-yellow-400 rounded-full"></div></div>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-xs text-white/80">Review requested</span>
+                                                <span class="text-[10px] text-white/40">Auth module overhaul</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] text-white/30">2h ago</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3D Render Area -->
+                            <div class="group overflow-hidden rounded-xl border border-white/5 p-1 relative stagger-detail opacity-0">
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                <div class="h-full w-full rounded-lg overflow-hidden relative">
+                                    <div class="absolute top-3 left-3 z-10 flex items-center gap-2 bg-[#050505]/60 backdrop-blur-md px-2 py-1 rounded border border-white/10">
+                                        <iconify-icon icon="solar:box-linear" stroke-width="1.5" class="text-white/60 text-xs"></iconify-icon>
+                                        <span class="text-[10px] text-white/60 tracking-tight">Component.obj</span>
+                                    </div>
+                                    <img class="w-full h-full object-cover grayscale-[0.3] opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ab0b3891-bc36-4e1f-8314-71ee4161dd3d_3840w.jpg?w=800&q=80" alt="3D render">
+                                </div>
+                            </div>
+
+                            <!-- Animated Schema Section (New) -->
+                            <div class="sm:col-span-2 rounded-xl p-[1px] bg-gradient-to-br from-white/10 via-white/5 to-transparent stagger-detail opacity-0 hover:scale-[1.01] transition-transform duration-500">
+                                <div class="bg-[#050505]/90 rounded-xl p-4 h-full relative overflow-hidden flex flex-col justify-between">
+                                    <div class="flex items-center justify-between z-10">
+                                        <div class="flex items-center gap-2">
+                                            <iconify-icon icon="solar:network-linear" class="text-white/40"></iconify-icon>
+                                            <span class="text-xs font-normal text-white/60 tracking-tight">Network Architecture</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="size-1.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+                                            <span class="text-[10px] text-emerald-400">Live</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Network Visual -->
+                                    <div class="relative h-28 mt-4 flex items-center justify-between px-4 sm:px-16 w-full">
+
+                                        <!-- Animated SVG Lines -->
+                                        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" preserveAspectRatio="none">
+                                            <!-- Static base lines -->
+                                            <path d="M 60,56 C 120,56 120,20 180,20" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none" class="vector-line"/>
+                                            <path d="M 60,56 C 120,56 120,92 180,92" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none" class="vector-line"/>
+                                            <path d="M 210,20 C 270,20 270,56 330,56" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none" class="vector-line"/>
+                                            <path d="M 210,92 C 270,92 270,56 330,56" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none" class="vector-line"/>
+
+                                            <!-- Animated highlight lines -->
+                                            <path d="M 60,56 C 120,56 120,20 180,20" stroke="#3A83FF" stroke-width="1.5" fill="none" class="schema-pulse opacity-60 vector-line"/>
+                                            <path d="M 60,56 C 120,56 120,92 180,92" stroke="#3A83FF" stroke-width="1.5" fill="none" class="schema-pulse opacity-60 vector-line delay-100"/>
+                                            <path d="M 210,20 C 270,20 270,56 330,56" stroke="#34D399" stroke-width="1.5" fill="none" class="schema-pulse opacity-60 vector-line delay-200"/>
+                                            <path d="M 210,92 C 270,92 270,56 330,56" stroke="#34D399" stroke-width="1.5" fill="none" class="schema-pulse opacity-60 vector-line delay-300"/>
+                                        </svg>
+
+                                        <!-- Nodes -->
+                                        <div class="schema-node size-9 rounded-xl bg-gradient-to-b from-white/10 to-white/5 border border-white/10 flex items-center justify-center z-10 relative shadow-[0_0_15px_rgba(255,255,255,0.05)] backdrop-blur-md">
+                                            <iconify-icon icon="solar:global-linear" class="text-white/70"></iconify-icon>
+                                            <div class="absolute -top-6 text-[9px] text-white/30 whitespace-nowrap">Ingress</div>
+                                        </div>
+
+                                        <div class="flex flex-col gap-6 z-10 w-full items-center">
+                                            <div class="schema-node size-8 rounded-lg bg-[#0a0a0a] border border-white/10 flex items-center justify-center z-10 relative">
+                                                <iconify-icon icon="solar:server-square-linear" class="text-white/50"></iconify-icon>
+                                            </div>
+                                            <div class="schema-node size-8 rounded-lg bg-[#0a0a0a] border border-white/10 flex items-center justify-center z-10 relative">
+                                                <iconify-icon icon="solar:database-linear" class="text-white/50"></iconify-icon>
+                                            </div>
+                                        </div>
+
+                                        <div class="schema-node size-9 rounded-xl bg-gradient-to-b from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20 flex items-center justify-center z-10 relative shadow-[0_0_20px_rgba(52,211,153,0.1)] backdrop-blur-md">
+                                            <iconify-icon icon="solar:check-circle-linear" class="text-emerald-400"></iconify-icon>
+                                            <div class="absolute -top-6 text-[9px] text-emerald-400/60 whitespace-nowrap">Success</div>
+                                        </div>
+                                    </div>
+                                    <style>
+                                        .schema-pulse {
+                                            stroke-dasharray: 40 100;
+                                            animation: flowLine 3s linear infinite;
+                                        }
+                                        .delay-100 { animation-delay: -0.75s; }
+                                        .delay-200 { animation-delay: -1.5s; }
+                                        .delay-300 { animation-delay: -2.25s; }
+                                        @keyframes flowLine {
+                                            from { stroke-dashoffset: 140; }
+                                            to { stroke-dashoffset: 0; }
+                                        }
+                                        /* Helper to keep SVG paths scaled responsive-ish */
+                                        svg .vector-line { vector-effect: non-scaling-stroke; }
+                                    </style>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Course / Overlay Card -->
+                    <div class="absolute -bottom-8 sm:bottom-4 left-4 sm:left-auto sm:right-4 w-[calc(100%-2rem)] sm:w-[min(100%,320px)] rounded-xl p-[1px] bg-gradient-to-b from-white/15 to-white/5 stagger-detail opacity-0 z-20 shadow-2xl hover:-translate-y-1 transition-transform duration-300 cursor-pointer">
+                        <div class="bg-[#0f0f0f]/95 backdrop-blur-2xl rounded-xl p-4 h-full">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <div class="text-xs font-medium tracking-tight text-white/90">
+                                        Optimization Guide
+                                    </div>
+                                    <p class="mt-1 text-[10px] text-white/50 leading-relaxed">
+                                        Enhance system payload efficiency and decrease TTFB across all edge nodes.
+                                    </p>
+                                </div>
+                                <div class="size-6 rounded-md bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0">
+                                    <iconify-icon icon="solar:book-bookmark-linear" class="text-white/60"></iconify-icon>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-white/5 pt-3">
+                                <div class="inline-flex items-center gap-1.5 text-[10px] text-white/50">
+                                    <iconify-icon icon="solar:play-circle-linear" class="text-white/40"></iconify-icon>
+                                    12 modules
+                                </div>
+                                <button class="text-[10px] font-medium text-white tracking-tight border border-white/10 rounded-md px-2.5 py-1.5 bg-white/5 hover:bg-white/10 transition-colors flex items-center gap-1">
+                                    View docs
+                                    <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORBIT Component (Right) -->
+                <div class="pointer-events-none absolute -right-24 top-10 hidden sm:block stagger-detail opacity-0" style="z-index:-1;">
+                    <div class="relative flex items-center justify-center rounded-full bg-[#050505] p-3 border border-white/5 shadow-[0_0_40px_rgba(58,131,255,0.05)]">
+                        <div class="size-32">
+                            <div class="relative size-full">
+                                <svg viewBox="0 0 200 200" class="block size-full overflow-visible" data-orbit value="98" data-label="EFFICIENCY">
+                                    <defs>
+                                        <filter id="glowLight" x="-50%" y="-50%" width="200%" height="200%">
+                                            <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                                            <feMerge>
+                                                <feMergeNode in="blur"></feMergeNode>
+                                                <feMergeNode in="SourceGraphic"></feMergeNode>
+                                            </feMerge>
+                                        </filter>
+                                        <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#C8D5FF"></stop>
+                                            <stop offset="100%" stop-color="#3A83FF"></stop>
+                                        </linearGradient>
+                                        <path id="txtPathRight" d="M100,100 m-94,0 a94,94 0 1,1 188,0 a94,94 0 1,1 -188,0"></path>
+                                    </defs>
+
+                                    <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"></circle>
+                                    <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(190,200,220,.1)" stroke-width="1" stroke-dasharray="2 8" transform="rotate(-90 100 100)"></circle>
+                                    <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 100 100)"></circle>
+                                    <circle cx="100" cy="100" r="78" fill="none" stroke="url(#orbitGrad)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 100 100)" style="filter: url(#glowLight);" data-arc stroke-dasharray="490" stroke-dashoffset="490"></circle>
+                                    <circle r="4" fill="#fff" data-cap cx="90" cy="22"></circle>
+
+                                    <g style="transform-origin:100px 100px; animation: orbitSpin 20s linear infinite;">
+                                        <text font-size="10" fill="rgba(255,255,255,.2)" letter-spacing="3" font-family="Inter, sans-serif">
+                                            <textPath href="#txtPathRight" startOffset="0%">
+                                                <tspan>•</tspan><tspan>EFFICIENCY</tspan><tspan>•</tspan><tspan>EFFICIENCY</tspan><tspan>•</tspan><tspan>EFFICIENCY</tspan><tspan>•</tspan><tspan>EFFICIENCY</tspan>
+                                            </textPath>
+                                        </text>
+                                    </g>
+                                </svg>
+                                <span class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                                    <span class="text-3xl font-semibold tracking-tight" data-value>98</span>
+                                    <span class="text-[8px] text-white/40 tracking-wider">SCORE</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Init script for Orbits -->
+    <script>
+        document.querySelectorAll('svg[data-orbit]').forEach(svg => {
+            const val = Number(svg.getAttribute('value') || 0);
+            const r = 78;
+            const C = 2 * Math.PI * r;
+            const arc = svg.querySelector('[data-arc]');
+
+            arc.setAttribute('stroke-dasharray', C.toFixed(2));
+            arc.setAttribute('stroke-dashoffset', C.toFixed(2));
+
+            // Wait slightly for entry animation, then animate orbit
+            setTimeout(() => {
+                arc.style.transition = 'stroke-dashoffset 1500ms cubic-bezier(.22,.9,.2,1)';
+                arc.setAttribute('stroke-dashoffset', ((100 - val) / 100 * C).toFixed(2));
+
+                const cap = svg.querySelector('[data-cap]');
+                const endAngle = -Math.PI / 2 + (val / 100) * 2 * Math.PI;
+                const cx = 100 + r * Math.cos(endAngle);
+                const cy = 100 + r * Math.sin(endAngle);
+                cap.style.transition = 'cx 1500ms cubic-bezier(.22,.9,.2,1), cy 1500ms cubic-bezier(.22,.9,.2,1)';
+                cap.setAttribute('cx', cx.toFixed(2));
+                cap.setAttribute('cy', cy.toFixed(2));
+            }, 1000);
+        });
+    </script>
+    <style>
+        @keyframes orbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Initial fade-in up
+            gsap.to('.fade-in-up', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out",
+                delay: 0.1
+            });
+
+            // 2. Masked Word Reveal for Main Title
+            gsap.to('.reveal-word', {
+                scrollTrigger: {
+                    trigger: '#hero-title',
+                    start: 'top 85%'
+                },
+                y: "0%",
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // 3. Dashboard Container Entrance Scale + Opacity
+            gsap.to('.dashboard-container', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.2,
+                ease: "expo.out",
+                delay: 0.4
+            });
+
+            // 4. Stagger Detail Items in Dashboard
+            gsap.to('.stagger-detail', {
+                scrollTrigger: {
+                    trigger: '.dashboard-container',
+                    start: 'top 75%'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.08,
+                ease: "power2.out",
+                clearProps: "transform" // allows hover scale to work properly later
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith - Unified Architecture</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="relative min-h-screen w-full bg-[#F0EFEB] text-neutral-900 overflow-x-hidden font-sans selection:bg-orange-600 selection:text-white" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;">
+
+    <!-- Background Base & Noise Layer -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-[#F0EFEB]">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E'); opacity: 0.03; mix-blend-mode: multiply;"></div>
+    </div>
+
+    <!-- Structural Grid Traces -->
+    <div class="fixed inset-0 z-[1] pointer-events-none flex justify-center w-full max-w-[1920px] mx-auto px-6 md:px-12">
+        <div class="w-full h-full grid grid-cols-1 md:grid-cols-12 gap-0 border-x border-black/10">
+            <div class="col-start-5 border-r border-black/10 h-full hidden md:block"></div>
+            <div class="col-start-9 border-r border-black/10 h-full hidden md:block opacity-50"></div>
+        </div>
+    </div>
+
+    <!-- WebGL/Canvas Atmosphere Layer -->
+    <canvas id="atmosphere-canvas" class="fixed inset-0 z-[2] pointer-events-none opacity-[0.25] mix-blend-multiply"></canvas>
+
+    <!-- Main Content Scaffold -->
+    <div class="relative z-10 flex flex-col min-h-screen w-full max-w-[1920px] mx-auto">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 md:px-12 py-6 w-full border-b border-black/10 bg-[#F0EFEB]/80 backdrop-blur-md">
+            <!-- Brand -->
+            <div class="w-1/4">
+                <a href="#" class="inline-flex items-center gap-3 group relative z-20">
+                    <span class="w-1.5 h-1.5 bg-black block group-hover:bg-orange-600 transition-colors duration-300"></span>
+                    <span class="text-xs font-medium tracking-tight uppercase text-black">Zenith</span>
+                </a>
+            </div>
+
+            <!-- Center Navigation -->
+            <nav class="hidden md:flex items-center justify-center gap-10 w-1/2">
+                <a href="#" class="text-xs font-mono uppercase tracking-widest text-neutral-500 hover:text-black transition-colors flex items-center gap-1.5">
+                    Platform <iconify-icon icon="solar:alt-arrow-down-linear" width="12" class="opacity-50"></iconify-icon>
+                </a>
+                <a href="#" class="text-xs font-mono uppercase tracking-widest text-neutral-500 hover:text-black transition-colors flex items-center gap-1.5">
+                    Solutions <iconify-icon icon="solar:alt-arrow-down-linear" width="12" class="opacity-50"></iconify-icon>
+                </a>
+                <a href="#" class="text-xs font-mono uppercase tracking-widest text-neutral-500 hover:text-black transition-colors">Company</a>
+                <a href="#" class="text-xs font-mono uppercase tracking-widest text-neutral-500 hover:text-black transition-colors">Insights</a>
+            </nav>
+
+            <!-- Right Action -->
+            <div class="w-1/4 flex justify-end relative z-20">
+                <a href="#" class="text-xs font-mono uppercase tracking-widest text-neutral-500 hover:text-black transition-colors flex items-center gap-2">
+                    <span class="w-px h-3 bg-black/20 block"></span>
+                    Sign In
+                </a>
+            </div>
+        </header>
+
+        <!-- Asymmetrical Hero Stage -->
+        <main class="flex-grow grid grid-cols-1 md:grid-cols-12 relative border-b border-black/10">
+
+            <!-- Left Typographic Column -->
+            <div class="col-span-1 md:col-span-8 flex flex-col justify-center px-6 md:px-12 py-20 md:py-32 relative z-20">
+
+                <!-- Utility Meta Label -->
+                <div class="font-mono text-xs text-neutral-500 tracking-widest uppercase mb-12 flex items-center gap-4">
+                    <span class="w-8 h-[2px] bg-orange-600 block"></span>
+                    Architecture Spec v1.0
+                </div>
+
+                <!-- Headline with Masked Reveal -->
+                <h1 class="text-5xl md:text-7xl lg:text-[6.5rem] leading-[0.92] tracking-tighter font-normal text-black max-w-[54rem] gs-reveal-title">
+                    Unified State Environment.
+                </h1>
+
+                <!-- Editorial Split: Supporting text + CTA -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-start max-w-[54rem]">
+                    <p class="text-sm md:text-base text-neutral-600 leading-relaxed font-light gs-reveal-fade">
+                        Synchronize disparate data pipelines into a singular, high-fidelity construct. Engineered for absolute velocity and zero environmental fragmentation.
+                    </p>
+
+                    <div class="gs-reveal-fade md:justify-self-end w-full md:w-auto">
+                        <a href="#" class="inline-flex items-center justify-between md:justify-start gap-6 px-8 py-4 bg-black text-white hover:bg-neutral-800 transition-colors duration-300 relative group overflow-hidden w-full md:w-auto">
+                            <span class="absolute top-0 left-0 w-full h-[2px] bg-orange-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></span>
+                            <span class="text-xs font-mono uppercase tracking-widest font-normal">Initialize State</span>
+                            <iconify-icon icon="solar:arrow-right-linear" width="16" class="text-white transform group-hover:translate-x-1 transition-transform duration-300"></iconify-icon>
+                        </a>
+                        <div class="mt-4 font-mono text-xs text-neutral-400 uppercase tracking-widest flex items-center gap-2">
+                            <span>[ REQ-049 ]</span>
+                            <span class="w-full h-px bg-black/10 block md:hidden"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Cinematic Media Column -->
+            <div class="col-span-1 md:col-span-4 flex flex-col border-t md:border-t-0 md:border-l border-black/10 bg-[#E8E7E2] relative z-10">
+
+                <!-- Technical Metadata Block -->
+                <div class="p-6 md:p-10 border-b border-black/10 font-mono text-xs text-neutral-500 uppercase tracking-widest space-y-5">
+                    <div class="flex justify-between items-end border-b border-black/10 pb-2">
+                        <span>Node Sync</span>
+                        <span class="text-black flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse block"></span>
+                            Active
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-end border-b border-black/10 pb-2">
+                        <span>Latency</span>
+                        <span class="text-black">1.04ms</span>
+                    </div>
+                    <div class="flex justify-between items-end border-b border-black/10 pb-2">
+                        <span>Protocol</span>
+                        <span class="text-black">Z-CORE</span>
+                    </div>
+                </div>
+
+                <!-- Cinematic Inset Panel -->
+                <div class="relative flex-grow min-h-[400px] md:min-h-[auto] p-6 md:p-10">
+                    <div class="absolute inset-6 md:inset-10 bg-cover bg-center grayscale-[0.8] contrast-125 border border-black/15 shadow-inner"
+                         style="background-image: url('https://images.unsplash.com/photo-1682687220063-4742bd7fd538?q=80&w=3540&auto=format&fit=crop'); background-position: center 70%;">
+
+                        <!-- Narrative Image Traces -->
+                        <div class="absolute inset-0 bg-black/5 mix-blend-multiply"></div>
+                        <div class="absolute inset-x-0 top-1/2 h-px bg-white/20"></div>
+                        <div class="absolute inset-y-0 left-1/2 w-px bg-white/20"></div>
+
+                        <!-- Crosshair Accent -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center">
+                            <div class="w-1 h-1 bg-orange-600"></div>
+                        </div>
+
+                        <!-- Panel Metadata -->
+                        <div class="absolute bottom-4 left-4 font-mono text-xs text-white/80 tracking-widest">
+                            IMG_SEQ_01
+                        </div>
+                        <div class="absolute top-4 right-4 font-mono text-xs text-white/80 tracking-widest bg-black/40 px-2 py-1 backdrop-blur-sm border border-white/10">
+                            REC
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Bottom Anchored Utility -->
+        <footer class="flex flex-col md:flex-row items-center justify-between px-6 md:px-12 py-6 w-full bg-[#F0EFEB] relative z-20 gap-4 md:gap-0">
+            <div class="font-mono text-xs uppercase tracking-widest text-neutral-400">
+                Zenith Labs © 2024
+            </div>
+
+            <div class="flex items-center gap-8 font-mono text-xs uppercase tracking-widest">
+                <a href="#" class="text-neutral-500 hover:text-black transition-colors relative group">
+                    Twitter
+                    <span class="absolute -bottom-1 left-0 w-full h-[1px] bg-black scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </a>
+                <a href="#" class="text-neutral-500 hover:text-black transition-colors relative group">
+                    GitHub
+                    <span class="absolute -bottom-1 left-0 w-full h-[1px] bg-black scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </a>
+                <a href="#" class="text-neutral-500 hover:text-black transition-colors relative group">
+                    Discord
+                    <span class="absolute -bottom-1 left-0 w-full h-[1px] bg-black scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 1. Masked Word Reveal Helper (Inline styling to meet constraints) ---
+            function wrapWords(element) {
+                const text = element.innerText;
+                const words = text.split(' ');
+                element.innerHTML = '';
+
+                words.forEach((word, index) => {
+                    const wrapper = document.createElement('span');
+                    wrapper.style.display = 'inline-flex';
+                    wrapper.style.overflow = 'hidden';
+                    wrapper.style.verticalAlign = 'top';
+
+                    const inner = document.createElement('span');
+                    inner.className = 'mask-inner-target'; // Class used strictly for GSAP targeting
+                    inner.style.display = 'inline-block';
+                    inner.style.transform = 'translateY(120%)';
+                    inner.style.willChange = 'transform';
+                    inner.innerHTML = word + (index < words.length - 1 ? '&nbsp;' : '');
+
+                    wrapper.appendChild(inner);
+                    element.appendChild(wrapper);
+                });
+                return element.querySelectorAll('.mask-inner-target');
+            }
+
+            const title = document.querySelector('.gs-reveal-title');
+            if (title) {
+                const titleWords = wrapWords(title);
+
+                // --- 2. GSAP Animations ---
+                const tl = gsap.timeline({
+                    defaults: { ease: "power4.out" }
+                });
+
+                // Animate masked words
+                tl.to(titleWords, {
+                    y: "0%",
+                    duration: 1.4,
+                    stagger: 0.04,
+                    delay: 0.1
+                });
+
+                // Fade in support text and CTA
+                tl.fromTo(".gs-reveal-fade",
+                    { opacity: 0, y: 15 },
+                    { opacity: 1, y: 0, duration: 1.2, stagger: 0.15 },
+                    "-=0.9"
+                );
+            }
+
+            // Header fade in
+            gsap.fromTo("header",
+                { opacity: 0, y: -10 },
+                { opacity: 1, y: 0, duration: 1.5, ease: "power3.out", delay: 0.2 }
+            );
+
+            // Tech Meta block fade in
+            gsap.fromTo(".border-t .font-mono",
+                { opacity: 0, x: 10 },
+                { opacity: 1, x: 0, duration: 1, stagger: 0.1, ease: "power2.out", delay: 0.6 }
+            );
+
+            // --- 3. Subtle Canvas Atmosphere (Engineered Grid Lines & Drift) ---
+            const canvas = document.getElementById('atmosphere-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width, height;
+                let particles = [];
+
+                function resize() {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                }
+                window.addEventListener('resize', resize);
+                resize();
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * width;
+                        this.y = Math.random() * height;
+                        this.vx = (Math.random() - 0.5) * 0.3; // Very slow drift
+                        this.vy = (Math.random() - 0.5) * 0.3;
+                    }
+                    update() {
+                        this.x += this.vx;
+                        this.y += this.vy;
+                        // Wrap around
+                        if (this.x < 0) this.x = width;
+                        if (this.x > width) this.x = 0;
+                        if (this.y < 0) this.y = height;
+                        if (this.y > height) this.y = 0;
+                    }
+                }
+
+                // Sparse particle network representing data nodes
+                for (let i = 0; i < 40; i++) {
+                    particles.push(new Particle());
+                }
+
+                function animateCanvas() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Technical thin strokes
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+                    ctx.lineWidth = 0.5;
+
+                    // Update and draw connections
+                    for (let i = 0; i < particles.length; i++) {
+                        particles[i].update();
+
+                        // Draw small technical markers at node positions
+                        ctx.fillStyle = 'rgba(0,0,0,0.15)';
+                        ctx.fillRect(particles[i].x, particles[i].y, 1, 1);
+
+                        for (let j = i + 1; j < particles.length; j++) {
+                            const dx = particles[i].x - particles[j].x;
+                            const dy = particles[i].y - particles[j].y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+
+                            // Draw rigid connection line if close enough
+                            if (dist < 180) {
+                                ctx.beginPath();
+                                ctx.moveTo(particles[i].x, particles[i].y);
+                                ctx.lineTo(particles[j].x, particles[j].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(animateCanvas);
+                }
+                animateCanvas();
+            }
+        });
+    </script>
+</body>
+</html>

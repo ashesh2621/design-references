@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worldwide Network Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="font-sans antialiased text-blue-950 min-h-screen flex flex-col" style="background: linear-gradient(180deg, #f0f4f8 0%, #e1eaf4 40%, #c4d9ef 80%, #a6c8ea 100%);">
+
+    <!-- Main Structural Container -->
+    <div class="max-w-6xl mx-auto w-full flex-grow flex flex-col border-x border-blue-300/40 relative bg-white/20 backdrop-blur-[2px]">
+
+        <!-- Top Corner Squares -->
+        <div class="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+        <div class="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+
+        <!-- Header Section -->
+        <header class="pt-24 pb-20 px-6 text-center border-b border-blue-300/40 relative z-10">
+            <h1 class="text-5xl md:text-6xl font-normal tracking-tight text-blue-950 max-w-3xl mx-auto leading-tight">
+                The center of <br> worldwide networks
+            </h1>
+
+            <!-- Header Bottom Corner Squares -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="border-b border-blue-300/40 relative z-10 bg-white/10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-blue-300/40 text-center">
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-normal text-blue-950 tracking-tight">200+</div>
+                    <div class="text-sm text-blue-800/70 max-w-[160px] leading-relaxed">
+                        territories linked globally
+                    </div>
+                    <!-- Internal Grid Intersection Square -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-normal text-blue-800/90 tracking-tight">
+                        <span class="text-blue-500/80 font-light mr-1">$</span>2.4T
+                    </div>
+                    <div class="text-sm text-blue-800/70 max-w-[160px] leading-relaxed">
+                        in yearly transaction value
+                    </div>
+                    <!-- Internal Grid Intersection Square -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-normal text-blue-800/80 tracking-tight">99.998%</div>
+                    <div class="text-sm text-blue-800/70 max-w-[160px] leading-relaxed">
+                        guaranteed network uptime
+                    </div>
+                    <!-- Internal Grid Intersection Square -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6">
+                    <div class="text-4xl font-normal text-blue-700/80 tracking-tight">500M+</div>
+                    <div class="text-sm text-blue-800/70 max-w-[160px] leading-relaxed">
+                        authenticated user profiles
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Stats Bottom Corner Squares -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+        </section>
+
+        <!-- Animation Section -->
+        <main class="flex-grow relative overflow-hidden min-h-[500px]">
+
+            <!-- Controls -->
+            <div class="absolute top-6 right-6 flex gap-2 z-20">
+                <button id="pauseBtn" class="w-8 h-8 flex items-center justify-center bg-white/40 hover:bg-white/60 backdrop-blur-md border border-blue-300/40 rounded text-blue-800 transition-all cursor-pointer" aria-label="Pause animation">
+                    <iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center bg-white/40 hover:bg-white/60 backdrop-blur-md border border-blue-300/40 rounded text-blue-800 transition-all cursor-pointer" aria-label="Settings">
+                    <iconify-icon icon="solar:settings-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Canvas Container -->
+            <canvas id="networkCanvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
+
+            <!-- Bottom Corner Squares -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-blue-400/70 z-20"></div>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('networkCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+        let particles = [];
+        let isPlaying = true;
+        let animationFrameId;
+
+        function resize() {
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.angle = Math.PI + (Math.random() * Math.PI);
+                if (Math.random() > 0.3) {
+                    this.angle = Math.PI * 1.25 + (Math.random() * Math.PI * 0.5);
+                }
+
+                this.speed = 0.5 + Math.random() * 2.5;
+                this.distance = initial ? Math.random() * (height * 1.2) : Math.random() * 50;
+                this.maxLength = 20 + Math.random() * 180;
+                this.length = 0;
+                this.alpha = 0;
+            }
+
+            update() {
+                this.distance += this.speed;
+                this.length = Math.min(this.maxLength, this.distance * 0.8);
+
+                const normalizedDist = this.distance / (height * 1.2);
+                this.alpha = Math.min(1, this.distance / 100) * Math.max(0, 1 - normalizedDist);
+
+                if (this.distance > height * 1.5) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                const originX = width / 2;
+                const originY = height + 50;
+
+                const startX = originX + Math.cos(this.angle) * this.distance;
+                const startY = originY + Math.sin(this.angle) * this.distance;
+                const endX = originX + Math.cos(this.angle) * (this.distance + this.length);
+                const endY = originY + Math.sin(this.angle) * (this.distance + this.length);
+
+                // Depth effect: closer particles (higher distRatio) are brighter, thicker, and more vivid
+                const distRatio = Math.min(1, this.distance / height);
+                const hue = 220 + (distRatio * 15); // Deep blue shifting slightly
+                const lightness = 15 + (distRatio * 35); // Darker in the back, brighter in the front
+
+                const color = `hsla(${hue}, 90%, ${lightness}%, ${this.alpha})`;
+                const tailColor = `hsla(${hue}, 90%, ${Math.max(5, lightness - 15)}%, ${this.alpha * 0.05})`;
+
+                ctx.beginPath();
+                const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+                gradient.addColorStop(0, tailColor);
+                gradient.addColorStop(1, color);
+
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 0.5 + (distRatio * 2); // Thicker as it approaches
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(endX, endY, 0.5 + (distRatio * 1.5), 0, Math.PI * 2); // Dot grows with depth
+                ctx.fillStyle = `hsla(${hue}, 100%, ${lightness + 20}%, ${this.alpha * 1.5})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 150 : 400;
+            for(let i=0; i<particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            if (!isPlaying) return;
+
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(animationFrameId);
+            resize();
+            if(isPlaying) animate();
+        });
+
+        resize();
+        animate();
+
+        const pauseBtn = document.getElementById('pauseBtn');
+        pauseBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                pauseBtn.innerHTML = '<iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+                animate();
+            } else {
+                pauseBtn.innerHTML = '<iconify-icon icon="solar:play-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+                cancelAnimationFrame(animationFrameId);
+            }
+        });
+    </script>
+</body>
+</html>

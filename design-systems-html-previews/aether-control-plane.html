@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Control Plane</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="bg-[#050505] text-white min-h-screen font-sans antialiased relative selection:bg-indigo-500/30 selection:text-white">
+
+    <!-- Fixed WebGL Background Canvas for Fog & Laser -->
+    <canvas id="glcanvas" class="fixed inset-0 z-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Scrollable Content Layer -->
+    <div class="relative z-10 w-full flex flex-col">
+
+        <!-- Navigation -->
+        <nav class="w-full px-6 py-6 flex items-center justify-between sticky top-0 z-50 bg-[#050505]/50 backdrop-blur-md border-b border-white/[0.05]">
+            <div class="flex items-center gap-10">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group cursor-pointer text-white">
+                    <div class="w-7 h-7 rounded-md bg-white border border-white flex items-center justify-center text-black transition-transform group-hover:scale-105">
+                        <iconify-icon icon="solar:infinity-linear" width="16" stroke-width="2"></iconify-icon>
+                    </div>
+                    <span class="font-medium text-base tracking-tight">Aether</span>
+                </a>
+
+                <!-- Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-normal text-white/50">
+                    <a href="#" class="hover:text-white transition-colors">Platform</a>
+                    <a href="#" class="hover:text-white transition-colors">Infrastructure</a>
+                    <a href="#" class="hover:text-white transition-colors">Documentation</a>
+                    <a href="#" class="hover:text-white transition-colors">Enterprise</a>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-6 text-sm font-medium">
+                <a href="#" class="hidden sm:block text-white/60 hover:text-white transition-colors">Sign In</a>
+                <a href="#" class="bg-white text-black hover:bg-white/90 px-4 py-2 rounded-full transition-all flex items-center gap-1.5">
+                    Deploy Core
+                    <iconify-icon icon="solar:alt-arrow-right-linear" width="16" stroke-width="1.5"></iconify-icon>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section (Full viewport height) -->
+        <header class="min-h-[90vh] flex items-center justify-center w-full px-6 md:px-12 lg:px-24 py-20">
+            <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center relative">
+
+                <!-- Left: Typography & CTA -->
+                <div class="flex flex-col items-start max-w-2xl relative z-20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs font-medium text-white/70 mb-8 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]"></span>
+                        Aether Engine v2.4 Now Live
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl font-medium tracking-tight leading-[1.05] text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 mb-6">
+                        Orchestrate your <br class="hidden md:block" /> global infrastructure.
+                    </h1>
+
+                    <p class="text-base md:text-lg text-white/50 mb-10 leading-relaxed font-normal max-w-lg">
+                        Aether connects your distributed systems, edge networks, and databases into a single, cohesive control plane with zero-latency synchronization.
+                    </p>
+
+                    <!-- Action Group -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                        <button class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-full flex items-center justify-center gap-2 text-sm font-medium transition-colors border border-indigo-500/50 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+                            Initialize Environment
+                        </button>
+                        <button class="w-full sm:w-auto bg-transparent hover:bg-white/5 text-white/80 border border-white/10 px-6 py-3 rounded-full flex items-center justify-center gap-2 text-sm font-medium transition-colors">
+                            <iconify-icon icon="solar:document-code-linear" width="18"></iconify-icon>
+                            Read the Docs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Floating Abstract UI -->
+                <div class="hidden lg:flex flex-col relative h-[500px] w-full z-10 pointer-events-none perspective-1000">
+
+                    <!-- Floating Metric Card -->
+                    <div class="absolute top-20 right-8 w-80 bg-[#0a0a0c]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl transition-transform hover:-translate-y-2 duration-500">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 text-indigo-400">
+                                    <iconify-icon icon="solar:server-square-linear" width="18"></iconify-icon>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-medium text-white/90">Edge Cluster Alpha</div>
+                                    <div class="text-xs text-white/40 font-normal">eu-central-1</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 px-2 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-xs font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                Healthy
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-medium text-white/60 mb-1.5">
+                                    <span>CPU Load</span>
+                                    <span>42%</span>
+                                </div>
+                                <div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                                    <div class="w-[42%] h-full bg-indigo-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium text-white/60 mb-1.5">
+                                    <span>Memory Usage</span>
+                                    <span>78%</span>
+                                </div>
+                                <div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                                    <div class="w-[78%] h-full bg-orange-500 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Event Stream -->
+                    <div class="absolute bottom-20 right-32 w-72 bg-[#0a0a0c]/60 backdrop-blur-md border border-white/5 rounded-xl p-4 shadow-xl translate-x-12">
+                        <div class="text-xs font-medium text-white/40 mb-3 tracking-tight">LIVE EVENTS</div>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <iconify-icon icon="solar:round-transfer-horizontal-linear" width="14" class="text-indigo-400 mt-0.5"></iconify-icon>
+                                <div>
+                                    <div class="text-xs text-white/80 font-medium">State Replicated</div>
+                                    <div class="text-xs text-white/30">us-east to ap-south • 12ms</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 opacity-70">
+                                <iconify-icon icon="solar:shield-check-linear" width="14" class="text-white/50 mt-0.5"></iconify-icon>
+                                <div>
+                                    <div class="text-xs text-white/80 font-medium">SSL Renewed</div>
+                                    <div class="text-xs text-white/30">api.aether.dev • 2m ago</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 opacity-40">
+                                <iconify-icon icon="solar:cloud-upload-linear" width="14" class="text-white/50 mt-0.5"></iconify-icon>
+                                <div>
+                                    <div class="text-xs text-white/80 font-medium">Deploy v2.4.1</div>
+                                    <div class="text-xs text-white/30">Production • 15m ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 animate-bounce">
+                <span class="text-xs font-medium tracking-tight">Scroll to explore</span>
+                <iconify-icon icon="solar:alt-arrow-down-linear" width="16"></iconify-icon>
+            </div>
+        </header>
+
+        <!-- Dashboard Section (Revealed on scroll) -->
+        <section class="w-full flex justify-center py-24 px-4 md:px-8 lg:px-12 relative z-20">
+            <!-- Glow effect behind dashboard -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-indigo-600/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+            <!-- Full Dashboard UI Container -->
+            <div class="w-full max-w-6xl bg-[#09090b]/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative">
+
+                <!-- Dashboard Header -->
+                <div class="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-white/[0.01]">
+                    <div class="flex items-center gap-6">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 rounded bg-indigo-500 flex items-center justify-center text-white">
+                                <iconify-icon icon="solar:command-linear" width="14"></iconify-icon>
+                            </div>
+                            <span class="text-sm font-medium text-white tracking-tight">Command Center</span>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="hidden sm:flex items-center gap-6 text-xs font-medium">
+                            <button class="text-white border-b border-white pb-1 pt-1">Overview</button>
+                            <button class="text-white/50 hover:text-white/80 pb-1 pt-1 transition-colors">Deployments</button>
+                            <button class="text-white/50 hover:text-white/80 pb-1 pt-1 transition-colors">Metrics</button>
+                            <button class="text-white/50 hover:text-white/80 pb-1 pt-1 transition-colors">Logs</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="hidden md:flex items-center gap-2 bg-black/40 border border-white/10 rounded-lg px-3 py-1.5">
+                            <iconify-icon icon="solar:magnifer-linear" class="text-white/40" width="14"></iconify-icon>
+                            <span class="text-xs text-white/30 font-normal">Search resources...</span>
+                            <span class="ml-4 text-xs text-white/20 border border-white/10 rounded px-1">⌘K</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 border border-white/20 flex items-center justify-center text-xs font-medium text-white cursor-pointer">
+                            JD
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Body -->
+                <div class="flex flex-col md:flex-row flex-1 min-h-[500px]">
+
+                    <!-- Sidebar -->
+                    <div class="w-full md:w-64 border-r border-white/5 p-4 flex flex-col gap-6 bg-white/[0.01]">
+                        <!-- Environments -->
+                        <div>
+                            <span class="text-xs font-medium text-white/40 mb-3 block tracking-tight">ENVIRONMENTS</span>
+                            <div class="space-y-1">
+                                <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 text-white text-xs font-medium">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                        Production
+                                    </div>
+                                    <span class="text-white/40">12 Nodes</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5 text-white/60 hover:text-white text-xs font-medium transition-colors">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                        Staging
+                                    </div>
+                                    <span class="text-white/40">4 Nodes</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5 text-white/60 hover:text-white text-xs font-medium transition-colors">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                                        Development
+                                    </div>
+                                    <span class="text-white/40">Offline</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="mt-auto">
+                            <div class="bg-black/30 border border-white/5 rounded-xl p-4">
+                                <div class="text-xs text-white/40 font-medium mb-1 tracking-tight">TOTAL REQUESTS (24H)</div>
+                                <div class="text-2xl font-medium text-white tracking-tight mb-2">14.2M</div>
+                                <div class="flex items-center gap-1 text-xs font-medium text-green-400">
+                                    <iconify-icon icon="solar:graph-up-linear" width="12"></iconify-icon>
+                                    <span>+12.4% vs yesterday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Panel -->
+                    <div class="flex-1 p-6 bg-gradient-to-br from-transparent to-black/20">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-lg font-medium text-white tracking-tight">Active Nodes</h2>
+                            <button class="bg-white/10 hover:bg-white/15 border border-white/10 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-2">
+                                <iconify-icon icon="solar:filter-linear" width="14"></iconify-icon>
+                                Filter
+                            </button>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="w-full border border-white/10 rounded-xl overflow-hidden bg-[#09090b]">
+                            <!-- Header -->
+                            <div class="grid grid-cols-12 gap-4 px-4 py-3 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/40 tracking-tight">
+                                <div class="col-span-4">INSTANCE</div>
+                                <div class="col-span-3">REGION</div>
+                                <div class="col-span-2">CPU</div>
+                                <div class="col-span-3 text-right">STATUS</div>
+                            </div>
+
+                            <!-- Rows -->
+                            <div class="divide-y divide-white/5">
+                                <div class="grid grid-cols-12 gap-4 px-4 py-3 items-center text-sm font-normal text-white hover:bg-white/[0.02] transition-colors cursor-pointer">
+                                    <div class="col-span-4 flex items-center gap-3">
+                                        <iconify-icon icon="solar:server-linear" class="text-white/40" width="16"></iconify-icon>
+                                        <span class="font-medium text-xs">core-worker-1a</span>
+                                    </div>
+                                    <div class="col-span-3 text-xs text-white/60">us-east-1</div>
+                                    <div class="col-span-2 text-xs">
+                                        <span class="text-white">32%</span>
+                                    </div>
+                                    <div class="col-span-3 flex justify-end">
+                                        <span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-xs font-medium">Running</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-12 gap-4 px-4 py-3 items-center text-sm font-normal text-white hover:bg-white/[0.02] transition-colors cursor-pointer">
+                                    <div class="col-span-4 flex items-center gap-3">
+                                        <iconify-icon icon="solar:server-linear" class="text-white/40" width="16"></iconify-icon>
+                                        <span class="font-medium text-xs">db-replica-eu</span>
+                                    </div>
+                                    <div class="col-span-3 text-xs text-white/60">eu-central-1</div>
+                                    <div class="col-span-2 text-xs">
+                                        <span class="text-white">85%</span>
+                                    </div>
+                                    <div class="col-span-3 flex justify-end">
+                                        <span class="px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 text-xs font-medium">High Load</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-12 gap-4 px-4 py-3 items-center text-sm font-normal text-white hover:bg-white/[0.02] transition-colors cursor-pointer">
+                                    <div class="col-span-4 flex items-center gap-3">
+                                        <iconify-icon icon="solar:server-linear" class="text-white/40" width="16"></iconify-icon>
+                                        <span class="font-medium text-xs">edge-cache-04</span>
+                                    </div>
+                                    <div class="col-span-3 text-xs text-white/60">ap-northeast-1</div>
+                                    <div class="col-span-2 text-xs">
+                                        <span class="text-white">12%</span>
+                                    </div>
+                                    <div class="col-span-3 flex justify-end">
+                                        <span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-xs font-medium">Running</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="w-full py-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between px-6 md:px-12 text-xs font-normal text-white/40 bg-black/50 backdrop-blur-sm z-20">
+            <span>&copy; 2024 Aether Infrastructure. All rights reserved.</span>
+            <div class="flex gap-4 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+                <a href="#" class="hover:text-white transition-colors">Status</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- WebGL Background Script for Animated Laser & Fog -->
+    <script>
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+        } else {
+            const vsSource = `
+                attribute vec4 aVertexPosition;
+                void main() {
+                    gl_Position = aVertexPosition;
+                }
+            `;
+
+            // Fragment Shader: Animated Fog + Pulsing Laser
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Random and Noise functions for fog generation
+                float random (in vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                float noise(in vec2 st) {
+                    vec2 i = floor(st);
+                    vec2 f = fract(st);
+                    float a = random(i);
+                    float b = random(i + vec2(1.0, 0.0));
+                    float c = random(i + vec2(0.0, 1.0));
+                    float d = random(i + vec2(1.0, 1.0));
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                }
+
+                // Fractal Brownian Motion for layered fog
+                float fbm(in vec2 st) {
+                    float value = 0.0;
+                    float amplitude = 0.5;
+                    for (int i = 0; i < 4; i++) {
+                        value += amplitude * noise(st);
+                        st *= 2.0;
+                        amplitude *= 0.5;
+                    }
+                    return value;
+                }
+
+                void main() {
+                    // Normalize coordinates
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    vec2 uv = st * 2.0 - 1.0;
+                    uv.x *= u_resolution.x / u_resolution.y;
+
+                    // Time variables for animation
+                    float time = u_time * 0.2;
+
+                    // --- Fog Effect ---
+                    // Drifting up and slightly right
+                    vec2 fog_uv1 = uv * 1.5 + vec2(time * 0.2, -time * 0.5);
+                    float fog1 = fbm(fog_uv1);
+
+                    // Drifting up and left, different scale
+                    vec2 fog_uv2 = uv * 2.5 + vec2(-time * 0.3, -time * 0.7);
+                    float fog2 = fbm(fog_uv2 + vec2(5.2, 1.3));
+
+                    // Combine fog layers
+                    float combined_fog = (fog1 + fog2) * 0.4;
+
+                    // --- Laser Beam Effect ---
+                    float dist = abs(uv.x);
+
+                    // Core sharp beam
+                    float core = 0.001 / (dist + 0.0005);
+
+                    // Pulsing glow
+                    float pulse = sin(u_time * 2.0) * 0.5 + 0.5;
+                    float glow = 0.03 / (dist + 0.02) * (0.6 + 0.4 * pulse);
+
+                    // --- Interaction ---
+                    // Fog lights up more when near the center laser
+                    float scatter = combined_fog * smoothstep(1.5, 0.0, dist) * 1.5;
+
+                    // --- Color Assembly ---
+                    vec3 bgColor = vec3(0.01, 0.01, 0.02); // Deep dark background
+                    vec3 fogColor = vec3(0.15, 0.2, 0.4) * combined_fog; // Base blue/grey fog
+                    vec3 laserGlowColor = vec3(0.3, 0.4, 1.0); // Indigo/Blue glow
+                    vec3 laserCoreColor = vec3(1.0, 1.0, 1.0); // White core
+
+                    vec3 finalColor = bgColor + fogColor;
+
+                    // Add laser elements
+                    finalColor += laserGlowColor * glow;
+                    finalColor += laserGlowColor * scatter; // Illuminated fog
+                    finalColor += laserCoreColor * core;
+
+                    // Subtle vignette
+                    finalColor *= smoothstep(2.0, 0.2, length(uv * vec2(0.5, 1.0)));
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            function loadShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error: ' + gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = loadShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const shaderProgram = gl.createProgram();
+            gl.attachShader(shaderProgram, vertexShader);
+            gl.attachShader(shaderProgram, fragmentShader);
+            gl.linkProgram(shaderProgram);
+
+            const positions = new Float32Array([
+                -1.0,  1.0,
+                 1.0,  1.0,
+                -1.0, -1.0,
+                 1.0, -1.0,
+            ]);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+            const vertexPosition = gl.getAttribLocation(shaderProgram, 'aVertexPosition');
+            gl.enableVertexAttribArray(vertexPosition);
+            gl.vertexAttribPointer(vertexPosition, 2, gl.FLOAT, false, 0, 0);
+
+            const uResolutionLocation = gl.getUniformLocation(shaderProgram, "u_resolution");
+            const uTimeLocation = gl.getUniformLocation(shaderProgram, "u_time");
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            let startTime = Date.now();
+            function render() {
+                gl.useProgram(shaderProgram);
+                gl.uniform2f(uResolutionLocation, canvas.width, canvas.height);
+                gl.uniform1f(uTimeLocation, (Date.now() - startTime) / 1000.0);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+    </script>
+</body>
+</html>

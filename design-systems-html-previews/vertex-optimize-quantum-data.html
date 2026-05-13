@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex - Optimize Quantum Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-[#0a0a0a] text-gray-900 antialiased overflow-x-hidden selection:bg-[#d4ff00] selection:text-black font-sans" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+    <!-- WebGL Background Container -->
+    <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 block"></canvas>
+
+    <!-- Main Application Wrapper -->
+    <main class="relative z-10 w-full max-w-[1440px] mx-auto p-4 md:p-8 min-h-screen flex flex-col items-center justify-center">
+
+        <!-- Framed Grid Layout Container -->
+        <div class="bg-white/95 backdrop-blur-3xl w-full rounded-[2.5rem] shadow-2xl relative overflow-hidden gs-reveal-container"
+             style="box-shadow: 0 40px 100px -20px rgba(0,0,0,0.5); background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 48px 48px;">
+
+            <!-- Structural L-Brackets -->
+            <div class="absolute top-6 left-6 w-4 h-4 border-t border-l border-gray-300 pointer-events-none z-20"></div>
+            <div class="absolute top-6 right-6 w-4 h-4 border-t border-r border-gray-300 pointer-events-none z-20"></div>
+            <div class="absolute bottom-6 left-6 w-4 h-4 border-b border-l border-gray-300 pointer-events-none z-20"></div>
+            <div class="absolute bottom-6 right-6 w-4 h-4 border-b border-r border-gray-300 pointer-events-none z-20"></div>
+
+            <!-- Global Outer Border -->
+            <div class="absolute inset-0 border border-gray-200/60 rounded-[2.5rem] pointer-events-none z-20"></div>
+
+            <!-- Navigation -->
+            <header class="flex items-center justify-between p-6 lg:px-10 lg:py-8 border-b border-gray-100 gs-reveal relative z-10 bg-white/50">
+                <div class="flex items-center gap-3 text-xl font-semibold tracking-tight">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 22H22L12 2Z" fill="#111"/>
+                        <path d="M12 2L2 22H12V2Z" fill="#d4ff00"/>
+                    </svg>
+                    Vertex
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
+                    <a href="#" class="text-black px-5 py-1.5 border border-black rounded-full shadow-[0_2px_0_0_rgba(0,0,0,1)] hover:-translate-y-px transition-transform">Hub</a>
+                    <a href="#" class="hover:text-black transition-colors flex items-center gap-1.5">Architects <span class="text-xs bg-gray-100 px-1.5 py-0.5 rounded-md text-gray-600 font-semibold">(82)</span></a>
+                    <a href="#" class="hover:text-black transition-colors flex items-center gap-1.5">Nodes <span class="text-xs bg-gray-100 px-1.5 py-0.5 rounded-md text-gray-600 font-semibold">(904)</span></a>
+                    <a href="#" class="hover:text-black transition-colors flex items-center gap-1.5">Active <span class="text-xs bg-gray-100 px-1.5 py-0.5 rounded-md text-gray-600 font-semibold">(47)</span></a>
+                    <a href="#" class="hover:text-black transition-colors flex items-center gap-1.5">Records <span class="text-xs bg-gray-100 px-1.5 py-0.5 rounded-md text-gray-600 font-semibold">(12)</span></a>
+                    <a href="#" class="hover:text-black transition-colors">Support</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors text-gray-600">
+                        <iconify-icon icon="solar:magnifer-linear" width="20"></iconify-icon>
+                    </button>
+                    <button class="bg-black text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors hidden sm:block">
+                        Connect Node
+                    </button>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <div class="flex flex-col xl:flex-row relative z-10 bg-white/50">
+
+                <!-- Left Hero Panel -->
+                <div class="xl:w-2/5 p-6 lg:p-10 flex flex-col justify-between border-b xl:border-b-0 xl:border-r border-gray-100 gs-reveal">
+                    <div>
+                        <h1 class="text-5xl lg:text-6xl font-semibold tracking-tight uppercase leading-[1.1] mb-6">
+                            Optimize Your <br>
+                            <span class="relative inline-block mt-3 mb-2">
+                                <span class="absolute inset-0 border-2 border-black rounded-full shadow-[0_4px_0_0_rgba(0,0,0,1)] transform -rotate-2"></span>
+                                <span class="relative px-6 py-1.5 inline-block bg-[#d4ff00] rounded-full transform rotate-1">QUANTUM</span>
+                            </span>
+                            <br> Matrix!
+                        </h1>
+                    </div>
+
+                    <!-- Highlight Card -->
+                    <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden mt-8 group isolate">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_3840w.webp" alt="Digital Asset" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10 pointer-events-none"></div>
+
+                        <!-- Top Tag -->
+                        <div class="absolute top-5 left-5 z-20 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-medium px-4 py-2 rounded-full flex items-center gap-2">
+                            <span>11 : 24 : 58 remaining</span>
+                        </div>
+                        <button class="absolute top-5 right-5 z-20 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="20"></iconify-icon>
+                        </button>
+
+                        <!-- Bottom Control Pill -->
+                        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-[85%] z-20 bg-[#d4ff00] p-2 rounded-[1.25rem] flex items-center justify-between border border-black/10 shadow-xl">
+                            <button class="w-10 h-10 bg-black text-[#d4ff00] rounded-full flex items-center justify-center hover:scale-95 transition-transform">
+                                <iconify-icon icon="solar:alt-arrow-left-linear" width="20"></iconify-icon>
+                            </button>
+                            <span class="font-semibold text-sm tracking-tight">Neural Core #72</span>
+                            <button class="w-10 h-10 bg-black text-[#d4ff00] rounded-full flex items-center justify-center hover:scale-95 transition-transform">
+                                <iconify-icon icon="solar:alt-arrow-right-linear" width="20"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <!-- Dots -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-white/40"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-white/40"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Panel (Complex Geometry) -->
+                <div class="xl:w-3/5 p-6 lg:p-10 relative flex flex-col gs-reveal overflow-hidden">
+
+                    <!-- Notification Banner -->
+                    <div class="inline-flex items-center gap-2 bg-[#a3e635] text-black px-4 py-2 rounded-full text-xs font-semibold tracking-wide mb-8 w-max self-start shadow-sm border border-[#84cc16]/20">
+                        <iconify-icon icon="solar:star-fall-linear" width="16"></iconify-icon>
+                        A new protocol verified in the ledger!
+                    </div>
+
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 relative h-full">
+
+                        <!-- Stats Column -->
+                        <div class="flex flex-col gap-6 relative z-10 justify-between">
+
+                            <!-- Yellow Stat Block -->
+                            <div class="bg-[#d4ff00] rounded-tl-[8rem] rounded-bl-[8rem] rounded-tr-[1.5rem] rounded-br-[1.5rem] p-10 relative flex flex-col justify-center items-end text-right min-h-[280px]">
+                                <div class="absolute top-6 right-6 w-4 h-4 border-t-2 border-r-2 border-black/20"></div>
+                                <div class="absolute bottom-6 left-12 w-4 h-4 border-b-2 border-l-2 border-black/20"></div>
+
+                                <h2 class="text-6xl font-semibold tracking-tighter mb-2">120+</h2>
+                                <p class="text-sm font-medium w-48 text-black/80 leading-snug">Active architects with synchronized networks ready for deployment.</p>
+
+                                <div class="absolute left-8 top-1/2 -translate-y-1/2 flex -space-x-3">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg" class="w-10 h-10 rounded-full border-2 border-[#d4ff00] object-cover">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" class="w-10 h-10 rounded-full border-2 border-[#d4ff00] object-cover">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eca707cc-a5b7-439a-b4fd-247f6106c2e1_1600w.jpg" class="w-10 h-10 rounded-full border-2 border-[#d4ff00] object-cover">
+                                </div>
+                            </div>
+
+                            <!-- List Indicators -->
+                            <div class="flex flex-col gap-3 pl-6 border-l border-gray-200 py-2">
+                                <div class="text-sm font-medium flex items-center gap-3 text-gray-500 hover:text-black cursor-default transition-colors"><span class="text-xs">(01)</span> Architect of the sequence</div>
+                                <div class="text-sm font-semibold flex items-center gap-3 text-black border-b-2 border-black w-max pb-0.5"><span class="text-gray-400 text-xs font-medium">(02)</span> Leading Architects</div>
+                                <div class="text-sm font-medium flex items-center gap-3 text-gray-500 hover:text-black cursor-default transition-colors"><span class="text-xs">(03)</span> Active Frequencies</div>
+                            </div>
+
+                            <!-- Black Stat Block -->
+                            <div class="bg-[#111] text-white rounded-tl-[8rem] rounded-bl-[8rem] rounded-tr-[1.5rem] rounded-br-[1.5rem] p-10 relative flex flex-col justify-center min-h-[280px]">
+                                <div class="absolute top-6 left-12 w-4 h-4 border-t-2 border-l-2 border-white/20"></div>
+                                <div class="absolute bottom-6 right-6 w-4 h-4 border-b-2 border-r-2 border-white/20"></div>
+
+                                <h2 class="text-6xl font-semibold tracking-tighter mb-2 text-center pr-12">850+</h2>
+                                <p class="text-sm text-gray-400 w-48 text-center pr-12 mx-auto leading-snug">Verified and secure data nodes for infrastructure scaling.</p>
+                            </div>
+
+                            <button class="mt-2 px-6 py-2.5 border border-black rounded-full w-max text-sm font-semibold hover:bg-black hover:text-white transition-colors">
+                                Explore
+                            </button>
+                        </div>
+
+                        <!-- Complex Grid Masked Image -->
+                        <div class="absolute inset-y-0 right-0 w-[65%] h-full z-0 hidden md:grid grid-cols-3 grid-rows-4 gap-1 p-4 bg-white/50 backdrop-blur-sm">
+                            <!-- Utilizing CSS Object Position to slice one image seamlessly across grid items -->
+                            <!-- Row 1 -->
+                            <div class="rounded-br-[3rem] overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:0%; top:0%;">
+                            </div>
+                            <div class="rounded-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-100%; top:0%;">
+                            </div>
+                            <div class="rounded-l-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-200%; top:0%;">
+                            </div>
+
+                            <!-- Row 2 -->
+                            <div class="rounded-r-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:0%; top:-100%;">
+                            </div>
+                            <div class="rounded-xl overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-100%; top:-100%;">
+                                <!-- Overlay Glass Element -->
+                                <div class="absolute inset-0 bg-black/40 backdrop-blur-md flex flex-col items-center justify-center text-white p-2">
+                                    <iconify-icon icon="solar:round-alt-arrow-up-linear" width="24" class="mb-1 opacity-80"></iconify-icon>
+                                    <span class="text-xl font-bold tracking-tight">13</span>
+                                </div>
+                            </div>
+                            <div class="rounded-l-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-200%; top:-100%;">
+                            </div>
+
+                            <!-- Row 3 -->
+                            <div class="rounded-tr-[3rem] overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:0%; top:-200%;">
+                            </div>
+                            <div class="rounded-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-100%; top:-200%;">
+                            </div>
+                            <div class="rounded-l-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-200%; top:-200%;">
+                            </div>
+
+                            <!-- Row 4 -->
+                            <div class="rounded-t-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:0%; top:-300%;">
+                            </div>
+                            <div class="rounded-t-full overflow-hidden relative shadow-sm border border-black/5">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/65695f80-23f9-46ee-8487-cbb6c93cc48b_3840w.webp" class="absolute w-[300%] h-[400%] max-w-none object-cover" style="left:-100%; top:-300%;">
+                            </div>
+                            <div class="rounded-tl-[3rem] overflow-hidden relative shadow-sm border border-black/5 bg-gray-50 flex items-center justify-center p-4 text-center">
+                                <!-- Empty decorative cell -->
+                                <div class="w-2 h-2 rounded-full bg-black/20"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Info Section -->
+            <section class="p-6 lg:p-10 border-t border-gray-100 bg-white/70 relative z-10 gs-reveal">
+
+                <div class="flex flex-col xl:flex-row gap-8 lg:gap-12 items-start xl:items-center border-b border-gray-100 pb-10">
+                    <!-- Title Pill -->
+                    <div class="bg-gray-50/80 px-8 py-3.5 rounded-[1.5rem] shrink-0 border border-gray-200/60 shadow-sm">
+                        <h3 class="text-xl font-semibold tracking-tight uppercase text-gray-900">Leading Architects</h3>
+                    </div>
+
+                    <p class="text-sm text-gray-500 max-w-md font-medium leading-relaxed">
+                        Within this cluster, you can monitor the primary architects of the current sequence and evaluate their processing benchmarks. System syncs constantly.
+                    </p>
+
+                    <!-- FAQ Pill -->
+                    <div class="xl:ml-auto border border-gray-200 bg-white rounded-full p-1.5 pr-6 flex items-center gap-4 hover:border-gray-300 hover:shadow-sm transition-all cursor-pointer group">
+                        <span class="text-[10px] font-bold bg-gray-100 px-2.5 py-1.5 rounded-full text-gray-600 tracking-wide">DOCS</span>
+                        <span class="text-sm font-medium text-gray-800">How is the benchmark calculated?</span>
+                        <div class="w-8 h-8 rounded-full overflow-hidden ml-2 ring-2 ring-white shadow-sm">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/77415a2e-dcbc-4748-a29d-fced4821881a_1600w.jpg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creator Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+                    <div class="flex items-center gap-4 p-2 pr-6 border border-gray-200/80 bg-white rounded-full hover:shadow-md hover:border-gray-300 transition-all cursor-pointer group">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform">
+                        <span class="font-semibold text-sm flex-1 text-gray-800">Silas Thorne</span>
+                        <span class="text-xs text-gray-400 font-medium">(1)</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 pr-6 border border-gray-200/80 bg-white rounded-full hover:shadow-md hover:border-gray-300 transition-all cursor-pointer group">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform">
+                        <span class="font-semibold text-sm flex-1 text-gray-800">Maya Lin</span>
+                        <span class="text-xs text-gray-400 font-medium">(2)</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 pr-6 border border-gray-200/80 bg-white rounded-full hover:shadow-md hover:border-gray-300 transition-all cursor-pointer group">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e534354d-c5f2-4399-a1d9-2f50338e8c47_1600w.jpg" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform">
+                        <span class="font-semibold text-sm flex-1 text-gray-800">Kaelen Voss</span>
+                        <span class="text-xs text-gray-400 font-medium">(3)</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 pr-6 border border-gray-200/80 bg-white rounded-full hover:shadow-md hover:border-gray-300 transition-all cursor-pointer group">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eca707cc-a5b7-439a-b4fd-247f6106c2e1_1600w.jpg" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform">
+                        <span class="font-semibold text-sm flex-1 text-gray-800">Nova Chen</span>
+                        <span class="text-xs text-gray-400 font-medium">(4)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom CTA Footer -->
+            <footer class="bg-gray-50/50 border-t border-gray-200/80 p-6 lg:p-12 relative z-10 gs-reveal">
+                <div class="text-center max-w-2xl mx-auto flex flex-col items-center py-12">
+                    <h2 class="text-3xl lg:text-4xl font-semibold tracking-tight uppercase mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                        Deploy a
+                        <span class="relative inline-block px-8 py-2 border-2 border-black rounded-full shadow-[0_4px_0_0_rgba(0,0,0,1)] bg-white transform -rotate-1">
+                            <span class="absolute -top-3 -right-3 w-6 h-6 bg-[#d4ff00] rounded-full border border-black flex items-center justify-center">
+                                <iconify-icon icon="solar:star-bold" width="12" class="text-black"></iconify-icon>
+                            </span>
+                            NODE!
+                        </span>
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-8 font-medium max-w-lg leading-relaxed">
+                        Integrate your clusters onto a quantum-encrypted framework overseen by the consensus protocol. Begin your initialization phase today.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <button class="px-6 py-2.5 border border-gray-300 bg-white rounded-full text-sm font-semibold hover:border-black transition-colors text-gray-700 hover:text-black shadow-sm">
+                            Read Docs
+                        </button>
+                        <button class="px-6 py-2.5 bg-black text-white rounded-full text-sm font-semibold hover:bg-gray-800 transition-colors shadow-md">
+                            Start Sequence
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400 font-medium">
+                    <p>© 2025, Vertex Framework. All sequences active.</p>
+                    <button class="flex items-center gap-1.5 hover:text-black transition-colors" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                        Page upper <iconify-icon icon="solar:alt-arrow-up-linear" width="16"></iconify-icon>
+                    </button>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        // WebGL Particle Field Implementation
+        const initWebGL = () => {
+            const canvas = document.querySelector('#webgl-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+            // Clamp DPR to max 2 for performance while maintaining crispness
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const resize = () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                if(camera) {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                }
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            const scene = new THREE.Scene();
+            // Dark fog to fade particles in the distance softly
+            scene.fog = new THREE.FogExp2(0x0a0a0a, 0.0015);
+
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 40;
+
+            // Geometry construction
+            const particlesCount = 3000;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particlesCount * 3);
+            const randoms = new Float32Array(particlesCount);
+
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                // Wide spread across x and y, deep spread on z
+                positions[i] = (Math.random() - 0.5) * 150;
+                positions[i+1] = (Math.random() - 0.5) * 150;
+                positions[i+2] = (Math.random() - 0.5) * 100 - 20;
+                randoms[i/3] = Math.random();
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('aRandom', new THREE.BufferAttribute(randoms, 1));
+
+            // Custom Shader for soft dots and breathing pulse
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uColor: { value: new THREE.Color('#3a3a3a') } // Subtle technical grey
+                },
+                vertexShader: `
+                    uniform float uTime;
+                    attribute float aRandom;
+                    varying float vAlpha;
+
+                    void main() {
+                        vec4 modelPosition = modelMatrix * vec4(position, 1.0);
+
+                        // Slow breathing pulse affecting Z position
+                        float pulse = sin(uTime * 0.3 + aRandom * 10.0) * 3.0;
+                        modelPosition.z += pulse;
+
+                        vec4 viewPosition = viewMatrix * modelPosition;
+                        gl_Position = projectionMatrix * viewPosition;
+
+                        // Dynamic point size based on depth and pulse
+                        float size = (3.0 + aRandom * 3.0 + sin(uTime * 0.5)*1.0);
+                        gl_PointSize = size * (20.0 / -viewPosition.z);
+
+                        vAlpha = 0.5 + sin(uTime * 0.5 + aRandom * 5.0) * 0.3; // Alpha pulse
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 uColor;
+                    varying float vAlpha;
+
+                    void main() {
+                        // Soft circle fade logic
+                        float dist = distance(gl_PointCoord, vec2(0.5));
+                        if(dist > 0.5) discard;
+
+                        // Soft edge
+                        float strength = (0.5 - dist) * 2.0;
+                        gl_FragColor = vec4(uColor, strength * vAlpha * 0.4); // Keep overall opacity low
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // Pointer drift interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            const clock = new THREE.Clock();
+
+            const tick = () => {
+                const elapsedTime = clock.getElapsedTime();
+                material.uniforms.uTime.value = elapsedTime;
+
+                // Ease pointer tracking
+                targetX += (mouseX - targetX) * 0.05;
+                targetY += (mouseY - targetY) * 0.05;
+
+                // Subtle parallax camera drift
+                camera.position.x = targetX * 5;
+                camera.position.y = targetY * 5;
+                camera.lookAt(scene.position);
+
+                // Extremely slow rotation
+                particles.rotation.y = elapsedTime * 0.01;
+                particles.rotation.z = elapsedTime * 0.005;
+
+                renderer.render(scene, camera);
+                window.requestAnimationFrame(tick);
+            };
+            tick();
+        };
+
+        // Initialize WebGL
+        if(typeof THREE !== 'undefined') {
+            initWebGL();
+        }
+
+        // GSAP Animations Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Main container entry
+        gsap.from(".gs-reveal-container", {
+            y: 60,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        // Staggered reveals for internal sections
+        gsap.utils.toArray('.gs-reveal').forEach((elem, i) => {
+            gsap.from(elem, {
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out",
+                delay: i === 0 ? 0.5 : 0 // slight delay for the first item (header/hero)
+            });
+        });
+
+        // Specific pop animation for the highlighted text
+        gsap.from("h1 span.inline-block", {
+            scale: 0.8,
+            rotation: -15,
+            opacity: 0,
+            duration: 1.2,
+            ease: "elastic.out(1, 0.5)",
+            delay: 1
+        });
+    </script>
+</body>
+</html>

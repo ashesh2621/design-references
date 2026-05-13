@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archival Transit Pass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Newsreader', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            accent: '#8A3324', // Subdued oxblood
+                            paper: '#EBE6DA', // Warm aged paper
+                            dark: '#0A0A0A',
+                            ink: '#2C2824', // Muted ink
+                            grime: '#A9A293'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-brand-ink min-h-screen w-full flex items-center justify-center overflow-hidden font-serif selection:bg-brand-accent selection:text-white relative">
+
+    <!-- Container Lines & Structural Background -->
+    <div class="absolute inset-0 pointer-events-none flex justify-between px-8 md:px-24 opacity-20">
+        <div class="w-px h-full border-l border-dashed border-white/30 relative">
+            <div class="absolute top-8 -left-1 w-2 h-2 border border-white/50"></div>
+        </div>
+        <div class="w-px h-full border-l border-dashed border-white/30"></div>
+        <div class="w-px h-full border-l border-dashed border-white/30"></div>
+        <div class="w-px h-full border-l border-dashed border-white/30 relative">
+             <div class="absolute bottom-8 -left-1 w-2 h-2 border border-white/50"></div>
+        </div>
+    </div>
+
+    <!-- Main Ticket Container with 3D perspective -->
+    <div id="scene" class="w-full max-w-6xl p-4 md:p-8 perspective-[2000px] z-10 relative">
+
+        <!-- Border Gradient Glow -->
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 via-transparent to-white/5 rounded-2xl blur-xl opacity-60 pointer-events-none"></div>
+
+        <!-- The Ticket (No Outline, Paper Base) -->
+        <div id="ticket" class="w-full bg-brand-paper rounded-xl shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] flex flex-col md:flex-row relative overflow-hidden transition-transform duration-200 ease-out" style="transform-style: preserve-3d; --mx: 50%; --my: 50%;">
+
+            <!-- Layer 1: Fine Archival Paper Grain -->
+            <div class="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-multiply z-0" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+            <!-- Layer 2: WebGL-style Parallax Dirt & Stains -->
+            <div class="absolute -inset-[20%] opacity-[0.15] pointer-events-none mix-blend-color-burn z-0 transition-transform duration-100 ease-out" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 400 400%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22dirt%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.003%22 numOctaves=%225%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23dirt)%22/%3E%3C/svg%3E'); transform: translate(calc((var(--mx) - 50%) * -0.05), calc((var(--my) - 50%) * -0.05));"></div>
+
+            <!-- Layer 3: Crease / Wear Shadows -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/5 opacity-50 pointer-events-none z-0"></div>
+
+            <!-- Layer 4: Interactive Volumetric Glare -->
+            <div id="glare" class="absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-300 z-50 mix-blend-overlay" style="transform: translateZ(1px); background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 50%);"></div>
+
+            <!-- LEFT SECTION (Main Pass) -->
+            <div class="flex-1 flex flex-col relative z-10">
+                <div class="p-8 md:p-12 flex-1 flex flex-col justify-between">
+
+                    <!-- Header -->
+                    <div class="flex justify-between items-start w-full mb-12">
+                        <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest font-medium">Manifest Folio</span>
+                        <div class="flex gap-4 items-start text-xs font-mono text-brand-ink/50">
+                            <span>ARC-7729104</span>
+                            <!-- Structural corner marks -->
+                            <div class="grid grid-cols-2 gap-8 opacity-60">
+                                <div class="w-2 h-2 border-t border-l border-brand-accent"></div>
+                                <div class="w-2 h-2 border-t border-r border-brand-accent"></div>
+                                <div class="w-2 h-2 border-b border-l border-brand-accent"></div>
+                                <div class="w-2 h-2 border-b border-r border-brand-accent"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Destinations -->
+                    <div class="flex items-center justify-between w-full pr-0 md:pr-24 relative">
+                        <div class="flex flex-col">
+                            <span class="text-7xl md:text-9xl font-semibold tracking-tighter leading-none text-brand-ink">CDG</span>
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mt-4">Paris Charles de Gaulle</span>
+                        </div>
+
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-4xl text-brand-accent mx-4 md:mx-0"></iconify-icon>
+
+                        <div class="flex flex-col">
+                            <span class="text-7xl md:text-9xl font-semibold tracking-tighter leading-none text-brand-ink">HND</span>
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mt-4">Tokyo Haneda Int.</span>
+                        </div>
+
+                        <!-- Globe & Vertical Barcode area -->
+                        <div class="hidden md:flex flex-col items-end absolute right-0 top-0 h-full">
+                            <iconify-icon icon="solar:global-linear" class="text-4xl text-brand-ink opacity-40 mb-12"></iconify-icon>
+
+                            <div class="flex h-full items-center gap-2">
+                                <!-- Simulated Vertical Barcode -->
+                                <div class="flex h-48 w-12 gap-[2px] opacity-70">
+                                    <div class="w-[3px] h-full bg-brand-ink"></div>
+                                    <div class="w-[1px] h-full bg-brand-ink"></div>
+                                    <div class="w-[4px] h-full bg-brand-ink"></div>
+                                    <div class="w-[2px] h-full bg-brand-ink"></div>
+                                    <div class="w-[1px] h-full bg-brand-ink"></div>
+                                    <div class="w-[3px] h-full bg-brand-ink"></div>
+                                    <div class="w-[1px] h-full bg-brand-ink"></div>
+                                    <div class="w-[5px] h-full bg-brand-ink"></div>
+                                    <div class="w-[2px] h-full bg-brand-ink"></div>
+                                    <div class="w-[1px] h-full bg-brand-ink"></div>
+                                    <div class="w-[3px] h-full bg-brand-ink"></div>
+                                    <div class="w-[2px] h-full bg-brand-ink"></div>
+                                    <div class="w-[4px] h-full bg-brand-ink"></div>
+                                    <div class="w-[1px] h-full bg-brand-ink"></div>
+                                    <div class="w-[2px] h-full bg-brand-ink"></div>
+                                    <div class="w-[3px] h-full bg-brand-ink"></div>
+                                </div>
+                                <span class="text-xs font-mono text-brand-ink/50 rotate-180" style="writing-mode: vertical-rl;">22 NOV 04K - AT 802</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8 mt-16 md:mt-24 w-full md:w-4/5">
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Traveler</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink mt-1">ELARA V.</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Embarkation</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink mt-1">21:45</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Date</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink mt-1">Nov 22</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Portal</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink mt-1">K4</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Priority</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink mt-1">I</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Assignment</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink mt-1">04K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oxblood Bottom Strip -->
+                <div class="w-full bg-brand-accent py-3 px-8 md:px-12 flex justify-between items-center text-xs font-mono text-white/80 uppercase tracking-widest relative z-10 border-t border-brand-accent">
+                    <span>Record: Verified</span>
+                    <span class="hidden md:inline">Term 2 &rarr; Int</span>
+                    <span class="hidden md:inline">Vsl B787-9</span>
+                    <span class="hidden md:inline">Wgt 2PC / 32KG</span>
+                    <span>Logged 18.Nov.2024</span>
+                </div>
+            </div>
+
+            <!-- Perforation Divider -->
+            <div class="hidden md:flex flex-col justify-center items-center w-8 relative z-20 shrink-0">
+                <div class="h-full w-px border-l-2 border-dashed border-brand-ink/20 absolute left-1/2 -translate-x-1/2"></div>
+                <!-- Cutouts -->
+                <div class="w-8 h-8 rounded-full bg-brand-dark absolute top-0 -translate-y-1/2 shadow-inner"></div>
+                <div class="w-8 h-8 rounded-full bg-brand-dark absolute bottom-0 translate-y-1/2 shadow-inner"></div>
+            </div>
+
+            <!-- RIGHT SECTION (Tear-off Slip) -->
+            <div class="w-full md:w-80 flex flex-col relative z-10 border-t md:border-t-0 border-dashed border-brand-ink/20">
+                <div class="p-8 md:p-10 flex-1 flex flex-col">
+
+                    <span class="text-xs font-mono text-brand-ink/50 uppercase tracking-widest mb-10 text-right md:text-left w-full">Archive Copy</span>
+
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest mb-2 border-b border-brand-ink/10 pb-1">Traveler</span>
+                            <span class="text-xl font-medium tracking-tight text-brand-ink mt-1">ELARA V.</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full border-2 border-brand-accent flex items-center justify-center mt-1">
+                            <div class="w-3 h-3 bg-brand-accent rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Barcode -->
+                    <div class="flex w-full h-12 gap-[2px] opacity-70 mb-10">
+                        <div class="w-[2px] h-full bg-brand-ink"></div>
+                        <div class="w-[4px] h-full bg-brand-ink"></div>
+                        <div class="w-[1px] h-full bg-brand-ink"></div>
+                        <div class="w-[3px] h-full bg-brand-ink"></div>
+                        <div class="w-[2px] h-full bg-brand-ink"></div>
+                        <div class="w-[5px] h-full bg-brand-ink"></div>
+                        <div class="w-[1px] h-full bg-brand-ink"></div>
+                        <div class="w-[2px] h-full bg-brand-ink"></div>
+                        <div class="w-[1px] h-full bg-brand-ink"></div>
+                        <div class="w-[4px] h-full bg-brand-ink"></div>
+                        <div class="w-[2px] h-full bg-brand-ink"></div>
+                        <div class="w-[3px] h-full bg-brand-ink"></div>
+                        <div class="w-[1px] h-full bg-brand-ink"></div>
+                        <div class="w-[2px] h-full bg-brand-ink"></div>
+                        <div class="w-[4px] h-full bg-brand-ink"></div>
+                        <div class="w-[1px] h-full bg-brand-ink"></div>
+                        <div class="w-[3px] h-full bg-brand-ink"></div>
+                        <div class="w-[2px] h-full bg-brand-ink"></div>
+                        <div class="w-[1px] h-full bg-brand-ink"></div>
+                        <div class="w-[4px] h-full bg-brand-ink"></div>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="text-3xl font-semibold tracking-tight text-brand-ink">CDG</span>
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-xl text-brand-accent"></iconify-icon>
+                        <span class="text-3xl font-semibold tracking-tight text-brand-ink">HND</span>
+                    </div>
+
+                    <div class="flex flex-col gap-6 w-full">
+                        <div class="flex justify-between items-end border-b border-brand-ink/10 pb-2">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest">Assignment</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink">04K</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-brand-ink/10 pb-2">
+                            <span class="text-xs font-mono text-brand-ink/60 uppercase tracking-widest">Departure</span>
+                            <span class="text-2xl font-medium tracking-tight text-brand-ink">22:30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dark Bottom Strip -->
+                <div class="w-full bg-[#161412] py-3 px-8 md:px-10 flex justify-between items-center text-xs font-mono text-white/30 uppercase tracking-widest">
+                    <span>Archival Transit</span>
+                    <span>Vol. 24</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const scene = document.getElementById('scene');
+        const ticket = document.getElementById('ticket');
+        const glare = document.getElementById('glare');
+
+        // Interaction logic for WebGL-like 3D feel and material reaction
+        scene.addEventListener('mousemove', (e) => {
+            const rect = scene.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Normalize coordinates from -1 to 1
+            const xNorm = (x / rect.width) * 2 - 1;
+            const yNorm = (y / rect.height) * 2 - 1;
+
+            // Maximum rotation in degrees
+            const maxRotateX = 5;
+            const maxRotateY = 5;
+
+            // Calculate rotation
+            const rotateX = yNorm * -maxRotateX;
+            const rotateY = xNorm * maxRotateY;
+
+            // Apply transform to ticket
+            ticket.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            // Update CSS variables for shader-like dirt parallax and dynamic glare
+            const mouseXPercent = (x / rect.width) * 100;
+            const mouseYPercent = (y / rect.height) * 100;
+            ticket.style.setProperty('--mx', `${mouseXPercent}%`);
+            ticket.style.setProperty('--my', `${mouseYPercent}%`);
+
+            glare.style.opacity = '1';
+        });
+
+        scene.addEventListener('mouseleave', () => {
+            // Reset to default on mouse leave
+            ticket.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            ticket.style.setProperty('--mx', `50%`);
+            ticket.style.setProperty('--my', `50%`);
+            glare.style.opacity = '0';
+        });
+    </script>
+</body>
+</html>

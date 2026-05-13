@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>In‑Room Menu / Service</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></head>
+<body class="bg-[#F8F8F8] text-slate-900 font-[Inter] antialiased selection:bg-[#913d43]/10 selection:text-[#913d43]">
+  <!-- App Container -->
+  <div class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 border-b border-slate-200/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="h-16 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-[#913d43]/10 text-[#913d43] grid place-items-center font-semibold tracking-tight">
+              <span class="text-sm">IR</span>
+            </div>
+            <div>
+              <h1 class="text-[20px] sm:text-[22px] font-semibold tracking-tight">In‑Room Service</h1>
+              <p class="text-[12px] sm:text-[13px] text-slate-500">Tap a category, explore, and order instantly</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Dietary Filters Trigger -->
+            <button id="filtersBtn" class="hidden sm:flex items-center gap-2 px-3 h-9 rounded-md border border-slate-200/80 bg-white hover:bg-slate-50 hover:border-slate-300 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></svg>
+              <span class="text-sm font-medium">Filters</span>
+            </button>
+
+            <!-- Voice Command -->
+            <button id="voiceBtn" class="hidden sm:inline-flex items-center gap-2 px-3 h-9 rounded-md border border-slate-200/80 bg-white hover:bg-slate-50 hover:border-slate-300 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1v11a3 3 0 0 0 6 0V6a6 6 0 1 0-12 0v6a9 9 0 0 0 9 9h3"/></svg>
+              <span class="text-sm font-medium">Voice</span>
+            </button>
+
+            <!-- Cart -->
+            <button id="cartIcon" class="relative group h-10 w-10 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50 transition-all grid place-items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5.5 h-5.5 text-slate-700 group-hover:text-[#913d43] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 12.39A2 2 0 0 0 9.62 15H19a2 2 0 0 0 2-1.65l1-5.35H6"/></svg>
+              <span id="cartBadge" class="absolute -top-1 -right-1 text-[11px] leading-none px-1.5 py-1 rounded-full bg-[#913d43] text-white shadow-sm hidden">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4 pb-28">
+      <!-- Pull to Refresh -->
+      <div id="pullToRefresh" class="overflow-hidden h-0 flex items-center justify-center text-slate-500 text-sm transition-[height] duration-300">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="M22 3 12 13"/></svg>
+          <span>Refreshing menu...</span>
+        </div>
+      </div>
+
+      <!-- Recent / Favorites Carousel -->
+      <section class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[18px] sm:text-[20px] font-semibold tracking-tight">Quick Access</h2>
+          <button id="recentClear" class="text-[13px] text-slate-500 hover:text-slate-700">Clear</button>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
+          <button class="min-w-[160px] snap-start flex items-center gap-3 px-3 py-2 rounded-md border border-slate-200/80 bg-white hover:shadow-sm transition-all">
+            <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=500&auto=format&fit=crop" alt="" class="w-9 h-9 rounded object-cover"/>
+            <div class="text-left">
+              <div class="text-[14px] font-medium">Avocado Toast</div>
+              <div class="text-[12px] text-slate-500">$10.50 • Favorite</div>
+            </div>
+          </button>
+          <button class="min-w-[160px] snap-start flex items-center gap-3 px-3 py-2 rounded-md border border-slate-200/80 bg-white hover:shadow-sm transition-all">
+            <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" alt="" class="w-9 h-9 rounded object-cover"/>
+            <div class="text-left">
+              <div class="text-[14px] font-medium">Cappuccino</div>
+              <div class="text-[12px] text-slate-500">$4.20 • Recent</div>
+            </div>
+          </button>
+          <button class="min-w-[160px] snap-start flex items-center gap-3 px-3 py-2 rounded-md border border-slate-200/80 bg-white hover:shadow-sm transition-all">
+            <img src="https://images.unsplash.com/photo-1642615835477-d303d7dc9ee9?w=1080&q=80" alt="" class="w-9 h-9 rounded object-cover"/>
+            <div class="text-left">
+              <div class="text-[14px] font-medium">Fruit Bowl</div>
+              <div class="text-[12px] text-slate-500">$8.00 • Recent</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Dietary Filters -->
+      <section class="mb-5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[13px] text-slate-600">Dietary:</span>
+          <button data-filter="veg" class="diet-pill px-3 py-1.5 rounded-full border border-slate-200/80 bg-white text-[13px] hover:border-slate-300 hover:bg-slate-50 transition-colors">Vegetarian</button>
+          <button data-filter="vegan" class="diet-pill px-3 py-1.5 rounded-full border border-slate-200/80 bg-white text-[13px] hover:border-slate-300 hover:bg-slate-50 transition-colors">Vegan</button>
+          <button data-filter="glutenfree" class="diet-pill px-3 py-1.5 rounded-full border border-slate-200/80 bg-white text-[13px] hover:border-slate-300 hover:bg-slate-50 transition-colors">Gluten‑Free</button>
+          <button id="clearFilters" class="ml-1 text-[13px] text-slate-500 hover:text-slate-700">Reset</button>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[18px] sm:text-[20px] font-semibold tracking-tight">Categories</h2>
+          <div class="text-[12px] text-slate-500">Swipe to browse</div>
+        </div>
+
+        <div id="categories" class="relative">
+          <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar">
+            <!-- Food -->
+            <button data-cat="food" class="group snap-center min-w-[80%] sm:min-w-[360px] bg-white rounded-xl border border-slate-200/70 shadow-sm hover:shadow transition-all active:scale-[0.99] overflow-hidden">
+              <div class="relative h-36">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-black/0"></div>
+                <div class="absolute bottom-3 left-3 pr-3 flex items-center gap-2">
+                  <div class="w-9 h-9 rounded-md bg-white/90 text-[#913d43] grid place-items-center shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20"/><path d="M7 7h10a5 5 0 0 1-10 0Z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-white text-[18px] sm:text-[20px] font-semibold tracking-tight">Food</div>
+                    <div class="mt-0.5 inline-block border-b-2 border-[#913d43] w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Beverages -->
+            <button data-cat="beverages" class="group snap-center min-w-[80%] sm:min-w-[360px] bg-white rounded-xl border border-slate-200/70 shadow-sm hover:shadow transition-all active:scale-[0.99] overflow-hidden">
+              <div class="relative h-36">
+                <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-black/0"></div>
+                <div class="absolute bottom-3 left-3 pr-3 flex items-center gap-2">
+                  <div class="w-9 h-9 rounded-md bg-white/90 text-[#913d43] grid place-items-center shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18"/><path d="M19 3 16 15a4 4 0 1 1-8 0L5 3"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-white text-[18px] sm:text-[20px] font-semibold tracking-tight">Beverages</div>
+                    <div class="mt-0.5 inline-block border-b-2 border-[#913d43] w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Housekeeping -->
+            <button data-cat="housekeeping" class="group snap-center min-w-[80%] sm:min-w-[360px] bg-white rounded-xl border border-slate-200/70 shadow-sm hover:shadow transition-all active:scale-[0.99] overflow-hidden">
+              <div class="relative h-36">
+                <img src="https://images.unsplash.com/photo-1635151227785-429f420c6b9d?w=1080&q=80" class="absolute inset-0 w-full h-full object-cover" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-black/0"></div>
+                <div class="absolute bottom-3 left-3 pr-3 flex items-center gap-2">
+                  <div class="w-9 h-9 rounded-md bg-white/90 text-[#913d43] grid place-items-center shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 3 6 6"/><path d="M19 5 5 19"/><path d="M5 15v4h4"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-white text-[18px] sm:text-[20px] font-semibold tracking-tight">Housekeeping</div>
+                    <div class="mt-0.5 inline-block border-b-2 border-[#913d43] w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Spa -->
+            <button data-cat="spa" class="group snap-center min-w-[80%] sm:min-w-[360px] bg-white rounded-xl border border-slate-200/70 shadow-sm hover:shadow transition-all active:scale-[0.99] overflow-hidden">
+              <div class="relative h-36">
+                <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-black/0"></div>
+                <div class="absolute bottom-3 left-3 pr-3 flex items-center gap-2">
+                  <div class="w-9 h-9 rounded-md bg-white/90 text-[#913d43] grid place-items-center shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 21h10"/><path d="M12 3s-6 7-6 11a6 6 0 1 0 12 0c0-4-6-11-6-11Z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-white text-[18px] sm:text-[20px] font-semibold tracking-tight">Spa</div>
+                    <div class="mt-0.5 inline-block border-b-2 border-[#913d43] w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Laundry -->
+            <button data-cat="laundry" class="group snap-center min-w-[80%] sm:min-w-[360px] bg-white rounded-xl border border-slate-200/70 shadow-sm hover:shadow transition-all active:scale-[0.99] overflow-hidden">
+              <div class="relative h-36">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-black/0"></div>
+                <div class="absolute bottom-3 left-3 pr-3 flex items-center gap-2">
+                  <div class="w-9 h-9 rounded-md bg-white/90 text-[#913d43] grid place-items-center shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-white text-[18px] sm:text-[20px] font-semibold tracking-tight">Laundry</div>
+                    <div class="mt-0.5 inline-block border-b-2 border-[#913d43] w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Extras -->
+            <button data-cat="extras" class="group snap-center min-w-[80%] sm:min-w-[360px] bg-white rounded-xl border border-slate-200/70 shadow-sm hover:shadow transition-all active:scale-[0.99] overflow-hidden">
+              <div class="relative h-36">
+                <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-black/0"></div>
+                <div class="absolute bottom-3 left-3 pr-3 flex items-center gap-2">
+                  <div class="w-9 h-9 rounded-md bg-white/90 text-[#913d43] grid place-items-center shadow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 2 4 4 1-3 3 .5 4.5L12 13l-3.5 2.5.5-4.5-3-3 4-1 2-4Z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-white text-[18px] sm:text-[20px] font-semibold tracking-tight">Extras</div>
+                    <div class="mt-0.5 inline-block border-b-2 border-[#913d43] w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Recommendations -->
+      <section class="mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[16px] sm:text-[18px] font-semibold tracking-tight">You might like</h3>
+          <span class="text-[12px] text-slate-500">Based on your preferences</span>
+        </div>
+        <div id="recs" class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+          <!-- Recommendation Pills -->
+          <button class="flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50 transition-colors">
+            <span class="text-[13px]">Tomato Basil Soup</span>
+            <span class="text-[12px] text-slate-500">$6.00</span>
+          </button>
+          <button class="flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50 transition-colors">
+            <span class="text-[13px]">Iced Matcha</span>
+            <span class="text-[12px] text-slate-500">$4.80</span>
+          </button>
+          <button class="flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50 transition-colors">
+            <span class="text-[13px]">Greek Yogurt Parfait</span>
+            <span class="text-[12px] text-slate-500">$7.50</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Items Area -->
+      <section id="itemsArea" class="space-y-6">
+        <!-- Food Items -->
+        <div data-items="food" class="category-panel">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] sm:text-[20px] font-semibold tracking-tight">Popular Food</h3>
+            <span class="text-[12px] text-slate-500">Tap to expand</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Item Card -->
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden" data-tags="veg">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Avocado Toast</div>
+                    <div class="text-[12.5px] text-slate-500">Sourdough, smashed avocado, cherry tomato</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$10.50</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Prep time: 12–15 min • Contains: gluten</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">No Tomato</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Extra Lemon</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Side Salad</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Allergies? Add notes in cart</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add to Cart</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden" data-tags="veg glutenfree">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Quinoa Salad</div>
+                    <div class="text-[12.5px] text-slate-500">Quinoa, cucumber, olive, feta, herbs</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$12.00</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Prep time: 10–12 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">No Feta</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Extra Olive</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Vegan on request</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add to Cart</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden" data-tags="vegan glutenfree">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" class="w-full h-40 object-cover" alt="">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Vegan Pasta</div>
+                    <div class="text-[12.5px] text-slate-500">Gluten-free penne, roasted veggies</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$14.50</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Prep time: 18–22 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Extra Sauce</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Add Chili</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">100% plant-based</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add to Cart</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beverage Items -->
+        <div data-items="beverages" class="category-panel hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] sm:text-[20px] font-semibold tracking-tight">Popular Beverages</h3>
+            <span class="text-[12px] text-slate-500">Tap to expand</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden" data-tags="">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Cappuccino</div>
+                    <div class="text-[12.5px] text-slate-500">Rich espresso, microfoam</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$4.20</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Ready in 3–5 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Oat Milk</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Extra Shot</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Caffeine</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add to Cart</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden" data-tags="vegan glutenfree">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1525385133512-2f3bdd039054?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Iced Matcha</div>
+                    <div class="text-[12.5px] text-slate-500">Ceremonial-grade matcha, lightly sweetened</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$4.80</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Ready in 2–3 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Oat Milk</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Less Ice</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Light caffeine</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add to Cart</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden" data-tags="">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Fresh Orange Juice</div>
+                    <div class="text-[12.5px] text-slate-500">Cold-pressed, no added sugar</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$5.50</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Ready in 3–4 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">No Pulp</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 hover:border-slate-300 bg-white text-[13px]">Less Ice</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Vitamin C boost</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add to Cart</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Housekeeping Items (example content) -->
+        <div data-items="housekeeping" class="category-panel hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] sm:text-[20px] font-semibold tracking-tight">Housekeeping</h3>
+            <span class="text-[12px] text-slate-500">Tap to expand</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Towels -->
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1556227691-9601f47b4b4c?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="Fresh towels">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Fresh Towels</div>
+                    <div class="text-[12.5px] text-slate-500">Bath, hand, and face towels</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$0.00</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Delivery in 10–15 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">2x Bath Towels</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Extra Hand Towels</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Complimentary</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add Request</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Room Cleaning -->
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1581579188871-45ea61f2a0c8?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="Room cleaning">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Room Cleaning</div>
+                    <div class="text-[12.5px] text-slate-500">Light tidy or full service</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$0.00</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Schedule within the hour</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Light Tidy</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Full Clean</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Notes welcome in cart</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add Request</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Toiletries -->
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="Toiletries kit">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn" title="Favorite">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Toiletries Kit</div>
+                    <div class="text-[12.5px] text-slate-500">Toothbrush, toothpaste, razor</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$0.00</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Delivery in ~10 min</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Extra Razor</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Mouthwash</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Complimentary</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Add Request</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spa Items (example content) -->
+        <div data-items="spa" class="category-panel hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] sm:text-[20px] font-semibold tracking-tight">Spa & Wellness</h3>
+            <span class="text-[12px] text-slate-500">Tap to expand</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Swedish Massage -->
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="Swedish massage">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition-colors fav-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14 12 20 5 14"/><path d="M19 10a7 7 0 1 0-14 0c0 7 7 10 7 10s7-3 7-10Z"/></svg>
+                </button>
+              </div>
+              <button class="w-full text-left p-4 item-toggle">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[16px] font-medium">Swedish Massage (60 min)</div>
+                    <div class="text-[12.5px] text-slate-500">Full-body relaxation therapy</div>
+                  </div>
+                  <div class="text-[14px] font-medium text-[#913d43]">$95.00</div>
+                </div>
+                <div class="mt-3 hidden item-details text-[13px] text-slate-600">
+                  <div class="flex items-center gap-2 text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>Available 10am–8pm</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Aromatherapy Oil</button>
+                    <button class="px-3 py-1.5 rounded-md border border-slate-200/80 bg-white hover:border-slate-300 text-[13px]">Deep Tissue (+$20)</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="text-slate-500 text-[12px]">Gratuity not included</div>
+                    <button class="add-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#913d43] text-white hover:opacity-95 transition-all">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span class="text-[13px]">Book</span>
+                    </button>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Aromatherapy -->
+            <div class="group bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition-all overflow-hidden">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" class="w-full h-40 object-cover" alt="Aromatherapy">
+                <button class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center text-slate-700 hover:text-[#913d43] transition

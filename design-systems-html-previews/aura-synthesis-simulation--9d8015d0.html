@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Synthesis Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#000000] text-white antialiased selection:bg-white selection:text-slate-900 flex items-center justify-center min-h-screen p-4 md:p-8 overflow-hidden" style="font-family: 'Geist', sans-serif;">
+
+    <!-- Outer Container: Layout & Materials -->
+    <div class="relative w-full max-w-[1400px] aspect-[4/3] max-h-[90vh] bg-[#0a0a0a] rounded-[2rem] border border-white/5 overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] flex flex-col group/shell">
+
+        <!-- Subtle noise texture overlay -->
+        <div class="absolute inset-0 z-50 pointer-events-none opacity-[0.03] mix-blend-plus-lighter" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <!-- WebGL Background Simulated Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80 mix-blend-screen"></canvas>
+
+        <!-- Navigation Header -->
+        <header class="w-full relative z-40 px-6 md:px-12 py-8 flex items-center justify-between">
+            <div class="stagger-enter opacity-0 translate-y-5 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center gap-2">
+                <span class="text-xl tracking-tight font-medium text-white">Aura</span>
+            </div>
+
+            <!-- Capsule-style secondary navigation -->
+            <nav class="stagger-enter opacity-0 translate-y-5 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] hidden lg:flex items-center gap-1 bg-white/5 backdrop-blur-md rounded-full p-1 border border-white/5">
+                <a href="#" class="px-5 py-2 rounded-full text-[14px] font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Creator Suite</a>
+                <a href="#" class="px-5 py-2 rounded-full text-[14px] font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">AI Platform</a>
+                <a href="#" class="px-5 py-2 rounded-full text-[14px] font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Engineers</a>
+                <a href="#" class="px-5 py-2 rounded-full text-[14px] font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Docs</a>
+            </nav>
+
+            <div class="stagger-enter opacity-0 translate-y-5 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center gap-6">
+                <a href="#" class="hidden md:block text-[14px] font-medium text-zinc-400 hover:text-white transition-colors">Sign In</a>
+                <!-- Primary Action Button -->
+                <a href="#" class="group relative inline-flex items-center gap-2 px-6 py-2.5 bg-white text-black rounded-full text-[14px] font-medium transition-all hover:scale-105 hover:bg-zinc-200">
+                    <span>Get Started</span>
+                    <iconify-icon icon="solar:arrow-right-up-linear" class="text-base opacity-80 group-hover:opacity-100 transition-opacity" stroke-width="1.5"></iconify-icon>
+                </a>
+            </div>
+        </header>
+
+        <!-- Floating Accent Menu -->
+        <aside class="stagger-enter opacity-0 translate-y-5 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] absolute left-12 top-1/2 -translate-y-1/2 hidden xl:flex flex-col z-30 w-64">
+            <div class="relative py-3 flex items-center group cursor-pointer">
+                <div class="absolute right-0 w-8 h-px bg-white/5"></div>
+                <div class="relative bg-white/5 backdrop-blur-md border border-white/5 shadow-sm rounded-full px-5 py-3 flex items-center gap-3 z-10 w-full transition-colors hover:bg-white/10">
+                    <div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white">
+                        <iconify-icon icon="solar:microphone-linear" class="text-sm" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <span class="text-[14px] font-medium text-white">Vocal Models</span>
+                </div>
+            </div>
+
+            <div class="relative py-2 flex items-center group cursor-pointer pl-6">
+                <div class="absolute left-2 w-6 h-px bg-white/5"></div>
+                <span class="text-[14px] font-medium text-zinc-400 group-hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full backdrop-blur-md border border-white/5 hover:bg-white/10">Neural Cloning</span>
+            </div>
+
+            <div class="relative py-2 flex items-center group cursor-pointer pl-6">
+                <div class="absolute left-2 w-6 h-px bg-white/5"></div>
+                <span class="text-[14px] font-medium text-zinc-400 group-hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full backdrop-blur-md border border-white/5 hover:bg-white/10">Speech to Text</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Core -->
+        <main class="relative z-20 p-6 md:p-12 lg:p-16 flex flex-col items-center justify-end flex-1">
+
+            <h1 class="stagger-enter opacity-0 translate-y-5 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] text-[5rem] sm:text-[7rem] md:text-[9rem] lg:text-[11rem] leading-[0.9] font-light tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white to-indigo-200/50 text-center mb-10 w-full">
+                Synthesis<span id="cursor" class="text-indigo-200/50 transition-opacity duration-75">_</span>
+            </h1>
+
+            <div class="stagger-enter opacity-0 translate-y-5 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-white/5 pt-8">
+
+                <div class="lg:col-span-6 xl:col-span-7 flex flex-col">
+                    <p class="text-[18px] leading-[28px] text-zinc-400 max-w-md font-normal">
+                        Deploy hyper-realistic generative voice architectures. Integrate dynamic replication models across autonomous environments and interactive protocols with infinite scale.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 xl:col-span-5 flex flex-col lg:items-end">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button class="group inline-flex items-center gap-2 px-8 py-4 bg-white text-black rounded-full text-[14px] font-medium transition-all hover:scale-105 hover:bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                            Initialize Runtime
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-base opacity-80 group-hover:opacity-100 transition-opacity" stroke-width="1.5"></iconify-icon>
+                        </button>
+                        <button class="inline-flex items-center justify-center px-8 py-4 bg-white/5 backdrop-blur-md border border-white/5 text-zinc-400 hover:text-white hover:bg-zinc-200 hover:text-black hover:border-transparent rounded-full text-[14px] font-medium transition-all hover:scale-105">
+                            Documentation
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Staggered Motion Entry
+            const els = document.querySelectorAll('.stagger-enter');
+            els.forEach((el, i) => {
+                setTimeout(() => {
+                    el.classList.remove('opacity-0', 'translate-y-5');
+                    el.classList.add('opacity-100', 'translate-y-0');
+                }, 150 * i + 100);
+            });
+
+            // Terminal Blinking Cursor (Interval fallback for inline style compliance)
+            setInterval(() => {
+                const cursor = document.getElementById('cursor');
+                if (cursor) cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+            }, 600);
+
+            // WebGL Background: Simulated Wireframe Torus
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let time = 0;
+            let w, h;
+
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                w = rect.width;
+                h = rect.height;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.scale(dpr, dpr);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const nodes = [];
+            const rows = 35;
+            const cols = 70;
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const u = (i / rows) * Math.PI * 2;
+                    const v = (j / cols) * Math.PI * 2;
+                    nodes.push({ u, v });
+                }
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, w, h);
+                const cx = w / 2;
+                const cy = h / 2 - h * 0.1; // Offset center upwards to frame UI
+
+                // Breathing Pulse via u_time
+                const pulse = Math.sin(time * 0.5) * 0.05 + 1;
+                const R = Math.min(w, h) * 0.35 * pulse;
+                const r = Math.min(w, h) * 0.15 * pulse;
+
+                // Slow Multi-axis Rotation
+                const rotX = time * 0.2;
+                const rotY = time * 0.25;
+                const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+                const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+
+                const projected = [];
+                for (let i = 0; i < nodes.length; i++) {
+                    const { u, v } = nodes[i];
+
+                    // Parametric Torus Coordinates
+                    const x3d = (R + r * Math.cos(v)) * Math.cos(u);
+                    const y3d = (R + r * Math.cos(v)) * Math.sin(u);
+                    const z3d = r * Math.sin(v);
+
+                    // Rotate X
+                    const y1 = y3d * cosX - z3d * sinX;
+                    const z1 = y3d * sinX + z3d * cosX;
+
+                    // Rotate Y
+                    const x2 = x3d * cosY + z1 * sinY;
+                    const z2 = -x3d * sinY + z1 * cosY;
+
+                    projected.push({ x: x2, y: y1, z: z2, u, v });
+                }
+
+                // Z-Sorting (Painter's Algorithm)
+                projected.sort((a, b) => b.z - a.z);
+
+                for (let i = 0; i < projected.length; i++) {
+                    const p = projected[i];
+                    const scale = 1000 / (1000 + p.z);
+                    const x2d = cx + p.x * scale;
+                    const y2d = cy + p.y * scale;
+
+                    // Blue-to-Purple Depth Map & Oscillation Mixing
+                    const depth = (p.z + R + r) / ((R + r) * 2);
+                    const mix = (Math.sin(p.u * 2 + time) + 1) * 0.5;
+                    const red = Math.floor(70 + mix * 100);    // Blueish to Purpleish
+                    const green = Math.floor(130 - mix * 50);
+                    const blue = Math.floor(255);
+                    const alpha = Math.max(0.02, 0.7 - depth * 0.65);
+
+                    ctx.beginPath();
+                    ctx.arc(x2d, y2d, 1.2 * scale, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+                    ctx.fill();
+                }
+
+                time += 0.015;
+                requestAnimationFrame(render);
+            }
+            render();
+        });
+    </script>
+</body>
+</html>

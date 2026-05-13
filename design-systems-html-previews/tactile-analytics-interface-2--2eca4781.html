@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactile Analytics Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-select { -webkit-user-select: none; user-select: none; }
+        .texture-grid { background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 6px); }
+    </style>
+</head>
+<body class="bg-[#020617] min-h-screen overflow-hidden flex items-center justify-center antialiased text-slate-300 no-select">
+
+    <!-- WebGL Prism Background -->
+    <div id="prism-container" class="fixed inset-0 w-full h-full z-0 opacity-60 pointer-events-none"></div>
+
+    <!-- Atmospheric Texture -->
+    <div class="fixed inset-0 z-0 pointer-events-none texture-grid mix-blend-overlay"></div>
+
+    <!-- Structural Framed Grid Layout -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center p-6 md:p-12 lg:p-24">
+        <div class="relative w-full max-w-7xl h-full border border-white/[0.04]">
+
+            <!-- Interior Grid Lines -->
+            <div class="absolute inset-y-0 left-1/3 border-l border-white/[0.02]"></div>
+            <div class="absolute inset-y-0 right-1/3 border-l border-white/[0.02]"></div>
+            <div class="absolute inset-x-0 top-1/3 border-t border-white/[0.02]"></div>
+            <div class="absolute inset-x-0 bottom-1/3 border-t border-white/[0.02]"></div>
+
+            <!-- Corner Brackets (L-Shapes) -->
+            <div class="absolute -top-px -left-px w-6 h-6 border-t border-l border-white/20"></div>
+            <div class="absolute -top-px -right-px w-6 h-6 border-t border-r border-white/20"></div>
+            <div class="absolute -bottom-px -left-px w-6 h-6 border-b border-l border-white/20"></div>
+            <div class="absolute -bottom-px -right-px w-6 h-6 border-b border-r border-white/20"></div>
+
+            <!-- Mini Intersection Squares -->
+            <div class="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 border border-white/10 bg-[#020617]"></div>
+            <div class="absolute top-1/3 right-1/3 translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 border border-white/10 bg-[#020617]"></div>
+            <div class="absolute bottom-1/3 left-1/3 -translate-x-1/2 translate-y-1/2 w-1.5 h-1.5 border border-white/10 bg-[#020617]"></div>
+            <div class="absolute bottom-1/3 right-1/3 translate-x-1/2 translate-y-1/2 w-1.5 h-1.5 border border-white/10 bg-[#020617]"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Scene -->
+    <main id="scene" class="relative w-full max-w-7xl h-[800px] flex items-center justify-center z-10" style="perspective: 1400px;">
+
+        <!-- Module 1: Earthy Warm (Far Left) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-10" data-x="-340" data-y="-40" data-r="-4" data-depth="0.3">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <!-- Outer Bevel Shell -->
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <!-- Surface Inner -->
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#1a1210]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)]">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(140,74,36,0.15),transparent_70%)] pointer-events-none"></div>
+
+                        <div class="px-5 pt-4 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#eab393]/70">Node Alpha</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#eab393] shadow-[0_0_8px_rgba(234,179,147,0.8)]"></div>
+                        </div>
+
+                        <div class="px-5 pb-5 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-7 h-7 rounded bg-[#2a1a14] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex items-center justify-center overflow-hidden">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_800w.jpg" alt="Entity" class="w-full h-full object-cover mix-blend-luminosity opacity-80" />
+                                </div>
+                                <span class="text-sm font-normal text-[#eab393] tracking-wide">Aura Systems</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-[#f3d3c1] tracking-tight leading-none mb-2">Topology Engineer</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-slate-300">12.4 <span class="text-xs text-slate-500 font-normal">TB/s</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-white/5 bg-white/[0.02] text-xs text-[#eab393] tracking-widest uppercase">SYS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 2: Matte Dark (Far Right) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-20" data-x="300" data-y="-100" data-r="6" data-depth="0.4">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#151619]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)]">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.1),transparent_70%)] pointer-events-none"></div>
+
+                        <div class="px-5 pt-4 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#7a7c82]">Node Beta</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
+                        </div>
+
+                        <div class="px-5 pb-5 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-7 h-7 rounded bg-[#242529] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex items-center justify-center overflow-hidden">
+                                    <iconify-icon icon="solar:radar-linear" stroke-width="1.5" class="text-lg text-[#3B82F6]"></iconify-icon>
+                                </div>
+                                <span class="text-sm font-normal text-slate-400 tracking-wide">Nexus Core</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-white tracking-tight leading-none mb-2">Telemetry Analyst</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-[#4ade80]">+94.2 <span class="text-xs text-slate-500 font-normal">SIG</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-white/5 bg-white/[0.02] text-xs text-[#3B82F6] tracking-widest uppercase">REM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 3: Matte Dark (Bottom Left) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-30" data-x="-220" data-y="160" data-r="-6" data-depth="0.6">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#151619]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)]">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(168,85,247,0.08),transparent_70%)] pointer-events-none"></div>
+
+                        <div class="px-5 pt-4 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#7a7c82]">Node Gamma</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#a855f7] shadow-[0_0_8px_rgba(168,85,247,0.8)]"></div>
+                        </div>
+
+                        <div class="px-5 pb-5 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-7 h-7 rounded bg-[#242529] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex items-center justify-center overflow-hidden">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/fa51902b-c2a4-4c33-a96e-a8f1ef67edc6_800w.jpg" alt="Entity" class="w-full h-full object-cover mix-blend-luminosity opacity-70" />
+                                </div>
+                                <span class="text-sm font-normal text-slate-400 tracking-wide">Vertex Ops</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-white tracking-tight leading-none mb-2">Protocol Architect</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-slate-300">0.04 <span class="text-xs text-slate-500 font-normal">LAT</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-white/5 bg-white/[0.02] text-xs text-[#a855f7] tracking-widest uppercase">NET</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 4: Earthy Warm (Bottom Right/Center) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-40" data-x="80" data-y="180" data-r="3" data-depth="0.7">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#1a1210]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)]">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(140,74,36,0.15),transparent_70%)] pointer-events-none"></div>
+
+                        <div class="px-5 pt-4 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#eab393]/70">Node Delta</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#f59e0b] shadow-[0_0_8px_rgba(245,158,11,0.8)]"></div>
+                        </div>
+
+                        <div class="px-5 pb-5 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-7 h-7 rounded bg-[#2a1a14] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex items-center justify-center overflow-hidden">
+                                    <iconify-icon icon="solar:cpu-linear" stroke-width="1.5" class="text-lg text-[#f59e0b]"></iconify-icon>
+                                </div>
+                                <span class="text-sm font-normal text-[#eab393] tracking-wide">Orbit Logic</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-[#f3d3c1] tracking-tight leading-none mb-2">Hardware Specialist</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-[#4ade80]">Sync <span class="text-xs text-[#4ade80]/70 font-normal">OK</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-white/5 bg-white/[0.02] text-xs text-[#eab393] tracking-widest uppercase">LAB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 5: Matte Dark (Center Right) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-50" data-x="240" data-y="40" data-r="10" data-depth="0.8">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#151619]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)]">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(6,182,212,0.08),transparent_70%)] pointer-events-none"></div>
+
+                        <div class="px-5 pt-4 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#7a7c82]">Node Epsilon</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#06b6d4] shadow-[0_0_8px_rgba(6,182,212,0.8)]"></div>
+                        </div>
+
+                        <div class="px-5 pb-5 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-7 h-7 rounded bg-[#242529] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex items-center justify-center overflow-hidden">
+                                    <iconify-icon icon="solar:satellite-linear" stroke-width="1.5" class="text-lg text-[#06b6d4]"></iconify-icon>
+                                </div>
+                                <span class="text-sm font-normal text-slate-400 tracking-wide">Stellar IO</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-white tracking-tight leading-none mb-2">Comms Director</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-slate-300">8.9k <span class="text-xs text-slate-500 font-normal">REQ</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-white/5 bg-white/[0.02] text-xs text-[#06b6d4] tracking-widest uppercase">B2B</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 6: Focal Matte Dark (Center Main) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-[60]" data-x="-40" data-y="10" data-r="-2" data-depth="0.95">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/20 via-white/5 to-transparent shadow-[0_32px_50px_-10px_rgba(0,0,0,0.9)]">
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#151619]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.8)] border border-[#3B82F6]/20">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.12),transparent_80%)] pointer-events-none"></div>
+
+                        <!-- Premium Hardware Corners -->
+                        <div class="absolute top-3 left-3 w-1.5 h-1.5 border-t border-l border-white/40"></div>
+                        <div class="absolute top-3 right-3 w-1.5 h-1.5 border-t border-r border-white/40"></div>
+                        <div class="absolute bottom-3 left-3 w-1.5 h-1.5 border-b border-l border-white/40"></div>
+                        <div class="absolute bottom-3 right-3 w-1.5 h-1.5 border-b border-r border-white/40"></div>
+
+                        <div class="px-6 pt-5 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#7a7c82]">Primary Node</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,1)]"></div>
+                        </div>
+
+                        <div class="px-6 pb-6 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded bg-[#242529] border border-[#3B82F6]/30 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)] flex items-center justify-center overflow-hidden">
+                                    <iconify-icon icon="solar:shield-keyhole-linear" stroke-width="1.5" class="text-xl text-[#3B82F6]"></iconify-icon>
+                                </div>
+                                <span class="text-sm font-normal text-slate-300 tracking-wide">Aegis Grid</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-white tracking-tight leading-none mb-2">Systems Commander</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-[#3B82F6]">Priority <span class="text-xs text-[#3B82F6]/70 font-normal">Level 1</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-xs text-white tracking-widest uppercase">HQ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 7: Earthy Warm (Top Center) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 will-change-transform opacity-0 z-[70]" data-x="-90" data-y="-180" data-r="-7" data-depth="1.0">
+            <div class="group relative transition-transform duration-700 ease-out hover:-translate-y-2">
+                <div class="relative p-px rounded-2xl bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <div class="relative w-72 h-44 rounded-2xl bg-[#1a1210]/95 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)]">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(140,74,36,0.1),transparent_70%)] pointer-events-none"></div>
+
+                        <div class="px-5 pt-4 flex justify-between items-center relative z-10">
+                            <span class="text-xs font-medium tracking-[0.15em] uppercase text-[#eab393]/70">Node Zeta</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#ef4444] shadow-[0_0_8px_rgba(239,68,68,0.8)]"></div>
+                        </div>
+
+                        <div class="px-5 pb-5 relative z-10 flex-1 flex flex-col justify-end">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-7 h-7 rounded bg-[#2a1a14] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex items-center justify-center overflow-hidden">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/bfef5098-c30f-4cd9-b4ac-04b2673ab943_800w.jpg" alt="Entity" class="w-full h-full object-cover mix-blend-luminosity opacity-80" />
+                                </div>
+                                <span class="text-sm font-normal text-[#eab393] tracking-wide">Macro Dynamics</span>
+                            </div>
+                            <h2 class="text-xl font-medium text-[#f3d3c1] tracking-tight leading-none mb-2">Integration Lead</h2>
+                            <div class="flex items-end justify-between mt-1">
+                                <p class="text-sm font-medium text-slate-300">44.1 <span class="text-xs text-slate-500 font-normal">GHz</span></p>
+                                <div class="flex gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-white/5 bg-white/[0.02] text-xs text-[#eab393] tracking-widest uppercase">ENG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Prism WebGL Background Script -->
+    <script type="module">
+        import { Renderer, Triangle, Program, Mesh } from 'https://unpkg.com/ogl@1.0.11/dist/ogl.mjs';
+
+        const initPrism = () => {
+            const container = document.getElementById('prism-container');
+            if (!container) return;
+
+            // Prism Configuration Parameters
+            const height = 3.5, baseWidth = 5.5, glow = 1, noise = 0.5, transparent = true,
+                  scale = 3.6, hueShift = 0, colorFrequency = 1, hoverStrength = 2,
+                  inertia = 0.05, bloom = 1, timeScale = 0.5, offset = { x: 0, y: 0 },
+                  animationType = 'hover';
+
+            const H = Math.max(0.001, height);
+            const BW = Math.max(0.001, baseWidth);
+            const BASE_HALF = BW * 0.5;
+            const GLOW = Math.max(0.0, glow);
+            const NOISE = Math.max(0.0, noise);
+            const offX = offset.x ?? 0;
+            const offY = offset.y ?? 0;
+            const SAT = transparent ? 1.5 : 1;
+            const SCALE = Math.max(0.001, scale);
+            const HUE = hueShift || 0;
+            const CFREQ = Math.max(0.0, colorFrequency || 1);
+            const BLOOM = Math.max(0.0, bloom || 1);
+            const RSX = 1;
+            const RSY = 1;
+            const RSZ = 1;
+            const TS = Math.max(0, timeScale || 1);
+            const HOVSTR = Math.max(0, hoverStrength || 1);
+            const INERT = Math.max(0, Math.min(1, inertia || 0.12));
+
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            const renderer = new Renderer({
+                dpr,
+                alpha: transparent,
+                antialias: false
+            });
+
+            const gl = renderer.gl;
+            gl.disable(gl.DEPTH_TEST);
+            gl.disable(gl.CULL_FACE);
+            gl.disable(gl.BLEND);
+
+            Object.assign(gl.canvas.style, {
+                position: 'absolute',
+                inset: '0',
+                width: '100%',
+                height: '100%',
+                display: 'block'
+            });
+            container.appendChild(gl.canvas);
+
+            const vertex = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragment = `
+                precision highp float;
+
+                uniform vec2  iResolution;
+                uniform float iTime;
+
+                uniform float uHeight;
+                uniform float uBaseHalf;
+                uniform mat3  uRot;
+                uniform int   uUseBaseWobble;
+                uniform float uGlow;
+                uniform vec2  uOffsetPx;
+                uniform float uNoise;
+                uniform float uSaturation;
+                uniform float uScale;
+                uniform float uHueShift;
+                uniform float uColorFreq;
+                uniform float uBloom;
+                uniform float uCenterShift;
+                uniform float uInvBaseHalf;
+                uniform float uInvHeight;
+                uniform float uMinAxis;
+                uniform float uPxScale;
+                uniform float uTimeScale;
+
+                vec4 tanh4(vec4 x){
+                    vec4 e2x = exp(2.0*x);
+                    return (e2x - 1.0) / (e2x + 1.0);
+                }
+
+                float rand(vec2 co){
+                    return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453123);
+                }
+
+                float sdOctaAnisoInv(vec3 p){
+                    vec3 q = vec3(abs(p.x) * uInvBaseHalf, abs(p.y) * uInvHeight, abs(p.z) * uInvBaseHalf);
+                    float m = q.x + q.y + q.z - 1.0;
+                    return m * uMinAxis * 0.5773502691896258;
+                }
+
+                float sdPyramidUpInv(vec3 p){
+                    float oct = sdOctaAnisoInv(p);
+                    float halfSpace = -p.y;
+                    return max(oct, halfSpace);
+                }
+
+                mat3 hueRotation(float a){
+                    float c = cos(a), s = sin(a);
+                    mat3 W = mat3(
+                        0.299, 0.587, 0.114,
+                        0.299, 0.587, 0.114,
+                        0.299, 0.587, 0.114
+                    );
+                    mat3 U = mat3(
+                        0.701, -0.587, -0.114,
+                        -0.299,  0.413, -0.114,
+                        -0.300, -0.588,  0.886
+                    );
+                    mat3 V = mat3(
+                        0.168, -0.331,  0.500,
+                        0.328,  0.035, -0.500,
+                        -0.497,  0.296,  0.201
+                    );
+                    return W + U * c + V * s;
+                }
+
+                void main(){
+                    vec2 f = (gl_FragCoord.xy - 0.5 * iResolution.xy - uOffsetPx) * uPxScale;
+
+                    float z = 5.0;
+                    float d = 0.0;
+
+                    vec3 p;
+                    vec4 o = vec4(0.0);
+
+                    float centerShift = uCenterShift;
+                    float cf = uColorFreq;
+
+                    mat2 wob = mat2(1.0);
+                    if (uUseBaseWobble == 1) {
+                        float t = iTime * uTimeScale;
+                        float c0 = cos(t + 0.0);
+                        float c1 = cos(t + 33.0);
+                        float c2 = cos(t + 11.0);
+                        wob = mat2(c0, c1, c2, c0);
+                    }
+
+                    const int STEPS = 100;
+                    for (int i = 0; i < STEPS; i++) {
+                        p = vec3(f, z);
+                        p.xz = p.xz * wob;
+                        p = uRot * p;
+                        vec3 q = p;
+                        q.y += centerShift;
+                        d = 0.1 + 0.2 * abs(sdPyramidUpInv(q));
+                        z -= d;
+                        o += (sin((p.y + z) * cf + vec4(0.0, 1.0, 2.0, 3.0)) + 1.0) / d;
+                    }
+
+                    o = tanh4(o * o * (uGlow * uBloom) / 1e5);
+
+                    vec3 col = o.rgb;
+                    float n = rand(gl_FragCoord.xy + vec2(iTime));
+                    col += (n - 0.5) * uNoise;
+                    col = clamp(col, 0.0, 1.0);
+
+                    float L = dot(col, vec3(0.2126, 0.7152, 0.0722));
+                    col = clamp(mix(vec3(L), col, uSaturation), 0.0, 1.0);
+
+                    if(abs(uHueShift) > 0.0001){
+                        col = clamp(hueRotation(uHueShift) * col, 0.0, 1.0);
+                    }
+
+                    gl_FragColor = vec4(col, o.a);
+                }
+            `;
+
+            const geometry = new Triangle(gl);
+            const iResBuf = new Float32Array(2);
+            const offsetPxBuf = new Float32Array(2);
+
+            const program = new Program(gl, {
+                vertex,
+                fragment,
+                uniforms: {
+                    iResolution: { value: iResBuf },
+                    iTime: { value: 0 },
+                    uHeight: { value: H },
+                    uBaseHalf: { value: BASE_HALF },
+                    uUseBaseWobble: { value: 1 },
+                    uRot: { value: new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]) },
+                    uGlow: { value: GLOW },
+                    uOffsetPx: { value: offsetPxBuf },
+                    uNoise: { value: NOISE },
+                    uSaturation: { value: SAT },
+                    uScale: { value: SCALE },
+                    uHueShift: { value: HUE },
+                    uColorFreq: { value: CFREQ },
+                    uBloom: { value: BLOOM },
+                    uCenterShift: { value: H * 0.25 },
+                    uInvBaseHalf: { value: 1 / BASE_HALF },
+                    uInvHeight: { value: 1 / H },
+                    uMinAxis: { value: Math.min(BASE_HALF, H) },
+                    uPxScale: { value: 1 / ((gl.drawingBufferHeight || 1) * 0.1 * SCALE) },
+                    uTimeScale: { value: TS }
+                }
+            });
+            const mesh = new Mesh(gl, { geometry, program });
+
+            const resize = () => {
+                const w = container.clientWidth || 1;
+                const h = container.clientHeight || 1;
+                renderer.setSize(w, h);
+                iResBuf[0] = gl.drawingBufferWidth;
+                iResBuf[1] = gl.drawingBufferHeight;
+                offsetPxBuf[0] = offX * dpr;
+                offsetPxBuf[1] = offY * dpr;
+                program.uniforms.uPxScale.value = 1 / ((gl.drawingBufferHeight || 1) * 0.1 * SCALE);
+            };
+
+            const ro = new ResizeObserver(resize);
+            ro.observe(container);
+            resize();
+
+            const rotBuf = new Float32Array(9);
+            const setMat3FromEuler = (yawY, pitchX, rollZ, out) => {
+                const cy = Math.cos(yawY), sy = Math.sin(yawY);
+                const cx = Math.cos(pitchX), sx = Math.sin(pitchX);
+                const cz = Math.cos(rollZ), sz = Math.sin(rollZ);
+                const r00 = cy * cz + sy * sx * sz;
+                const r01 = -cy * sz + sy * sx * cz;
+                const r02 = sy * cx;
+                const r10 = cx * sz;
+                const r11 = cx * cz;
+                const r12 = -sx;
+                const r20 = -sy * cz + cy * sx * sz;
+                const r21 = sy * sz + cy * sx * cz;
+                const r22 = cy * cx;
+                out[0] = r00; out[1] = r10; out[2] = r20;
+                out[3] = r01; out[4] = r11; out[5] = r21;
+                out[6] = r02; out[7] = r12; out[8] = r22;
+                return out;
+            };
+
+            const NOISE_IS_ZERO = NOISE < 1e-6;
+            let raf = 0;
+            const t0 = performance.now();
+
+            const startRAF = () => {
+                if (raf) return;
+                raf = requestAnimationFrame(render);
+            };
+
+            const rnd = () => Math.random();
+            const wX = (0.3 + rnd() * 0.6) * RSX;
+            const wY = (0.2 + rnd() * 0.7) * RSY;
+            const wZ = (0.1 + rnd() * 0.5) * RSZ;
+            const phX = rnd() * Math.PI * 2;
+            const phZ = rnd() * Math.PI * 2;
+
+            let yaw = 0, pitch = 0, roll = 0;
+            let targetYaw = 0, targetPitch = 0;
+            const lerp = (a, b, t) => a + (b - a) * t;
+
+            const pointer = { x: 0, y: 0, inside: true };
+            const onMove = e => {
+                const ww = Math.max(1, window.innerWidth);
+                const wh = Math.max(1, window.innerHeight);
+                const cx = ww * 0.5;
+                const cy = wh * 0.5;
+                const nx = (e.clientX - cx) / (ww * 0.5);
+                const ny = (e.clientY - cy) / (wh * 0.5);
+                pointer.x = Math.max(-1, Math.min(1, nx));
+                pointer.y = Math.max(-1, Math.min(1, ny));
+                pointer.inside = true;
+            };
+
+            const onLeave = () => { pointer.inside = false; };
+            const onBlur = () => { pointer.inside = false; };
+
+            if (animationType === 'hover') {
+                window.addEventListener('pointermove', e => {
+                    onMove(e);
+                    startRAF();
+                }, { passive: true });
+                window.addEventListener('mouseleave', onLeave);
+                window.addEventListener('blur', onBlur);
+                program.uniforms.uUseBaseWobble.value = 0;
+            }
+
+            const render = t => {
+                const time = (t - t0) * 0.001;
+                program.uniforms.iTime.value = time;
+
+                let continueRAF = true;
+
+                if (animationType === 'hover') {
+                    const maxPitch = 0.6 * HOVSTR;
+                    const maxYaw = 0.6 * HOVSTR;
+                    targetYaw = (pointer.inside ? -pointer.x : 0) * maxYaw;
+                    targetPitch = (pointer.inside ? pointer.y : 0) * maxPitch;
+                    yaw = lerp(yaw, targetYaw, INERT);
+                    pitch = lerp(pitch, targetPitch, INERT);
+                    roll = lerp(roll, 0, 0.1);
+                    program.uniforms.uRot.value = setMat3FromEuler(yaw, pitch, roll, rotBuf);
+
+                    if (NOISE_IS_ZERO) {
+                        const settled = Math.abs(yaw - targetYaw) < 1e-4 && Math.abs(pitch - targetPitch) < 1e-4 && Math.abs(roll) < 1e-4;
+                        if (settled) continueRAF = false;
+                    }
+                }
+
+                renderer.render({ scene: mesh });
+
+                if (continueRAF) {
+                    raf = requestAnimationFrame(render);
+                } else {
+                    raf = 0;
+                }
+            };
+
+            startRAF();
+        };
+
+        // Initialize Background Prism
+        document.addEventListener('DOMContentLoaded', initPrism);
+    </script>
+
+    <!-- UI Scene Animations Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- UI Interaction & Animation ---
+            const cards = document.querySelectorAll('.card-wrapper');
+            const sceneDOM = document.getElementById('scene');
+
+            let time = 0;
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetMouseX = 0;
+            let targetMouseY = 0;
+
+            // Track pointer for DOM Parallax
+            window.addEventListener('mousemove', (e) => {
+                targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                if(e.touches.length > 0) {
+                    targetMouseX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+                    targetMouseY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+                }
+            }, { passive: true });
+
+            // Unified Render Loop for DOM Elements
+            gsap.ticker.add(() => {
+                time += 0.01;
+
+                // Smooth pointer interpolation
+                mouseX += (targetMouseX - mouseX) * 0.03;
+                mouseY += (targetMouseY - mouseY) * 0.03;
+
+                // DOM Cards Parallax & Breathing
+                cards.forEach((card, index) => {
+                    const bx = parseFloat(card.dataset.x);
+                    const by = parseFloat(card.dataset.y);
+                    const br = parseFloat(card.dataset.r);
+                    const depth = parseFloat(card.dataset.depth);
+
+                    // Organic float
+                    const floatY = Math.sin(time * 1.5 + index) * 15 * depth;
+                    const floatX = Math.cos(time * 1.2 + index) * 8 * depth;
+                    const floatR = Math.sin(time + index) * 2 * depth;
+
+                    // Parallax
+                    const pX = mouseX * 80 * depth;
+                    const pY = mouseY * 80 * depth;
+                    const rotX = -mouseY * 15 * depth;
+                    const rotY = mouseX * 15 * depth;
+
+                    gsap.set(card, {
+                        xPercent: -50,
+                        yPercent: -50,
+                        x: bx + pX + floatX,
+                        y: by + pY + floatY,
+                        rotationZ: br + floatR,
+                        rotationX: rotX,
+                        rotationY: rotY,
+                        transformOrigin: "center center"
+                    });
+                });
+            });
+
+            // Responsive Scaling for DOM
+            function handleDOMResize() {
+                const padding = 48;
+                const scale = Math.min(1, (window.innerWidth - padding) / 1000);
+                gsap.set(sceneDOM, { scale: scale });
+            }
+            window.addEventListener('resize', handleDOMResize);
+            handleDOMResize();
+
+            // Staggered Entrance Reveal
+            setTimeout(() => {
+                gsap.fromTo(cards,
+                    { scale: 0.9, opacity: 0, y: "+=60" },
+                    {
+                        scale: 1,
+                        opacity: 1,
+                        y: "-=60",
+                        duration: 1.5,
+                        stagger: 0.1,
+                        ease: "power3.out",
+                        overwrite: "auto"
+                    }
+                );
+            }, 300);
+        });
+    </script>
+</body>
+</html>

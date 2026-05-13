@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monotone Aura Telemetry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#030303] text-white/90 antialiased min-h-screen flex flex-col items-center justify-center p-6 md:p-12 selection:bg-white/20 relative overflow-x-hidden" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL-style Monotone Particles Background -->
+    <canvas id="bg-waves" class="fixed inset-0 z-0 pointer-events-none opacity-30"></canvas>
+
+    <main id="main-container" class="max-w-[1280px] w-full relative z-10 mt-8 mb-8 flex flex-col">
+
+        <div id="flashlight" class="absolute inset-0 z-0 opacity-0 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(800px circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.04), transparent 40%);"></div>
+
+        <!-- Vertical Container Lines with Overshoot -->
+        <div class="absolute -top-12 -bottom-12 left-0 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent z-0 pointer-events-none"></div>
+        <div class="absolute -top-12 -bottom-12 right-0 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent z-0 pointer-events-none"></div>
+
+        <!-- Mini Corner Squares -->
+        <div class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 border border-white/40 bg-[#030303] z-30"></div>
+        <div class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 border border-white/40 bg-[#030303] z-30"></div>
+        <div class="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-1.5 h-1.5 border border-white/40 bg-[#030303] z-30"></div>
+        <div class="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-1.5 h-1.5 border border-white/40 bg-[#030303] z-30"></div>
+
+        <!-- Horizontal Shooting Line (Top Border) -->
+        <div class="hidden md:block absolute top-0 left-0 right-0 h-px overflow-hidden z-20 pointer-events-none">
+            <div id="shoot-h" class="absolute top-0 left-0 w-64 h-full bg-gradient-to-r from-transparent via-white/60 to-transparent"></div>
+        </div>
+
+        <!-- Remixed Asymmetrical Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-px bg-white/10 border border-white/10 relative z-10">
+
+            <!-- Left Sidebar: Header & Sequence -->
+            <article class="lg:col-span-4 relative flex flex-col bg-[#030303]/90 backdrop-blur-md p-8 md:p-12 overflow-hidden">
+                <div class="flex-grow flex flex-col justify-start">
+                    <h1 class="text-3xl md:text-4xl font-extralight tracking-tight text-white mb-6 reveal-text">Synthesizing monotone aura protocols.</h1>
+                    <p class="text-xs text-white/50 max-w-sm font-extralight leading-relaxed reveal-text font-sans">Orchestrating synchronized sequence states to maintain absolute structural parity and seamless aura integration across neutral distributed networks.</p>
+                </div>
+
+                <!-- Sequential Text Animation -->
+                <div class="mt-16 flex flex-col gap-3 text-[10px] text-white/40 uppercase tracking-widest font-light" style="font-family: 'JetBrains Mono', monospace;">
+                    <div class="seq-line opacity-0 transform translate-y-4 transition-all duration-700 ease-out">> Initializing neutral network<span class="anim-dots"></span></div>
+                    <div class="seq-line opacity-0 transform translate-y-4 transition-all duration-700 ease-out">> Calibrating aura resonance<span class="anim-dots"></span></div>
+                    <div class="seq-line opacity-0 transform translate-y-4 transition-all duration-700 ease-out">> Establishing monotone sync<span class="anim-dots"></span></div>
+                    <div class="seq-line opacity-0 transform translate-y-4 transition-all duration-700 ease-out">> Awaiting telemetry matrix<span class="anim-dots"></span></div>
+                </div>
+            </article>
+
+            <!-- Right Main: Huge Aura Canvas -->
+            <article class="lg:col-span-8 relative flex flex-col bg-[#030303]/90 backdrop-blur-md min-h-[400px] overflow-hidden">
+                <div class="absolute top-8 left-8 z-20">
+                    <header class="text-[10px] text-white/30 uppercase tracking-[0.2em] flex items-center gap-3 font-extralight" style="font-family: 'JetBrains Mono', monospace;">
+                        <iconify-icon icon="solar:cpu-linear" stroke-width="1.5" class="text-sm text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"></iconify-icon>
+                        CORE-01 / AURA RESONANCE
+                    </header>
+                </div>
+                <!-- Aura Glow Behind Canvas -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/5 blur-[80px] rounded-full pointer-events-none"></div>
+
+                <div class="w-full h-full relative flex items-center justify-center bg-gradient-to-br from-[#030303] to-white/[0.01]">
+                    <canvas id="canvas-layers" class="absolute inset-0 w-full h-full" style="touch-action: none;"></canvas>
+                </div>
+
+                <div class="absolute bottom-8 left-8 right-8 z-20 pointer-events-none">
+                    <p class="text-xs text-white/40 leading-relaxed font-extralight max-w-md font-sans">Engineered for pure monotone clarity, maintaining uncorrupted transmission stability throughout global node clusters.</p>
+                </div>
+            </article>
+
+            <!-- Bottom Left: Half Card -->
+            <article class="lg:col-span-6 relative flex flex-col md:flex-row p-8 md:p-12 bg-[#030303]/90 backdrop-blur-md gap-8 items-center">
+                <div class="hidden md:block absolute top-0 bottom-0 -left-px w-px overflow-hidden z-20 pointer-events-none">
+                    <div id="shoot1" class="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-transparent via-white/50 to-transparent"></div>
+                </div>
+
+                <div class="flex-grow flex flex-col justify-center order-2 md:order-1">
+                    <header class="text-[10px] text-white/30 mb-8 uppercase tracking-[0.2em] flex items-center gap-3 font-extralight" style="font-family: 'JetBrains Mono', monospace;">
+                        <iconify-icon icon="solar:server-square-linear" stroke-width="1.5" class="text-sm text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"></iconify-icon>
+                        NODE-02
+                    </header>
+                    <h3 class="text-base font-extralight tracking-tight mb-2 text-white/90 flex items-center">
+                        Neural Pathways
+                    </h3>
+                    <p class="text-xs text-white/40 leading-relaxed font-extralight font-sans">Automated routing algorithms that seamlessly redistribute sequential loads to prevent focal topology exhaustion.</p>
+                </div>
+                <div class="w-full md:w-1/2 h-48 relative flex items-center justify-center order-1 md:order-2">
+                    <!-- Subtle Aura -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white/5 blur-[40px] rounded-full pointer-events-none"></div>
+                    <canvas id="canvas-nodes" class="absolute inset-0 w-full h-full" style="touch-action: none;"></canvas>
+                </div>
+            </article>
+
+            <!-- Bottom Right: Half Card -->
+            <article class="lg:col-span-6 relative flex flex-col md:flex-row p-8 md:p-12 bg-[#030303]/90 backdrop-blur-md gap-8 items-center">
+                <div class="hidden md:block absolute top-0 bottom-0 -left-px w-px overflow-hidden z-20 pointer-events-none">
+                    <div id="shoot2" class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-transparent via-white/40 to-transparent"></div>
+                </div>
+
+                <div class="w-full md:w-1/2 h-48 relative flex items-center justify-center order-1">
+                    <!-- Subtle Aura -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white/5 blur-[50px] rounded-full pointer-events-none"></div>
+                    <canvas id="canvas-flow" class="absolute inset-0 w-full h-full" style="touch-action: none;"></canvas>
+                </div>
+                <div class="flex-grow flex flex-col justify-center order-2">
+                    <header class="text-[10px] text-white/30 mb-8 uppercase tracking-[0.2em] flex items-center gap-3 font-extralight" style="font-family: 'JetBrains Mono', monospace;">
+                        <iconify-icon icon="solar:network-linear" stroke-width="1.5" class="text-sm text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"></iconify-icon>
+                        GRID-03
+                    </header>
+                    <h3 class="text-base font-extralight tracking-tight mb-2 text-white/90 flex items-center">
+                        Adaptive Grid
+                    </h3>
+                    <p class="text-xs text-white/40 leading-relaxed font-extralight font-sans">Self-regulating monotone matrices designed to dynamically absorb and diffuse high-density processing spikes.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+        // GSAP Masked Reveal for Text
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            const words = el.innerText.trim().split(/\s+/);
+            el.innerHTML = '';
+            words.forEach(word => {
+                const wrapper = document.createElement('span');
+                wrapper.className = 'inline-block overflow-hidden align-bottom mr-[0.25em]';
+                const inner = document.createElement('span');
+                inner.innerText = word;
+                inner.className = 'reveal-word inline-block translate-y-[110%]';
+                wrapper.appendChild(inner);
+                el.appendChild(wrapper);
+            });
+
+            gsap.to(el.querySelectorAll('.reveal-word'), {
+                y: '0%',
+                ease: "power4.out",
+                duration: 1.2,
+                stagger: 0.04,
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 95%",
+                }
+            });
+        });
+
+        // Sequence Loading Animations
+        const seqLines = document.querySelectorAll('.seq-line');
+        let seqDelay = 500;
+        seqLines.forEach((line) => {
+            setTimeout(() => {
+                line.style.opacity = '1';
+                line.style.transform = 'translateY(0)';
+            }, seqDelay);
+            seqDelay += 900;
+        });
+
+        // Animate the Dots (JS interval for inline execution)
+        setInterval(() => {
+            document.querySelectorAll('.anim-dots').forEach(el => {
+                let text = el.innerText;
+                el.innerText = text.length >= 3 ? '' : text + '.';
+            });
+        }, 400);
+
+        // WebGL-style Background (Monotone Waves)
+        const bgCanvas = document.getElementById('bg-waves');
+        const bgCtx = bgCanvas.getContext('2d', { alpha: true });
+        let bw, bh, bgT = 0;
+        const resizeBg = () => {
+            bw = window.innerWidth; bh = window.innerHeight;
+            bgCanvas.width = bw; bgCanvas.height = bh;
+        };
+        window.addEventListener('resize', resizeBg);
+        resizeBg();
+
+        const drawBg = () => {
+            bgT += 0.010;
+            bgCtx.clearRect(0, 0, bw, bh);
+            bgCtx.save();
+            bgCtx.translate(bw / 2, bh / 2 + 150);
+
+            const cols = 32, rows = 22, sp = 65;
+            bgCtx.lineWidth = 1;
+
+            for(let z = 0; z < rows; z++) {
+                for(let x = 0; x < cols; x++) {
+                    const px = (x - cols/2) * sp;
+                    const pz = z * sp;
+                    const scale = 800 / (800 + pz);
+                    const sx = px * scale;
+                    const y = Math.sin(x * 0.3 + bgT) * Math.cos(z * 0.3 + bgT) * 60;
+                    const sy = (y + 50) * scale - 200;
+
+                    bgCtx.fillStyle = `rgba(255,255,255, ${0.4 * scale})`;
+                    bgCtx.beginPath();
+                    bgCtx.arc(sx, sy, 1.2 * scale, 0, Math.PI*2);
+                    bgCtx.fill();
+
+                    if (x > 0) {
+                        const pxL = (x - 1 - cols/2) * sp;
+                        const sxL = pxL * scale;
+                        const yL = Math.sin((x - 1) * 0.3 + bgT) * Math.cos(z * 0.3 + bgT) * 60;
+                        const syL = (yL + 50) * scale - 200;
+                        bgCtx.strokeStyle = `rgba(255,255,255, ${0.05 * scale})`;
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(sx, sy); bgCtx.lineTo(sxL, syL);
+                        bgCtx.stroke();
+                    }
+                    if (z > 0) {
+                        const pzU = (z - 1) * sp;
+                        const scaleU = 800 / (800 + pzU);
+                        const sxU = px * scaleU;
+                        const yU = Math.sin(x * 0.3 + bgT) * Math.cos((z - 1) * 0.3 + bgT) * 60;
+                        const syU = (yU + 50) * scaleU - 200;
+                        bgCtx.strokeStyle = `rgba(255,255,255, ${0.05 * scale})`;
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(sx, sy); bgCtx.lineTo(sxU, syU);
+                        bgCtx.stroke();
+                    }
+                }
+            }
+            bgCtx.restore();
+            requestAnimationFrame(drawBg);
+        };
+        drawBg();
+
+        // Interactive Flashlight & Shooting Lines
+        const mainEl = document.getElementById('main-container');
+        const flash = document.getElementById('flashlight');
+        const s1 = document.getElementById('shoot1'), s2 = document.getElementById('shoot2');
+        const sh = document.getElementById('shoot-h');
+        let pos1 = -200, pos2 = -400, posH = -300;
+
+        mainEl.addEventListener('mousemove', (e) => {
+            const rect = mainEl.getBoundingClientRect();
+            flash.style.setProperty('--x', `${e.clientX - rect.left}px`);
+            flash.style.setProperty('--y', `${e.clientY - rect.top}px`);
+            flash.style.opacity = '1';
+        });
+        mainEl.addEventListener('mouseleave', () => flash.style.opacity = '0');
+
+        const animateShoots = () => {
+            const h = mainEl.offsetHeight || 1000, w = mainEl.offsetWidth || 1200;
+            pos1 += 2.0; pos2 += 1.5; posH += 3.0;
+            if (pos1 > h) pos1 = -200;
+            if (pos2 > h) pos2 = -200;
+            if (posH > w) posH = -300;
+            if (s1) s1.style.transform = `translateY(${pos1}px)`;
+            if (s2) s2.style.transform = `translateY(${pos2}px)`;
+            if (sh) sh.style.transform = `translateX(${posH}px)`;
+            requestAnimationFrame(animateShoots);
+        };
+        animateShoots();
+
+        // 3D Canvas Utilities
+        const projectIso = (x, y, z) => {
+            const angle = Math.PI / 6;
+            return { x: (x - z) * Math.cos(angle), y: y + (x + z) * Math.sin(angle) };
+        };
+
+        const setupCanvas = (id, renderFn) => {
+            const canvas = document.getElementById(id);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+            let w, h, time = 0;
+            const resize = () => {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                w = rect.width; h = rect.height;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.scale(dpr, dpr);
+            };
+            window.addEventListener('resize', resize);
+            resize();
+            const loop = () => {
+                time += 0.012;
+                ctx.clearRect(0, 0, w, h);
+                ctx.save();
+                ctx.translate(w / 2, h / 2 + 5);
+                renderFn(ctx, time);
+                ctx.restore();
+                requestAnimationFrame(loop);
+            };
+            loop();
+        };
+
+        // Monotone Card 1: Aura Layers
+        setupCanvas('canvas-layers', (ctx, t) => {
+            const size = 65, layers = 6, gap = 20;
+            ctx.lineWidth = 1;
+            for (let i = layers - 1; i >= 0; i--) {
+                const yOff = i * gap - (layers * gap) / 2 + Math.sin(t + i * 0.4) * 8;
+                const p1 = projectIso(-size, yOff, -size), p2 = projectIso(size, yOff, -size);
+                const p3 = projectIso(size, yOff, size), p4 = projectIso(-size, yOff, size);
+
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+                ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath();
+
+                ctx.fillStyle = '#030303'; ctx.fill();
+                ctx.strokeStyle = i === 0 ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.1)';
+                ctx.stroke();
+
+                if (i === 0) {
+                    ctx.save();
+                    const center = projectIso(0, yOff, 0);
+                    ctx.translate(center.x, center.y); ctx.scale(1, 0.5);
+                    const sqSize = size * 0.55;
+                    ctx.beginPath(); ctx.rect(-sqSize, -sqSize, sqSize * 2, sqSize * 2);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.stroke();
+                    ctx.clip();
+                    for(let j = -sqSize; j < sqSize; j += 4) {
+                        ctx.beginPath(); ctx.moveTo(-sqSize, j); ctx.lineTo(sqSize, j);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+
+                if (i < layers - 1) {
+                    const nextY = (i+1) * gap - (layers * gap) / 2 + Math.sin(t + (i+1) * 0.4) * 8;
+                    const p1Next = projectIso(-size, nextY, -size), p3Next = projectIso(size, nextY, size);
+                    ctx.beginPath(); ctx.setLineDash([2, 2]);
+                    ctx.moveTo(p1.x, p1.y); ctx.lineTo(p1Next.x, p1Next.y);
+                    ctx.moveTo(p3.x, p3.y); ctx.lineTo(p3Next.x, p3Next.y);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+            }
+        });
+
+        // Monotone Card 2: Neural Nodes
+        const drawCube = (ctx, x, y, z, s, colorStr) => {
+            const pts = [
+                projectIso(x-s, y-s, z-s), projectIso(x+s, y-s, z-s), projectIso(x+s, y-s, z+s), projectIso(x-s, y-s, z+s),
+                projectIso(x-s, y+s, z-s), projectIso(x+s, y+s, z-s), projectIso(x+s, y+s, z+s), projectIso(x-s, y+s, z+s)
+            ];
+            ctx.strokeStyle = colorStr; ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.lineTo(pts[2].x, pts[2].y); ctx.lineTo(pts[3].x, pts[3].y); ctx.closePath();
+            ctx.moveTo(pts[4].x, pts[4].y); ctx.lineTo(pts[5].x, pts[5].y); ctx.lineTo(pts[6].x, pts[6].y); ctx.lineTo(pts[7].x, pts[7].y); ctx.closePath();
+            ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[4].x, pts[4].y);
+            ctx.moveTo(pts[1].x, pts[1].y); ctx.lineTo(pts[5].x, pts[5].y);
+            ctx.moveTo(pts[2].x, pts[2].y); ctx.lineTo(pts[6].x, pts[6].y);
+            ctx.moveTo(pts[3].x, pts[3].y); ctx.lineTo(pts[7].x, pts[7].y);
+            ctx.stroke();
+        };
+
+        setupCanvas('canvas-nodes', (ctx, t) => {
+            const s = 18, float = Math.sin(t) * 4;
+            drawCube(ctx, -30, -float, -30, s, 'rgba(255,255,255,0.1)');
+            drawCube(ctx, 30, float, -30, s, 'rgba(255,255,255,0.1)');
+            drawCube(ctx, -30, float, 30, s, 'rgba(255,255,255,0.1)');
+            drawCube(ctx, 30, -float, 30, s, 'rgba(255,255,255,0.1)');
+            drawCube(ctx, 0, Math.cos(t)*5 - 10, 0, s*0.9, 'rgba(255,255,255,0.5)');
+        });
+
+        // Monotone Card 3: Adaptive Flow Grid
+        setupCanvas('canvas-flow', (ctx, t) => {
+            const size = 55, segments = 18, step = (size * 2) / segments;
+            ctx.lineWidth = 1;
+            const getH = (x, z) => {
+                const dist = Math.sqrt(x*x + z*z);
+                const peak = Math.max(0, 35 - dist * 1.1);
+                const wave = Math.sin(x*0.2 + t*1.5) * Math.cos(z*0.2 + t*1.5) * 6;
+                return -peak - wave + 10;
+            };
+
+            for (let z = -size; z < size; z += step) {
+                for (let x = -size; x < size; x += step) {
+                    const y1 = getH(x, z), y2 = getH(x + step, z);
+                    const y3 = getH(x + step, z + step), y4 = getH(x, z + step);
+                    const p1 = projectIso(x, y1, z), p2 = projectIso(x + step, y2, z);
+                    const p3 = projectIso(x + step, y3, z + step), p4 = projectIso(x, y4, z + step);
+
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+                    ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath();
+                    ctx.fillStyle = '#030303'; ctx.fill();
+
+                    const heightRatio = Math.max(0, (-y1) / 25);
+                    const alpha = 0.05 + heightRatio * 0.3;
+                    ctx.strokeStyle = heightRatio > 0.5 ? `rgba(255,255,255,${alpha + 0.2})` : `rgba(255,255,255,${alpha + 0.02})`;
+                    ctx.stroke();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

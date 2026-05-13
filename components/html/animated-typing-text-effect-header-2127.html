@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animated Typing Text Effect Header</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { margin: 0; background: #ffffff; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }</style>
+<!--
+  Aura component scrape
+  id: 2127
+  source: https://www.aura.build/components/2AFB97
+  title: Animated Typing Text Effect Header
+  description: A dynamic header component featuring a typewriter effect that cycles through multiple words with a blinking cursor. Perfect for hero sections and attention-grabbing headlines.
+  tags: ['heading', 'animated', 'typewriter', 'dynamic', 'hero', 'modern', 'interactive']
+  views: 35  featured: False  premium: False
+  credit:  
+-->
+</head>
+<body>
+<div class="typing-text-component">
+  <style>/* Blinking cursor effect */
+    #text-target-aura-emiz19wlbnx3r575 {
+      border-right: 3px solid currentColor;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: bottom;
+      animation: blink-cursor 0.75s step-end infinite;
+    }
+
+    /* Cursor blink animation */
+    @keyframes blink-cursor {
+      from, to { border-color: transparent }
+      50% { border-color: currentColor; }
+    }</style>
+  <div class="inline-block">
+    <span id="text-target-aura-emiz19wlbnx3r575" class="text-4xl font-bold text-gray-900"></span>
+  </div>
+  <script>(function() {
+      // Configuration
+      const elementId = "text-target-aura-emiz19wlbnx3r575";
+      const words = ["Automatiza", "Escala", "Rentabiliza"];
+      const typeSpeed = 100; speed (ms)
+      const deleteSpeed = 50;   // Deleting speed (ms)
+      const pauseTime = 2000;   // Pause before deleting (ms)
+
+      // Internal variables
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const element = document.getElementById(elementId);
+
+      function type() {
+        const currentWord = words[wordIndex];
+
+        if (isDeleting) {
+          // Deleting
+          element.textContent = currentWord.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          // Typing
+          element.textContent = currentWord.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        // Dynamic speed
+        let currentSpeed = isDeleting ? deleteSpeed : typeSpeed;
+
+        // If word is complete
+        if (!isDeleting && charIndex === currentWord.length) {
+          currentSpeed = pauseTime; // Long pause for reading
+          isDeleting = true;
+        } 
+        // If word is completely deleted
+        else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex++;
+          if (wordIndex === words.length) {
+            wordIndex = 0; // Restart cycle
+          }
+        }
+
+        setTimeout(type, currentSpeed);
+      }
+
+      // Start if element exists
+      if (element) {
+        type();
+      } else {
+        console.error("Element not found with ID: " + elementId);
+      }
+    })();</script>
+</div>
+</body>
+</html>

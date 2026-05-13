@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Regions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#fcfbf9] text-stone-600 font-sans antialiased selection:bg-rose-100 selection:text-stone-800 min-h-screen relative overflow-x-hidden">
+
+    <!-- WebGL Background Canvas Container -->
+    <div id="webgl-container" class="fixed inset-0 z-0 pointer-events-none opacity-40 mix-blend-multiply"></div>
+
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-6 py-12 md:py-20">
+
+        <!-- Header / Masked Reveal Title -->
+        <header class="w-full flex justify-center mb-16 md:mb-24">
+            <h1 class="text-2xl md:text-3xl text-stone-500 uppercase tracking-tight font-light flex gap-2">
+                <span class="overflow-hidden inline-block"><span class="title-word inline-block transform translate-y-full">Navigate</span></span>
+                <span class="overflow-hidden inline-block"><span class="title-word inline-block transform translate-y-full">By</span></span>
+                <span class="overflow-hidden inline-block"><span class="title-word inline-block transform translate-y-full">Sector</span></span>
+            </h1>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+
+            <!-- Left Sidebar Area -->
+            <aside class="lg:col-span-3 flex flex-col gap-12">
+
+                <!-- List Container with Gradient Border -->
+                <div class="relative rounded-sm p-[1px] bg-gradient-to-br from-rose-200/60 via-stone-200/30 to-transparent shadow-sm">
+                    <div class="bg-white/90 backdrop-blur-sm h-full w-full rounded-sm p-6 lg:p-8">
+                        <p class="text-xs uppercase tracking-widest text-stone-400 mb-8 font-medium">Select to expand</p>
+
+                        <ul class="flex flex-col gap-5" id="region-list">
+                            <!-- List Items -->
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">1</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">NORTHERN TERRITORY</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">2</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">EASTERN BLOC</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">3</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">TROPICAL ZONE</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">4</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">CENTRAL CORRIDOR</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">5</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">WESTERN PROVINCE</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">6</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">DESERT EXPANSE</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">7</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">HIGHLANDS</span>
+                            </li>
+                            <li class="flex items-center gap-4 group cursor-pointer sidebar-item opacity-0 transform -translate-x-4">
+                                <span class="text-xs text-rose-300 w-4 group-hover:text-rose-400 transition-colors">8</span>
+                                <iconify-icon icon="solar:rhombus-linear" class="text-rose-200 group-hover:text-rose-400 transition-colors" width="16"></iconify-icon>
+                                <span class="text-sm tracking-wide text-stone-600 group-hover:text-stone-900 transition-colors font-medium">ISLAND CHAIN</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Stamp / Current Location -->
+                <div class="relative ml-4 mt-8 lg:mt-16 stamp-element opacity-0 scale-90">
+                    <!-- Circle Stamp -->
+                    <div class="w-32 h-32 rounded-full border border-stone-300/60 bg-stone-100/30 flex flex-col items-center justify-center absolute -top-12 -left-8 -rotate-6 backdrop-blur-sm z-0">
+                        <iconify-icon icon="solar:map-point-linear" class="text-stone-400 mb-1" width="16"></iconify-icon>
+                        <span class="text-[10px] uppercase tracking-widest text-stone-500 text-center leading-tight">Currently<br>Stationed<br>In:</span>
+                        <!-- Decorative wavy lines -->
+                        <div class="absolute right-[-40px] top-1/2 -translate-y-1/2 flex flex-col gap-1 rotate-12 opacity-30">
+                            <svg width="40" height="6" viewBox="0 0 40 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3C5.5 -1 8.5 7 13 3C17.5 -1 20.5 7 25 3C29.5 -1 32.5 7 37 3" stroke="#5c544d" stroke-width="0.5"/></svg>
+                            <svg width="40" height="6" viewBox="0 0 40 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3C5.5 -1 8.5 7 13 3C17.5 -1 20.5 7 25 3C29.5 -1 32.5 7 37 3" stroke="#5c544d" stroke-width="0.5"/></svg>
+                            <svg width="40" height="6" viewBox="0 0 40 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3C5.5 -1 8.5 7 13 3C17.5 -1 20.5 7 25 3C29.5 -1 32.5 7 37 3" stroke="#5c544d" stroke-width="0.5"/></svg>
+                        </div>
+                    </div>
+                    <!-- Box Stamp -->
+                    <div class="relative z-10 bg-white border border-stone-300 rounded-[4px] px-6 py-4 shadow-sm inline-block transform rotate-2 ml-12 mt-6">
+                        <div class="absolute inset-0 border border-stone-200 rounded-[4px] m-[2px]"></div>
+                        <span class="text-sm uppercase tracking-widest text-stone-700 relative z-10 font-medium">SECTOR 07</span>
+                        <div class="h-[1px] w-full bg-stone-300 mt-2 relative z-10"></div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Main Interactive Area -->
+            <section class="lg:col-span-9 flex flex-col">
+
+                <!-- Top Controls -->
+                <div class="flex flex-col md:flex-row gap-4 mb-16 top-controls opacity-0 translate-y-4">
+                    <!-- Custom Dropdown -->
+                    <div class="relative w-full md:w-64">
+                        <div class="w-full bg-gradient-to-b from-white to-stone-50 border border-stone-200 shadow-[0_2px_10px_rgb(0,0,0,0.02)] rounded-sm py-3 px-4 flex justify-between items-center cursor-pointer hover:border-stone-300 transition-colors">
+                            <span class="text-xs uppercase tracking-wide text-stone-500 font-medium">By Sector</span>
+                            <div class="flex flex-col gap-[2px]">
+                                <iconify-icon icon="solar:alt-arrow-up-linear" width="10" class="text-stone-400"></iconify-icon>
+                                <iconify-icon icon="solar:alt-arrow-down-linear" width="10" class="text-stone-400"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Field -->
+                    <div class="relative w-full flex-1">
+                        <div class="w-full bg-stone-100/50 border border-transparent rounded-sm py-3 px-4 flex justify-between items-center focus-within:bg-white focus-within:border-stone-200 focus-within:shadow-sm transition-all">
+                            <input type="text" placeholder="SEARCH DATABASE..." class="bg-transparent border-none outline-none w-full text-xs uppercase tracking-wide text-stone-600 placeholder-stone-400 font-medium" />
+                            <iconify-icon icon="solar:magnifer-linear" width="16" class="text-stone-400"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map & Cards Container -->
+                <div class="relative w-full aspect-square md:aspect-[16/10] bg-transparent mt-4 map-container">
+
+                    <!-- Faint Abstract Map Pattern (CSS interpretation of the dotted background) -->
+                    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#8c8279 1px, transparent 1px); background-size: 16px 16px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);"></div>
+
+                    <!-- Floating Polaroids -->
+                    <!-- Polaroid 1 (Top Left) -->
+                    <div class="absolute polaroid z-10" style="top: 15%; left: 5%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform -rotate-2 hover:rotate-0 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=400" alt="Landscape" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 7</span>
+                        </div>
+                        <div class="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">7</div>
+                    </div>
+
+                    <!-- Polaroid 2 (Bottom Left) -->
+                    <div class="absolute polaroid z-20" style="top: 60%; left: 0%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform rotate-3 hover:-rotate-1 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&q=80&w=400" alt="Landscape" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 4</span>
+                        </div>
+                        <div class="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">4</div>
+                    </div>
+
+                    <!-- Polaroid 3 (Center Bottom) -->
+                    <div class="absolute polaroid z-30" style="top: 75%; left: 35%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform -rotate-1 hover:rotate-2 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=400" alt="Landscape" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 9</span>
+                        </div>
+                        <div class="absolute -top-3 -left-3 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">9</div>
+                    </div>
+
+                    <!-- Polaroid 4 (Center Top) -->
+                    <div class="absolute polaroid z-20" style="top: 40%; left: 38%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform rotate-2 hover:-rotate-2 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&q=80&w=400" alt="Landscape" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 3</span>
+                        </div>
+                        <div class="absolute -top-3 -left-3 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">3</div>
+                    </div>
+
+                    <!-- Polaroid 5 (Right Top) -->
+                    <div class="absolute polaroid z-10" style="top: 8%; left: 65%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform -rotate-3 hover:rotate-1 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&q=80&w=400" alt="City" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 5</span>
+                        </div>
+                        <div class="absolute top-4 -left-4 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">5</div>
+                    </div>
+
+                    <!-- Polaroid 6 (Right Mid) -->
+                    <div class="absolute polaroid z-20" style="top: 45%; left: 75%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform rotate-1 hover:-rotate-1 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&q=80&w=400" alt="Desert" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 6</span>
+                        </div>
+                        <div class="absolute top-1/2 -translate-y-1/2 -left-4 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">6</div>
+                    </div>
+
+                     <!-- Polaroid 7 (Far Right Top) -->
+                     <div class="absolute polaroid z-30" style="top: 25%; right: 0%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform -rotate-2 hover:rotate-2 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1505302767374-66be55b06d48?auto=format&fit=crop&q=80&w=400" alt="Tropical" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 2</span>
+                        </div>
+                        <div class="absolute top-1/2 -translate-y-1/2 -left-4 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">2</div>
+                    </div>
+
+                    <!-- Polaroid 8 (Far Right Bottom) -->
+                    <div class="absolute polaroid z-10" style="bottom: 0%; right: 10%;">
+                        <div class="bg-white p-1.5 shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-stone-100 flex flex-col items-center transform rotate-2 hover:-rotate-1 transition-transform duration-300 hover:z-50 cursor-pointer group">
+                            <div class="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden bg-stone-100">
+                                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&q=80&w=400" alt="Beach" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 mt-2 mb-1">Sector 8</span>
+                        </div>
+                        <div class="absolute -top-3 right-1/2 translate-x-1/2 w-6 h-6 rounded-full bg-[#dfcdc3] text-white flex items-center justify-center text-xs shadow-sm font-medium">8</div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        const tl = gsap.timeline();
+
+        // Title Masked Reveal
+        tl.to(".title-word", {
+            y: "0%",
+            duration: 1,
+            ease: "power4.out",
+            stagger: 0.15,
+            delay: 0.2
+        });
+
+        // Sidebar Elements Stagger
+        tl.to(".sidebar-item", {
+            opacity: 1,
+            x: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: 0.05
+        }, "-=0.5");
+
+        // Stamp Reveal
+        tl.to(".stamp-element", {
+            opacity: 1,
+            scale: 1,
+            duration: 0.8,
+            ease: "back.out(1.5)"
+        }, "-=0.4");
+
+        // Top Controls Fade In
+        tl.to(".top-controls", {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out"
+        }, "-=0.6");
+
+        // Polaroids Pop In
+        gsap.set(".polaroid", { scale: 0.8, opacity: 0 });
+
+        ScrollTrigger.batch(".polaroid", {
+            onEnter: elements => {
+                gsap.to(elements, {
+                    scale: 1,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "back.out(1.2)",
+                    stagger: 0.1,
+                    overwrite: true
+                });
+            },
+            once: true
+        });
+
+        // Floating animation for polaroids
+        const polaroids = document.querySelectorAll('.polaroid');
+        polaroids.forEach((polaroid, index) => {
+            gsap.to(polaroid, {
+                y: "random(-10, 10)",
+                x: "random(-5, 5)",
+                rotation: `random(${-3 + index}, ${3 - index})`,
+                duration: "random(3, 5)",
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: index * 0.2
+            });
+        });
+
+        // WebGL Lines Background (Subtle Three.js setup)
+        const initWebGL = () => {
+            const container = document.getElementById('webgl-container');
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 100;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Create curved lines geometry
+            const geometry = new THREE.BufferGeometry();
+            const points = [];
+            const particlesCount = 200;
+
+            for (let i = 0; i < particlesCount; i++) {
+                points.push(
+                    (Math.random() - 0.5) * 400,
+                    (Math.random() - 0.5) * 400,
+                    (Math.random() - 0.5) * 200
+                );
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+
+            const material = new THREE.LineBasicMaterial({
+                color: 0xdfcdc3, // Rose/beige tint matching theme
+                transparent: true,
+                opacity: 0.2,
+                linewidth: 1
+            });
+
+            // Using LineSegments to connect random points for an abstract network feel
+            const lines = new THREE.LineSegments(geometry, material);
+            scene.add(lines);
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                // Slow rotation for dynamic feel
+                lines.rotation.x += 0.0002;
+                lines.rotation.y += 0.0005;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // Initialize WebGL if not on strict mobile to save battery
+        if (window.innerWidth > 768) {
+            initWebGL();
+        }
+
+    </script>
+</body>
+</html>

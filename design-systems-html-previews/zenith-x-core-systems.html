@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith-X | Core Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        /* Custom utilities applied via style attribute as requested, keeping CSS out of style tags where possible, but base setup needed here */
+        :root {
+            --bg-color: #E2F1F2;
+            --ink-color: #0F191E;
+            --accent-color: #F4FF2B;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            overflow-x: hidden;
+        }
+        /* Hide scrollbar for cleaner technical look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .dot-pattern {
+            background-image: radial-gradient(var(--ink-color) 0.5px, transparent 0.5px);
+            background-size: 8px 8px;
+            opacity: 0.15;
+        }
+        .gs-word-wrapper {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            margin-right: 0.15em;
+        }
+        .gs-word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+        /* Fallback for reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .gs-word-inner { transform: translateY(0); }
+            .grid-cell, .sidebar-item, .logo-shape { opacity: 1 !important; transform: none !important; scale: 1 !important; }
+            #global-loader { display: none; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-base selection:bg-[#0F191E] selection:text-[#F4FF2B]">
+
+    <!-- Global Loading Overlay -->
+    <div id="global-loader" class="fixed inset-0 z-50 bg-[#0F191E] flex items-center justify-center">
+        <div class="overflow-hidden">
+            <span class="block text-[#F4FF2B] font-mono text-sm tracking-widest uppercase gs-loader-text">Initializing Core Protocol...</span>
+        </div>
+    </div>
+
+    <main class="min-h-screen w-full max-w-[1800px] mx-auto p-4 md:p-8 flex flex-col xl:flex-row gap-8 lg:gap-12 relative">
+
+        <!-- Left Section: Logo / Component Grid -->
+        <section class="w-full xl:w-[55%] relative flex flex-col">
+
+            <!-- Top Technical Header -->
+            <div class="flex justify-between items-end pb-4 border-b border-[#0F191E]/30 mb-8 font-mono text-[0.65rem] tracking-widest uppercase">
+                <div class="flex items-center gap-4">
+                    <span class="border border-[#0F191E] p-1 leading-none">
+                        <iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon>
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="opacity-50">Row: 14</span>
+                        <span>Design System / Core</span>
+                    </div>
+                </div>
+                <div class="flex flex-col text-right">
+                    <span class="opacity-50">Node: Alpha</span>
+                    <span>Full Access Granted</span>
+                </div>
+            </div>
+
+            <!-- The Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 border-t border-l border-[#0F191E]/30 flex-grow relative" id="logo-grid">
+
+                <!-- Component Generator (simulating the 12 cells) -->
+                <!-- Cell 01 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">01</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                        <div class="absolute inset-0 border-[1.5px] border-[#0F191E] rotate-45 group-hover:rotate-90 transition-transform duration-700 ease-in-out"></div>
+                        <div class="w-10 h-10 border-[1.5px] border-[#0F191E] rounded-full"></div>
+                        <div class="w-2 h-2 bg-[#0F191E] absolute"></div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Aero-Dyn</span>
+                </div>
+
+                <!-- Cell 02 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">02</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                        <div class="w-full h-full border-[1.5px] border-[#0F191E] rounded-full absolute border-t-transparent rotate-45 group-hover:rotate-[225deg] transition-transform duration-1000 ease-in-out"></div>
+                        <iconify-icon icon="solar:target-linear" width="32" class="text-[#0F191E]"></iconify-icon>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Thermal</span>
+                </div>
+
+                <!-- Cell 03 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">03</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                        <div class="flex gap-1 group-hover:gap-3 transition-all duration-500 ease-out">
+                            <div class="w-3 h-12 bg-[#0F191E] skew-x-12"></div>
+                            <div class="w-3 h-12 bg-[#0F191E] -skew-x-12"></div>
+                        </div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">V-Grade</span>
+                </div>
+
+                <!-- Cell 04 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">04</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                        <div class="w-0 h-0 border-l-[24px] border-l-transparent border-b-[40px] border-b-[#0F191E] border-r-[24px] border-r-transparent relative">
+                            <div class="absolute top-[10px] -left-[8px] w-4 h-4 rounded-full bg-[#E2F1F2]"></div>
+                        </div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Delta-V</span>
+                </div>
+
+                <!-- Cell 05 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">05</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center bg-[#0F191E] rounded-sm rotate-45 logo-shape group-hover:rounded-2xl transition-all duration-500">
+                        <div class="w-10 h-10 border border-[#E2F1F2] -rotate-45 flex items-center justify-center">
+                            <div class="w-2 h-2 bg-[#E2F1F2]"></div>
+                        </div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Nexus</span>
+                </div>
+
+                <!-- Cell 06 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">06</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-24 h-12 border-y-[3px] border-[#0F191E] relative flex justify-between items-center px-2 logo-shape">
+                        <div class="w-4 h-full bg-[#0F191E] group-hover:scale-y-50 transition-transform duration-300"></div>
+                        <div class="w-4 h-full bg-[#0F191E] group-hover:scale-y-50 transition-transform duration-300 delay-75"></div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Signal</span>
+                </div>
+
+                <!-- Cell 07 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">07</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                       <iconify-icon icon="solar:radar-linear" width="48" class="text-[#0F191E] group-hover:animate-spin" style="animation-duration: 4s;"></iconify-icon>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Orbitra</span>
+                </div>
+
+                <!-- Cell 08 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2]">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">08</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                        <div class="absolute inset-0 border-2 border-dashed border-[#0F191E] rounded-full animate-[spin_10s_linear_infinite]"></div>
+                        <div class="w-8 h-8 bg-[#0F191E] rounded-sm group-hover:rotate-180 transition-transform duration-700"></div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Geo-Sync</span>
+                </div>
+
+                <!-- Cell 09 -->
+                <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2] hidden md:flex">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">09</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+
+                    <div class="w-16 h-20 bg-[#0F191E] relative flex flex-col items-center justify-end pb-2 logo-shape rounded-b-xl group-hover:translate-y-2 transition-transform duration-300">
+                        <div class="w-8 h-8 rounded-full border border-[#E2F1F2] absolute top-2"></div>
+                        <div class="w-4 h-4 bg-[#E2F1F2] rounded-full"></div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Quantara</span>
+                </div>
+
+                 <!-- Remaining cells hidden on mobile for brevity, visible on lg -->
+                 <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2] hidden lg:flex">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">10</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+                    <div class="w-20 h-20 logo-shape border-[2px] border-[#0F191E] rounded-full flex items-center justify-center p-2">
+                        <div class="w-full h-full border border-[#0F191E] rotate-45 group-hover:-rotate-45 transition-transform duration-1000"></div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Stellaris</span>
+                </div>
+                 <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2] hidden lg:flex">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">11</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+                    <div class="w-16 h-20 flex gap-2 items-end logo-shape">
+                        <div class="w-3 h-3/4 bg-[#0F191E] group-hover:h-full transition-all duration-300"></div>
+                        <div class="w-3 h-full bg-[#0F191E] group-hover:h-2/4 transition-all duration-300 delay-75"></div>
+                        <div class="w-3 h-2/4 bg-[#0F191E] group-hover:h-3/4 transition-all duration-300 delay-150"></div>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Metrics</span>
+                </div>
+                 <div class="grid-cell aspect-square border-b border-r border-[#0F191E]/30 relative flex flex-col items-center justify-center p-6 group overflow-hidden bg-[#E2F1F2] hidden lg:flex">
+                    <span class="absolute top-2 left-3 font-mono text-[0.6rem] opacity-70">12</span>
+                    <span class="absolute -top-[5px] -left-[5px] text-[#0F191E] text-xs leading-none opacity-50">+</span>
+                    <div class="w-20 h-20 relative flex items-center justify-center logo-shape">
+                         <iconify-icon icon="solar:routing-linear" width="40" class="text-[#0F191E] group-hover:scale-110 transition-transform"></iconify-icon>
+                    </div>
+                    <span class="mt-6 text-[0.7rem] font-semibold tracking-widest uppercase">Syntex</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Section: Info Panel -->
+        <section class="w-full xl:w-[45%] flex flex-col relative h-full min-h-[80vh] xl:border-l xl:border-[#0F191E]/30 xl:pl-12 pt-8 xl:pt-0">
+
+            <!-- Context Header -->
+            <div class="flex justify-between border-b border-[#0F191E] pb-4 font-mono text-[0.65rem] uppercase tracking-widest sidebar-item">
+                <div class="flex flex-col">
+                    <span class="font-semibold text-xs mb-1 bg-[#0F191E] text-[#E2F1F2] px-2 py-1 w-max">42</span>
+                    <span>Engine Core Obs</span>
+                </div>
+                <div class="text-right">
+                    <span>Project Identifier</span>
+                    <div class="mt-1 flex gap-1 justify-end">
+                        <div class="w-1 h-1 bg-[#0F191E]"></div>
+                        <div class="w-1 h-1 bg-[#0F191E]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary Title Area with Masked Reveal -->
+            <div class="py-12 border-b border-[#0F191E]/30">
+                <h2 class="text-sm font-semibold uppercase tracking-widest opacity-60 mb-2 sidebar-item">Project Designation</h2>
+                <h1 class="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-semibold tracking-tighter uppercase leading-[0.9] text-[#0F191E] gs-reveal-title">
+                    Zenith-7
+                </h1>
+            </div>
+
+            <!-- Gradient Border Module (Requested) -->
+            <div class="mt-12 p-[1px] bg-gradient-to-br from-teal-400/40 via-blue-500/20 to-[#F4FF2B]/60 rounded-sm sidebar-item">
+                <div class="bg-[#E2F1F2] relative overflow-hidden p-8 h-full rounded-sm">
+                    <!-- Dot Pattern Background inline -->
+                    <div class="absolute inset-0 dot-pattern pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-2xl lg:text-3xl font-semibold tracking-tight">System Library</h3>
+                            <p class="text-sm opacity-70 mt-2 max-w-sm">Access to all validated symbols, structural grids, and identity glyphs for V.2 implementation.</p>
+                        </div>
+                        <div class="w-16 h-16 bg-[#0F191E] flex items-center justify-center shrink-0 rounded-sm">
+                             <iconify-icon icon="solar:folder-with-files-linear" width="24" class="text-[#E2F1F2]"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Section -->
+            <div class="mt-12 flex-grow flex flex-col justify-center scroll-trigger-section">
+
+                <div class="flex border-b border-[#0F191E]/20 py-5 group sidebar-list-item cursor-crosshair">
+                    <div class="w-16 font-mono text-xs opacity-50 pt-1">01.</div>
+                    <div class="flex-grow flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+                        <h4 class="font-semibold uppercase text-sm tracking-widest w-32">Symbol</h4>
+                        <p class="text-xs opacity-70 max-w-xs leading-relaxed group-hover:opacity-100 transition-opacity">Core zone for logomark sketches, symbol concepts, refinements and final vector adjustments.</p>
+                    </div>
+                    <div class="w-4 h-4 bg-[#0F191E] ml-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></div>
+                </div>
+
+                <div class="flex border-b border-[#0F191E]/20 py-5 group sidebar-list-item cursor-crosshair">
+                    <div class="w-16 font-mono text-xs opacity-50 pt-1">02.</div>
+                    <div class="flex-grow flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+                        <h4 class="font-semibold uppercase text-sm tracking-widest w-32">Structure</h4>
+                        <p class="text-xs opacity-70 max-w-xs leading-relaxed group-hover:opacity-100 transition-opacity">Design architecture for brand systems and layouts. Live mockups, proportions, and balance metrics.</p>
+                    </div>
+                    <div class="w-4 h-4 bg-[#0F191E] ml-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></div>
+                </div>
+
+                <div class="flex border-b border-[#0F191E]/20 py-5 group sidebar-list-item cursor-crosshair">
+                    <div class="w-16 font-mono text-xs opacity-50 pt-1">03.</div>
+                    <div class="flex-grow flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+                        <h4 class="font-semibold uppercase text-sm tracking-widest w-32">Identity</h4>
+                        <p class="text-xs opacity-70 max-w-xs leading-relaxed group-hover:opacity-100 transition-opacity">Interactive review with identity experts. Symbol testing, brand usage, visual guidelines.</p>
+                    </div>
+                    <div class="w-4 h-4 bg-[#0F191E] ml-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></div>
+                </div>
+
+                <div class="flex py-5 group sidebar-list-item cursor-crosshair">
+                    <div class="w-16 font-mono text-xs opacity-50 pt-1">04.</div>
+                    <div class="flex-grow flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+                        <h4 class="font-semibold uppercase text-sm tracking-widest w-32">Glyph</h4>
+                        <p class="text-xs opacity-70 max-w-xs leading-relaxed group-hover:opacity-100 transition-opacity">Symbol archive. Primary marks, alternates, scalable sets, and final production vector exports.</p>
+                    </div>
+                    <div class="w-4 h-4 bg-[#0F191E] ml-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"></div>
+                </div>
+
+            </div>
+
+            <!-- Technical Data Callout -->
+            <div class="mt-8 mb-4 flex justify-between items-end font-mono sidebar-item">
+                <div class="text-[0.65rem] uppercase opacity-60">
+                    <p>Access Node: Civilian Tier</p>
+                    <p>Orbitra Sector 5</p>
+                </div>
+                <div class="text-4xl font-semibold tracking-tighter">
+                    0.243
+                </div>
+            </div>
+
+            <!-- Footer Block (Yellow accent) -->
+            <div class="bg-[#F4FF2B] text-[#0F191E] border-t border-[#0F191E] mt-auto relative overflow-hidden yellow-footer">
+                <div class="p-6 md:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-8">
+
+                    <div class="flex flex-col">
+                        <span class="text-[0.65rem] font-semibold uppercase tracking-widest opacity-70 mb-1">Clearance Tier</span>
+                        <h5 class="text-sm font-semibold uppercase tracking-wide">Full Access Module</h5>
+                        <p class="font-mono text-xs mt-3 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-[#0F191E] rounded-full inline-block animate-pulse"></span>
+                            Auth Code: ID-GX7
+                        </p>
+                    </div>
+
+                    <!-- CSS Barcode Generation -->
+                    <div class="h-16 flex gap-[2px] items-end shrink-0" aria-hidden="true">
+                        <div class="w-1 h-full bg-[#0F191E]"></div>
+                        <div class="w-[2px] h-4/5 bg-[#0F191E]"></div>
+                        <div class="w-2 h-full bg-[#0F191E]"></div>
+                        <div class="w-[1px] h-full bg-[#0F191E]"></div>
+                        <div class="w-[3px] h-3/5 bg-[#0F191E]"></div>
+                        <div class="w-1 h-full bg-[#0F191E]"></div>
+                        <div class="w-[2px] h-full bg-[#0F191E]"></div>
+                        <div class="w-[1px] h-4/5 bg-[#0F191E]"></div>
+                        <div class="w-2 h-full bg-[#0F191E]"></div>
+                        <div class="w-1 h-3/5 bg-[#0F191E]"></div>
+                        <div class="w-[3px] h-full bg-[#0F191E]"></div>
+                        <div class="w-[1px] h-full bg-[#0F191E]"></div>
+                        <div class="w-1 h-4/5 bg-[#0F191E]"></div>
+                        <div class="w-[2px] h-full bg-[#0F191E]"></div>
+                        <div class="w-[1px] h-3/5 bg-[#0F191E]"></div>
+                        <div class="w-2 h-full bg-[#0F191E]"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Utility to prepare text for masked reveal
+            function prepareMaskedText(selector) {
+                document.querySelectorAll(selector).forEach(el => {
+                    const text = el.innerText;
+                    // Split by spaces, keep spaces
+                    const words = text.split(/(\s+)/);
+                    el.innerHTML = '';
+
+                    words.forEach(word => {
+                        if(word.trim() === '') {
+                            el.appendChild(document.createTextNode(word));
+                            return;
+                        }
+                        const wrapper = document.createElement('span');
+                        wrapper.className = 'gs-word-wrapper';
+
+                        const inner = document.createElement('span');
+                        inner.className = 'gs-word-inner';
+                        inner.innerText = word;
+
+                        wrapper.appendChild(inner);
+                        el.appendChild(wrapper);
+                    });
+                });
+            }
+
+            prepareMaskedText('.gs-reveal-title');
+
+            // --- Main Timeline Arc (5-10s Sequence) ---
+            const tl = gsap.timeline({
+                defaults: { ease: "power3.out" }
+            });
+
+            // Set initial states to prevent flash of unstyled content during load
+            gsap.set('.grid-cell', { opacity: 0, scale: 0.98, y: 10 });
+            gsap.set('.logo-shape', { scale: 0, rotation: -15, opacity: 0 });
+            gsap.set('.sidebar-item', { opacity: 0, x: 20 });
+            gsap.set('.sidebar-list-item', { opacity: 0, y: 15 });
+            gsap.set('.yellow-footer', { yPercent: 100 });
+
+            // 1. Clear Loader
+            tl.to('#global-loader', {
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.inOut",
+                onComplete: () => document.getElementById('global-loader').style.display = 'none'
+            })
+
+            // 2. Structural Grid Reveal
+            .to('.grid-cell', {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: { amount: 0.6, grid: "auto", from: "top left" }
+            }, "-=0.2")
+
+            // 3. Masked Title Reveal
+            .to('.gs-reveal-title .gs-word-inner', {
+                y: '0%',
+                duration: 1.2,
+                stagger: 0.1,
+                ease: "expo.out"
+            }, "-=0.6")
+
+            // 4. Sidebar Context Items
+            .to('.sidebar-item', {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                stagger: 0.1
+            }, "-=0.8")
+
+            // 5. Logo Shapes spring in
+            .to('.logo-shape', {
+                scale: 1,
+                rotation: 0,
+                opacity: 1,
+                duration: 1.2,
+                stagger: { amount: 0.5, grid: "auto", from: "random" },
+                ease: "elastic.out(1, 0.7)"
+            }, "-=0.6")
+
+            // 6. Yellow Footer slides up
+            .to('.yellow-footer', {
+                yPercent: 0,
+                duration: 1,
+                ease: "expo.out"
+            }, "-=0.8");
+
+
+            // --- ScrollTrigger Implementation ---
+            // Ensures lists reveal gracefully if they fall below the fold on smaller screens
+            ScrollTrigger.batch(".sidebar-list-item", {
+                start: "top 95%",
+                onEnter: batch => gsap.to(batch, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    ease: "power2.out",
+                    overwrite: true
+                }),
+            });
+        });
+    </script>
+</body>
+</html>

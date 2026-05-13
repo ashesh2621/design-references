@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Future Finance Learning Lab</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&amp;display=swap"
+rel="stylesheet"
+/>
+<style>
+body { font-family: 'Inter', sans-serif; }
+</style>
+<meta
+name="disabled-font-classes"
+content="font-geist,font-roboto,font-montserrat,font-poppins,font-playfair,font-instrument-serif,font-merriweather,font-bricolage,font-jakarta,font-manrope,font-space-grotesk,font-work-sans,font-pt-serif,font-geist-mono,font-space-mono,font-quicksand,font-nunito"
+/>
+<script>
+tailwind.config = { theme: { extend: { colors: { 'bg-ivory': '#FEFDFB', 'bg-cream': '#FAF9F6', 'surface-card': '#FDFCF8', 'surface-muted': '#F7F7F5', 'pine': '#053E30', 'pine-dark': '#05392C', 'green-muted': '#345A50', 'text-strong': '#111917', 'border-soft': '#D7DAD7', 'divider-soft': '#E6E7E5', 'gold': '#B89B5E', 'success-soft': '#DCEFE5', 'success-text': '#0C513C', 'exception-soft': '#F6E6C8', 'exception-text': '#76551B', 'error-soft': '#F1D8D1', 'error-text': '#7B3024' } } } };
+</script>
+<style id="aura-editor-visibility-style">
+.invisible { visibility: hidden !important; }
+</style>
+<style id="border-gradient-shared-style">
+[style*="--border-gradient"]::before {
+content: "";
+position: absolute;
+inset: 0;
+padding: 1px;
+border-radius: var(--border-radius-before, inherit);
+-webkit-mask: linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+background: var(--border-gradient);
+pointer-events: none;
+}
+</style>
+<style>
+/* 3D Transform utilities */
+.perspective-none { perspective: none !important; }
+.perspective-dramatic { perspective: 100px !important; }
+.perspective-near { perspective: 300px !important; }
+.perspective-normal { perspective: 500px !important; }
+.perspective-midrange { perspective: 800px !important; }
+.perspective-distant { perspective: 1200px !important; }
+.transform-style-preserve-3d { transform-style: preserve-3d !important; }
+.transform-style-flat { transform-style: flat !important; }
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body
+    class="font-sans antialiased text-[#111917] bg-[#FEFDFB] selection:bg-[#053E30] selection:text-white relative min-h-screen flex justify-center w-full px-0 py-0 xl:p-8"
+  >
+    <!-- Main Frame Container -->
+    <!-- Changes: 
+         - rounded-[2.5rem] -> xl:rounded-[2.5rem] rounded-none
+         - border -> xl:border border-none
+         - shadow-2xl -> xl:shadow-2xl shadow-none
+         - min-h -> min-h-screen xl:min-h-[700px]
+         - padding -> p-6 md:p-12 xl:p-12
+    -->
+    <main
+      class="overflow-hidden flex flex-col xl:max-w-[1440px] z-10 xl:border xl:border-[#D7DAD7] xl:rounded-[2.5rem] md:p-10 xl:p-14 xl:shadow-sm min-h-screen xl:min-h-[700px] w-full rounded-none p-6 relative bg-[#FEFDFB]"
+    >
+      <!-- Vertical Grid Lines -->
+
+      <!-- Header -->
+      <header
+        class="flex md:mb-16 md:gap-0 z-10 mb-16 relative gap-x-6 gap-y-6 items-center justify-between"
+      >
+        <div class="flex items-center gap-2 text-[#111917]">
+          <div
+            class="flex text-white bg-[#053E30] w-9 h-9 rounded-[10px] items-center justify-center"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+          </div>
+          <span class="text-xl font-medium tracking-tight">
+            Recon
+            <span class="text-[#B89B5E]">Layer</span>
+          </span>
+        </div>
+        <nav
+          class="hidden md:flex uppercase text-[11px] font-semibold text-[#345A50] tracking-widest bg-[#FDFCF8] border border-[#D7DAD7] rounded-full px-7 py-2.5 shadow-sm gap-8 items-center"
+        >
+          <a
+            href="#"
+            class="hover:text-[#111917] transition-colors duration-300"
+          >
+            Product
+          </a>
+          <a
+            href="#"
+            class="hover:text-[#111917] transition-colors duration-300"
+          >
+            Use Cases
+          </a>
+          <a
+            href="#"
+            class="hover:text-[#111917] transition-colors duration-300"
+          >
+            How It Works
+          </a>
+          <a
+            href="#"
+            class="hover:text-[#111917] transition-colors duration-300 hidden lg:block"
+          >
+            Pilot
+          </a>
+          <a
+            href="#"
+            class="hover:text-[#111917] transition-colors duration-300 hidden lg:block"
+          >
+            FAQ
+          </a>
+        </nav>
+        <a
+          href="#"
+          class="flex items-center gap-2 group hover:bg-[#05392C] text-xs font-semibold tracking-wide bg-[#053E30] text-white rounded-full px-5 py-2.5 shadow-sm transition-colors"
+        >
+          <span class="text-[11px] uppercase tracking-tight">
+            Review Your Flow
+          </span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="group-hover:translate-x-1 transition-transform"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </header>
+
+      <!-- Content Grid -->
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 h-full flex-grow relative z-10 pb-8 lg:pb-0"
+      >
+        <!-- Left Column: Text Content -->
+        <div class="lg:col-span-7 flex flex-col pt-4 relative justify-center">
+          <div
+            class="inline-flex bg-[#F7F7F5] border border-[#D7DAD7] w-max rounded-full mb-8 px-4 py-1.5 shadow-sm items-center"
+          >
+            <span
+              class="text-xs font-semibold text-[#053E30] tracking-wide uppercase"
+            >
+              Stablecoin payment reconciliation for finance &amp; ops teams
+            </span>
+          </div>
+          <h1
+            class="leading-[1.02] lg:text-[4.5rem] text-5xl font-medium text-[#111917] tracking-tight mb-8"
+          >
+            Know what settled, what broke, and what
+            <span class="text-[#053E30]">finance can trust.</span>
+          </h1>
+          <p
+            class="text-[18px] text-[#345A50] font-normal max-w-xl mb-10 leading-relaxed tracking-wide border-l-2 border-[#B89B5E] pl-6"
+          >
+            ReconLayer reconciles stablecoin payment records across provider
+            events, blockchain hashes, fiat payout records, internal ledgers,
+            customer balances, ERP entries, manual actions, and exception
+            history.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 lg:mb-24 mb-16">
+            <button
+              class="hover:bg-[#05392C] transition-all flex group shadow-sm hover:shadow-md text-[13px] font-semibold text-white rounded-full px-6 py-3.5 bg-[#053E30] items-center justify-between gap-3"
+            >
+              <span class="tracking-tight uppercase">
+                Review Your Reconciliation Flow
+              </span>
+              <span
+                class="flex items-center justify-center rounded-full bg-white/20 p-1.5"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="group-hover:translate-x-1 transition-transform"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </button>
+            <button
+              class="hover:bg-[#F7F7F5] transition-all flex text-[13px] font-semibold text-[#111917] bg-[#FDFCF8] border border-[#D7DAD7] rounded-full px-6 py-3.5 items-center gap-2"
+            >
+              <span class="tracking-tight uppercase">
+                View Sample Reconciled Payment
+              </span>
+            </button>
+          </div>
+          <div
+            class="flex flex-wrap gap-4 mt-auto items-center pt-8 border-t border-[#E6E7E5]"
+          >
+            <div
+              class="px-3 py-1.5 bg-[#FAF9F6] border border-[#D7DAD7] rounded-full text-[11px] font-semibold text-[#345A50]"
+            >
+              Stablecoin-powered neobanks
+            </div>
+            <div
+              class="px-3 py-1.5 bg-[#FAF9F6] border border-[#D7DAD7] rounded-full text-[11px] font-semibold text-[#345A50]"
+            >
+              Cross-border platforms
+            </div>
+            <div
+              class="px-3 py-1.5 bg-[#FAF9F6] border border-[#D7DAD7] rounded-full text-[11px] font-semibold text-[#345A50]"
+            >
+              PSPs
+            </div>
+            <div
+              class="px-3 py-1.5 bg-[#FAF9F6] border border-[#D7DAD7] rounded-full text-[11px] font-semibold text-[#345A50]"
+            >
+              Treasury &amp; finance ops
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Card -->
+        <div
+          class="lg:col-span-5 h-full min-h-[400px] lg:min-h-0 relative group perspective-1000"
+        >
+          <div
+            class="absolute inset-0 rounded-[2rem] overflow-hidden shadow-[0_18px_50px_rgba(17,25,23,0.1)] bg-[#FDFCF8] border border-[#D7DAD7] transition-all duration-700 ease-out"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-[#FAF9F6] to-[#FDFCF8]"
+            ></div>
+            <div class="flex flex-col p-8 absolute inset-0 justify-between">
+              <div class="flex items-start justify-between">
+                <div
+                  class="flex gap-2 bg-[#DCEFE5] border border-[#0C513C]/20 rounded-full px-3 py-1.5 items-center shadow-sm"
+                >
+                  <span class="relative flex h-2 w-2">
+                    <span
+                      class="relative inline-flex rounded-full h-2 w-2 bg-[#0C513C]"
+                    ></span>
+                  </span>
+                  <span
+                    class="text-[11px] uppercase font-semibold text-[#0C513C] tracking-wide"
+                  >
+                    Reconciliation run · Apr 2026
+                  </span>
+                </div>
+              </div>
+              <div
+                class="self-end transform group-hover:translate-y-0 transition-transform duration-700 ease-out bg-white border border-[#D7DAD7] shadow-[0_24px_80px_rgba(17,25,23,0.08)] w-full max-w-[280px] rounded-2xl mt-40 p-5 translate-y-4"
+              >
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-[#76551B]"></div>
+                    <span
+                      class="text-xs text-[#76551B] font-semibold uppercase tracking-wide"
+                    >
+                      Exception Detected
+                    </span>
+                  </div>
+                  <span
+                    class="text-[10px] text-[#B89B5E] font-mono bg-[#F6E6C8] px-2 py-0.5 rounded-sm"
+                  >
+                    FLOW-2196
+                  </span>
+                </div>
+                <div class="mb-4">
+                  <h4 class="text-sm font-semibold text-[#111917] mb-1">
+                    Missing ERP entry
+                  </h4>
+                  <p class="text-[11px] text-[#345A50] leading-relaxed">
+                    Provider transfer processed but no GL posting found.
+                  </p>
+                </div>
+                <div
+                  class="flex justify-between items-center border-t border-[#E6E7E5] pt-3"
+                >
+                  <div class="flex flex-col">
+                    <span
+                      class="text-[9px] text-[#345A50] uppercase tracking-wider"
+                    >
+                      Delta
+                    </span>
+                    <span class="text-sm text-[#111917] font-mono font-medium">
+                      $12,450.00
+                    </span>
+                  </div>
+                  <button
+                    class="text-[10px] font-semibold text-[#053E30] bg-[#FAF9F6] border border-[#D7DAD7] px-3 py-1.5 rounded-md hover:bg-[#E6E7E5] transition-colors"
+                  >
+                    Open evidence
+                  </button>
+                </div>
+              </div>
+              <div
+                class="overflow-hidden w-full bg-white border border-[#D7DAD7] rounded-xl mt-auto relative shadow-sm"
+              >
+                <div class="flex flex-col text-[11px] text-[#111917] font-mono">
+                  <div
+                    class="flex justify-between px-4 py-2 border-b border-[#E6E7E5] bg-[#F7F7F5] font-semibold text-[#345A50] uppercase text-[9px] tracking-wider"
+                  >
+                    <span class="w-1/4">Flow ID</span>
+                    <span class="w-1/4">Hash</span>
+                    <span class="w-1/4">ERP</span>
+                    <span class="w-1/4 text-right">Outcome</span>
+                  </div>
+                  <div
+                    class="flex justify-between px-4 py-2.5 border-b border-[#E6E7E5]"
+                  >
+                    <span class="w-1/4">FLOW-2048</span>
+                    <span class="w-1/4 text-[#345A50]">0x91A4…</span>
+                    <span class="w-1/4">Posted</span>
+                    <span
+                      class="w-1/4 text-right text-[#0C513C] bg-[#DCEFE5] rounded px-1 max-w-max ml-auto"
+                    >
+                      Matched
+                    </span>
+                  </div>
+                  <div class="flex justify-between px-4 py-2.5 bg-[#FDFCF8]">
+                    <span class="w-1/4">FLOW-2196</span>
+                    <span class="w-1/4 text-[#345A50]">0x4E8B…</span>
+                    <span class="w-1/4 text-[#7B3024]">Missing</span>
+                    <span
+                      class="w-1/4 text-right text-[#76551B] bg-[#F6E6C8] rounded px-1 max-w-max ml-auto"
+                    >
+                      Exception
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent mt-16 lg:mt-24 mb-16 lg:mb-24 opacity-60"
+      ></div>
+      <div class="flex flex-col gap-10 z-10 w-full relative gap-x-10 gap-y-10">
+        <!-- Section Header -->
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 px-1"
+        >
+          <div class="max-w-2xl">
+            <h2
+              class="md:text-5xl text-3xl font-medium text-zinc-900 tracking-tighter mb-4"
+            >
+              Stablecoin payments move fast.
+              <span class="block text-[#053E30] mt-2">
+                The records do not always agree.
+              </span>
+            </h2>
+            <p class="leading-relaxed text-base font-normal text-zinc-500">
+              A payment may appear complete in a provider dashboard, confirmed
+              on-chain, partially represented in a payout file, manually
+              adjusted in support, and still missing from finance systems.
+              ReconLayer exists for the messy space between operational events
+              and accounting confidence.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Grid Container -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 rounded-[2rem]"
+        >
+          <div
+            class="group hover:border-[#B89B5E] transition-colors flex flex-col min-h-[300px] bg-[#FDFCF8] border border-[#D7DAD7] rounded-3xl h-full p-8 relative justify-between shadow-sm"
+          >
+            <div class="relative z-10">
+              <h3
+                class="text-[22px] font-medium text-[#111917] mb-3 tracking-tight"
+              >
+                Webhook discrepancy
+              </h3>
+              <p class="text-[15px] text-[#345A50] leading-relaxed font-normal">
+                Provider event arrived, but downstream systems never reflected
+                the same state.
+              </p>
+            </div>
+            <div
+              class="mt-8 flex items-center justify-between text-xs font-mono font-medium"
+            >
+              <span
+                class="px-2 py-1 bg-[#DCEFE5] text-[#0C513C] rounded border border-[#DCEFE5]"
+              >
+                Provider
+              </span>
+              <span class="text-[#D7DAD7]">→</span>
+              <span
+                class="px-2 py-1 bg-[#F6E6C8] text-[#76551B] rounded border border-[#F6E6C8]"
+              >
+                Ledger
+              </span>
+              <span class="text-[#D7DAD7]">→</span>
+              <span
+                class="px-2 py-1 bg-[#F1D8D1] text-[#7B3024] rounded border border-[#F1D8D1]"
+              >
+                ERP
+              </span>
+            </div>
+          </div>
+          <div
+            class="group hover:border-[#B89B5E] transition-colors flex flex-col min-h-[300px] bg-[#FDFCF8] border border-[#D7DAD7] rounded-3xl h-full p-8 relative justify-between shadow-sm md:col-span-2"
+          >
+            <div class="relative z-10 max-w-md">
+              <h3
+                class="text-[22px] font-medium text-[#111917] mb-3 tracking-tight"
+              >
+                Ledger or customer balance mismatch
+              </h3>
+              <p class="text-[15px] text-[#345A50] leading-relaxed font-normal">
+                Customer balance and internal ledger disagree after a stablecoin
+                payment event.
+              </p>
+            </div>
+            <div
+              class="mt-8 flex items-center gap-4 text-[13px] font-mono font-medium max-w-sm"
+            >
+              <div
+                class="flex-1 p-3 bg-white border border-[#E6E7E5] rounded-lg shadow-sm flex justify-between"
+              >
+                <span class="text-[#345A50]">Balance</span>
+                <span class="text-[#111917]">$1,000</span>
+              </div>
+              <span class="text-[#7B3024] font-bold text-lg">≠</span>
+              <div
+                class="flex-1 p-3 bg-[#F1D8D1] border border-[#7B3024]/20 rounded-lg shadow-sm flex justify-between"
+              >
+                <span class="text-[#7B3024]">Ledger</span>
+                <span class="text-[#7B3024]">$950</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group hover:border-[#B89B5E] transition-colors flex flex-col min-h-[300px] bg-[#FDFCF8] border border-[#D7DAD7] rounded-3xl h-full p-8 relative justify-between shadow-sm"
+          >
+            <div class="relative z-10">
+              <h3
+                class="text-[22px] font-medium text-[#111917] mb-3 tracking-tight"
+              >
+                Amount difference
+              </h3>
+              <p class="text-[15px] text-[#345A50] leading-relaxed font-normal">
+                Expected and observed amounts differ due to fee, FX, rounding,
+                or partial settlement.
+              </p>
+            </div>
+            <div class="mt-8">
+              <div
+                class="px-3 py-2 bg-[#F6E6C8] text-[#76551B] text-[11px] uppercase tracking-wider font-semibold rounded w-max border border-[#F6E6C8]"
+              >
+                Delta detected
+              </div>
+            </div>
+          </div>
+          <div
+            class="group hover:border-[#B89B5E] transition-colors flex flex-col min-h-[300px] bg-[#FDFCF8] border border-[#D7DAD7] rounded-3xl h-full p-8 relative justify-between shadow-sm"
+          >
+            <div class="relative z-10">
+              <h3
+                class="text-[22px] font-medium text-[#111917] mb-3 tracking-tight"
+              >
+                Returned, refunded, or undeliverable
+              </h3>
+              <p class="text-[15px] text-[#345A50] leading-relaxed font-normal">
+                Returned payment state needs to be tied back to original
+                movement and customer impact.
+              </p>
+            </div>
+            <div class="mt-8">
+              <div
+                class="px-3 py-2 bg-[#F1D8D1] text-[#7B3024] text-[11px] uppercase tracking-wider font-semibold rounded w-max border border-[#F1D8D1]"
+              >
+                Unresolved return
+              </div>
+            </div>
+          </div>
+          <div
+            class="group hover:border-[#B89B5E] transition-colors flex flex-col min-h-[300px] bg-[#FDFCF8] border border-[#D7DAD7] rounded-3xl h-full p-8 relative justify-between shadow-sm"
+          >
+            <div class="relative z-10">
+              <h3
+                class="text-[22px] font-medium text-[#111917] mb-3 tracking-tight"
+              >
+                ERP/GL posting issue
+              </h3>
+              <p class="text-[15px] text-[#345A50] leading-relaxed font-normal">
+                Payment activity exists operationally, but the accounting entry
+                is missing or misclassified.
+              </p>
+            </div>
+            <div
+              class="mt-8 flex items-center gap-3 text-[13px] font-mono font-medium"
+            >
+              <span
+                class="px-2 py-1.5 bg-[#DCEFE5] text-[#0C513C] rounded border border-[#DCEFE5]"
+              >
+                Operational
+              </span>
+              <span class="text-[#D7DAD7]">→</span>
+              <span
+                class="px-2 py-1.5 bg-[#F1D8D1] text-[#7B3024] rounded border border-[#7B3024]/20"
+              >
+                Accounting missing
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent mt-16 lg:mt-24 mb-16 lg:mb-24 opacity-60"
+      ></div>
+      <div class="flex flex-col gap-16 z-10 w-full relative gap-x-16 gap-y-16">
+        <!-- Top Feature Grid -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+        >
+          <div class="flex flex-col gap-4">
+            <div
+              class="text-[#053E30] text-[11px] font-semibold tracking-widest uppercase mb-2 border-b border-[#D7DAD7] pb-4"
+            >
+              1. Ingest
+            </div>
+            <p class="leading-relaxed text-[16px] font-normal text-[#111917]">
+              Connect provider events, webhooks, hashes, payout records,
+              ledgers, balances, ERP exports, and operational notes.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div
+              class="text-[#053E30] text-[11px] font-semibold tracking-widest uppercase mb-2 border-b border-[#D7DAD7] pb-4"
+            >
+              2. Normalize
+            </div>
+            <p class="leading-relaxed text-[16px] font-normal text-[#111917]">
+              Convert every source into comparable events, identities, amounts,
+              currencies, timestamps, and references.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div
+              class="text-[#053E30] text-[11px] font-semibold tracking-widest uppercase mb-2 border-b border-[#D7DAD7] pb-4"
+            >
+              3. Match
+            </div>
+            <p class="leading-relaxed text-[16px] font-normal text-[#111917]">
+              Identify matched flows, missing entries, amount deltas, returned
+              payments, and unresolved exceptions.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div
+              class="text-[#053E30] text-[11px] font-semibold tracking-widest uppercase mb-2 border-b border-[#D7DAD7] pb-4"
+            >
+              4. Export
+            </div>
+            <p class="leading-relaxed text-[16px] font-normal text-[#111917]">
+              Send finance-ready outcomes, evidence, exception queues, and
+              reconciled exports to the teams that close the books.
+            </p>
+          </div>
+        </div>
+
+        <!-- Main CTA Card -->
+        <div
+          class="overflow-hidden min-h-[500px] lg:min-h-[560px] bg-[#05392C] rounded-[2.5rem] relative shadow-[0_24px_80px_rgba(17,25,23,0.12)]"
+        >
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 min-h-[500px] lg:min-h-[560px] relative h-full"
+          >
+            <div
+              class="flex flex-col md:p-12 lg:p-16 pt-10 pr-8 pb-10 pl-8 justify-center relative z-10 w-full"
+            >
+              <div
+                class="text-[#B89B5E] text-[11px] uppercase tracking-widest font-bold mb-6"
+              >
+                Product spotlight
+              </div>
+              <h2
+                class="md:text-[42px] leading-[1.05] text-3xl font-medium text-[#FEFDFB] tracking-tight mb-6 max-w-xl"
+              >
+                One payment flow. Every record. One explainable outcome.
+              </h2>
+              <p
+                class="text-[18px] text-[#DCEFE5]/80 mb-10 max-w-lg leading-relaxed"
+              >
+                ReconLayer makes reconciliation reviewable by pairing every
+                outcome with the evidence behind it, so finance and operations
+                teams can see why a payment matched, broke, returned, or needs
+                intervention.
+              </p>
+              <button
+                class="group flex items-center justify-center gap-3 bg-[#B89B5E] hover:bg-[#A38850] transition-colors text-white text-[13px] font-semibold rounded-full px-7 py-4 w-fit shadow-sm uppercase tracking-wide"
+              >
+                <span>See Product Tour</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="group-hover:translate-x-1 transition-transform"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+            <div
+              class="lg:absolute right-0 top-0 bottom-0 lg:w-1/2 hidden lg:flex items-center justify-end p-16 overflow-hidden"
+            >
+              <div
+                class="w-[520px] bg-[#FDFCF8] rounded-3xl shadow-2xl overflow-hidden border border-[#D7DAD7]/50 translate-x-8 translate-y-4"
+              >
+                <div
+                  class="px-6 py-5 border-b border-[#E6E7E5] bg-white flex justify-between items-center"
+                >
+                  <span class="font-medium text-[#111917] text-[15px]">
+                    Flow Detail: FLOW-2381
+                  </span>
+                  <span
+                    class="px-2.5 py-1 bg-[#F6E6C8] text-[#76551B] text-[11px] font-mono font-semibold rounded"
+                  >
+                    Manual review
+                  </span>
+                </div>
+                <div class="p-6 space-y-5">
+                  <div class="flex justify-between items-center text-[13px]">
+                    <span class="text-[#345A50] font-medium">
+                      Provider Status
+                    </span>
+                    <span class="font-mono text-[#111917] font-semibold">
+                      Processed
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center text-[13px]">
+                    <span class="text-[#345A50] font-medium">Chain Hash</span>
+                    <span
+                      class="font-mono text-[#053E30] underline decoration-[#D7DAD7] font-semibold"
+                    >
+                      0x77D1…9B60
+                    </span>
+                  </div>
+                  <div
+                    class="flex justify-between items-center text-[13px] border-t border-[#E6E7E5] pt-5"
+                  >
+                    <span class="text-[#345A50] font-medium">Ledger State</span>
+                    <span class="font-mono text-[#76551B] font-semibold">
+                      Amount delta
+                    </span>
+                  </div>
+                  <div
+                    class="flex justify-between items-center text-[13px] pb-5 border-b border-[#E6E7E5]"
+                  >
+                    <span class="text-[#345A50] font-medium">ERP Sync</span>
+                    <span class="font-mono text-[#0C513C] font-semibold">
+                      Posted
+                    </span>
+                  </div>
+                  <div
+                    class="bg-[#F7F7F5] rounded-xl p-5 border border-[#E6E7E5]"
+                  >
+                    <span
+                      class="block text-[10px] text-[#345A50] uppercase tracking-widest font-bold mb-2"
+                    >
+                      Evidence Drawer
+                    </span>
+                    <p
+                      class="text-[13px] text-[#111917] leading-relaxed font-medium"
+                    >
+                      Amount discrepancy detected between provider fee
+                      extraction and expected net settlement in ERP.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent mt-16 lg:mt-24 mb-16 lg:mb-24 opacity-60"
+      ></div>
+      <footer class="z-10 w-full relative">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-16 lg:mb-20"
+        >
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-2 text-[#111917]">
+              <div
+                class="flex text-white bg-[#053E30] w-10 h-10 rounded-[12px] items-center justify-center"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                </svg>
+              </div>
+              <h2 class="text-[28px] font-medium tracking-tight">
+                Recon
+                <span class="text-[#B89B5E]">Layer</span>
+              </h2>
+            </div>
+            <p
+              class="text-[18px] font-normal text-[#345A50] max-w-md leading-relaxed"
+            >
+              Stablecoin payment reconciliation for finance &amp; ops teams.
+            </p>
+          </div>
+          <div class="flex flex-col lg:items-end justify-end">
+            <button
+              class="bg-[#FDFCF8] border border-[#D7DAD7] text-[#111917] hover:bg-[#FAF9F6] transition-colors rounded-full px-7 py-3.5 text-[13px] font-semibold shadow-sm uppercase tracking-wide"
+            >
+              Schedule a Pilot
+            </button>
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-6 border-t border-[#E6E7E5] pt-12 pb-12"
+        >
+          <div class="flex flex-col gap-4">
+            <span
+              class="text-[11px] font-bold uppercase tracking-widest text-[#053E30] mb-2"
+            >
+              Product
+            </span>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              Overview
+            </a>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              Use Cases
+            </a>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              How it works
+            </a>
+          </div>
+          <div class="flex flex-col gap-4">
+            <span
+              class="text-[11px] font-bold uppercase tracking-widest text-[#053E30] mb-2"
+            >
+              Company
+            </span>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              About Us
+            </a>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              Contact
+            </a>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              FAQ
+            </a>
+          </div>
+          <div class="flex flex-col gap-4">
+            <span
+              class="text-[11px] font-bold uppercase tracking-widest text-[#053E30] mb-2"
+            >
+              Legal
+            </span>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              Terms of Service
+            </a>
+          </div>
+          <div class="flex flex-col gap-4">
+            <span
+              class="text-[11px] font-bold uppercase tracking-widest text-[#053E30] mb-2"
+            >
+              Connect
+            </span>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="#"
+              class="text-[15px] text-[#345A50] hover:text-[#053E30] transition-colors font-medium"
+            >
+              Twitter / X
+            </a>
+          </div>
+        </div>
+        <div
+          class="border-t border-[#E6E7E5] pt-8 pb-4 flex items-center justify-between"
+        >
+          <p class="text-[#345A50] text-[13px] font-medium">
+            © 2026 Lancers Technology. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

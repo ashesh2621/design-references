@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Mesh Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-neutral-50 text-neutral-900 min-h-screen flex items-center justify-center p-4 md:p-12 relative overflow-x-hidden font-sans antialiased" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Outer Container for Decorative Lines -->
+    <div class="relative w-full max-w-5xl z-10">
+
+        <!-- Container Lines & Mini Squares -->
+        <div class="absolute -inset-6 pointer-events-none hidden md:block z-0">
+            <!-- Vertical Lines -->
+            <div class="absolute top-0 bottom-0 left-0 w-[1px] bg-neutral-200/60"></div>
+            <div class="absolute top-0 bottom-0 right-0 w-[1px] bg-neutral-200/60"></div>
+
+            <!-- Corner Squares -->
+            <div class="absolute top-0 left-0 w-1.5 h-1.5 border border-neutral-300 bg-white -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-1.5 h-1.5 border border-neutral-300 bg-white -translate-x-1/2 translate-y-1/2"></div>
+            <div class="absolute top-0 right-0 w-1.5 h-1.5 border border-neutral-300 bg-white translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-1.5 h-1.5 border border-neutral-300 bg-white translate-x-1/2 translate-y-1/2"></div>
+        </div>
+
+        <!-- Main Card with Border Gradients (Layout Remixed: Normal Order) -->
+        <div class="w-full h-auto min-h-[650px] md:h-[80vh] flex flex-col md:flex-row rounded-[2rem] shadow-2xl relative overflow-hidden z-10"
+             style="background: linear-gradient(#171717, #171717) padding-box, linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%) border-box; border: 1px solid transparent;">
+
+            <!-- Left Pane: Form -->
+            <div class="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col relative bg-[#171717] text-white">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-2 mb-16 md:mb-0">
+                    <div class="w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center">
+                        <iconify-icon icon="solar:infinity-linear" class="text-white text-sm" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <span class="font-normal tracking-tight text-sm">Aura.io</span>
+                </div>
+
+                <!-- Form Container -->
+                <div class="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full">
+                    <h1 class="text-2xl font-normal tracking-tight mb-1 text-white">Initialize connection</h1>
+                    <p class="text-sm text-neutral-400 mb-8 font-light">Provide credentials to sync your workspace.</p>
+
+                    <form class="space-y-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-normal text-neutral-300 block">Identifier</label>
+                            <input type="email" placeholder="user@aura.io"
+                                   class="w-full bg-[#222222] border border-neutral-700/50 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all font-light">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-normal text-neutral-300 block">Security Token</label>
+                            <input type="password" placeholder="••••••••••••"
+                                   class="w-full bg-[#222222] border border-neutral-700/50 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all font-mono tracking-widest font-light">
+                            <p class="text-[0.65rem] text-neutral-500 mt-1">Token must be 12-32 characters.</p>
+                        </div>
+
+                        <button type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-normal py-2.5 rounded-lg mt-6 transition-colors shadow-[0_0_15px_rgba(79,70,229,0.2)]">
+                            Begin Sync
+                        </button>
+                    </form>
+
+                    <p class="mt-4 text-[0.65rem] leading-relaxed text-neutral-500 font-light">
+                        By proceeding, you agree to our <a href="#" class="text-indigo-400 hover:text-indigo-300 transition-colors">Platform Terms</a> and <a href="#" class="text-indigo-400 hover:text-indigo-300 transition-colors">Data Protocol</a>.
+                    </p>
+
+                    <p class="mt-8 text-xs text-neutral-400 text-center font-light">
+                        Need a security key? <a href="#" class="text-indigo-400 hover:text-indigo-300 font-normal transition-colors">Request access</a>
+                    </p>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-auto pt-8 md:pt-0">
+                    <p class="text-[0.65rem] text-neutral-600 font-light">&copy; 2024 Aura Ecosystems.</p>
+                </div>
+            </div>
+
+            <!-- Right Pane: WebGL Mesh Gradient Visual -->
+            <div class="w-full md:w-1/2 p-2 hidden md:block relative bg-[#171717]">
+                <div class="w-full h-full rounded-[1.5rem] relative overflow-hidden" id="mesh-container">
+
+                    <!-- Actively Animated WebGL Canvas -->
+                    <canvas id="mesh-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+                    <!-- Background Outline Texts -->
+                    <div class="absolute top-12 -left-4 w-[120%] select-none pointer-events-none z-10">
+                        <span class="block text-8xl md:text-9xl font-normal leading-[0.8] tracking-tighter"
+                              style="-webkit-text-stroke: 1px rgba(255,255,255,0.25); color: transparent;">EXPLORE</span>
+                    </div>
+
+                    <div class="absolute bottom-8 -right-4 w-[120%] text-right select-none pointer-events-none z-10">
+                        <span class="block text-8xl md:text-9xl font-normal leading-[0.8] tracking-tighter"
+                              style="-webkit-text-stroke: 1px rgba(255,255,255,0.25); color: transparent;">ENGAGE</span>
+                    </div>
+
+                    <!-- Quote Container -->
+                    <div class="absolute inset-0 flex items-center justify-center p-12 lg:p-20 z-20">
+                        <p id="quote-container" class="text-white text-xl lg:text-2xl font-light leading-snug text-center drop-shadow-sm tracking-tight">
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0 font-medium" style="transform: translateY(100%);">"Aura</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">enables</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">you</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">to</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">seamlessly</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">connect</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">with</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">dynamic</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">ecosystems</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">and</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">vibrant</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">communities</span></span>
+                            <span style="overflow: hidden; display: inline-flex; vertical-align: bottom; margin-right: 0.25em;"><span class="quote-word inline-block opacity-0" style="transform: translateY(100%);">worldwide."</span></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GSAP Masked Reveal Animation
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const words = document.querySelectorAll('.quote-word');
+
+            gsap.to(words, {
+                y: 0,
+                opacity: 1,
+                stagger: 0.04,
+                duration: 0.8,
+                ease: "power3.out",
+                delay: 0.3,
+                scrollTrigger: {
+                    trigger: "#quote-container",
+                    start: "top 85%",
+                }
+            });
+
+            // Initialize WebGL Mesh Gradient Animation
+            initWebGLMesh();
+        });
+
+        // WebGL Mesh Gradient Translation
+        function initWebGLMesh() {
+            const canvas = document.getElementById('mesh-canvas');
+            if (!canvas) return;
+
+            const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: "high-performance" });
+            if (!gl) {
+                console.warn('WebGL not supported');
+                canvas.classList.add('bg-gradient-to-br', 'from-zinc-900', 'to-zinc-950');
+                return;
+            }
+
+            const vertexShaderSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                #define filmGrainIntensity 0.08
+
+                mat2 Rot(float a) {
+                    float s = sin(a);
+                    float c = cos(a);
+                    return mat2(c, -s, s, c);
+                }
+
+                vec2 hash(vec2 p) {
+                    p = vec2(dot(p, vec2(2127.1, 81.17)), dot(p, vec2(1269.5, 283.37)));
+                    return fract(sin(p)*43758.5453);
+                }
+
+                float noise(in vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f*f*(3.0-2.0*f);
+                    float n = mix(mix(dot(-1.0+2.0*hash(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),
+                    dot(-1.0+2.0*hash(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
+                    mix(dot(-1.0+2.0*hash(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
+                    dot(-1.0+2.0*hash(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x), u.y);
+                    return 0.5 + 0.5*n;
+                }
+
+                float filmGrainNoise(in vec2 uv) {
+                    return length(hash(vec2(uv.x, uv.y)));
+                }
+
+                void main() {
+                    vec2 fragCoord = gl_FragCoord.xy;
+                    vec2 iResolution = u_resolution;
+                    float iTime = u_time;
+
+                    vec2 uv = fragCoord / iResolution.xy;
+                    float aspectRatio = iResolution.x / iResolution.y;
+
+                    vec2 tuv = uv - .5;
+
+                    float degree = noise(vec2(iTime*.05, tuv.x*tuv.y));
+
+                    tuv.y *= 1./aspectRatio;
+                    tuv *= Rot(radians((degree-.5)*720.+180.));
+                    tuv.y *= aspectRatio;
+
+                    float frequency = 5.;
+                    float amplitude = 30.;
+                    float speed = iTime * 2.;
+                    tuv.x += sin(tuv.y*frequency+speed)/amplitude;
+                    tuv.y += sin(tuv.x*frequency*1.5+speed)/(amplitude*.5);
+
+                    // Specific requested colors
+                    vec3 amberYellow = vec3(255.0, 186.0, 137.0) / vec3(255.0);
+                    vec3 deepBlue = vec3(49.0, 98.0, 238.0) / vec3(255.0);
+                    vec3 pink = vec3(246.0, 146.0, 146.0) / vec3(255.0);
+                    vec3 blue = vec3(89.0, 181.0, 243.0) / vec3(255.0);
+
+                    vec3 purpleHaze = vec3(105.0, 49.0, 245.0) / vec3(255.0);
+                    vec3 swampyBlack = vec3(32.0, 42.0, 50.0) / vec3(255.0);
+                    vec3 persimmonOrange = vec3(233.0, 51.0, 52.0) / vec3(255.0);
+                    vec3 darkAmber = vec3(233.0, 160.0, 75.0) / vec3(255.0);
+
+                    float cycle = sin(iTime * 0.5);
+                    float t = (sign(cycle) * pow(abs(cycle), 0.6) + 1.) / 2.;
+
+                    vec3 color1 = mix(amberYellow, purpleHaze, t);
+                    vec3 color2 = mix(deepBlue, swampyBlack, t);
+                    vec3 color3 = mix(pink, persimmonOrange, t);
+                    vec3 color4 = mix(blue, darkAmber, t);
+
+                    vec3 layer1 = mix(color3, color2, smoothstep(-.3, .2, (tuv*Rot(radians(-5.))).x));
+                    vec3 layer2 = mix(color4, color1, smoothstep(-.3, .2, (tuv*Rot(radians(-5.))).x));
+
+                    vec3 color = mix(layer1, layer2, smoothstep(.5, -.3, tuv.y));
+
+                    color = color - filmGrainNoise(uv) * filmGrainIntensity;
+
+                    // Balanced brightness for background overlay readability
+                    color *= 0.75;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                console.error('Program link error:', gl.getProgramInfoLog(program));
+                return;
+            }
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = new Float32Array([
+                -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+                -1.0,  1.0,  1.0, -1.0,  1.0,  1.0,
+            ]);
+            gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            const container = document.getElementById('mesh-container');
+
+            function resize() {
+                const pixelRatio = Math.min(window.devicePixelRatio, 1.5);
+                canvas.width = container.clientWidth * pixelRatio;
+                canvas.height = container.clientHeight * pixelRatio;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            gl.useProgram(program);
+
+            function render(time) {
+                time *= 0.001;
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeLocation, time);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+
+            requestAnimationFrame(render);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA - Adaptive Networks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#03030a] text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-indigo-500/30 w-full h-screen flex flex-col relative">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 z-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+        <div class="w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] rounded-full bg-indigo-600/5 blur-[100px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-50 flex items-center justify-between px-6 py-5 md:px-12 md:py-8 w-full">
+        <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-shadow duration-300">
+                <iconify-icon icon="solar:star-fall-linear" class="text-black text-xl"></iconify-icon>
+            </div>
+            <span class="text-sm tracking-[0.2em] uppercase font-normal text-white/90">NOVA</span>
+        </div>
+
+        <button class="px-5 py-2 text-xs md:text-sm font-normal text-white/90 bg-[#151520]/80 backdrop-blur-md border border-white/10 rounded-full hover:bg-white/10 hover:border-white/20 transition-all duration-300">
+            Explore Documentation
+        </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center w-full">
+
+        <!-- WebGL & Geometric Overlay Container -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+
+            <!-- Three.js Canvas -->
+            <canvas id="gl-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+            <!-- Grid & Lines -->
+            <div class="absolute inset-0 z-10 flex items-center justify-center opacity-40">
+                <!-- Vertical Axis -->
+                <div class="absolute w-[1px] h-[150vh] bg-gradient-to-b from-transparent via-indigo-400/20 to-transparent"></div>
+                <!-- Horizontal Axis -->
+                <div class="absolute h-[1px] w-[150vw] bg-gradient-to-r from-transparent via-indigo-400/20 to-transparent"></div>
+
+                <!-- Diamond Frame -->
+                <div class="absolute w-[280px] h-[280px] md:w-[450px] md:h-[450px] border border-indigo-300/10 rotate-45 mix-blend-screen"></div>
+
+                <!-- Inner Circle -->
+                <div class="absolute w-[320px] h-[320px] md:w-[500px] md:h-[500px] rounded-full border border-indigo-400/5"></div>
+
+                <!-- Outer Dashed Circle -->
+                <div class="absolute w-[450px] h-[450px] md:w-[700px] md:h-[700px] rounded-full border border-indigo-300/20 border-dashed opacity-50" style="border-width: 1px;"></div>
+
+                <!-- Measurement Ticks (Approximated with small lines) -->
+                <div class="absolute w-full h-full animate-spin" style="animation-duration: 120s; animation-timing-function: linear;">
+                    <div class="absolute top-10 left-1/2 w-[1px] h-3 bg-indigo-500/30 -translate-x-1/2"></div>
+                    <div class="absolute bottom-10 left-1/2 w-[1px] h-3 bg-indigo-500/30 -translate-x-1/2"></div>
+                    <div class="absolute left-10 top-1/2 h-[1px] w-3 bg-indigo-500/30 -translate-y-1/2"></div>
+                    <div class="absolute right-10 top-1/2 h-[1px] w-3 bg-indigo-500/30 -translate-y-1/2"></div>
+                </div>
+            </div>
+
+            <!-- Floating Brand Letters -->
+            <div class="absolute z-20 w-[85%] max-w-[900px] flex justify-between items-center px-4 md:px-0 top-1/2 -translate-y-1/2">
+                <span class="text-xl md:text-2xl font-extralight text-indigo-100/90 tracking-widest drop-shadow-[0_0_12px_rgba(165,180,252,0.6)] animate-pulse" style="animation-duration: 3s;">N</span>
+                <span class="text-xl md:text-2xl font-extralight text-indigo-100/90 tracking-widest drop-shadow-[0_0_12px_rgba(165,180,252,0.6)] animate-pulse" style="animation-duration: 4s;">O</span>
+                <span class="text-xl md:text-2xl font-extralight text-indigo-100/90 tracking-widest drop-shadow-[0_0_12px_rgba(165,180,252,0.6)] animate-pulse" style="animation-duration: 3.5s;">V</span>
+                <span class="text-xl md:text-2xl font-extralight text-indigo-100/90 tracking-widest drop-shadow-[0_0_12px_rgba(165,180,252,0.6)] animate-pulse" style="animation-duration: 4.5s;">A</span>
+            </div>
+        </div>
+
+        <!-- Typography & CTA -->
+        <div class="relative z-30 flex flex-col items-center text-center px-6 max-w-3xl mt-[45vh] md:mt-[50vh] pb-12">
+            <h1 class="text-2xl md:text-4xl lg:text-5xl font-light tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 via-white to-purple-200 mb-5 leading-tight drop-shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+                From Rigid Systems to Adaptive Intelligence
+            </h1>
+            <p class="text-xs md:text-sm font-light text-slate-400 mb-10 max-w-xl leading-relaxed">
+                Network architectures have remained stagnant, constrained by manual upgrades and rigid protocols. Discover a framework built for autonomous evolution.
+            </p>
+
+            <button class="px-8 py-3 text-xs md:text-sm font-normal text-white/90 bg-transparent border border-white/10 rounded-full hover:bg-white/5 hover:border-indigo-400/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] transition-all duration-500 flex items-center gap-2 group">
+                Initialize Sequence
+                <iconify-icon icon="solar:arrow-right-linear" class="text-base opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></iconify-icon>
+            </button>
+        </div>
+    </main>
+
+    <!-- WebGL Particle Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('gl-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 12;
+
+            // Core Glowing Sphere (Dense Particles)
+            const coreGeometry = new THREE.SphereGeometry(3.5, 96, 96);
+            const coreMaterial = new THREE.PointsMaterial({
+                size: 0.015,
+                color: 0x6366f1, // Indigo-500 hex
+                transparent: true,
+                opacity: 0.7,
+                blending: THREE.AdditiveBlending
+            });
+            const coreSphere = new THREE.Points(coreGeometry, coreMaterial);
+            scene.add(coreSphere);
+
+            // Outer Swirling Atmosphere (Wireframe/Lines)
+            const atmosphereGeometry = new THREE.SphereGeometry(3.6, 32, 32);
+            const atmosphereMaterial = new THREE.MeshBasicMaterial({
+                color: 0x818cf8, // Indigo-400 hex
+                wireframe: true,
+                transparent: true,
+                opacity: 0.08,
+                blending: THREE.AdditiveBlending
+            });
+            const atmosphere = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
+            scene.add(atmosphere);
+
+            // Floating Ambient Particles
+            const particleCount = 800;
+            const particlesGeometry = new THREE.BufferGeometry();
+            const posArray = new Float32Array(particleCount * 3);
+
+            for(let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 25;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xc7d2fe, // Indigo-200 hex
+                transparent: true,
+                opacity: 0.4,
+                blending: THREE.AdditiveBlending
+            });
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            function animate() {
+                const elapsedTime = clock.getElapsedTime();
+
+                // Slow rotation for core
+                coreSphere.rotation.y = elapsedTime * 0.05;
+                coreSphere.rotation.x = elapsedTime * 0.02;
+
+                // Counter-rotation for atmosphere
+                atmosphere.rotation.y = elapsedTime * -0.03;
+                atmosphere.rotation.z = elapsedTime * 0.01;
+
+                // Drift ambient particles
+                particlesMesh.rotation.y = elapsedTime * 0.015;
+                particlesMesh.position.y = Math.sin(elapsedTime * 0.5) * 0.2;
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+    </script>
+</body>
+</html>

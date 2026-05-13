@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webgl Simulation UI Showcase Section</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { margin: 0; background: #ffffff; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }</style>
+<!--
+  Aura component scrape
+  id: 2923
+  source: https://www.aura.build/components/661D2D
+  title: Webgl Simulation UI Showcase Section
+  description: Webgl Simulation UI Showcase Section is designed for demonstrating an application interface and hierarchy. Key features include dashboard-like visual hierarchy and dense but readable content organization. Built with custom CSS, it is suitable for product showcases and interface-first landing experie
+  tags: ['ui', 'css', 'animated', 'dashboard', 'app', 'interface']
+  views: 51  featured: True  premium: True
+  credit: Meng To https://aura.build
+-->
+</head>
+<body>
+<section class="bg-black text-white overflow-hidden w-full h-full m-0 p-0 relative">
+<canvas id="glcanvas" class="fixed inset-0 w-full h-full block z-0"></canvas>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        // --- WebGL Background Animation ---
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error("WebGL not supported");
+        } else {
+            const vsSource = `
+                attribute vec4 aVertexPosition;
+                void main() {
+                    gl_Position = aVertexPosition;
+                }
+            `;
+
+            const fsSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    st.x *= u_resolution.x / u_resolution.y;
+                    
+                    float density = 120.0;
+                    vec2 grid_st = st * density;
+                    vec2 local_st = fract(grid_st);
+                    vec2 cell_center = floor(grid_st) / density;
+                    
+                    float wave1 = sin(cell_center.x * 5.0 + u_time * 0.5) * cos(cell_center.y * 4.0 - u_time * 0.3);
+                    float wave2 = sin(cell_center.x * 12.0 - u_time * 0.8 + cell_center.y * 8.0) * 0.5;
+                    float wave3 = cos(distance(cell_center, vec2(0.5)) * 10.0 - u_time) * 0.3;
+                    
+                    float combined_wave = wave1 + wave2 + wave3;
+                    float size_threshold = 0.25 + combined_wave * 0.3;
+                    
+                    vec2 d = abs(local_st - vec2(0.5));
+                    float dist = max(d.x, d.y);
+                    
+                    float dot_mask = 1.0 - smoothstep(size_threshold - 0.05, size_threshold, dist);
+                    
+                    vec3 bgColor = vec3(0.91, 0.24, 0.19);
+                    vec3 dotColor = vec3(0.99, 0.69, 0.25);
+                    
+                    vec3 final_color = mix(bgColor, dotColor, dot_mask);
+                    gl_FragColor = vec4(final_color, 1.0);
+                }
+            `;
+
+            function loadShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = loadShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const shaderProgram = gl.createProgram();
+            gl.attachShader(shaderProgram, vertexShader);
+            gl.attachShader(shaderProgram, fragmentShader);
+            gl.linkProgram(shaderProgram);
+
+            if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+                console.error('Program link error:', gl.getProgramInfoLog(shaderProgram));
+            }
+
+            const programInfo = {
+                program: shaderProgram,
+                attribLocations: {
+                    vertexPosition: gl.getAttribLocation(shaderProgram, 'aVertexPosition'),
+                },
+                uniformLocations: {
+                    resolution: gl.getUniformLocation(shaderProgram, 'u_resolution'),
+                    time: gl.getUniformLocation(shaderProgram, 'u_time'),
+                },
+            };
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [
+                -1.0,  1.0,
+                 1.0,  1.0,
+                -1.0, -1.0,
+                 1.0, -1.0,
+            ];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            function resizeCanvasToDisplaySize(canvas) {
+                const displayWidth  = canvas.clientWidth;
+                const displayHeight = canvas.clientHeight;
+                if (canvas.width !== displayWidth || canvas.height !== displayHeight) {
+                    canvas.width  = displayWidth;
+                    canvas.height = displayHeight;
+                    return true;
+                }
+                return false;
+            }
+
+            let startTime = Date.now();
+
+            function render() {
+                resizeCanvasToDisplaySize(canvas);
+                gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+
+                gl.clearColor(0.0, 0.0, 0.0, 1.0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+
+                gl.useProgram(programInfo.program);
+
+                gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                gl.vertexAttribPointer(programInfo.attribLocations.vertexPosition, 2, gl.FLOAT, false, 0, 0);
+                gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
+
+                gl.uniform2f(programInfo.uniformLocations.resolution, gl.canvas.width, gl.canvas.height);
+                gl.uniform1f(programInfo.uniformLocations.time, (Date.now() - startTime) * 0.001);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+    </script>
+</section>
+</body>
+</html>

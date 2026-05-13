@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex - Next Gen Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-slate-900 text-white font-sans antialiased selection:bg-cyan-500 selection:text-white" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+
+    <!-- WebGL Background Canvas (Laser/Lines Skill) -->
+    <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+    <!-- Dither / Noise Overlay -->
+    <div class="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-20 mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+
+    <!-- Art Direction Composition (Simulating the 3D Curl layout) -->
+    <div class="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <!-- Base Purple (Bottom Right) -->
+        <div class="absolute inset-0 bg-[#3a0ca3]"></div>
+
+        <!-- Red Layer (Under Curl) -->
+        <div class="absolute inset-[-50%] w-[200%] h-[200%] bg-[#e63946] origin-top-left" style="transform: rotate(-35deg) translate(20%, 30%);"></div>
+
+        <!-- Fake 3D Curl Shadow -->
+        <div class="absolute z-10 w-[150vw] h-[100vh] rounded-[100%] shadow-[inset_-50px_0_100px_rgba(0,0,0,0.8),_50px_0_100px_rgba(0,0,0,0.5)] bg-gradient-to-r from-transparent via-[#800000] to-black opacity-80 mix-blend-multiply" style="transform: rotate(-35deg) translate(-10%, 15%); transform-origin: center right; right: -20%; top: 10%;"></div>
+
+        <!-- Blue/Cyan Layer (Top Left) -->
+        <div class="absolute inset-[-50%] w-[200%] h-[200%] bg-gradient-to-br from-[#48cae4] via-[#0077b6] to-[#023e8a] origin-top-left shadow-[20px_20px_50px_rgba(0,0,0,0.5)]" style="transform: rotate(-35deg) translate(-25%, -30%);"></div>
+    </div>
+
+    <!-- Grid Overlay (Framed Grid Layout Skill) -->
+    <div class="fixed inset-0 w-full h-full z-10 pointer-events-none" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 10vw 10vh; background-position: center center;"></div>
+
+    <!-- Structural Frame Lines with L-Brackets -->
+    <div class="fixed inset-[2vw] z-20 pointer-events-none border border-white/10">
+        <!-- Corner Squares -->
+        <div class="absolute -top-1 -left-1 w-2 h-2 bg-white/30"></div>
+        <div class="absolute -top-1 -right-1 w-2 h-2 bg-white/30"></div>
+        <div class="absolute -bottom-1 -left-1 w-2 h-2 bg-white/30"></div>
+        <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-white/30"></div>
+
+        <!-- Vertical Guide Lines -->
+        <div class="absolute top-0 bottom-0 left-[20%] w-[1px] bg-white/5"></div>
+        <div class="absolute top-0 bottom-0 left-[40%] w-[1px] bg-white/5"></div>
+        <div class="absolute top-0 bottom-0 left-[60%] w-[1px] bg-white/5"></div>
+    </div>
+
+    <!-- Main UI Container -->
+    <main class="relative z-30 flex flex-col justify-between w-full h-screen p-8 md:p-12 lg:p-16 box-border">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between w-full gsap-header">
+            <!-- Logo -->
+            <div class="flex items-center text-2xl font-bold tracking-tight">
+                <span class="text-[#48cae4]">V</span>
+                <span class="text-white">ORTEX</span>
+            </div>
+
+            <!-- Navigation (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-x-12">
+                <a href="#" class="text-xs font-semibold tracking-[0.2em] uppercase text-white hover:text-[#48cae4] transition-colors relative group">
+                    SERVICES
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-[#48cae4] transition-all group-hover:w-full"></span>
+                </a>
+                <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                <a href="#" class="text-xs font-semibold tracking-[0.2em] uppercase text-white hover:text-[#48cae4] transition-colors relative group">
+                    TARIFFS
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-[#48cae4] transition-all group-hover:w-full"></span>
+                </a>
+                <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                <a href="#" class="text-xs font-semibold tracking-[0.2em] uppercase text-white hover:text-[#48cae4] transition-colors relative group">
+                    REACH US
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-[#48cae4] transition-all group-hover:w-full"></span>
+                </a>
+                <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                <a href="#" class="text-xs font-semibold tracking-[0.2em] uppercase text-white hover:text-[#48cae4] transition-colors relative group">
+                    DISCOVER
+                    <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-[#48cae4] transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Menu Icon -->
+            <button class="flex items-center justify-center text-white hover:text-[#48cae4] transition-colors">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="28" height="28" stroke-width="1.5"></iconify-icon>
+            </button>
+        </header>
+
+        <!-- Center Content -->
+        <div class="flex flex-col md:flex-row items-center justify-center w-full max-w-[80vw] mx-auto gap-8 relative gsap-hero">
+            <!-- Huge Title -->
+            <h1 class="flex items-center text-7xl md:text-8xl lg:text-[10rem] font-bold tracking-tight leading-none drop-shadow-2xl select-none" style="filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));">
+                <span class="text-[#48cae4] block transform hover:-translate-y-2 transition-transform duration-500 cursor-default">V</span>
+                <span class="text-white block transform hover:-translate-y-2 transition-transform duration-500 delay-75 cursor-default">ORTEX</span>
+            </h1>
+
+            <!-- Subtitle block -->
+            <div class="flex flex-col mt-4 md:mt-12 ml-0 md:ml-8 z-10">
+                <p class="text-xs font-semibold uppercase tracking-[0.1em] text-white/90 max-w-[120px] leading-tight mb-4">
+                    NEXT GEN DIGITAL EXPERIENCES
+                </p>
+                <div class="w-12 h-[2px] bg-white"></div>
+            </div>
+        </div>
+
+        <!-- Footer Controls -->
+        <footer class="flex items-end justify-between w-full relative z-30 gsap-footer">
+
+            <!-- Left Controls -->
+            <div class="flex items-center gap-x-8 md:gap-x-16">
+                <!-- Prev Button -->
+                <button class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-blue-900 transition-all backdrop-blur-sm group">
+                    <iconify-icon icon="solar:arrow-left-linear" width="20" height="20" stroke-width="1.5" class="group-hover:-translate-x-1 transition-transform"></iconify-icon>
+                </button>
+
+                <!-- Pagination -->
+                <div class="flex items-center gap-x-4 text-xs font-semibold tracking-widest text-white">
+                    <span>03</span>
+                    <div class="w-16 md:w-32 h-[1px] bg-white/30 relative">
+                        <!-- Progress bar -->
+                        <div class="absolute left-0 top-0 h-full w-[60%] bg-white"></div>
+                    </div>
+                    <span>09</span>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-x-6 md:gap-x-24">
+                <!-- Next Button (Sits over red area visually) -->
+                <button class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/50 bg-[#cc0000]/20 flex items-center justify-center text-white hover:bg-white hover:text-red-900 transition-all backdrop-blur-md group shadow-[0_0_20px_rgba(230,57,70,0.5)]">
+                    <iconify-icon icon="solar:arrow-right-linear" width="20" height="20" stroke-width="1.5" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </button>
+
+                <!-- Social Button (Sits over purple area visually) -->
+                <button class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#e63946] flex items-center justify-center text-white hover:scale-110 transition-transform shadow-xl">
+                    <iconify-icon icon="solar:camera-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Interactions & WebGL Script -->
+    <script>
+        // --- GSAP Animations ---
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.set(".gsap-header", { y: -30, opacity: 0 });
+            gsap.set(".gsap-hero h1 span", { y: 50, opacity: 0 });
+            gsap.set(".gsap-hero div", { x: -30, opacity: 0 });
+            gsap.set(".gsap-footer", { y: 30, opacity: 0 });
+
+            const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 } });
+
+            tl.to(".gsap-header", { y: 0, opacity: 1, duration: 1.2 })
+              .to(".gsap-hero h1 span", { y: 0, opacity: 1, stagger: 0.1, duration: 1.5 }, "-=0.8")
+              .to(".gsap-hero div", { x: 0, opacity: 1 }, "-=1.2")
+              .to(".gsap-footer", { y: 0, opacity: 1 }, "-=1");
+        });
+
+        // --- WebGL Laser/Grid Animation ---
+        const canvas = document.getElementById('webgl-canvas');
+        const gl = canvas.getContext('webgl');
+
+        if (gl) {
+            // Resize canvas
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Vertex Shader: Pass through
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            // Fragment Shader: Grid + Drifting Laser Line
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Simple 1D noise for laser drift
+                float hash(float n) { return fract(sin(n) * 1e4); }
+                float noise(float x) {
+                    float i = floor(x);
+                    float f = fract(x);
+                    float u = f * f * (3.0 - 2.0 * f);
+                    return mix(hash(i), hash(i + 1.0), u);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+
+                    // Aspect ratio correction
+                    vec2 aspectUv = uv;
+                    aspectUv.x *= u_resolution.x / u_resolution.y;
+
+                    // Base color matches the dark slate theme
+                    vec3 color = vec3(0.0);
+
+                    // --- Grid System ---
+                    // Scale UV for grid divisions matching CSS roughly
+                    vec2 gridUv = uv * vec2(10.0, 10.0 * (u_resolution.y / u_resolution.x));
+                    vec2 grid = abs(fract(gridUv - 0.5) - 0.5) / fwidth(gridUv);
+                    float line = min(grid.x, grid.y);
+
+                    // Subtle background grid glow
+                    color += vec3(0.05, 0.1, 0.15) * (1.0 - smoothstep(0.0, 0.1, line));
+
+                    // --- Laser Effect (WebGL Skill) ---
+                    // Drifting position based on time
+                    float drift = noise(u_time * 0.2) * 0.5 + 0.25;
+
+                    // Distance to the vertical "laser" line
+                    float distToLaser = abs(uv.x - drift);
+
+                    // Core: extremely thin and bright white
+                    float core = 0.001 / max(distToLaser, 0.0001);
+
+                    // Halo: wider, colored, pulsing
+                    float pulse = sin(u_time * 2.0) * 0.5 + 0.5;
+                    float haloWidth = 0.05 + pulse * 0.02;
+                    float halo = smoothstep(haloWidth, 0.0, distToLaser);
+
+                    // Smoke/Scatter: Volumetric feel using sine waves as fake FBM for performance
+                    float smoke = sin(uv.y * 10.0 + u_time) * cos(uv.x * 20.0 - u_time * 0.5) * 0.5 + 0.5;
+                    smoke *= smoothstep(0.3, 0.0, distToLaser); // Confine smoke to beam
+
+                    // Compose Laser Colors (Cyan/Blue primary tint)
+                    vec3 laserCoreColor = vec3(1.0, 1.0, 1.0) * core;
+                    vec3 laserHaloColor = vec3(0.0, 0.7, 1.0) * halo * 0.8;
+                    vec3 laserSmokeColor = vec3(0.0, 0.4, 0.8) * smoke * 0.3;
+
+                    // Add laser to scene
+                    color += laserCoreColor + laserHaloColor + laserSmokeColor;
+
+                    // Add a subtle horizontal scanning line occasionally
+                    float scanline = smoothstep(0.01, 0.0, abs(uv.y - fract(u_time * 0.1)));
+                    color += vec3(0.0, 0.3, 0.5) * scanline * 0.2;
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            // Compile shader helper
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            };
+
+            const vertexShader = compileShader(gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fsSource);
+
+            // Create program
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            // Full screen quad
+            const vertices = new Float32Array([
+                -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+                -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
+            ]);
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const positionLoc = gl.getAttribLocation(program, 'position');
+            gl.enableVertexAttribArray(positionLoc);
+            gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
+
+            // Uniforms
+            const resolutionLoc = gl.getUniformLocation(program, 'u_resolution');
+            const timeLoc = gl.getUniformLocation(program, 'u_time');
+
+            // Render loop
+            const render = (time) => {
+                gl.uniform2f(resolutionLoc, canvas.width, canvas.height);
+                gl.uniform1f(timeLoc, time * 0.001);
+
+                // Add additive blending for glow
+                gl.enable(gl.BLEND);
+                gl.blendFunc(gl.ONE, gl.ONE);
+
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            };
+            requestAnimationFrame(render);
+        }
+    </script>
+</body>
+</html>

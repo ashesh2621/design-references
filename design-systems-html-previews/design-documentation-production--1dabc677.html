@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Documentation & Production</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Custom Tailwind Configuration for exact colors and utilities -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#040404',
+                        surface: '#0A0A0A',
+                        surfaceLight: '#111111',
+                        border: 'rgba(255, 255, 255, 0.08)',
+                        brand: '#0052FF',
+                        brandLight: '#3375FF',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`,
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-white font-sans antialiased min-h-screen flex items-center justify-center p-4 md:p-8 lg:p-12 overflow-x-hidden selection:bg-brand/30">
+
+    <!-- Main Bento Grid Container -->
+    <main class="max-w-[1200px] w-full mx-auto">
+        <!-- Grid Wrapper with 1px gaps acting as inner borders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr] grid-rows-auto gap-[1px] bg-border border border-border overflow-hidden">
+
+            <!-- PANEL 1: Collaborative (Left, Tall) -->
+            <div class="bg-surface relative flex flex-col justify-between overflow-hidden min-h-[500px] lg:min-h-full lg:row-span-2 group">
+                <!-- Grid Background -->
+                <div class="absolute inset-0 bg-grid-pattern [background-size:30px_30px] opacity-40 mix-blend-screen pointer-events-none"></div>
+
+                <!-- Top Graphic Area -->
+                <div class="relative w-full h-[350px] p-6 pt-12">
+
+                    <!-- Fake Blueprint Element Base -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[200px] border border-white/10 rounded-lg bg-white/[0.02] backdrop-blur-sm -rotate-6 flex flex-col p-3 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)]">
+                        <!-- Simulated blueprint lines -->
+                        <div class="flex-1 border-b border-white/5 relative">
+                            <div class="absolute inset-y-0 left-[20%] w-[1px] bg-white/5"></div>
+                            <div class="absolute inset-y-0 right-[30%] w-[1px] bg-white/5"></div>
+                            <!-- Small structural circles -->
+                            <div class="absolute top-[30%] left-[10%] w-3 h-3 border border-white/20 rounded-full"></div>
+                            <div class="absolute bottom-[20%] right-[20%] w-4 h-4 border border-white/20 rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cursor 1 (Caleb) -->
+                    <div class="absolute top-[15%] left-[15%] flex flex-col items-center gap-1 z-10 drop-shadow-lg">
+                        <iconify-icon icon="solar:mouse-circle-linear" class="text-brandLight text-xl rotate-[-20deg] drop-shadow-[0_0_8px_rgba(51,117,255,0.5)]"></iconify-icon>
+                        <div class="bg-brand text-white text-[10px] font-medium px-3 py-1 rounded-full whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Caleb</div>
+                    </div>
+
+                    <!-- Context Menu -->
+                    <div class="absolute top-[30%] left-[45%] bg-[#1A1A1A]/80 backdrop-blur-md border border-white/10 rounded-xl p-1.5 w-40 z-20 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] transform transition-transform duration-500 group-hover:scale-[1.02]">
+                        <div class="flex items-center justify-between px-3 py-2 hover:bg-white/5 rounded-md cursor-pointer text-xs text-brandLight group/item">
+                            <div class="flex items-center gap-2"><iconify-icon icon="solar:pen-linear"></iconify-icon> Edit</div>
+                            <span class="text-white/30 text-[10px] group-hover/item:text-white/50">⌘ E</span>
+                        </div>
+                        <div class="flex items-center justify-between px-3 py-2 hover:bg-white/5 rounded-md cursor-pointer text-xs text-white/80 group/item">
+                            <div class="flex items-center gap-2"><iconify-icon icon="solar:copy-linear"></iconify-icon> Duplicate</div>
+                            <span class="text-white/30 text-[10px] group-hover/item:text-white/50">⌘ D</span>
+                        </div>
+                        <div class="h-[1px] bg-white/5 my-1 mx-2"></div>
+                        <div class="flex items-center justify-between px-3 py-2 hover:bg-white/5 rounded-md cursor-pointer text-xs text-white/80 group/item">
+                            <div class="flex items-center gap-2"><iconify-icon icon="solar:trash-bin-trash-linear"></iconify-icon> Delete</div>
+                            <span class="text-white/30 text-[10px] group-hover/item:text-white/50">⌫</span>
+                        </div>
+                    </div>
+
+                    <!-- Cursor 2 (Jake) - near context menu -->
+                    <div class="absolute top-[48%] left-[40%] flex flex-col items-center gap-1 z-30 drop-shadow-lg">
+                        <iconify-icon icon="solar:mouse-circle-linear" class="text-brandLight text-xl rotate-[-20deg] drop-shadow-[0_0_8px_rgba(51,117,255,0.5)]"></iconify-icon>
+                        <div class="bg-brand text-white text-[10px] font-medium px-3 py-1 rounded-full whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Jake</div>
+                    </div>
+
+                     <!-- Cursor 3 (Martin) -->
+                     <div class="absolute bottom-[5%] left-[20%] flex flex-col items-center gap-1 z-10 drop-shadow-lg">
+                        <iconify-icon icon="solar:mouse-circle-linear" class="text-brandLight text-xl rotate-[-20deg] drop-shadow-[0_0_8px_rgba(51,117,255,0.5)]"></iconify-icon>
+                        <div class="bg-brand text-white text-[10px] font-medium px-3 py-1 rounded-full whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Martin</div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="p-8 lg:p-10 relative z-10">
+                    <h2 class="text-[22px] leading-tight tracking-tight font-medium text-white mb-3">Let's get organized with the task</h2>
+                    <p class="text-sm text-neutral-400 leading-relaxed reveal-text max-w-[90%]">We transform scattered inputs into structured technical requirements and a clear, workable design plan, ensuring every concept is practical, buildable, and ready for real world implementation</p>
+                </div>
+            </div>
+
+            <!-- PANEL 2: CAD App (Top Middle) -->
+            <div class="bg-surface relative flex flex-col p-8 lg:p-10 min-h-[400px] overflow-hidden group">
+                <!-- Top Menu Mockup -->
+                <div class="flex items-center gap-4 text-xs font-medium text-neutral-500 mb-12 tracking-wide">
+                    <div class="flex items-center gap-1 bg-white/10 px-2 py-1 rounded text-white"><span class="text-[10px] font-mono bg-brand text-white px-1 rounded-sm">SW</span></div>
+                    <span class="hover:text-white cursor-pointer transition-colors">File</span>
+                    <span class="hover:text-white cursor-pointer transition-colors">Edit</span>
+                    <span class="hover:text-white cursor-pointer transition-colors">Render</span>
+                    <span class="hover:text-white cursor-pointer transition-colors">Window</span>
+                    <span class="hover:text-white cursor-pointer transition-colors">Help</span>
+                    <span class="ml-auto hover:text-white cursor-pointer transition-colors">Layout</span>
+                    <span class="hover:text-white cursor-pointer transition-colors">Modeling</span>
+                </div>
+
+                <!-- App Dock -->
+                <div class="relative w-max mx-auto mt-4 mb-auto">
+                    <!-- Premium Border Gradient for Dock -->
+                    <div class="absolute inset-0 -z-10 rounded-2xl bg-gradient-to-b from-white/10 to-transparent -m-[1px]"></div>
+                    <div class="bg-[#141414] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)]">
+
+                        <!-- Inactive Icon -->
+                        <div class="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-white/5 flex items-center justify-center shadow-inner">
+                            <span class="text-xl font-medium text-white/20">A</span>
+                        </div>
+
+                        <!-- Active Icon (SW) -->
+                        <div class="relative w-16 h-16 rounded-2xl bg-brand flex items-center justify-center shadow-[0_0_20px_rgba(0,82,255,0.4)] border-t border-white/30 transform transition-transform group-hover:scale-105 group-hover:-translate-y-1">
+                            <div class="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent rounded-2xl pointer-events-none"></div>
+                            <span class="text-xl font-medium text-white flex flex-col leading-none items-center">
+                                <span>S</span><span>W</span>
+                            </span>
+                            <!-- Cursor interacting -->
+                            <iconify-icon icon="solar:mouse-circle-linear" class="absolute -bottom-3 -right-3 text-white text-xl rotate-[-20deg] drop-shadow-md"></iconify-icon>
+                        </div>
+
+                        <!-- Inactive Icon -->
+                         <div class="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-white/5 flex items-center justify-center shadow-inner">
+                            <iconify-icon icon="solar:box-linear" class="text-2xl text-white/20"></iconify-icon>
+                        </div>
+
+                        <!-- Inactive Icon -->
+                        <div class="w-14 h-14 rounded-xl bg-[#1A1A1A] border border-white/5 flex items-center justify-center shadow-inner">
+                            <span class="text-xl font-medium text-white/20">A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="mt-auto pt-8">
+                    <h2 class="text-[20px] leading-tight tracking-tight font-medium text-white mb-2">We design in CAD according to the standard</h2>
+                    <p class="text-sm text-neutral-400 leading-relaxed reveal-text">We create scalable parametric 3D models and clear CAD drawings as a universal language for precise collaboration</p>
+                </div>
+            </div>
+
+            <!-- PANEL 3: Documentation (Top Right) -->
+            <div class="bg-surface relative flex flex-col p-8 lg:p-10 min-h-[400px] overflow-hidden group">
+                <!-- Visual Area -->
+                <div class="relative h-[220px] w-full mt-4 flex justify-center perspective-[1000px]">
+                    <!-- Folders Background Layer -->
+                    <div class="absolute top-0 w-[60%] h-12 bg-[#1A1A1A] rounded-t-xl border-t border-x border-white/10 opacity-40 translate-y-4 translate-x-4"></div>
+                    <div class="absolute top-4 w-[70%] h-12 bg-[#1C1C1C] rounded-t-xl border-t border-x border-white/10 opacity-60 translate-y-4 translate-x-2"></div>
+
+                    <!-- Main Folders Container -->
+                    <div class="relative w-[85%] mt-8 z-10 flex flex-col gap-2">
+                        <!-- BOM Folder -->
+                        <div class="bg-[#1A1A1A] border border-white/10 rounded-lg px-4 py-3 flex items-center shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] transform transition-transform group-hover:-translate-y-1">
+                            <span class="text-sm font-medium text-neutral-400">BOM</span>
+                        </div>
+                        <!-- Drawings Folder -->
+                        <div class="bg-[#1F1F1F] border border-white/10 rounded-lg px-4 py-3 flex items-center shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] transform transition-transform group-hover:-translate-y-2">
+                            <span class="text-sm font-medium text-white">Drawings</span>
+                        </div>
+                        <!-- Materials Folder container -->
+                        <div class="relative z-20">
+                            <div class="bg-[#242424] border border-white/10 rounded-lg px-4 py-4 flex items-center shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)]">
+                                <span class="text-[15px] font-medium text-white">Materials</span>
+                            </div>
+
+                            <!-- Floating Blue Blueprint File -->
+                            <div class="absolute -right-4 -top-16 w-32 h-24 bg-brand/80 backdrop-blur-md rounded-lg border border-brandLight/50 shadow-[0_0_30px_rgba(0,82,255,0.4)] rotate-[15deg] overflow-hidden p-2 flex flex-col gap-1 transform transition-all duration-700 ease-out group-hover:rotate-[10deg] group-hover:-translate-y-4 group-hover:-translate-x-2">
+                                <div class="w-full h-1/3 border-b border-white/20 relative">
+                                    <div class="absolute bottom-1 left-1 w-1/2 h-[2px] bg-white/30 rounded"></div>
+                                </div>
+                                <div class="w-full flex-1 border border-white/10 rounded-sm mt-1 bg-white/5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Small Status Footer -->
+                    <div class="absolute bottom-0 left-4 text-[10px] text-neutral-500 flex items-center gap-3 font-medium tracking-wide">
+                        <span>Files <span class="text-white">68</span></span>
+                        <div class="flex items-center gap-1">
+                            Status <span class="w-1.5 h-1.5 rounded-full bg-white ml-1"></span> <span class="text-white">Production-ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="mt-auto pt-8 relative z-30">
+                    <h2 class="text-[20px] leading-tight tracking-tight font-medium text-white mb-2">We release the design documentation ready for production</h2>
+                    <p class="text-sm text-neutral-400 leading-relaxed reveal-text">We deliver complete documentation with drawings, specs, and revisions, so production runs smoothly without guesswork or rework</p>
+                </div>
+            </div>
+
+            <!-- PANEL 4: Calculator / Numbers (Bottom Wide) -->
+            <div class="bg-surface relative flex flex-col justify-between overflow-hidden min-h-[450px] md:col-span-2 lg:col-span-2 group">
+                <!-- Grid Background -->
+                <div class="absolute inset-0 bg-grid-pattern [background-size:40px_40px] opacity-30 mix-blend-screen pointer-events-none"></div>
+
+                <!-- Ruler Graphic -->
+                <div class="absolute top-[40%] left-0 right-1/2 h-8 border-t border-b border-white/10 flex items-end px-8 z-10 opacity-50">
+                    <div class="w-full h-full flex items-end justify-between border-b border-white/20 pb-1">
+                        <!-- Tick marks generated via inline styles for precision -->
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>7</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>8</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>9</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>10</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>11</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>12</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>13</div>
+                        <div class="h-1 w-[1px] bg-white/10"></div>
+                        <div class="text-[8px] text-neutral-500 font-mono flex flex-col items-center gap-1"><div class="h-2 w-[1px] bg-white/20"></div>14</div>
+                    </div>
+                </div>
+
+                <!-- 3D Calculator Keyboard UI -->
+                <div class="absolute bottom-[-10%] -right-10 md:right-10 lg:right-20 w-[450px] h-[350px] rotate-[-15deg] z-20 transform transition-transform duration-700 ease-out group-hover:rotate-[-12deg]">
+                    <!-- Base Pad -->
+                    <div class="absolute inset-0 bg-[#0F0F0F] rounded-3xl border-t border-l border-white/5 shadow-[20px_20px_60px_rgba(0,0,0,0.8),_inset_0px_2px_4px_rgba(255,255,255,0.05)] overflow-hidden">
+                        <!-- Subtle texture/pattern on pad -->
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:4px_4px]"></div>
+
+                        <!-- Logo/Brand marking -->
+                        <div class="absolute top-6 right-8 text-neutral-600 font-medium tracking-widest text-lg flex items-center gap-2 opacity-40">
+                            <iconify-icon icon="solar:layers-linear" class="text-2xl"></iconify-icon> KONTUR
+                        </div>
+
+                        <!-- Keypad Grid -->
+                        <div class="absolute bottom-8 left-8 right-8 grid grid-cols-3 gap-4">
+                            <!-- Standard Dark Keys -->
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">x²</span>
+                            </div>
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">ⁿ√x</span>
+                            </div>
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">³√x</span>
+                            </div>
+
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">In</span>
+                            </div>
+
+                            <!-- Large Primary Brand Key -->
+                            <div class="col-span-2 row-span-2 rounded-2xl bg-gradient-to-br from-brandLight to-brand border-t border-white/40 border-b-[6px] border-[#003B99] shadow-[0_10px_30px_rgba(0,82,255,0.4),_inset_0_2px_10px_rgba(255,255,255,0.3)] flex items-center justify-center cursor-pointer hover:border-b-[3px] hover:translate-y-[3px] transition-all relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-2xl pointer-events-none"></div>
+                                <span class="text-white font-medium tracking-wide text-lg relative z-10 drop-shadow-md">Create</span>
+                            </div>
+
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">Log</span>
+                            </div>
+
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">π</span>
+                            </div>
+                            <div class="h-16 rounded-xl bg-[#1A1A1A] border-t border-white/10 border-b-[4px] border-[#0A0A0A] shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex items-center justify-center cursor-pointer hover:bg-[#222] hover:border-b-[2px] hover:translate-y-[2px] transition-all">
+                                <span class="text-white/50 font-medium text-sm">√x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="p-8 lg:p-10 mt-auto relative z-30 max-w-md bg-surface/50 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none rounded-xl">
+                    <h2 class="text-[22px] leading-tight tracking-tight font-medium text-white mb-3">Checking the numbers</h2>
+                    <p class="text-sm text-neutral-400 leading-relaxed reveal-text">We validate designs with structural, mass, fit, and cost calculations to eliminate production risks before release</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Interactions Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Register GSAP ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Masked Reveal Animation for paragraphs
+            const textElements = document.querySelectorAll('.reveal-text');
+
+            textElements.forEach(el => {
+                const text = el.innerText;
+                el.innerHTML = ''; // Clear existing text
+
+                // Wrap each word in masking spans
+                const words = text.split(' ');
+                words.forEach((word, index) => {
+                    const wordContainer = document.createElement('span');
+                    // Style for masking: overflow hidden and inline-block
+                    wordContainer.className = 'inline-flex overflow-hidden align-top mr-[0.25em] py-0.5';
+
+                    const wordInner = document.createElement('span');
+                    // Initial state: translated down fully
+                    wordInner.className = 'inline-block translate-y-[110%] will-change-transform';
+                    wordInner.innerText = word;
+
+                    wordContainer.appendChild(wordInner);
+                    el.appendChild(wordContainer);
+                });
+
+                // GSAP Animation
+                gsap.to(el.querySelectorAll('span > span'), {
+                    y: '0%',
+                    duration: 0.7,
+                    stagger: 0.015,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 95%',
+                        toggleActions: 'play none none reverse'
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praxis | Accelerate Wealth. Secure Your Future.</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&family=Playfair+Display:ital,wght@0,400;1,400&family=Space+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Iconify -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+:root {
+--primary: #F5F5F0;
+--secondary: #8A8A8A;
+--accent: #38BDF8; /* Electric Sky Blue */
+--bg: #050505;
+--surface: #0a0a0a;
+--border: rgba(255, 255, 255, 0.08);
+--ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.font-display { font-family: 'Playfair Display', serif; font-weight: 400; }
+.font-body { font-family: 'Inter', sans-serif; font-weight: 300; }
+.font-mono-custom { font-family: 'Space Mono', monospace; font-weight: 400; }
+/* Architectural Accoutrements */
+.bg-grid {
+position: fixed;
+inset: 0;
+z-index: 0;
+pointer-events: none;
+background-size: 5rem 5rem;
+background-image: linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 80%);
+}
+.crosshair {
+position: absolute;
+width: 1rem;
+height: 1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+color: rgba(56, 189, 248, 0.3);
+font-size: 0.75rem;
+pointer-events: none;
+z-index: 10;
+}
+/* Framer-Level Transitions */
+.reveal-framer {
+opacity: 0;
+transform: translate3d(0, 3rem, 0) scale(0.98);
+filter: blur(4px);
+transition: opacity 1.2s var(--ease-spring), transform 1.2s var(--ease-spring), filter 1.2s var(--ease-spring);
+}
+.reveal-framer.is-visible {
+opacity: 1;
+transform: translate3d(0, 0, 0) scale(1);
+filter: blur(0);
+}
+.line-draw {
+transform: scale(0);
+transition: transform 1.5s var(--ease-spring);
+}
+.line-draw.is-visible { transform: scale(1); }
+.transform-origin-top { transform-origin: top; }
+.transform-origin-left { transform-origin: left; }
+/* Complex Hover States & Buttons */
+.btn-custom {
+position: relative;
+overflow: hidden;
+clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+transition: color 0.4s ease;
+}
+.btn-custom::before {
+content: '';
+position: absolute;
+inset: 0;
+border: 1px solid rgba(56, 189, 248, 0.3);
+transition: border-color 0.4s ease;
+}
+.btn-custom::after {
+content: '';
+position: absolute;
+inset: 0;
+background: var(--accent);
+transform: scaleX(0);
+transform-origin: right;
+transition: transform 0.6s var(--ease-spring);
+z-index: -1;
+}
+.btn-custom:hover::after {
+transform: scaleX(1);
+transform-origin: left;
+}
+.btn-custom:hover { color: #050505 !important; }
+.btn-custom:hover::before { border-color: transparent; }
+.hover-bento-card {
+transition: all 0.6s var(--ease-spring);
+}
+.hover-bento-card:hover {
+background: rgba(56, 189, 248, 0.03);
+border-color: rgba(56, 189, 248, 0.3);
+transform: translateY(-0.25rem);
+}
+.capability-row {
+transition: all 0.5s var(--ease-spring);
+}
+.capability-row::before {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(90deg, rgba(56, 189, 248, 0.05) 0%, transparent 100%);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.6s var(--ease-spring);
+z-index: -1;
+}
+.capability-row:hover::before { transform: scaleX(1); }
+.capability-row:hover .row-hidden-data {
+opacity: 1;
+transform: translateY(0);
+max-height: 12rem;
+}
+.row-hidden-data {
+opacity: 0;
+transform: translateY(-1rem);
+max-height: 0;
+overflow: hidden;
+transition: all 0.6s var(--ease-spring);
+}
+/* Scenario Card Data Visualization */
+.scenario-card:hover .scenario-line { stroke-dashoffset: 0; }
+.scenario-line {
+stroke-dasharray: 100;
+stroke-dashoffset: 100;
+transition: stroke-dashoffset 1s var(--ease-spring);
+}
+/* Ticker Animation */
+@keyframes ticker {
+0% { transform: translate3d(0, 0, 0); }
+100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-ticker { animation: ticker 30s linear infinite; }
+/* Data Bars */
+.data-bar {
+height: 100%;
+background: var(--accent);
+transform: scaleY(0);
+transform-origin: bottom;
+transition: transform 1.5s var(--ease-spring);
+}
+.data-bar.is-visible { transform: scaleY(1); }
+::-webkit-scrollbar { width: 0.5rem; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #111; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="bg-[#050505] text-[#F5F5F0] font-body font-light antialiased selection:bg-[#38BDF8] selection:text-[#050505] overflow-x-hidden w-full relative">
+
+    <div class="bg-grid"></div>
+
+    <!-- Ticker -->
+    <div class="fixed top-0 w-full z-50 bg-[#38BDF8] text-[#050505] overflow-hidden border-b border-[#38BDF8]/20">
+        <div class="whitespace-nowrap flex w-[200%] animate-ticker font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] py-[clamp(0.25rem,0.5vh,0.5rem)] tracking-tight font-semibold">
+            <span class="inline-block w-1/2">PRAXIS INFRASTRUCTURE • Q4 ALLOCATIONS CLOSED • SECURE YIELD OUTPERFORMING MARKET BETA BY 4.2X • MANDATES BY INVITATION ONLY • </span>
+            <span class="inline-block w-1/2">PRAXIS INFRASTRUCTURE • Q4 ALLOCATIONS CLOSED • SECURE YIELD OUTPERFORMING MARKET BETA BY 4.2X • MANDATES BY INVITATION ONLY • </span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-[clamp(1.5rem,2.5vh,2rem)] w-full z-40 transition-all duration-700 backdrop-blur-2xl bg-[#050505]/60 border-b border-white/5">
+        <div class="mx-auto px-[clamp(1.5rem,4vw,3rem)] max-w-[clamp(75rem,95vw,120rem)] h-[clamp(4rem,6vh,5rem)] flex items-center justify-between relative">
+            <a href="#" class="flex items-center gap-3 font-display text-[clamp(1.25rem,1.5vw,1.5rem)] tracking-tight text-[#F5F5F0] hover:text-[#38BDF8] transition-colors duration-500 z-50">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[#38BDF8]">
+                    <path d="M12 2L2 22h20L12 2z"/>
+                    <path d="M12 12l-4 8h8l-4-8z"/>
+                </svg>
+                PRAXIS
+            </a>
+            
+            <div class="hidden md:flex items-center gap-[clamp(2.5rem,4vw,4rem)]">
+                <a href="#reality" class="group relative font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.1em] text-[#8A8A8A] hover:text-[#F5F5F0] transition-colors">
+                    Thesis <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#38BDF8] transition-all duration-500 group-hover:w-full"></span>
+                </a>
+                <a href="#philosophy" class="group relative font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.1em] text-[#8A8A8A] hover:text-[#F5F5F0] transition-colors">
+                    Methodology <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#38BDF8] transition-all duration-500 group-hover:w-full"></span>
+                </a>
+                <a href="#capabilities" class="group relative font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.1em] text-[#8A8A8A] hover:text-[#F5F5F0] transition-colors">
+                    Architecture <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#38BDF8] transition-all duration-500 group-hover:w-full"></span>
+                </a>
+                <a href="#scenarios" class="group relative font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.1em] text-[#8A8A8A] hover:text-[#F5F5F0] transition-colors">
+                    Yield <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#38BDF8] transition-all duration-500 group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-[clamp(1rem,2vw,1.5rem)]">
+                <a href="#contact" class="hidden sm:inline-flex btn-custom px-[clamp(1.5rem,2.5vw,2.5rem)] py-[clamp(0.75rem,1.2vh,1rem)] font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.1em] text-[#F5F5F0]">
+                    <span class="relative z-10 flex items-center gap-2">Initiate <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- /001/ HERO SECTION with WebGL-style Canvas -->
+        <section id="hero" class="relative min-h-[100svh] flex flex-col justify-center pt-[clamp(8rem,15vh,10rem)] pb-[clamp(4rem,8vh,6rem)] px-[clamp(1.5rem,4vw,3rem)] mx-auto w-full overflow-hidden">
+            <!-- WebGL Particle Beams Background -->
+            <canvas id="hero-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-60 mix-blend-screen"></canvas>
+            
+            <div class="max-w-[clamp(75rem,95vw,120rem)] mx-auto w-full relative z-10">
+                <!-- Decorative Crosshairs -->
+                <div class="crosshair top-0 left-0">+</div>
+                <div class="crosshair top-0 right-0">+</div>
+                <div class="crosshair bottom-0 left-0">+</div>
+                <div class="crosshair bottom-0 right-0">+</div>
+                
+                <div class="absolute left-0 top-0 bottom-0 w-[1px] bg-white/5 line-draw transform-origin-top is-visible hidden lg:block"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(2rem,4vw,4rem)] items-center relative">
+                    
+                    <!-- Left Metadata Column -->
+                    <div class="hidden lg:flex lg:col-span-2 flex-col justify-between h-full py-[clamp(2rem,4vh,4rem)] border-r border-white/5 reveal-framer" style="transition-delay: 100ms;">
+                        <div class="flex flex-col gap-2">
+                            <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#8A8A8A] tracking-[0.2em] uppercase">Status</span>
+                            <div class="flex items-center gap-2 text-[#38BDF8] font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)]">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#38BDF8]"></span>
+                                </span>
+                                OPTIMAL
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2 mt-20">
+                            <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#8A8A8A] tracking-[0.2em] uppercase">Target</span>
+                            <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#F5F5F0]">Alpha Gen<br>+22.4% ARR</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Column -->
+                    <div class="lg:col-span-10 flex flex-col gap-[clamp(2rem,4vw,3rem)]">
+                        
+                        <div class="flex items-center gap-4 reveal-framer" style="transition-delay: 200ms;">
+                            <div class="w-[clamp(2rem,4vw,3rem)] h-[1px] bg-[#38BDF8]"></div>
+                            <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-[#38BDF8]">
+                                SYS_REQ // ALPHA_GEN
+                            </span>
+                        </div>
+
+                        <h1 class="font-display text-[clamp(3.5rem,8vw,9rem)] leading-[0.9] tracking-tight text-[#F5F5F0] reveal-framer" style="transition-delay: 300ms;">
+                            Dominate <span class="italic text-[#8A8A8A]">Markets.</span><br>
+                            Protect <span class="italic text-[#38BDF8]">Legacy.</span>
+                        </h1>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-[clamp(2rem,4vw,4rem)] items-start mt-[clamp(2rem,4vw,3rem)] reveal-framer" style="transition-delay: 400ms;">
+                            <p class="font-body text-[clamp(1rem,1.2vw,1.25rem)] leading-[1.6] text-[#8A8A8A]">
+                                We don’t try to beat the market; we bypass it entirely. Praxis engineers bespoke financial architecture that delivers aggressive capital multiplication and impenetrable asset protection for those who demand absolute sovereignty.
+                            </p>
+                            
+                            <div class="flex flex-col gap-6 md:pl-[clamp(2rem,4vw,4rem)] md:border-l md:border-white/5">
+                                <div class="flex gap-[clamp(1rem,2vw,2rem)]">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono-custom text-[clamp(1.5rem,2.5vw,2.5rem)] text-[#F5F5F0] leading-none tracking-tight">$8.4B+</span>
+                                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] uppercase tracking-[0.1em] mt-2">Capital Secured</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="font-mono-custom text-[clamp(1.5rem,2.5vw,2.5rem)] text-[#38BDF8] leading-none tracking-tight"><span class="counter" data-target="24.2" data-decimals="1">0</span>%</span>
+                                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] uppercase tracking-[0.1em] mt-2">Target Yield</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- /002/ SOCIAL PROOF (Trust Infrastructure) -->
+        <section id="infrastructure" class="py-[clamp(3rem,5vh,4rem)] border-y border-white/5 bg-[#030303] overflow-hidden relative">
+            <div class="mx-auto max-w-[clamp(75rem,95vw,120rem)] px-[clamp(1.5rem,4vw,3rem)] flex flex-col md:flex-row items-center justify-between gap-8 reveal-framer">
+                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] uppercase tracking-[0.2em] whitespace-nowrap">
+                    Infrastructure & Custodian Partners //
+                </span>
+                <div class="flex flex-wrap justify-center md:justify-end items-center gap-[clamp(2rem,5vw,4rem)] opacity-40 grayscale font-display text-[clamp(1.25rem,2vw,1.75rem)] tracking-tight">
+                    <span>APEX</span>
+                    <span>QUANTUM</span>
+                    <span>NEXUS</span>
+                    <span>AETHER</span>
+                    <span class="hidden lg:block">VOLITION</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- /003/ MARKET REALITY (The Problem) -->
+        <section id="reality" class="py-[clamp(6rem,12vh,10rem)] px-[clamp(1.5rem,4vw,3rem)] mx-auto max-w-[clamp(75rem,95vw,120rem)] relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(4rem,8vw,6rem)] items-center">
+                <div class="reveal-framer relative">
+                    <div class="absolute -left-6 top-0 bottom-0 w-[2px] bg-red-500/20"></div>
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-red-400 mb-6 block">
+                        WARN_SYS // MARKET_BETA_DECAY
+                    </span>
+                    <h2 class="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.1] tracking-tight text-[#F5F5F0] mb-6">
+                        The traditional 60/40 portfolio is a <span class="italic text-[#8A8A8A] line-through decoration-red-500 decoration-2">controlled descent</span> into poverty.
+                    </h2>
+                    <p class="font-body text-[clamp(1.125rem,1.4vw,1.25rem)] leading-relaxed text-[#8A8A8A] mb-8">
+                        Inflation quietly steals your baseline. Public market volatility destroys compound growth. Standard family offices sell you access to saturated indexes. To genuinely preserve and multiply your bloodline's wealth, you must completely abandon public beta.
+                    </p>
+                    <div class="flex items-center gap-4 text-red-400 font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] bg-red-950/20 w-fit px-4 py-2 border border-red-500/20">
+                        <iconify-icon icon="solar:danger-triangle-linear" class="text-lg"></iconify-icon>
+                        Average public yield negated by true inflation.
+                    </div>
+                </div>
+
+                <div class="relative min-h-[400px] border border-white/5 bg-[#0a0a0a] p-8 reveal-framer group overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.03)_0%,transparent_100%)]"></div>
+                    
+                    <!-- Simulated Terminal Output -->
+                    <div class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] space-y-2 relative z-10">
+                        <p>> ANALYZING STANDARD PORTFOLIO...</p>
+                        <p class="text-red-400">> INFLATION ADJUSTMENT: -6.4%</p>
+                        <p class="text-red-400">> TAX DRAG: -2.1%</p>
+                        <p>> REAL YIELD GENERATED: <span class="text-red-500">NEG_0.3%</span></p>
+                        <br>
+                        <p>> INITIATING PRAXIS PROTOCOL...</p>
+                        <p class="text-[#38BDF8]">> PRIVATE CREDIT ARBITRAGE: +14%</p>
+                        <p class="text-[#38BDF8]">> JURISDICTIONAL SHIELD: ACTIVE</p>
+                        <p class="text-[#F5F5F0]">> NET ASYMMETRIC YIELD: +22.4%</p>
+                    </div>
+
+                    <div class="absolute bottom-8 right-8 w-24 h-24 border border-white/10 rounded-full flex items-center justify-center animate-[spin_10s_linear_infinite] group-hover:border-[#38BDF8]/30 transition-colors">
+                        <div class="w-16 h-16 border-t border-r border-white/20 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- /004/ QUANTIFIABLE METRICS -->
+        <section id="metrics" class="py-[clamp(6rem,10vh,10rem)] px-[clamp(1.5rem,4vw,3rem)] mx-auto max-w-[clamp(75rem,95vw,120rem)] relative border-t border-white/5">
+            <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-[clamp(2rem,4vw,4rem)] mb-[clamp(4rem,8vh,6rem)] reveal-framer">
+                <div class="flex flex-col gap-4">
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-[#8A8A8A]">
+                        DATA_LOG // SUPREMACY
+                    </span>
+                    <h2 class="font-display text-[clamp(3rem,6vw,5rem)] leading-none tracking-tight">Quantifiable Supremacy.</h2>
+                </div>
+                <p class="font-body text-[clamp(1rem,1.2vw,1.25rem)] text-[#8A8A8A] max-w-[35ch] lg:text-right">
+                    Stop accepting average returns. Our architectures deliver mathematical outperformance regardless of macroeconomic destruction.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-[clamp(1rem,2vw,1.5rem)] relative z-10">
+                
+                <!-- Card 1 -->
+                <div class="hover-bento-card bg-[#0a0a0a] border border-white/5 p-[clamp(2rem,3vw,3rem)] flex flex-col justify-between min-h-[clamp(20rem,30vh,24rem)] reveal-framer" style="transition-delay: 100ms;">
+                    <iconify-icon icon="solar:shield-check-linear" class="text-[#38BDF8] text-3xl mb-8"></iconify-icon>
+                    <div>
+                        <div class="font-mono-custom text-[clamp(3rem,5vw,4.5rem)] leading-none text-[#F5F5F0] tracking-tight mb-4">
+                            <span class="counter" data-target="100" data-decimals="0">0</span>%
+                        </div>
+                        <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] leading-relaxed">
+                            Assets completely insulated from localized state-level jurisdictional risks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="hover-bento-card bg-[#0a0a0a] border border-white/5 p-[clamp(2rem,3vw,3rem)] flex flex-col justify-between min-h-[clamp(20rem,30vh,24rem)] reveal-framer" style="transition-delay: 200ms;">
+                    <div class="flex justify-between items-start mb-8">
+                        <iconify-icon icon="solar:graph-up-linear" class="text-[#F5F5F0] text-3xl"></iconify-icon>
+                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#38BDF8] bg-[#38BDF8]/10 px-3 py-1 rounded-sm">+Alpha</span>
+                    </div>
+                    <div>
+                        <div class="font-mono-custom text-[clamp(3rem,5vw,4.5rem)] leading-none text-[#F5F5F0] tracking-tight mb-4">
+                            <span class="counter" data-target="4.2" data-decimals="1">0.0</span>x
+                        </div>
+                        <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] leading-relaxed">
+                            Consistent outperformance against public indices over a 10-year horizon.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Graph) -->
+                <div class="hover-bento-card bg-[#0a0a0a] border border-white/5 p-[clamp(2rem,3vw,3rem)] flex flex-col justify-between min-h-[clamp(20rem,30vh,24rem)] reveal-framer relative overflow-hidden group" style="transition-delay: 300ms;">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(56,189,248,0.05)_0%,transparent_60%)]"></div>
+                    <div class="flex justify-between items-end h-32 mb-8 gap-2 border-b border-white/10 pb-4 relative z-10">
+                        <div class="w-full data-bar" style="transition-delay: 400ms; height: 15%; background: rgba(56, 189, 248, 0.2);"></div>
+                        <div class="w-full data-bar" style="transition-delay: 500ms; height: 35%; background: rgba(56, 189, 248, 0.4);"></div>
+                        <div class="w-full data-bar" style="transition-delay: 600ms; height: 60%; background: rgba(56, 189, 248, 0.7);"></div>
+                        <div class="w-full data-bar" style="transition-delay: 700ms; height: 100%; background: #38BDF8;"></div>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="font-mono-custom text-[clamp(1.5rem,2vw,2rem)] leading-none text-[#F5F5F0] tracking-tight mb-2">
+                            Drawdown Immunity
+                        </div>
+                        <p class="font-body text-[clamp(0.875rem,1vw,1rem)] text-[#555] uppercase tracking-widest font-mono-custom">
+                            Structural resilience applied.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- /005/ THE PHILOSOPHY (Asymmetric Scroll) -->
+        <section id="philosophy" class="py-[clamp(8rem,12vh,14rem)] relative border-t border-white/5 bg-[#030303]">
+            <div class="absolute right-0 top-0 w-1/2 h-full bg-[radial-gradient(ellipse_at_right_center,rgba(56,189,248,0.03)_0%,transparent_60%)] pointer-events-none"></div>
+
+            <div class="px-[clamp(1.5rem,4vw,3rem)] mx-auto max-w-[clamp(75rem,95vw,120rem)]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(4rem,6vw,8rem)] relative">
+                    
+                    <!-- Sticky Header (Left) -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="lg:sticky lg:top-[clamp(8rem,15vh,10rem)] reveal-framer">
+                            <div class="flex items-center gap-4 mb-[clamp(2rem,3vw,3rem)]">
+                                <span class="w-2 h-2 bg-[#38BDF8]"></span>
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-[#8A8A8A]">
+                                    CORE_PRECEPTS //
+                                </span>
+                            </div>
+                            <h2 class="font-display text-[clamp(3.5rem,6vw,5.5rem)] leading-[0.9] tracking-tight text-[#F5F5F0] mb-8">
+                                The Unfair <br><span class="italic text-[#555]">Advantage.</span>
+                            </h2>
+                            <p class="font-body text-[clamp(1rem,1.2vw,1.25rem)] text-[#8A8A8A] max-w-[30ch]">
+                                We provide structural and strategic advantages previously restricted to sovereign entities and massive endowments.
+                            </p>
+                            
+                            <div class="mt-12 p-6 border border-white/5 bg-[#0a0a0a] inline-block relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-[#38BDF8] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-in-out opacity-10"></div>
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#38BDF8] block mb-2">AXIOM REF: 0x99A</span>
+                                <p class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] max-w-[25ch]">Capital is a utility. Correct structuring is the ultimate asset class.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrolling Content (Right) -->
+                    <div class="lg:col-span-7 flex flex-col gap-[clamp(4rem,8vh,6rem)] pt-[clamp(2rem,5vh,4rem)]">
+                        
+                        <div class="reveal-framer relative group">
+                            <div class="absolute -left-[clamp(2rem,4vw,4rem)] top-0 bottom-0 w-[1px] bg-white/5 group-hover:bg-[#38BDF8]/50 transition-colors duration-500"></div>
+                            <span class="font-mono-custom text-[clamp(1.5rem,2vw,2rem)] text-[#222] absolute -left-[clamp(4rem,6vw,6rem)] top-0 group-hover:text-[#38BDF8] transition-colors duration-500">01</span>
+                            
+                            <h3 class="font-display text-[clamp(2rem,3vw,3rem)] tracking-tight text-[#F5F5F0] mb-6">Jurisdictional Arbitrage</h3>
+                            <p class="font-body text-[clamp(1.125rem,1.4vw,1.5rem)] leading-[1.6] text-[#8A8A8A]">
+                                Geography is a variable, not a constant. We architect bespoke, multi-jurisdictional legal frameworks that insulate your assets from predatory taxation, litigation, and localized state collapse.
+                            </p>
+                        </div>
+
+                        <div class="reveal-framer relative group">
+                            <div class="absolute -left-[clamp(2rem,4vw,4rem)] top-0 bottom-0 w-[1px] bg-white/5 group-hover:bg-[#38BDF8]/50 transition-colors duration-500"></div>
+                            <span class="font-mono-custom text-[clamp(1.5rem,2vw,2rem)] text-[#222] absolute -left-[clamp(4rem,6vw,6rem)] top-0 group-hover:text-[#38BDF8] transition-colors duration-500">02</span>
+                            
+                            <h3 class="font-display text-[clamp(2rem,3vw,3rem)] tracking-tight text-[#F5F5F0] mb-6">Private Market Dislocation</h3>
+                            <p class="font-body text-[clamp(1.125rem,1.4vw,1.5rem)] leading-[1.6] text-[#8A8A8A]">
+                                Access determines yield. We force entry into exclusive direct private equity, venture debt, and illiquid credit opportunities structurally walled off from the standard family office ecosystem.
+                            </p>
+                        </div>
+
+                        <div class="reveal-framer relative group">
+                            <div class="absolute -left-[clamp(2rem,4vw,4rem)] top-0 bottom-0 w-[1px] bg-white/5 group-hover:bg-[#38BDF8]/50 transition-colors duration-500"></div>
+                            <span class="font-mono-custom text-[clamp(1.5rem,2vw,2rem)] text-[#222] absolute -left-[clamp(4rem,6vw,6rem)] top-0 group-hover:text-[#38BDF8] transition-colors duration-500">03</span>
+                            
+                            <h3 class="font-display text-[clamp(2rem,3vw,3rem)] tracking-tight text-[#F5F5F0] mb-6">Dynastic Continuity</h3>
+                            <p class="font-body text-[clamp(1.125rem,1.4vw,1.5rem)] leading-[1.6] text-[#8A8A8A]">
+                                Without governance, capital dissipates. We engineer ironclad foundation structuring, voting trusts, and next-generation educational pipelines to ensure your wealth compounds aggressively into perpetuity.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- /006/ CAPABILITIES (Interactive Table) -->
+        <section id="capabilities" class="py-[clamp(8rem,12vh,14rem)] px-[clamp(1.5rem,4vw,3rem)] mx-auto max-w-[clamp(75rem,95vw,120rem)] border-t border-white/5 relative">
+            
+            <div class="mb-[clamp(4rem,8vh,8rem)] reveal-framer flex flex-col items-center text-center">
+                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-[#38BDF8] mb-6 block">
+                    EXECUTION_VECTORS //
+                </span>
+                <h2 class="font-display text-[clamp(3.5rem,6vw,6rem)] leading-none tracking-tight text-[#F5F5F0]">
+                    System Architecture
+                </h2>
+            </div>
+
+            <div class="flex flex-col border-t border-white/10">
+                
+                <!-- Row 1 -->
+                <div class="capability-row border-b border-white/5 relative cursor-crosshair group reveal-framer">
+                    <div class="py-[clamp(2rem,3vw,3rem)] px-[clamp(1rem,2vw,2rem)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="flex items-center gap-[clamp(2rem,4vw,4rem)] w-full lg:w-1/2">
+                            <span class="font-mono-custom text-[clamp(1rem,1.2vw,1.25rem)] text-[#555] group-hover:text-[#38BDF8] transition-colors">01</span>
+                            <h3 class="font-display text-[clamp(2rem,3vw,3.5rem)] text-[#F5F5F0] tracking-tight group-hover:translate-x-4 transition-transform duration-500">Direct Equity</h3>
+                        </div>
+                        
+                        <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                            <div class="flex gap-2">
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] border border-white/10 px-3 py-1 text-[#8A8A8A] uppercase tracking-widest">Buyouts</span>
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] border border-white/10 px-3 py-1 text-[#8A8A8A] uppercase tracking-widest">Co-Invest</span>
+                            </div>
+                            <div class="row-hidden-data">
+                                <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] mb-2">Proprietary origination of off-market private equity transactions alongside top-decile institutional sponsors.</p>
+                                <span class="font-mono-custom text-xs text-[#38BDF8] uppercase">Benefit: Bypass management fees and secure direct alpha.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="capability-row border-b border-white/5 relative cursor-crosshair group reveal-framer" style="transition-delay: 100ms;">
+                    <div class="py-[clamp(2rem,3vw,3rem)] px-[clamp(1rem,2vw,2rem)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="flex items-center gap-[clamp(2rem,4vw,4rem)] w-full lg:w-1/2">
+                            <span class="font-mono-custom text-[clamp(1rem,1.2vw,1.25rem)] text-[#555] group-hover:text-[#38BDF8] transition-colors">02</span>
+                            <h3 class="font-display text-[clamp(2rem,3vw,3.5rem)] text-[#F5F5F0] tracking-tight group-hover:translate-x-4 transition-transform duration-500">Global Structuring</h3>
+                        </div>
+                        
+                        <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                            <div class="flex gap-2">
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] border border-white/10 px-3 py-1 text-[#8A8A8A] uppercase tracking-widest">Trusts</span>
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] border border-white/10 px-3 py-1 text-[#8A8A8A] uppercase tracking-widest">Anonymity</span>
+                            </div>
+                            <div class="row-hidden-data">
+                                <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] mb-2">Implementation of multi-layered corporate structures across highly defensible jurisdictions.</p>
+                                <span class="font-mono-custom text-xs text-[#38BDF8] uppercase">Benefit: Ultimate privacy and aggressive tax mitigation.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="capability-row border-b border-white/5 relative cursor-crosshair group reveal-framer" style="transition-delay: 200ms;">
+                    <div class="py-[clamp(2rem,3vw,3rem)] px-[clamp(1rem,2vw,2rem)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="flex items-center gap-[clamp(2rem,4vw,4rem)] w-full lg:w-1/2">
+                            <span class="font-mono-custom text-[clamp(1rem,1.2vw,1.25rem)] text-[#555] group-hover:text-[#38BDF8] transition-colors">03</span>
+                            <h3 class="font-display text-[clamp(2rem,3vw,3.5rem)] text-[#F5F5F0] tracking-tight group-hover:translate-x-4 transition-transform duration-500">Real Assets</h3>
+                        </div>
+                        
+                        <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                            <div class="flex gap-2">
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] border border-white/10 px-3 py-1 text-[#8A8A8A] uppercase tracking-widest">Trophy</span>
+                                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] border border-white/10 px-3 py-1 text-[#8A8A8A] uppercase tracking-widest">Aviation</span>
+                            </div>
+                            <div class="row-hidden-data">
+                                <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] mb-2">Acquisition, management, and strategic monetization of trophy real estate and private aviation fleets.</p>
+                                <span class="font-mono-custom text-xs text-[#38BDF8] uppercase">Benefit: Hard asset preservation and lifestyle sovereignity.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- /007/ YIELD SCENARIOS (Case Grids) -->
+        <section id="scenarios" class="py-[clamp(6rem,10vh,12rem)] px-[clamp(1.5rem,4vw,3rem)] mx-auto max-w-[clamp(75rem,95vw,120rem)] relative border-t border-white/5">
+            <div class="mb-[clamp(4rem,6vh,6rem)] reveal-framer">
+                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-[#8A8A8A] block mb-4">
+                    SIMULATED_VECTORS //
+                </span>
+                <h2 class="font-display text-[clamp(3rem,5vw,4.5rem)] leading-none tracking-tight">Yield Scenarios.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-[clamp(1.5rem,2vw,2rem)]">
+                <!-- Scenario 1 -->
+                <div class="scenario-card bg-[#0a0a0a] border border-white/5 p-[clamp(2rem,3vw,3rem)] relative group reveal-framer" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#38BDF8]/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#38BDF8] mb-6 block">SCENARIO: ALPHA</span>
+                    <h3 class="font-display text-[clamp(1.5rem,2vw,2rem)] text-[#F5F5F0] mb-4">Tax-Neutral Liquidation</h3>
+                    <p class="font-body text-[clamp(0.875rem,1vw,1rem)] text-[#8A8A8A] mb-8 line-clamp-3">
+                        Utilizing a dual-trust structure in zero-tax jurisdictions to execute the sale of a $150M private entity, legally eliminating $45M in capital gains friction.
+                    </p>
+                    <svg class="w-full h-12" preserveAspectRatio="none" viewBox="0 0 100 20">
+                        <path d="M0 15 L20 15 L35 5 L50 15 L70 10 L100 2" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                        <path class="scenario-line" d="M0 15 L20 15 L35 5 L50 15 L70 10 L100 2" fill="none" stroke="#38BDF8" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="scenario-card bg-[#0a0a0a] border border-white/5 p-[clamp(2rem,3vw,3rem)] relative group reveal-framer" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#38BDF8]/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#38BDF8] mb-6 block">SCENARIO: BETA</span>
+                    <h3 class="font-display text-[clamp(1.5rem,2vw,2rem)] text-[#F5F5F0] mb-4">Venture Debt Arbitrage</h3>
+                    <p class="font-body text-[clamp(0.875rem,1vw,1rem)] text-[#8A8A8A] mb-8 line-clamp-3">
+                        Structuring a senior secured credit facility for late-stage SaaS, generating an 18% cash yield plus aggressive equity warrants, insulated from valuation compression.
+                    </p>
+                    <svg class="w-full h-12" preserveAspectRatio="none" viewBox="0 0 100 20">
+                        <path d="M0 18 L25 16 L45 8 L65 10 L85 4 L100 1" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                        <path class="scenario-line" d="M0 18 L25 16 L45 8 L65 10 L85 4 L100 1" fill="none" stroke="#38BDF8" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- Scenario 3 -->
+                <div class="scenario-card bg-[#0a0a0a] border border-white/5 p-[clamp(2rem,3vw,3rem)] relative group reveal-framer" style="transition-delay: 300ms;">
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#38BDF8]/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#38BDF8] mb-6 block">SCENARIO: GAMMA</span>
+                    <h3 class="font-display text-[clamp(1.5rem,2vw,2rem)] text-[#F5F5F0] mb-4">Distressed Acquisition</h3>
+                    <p class="font-body text-[clamp(0.875rem,1vw,1rem)] text-[#8A8A8A] mb-8 line-clamp-3">
+                        Deploying capital into structurally dislocated real assets during macroeconomic panic, acquiring prime commercial infra at a 40% discount to replacement cost.
+                    </p>
+                    <svg class="w-full h-12" preserveAspectRatio="none" viewBox="0 0 100 20">
+                        <path d="M0 5 L30 18 L50 15 L70 5 L85 8 L100 2" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                        <path class="scenario-line" d="M0 5 L30 18 L50 15 L70 5 L85 8 L100 2" fill="none" stroke="#38BDF8" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- /008/ INITIATION (Terminal Form) -->
+        <section id="contact" class="py-[clamp(8rem,15vh,16rem)] px-[clamp(1.5rem,4vw,3rem)] relative border-t border-white/5 bg-[#030303] overflow-hidden">
+            <!-- Background massive text -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.015] mix-blend-screen">
+                <span class="font-display text-[30vw] tracking-tighter leading-none">RESTRICTED</span>
+            </div>
+
+            <div class="mx-auto max-w-[clamp(40rem,60vw,50rem)] flex flex-col items-center relative z-10">
+                
+                <div class="flex items-center justify-center w-16 h-16 border border-[#38BDF8]/30 rounded-full mb-8 reveal-framer relative">
+                    <div class="absolute inset-0 rounded-full border border-[#38BDF8] animate-ping opacity-20"></div>
+                    <div class="w-2 h-2 bg-[#38BDF8] rounded-full animate-pulse"></div>
+                </div>
+
+                <h2 class="font-display text-[clamp(3.5rem,5vw,5rem)] leading-none tracking-tight text-[#F5F5F0] mb-6 text-center reveal-framer" style="transition-delay: 100ms;">
+                    Access Portal
+                </h2>
+                <p class="font-body text-[clamp(1rem,1.2vw,1.25rem)] text-[#8A8A8A] text-center max-w-[45ch] mb-[clamp(4rem,6vh,5rem)] reveal-framer" style="transition-delay: 200ms;">
+                    Praxis mandates are strictly by invitation. Principals requiring aggressive asset multiplication and total protection may submit credentials below.
+                </p>
+
+                <!-- High-End Terminal Form -->
+                <form class="w-full flex flex-col gap-[clamp(2.5rem,4vw,3rem)] reveal-framer bg-[#0a0a0a] p-[clamp(2rem,4vw,4rem)] relative border border-white/5" style="transition-delay: 300ms;" onsubmit="event.preventDefault();">
+                    
+                    <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#38BDF8] -translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-[#38BDF8] translate-x-[1px] -translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-[#38BDF8] -translate-x-[1px] translate-y-[1px]"></div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#38BDF8] translate-x-[1px] translate-y-[1px]"></div>
+
+                    <div class="flex justify-between items-center border-b border-white/5 pb-4 mb-4">
+                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] uppercase tracking-widest flex items-center gap-2">
+                            <iconify-icon icon="solar:lock-keyhole-minimalistic-linear"></iconify-icon> SECURE ENCLAVE
+                        </span>
+                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#38BDF8]">ID: PRX-AUM</span>
+                    </div>
+
+                    <div class="relative group">
+                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] mb-2 block uppercase tracking-widest group-focus-within:text-[#38BDF8] transition-colors">01 // Principal Entity</span>
+                        <input type="text" required class="w-full bg-transparent border-b border-white/10 py-3 font-mono-custom text-[clamp(1.125rem,1.2vw,1.25rem)] text-[#F5F5F0] focus:outline-none focus:border-[#38BDF8] transition-colors placeholder:text-[#333]" placeholder="Legal Name or FO Designation">
+                    </div>
+
+                    <div class="relative group">
+                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] mb-2 block uppercase tracking-widest group-focus-within:text-[#38BDF8] transition-colors">02 // Liquid Capital Range</span>
+                        <select class="w-full bg-transparent border-b border-white/10 py-3 font-mono-custom text-[clamp(1.125rem,1.2vw,1.25rem)] text-[#F5F5F0] focus:outline-none focus:border-[#38BDF8] transition-colors appearance-none cursor-pointer">
+                            <option value="1" class="bg-[#0a0a0a] text-[#8A8A8A]">$25M - $50M</option>
+                            <option value="2" class="bg-[#0a0a0a] text-[#8A8A8A]">$50M - $100M</option>
+                            <option value="3" class="bg-[#0a0a0a] text-[#8A8A8A]">$100M+</option>
+                        </select>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute right-0 bottom-4 text-[#555] pointer-events-none"></iconify-icon>
+                    </div>
+
+                    <div class="relative group mb-4">
+                        <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] mb-2 block uppercase tracking-widest group-focus-within:text-[#38BDF8] transition-colors">03 // Strategic Objective</span>
+                        <textarea rows="1" required class="w-full bg-transparent border-b border-white/10 py-3 font-mono-custom text-[clamp(1.125rem,1.2vw,1.25rem)] text-[#F5F5F0] focus:outline-none focus:border-[#38BDF8] transition-colors placeholder:text-[#333] resize-none overflow-hidden" placeholder="Define desired structural outcome" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full btn-custom py-[clamp(1.25rem,2vw,1.5rem)] font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] uppercase tracking-[0.2em] text-[#F5F5F0] mt-4 flex items-center justify-center gap-4 group cursor-pointer border-none bg-transparent">
+                        <span class="relative z-10 flex items-center gap-2 group-hover:text-[#050505] transition-colors duration-300">
+                            Transmit Protocol <iconify-icon icon="solar:arrow-right-linear" class="text-xl transition-transform group-hover:translate-x-2"></iconify-icon>
+                        </span>
+                        <span class="absolute inset-0 border border-white/10" style="clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);"></span>
+                    </button>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="pt-[clamp(6rem,10vh,8rem)] pb-[clamp(2rem,4vh,2rem)] px-[clamp(1.5rem,4vw,3rem)] border-t border-white/10 relative overflow-hidden bg-[#050505]">
+        <div class="mx-auto max-w-[clamp(75rem,95vw,120rem)] grid grid-cols-1 md:grid-cols-12 gap-[clamp(4rem,6vw,4rem)] mb-[clamp(8rem,15vh,12rem)] relative z-10 reveal-framer">
+            
+            <!-- Col 1 (Span 4) -->
+            <div class="md:col-span-4 flex flex-col gap-8 pr-8">
+                <a href="#" class="flex items-center gap-3 font-display text-[clamp(1.5rem,2vw,2rem)] tracking-tight text-[#F5F5F0]">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[#38BDF8]">
+                        <path d="M12 2L2 22h20L12 2z"/>
+                        <path d="M12 12l-4 8h8l-4-8z"/>
+                    </svg>
+                    PRAXIS
+                </a>
+                <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] leading-relaxed max-w-[30ch]">
+                    Architects of sovereign wealth. Bypass public markets. Protect your legacy through ruthless mathematical precision.
+                </p>
+                <div class="flex gap-4">
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] border border-white/10 px-3 py-1">ZURICH</span>
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] border border-white/10 px-3 py-1">LONDON</span>
+                    <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] border border-white/10 px-3 py-1">DUBAI</span>
+                </div>
+            </div>
+
+            <!-- Col 2 (Span 2) -->
+            <div class="md:col-span-2 flex flex-col gap-4">
+                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#333] uppercase tracking-[0.2em] mb-4 block">Index</span>
+                <a href="#reality" class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] hover:text-[#38BDF8] transition-colors w-fit">Thesis</a>
+                <a href="#metrics" class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] hover:text-[#38BDF8] transition-colors w-fit">Data Log</a>
+                <a href="#capabilities" class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] hover:text-[#38BDF8] transition-colors w-fit">Vectors</a>
+            </div>
+
+            <!-- Col 3 (Span 2) -->
+            <div class="md:col-span-2 flex flex-col gap-4">
+                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#333] uppercase tracking-[0.2em] mb-4 block">Network</span>
+                <a href="#" class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] hover:text-[#38BDF8] transition-colors w-fit">Enclave Login</a>
+                <a href="#" class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] hover:text-[#38BDF8] transition-colors w-fit">Regulatory</a>
+                <a href="#" class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A] hover:text-[#38BDF8] transition-colors w-fit">Structurings</a>
+            </div>
+
+            <!-- Col 4 (Span 4) -->
+            <div class="md:col-span-4 flex flex-col gap-6">
+                <span class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#333] uppercase tracking-[0.2em] block">Intelligence</span>
+                <p class="font-body text-[clamp(1rem,1.1vw,1.125rem)] text-[#8A8A8A]">Request our quarterly macroeconomic dislocation report.</p>
+                <form class="flex items-center border-b border-white/20 focus-within:border-[#38BDF8] transition-colors pb-3 mt-4" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Corporate/FO Email Address" required class="bg-transparent w-full font-mono-custom text-[clamp(0.875rem,1vw,1rem)] text-[#F5F5F0] outline-none placeholder:text-[#555]">
+                    <button type="submit" class="text-[#8A8A8A] hover:text-[#38BDF8] transition-colors px-2">
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-xl"></iconify-icon>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mx-auto max-w-[clamp(75rem,95vw,120rem)] flex flex-col md:flex-row justify-between items-center relative z-10 border-t border-white/5 pt-8 reveal-framer">
+            <p class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] uppercase tracking-widest">
+                © PRAXIS WEALTH ARCHITECTURE.
+            </p>
+            <p class="font-mono-custom text-[clamp(0.75rem,0.8vw,0.875rem)] text-[#555] uppercase tracking-widest mt-4 md:mt-0 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-[#38BDF8] rounded-full"></span> SECURE FACILITY
+            </p>
+        </div>
+
+        <!-- Giant Background Text clipped at bottom -->
+        <div class="absolute bottom-[-15%] left-0 w-full text-center pointer-events-none select-none z-0">
+            <h2 class="font-display text-[25vw] leading-none tracking-tighter text-[#F5F5F0] opacity-[0.02] m-0 p-0 whitespace-nowrap">
+                PRAXIS
+            </h2>
+        </div>
+    </footer>
+
+    <!-- Complex Logic & Canvas Particles -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. WebGL-Style Node Canvas (Particles & Beams)
+            const canvas = document.getElementById('hero-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width, height, particles;
+
+                function initCanvas() {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                    particles = [];
+                    // Number of nodes based on screen size for performance
+                    const numParticles = Math.min(Math.floor(window.innerWidth / 15), 100);
+                    
+                    for(let i = 0; i < numParticles; i++) {
+                        particles.push({
+                            x: Math.random() * width,
+                            y: Math.random() * height,
+                            vx: (Math.random() - 0.5) * 0.4,
+                            vy: (Math.random() - 0.5) * 0.4,
+                            size: Math.random() * 1.5 + 0.5
+                        });
+                    }
+                }
+
+                function drawCanvas() {
+                    ctx.clearRect(0, 0, width, height);
+                    
+                    // Draw Nodes
+                    ctx.fillStyle = '#38BDF8';
+                    particles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        
+                        // Bounce off edges smoothly
+                        if(p.x < 0 || p.x > width) p.vx *= -1;
+                        if(p.y < 0 || p.y > height) p.vy *= -1;
+                        
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                    // Draw Beams
+                    for(let i = 0; i < particles.length; i++) {
+                        for(let j = i + 1; j < particles.length; j++) {
+                            const dx = particles[i].x - particles[j].x;
+                            const dy = particles[i].y - particles[j].y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            
+                            if(dist < 150) {
+                                ctx.beginPath();
+                                ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 - dist / 1000})`;
+                                ctx.lineWidth = 0.8;
+                                ctx.moveTo(particles[i].x, particles[i].y);
+                                ctx.lineTo(particles[j].x, particles[j].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(drawCanvas);
+                }
+
+                initCanvas();
+                drawCanvas();
+                window.addEventListener('resize', initCanvas);
+            }
+
+            // 2. Navigation Scrolled State
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-[#050505]/80', 'border-white/10', 'py-2');
+                    navbar.classList.remove('bg-[#050505]/60', 'border-white/5');
+                } else {
+                    navbar.classList.remove('bg-[#050505]/80', 'border-white/10', 'py-2');
+                    navbar.classList.add('bg-[#050505]/60', 'border-white/5');
+                }
+            });
+
+            // 3. Framer-style Intersection Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0.1
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // Trigger internal children animations (like bars)
+                        const bars = entry.target.querySelectorAll('.data-bar');
+                        if(bars.length > 0) {
+                            bars.forEach(bar => bar.classList.add('is-visible'));
+                        }
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-framer, .line-draw').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 4. Mathematical Counter Logic (Easing)
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetEl = entry.target;
+                        const targetVal = parseFloat(targetEl.getAttribute('data-target'));
+                        const decimals = parseInt(targetEl.getAttribute('data-decimals'));
+                        const duration = 2500; // ms
+                        const frameRate = 1000 / 60;
+                        const totalFrames = Math.round(duration / frameRate);
+                        let currentFrame = 0;
+
+                        // Advanced ease out cubic
+                        const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+
+                        const counterInterval = setInterval(() => {
+                            currentFrame++;
+                            const progress = easeOutCubic(currentFrame / totalFrames);
+                            const currentVal = (targetVal * progress);
+                            
+                            targetEl.innerText = currentVal.toFixed(decimals);
+
+                            if (currentFrame >= totalFrames) {
+                                clearInterval(counterInterval);
+                                targetEl.innerText = targetVal.toFixed(decimals);
+                            }
+                        }, frameRate);
+
+                        observer.unobserve(targetEl);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.counter').forEach(el => {
+                counterObserver.observe(el);
+            });
+
+        });
+    </script>
+</body>
+</html>

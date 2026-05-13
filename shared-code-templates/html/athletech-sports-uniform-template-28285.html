@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATHLETECH — Custom Sports Uniforms</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #212529; }
+.font-heading { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600; line-height: 1.2; }
+.marquee-track { animation: marquee 30s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.product-card .img-secondary { opacity: 0; transition: opacity 0.4s ease; }
+.product-card:hover .img-secondary { opacity: 1; }
+.product-card .img-primary { transition: transform 0.4s ease; }
+.product-card:hover .img-primary { transform: scale(1.03); }
+.product-card .overlay { opacity: 0; transition: opacity 0.3s ease; }
+.product-card:hover .overlay { opacity: 1; }
+.nav-item:hover .dropdown { display: block; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+.faq-icon { transition: transform 0.3s ease; }
+.before-after-handle { cursor: ew-resize; }
+@media (prefers-reduced-motion: reduce) {
+.marquee-track { animation: none; }
+}
+/* Dunkman SVG inline */
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="bg-white text-[#212529]" style="font-size: 16px;">
+    <div class="aura-background-component top-0 w-full -z-10 absolute h-full">
+      <div
+        data-us-project="qpSlPSWA2bdkUAYztz8z"
+        class="absolute w-full h-full left-0 top-0 -z-10"
+      ></div>
+      <script type="text/javascript">
+        !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+      </script>
+    </div>
+
+    <!-- Dunkman Logo SVG Symbol -->
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="dunkman" viewBox="0 0 100 120">
+        <path
+          fill="currentColor"
+          d="M62 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9zM40 26c2-2 8-4 13-4s10 2 13 5l8 12c2 3 1 6-1 8l-6 4-5-8v15l8 20c1 3 0 6-3 7s-6-1-7-4l-6-16-4 6 4 18c1 3-1 6-4 6s-5-2-6-5l-5-22c-1-3 0-6 2-8l5-7v-14l-6 5c-2 2-5 1-7-1l-6-8c-2-2-1-5 1-7zM70 38l-1 1 4 6 3-2-6-5zM82 14c4-2 8 1 8 5l-2 4-8-2 2-7z"
+        ></path>
+        <circle
+          cx="80"
+          cy="22"
+          r="6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        ></circle>
+        <path
+          d="M86 20 L94 18 M86 24 L94 26"
+          stroke="currentColor"
+          stroke-width="1.5"
+          fill="none"
+        ></path>
+      </symbol>
+    </svg>
+
+    <!-- Top Utility Bar -->
+    <div class="bg-black text-white text-xs">
+      <div
+        class="max-w-[1600px] mx-auto px-5 py-2 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-3">
+            <a href="#" aria-label="Instagram">
+              <iconify-icon
+                icon="solar:instagram-linear"
+                width="14"
+              ></iconify-icon>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <iconify-icon
+                icon="solar:facebook-linear"
+                width="14"
+              ></iconify-icon>
+            </a>
+            <a href="#" aria-label="TikTok">
+              <iconify-icon
+                icon="solar:tiktok-linear"
+                width="14"
+              ></iconify-icon>
+            </a>
+          </div>
+          <span class="hidden sm:inline tracking-wider">
+            +1 (888) ATHLETECH
+          </span>
+        </div>
+        <div class="hidden md:block tracking-[0.2em] uppercase text-xs">
+          Welcome to ATHLETECH — Custom Sports Uniforms
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#" aria-label="Account">
+            <iconify-icon icon="solar:user-linear" width="14"></iconify-icon>
+          </a>
+          <a href="#" aria-label="Cart">
+            <iconify-icon icon="solar:cart-linear" width="14"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-[#dee2e6]">
+      <div
+        class="max-w-[1180px] mx-auto px-5 py-4 flex items-center justify-between"
+      >
+        <div class="flex-1 flex items-center gap-4">
+          <button
+            aria-label="Search"
+            class="text-[#282828] hover:text-[#e43737] transition-colors"
+          >
+            <iconify-icon
+              icon="solar:magnifer-linear"
+              width="20"
+            ></iconify-icon>
+          </button>
+          <button aria-label="Menu" class="md:hidden text-[#282828]">
+            <iconify-icon
+              icon="solar:hamburger-menu-linear"
+              width="22"
+            ></iconify-icon>
+          </button>
+        </div>
+        <a href="#" class="flex flex-col items-center">
+          <div
+            class="w-12 h-12 rounded-full bg-black flex items-center justify-center text-[#FFD700]"
+          >
+            <svg width="28" height="32"><use href="#dunkman"></use></svg>
+          </div>
+          <span
+            class="font-heading text-base tracking-[0.25em] mt-1 text-[#282828]"
+          >
+            ATHLETECH
+          </span>
+        </a>
+        <div class="flex-1 flex items-center justify-end gap-4">
+          <a
+            href="#"
+            aria-label="Account"
+            class="text-[#282828] hover:text-[#e43737] transition-colors hidden sm:block"
+          >
+            <iconify-icon icon="solar:user-linear" width="20"></iconify-icon>
+          </a>
+          <a
+            href="#"
+            aria-label="Wishlist"
+            class="text-[#282828] hover:text-[#e43737] transition-colors hidden sm:block"
+          >
+            <iconify-icon icon="solar:heart-linear" width="20"></iconify-icon>
+          </a>
+          <button
+            aria-label="Cart"
+            class="text-[#282828] hover:text-[#e43737] transition-colors relative"
+          >
+            <iconify-icon
+              icon="solar:bag-linear"
+              width="20"
+              class=""
+            ></iconify-icon>
+            <span
+              class="absolute -top-1 -right-2 bg-[#e43737] text-white text-[10px] w-4 h-4 flex items-center justify-center"
+              style="border-radius: 3px;"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Nav -->
+      <nav class="border-t border-[#dee2e6] hidden md:block">
+        <ul
+          class="max-w-[1180px] mx-auto px-5 flex items-center justify-center gap-7 text-xs tracking-[0.15em] uppercase font-medium"
+        >
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#e43737] hover:text-black transition-colors"
+            >
+              Build Uniform
+            </a>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Baseball
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+            <div
+              class="dropdown hidden absolute top-full left-0 bg-white border border-[#dee2e6] min-w-[200px] py-3 z-50"
+            >
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Packages
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Full Button Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Two Button Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Pullover Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Long Pants
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Knickers Pants
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Cage Jacket
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Hoodies
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Bags
+              </a>
+            </div>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Basketball
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+            <div
+              class="dropdown hidden absolute top-full left-0 bg-white border border-[#dee2e6] min-w-[200px] py-3 z-50"
+            >
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Packages
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Reversible Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Shooting Shirt
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Shorts
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jackets
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Hoodies
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Backpack
+              </a>
+            </div>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Football
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+            <div
+              class="dropdown hidden absolute top-full left-0 bg-white border border-[#dee2e6] min-w-[200px] py-3 z-50"
+            >
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Packages
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Pants
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Compression Shirts
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Compression Shorts
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Hoodies
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jackets
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Duffle Bags
+              </a>
+            </div>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Hockey
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+            <div
+              class="dropdown hidden absolute top-full left-0 bg-white border border-[#dee2e6] min-w-[180px] py-3 z-50"
+            >
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Shells
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Socks
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Hoodies
+              </a>
+            </div>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Soccer
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+            <div
+              class="dropdown hidden absolute top-full left-0 bg-white border border-[#dee2e6] min-w-[180px] py-3 z-50"
+            >
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Packages
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Shorts
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jackets
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Pants
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Bags
+              </a>
+            </div>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Tennis
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Volleyball
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+              ></iconify-icon>
+            </a>
+            <div
+              class="dropdown hidden absolute top-full left-0 bg-white border border-[#dee2e6] min-w-[200px] py-3 z-50"
+            >
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Packages
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Men's Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Women's Uniforms
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Jerseys
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Shorts
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Hoodies
+              </a>
+              <a
+                href="#"
+                class="block px-5 py-2 text-xs hover:text-[#e43737] tracking-normal normal-case text-[#282828]"
+              >
+                Bags
+              </a>
+            </div>
+          </li>
+          <li class="nav-item relative">
+            <a
+              href="#"
+              class="block py-3 text-[#282828] hover:text-[#e43737] transition-colors flex items-center gap-1"
+            >
+              Wrestling
+              <iconify-icon
+                icon="solar:alt-arrow-down-linear"
+                width="12"
+                class=""
+              ></iconify-icon>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Marquee Strip -->
+      <div class="bg-[#282828] text-white overflow-hidden">
+        <div
+          class="marquee-track flex whitespace-nowrap py-2.5 text-xs tracking-[0.2em] uppercase"
+        >
+          <div class="flex shrink-0">
+            <span class="px-8">★ Gear Up With Premium Quality Apparel</span>
+            <span class="px-8">★ Custom Designs For Every Team</span>
+            <span class="px-8">★ Unmatched Comfort &amp; Durability</span>
+            <span class="px-8">★ No Minimum Order Required</span>
+            <span class="px-8">★ Fast Turnaround Delivery</span>
+          </div>
+          <div class="flex shrink-0" aria-hidden="true">
+            <span class="px-8">★ Gear Up With Premium Quality Apparel</span>
+            <span class="px-8">★ Custom Designs For Every Team</span>
+            <span class="px-8">★ Unmatched Comfort &amp; Durability</span>
+            <span class="px-8">★ No Minimum Order Required</span>
+            <span class="px-8">★ Fast Turnaround Delivery</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative bg-[#f4f4f2] overflow-hidden">
+      <div
+        class="absolute inset-0 flex items-center justify-center pointer-events-none"
+      >
+        <span
+          class="font-heading text-[18vw] tracking-tight text-[#e8e6e2] leading-none select-none"
+        >
+          SPORTS
+        </span>
+      </div>
+      <div class="relative max-w-[1180px] mx-auto px-5 pt-6">
+        <p
+          class="text-xs tracking-[0.3em] uppercase text-[#282828] text-center"
+        >
+          ATHLETECH Custom Uniform
+          <span class="mx-2 text-[#e43737]">|</span>
+          Best Selling Uniform
+        </p>
+      </div>
+      <div class="max-w-[1180px] mr-auto ml-auto pt-8 pr-5 pb-12 pl-5 relative">
+        <div
+          class="relative w-full aspect-[1490/560] overflow-hidden bg-[#f4f4f2]"
+        >
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg"
+            alt="Custom football uniforms lineup"
+            class="object-center w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0"
+            loading="lazy"
+          />
+        </div>
+        <div class="text-center mt-10 max-w-2xl mx-auto">
+          <h1
+            class="font-heading text-3xl md:text-5xl tracking-tight text-[#282828]"
+          >
+            DESIGN YOUR LEGACY
+          </h1>
+          <p class="text-sm md:text-base text-[#5b5b5b] mt-3">
+            100% Custom Sports Uniforms · No Minimum Orders · Fast Turnaround
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <a
+              href="#"
+              class="bg-[#e43737] text-white px-7 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-black transition-colors"
+            >
+              Start Designing
+            </a>
+            <a
+              href="#"
+              class="border border-[#282828] text-[#282828] px-7 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#282828] hover:text-white transition-colors"
+            >
+              Get a Quote
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Language pill -->
+    <div class="max-w-[1180px] mx-auto px-5 py-4">
+      <div
+        class="inline-flex items-center gap-2 border border-[#dee2e6] px-3 py-1.5"
+        style="border-radius: 50rem;"
+      >
+        <img
+          src="https://cdn.shopify.com/static/images/flags/mx.svg?width=18"
+          alt=""
+          class="w-4 h-3"
+        />
+        <span class="text-xs text-[#282828]">United States (USD $)</span>
+        <iconify-icon
+          icon="solar:alt-arrow-down-linear"
+          width="12"
+          class="text-[#5b5b5b]"
+        ></iconify-icon>
+      </div>
+    </div>
+
+    <!-- Our Product Categories -->
+    <section class="py-12 md:py-16">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-10"
+        >
+          Our Product Categories
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <!-- Category Cards -->
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#0A0E1A] img-primary">
+                <svg width="120" height="150"><use href="#dunkman"></use></svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Baseball Uniforms
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $49.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#7B1F2B] img-primary">
+                <svg width="120" height="150"><use href="#dunkman"></use></svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Basketball Uniforms
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $39.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#e43737] img-primary">
+                <svg width="120" height="150" class="">
+                  <use href="#dunkman" class=""></use>
+                </svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Football Uniforms
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $69.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#282828] img-primary">
+                <svg width="120" height="150" class="">
+                  <use href="#dunkman"></use>
+                </svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Soccer Uniforms
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $44.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#0A0E1A] img-primary">
+                <svg width="120" height="150"><use href="#dunkman"></use></svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Hockey Uniforms
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $59.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#5b5b5b] img-primary">
+                <svg width="120" height="150"><use href="#dunkman"></use></svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Volleyball Uniforms
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $42.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#FFD700] img-primary">
+                <svg width="120" height="150" class="">
+                  <use href="#dunkman"></use>
+                </svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Tennis Apparel
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $35.00</p>
+            </div>
+          </a>
+          <a href="#" class="product-card group border border-[#dee2e6] block">
+            <div
+              class="aspect-square bg-[#f4f4f2] flex items-center justify-center overflow-hidden"
+            >
+              <div class="text-[#7B1F2B] img-primary">
+                <svg width="120" height="150"><use href="#dunkman"></use></svg>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <p
+                class="text-xs tracking-[0.15em] uppercase text-[#282828] font-medium"
+              >
+                Wrestling Singlets
+              </p>
+              <p class="text-xs text-[#5b5b5b] mt-1">From $54.00</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design & Build Your Own -->
+    <section class="py-12 md:py-16 border-t border-[#dee2e6]">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-2"
+        >
+          Design &amp; Build Your Own
+        </h2>
+        <p class="text-center text-sm text-[#5b5b5b] mb-10">
+          Select a sport to launch our step-by-step configurator
+        </p>
+        <div
+          class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xs tracking-[0.2em] uppercase font-medium"
+        >
+          <a
+            href="#"
+            class="text-[#282828] hover:text-[#e43737] transition-colors"
+          >
+            Baseball Uniform
+          </a>
+          <span class="text-[#dee2e6] hidden md:inline">|</span>
+          <a
+            href="#"
+            class="text-[#282828] hover:text-[#e43737] transition-colors"
+          >
+            Basketball Uniform
+          </a>
+          <span class="text-[#dee2e6] hidden md:inline">|</span>
+          <a
+            href="#"
+            class="text-[#282828] hover:text-[#e43737] transition-colors"
+          >
+            Football Uniform
+          </a>
+          <span class="text-[#dee2e6] hidden md:inline">|</span>
+          <a
+            href="#"
+            class="text-[#282828] hover:text-[#e43737] transition-colors"
+          >
+            Hockey Uniform
+          </a>
+        </div>
+
+        <!-- Before / After -->
+        <div
+          class="mt-10 relative aspect-[16/7] bg-[#f4f4f2] border border-[#dee2e6] overflow-hidden"
+          id="ba-container"
+        >
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span
+              class="text-xs tracking-[0.3em] uppercase text-[#5b5b5b] absolute top-5 left-5"
+            >
+              Before
+            </span>
+            <div class="text-[#5b5b5b]">
+              <svg width="180" height="220"><use href="#dunkman"></use></svg>
+            </div>
+          </div>
+          <div
+            class="absolute inset-0 overflow-hidden"
+            id="ba-after"
+            style="clip-path: inset(0 0 0 50%);"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-[#7B1F2B] to-[#e43737] flex items-center justify-center"
+            >
+              <span
+                class="text-xs tracking-[0.3em] uppercase text-white absolute top-5 right-5"
+              >
+                After
+              </span>
+              <div class="text-[#FFD700]">
+                <svg width="180" height="220"><use href="#dunkman"></use></svg>
+              </div>
+            </div>
+          </div>
+          <div
+            class="absolute top-0 bottom-0 w-0.5 bg-white before-after-handle flex items-center justify-center"
+            id="ba-handle"
+            style="left: 50%; transform: translateX(-50%);"
+          >
+            <div
+              class="w-10 h-10 bg-white border border-[#dee2e6] flex items-center justify-center"
+              style="border-radius: 50rem;"
+            >
+              <iconify-icon
+                icon="solar:double-alt-arrow-right-linear"
+                width="18"
+                class="text-[#282828]"
+              ></iconify-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Band -->
+    <section class="bg-[#f4f4f2] py-12">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div>
+            <p class="font-heading text-3xl md:text-4xl text-[#e43737]">
+              1500+
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-2 text-[#282828]">
+              Positive Customer Reviews
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-3xl md:text-4xl text-[#e43737]">
+              15000+
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-2 text-[#282828]">
+              Custom Gear Delivered
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-3xl md:text-4xl text-[#e43737]">
+              3000+
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-2 text-[#282828]">
+              Orders Delivered Worldwide
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-3xl md:text-4xl text-[#e43737]">
+              US BRAND
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-2 text-[#282828]">
+              Custom Gear Across the Country
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose ATHLETECH -->
+    <section class="py-12 md:py-16">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-10"
+        >
+          Why Choose ATHLETECH
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div class="border border-[#dee2e6] p-6 text-center">
+            <iconify-icon
+              icon="solar:palette-linear"
+              width="36"
+              class="text-[#e43737]"
+            ></iconify-icon>
+            <h3 class="font-heading text-base tracking-[0.1em] uppercase mt-4">
+              100% Customizable
+            </h3>
+            <p class="text-xs text-[#5b5b5b] mt-2 leading-relaxed">
+              Every color, font, number and logo is yours to design.
+            </p>
+          </div>
+          <div class="border border-[#dee2e6] p-6 text-center">
+            <iconify-icon
+              icon="solar:delivery-linear"
+              width="36"
+              class="text-[#e43737]"
+            ></iconify-icon>
+            <h3 class="font-heading text-base tracking-[0.1em] uppercase mt-4">
+              Fast Turnaround
+            </h3>
+            <p class="text-xs text-[#5b5b5b] mt-2 leading-relaxed">
+              From design approval to your doorstep in record time.
+            </p>
+          </div>
+          <div class="border border-[#dee2e6] p-6 text-center">
+            <iconify-icon
+              icon="solar:verified-check-linear"
+              width="36"
+              class="text-[#e43737]"
+            ></iconify-icon>
+            <h3 class="font-heading text-base tracking-[0.1em] uppercase mt-4">
+              No Minimum Orders
+            </h3>
+            <p class="text-xs text-[#5b5b5b] mt-2 leading-relaxed">
+              One jersey or fifty — we make it happen.
+            </p>
+          </div>
+          <div class="border border-[#dee2e6] p-6 text-center">
+            <iconify-icon
+              icon="solar:medal-star-linear"
+              width="36"
+              class="text-[#e43737]"
+            ></iconify-icon>
+            <h3 class="font-heading text-base tracking-[0.1em] uppercase mt-4">
+              Premium Materials
+            </h3>
+            <p class="text-xs text-[#5b5b5b] mt-2 leading-relaxed">
+              Pro-grade fabrics built for game-day performance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-12 md:py-16 bg-[#0A0E1A] text-white">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center mb-12"
+        >
+          How It Works
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8 relative">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 mx-auto border-2 border-[#FFD700] flex items-center justify-center mb-4"
+            >
+              <span class="font-heading text-xl text-[#FFD700]">01</span>
+            </div>
+            <h3 class="font-heading text-lg tracking-[0.15em] uppercase">
+              Design
+            </h3>
+            <p class="text-xs text-white/70 mt-2">
+              Use our configurator or upload your art.
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 mx-auto border-2 border-[#FFD700] flex items-center justify-center mb-4"
+            >
+              <span class="font-heading text-xl text-[#FFD700]">02</span>
+            </div>
+            <h3 class="font-heading text-lg tracking-[0.15em] uppercase">
+              Approve
+            </h3>
+            <p class="text-xs text-white/70 mt-2">
+              Review your mock-up and confirm details.
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 mx-auto border-2 border-[#FFD700] flex items-center justify-center mb-4"
+            >
+              <span class="font-heading text-xl text-[#FFD700]">03</span>
+            </div>
+            <h3 class="font-heading text-lg tracking-[0.15em] uppercase">
+              Receive
+            </h3>
+            <p class="text-xs text-white/70 mt-2">
+              Get game-ready uniforms shipped to your team.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Team Uniforms text block -->
+    <section class="py-12 md:py-16">
+      <div
+        class="max-w-[1180px] mx-auto px-5 grid md:grid-cols-2 gap-10 items-center"
+      >
+        <div class="">
+          <h2
+            class="font-heading text-2xl md:text-4xl tracking-tight text-[#282828]"
+          >
+            Custom Team Uniforms —
+            <br />
+            Designed For Performance, Unity &amp; Style
+          </h2>
+          <p class="text-sm text-[#5b5b5b] mt-5 leading-relaxed">
+            ATHLETECH builds custom sports uniforms engineered for athletes who
+            refuse to compromise. From premium sublimated fabrics to precision
+            tailoring, every kit reflects your team's identity. Whether you're
+            suiting up a championship roster or kitting out a youth league, our
+            process delivers gear that performs as hard as you do.
+          </p>
+          <a
+            href="#"
+            class="inline-block mt-6 bg-[#e43737] text-white px-7 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-black transition-colors"
+          >
+            Read More
+          </a>
+        </div>
+        <div
+          class="aspect-[4/3] bg-[#f4f4f2] border border-[#dee2e6] flex items-center justify-center"
+        >
+          <div class="text-[#0A0E1A]">
+            <svg width="220" height="280" class="">
+              <use href="#dunkman"></use>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Carousel -->
+    <section class="py-12 md:py-16 border-t border-[#dee2e6]">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-10"
+        >
+          Featured Products
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div class="product-card border border-[#dee2e6] relative group">
+            <div
+              class="absolute top-3 left-3 z-10 bg-[#e43737] text-white text-[10px] font-bold px-2 py-1"
+              style="border-radius: 3px;"
+            >
+              SHIPS FREE
+            </div>
+            <div class="aspect-square bg-[#f4f4f2] relative overflow-hidden">
+              <img
+                src="https://sportscustomuniform.com/cdn/shop/files/23_9bfe6fb2-6b0a-463d-ba99-7ab982c78558.jpg?v=1776511188&amp;width=533"
+                alt="Custom Basketball Uniform"
+                class="img-primary absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <img
+                src="https://sportscustomuniform.com/cdn/shop/files/24_ebc1ff14-4377-48df-8d8f-929e1fc7237a.jpg?v=1776511188&amp;width=533"
+                alt="Custom Basketball Uniform alternate view"
+                class="img-secondary absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div
+                class="overlay absolute inset-x-0 bottom-0 bg-black/85 text-white text-xs tracking-[0.15em] uppercase text-center py-3 font-medium cursor-pointer"
+              >
+                + Add to Cart
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs tracking-[0.1em] uppercase text-[#5b5b5b]">
+                Basketball
+              </p>
+              <h3 class="text-sm font-medium mt-1 text-[#282828]">
+                Custom Basketball Uniform
+              </h3>
+              <p class="text-sm font-semibold mt-1 text-[#282828]">
+                From $39.00
+              </p>
+            </div>
+          </div>
+
+          <div class="product-card border border-[#dee2e6] relative group">
+            <div
+              class="absolute top-3 left-3 z-10 bg-[#d73f0f] text-white text-[10px] font-bold px-2 py-1"
+              style="border-radius: 3px;"
+            >
+              SALE
+            </div>
+            <div class="aspect-square bg-[#f4f4f2] relative overflow-hidden">
+              <img
+                src="https://sportscustomuniform.com/cdn/shop/files/23.jpg?v=1776322259&amp;width=533"
+                alt="Custom Baseball Uniform"
+                class="img-primary absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <img
+                src="https://sportscustomuniform.com/cdn/shop/files/24.jpg?v=1776322259&amp;width=533"
+                alt="Custom Baseball Uniform alternate view"
+                class="img-secondary absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div
+                class="overlay absolute inset-x-0 bottom-0 bg-black/85 text-white text-xs tracking-[0.15em] uppercase text-center py-3 font-medium cursor-pointer"
+              >
+                + Add to Cart
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs tracking-[0.1em] uppercase text-[#5b5b5b]">
+                Baseball
+              </p>
+              <h3 class="text-sm font-medium mt-1 text-[#282828]">
+                Custom Baseball Sublimated
+              </h3>
+              <p class="text-sm font-semibold mt-1">
+                <span class="text-[#d73f0f]">$49.00</span>
+                <span class="text-[#5b5b5b] line-through font-normal ml-1">
+                  $69.00
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="product-card border border-[#dee2e6] relative group">
+            <div
+              class="aspect-square bg-[#0A0E1A] relative overflow-hidden flex items-center justify-center"
+            >
+              <div class="text-[#FFD700] img-primary">
+                <svg width="140" height="170"><use href="#dunkman"></use></svg>
+              </div>
+              <div
+                class="overlay absolute inset-x-0 bottom-0 bg-black/85 text-white text-xs tracking-[0.15em] uppercase text-center py-3 font-medium cursor-pointer"
+              >
+                + Add to Cart
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs tracking-[0.1em] uppercase text-[#5b5b5b]">
+                Football
+              </p>
+              <h3 class="text-sm font-medium mt-1 text-[#282828]">
+                Pro-Cut Football Jersey
+              </h3>
+              <p class="text-sm font-semibold mt-1 text-[#282828]">
+                From $69.00
+              </p>
+            </div>
+          </div>
+
+          <div class="product-card border border-[#dee2e6] relative group">
+            <div
+              class="absolute top-3 left-3 z-10 bg-[#e43737] text-white text-[10px] font-bold px-2 py-1"
+              style="border-radius: 3px;"
+            >
+              NEW
+            </div>
+            <div
+              class="aspect-square bg-[#7B1F2B] relative overflow-hidden flex items-center justify-center"
+            >
+              <div class="text-white img-primary">
+                <svg width="140" height="170" class="">
+                  <use href="#dunkman"></use>
+                </svg>
+              </div>
+              <div
+                class="overlay absolute inset-x-0 bottom-0 bg-black/85 text-white text-xs tracking-[0.15em] uppercase text-center py-3 font-medium cursor-pointer"
+              >
+                + Add to Cart
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs tracking-[0.1em] uppercase text-[#5b5b5b]">
+                Soccer
+              </p>
+              <h3 class="text-sm font-medium mt-1 text-[#282828]">
+                Pro Soccer Kit
+              </h3>
+              <p class="text-sm font-semibold mt-1 text-[#282828]">
+                From $44.00
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-12 md:py-16 bg-[#f4f4f2]">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-10"
+        >
+          What Teams Say
+        </h2>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="bg-white border border-[#dee2e6] p-6">
+            <div class="flex gap-0.5 text-[#FFD700] mb-3">
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+            </div>
+            <p class="text-sm text-[#282828] leading-relaxed">
+              "Best custom uniforms we've ever ordered. The fabric, the print,
+              the fit — championship level. Our whole roster is hooked."
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-4 text-[#5b5b5b]">
+              Marcus Hall · Eastside Hawks Basketball
+            </p>
+          </div>
+          <div class="bg-white border border-[#dee2e6] p-6">
+            <div class="flex gap-0.5 text-[#FFD700] mb-3">
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+            </div>
+            <p class="text-sm text-[#282828] leading-relaxed">
+              "Turnaround was faster than promised and the design team helped
+              polish our logo. We'll be back every season."
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-4 text-[#5b5b5b]">
+              Sara Lin · Westwood Volleyball Club
+            </p>
+          </div>
+          <div class="bg-white border border-[#dee2e6] p-6">
+            <div class="flex gap-0.5 text-[#FFD700] mb-3">
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+            </div>
+            <p class="text-sm text-[#282828] leading-relaxed">
+              "Our parents bought every player a custom set. ATHLETECH made the
+              entire process effortless from sketch to delivery."
+            </p>
+            <p class="text-xs tracking-[0.1em] uppercase mt-4 text-[#5b5b5b]">
+              Coach Diaz · Riverside Little League
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATHLETECH x MipTags -->
+    <section class="bg-[#0A0E1A] text-white">
+      <div
+        class="max-w-[1180px] mx-auto px-5 py-12 md:py-16 grid md:grid-cols-2 gap-10 items-center"
+      >
+        <div class="">
+          <p class="text-xs tracking-[0.3em] uppercase text-[#FFD700]">
+            Partnership
+          </p>
+          <h2 class="font-heading text-2xl md:text-4xl tracking-tight mt-3">
+            ATHLETECH × MipTags
+          </h2>
+          <p class="font-heading text-lg md:text-xl mt-2">
+            Every Uniform, Digitally Connected.
+          </p>
+          <p class="text-sm text-white/70 mt-4 leading-relaxed">
+            Each ATHLETECH uniform ships with an embedded NFC + QR tag powered
+            by MipTags. Players, fans, and scouts tap to instantly access stats,
+            video reels, and team rosters — right from the jersey.
+          </p>
+          <a
+            href="https://miptags.com"
+            class="inline-block mt-6 bg-[#FFD700] text-black px-7 py-3 text-xs tracking-[0.2em] uppercase font-semibold hover:bg-white transition-colors"
+          >
+            Learn More
+          </a>
+        </div>
+        <div class="flex items-center justify-center">
+          <div
+            class="border border-white/20 p-10 inline-flex flex-col items-center gap-4"
+          >
+            <iconify-icon
+              icon="solar:tag-linear"
+              width="56"
+              class="text-[#FFD700]"
+            ></iconify-icon>
+            <p class="font-heading text-2xl tracking-[0.2em]">MIPTAGS</p>
+            <p class="text-xs tracking-[0.2em] uppercase text-white/60">
+              Digital Technology
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="md:py-16 pt-12 pb-12">
+      <div class="max-w-[760px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-10"
+        >
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-3">
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>What customization options are available?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              Full color customization, team names, player names, numbers, logos
+              and sponsors. Choose from 5 font families and pro-grade fabric
+              finishes.
+            </div>
+          </details>
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>How long is the turnaround time?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              Standard production is 14–21 business days from design approval.
+              Rush options ship in as little as 7 days.
+            </div>
+          </details>
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>Is there a minimum order quantity?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              No minimums. Order a single jersey or kit out an entire league —
+              pricing scales with quantity.
+            </div>
+          </details>
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>How does sizing work?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              Every product page includes a size chart modal. We offer XS–3XL
+              plus youth sizing on most styles, with sample kits available on
+              request.
+            </div>
+          </details>
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>What artwork files do you accept?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              We accept AI, EPS, SVG, PDF, PNG, and JPG. Vector files are
+              preferred for crisp printing — our team can also help redraw
+              raster art.
+            </div>
+          </details>
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>Do you offer rush orders?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              Yes. Rush production is available with a 15–25% upgrade depending
+              on quantity and complexity.
+            </div>
+          </details>
+          <details class="border border-[#dee2e6]">
+            <summary
+              class="flex items-center justify-between p-5 text-sm font-medium text-[#282828]"
+            >
+              <span>What's your refund &amp; revision policy?</span>
+              <iconify-icon
+                icon="solar:add-circle-linear"
+                width="20"
+                class="faq-icon text-[#e43737]"
+              ></iconify-icon>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-[#5b5b5b] leading-relaxed">
+              Unlimited design revisions before production. Custom items are
+              non-refundable once approved, but we guarantee defects and
+              printing errors at no charge.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Follow Us on Instagram -->
+    <section class="py-12 md:py-16 border-t border-[#dee2e6]">
+      <div class="max-w-[1180px] mx-auto px-5">
+        <h2
+          class="font-heading text-2xl md:text-3xl tracking-[0.15em] uppercase text-center text-[#282828] mb-2"
+        >
+          Follow Us On Instagram
+        </h2>
+        <p class="text-center text-sm text-[#5b5b5b] mb-10">
+          @athletech.uniforms
+        </p>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+          <div
+            class="aspect-square bg-[#0A0E1A] flex items-center justify-center text-[#FFD700]"
+          >
+            <svg width="50" height="60"><use href="#dunkman"></use></svg>
+          </div>
+          <div
+            class="aspect-square bg-[#7B1F2B] flex items-center justify-center text-white"
+          >
+            <svg width="50" height="60"><use href="#dunkman"></use></svg>
+          </div>
+          <div
+            class="aspect-square bg-[#e43737] flex items-center justify-center text-white"
+          >
+            <svg width="50" height="60"><use href="#dunkman"></use></svg>
+          </div>
+          <div
+            class="aspect-square bg-[#5b5b5b] flex items-center justify-center text-white"
+          >
+            <svg width="50" height="60"><use href="#dunkman"></use></svg>
+          </div>
+          <div
+            class="aspect-square bg-[#FFD700] flex items-center justify-center text-black"
+          >
+            <svg width="50" height="60"><use href="#dunkman"></use></svg>
+          </div>
+          <div
+            class="aspect-square bg-[#282828] flex items-center justify-center text-[#FFD700]"
+          >
+            <svg width="50" height="60"><use href="#dunkman"></use></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-[#f4f4f2] py-12">
+      <div class="max-w-[760px] mx-auto px-5 text-center">
+        <h2
+          class="font-heading text-xl md:text-2xl tracking-[0.1em] uppercase text-[#282828]"
+        >
+          Join The ATHLETECH Team
+        </h2>
+        <p class="text-sm text-[#5b5b5b] mt-2">
+          Get 10% off your first order — plus drops, deals, and team spotlights.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-0 mt-6 max-w-md mx-auto">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="flex-1 border border-[#dee2e6] px-4 py-3 text-sm bg-white focus:outline-none focus:border-[#282828]"
+            style="border-radius:0;"
+          />
+          <button
+            type="submit"
+            class="bg-[#e43737] text-white px-6 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-black transition-colors"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0A0E1A] text-white">
+      <div
+        class="md:py-16 max-w-[1600px] mr-auto ml-auto pt-12 pr-5 pb-12 pl-5"
+      >
+        <div class="grid md:grid-cols-4 gap-10 max-w-[1180px] mx-auto">
+          <div>
+            <div class="flex items-center gap-2">
+              <div
+                class="w-10 h-10 rounded-full bg-[#FFD700] flex items-center justify-center text-black"
+              >
+                <svg width="22" height="26"><use href="#dunkman"></use></svg>
+              </div>
+              <span class="font-heading text-base tracking-[0.25em]">
+                ATHLETECH
+              </span>
+            </div>
+            <p class="text-xs text-white/60 mt-4 leading-relaxed">
+              Custom sports uniforms engineered for athletes who play to win.
+              Design your kit, own your legacy.
+            </p>
+            <div class="flex gap-4 mt-5">
+              <a
+                href="#"
+                aria-label="Instagram"
+                class="text-white/70 hover:text-[#FFD700]"
+              >
+                <iconify-icon
+                  icon="solar:instagram-linear"
+                  width="18"
+                ></iconify-icon>
+              </a>
+              <a
+                href="#"
+                aria-label="TikTok"
+                class="text-white/70 hover:text-[#FFD700]"
+              >
+                <iconify-icon
+                  icon="solar:tiktok-linear"
+                  width="18"
+                ></iconify-icon>
+              </a>
+              <a
+                href="#"
+                aria-label="Facebook"
+                class="text-white/70 hover:text-[#FFD700]"
+              >
+                <iconify-icon
+                  icon="solar:facebook-linear"
+                  width="18"
+                ></iconify-icon>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-heading text-sm tracking-[0.2em] uppercase mb-4">
+              Quick Links
+            </h4>
+            <ul class="space-y-2 text-xs text-white/70">
+              <li><a href="#" class="hover:text-[#FFD700]">Home</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">About Us</a></li>
+              <li>
+                <a href="#" class="hover:text-[#FFD700]">Build Uniform</a>
+              </li>
+              <li><a href="#" class="hover:text-[#FFD700]">FAQ</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Contact</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Size Guide</a></li>
+              <li>
+                <a href="#" class="hover:text-[#FFD700]">Order Tracking</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#FFD700]">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#FFD700]">Terms of Service</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-heading text-sm tracking-[0.2em] uppercase mb-4">
+              Team Uniforms
+            </h4>
+            <ul class="space-y-2 text-xs text-white/70">
+              <li><a href="#" class="hover:text-[#FFD700]">Baseball</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Basketball</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Football</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Hockey</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Soccer</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Tennis</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Volleyball</a></li>
+              <li><a href="#" class="hover:text-[#FFD700]">Wrestling</a></li>
+            </ul>
+          </div>
+          <div class="">
+            <h4 class="font-heading text-sm tracking-[0.2em] uppercase mb-4">
+              Contact Info
+            </h4>
+            <ul class="space-y-2 text-xs text-white/70">
+              <li class="flex items-start gap-2">
+                <iconify-icon
+                  icon="solar:map-point-linear"
+                  width="16"
+                  class="mt-0.5 shrink-0"
+                ></iconify-icon>
+                <span>[PLACEHOLDER — TO BE UPDATED]</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon
+                  icon="solar:phone-linear"
+                  width="16"
+                  class="mt-0.5 shrink-0"
+                ></iconify-icon>
+                <span>+1 (888) ATHLETECH</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon
+                  icon="solar:letter-linear"
+                  width="16"
+                  class="mt-0.5 shrink-0"
+                ></iconify-icon>
+                <span>hello@athletech.com</span>
+              </li>
+            </ul>
+            <form class="mt-5 flex">
+              <input
+                type="email"
+                placeholder="Email"
+                class="flex-1 bg-white/10 border border-white/20 px-3 py-2.5 text-xs focus:outline-none focus:border-[#FFD700]"
+                style="border-radius:0;"
+              />
+              <button
+                class="bg-[#e43737] text-white px-4 py-2.5 text-xs tracking-[0.15em] uppercase font-medium hover:bg-[#FFD700] hover:text-black transition-colors"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="max-w-[1180px] mx-auto mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60"
+        >
+          <div>© 2026 ATHLETECH. All rights reserved.</div>
+          <div class="flex items-center gap-2">
+            <iconify-icon
+              icon="solar:tag-linear"
+              width="14"
+              class="text-[#FFD700]"
+            ></iconify-icon>
+            <span>
+              Powered by
+              <a
+                href="https://miptags.com"
+                class="text-[#FFD700] hover:underline font-semibold tracking-[0.1em]"
+              >
+                MIPTAGS
+              </a>
+              Digital Technology
+            </span>
+          </div>
+          <div
+            class="inline-flex gap-2 border-white/20 border pt-1.5 pr-3 pb-1.5 pl-3 gap-x-2 gap-y-2 items-center"
+            style="border-radius: 50rem"
+          >
+            <img
+              src="https://cdn.shopify.com/static/images/flags/mx.svg?width=18"
+              alt=""
+              class="w-4 h-3"
+            />
+            <span>United States (USD $)</span>
+            <iconify-icon
+              icon="solar:alt-arrow-down-linear"
+              width="12"
+            ></iconify-icon>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Before/After draggable handle
+      (function() {
+        const container = document.getElementById('ba-container');
+        const handle = document.getElementById('ba-handle');
+        const after = document.getElementById('ba-after');
+        if (!container || !handle || !after) return;
+        let dragging = false;
+
+        function setPos(clientX) {
+          const rect = container.getBoundingClientRect();
+          let pct = ((clientX - rect.left) / rect.width) * 100;
+          pct = Math.max(0, Math.min(100, pct));
+          handle.style.left = pct + '%';
+          after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        }
+
+        handle.addEventListener('mousedown', (e) => { dragging = true; e.preventDefault(); });
+        handle.addEventListener('touchstart', (e) => { dragging = true; }, { passive: true });
+        window.addEventListener('mouseup', () => { dragging = false; });
+        window.addEventListener('touchend', () => { dragging = false; });
+        window.addEventListener('mousemove', (e) => { if (dragging) setPos(e.clientX); });
+        window.addEventListener('touchmove', (e) => { if (dragging && e.touches[0]) setPos(e.touches[0].clientX); }, { passive: true });
+        container.addEventListener('click', (e) => { setPos(e.clientX); });
+      })();
+    </script>
+  </body>
+</html>

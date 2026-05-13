@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch in an instant</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Three.js for WebGL Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: '#0B0D14',
+                        surface_elevated: '#13151D',
+                        text_muted: '#8B8D98',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030407; /* Deep space dark base */
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Framed Layout Lines */
+        .grid-guide {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.03) 10%, rgba(255,255,255,0.03) 90%, transparent);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .l-bracket {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: rgba(255, 255, 255, 0.2);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Skeuomorphic Glass Surfaces */
+        .glass-card {
+            background: linear-gradient(180deg, rgba(19, 21, 29, 0.8) 0%, rgba(11, 13, 20, 0.9) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.12), /* Top highlight */
+                inset 0 -1px 1px rgba(0, 0, 0, 0.8),       /* Bottom shadow */
+                0 10px 30px -10px rgba(0, 0, 0, 0.5);      /* Elevation drop */
+            position: relative;
+            isolation: isolate;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* Hover Glow Effect */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(59, 130, 246, 0.15), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .glass-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Custom Scrollbar for Code Block */
+        .code-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .code-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        /* Chart Animations */
+        .chart-bar {
+            transform-origin: bottom;
+        }
+
+        /* WebGL Canvas */
+        #webgl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-500/30 selection:text-white">
+
+    <!-- WebGL Background Container -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Structural Grid Lines (Framed Layout) -->
+    <div class="fixed inset-0 z-0 flex justify-center pointer-events-none">
+        <div class="w-full max-w-[1240px] h-full relative">
+            <div class="grid-guide left-0"></div>
+            <div class="grid-guide right-0"></div>
+            <div class="grid-guide left-1/4 opacity-50 hidden lg:block"></div>
+            <div class="grid-guide left-2/4 opacity-50 hidden lg:block"></div>
+            <div class="grid-guide left-3/4 opacity-50 hidden lg:block"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 w-full min-h-screen pt-24 pb-32 px-6 lg:px-8 flex flex-col items-center">
+
+        <div class="w-full max-w-[1200px]">
+
+            <!-- Hero Header -->
+            <div class="max-w-4xl mb-20 relative">
+                <!-- Decorative Corner -->
+                <div class="l-bracket top-0 left-0 border-t border-l -translate-x-6 -translate-y-6"></div>
+
+                <h1 class="hero-title text-[clamp(2rem,4vw,3.5rem)] leading-[1.15] font-medium tracking-tight mb-6">
+                    <span class="text-white">Launch in an instant.</span>
+                    <span class="text-text_muted">Your website is lightning-fast from the get-go and automatically fine-tuned for optimal search engine performance.</span>
+                </h1>
+
+                <div class="hero-cta relative inline-flex mt-4 group">
+                    <!-- Intense Outer Glow -->
+                    <div class="absolute -inset-2 bg-gradient-to-r from-[#D946EF] via-[#8B5CF6] to-[#3B82F6] rounded-full blur-2xl opacity-40 group-hover:opacity-70 transition duration-700 pointer-events-none"></div>
+
+                    <!-- Button Surface -->
+                    <button class="relative flex items-center justify-center gap-2 h-14 px-8 rounded-full bg-gradient-to-r from-[#D946EF] to-[#3B82F6] text-white font-medium text-sm tracking-wide shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_4px_14px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-[1.02] active:scale-[0.98]">
+                        Get Started
+                        <iconify-icon icon="solar:alt-arrow-right-linear" class="text-lg opacity-80" stroke-width="1.5"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Grid Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 relative">
+
+                <!-- Card 1: Code Control (Span 7) -->
+                <div class="bento-card glass-card rounded-[24px] col-span-1 lg:col-span-7 flex flex-col lg:flex-row overflow-hidden min-h-[400px]">
+
+                    <!-- Text Content -->
+                    <div class="p-10 lg:w-[45%] flex flex-col justify-center z-10 relative">
+                        <h2 class="text-xl font-medium tracking-tight text-white mb-3">No code, total control.</h2>
+                        <p class="text-sm text-text_muted leading-relaxed">
+                            Utilize robust Scroll and Appear effects such as Transforms and Parallax scrolling to animate your website and make it stand out from the rest.
+                        </p>
+                    </div>
+
+                    <!-- Graphic Content: Code Editor Skeuomorph -->
+                    <div class="relative flex-1 min-h-[250px] lg:min-h-full flex items-center justify-end overflow-hidden pl-10 lg:pl-0">
+                        <!-- Code Window Frame -->
+                        <div class="absolute right-[-20px] top-1/2 -translate-y-1/2 w-[110%] lg:w-[420px] h-[85%] bg-[#151720] rounded-l-[16px] border border-white/[0.08] shadow-2xl flex flex-col transform rotate-0 lg:-rotate-2 hover:rotate-0 transition-transform duration-700 ease-out">
+
+                            <!-- Window Header -->
+                            <div class="h-12 border-b border-white/[0.05] flex items-center justify-between px-4 bg-[#1A1D27]/50">
+                                <div class="flex gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]"></div>
+                                    <div class="w-3 h-3 rounded-full bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]"></div>
+                                    <div class="w-3 h-3 rounded-full bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]"></div>
+                                </div>
+                                <div class="flex text-[10px] text-text_muted gap-6 mr-10 font-mono tracking-wide">
+                                    <span class="text-white font-medium border-b border-white/20 pb-[2px]">CSS</span>
+                                    <span>React</span>
+                                    <span>Tailwind</span>
+                                </div>
+                            </div>
+
+                            <!-- Code Body -->
+                            <div class="p-5 flex-1 overflow-hidden code-scroll text-[11px] font-mono leading-[1.8] text-slate-300 relative select-none">
+                                <!-- Line Numbers -->
+                                <div class="absolute left-0 top-0 bottom-0 w-10 border-r border-white/[0.02] bg-[#151720] flex flex-col items-end pt-5 pr-3 text-white/20">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+                                </div>
+
+                                <div class="pl-8">
+                                    <span class="text-slate-500 italic">// Type or paste the code you want to highlight</span><br>
+                                    <span class="text-slate-500 italic">// below</span><br>
+                                    <span class="text-slate-500 italic">// or select a text node and run the plugin</span><br>
+                                    <br>
+                                    <span class="text-[#c678dd]">import</span> <span class="text-[#e5c07b]">syntaxHighlight</span> <span class="text-[#c678dd]">from</span> <span class="text-[#98c379]">'syntax-highlighter'</span><br>
+                                    <br>
+                                    <span class="text-[#c678dd]">const</span> <span class="text-[#e06c75]">codeBlock</span> = <span class="text-[#e5c07b]">document</span>.<span class="text-[#61afef]">querySelector</span>(<span class="text-[#98c379]"">"#code"</span>)<br>
+                                    <br>
+                                    <span class="text-[#c678dd]">function</span> <span class="text-[#61afef]">highlight</span>(<span class="text-[#e06c75]">code</span>) {<br>
+                                    &nbsp;&nbsp;<span class="text-[#c678dd]">return</span> <span class="text-[#61afef]">syntaxHighlight</span>(<span class="text-[#e06c75]">code</span>)<br>
+                                    }<br>
+                                </div>
+                            </div>
+
+                            <!-- Gradient overlay for code fadeout -->
+                            <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#151720] to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Express Creativity (Span 5) -->
+                <div class="bento-card glass-card rounded-[24px] col-span-1 lg:col-span-5 flex flex-col overflow-hidden min-h-[400px]">
+
+                    <!-- Graphic Content: Concentric Rings -->
+                    <div class="h-[220px] w-full relative flex items-center justify-center overflow-hidden pt-6">
+                        <!-- Glowing backdrop -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-blue-500/10 blur-[50px] rounded-full"></div>
+
+                        <!-- SVG Dotted Rings -->
+                        <svg width="280" height="280" viewBox="0 0 280 280" class="opacity-40 animate-spin-slow">
+                            <defs>
+                                <radialGradient id="ringGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.2" />
+                                </radialGradient>
+                            </defs>
+                            <g stroke="url(#ringGrad)" stroke-width="1.5" fill="none" stroke-linecap="round">
+                                <!-- Inner to Outer Rings with varying dash arrays -->
+                                <circle cx="140" cy="140" r="20" stroke-dasharray="2 6" />
+                                <circle cx="140" cy="140" r="40" stroke-dasharray="3 8" />
+                                <circle cx="140" cy="140" r="60" stroke-dasharray="4 10" />
+                                <circle cx="140" cy="140" r="80" stroke-dasharray="4 12" />
+                                <circle cx="140" cy="140" r="100" stroke-dasharray="5 15" opacity="0.8"/>
+                                <circle cx="140" cy="140" r="120" stroke-dasharray="6 20" opacity="0.6"/>
+                                <circle cx="140" cy="140" r="140" stroke-dasharray="8 30" opacity="0.4"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="p-8 pt-4 flex-1 flex flex-col justify-end relative z-10">
+                        <h2 class="text-xl font-medium tracking-tight text-white mb-2">Express your creativity</h2>
+                        <p class="text-sm text-text_muted leading-relaxed">
+                            Instantly elevate your websites by effortlessly incorporating captivating Hover, Press, Loop, and Drag interactions and animations with just a few clicks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Issue Tracking (Span 6) -->
+                <div class="bento-card glass-card rounded-[24px] col-span-1 lg:col-span-6 flex flex-col overflow-hidden min-h-[400px]">
+
+                    <!-- Graphic Content: Bar Chart UI -->
+                    <div class="h-[220px] w-full relative flex items-end justify-center pt-10 px-10 pb-6">
+
+                        <!-- Chart Container Skeuomorph -->
+                        <div class="w-full max-w-[320px] h-[160px] relative border border-white/[0.05] rounded-[16px] bg-[#12141C]/50 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] p-4 flex flex-col">
+
+                            <!-- Filter Tabs -->
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#1A1D27] border border-white/10 rounded-full p-1 shadow-lg">
+                                <div class="px-4 py-1 text-[10px] text-text_muted font-medium cursor-default">Day</div>
+                                <div class="px-4 py-1 text-[10px] text-white bg-white/10 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] font-medium cursor-default">Week</div>
+                                <div class="px-4 py-1 text-[10px] text-text_muted font-medium cursor-default">Month</div>
+                            </div>
+
+                            <!-- Y-Axis Labels -->
+                            <div class="absolute left-4 top-4 bottom-8 flex flex-col justify-between text-[9px] font-mono text-white/30">
+                                <span>100%</span>
+                                <span>60%</span>
+                                <span>20%</span>
+                            </div>
+
+                            <!-- Grid Lines -->
+                            <div class="absolute left-12 right-4 top-5 bottom-8 flex flex-col justify-between">
+                                <div class="w-full h-px bg-white/[0.03]"></div>
+                                <div class="w-full h-px bg-white/[0.03]"></div>
+                                <div class="w-full h-px bg-white/[0.03]"></div>
+                            </div>
+
+                            <!-- Bars -->
+                            <div class="ml-8 flex-1 flex items-end justify-between px-2 gap-3 relative z-10">
+                                <!-- Bar 1 -->
+                                <div class="chart-bar w-full bg-gradient-to-t from-white/[0.02] to-white/[0.15] border border-white/[0.08] rounded-t-[4px] shadow-[inset_0_2px_4px_rgba(255,255,255,0.1)]" style="height: 65%;"></div>
+                                <!-- Bar 2 -->
+                                <div class="chart-bar w-full bg-gradient-to-t from-white/[0.02] to-white/[0.12] border border-white/[0.08] rounded-t-[4px] shadow-[inset_0_2px_4px_rgba(255,255,255,0.1)]" style="height: 45%;"></div>
+                                <!-- Bar 3 -->
+                                <div class="chart-bar w-full bg-gradient-to-t from-white/[0.02] to-white/[0.08] border border-white/[0.05] rounded-t-[4px]" style="height: 30%;"></div>
+                                <!-- Bar 4 -->
+                                <div class="chart-bar w-full bg-gradient-to-t from-white/[0.02] to-white/[0.1] border border-white/[0.05] rounded-t-[4px]" style="height: 80%;"></div>
+                            </div>
+
+                            <!-- X-Axis Labels -->
+                            <div class="absolute bottom-2 left-12 right-4 flex justify-between text-[8px] font-mono text-white/30">
+                                <span>1-7 nov</span>
+                                <span>8-14 nov</span>
+                                <span>15-21 nov</span>
+                                <span class="hidden sm:inline">22-28 nov</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="p-8 pt-2 flex-1 flex flex-col justify-end relative z-10">
+                        <h2 class="text-xl font-medium tracking-tight text-white mb-2">Effortless Issue Tracking</h2>
+                        <p class="text-sm text-text_muted leading-relaxed">
+                            Experience a seamless workflow with our intuitive issue tracking system. Effortlessly create tasks within seconds, engage in contextual discussions about issues, and navigate.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Website Management (Span 6) -->
+                <div class="bento-card glass-card rounded-[24px] col-span-1 lg:col-span-6 flex flex-col overflow-hidden min-h-[400px]">
+
+                    <!-- Graphic Content: Stacked Cards -->
+                    <div class="h-[220px] w-full relative flex items-center justify-center pt-8 overflow-hidden">
+
+                        <!-- Card Stack Container -->
+                        <div class="relative w-[300px] h-[160px] translate-y-4">
+
+                            <!-- Card Back -->
+                            <div class="absolute inset-0 bg-[#1A1D27]/80 backdrop-blur-md rounded-[16px] border border-white/[0.05] shadow-lg transform -translate-y-8 scale-90 opacity-40 flex items-center justify-center overflow-hidden">
+                                <div class="w-[80%] h-[1px] bg-white/10 absolute top-1/4"></div>
+                                <div class="w-[60%] h-[1px] bg-white/10 absolute top-2/4 left-[10%]"></div>
+                            </div>
+
+                            <!-- Card Middle -->
+                            <div class="absolute inset-0 bg-[#1A1D27] backdrop-blur-xl rounded-[16px] border border-white/[0.08] shadow-xl transform -translate-y-4 scale-95 opacity-70 flex items-center justify-center overflow-hidden">
+                                <!-- Abstract pattern -->
+                                <div class="w-32 h-32 border border-white/5 rounded-full absolute -right-10 -top-10"></div>
+                                <div class="w-48 h-48 border border-white/5 rounded-full absolute -right-16 -top-16"></div>
+                                <div class="w-10 h-2 bg-white/10 rounded absolute bottom-6 left-6"></div>
+                                <div class="w-20 h-2 bg-white/5 rounded absolute bottom-6 left-20"></div>
+                            </div>
+
+                            <!-- Card Front -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-[#1E2130] to-[#12141C] backdrop-blur-2xl rounded-[16px] border border-white/[0.12] shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col overflow-hidden transition-transform duration-500 hover:-translate-y-2 group">
+
+                                <!-- Top Bar -->
+                                <div class="h-8 border-b border-white/[0.05] flex items-center px-4">
+                                    <div class="w-6 h-1 rounded-full bg-white/20"></div>
+                                </div>
+
+                                <!-- Content layout -->
+                                <div class="p-5 flex-1 relative">
+                                    <div class="w-1/2 h-3 bg-white/20 rounded mb-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]"></div>
+                                    <div class="w-3/4 h-2 bg-white/10 rounded mb-2"></div>
+                                    <div class="w-2/3 h-2 bg-white/10 rounded"></div>
+
+                                    <!-- Circular visual element -->
+                                    <div class="absolute right-4 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full border-[2px] border-blue-500/20 flex items-center justify-center">
+                                        <div class="w-10 h-10 rounded-full border-[1px] border-blue-400/40 flex items-center justify-center">
+                                            <div class="w-4 h-4 rounded-full bg-blue-500/60 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Subtle reflection overlay -->
+                                <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.05] pointer-events-none"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="p-8 pt-2 flex-1 flex flex-col justify-end relative z-10">
+                        <h2 class="text-xl font-medium tracking-tight text-white mb-2">Website Management</h2>
+                        <p class="text-sm text-text_muted leading-relaxed">
+                            Enhance the visual appeal of your website for a remarkable sharing experience. Implement a staging domain to review and refine changes prior to deployment.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Corner Brackets for structural framing -->
+            <div class="l-bracket bottom-0 right-0 border-b border-r translate-x-6 translate-y-6 hidden lg:block"></div>
+        </div>
+    </main>
+
+    <script>
+        // WebGL Background Initialization (Dot Matrix Particle Field)
+        function initWebGL() {
+            const canvas = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+
+            // Fog for soft depth fade
+            scene.fog = new THREE.FogExp2(0x030407, 0.0015);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 300;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // DPR clamp
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Create Dot Matrix Geometry
+            const geometry = new THREE.BufferGeometry();
+            const particlesCount = 2500;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                // Spread points widely
+                posArray[i] = (Math.random() - 0.5) * 2000;     // x
+                posArray[i+1] = (Math.random() - 0.5) * 1500;   // y
+                posArray[i+2] = (Math.random() - 0.5) * 800 - 200; // z (pushed slightly back)
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            // Custom Shader Material for breathing and styling
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    time: { value: 0 },
+                    color: { value: new THREE.Color(0x3B82F6) } // Electric Blue
+                },
+                vertexShader: `
+                    uniform float time;
+                    varying float vAlpha;
+                    void main() {
+                        // Subtle breathing pulse based on position and time
+                        vec3 pos = position;
+                        float wave = sin(pos.x * 0.005 + time) * cos(pos.y * 0.005 + time) * 10.0;
+                        pos.z += wave;
+
+                        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                        gl_PointSize = (4.0 / -mvPosition.z) * 100.0; // Size attenuation
+                        gl_Position = projectionMatrix * mvPosition;
+
+                        // Depth fade alpha calculation
+                        vAlpha = smoothstep(200.0, -800.0, mvPosition.z) * 0.5;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 color;
+                    uniform float time;
+                    varying float vAlpha;
+                    void main() {
+                        // Circular dot
+                        float r = distance(gl_PointCoord, vec2(0.5));
+                        if(r > 0.5) discard;
+
+                        // Global breathing opacity
+                        float pulse = (sin(time * 0.5) * 0.2) + 0.8;
+                        gl_FragColor = vec4(color, vAlpha * pulse * 0.6);
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(geometry, material);
+            scene.add(particlesMesh);
+
+            // Pointer Reactive Drift
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // Update uniforms
+                material.uniforms.time.value = elapsedTime;
+
+                // Drift effect
+                targetX = mouseX * 0.05;
+                targetY = mouseY * 0.05;
+
+                particlesMesh.rotation.y += 0.0005;
+                particlesMesh.rotation.x += 0.0002;
+
+                // Parallax easing
+                camera.position.x += (targetX - camera.position.x) * 0.02;
+                camera.position.y += (-targetY - camera.position.y) * 0.02;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // GSAP Animations & Interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            initWebGL();
+
+            // Setup CSS variables for card hover glow tracking
+            document.querySelectorAll('.bento-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // GSAP Entrance Timeline
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+            tl.fromTo('.hero-title',
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, delay: 0.2 }
+            )
+            .fromTo('.hero-cta',
+                { y: 20, opacity: 0, scale: 0.95 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.8 },
+                "-=0.6"
+            )
+            .fromTo('.bento-card',
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 },
+                "-=0.4"
+            );
+
+            // Chart bars staggered growth
+            gsap.fromTo('.chart-bar',
+                { scaleY: 0 },
+                { scaleY: 1, duration: 1, ease: 'back.out(1.5)', stagger: 0.1, delay: 1.2 }
+            );
+        });
+    </script>
+
+    <style>
+        /* CSS keyframes for fallback/additional motion */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 40s linear infinite;
+        }
+    </style>
+</body>
+</html>

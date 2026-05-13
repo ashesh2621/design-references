@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapse - Full View</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="m-0 p-0 w-full min-h-screen md:h-screen md:overflow-hidden bg-[#f4f4f0] text-[#111111] antialiased selection:bg-[#0a1fdb] selection:text-white" style="font-family: 'Inter', sans-serif;">
+
+<div class="flex flex-col md:flex-row w-full h-full relative">
+
+    <!-- Left Panel -->
+    <div class="relative flex-1 h-auto min-h-screen md:min-h-0 md:h-full overflow-hidden flex flex-col p-8 md:p-14 border-b md:border-b-0 md:border-r border-black/10 box-border">
+
+        <!-- Container Lines & Corner Squares (Directive) -->
+        <div class="absolute inset-y-8 left-8 w-[1px] bg-black/5 hidden md:block pointer-events-none"></div>
+        <div class="absolute inset-y-8 right-8 w-[1px] bg-black/5 hidden md:block pointer-events-none"></div>
+        <div class="absolute top-8 left-8 w-1 h-1 bg-black/20 -translate-x-[1.5px] -translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+        <div class="absolute bottom-8 left-8 w-1 h-1 bg-black/20 -translate-x-[1.5px] translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+        <div class="absolute top-8 right-8 w-1 h-1 bg-black/20 translate-x-[1.5px] -translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+        <div class="absolute bottom-8 right-8 w-1 h-1 bg-black/20 translate-x-[1.5px] translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+
+        <div class="flex justify-between text-xs uppercase tracking-[0.12em] text-[#555]" style="font-family: 'JetBrains Mono', monospace;">
+            <span>MARCUS VANCE</span>
+            <span>COGNITIVE / ARCHITECTURE</span>
+        </div>
+
+        <!-- Gradient Border Premium Surface (Directive) -->
+        <div class="flex-grow relative mt-10 mb-10 min-h-[50vh] md:min-h-0 rounded-sm" style="background: linear-gradient(135deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.02) 100%); padding: 1px;">
+            <div class="absolute inset-0 bg-[#111] rounded-[1px] overflow-hidden" style="box-shadow: inset 0 2px 15px rgba(0,0,0,0.8);">
+                <canvas id="cover-art" class="absolute top-0 left-0 w-full h-full block"></canvas>
+            </div>
+        </div>
+
+        <div class="mt-auto z-10 relative">
+            <h1 class="text-7xl md:text-[5.5rem] font-medium tracking-tight leading-[0.85] mb-4 text-[#111]">Synapse</h1>
+            <p class="text-base md:text-lg text-[#555] max-w-[400px] leading-relaxed">The spatial mapping of artificial consciousness.</p>
+        </div>
+
+        <div class="flex justify-between items-end mt-10 text-xs tracking-[0.1em] text-[#111]" style="font-family: 'JetBrains Mono', monospace;">
+            <span>NEXUS PUBLISHING</span>
+            <span class="text-[#999]">LAT: 45.3 LON: -12.4</span>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="relative flex-1 h-auto min-h-screen md:min-h-0 md:h-full flex flex-col p-8 md:p-14 bg-[#f4f4f0] box-border md:overflow-y-auto" id="right-panel">
+
+        <!-- Container Lines & Corner Squares (Directive) -->
+        <div class="absolute inset-y-8 left-8 w-[1px] bg-black/5 hidden md:block pointer-events-none"></div>
+        <div class="absolute inset-y-8 right-8 w-[1px] bg-black/5 hidden md:block pointer-events-none"></div>
+        <div class="absolute top-8 left-8 w-1 h-1 bg-black/20 -translate-x-[1.5px] -translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+        <div class="absolute bottom-8 left-8 w-1 h-1 bg-black/20 -translate-x-[1.5px] translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+        <div class="absolute top-8 right-8 w-1 h-1 bg-black/20 translate-x-[1.5px] -translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+        <div class="absolute bottom-8 right-8 w-1 h-1 bg-black/20 translate-x-[1.5px] translate-y-[1.5px] hidden md:block pointer-events-none"></div>
+
+        <div class="flex justify-between text-xs uppercase tracking-[0.12em] text-[#555]" style="font-family: 'JetBrains Mono', monospace;">
+            <span>SYSTEM ARCHITECTURE</span>
+            <span>TOPOLOGY V.2</span>
+        </div>
+
+        <h2 class="text-2xl font-normal tracking-tight mt-10 mb-5 text-[#111]">Mapping the Mind</h2>
+
+        <!-- Text for Masked Reveal (Directive) -->
+        <p class="text-base leading-[1.6] text-[#555] m-0 mb-14 max-w-[500px]" id="blurb-text">
+            Synapse explores the topological structures of neural networks. By visualizing the hidden layers of deep learning models, Vance constructs a geography of machine thought. This edition provides a comprehensive cartography of synthetic reasoning and procedural autonomy.
+        </p>
+
+        <div class="text-[8px] text-black/15 tracking-[4px] mb-14 whitespace-nowrap overflow-hidden select-none" style="font-family: 'JetBrains Mono', monospace;">
+            01010011011110010110111001100001011100000111001101100101010011010110000101110000
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-auto text-[10px] text-[#555]" style="font-family: 'JetBrains Mono', monospace;">
+            <div>
+                <ul class="list-none p-0 m-0">
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>FORMAT</span> <span class="text-[#111]">FLEXIBOUND</span></li>
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>PAGES</span> <span class="text-[#111]">412</span></li>
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>DIMENSIONS</span> <span class="text-[#111]">145x215MM</span></li>
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>STOCK</span> <span class="text-[#111]">ARCTIC PAPER</span></li>
+                </ul>
+            </div>
+            <div>
+                <ul class="list-none p-0 m-0">
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>ISBN</span> <span class="text-[#111]">978-1-42312-88-9</span></li>
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>PUBLISHER</span> <span class="text-[#111]">NEXUS PRESS</span></li>
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>PRINTED IN</span> <span class="text-[#111]">GERMANY</span></li>
+                    <li class="flex justify-between border-b border-black/5 py-2"><span>TYPEFACE</span> <span class="text-[#111]">INTER & MONO</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-end mt-14">
+            <div style="height: 48px; width: 160px; background-image: repeating-linear-gradient(to right, #111 0, #111 2px, transparent 2px, transparent 5px, #111 5px, #111 6px, transparent 6px, transparent 10px, #111 10px, #111 14px, transparent 14px, transparent 16px);"></div>
+            <div class="text-xs text-[#111]" style="font-family: 'JetBrains Mono', monospace;">$42.00 USD</div>
+        </div>
+    </div>
+</div>
+
+<script>
+// WebGL Animation Initialization
+function initWebGL() {
+    const canvas = document.getElementById('cover-art');
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: true });
+    if (!gl) return;
+
+    const resizeCanvas = () => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const vsSource = `
+        attribute vec4 aVertexPosition;
+        void main() {
+            gl_Position = aVertexPosition;
+        }
+    `;
+
+    // Modified Shader for new visual variant
+    const fsSource = `
+        precision highp float;
+        uniform vec2 u_resolution;
+        uniform float u_time;
+
+        void main() {
+            vec2 st = gl_FragCoord.xy / u_resolution.xy;
+            st.x *= u_resolution.x / u_resolution.y;
+
+            vec2 pos = st * 75.0; // Increased density
+            vec2 gridId = floor(pos);
+            vec2 gridUv = fract(pos) - 0.5;
+
+            float t = u_time * 0.4;
+            float n1 = sin(gridId.x * 0.12 + t) * cos(gridId.y * 0.18 - t * 0.7);
+            float n2 = sin(gridId.x * 0.22 - t * 0.9) * cos(gridId.y * 0.08 + t * 1.3);
+            float field = (n1 + n2) * 0.5;
+
+            float radius = (field * 0.5 + 0.5) * 0.48;
+            float dist = length(gridUv);
+            float shape = step(radius, dist);
+
+            float blockNoise = fract(sin(dot(floor(gridId / 6.0), vec2(23.1406,89.522))) * 43758.5453);
+            if (blockNoise > 0.85) {
+                shape = 1.0 - shape;
+            }
+
+            vec3 paperColor = vec3(0.05, 0.05, 0.05);
+            vec3 inkColor = vec3(0.9, 0.25, 0.05); // Vibrant structural orange
+
+            vec3 finalColor = mix(inkColor, paperColor, shape);
+            gl_FragColor = vec4(finalColor, 1.0);
+        }
+    `;
+
+    function compileShader(gl, type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        return shader;
+    }
+
+    const vertexShader = compileShader(gl, gl.VERTEX_SHADER, vsSource);
+    const fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+    const shaderProgram = gl.createProgram();
+    gl.attachShader(shaderProgram, vertexShader);
+    gl.attachShader(shaderProgram, fragmentShader);
+    gl.linkProgram(shaderProgram);
+
+    const positions = new Float32Array([-1,1, 1,1, -1,-1, 1,-1]);
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+    const vertexPosition = gl.getAttribLocation(shaderProgram, 'aVertexPosition');
+    gl.enableVertexAttribArray(vertexPosition);
+    gl.vertexAttribPointer(vertexPosition, 2, gl.FLOAT, false, 0, 0);
+
+    const resLoc = gl.getUniformLocation(shaderProgram, 'u_resolution');
+    const timeLoc = gl.getUniformLocation(shaderProgram, 'u_time');
+
+    function render(now) {
+        gl.useProgram(shaderProgram);
+        gl.uniform2f(resLoc, canvas.width, canvas.height);
+        gl.uniform1f(timeLoc, now * 0.001);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+}
+
+// GSAP Masked Word Reveal Initialization
+function initScrollReveal() {
+    const blurb = document.getElementById('blurb-text');
+    if(blurb && typeof gsap !== 'undefined') {
+        const text = blurb.innerText;
+        // Wrap words for masked reveal
+        blurb.innerHTML = text.split(' ').map(word =>
+            `<span style="overflow:hidden; display:inline-block; vertical-align:top; margin-right:0.25em;"><span class="reveal-word block" style="transform: translateY(110%);">${word}</span></span>`
+        ).join('');
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        const isDesktop = window.innerWidth >= 768;
+        const scroller = isDesktop ? '#right-panel' : window;
+
+        gsap.to('.reveal-word', {
+            y: '0%',
+            duration: 0.85,
+            ease: 'power3.out',
+            stagger: 0.015,
+            scrollTrigger: {
+                trigger: blurb,
+                scroller: scroller,
+                start: 'top 90%',
+            }
+        });
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    initWebGL();
+    initScrollReveal();
+});
+</script>
+
+</body>
+</html>

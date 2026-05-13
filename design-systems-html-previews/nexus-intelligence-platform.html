@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        /* Essential inline styles for specific effects not easily done with utility classes */
+        body {
+            background-color: #2A2420; /* Fallback for canvas */
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .noise-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.4;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        canvas#bg-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+        }
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+        .masked-word {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+        .masked-word-inner {
+            display: inline-block;
+            transform: translateY(100%);
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-[#3A3530] selection:bg-[#967455]/30">
+
+    <!-- Background Layers -->
+    <canvas id="bg-lines"></canvas>
+    <div class="noise-bg" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f5347579-34d0-43b9-99d3-126f6193d19d_3840w.jpg');"></div>
+
+    <!-- Main Wrapper constrained to act like the frame over the background -->
+    <div class="w-full min-h-screen p-4 md:p-8 lg:p-12 flex justify-center">
+
+        <!-- Premium Central Surface -->
+        <div class="relative w-full max-w-[1280px] bg-[#F9F8F6] rounded-sm shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] overflow-hidden flex flex-col">
+
+            <!-- Subtle Framed Grid Overlay -->
+            <div class="absolute inset-0 pointer-events-none z-0">
+                <!-- Vertical Guides -->
+                <div class="absolute inset-y-0 left-6 md:left-12 lg:left-24 border-r border-[#E5E3DD]/60"></div>
+                <div class="absolute inset-y-0 right-6 md:right-12 lg:right-24 border-l border-[#E5E3DD]/60"></div>
+                <!-- Subtle diagonal texture line -->
+                <svg class="absolute inset-0 w-full h-full opacity-[0.02]" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="diagonal" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                            <line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-width="1"></line>
+                        </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="100%" height="100%" fill="url(#diagonal)"></rect>
+                </svg>
+            </div>
+
+            <!-- Navigation -->
+            <header class="relative z-10 w-full px-6 md:px-12 lg:px-24 py-8 flex items-center justify-between border-b border-[#E5E3DD]/40">
+                <a href="#" class="flex items-center gap-2 group">
+                    <iconify-icon icon="solar:asterisk-linear" class="text-xl text-[#3A3530] group-hover:rotate-90 transition-transform duration-500"></iconify-icon>
+                    <span class="text-xl tracking-tight font-medium">Nexus.</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#" class="text-sm font-medium text-[#68635C] hover:text-[#3A3530] transition-colors">Platform</a>
+                    <a href="#" class="text-sm font-medium text-[#68635C] hover:text-[#3A3530] transition-colors">Solutions</a>
+                    <a href="#" class="text-sm font-medium text-[#68635C] hover:text-[#3A3530] transition-colors">Resources</a>
+                    <a href="#" class="text-sm font-medium text-[#68635C] hover:text-[#3A3530] transition-colors">Pricing</a>
+                </nav>
+
+                <button class="bg-[#3A3530] text-[#F9F8F6] px-5 py-2.5 text-sm font-medium hover:bg-[#25221F] transition-colors shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                    Start building
+                </button>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="relative z-10 flex-grow flex flex-col items-center pt-24 md:pt-32 pb-20 px-6 md:px-12">
+
+                <!-- Hero Section -->
+                <div class="max-w-3xl text-center flex flex-col items-center">
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl tracking-tight font-medium text-[#3A3530] leading-[1.05] masked-reveal">
+                        Intelligence that scales with your ambition
+                    </h1>
+
+                    <p class="mt-8 text-base md:text-lg text-[#68635C] max-w-2xl leading-relaxed gs-fade-up opacity-0 translate-y-4">
+                        A unified platform designed for complex workflows. Leave disjointed tools behind and give your team a singular cognitive engine that understands the context of your business.
+                    </p>
+
+                    <div class="mt-10 flex flex-col sm:flex-row items-center gap-4 gs-fade-up opacity-0 translate-y-4" style="transition-delay: 0.1s;">
+                        <button class="w-full sm:w-auto bg-[#967455] text-white px-7 py-3 text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#856549] transition-all shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06)] group">
+                            Explore Nexus
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </button>
+                        <button class="w-full sm:w-auto border border-[#D4D0C8] bg-transparent text-[#3A3530] px-7 py-3 text-sm font-medium hover:border-[#3A3530] transition-colors">
+                            View documentation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mockup / Visual Area -->
+                <div class="w-full mt-24 md:mt-32 relative gs-scale-up opacity-0 scale-95">
+
+                    <!-- L-brackets for framing -->
+                    <div class="absolute -top-4 -left-4 w-4 h-4 border-t border-l border-[#3A3530]/20 z-20"></div>
+                    <div class="absolute -top-4 -right-4 w-4 h-4 border-t border-r border-[#3A3530]/20 z-20"></div>
+
+                    <!-- Inner Container with background image simulating the reference's mountain view -->
+                    <div class="w-full aspect-[16/9] max-h-[600px] relative rounded-sm overflow-hidden shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)]">
+
+                        <!-- Aesthetic Background Image (Aura abstract/landscape style) -->
+                        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat saturate-50 contrast-125 sepia-[.2]" style="background-image: url('https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/98dc469f-88d8-4fee-8d41-f7d1e581271f_3840w.jpg');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#F9F8F6]/80 via-[#F9F8F6]/20 to-transparent"></div>
+
+                        <!-- Browser Mockup Window -->
+                        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[85%] h-[85%] bg-white/95 backdrop-blur-md rounded-t-xl shadow-[0_100px_80px_rgba(0,_0,_0,_0.12)] border border-[#E5E3DD] flex flex-col overflow-hidden transform translate-y-8">
+
+                            <!-- Browser Header -->
+                            <div class="h-12 w-full border-b border-[#F0EFEA] flex items-center px-4 gap-2 bg-white">
+                                <div class="flex gap-1.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#E57373]"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#FFF176]"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#81C784]"></div>
+                                </div>
+                            </div>
+
+                            <!-- Browser Content Wireframe -->
+                            <div class="flex-grow p-8 flex flex-col items-center gap-6 opacity-60">
+                                <!-- Search bar skeleton -->
+                                <div class="w-3/4 max-w-md h-10 bg-[#F5F4F1] rounded shadow-inner flex items-center justify-center">
+                                    <div class="w-1/3 h-2 bg-[#E0DED9] rounded-sm"></div>
+                                </div>
+
+                                <!-- Filters skeleton -->
+                                <div class="flex gap-4 w-3/4 max-w-xl justify-center mt-4">
+                                    <div class="w-16 h-4 bg-[#F0EFEA] rounded-sm"></div>
+                                    <div class="w-20 h-4 bg-[#F0EFEA] rounded-sm"></div>
+                                    <div class="w-16 h-4 bg-[#F0EFEA] rounded-sm"></div>
+                                    <div class="w-24 h-4 bg-[#F0EFEA] rounded-sm"></div>
+                                    <div class="w-16 h-4 bg-[#F0EFEA] rounded-sm"></div>
+                                </div>
+
+                                <!-- Content blocks skeleton -->
+                                <div class="w-full max-w-2xl mt-8 flex flex-col gap-4">
+                                    <div class="w-full h-24 bg-[#F9F8F6] rounded border border-[#F0EFEA] flex items-center p-4 gap-4">
+                                        <div class="w-16 h-16 bg-[#EBEAE5] rounded-sm"></div>
+                                        <div class="flex flex-col gap-2 flex-grow">
+                                            <div class="w-1/3 h-3 bg-[#EBEAE5] rounded-sm"></div>
+                                            <div class="w-2/3 h-2 bg-[#F0EFEA] rounded-sm"></div>
+                                        </div>
+                                    </div>
+                                    <div class="w-full h-24 bg-[#F9F8F6] rounded border border-[#F0EFEA] flex items-center p-4 gap-4">
+                                        <div class="w-16 h-16 bg-[#EBEAE5] rounded-sm"></div>
+                                        <div class="flex flex-col gap-2 flex-grow">
+                                            <div class="w-1/4 h-3 bg-[#EBEAE5] rounded-sm"></div>
+                                            <div class="w-1/2 h-2 bg-[#F0EFEA] rounded-sm"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts for Interaction and Animation -->
+    <script>
+        // --- GSAP Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Masked Word Reveal for main headline
+        const revealElements = document.querySelectorAll('.masked-reveal');
+
+        revealElements.forEach(el => {
+            // Split text into words, wrap each in overflow-hidden mask
+            const words = el.innerText.trim().split(/\s+/);
+            el.innerHTML = '';
+
+            words.forEach(word => {
+                const wrapper = document.createElement('span');
+                wrapper.className = 'masked-word mr-[0.25em]';
+
+                const inner = document.createElement('span');
+                inner.className = 'masked-word-inner';
+                inner.innerText = word;
+
+                wrapper.appendChild(inner);
+                el.appendChild(wrapper);
+            });
+
+            // Animate
+            gsap.to(el.querySelectorAll('.masked-word-inner'), {
+                y: '0%',
+                duration: 1,
+                stagger: 0.04,
+                ease: 'power4.out',
+                delay: 0.1
+            });
+        });
+
+        // 2. Simple fades for secondary content
+        gsap.to('.gs-fade-up', {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.1,
+            ease: 'power3.out',
+            delay: 0.6
+        });
+
+        // 3. Mockup scale up
+        gsap.to('.gs-scale-up', {
+            scale: 1,
+            opacity: 1,
+            duration: 1.2,
+            ease: 'expo.out',
+            delay: 0.8
+        });
+
+        // --- WebGL-style Canvas Line Animation ---
+        const canvas = document.getElementById('bg-lines');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let lines = [];
+        let time = 0;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initLines();
+        }
+
+        function initLines() {
+            lines = [];
+            // Create topological lines
+            const numLines = Math.floor(height / 15);
+            for (let i = 0; i < numLines; i++) {
+                lines.push({
+                    yBase: i * 15,
+                    offset: Math.random() * 100,
+                    speed: 0.001 + Math.random() * 0.002
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Background color base
+            ctx.fillStyle = '#322B25';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.lineWidth = 1;
+            // Warm, rusty earth tone for lines
+            ctx.strokeStyle = 'rgba(176, 120, 80, 0.15)';
+
+            lines.forEach(line => {
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += 20) {
+                    // Combine sine waves to create noise/topography effect
+                    const noise = Math.sin(x * 0.005 + time * line.speed + line.offset) * 40
+                                + Math.sin(x * 0.01 - time * (line.speed*2)) * 15;
+
+                    const y = line.yBase + noise;
+
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            });
+
+            time += 1;
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    </script>
+
+</body></html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINETIK | The Algorithmic Dev-Shop</title>
+<!-- Fonts: Inter (Sans) and JetBrains Mono (Mono) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+mono: ['JetBrains Mono', 'monospace'],
+},
+colors: {
+void: '#020202',
+surface: '#0A0A0A',
+neon: '#CCFF00',
+neonDim: 'rgba(204, 255, 0, 0.1)',
+darkGreen: '#102005',
+borderDim: '#222222',
+},
+letterSpacing: {
+tighter: '-0.05em',
+tight: '-0.03em',
+},
+animation: {
+'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+'glitch': 'glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite',
+'scan': 'scan 8s linear infinite',
+},
+keyframes: {
+glitch: {
+'0%': { transform: 'translate(0)' },
+'20%': { transform: 'translate(-2px, 2px)' },
+'40%': { transform: 'translate(-2px, -2px)' },
+'60%': { transform: 'translate(2px, 2px)' },
+'80%': { transform: 'translate(2px, -2px)' },
+'100%': { transform: 'translate(0)' },
+},
+scan: {
+'0%': { backgroundPosition: '0 0' },
+'100%': { backgroundPosition: '0 100%' },
+}
+}
+}
+}
+}
+</script>
+<style>
+/* Global Reset & Texture */
+body {
+background-color: #020202;
+color: #d4d4d4;
+overflow-x: hidden;
+cursor: crosshair; /* Precision feel */
+}
+/* The Noise Texture */
+.noise-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 50;
+opacity: 0.04;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+/* Scanlines */
+.scanlines {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 51;
+background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+background-size: 100% 4px;
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 6px;
+}
+::-webkit-scrollbar-track {
+background: #020202;
+}
+::-webkit-scrollbar-thumb {
+background: #222;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #CCFF00;
+}
+/* Utilities */
+.text-neon { color: #CCFF00; }
+.bg-neon { background-color: #CCFF00; }
+.border-neon { border-color: #CCFF00; }
+.shadow-neon { box-shadow: 0 0 20px rgba(204, 255, 0, 0.15); }
+/* Terminal Cursor Block */
+.cursor-block {
+display: inline-block;
+width: 0.6em;
+height: 1.1em;
+background-color: #CCFF00;
+animation: blink 1s step-end infinite;
+vertical-align: middle;
+margin-left: 4px;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+/* Glitch Hover Effect */
+.hover-glitch:hover {
+animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+color: #CCFF00;
+}
+/* Masked Borders (Laser Beams) */
+.masked-border-b {
+position: relative;
+}
+.masked-border-b::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 1px;
+background: linear-gradient(90deg, transparent, #333 20%, #333 80%, transparent);
+}
+/* Perspective Tilt Container */
+.perspective-container {
+perspective: 1200px;
+}
+.tilt-card {
+transition: transform 0.1s ease-out;
+transform-style: preserve-3d;
+}
+/* Selection */
+::selection {
+background: #CCFF00;
+color: #000;
+}
+</style>
+<style>
+/* 3D Transform utilities */
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="font-sans antialiased">
+
+    <!-- FX Layers -->
+    <div class="noise-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Navigation: The Nexus Console -->
+    <nav class="fixed top-0 w-full z-40 bg-void/90 backdrop-blur-sm border-b border-white/5 h-[60px] flex items-center justify-between px-6">
+        <div class="flex items-center gap-4">
+            <span class="font-mono text-white tracking-tight font-bold text-sm">KINETIK <span class="text-neutral-600">[v.3.0]</span></span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-6 font-mono text-xs text-neutral-400">
+            <a href="#" class="hover:text-neon transition-colors group">SERVICES<span class="hidden group-hover:inline text-neon ml-1">_</span></a>
+            <span class="text-neutral-800">|</span>
+            <a href="#" class="hover:text-neon transition-colors group">PROJECTS<span class="hidden group-hover:inline text-neon ml-1">_</span></a>
+            <span class="text-neutral-800">|</span>
+            <a href="#" class="hover:text-neon transition-colors group">NODES<span class="hidden group-hover:inline text-neon ml-1">_</span></a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center gap-2 font-mono text-[10px] tracking-widest text-neon">
+                <div class="w-1.5 h-1.5 bg-neon rounded-full animate-pulse"></div>
+                STATUS: ONLINE
+            </div>
+            <button class="font-mono text-xs border border-neutral-700 hover:border-neon hover:text-neon text-white px-4 py-1.5 transition-all duration-200">
+                [CONNECT_WALLET]
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero: The Generative Stream -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-darkGreen opacity-60 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <!-- Grid Matrix Effect (CSS Only approximation) -->
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(204, 255, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(204, 255, 0, 0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+        <div class="z-10 text-center space-y-8 max-w-5xl px-4 perspective-container">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold text-white tracking-tighter leading-none">
+                CODE AT THE <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-600">SPEED OF THOUGHT</span>
+            </h1>
+
+            <!-- Live Terminal Window -->
+            <div id="terminal-window" class="tilt-card mx-auto mt-12 w-full max-w-2xl bg-surface border border-white/10 shadow-neon rounded-sm overflow-hidden text-left">
+                <div class="bg-[#111] px-4 py-2 border-b border-white/5 flex items-center justify-between">
+                    <div class="flex gap-2">
+                        <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+                    </div>
+                    <div class="font-mono text-[10px] text-neutral-500">bash — 80x24</div>
+                </div>
+                <div class="p-6 font-mono text-xs md:text-sm text-neutral-400 space-y-2 h-[200px] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent pointer-events-none"></div>
+                    <p><span class="text-neon">root@kinetik:~#</span> init_sequence --force</p>
+                    <p class="text-neutral-500">> Loading neural architecture...</p>
+                    <p class="text-neutral-500">> Optimizing liquidity pools...</p>
+                    <p class="text-neutral-500">> Deploying smart contracts to Mainnet...</p>
+                    <p><span class="text-neon">root@kinetik:~#</span> generate_ui --style=cyberpunk</p>
+                    <p class="text-white">Rendering components... [14ms]</p>
+                    <p class="text-white">Done. <span class="text-neon">View Output</span></p>
+                    <p><span class="text-neon">root@kinetik:~#</span> <span class="cursor-block"></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof: Trusted Nodes -->
+    <section class="py-12 border-y border-white/5 bg-[#050505]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-8 items-center opacity-60">
+                <!-- Logos (Simulated with Text/Icon for strict constraint adherence, styled to look like SVG logos) -->
+                <div class="group flex items-center justify-center gap-2 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                    <i data-lucide="triangle" class="w-5 h-5 text-neon group-hover:animate-pulse"></i>
+                    <span class="font-bold tracking-tighter text-lg text-white group-hover:text-neon transition-colors">VERCEL</span>
+                </div>
+                <div class="group flex items-center justify-center gap-2 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                    <i data-lucide="layers" class="w-5 h-5 text-neon group-hover:animate-pulse"></i>
+                    <span class="font-bold tracking-tighter text-lg text-white group-hover:text-neon transition-colors">SOLANA</span>
+                </div>
+                <div class="group flex items-center justify-center gap-2 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                    <i data-lucide="box" class="w-5 h-5 text-neon group-hover:animate-pulse"></i>
+                    <span class="font-bold tracking-tighter text-lg text-white group-hover:text-neon transition-colors">LINEAR</span>
+                </div>
+                <div class="group flex items-center justify-center gap-2 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                    <i data-lucide="cpu" class="w-5 h-5 text-neon group-hover:animate-pulse"></i>
+                    <span class="font-bold tracking-tighter text-lg text-white group-hover:text-neon transition-colors">OPENAI</span>
+                </div>
+                <div class="group flex items-center justify-center gap-2 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                    <i data-lucide="hexagon" class="w-5 h-5 text-neon group-hover:animate-pulse"></i>
+                    <span class="font-bold tracking-tighter text-lg text-white group-hover:text-neon transition-colors">ETHEREUM</span>
+                </div>
+                <div class="group flex items-center justify-center gap-2 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                    <i data-lucide="wind" class="w-5 h-5 text-neon group-hover:animate-pulse"></i>
+                    <span class="font-bold tracking-tighter text-lg text-white group-hover:text-neon transition-colors">TAILWIND</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Prop: Algorithmic Velocity -->
+    <section class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left: Description -->
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 border border-neon/20 rounded-full bg-neon/5">
+                    <span class="w-1.5 h-1.5 bg-neon rounded-full"></span>
+                    <span class="font-mono text-[10px] text-neon uppercase tracking-wide">Algorithmic Velocity</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight text-white leading-[1.1]">
+                    WE BUILD INFRASTRUCTURE <br>
+                    <span class="text-neutral-500">WHILE YOU BLINK.</span>
+                </h2>
+                <p class="text-lg text-neutral-400 font-light max-w-md">
+                    Stop waiting for sprint cycles. Our AI-driven engine generates production-ready smart contracts and frontend architectures in milliseconds.
+                </p>
+                <button class="group flex items-center gap-3 font-mono text-sm text-white uppercase tracking-wider">
+                    <span class="border-b border-neon pb-0.5 group-hover:text-neon transition-colors">Initiate Process</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-neon group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Right: Code vs Output -->
+            <div class="relative group">
+                <!-- Background Decoration -->
+                <div class="absolute -inset-1 bg-gradient-to-r from-neon/20 to-transparent rounded-sm blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                
+                <div class="relative bg-[#080808] border border-white/10 rounded-sm overflow-hidden grid grid-cols-5 h-[400px]">
+                    <!-- Code Editor (3/5) -->
+                    <div class="col-span-3 border-r border-white/5 p-4 font-mono text-[10px] md:text-xs text-neutral-400 overflow-hidden leading-relaxed">
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>1</span>
+                            <span class="text-purple-400">import</span> { <span class="text-yellow-200">KinetikAI</span> } <span class="text-purple-400">from</span> <span class="text-green-300">'@kinetik/core'</span>;
+                        </div>
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>2</span>
+                        </div>
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>3</span>
+                            <span class="text-purple-400">const</span> <span class="text-blue-300">app</span> = <span class="text-purple-400">await</span> KinetikAI.<span class="text-yellow-200">build</span>({
+                        </div>
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>4</span>
+                            &nbsp;&nbsp;type: <span class="text-green-300">'DEX'</span>,
+                        </div>
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>5</span>
+                            &nbsp;&nbsp;chain: <span class="text-green-300">'Solana'</span>,
+                        </div>
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>6</span>
+                            &nbsp;&nbsp;velocity: <span class="text-orange-400">MAX_INT</span>
+                        </div>
+                        <div class="flex gap-4 mb-4 text-neutral-600 select-none">
+                            <span>7</span>
+                            });
+                        </div>
+                        <div class="flex gap-4 text-neutral-600 select-none animate-pulse">
+                            <span>8</span>
+                            <span class="w-2 h-4 bg-neon"></span>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview (2/5) -->
+                    <div class="col-span-2 bg-[#050505] p-4 flex flex-col justify-center items-center relative">
+                        <div class="absolute top-2 right-2 text-[8px] font-mono text-neon">LIVE_PREVIEW</div>
+                        <!-- Generated UI Element -->
+                        <div class="w-full bg-surface border border-white/10 p-3 rounded-sm space-y-3">
+                            <div class="h-2 w-1/3 bg-neutral-800 rounded-full"></div>
+                            <div class="h-8 w-full bg-neutral-800 rounded-sm border border-neutral-700"></div>
+                            <div class="h-2 w-2/3 bg-neutral-800 rounded-full"></div>
+                            <div class="h-6 w-full bg-neon text-black text-[10px] font-bold flex items-center justify-center uppercase">Swap</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Logs: Performance Logs -->
+    <section class="bg-black border-y border-white/5 py-2 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 font-mono text-xs text-neutral-500 whitespace-nowrap overflow-hidden flex gap-12">
+            <div class="animate-scan flex gap-12">
+                <span>[SYSTEM] GENERATION: ACTIVE</span>
+                <span>[LOG] <span class="text-neon">1,402,911</span> LINES GENERATED</span>
+                <span>[LOG] <span class="text-neon">412</span> STARTUPS SCALED</span>
+                <span>[METRIC] AVG LATENCY: 12ms</span>
+                <span>[STATUS] ALL SYSTEMS GO</span>
+                <!-- Repeat for infinite scroll effect -->
+                <span>[SYSTEM] GENERATION: ACTIVE</span>
+                <span>[LOG] <span class="text-neon">1,402,911</span> LINES GENERATED</span>
+                <span>[LOG] <span class="text-neon">412</span> STARTUPS SCALED</span>
+                <span>[METRIC] AVG LATENCY: 12ms</span>
+                <span>[STATUS] ALL SYSTEMS GO</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CMS: The Output Log -->
+    <section class="py-32 max-w-7xl mx-auto px-6">
+        <div class="flex items-end justify-between mb-16 border-b border-white/10 pb-4">
+            <h3 class="text-3xl font-medium tracking-tight text-white">PROJECT_LOGS</h3>
+            <span class="font-mono text-xs text-neon">// RECENT_DEPLOYMENTS</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Project 1 -->
+            <div class="group relative bg-surface border border-white/5 hover:border-neon/50 transition-colors duration-300">
+                <div class="aspect-video bg-[#111] relative overflow-hidden">
+                    <div class="absolute inset-0 bg-neutral-900 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Abstract Wireframe Placeholder -->
+                        <div class="w-32 h-20 border border-neutral-700 rounded-sm relative">
+                            <div class="absolute top-2 left-2 right-2 h-2 bg-neutral-800"></div>
+                            <div class="absolute bottom-2 right-2 w-8 h-8 bg-neutral-800 rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- Glitch Overlay -->
+                    <div class="absolute inset-0 bg-neon/10 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity"></div>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-white text-lg tracking-tight">PROJECT_AEGIS</h4>
+                            <p class="font-mono text-[10px] text-neutral-500 mt-1">DEFI_PROTOCOL // ETH_L2</p>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neon opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                    <div class="flex gap-2 font-mono text-[10px] text-neutral-400">
+                        <span class="px-2 py-1 border border-white/10 bg-black">COMPUTE: 4ms</span>
+                        <span class="px-2 py-1 border border-white/10 bg-black">LINES: 14k</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="group relative bg-surface border border-white/5 hover:border-neon/50 transition-colors duration-300">
+                <div class="aspect-video bg-[#111] relative overflow-hidden">
+                    <div class="absolute inset-0 bg-neutral-900 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                         <div class="w-24 h-24 border border-neutral-700 rounded-full flex items-center justify-center">
+                             <div class="w-16 h-16 border border-neutral-600 rounded-full"></div>
+                         </div>
+                    </div>
+                    <div class="absolute inset-0 bg-neon/10 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity"></div>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-white text-lg tracking-tight">NEURAL_DAO</h4>
+                            <p class="font-mono text-[10px] text-neutral-500 mt-1">GOVERNANCE // SOLANA</p>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neon opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                    <div class="flex gap-2 font-mono text-[10px] text-neutral-400">
+                        <span class="px-2 py-1 border border-white/10 bg-black">COMPUTE: 12ms</span>
+                        <span class="px-2 py-1 border border-white/10 bg-black">EFFICIENCY: 99%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="group relative bg-surface border border-white/5 hover:border-neon/50 transition-colors duration-300">
+                <div class="aspect-video bg-[#111] relative overflow-hidden">
+                    <div class="absolute inset-0 bg-neutral-900 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                         <div class="grid grid-cols-3 gap-1 w-24">
+                             <div class="h-8 bg-neutral-800"></div><div class="h-8 bg-neutral-700"></div><div class="h-8 bg-neutral-800"></div>
+                             <div class="h-8 bg-neutral-700"></div><div class="h-8 bg-neutral-800"></div><div class="h-8 bg-neutral-700"></div>
+                         </div>
+                    </div>
+                    <div class="absolute inset-0 bg-neon/10 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity"></div>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-white text-lg tracking-tight">SYNTH_FI</h4>
+                            <p class="font-mono text-[10px] text-neutral-500 mt-1">HFT_ALGO // ARBITRUM</p>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neon opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                    <div class="flex gap-2 font-mono text-[10px] text-neutral-400">
+                        <span class="px-2 py-1 border border-white/10 bg-black">LATENCY: 1ms</span>
+                        <span class="px-2 py-1 border border-white/10 bg-black">ROI: +400%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing: Compute Credits -->
+    <section class="py-32 bg-[#050505] relative overflow-hidden">
+        <!-- Radial Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-darkGreen opacity-40 blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-medium tracking-tight text-white mb-4">COMPUTE_CREDITS</h2>
+                <p class="text-neutral-400 font-light">Purchase raw processing power. Scale as needed.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-end">
+                <!-- Card 1: NODE -->
+                <div class="bg-surface border border-white/10 p-8 hover:border-white/30 transition-colors">
+                    <div class="font-mono text-xs text-neutral-500 mb-6">[NODE]</div>
+                    <div class="flex items-baseline gap-1 mb-8">
+                        <span class="text-3xl font-mono text-white">$199</span>
+                        <span class="text-neutral-500 text-sm">/mo</span>
+                    </div>
+                    <ul class="space-y-4 font-mono text-xs text-neutral-400 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> 1 Active Project</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> Standard Velocity</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> 48hr Support</li>
+                    </ul>
+                    <button class="w-full border border-white/20 py-3 text-xs font-mono text-white hover:bg-white hover:text-black transition-colors uppercase">
+                        Select Node
+                    </button>
+                </div>
+
+                <!-- Card 2: CLUSTER (Featured) -->
+                <div class="bg-[#080808] border border-neon p-8 relative shadow-neon transform scale-105">
+                    <div class="absolute top-0 inset-x-0 h-[1px] bg-neon shadow-[0_0_10px_#CCFF00]"></div>
+                    <div class="font-mono text-xs text-neon mb-6">[CLUSTER] // RECOMMENDED</div>
+                    <div class="flex items-baseline gap-1 mb-8">
+                        <span class="text-4xl font-mono text-white">$499</span>
+                        <span class="text-neutral-500 text-sm">/mo</span>
+                    </div>
+                    <ul class="space-y-4 font-mono text-xs text-neutral-300 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> 5 Active Projects</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> High Velocity</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> Instant Deploy</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> Priority Channel</li>
+                    </ul>
+                    <button class="w-full bg-neon py-3 text-xs font-mono text-black font-bold hover:bg-white transition-colors uppercase">
+                        Initialize Cluster
+                    </button>
+                </div>
+
+                <!-- Card 3: MAINFRAME -->
+                <div class="bg-surface border border-white/10 p-8 hover:border-white/30 transition-colors">
+                    <div class="font-mono text-xs text-neutral-500 mb-6">[MAINFRAME]</div>
+                    <div class="flex items-baseline gap-1 mb-8">
+                        <span class="text-3xl font-mono text-white">CUSTOM</span>
+                    </div>
+                    <ul class="space-y-4 font-mono text-xs text-neutral-400 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> Unlimited Nodes</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> Max Velocity</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-neon"></i> Dedicated Engineer</li>
+                    </ul>
+                    <button class="w-full border border-white/20 py-3 text-xs font-mono text-white hover:bg-white hover:text-black transition-colors uppercase">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ: Terminal Query -->
+    <section class="py-24 max-w-3xl mx-auto px-6">
+        <div class="font-mono text-sm text-neutral-500 mb-8 border-b border-white/10 pb-2">
+            root@user:~/faq $ <span class="text-neon">./run_query</span>
+        </div>
+
+        <div class="space-y-4">
+            <details class="group bg-[#080808] border border-white/5 open:border-neon/30">
+                <summary class="list-none flex justify-between items-center p-4 cursor-pointer hover:bg-white/5 transition-colors">
+                    <span class="font-mono text-sm text-neutral-300 group-open:text-neon">> How fast is delivery?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-600 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-4 pb-4 font-mono text-xs text-neutral-400 leading-relaxed border-t border-dashed border-white/10 pt-4">
+                    // Output:
+                    <br>
+                    Our algorithmic engine works in real-time. Prototype generation takes ~400ms. Full deployment depends on complexity but averages 2-3 days for standard protocols.
+                </div>
+            </details>
+
+            <details class="group bg-[#080808] border border-white/5 open:border-neon/30">
+                <summary class="list-none flex justify-between items-center p-4 cursor-pointer hover:bg-white/5 transition-colors">
+                    <span class="font-mono text-sm text-neutral-300 group-open:text-neon">> Do I own the code?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-600 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-4 pb-4 font-mono text-xs text-neutral-400 leading-relaxed border-t border-dashed border-white/10 pt-4">
+                    // Output:
+                    <br>
+                    Yes. Upon payment completion, IP rights transfer to your wallet address via an automated legal smart contract.
+                </div>
+            </details>
+
+            <details class="group bg-[#080808] border border-white/5 open:border-neon/30">
+                <summary class="list-none flex justify-between items-center p-4 cursor-pointer hover:bg-white/5 transition-colors">
+                    <span class="font-mono text-sm text-neutral-300 group-open:text-neon">> Tech stack support?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-600 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-4 pb-4 font-mono text-xs text-neutral-400 leading-relaxed border-t border-dashed border-white/10 pt-4">
+                    // Output:
+                    <br>
+                    Primary: Solidity, Rust (Solana), React/Next.js, Python (AI). We do not support legacy systems.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer: System Status -->
+    <footer class="border-t border-white/10 bg-void pt-16 pb-8 relative">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+            <!-- Brand -->
+            <div class="col-span-1 space-y-4">
+                <h4 class="font-mono font-bold text-white text-lg">KINETIK</h4>
+                <p class="font-mono text-xs text-neutral-500">
+                    The Algorithmic Dev-Shop.<br>
+                    Synthesizing reality since 2024.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="col-span-1 flex flex-col gap-2 font-mono text-xs text-neutral-400 uppercase tracking-wide">
+                <a href="#" class="hover:text-neon transition-colors">Services</a>
+                <a href="#" class="hover:text-neon transition-colors">Manifesto</a>
+                <a href="#" class="hover:text-neon transition-colors">Pricing</a>
+            </div>
+
+            <!-- Contact CLI -->
+            <div class="col-span-2">
+                <div class="font-mono text-xs text-neutral-500 mb-4">// INITIALIZE_SEQUENCE</div>
+                <form class="flex w-full border-b border-neon relative group">
+                    <span class="py-2 text-neon font-mono mr-2">></span>
+                    <input type="email" placeholder="Enter email address..." class="w-full bg-transparent text-white font-mono text-sm py-2 focus:outline-none placeholder:text-neutral-700">
+                    <button type="submit" class="font-mono text-xs text-neon uppercase px-4 hover:bg-neon hover:text-black transition-colors">
+                        [EXECUTE]
+                    </button>
+                    <!-- Caret Block -->
+                    <div class="absolute bottom-2 left-[180px] w-2 h-4 bg-neon opacity-50 animate-pulse pointer-events-none hidden group-focus-within:block"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Status Bar -->
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="font-mono text-[10px] text-neutral-600">
+                © 2024 KINETIK SYSTEMS INC. ALL RIGHTS RESERVED.
+            </div>
+            
+            <!-- Live Diagnostics -->
+            <div class="flex gap-6 font-mono text-[10px] tracking-wide text-neutral-500">
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-neon rounded-full animate-pulse-fast"></span>
+                    API: ONLINE
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-neon rounded-full animate-pulse-fast delay-75"></span>
+                    LATENCY: 12ms
+                </div>
+                <div class="hidden md:flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-neon rounded-full animate-pulse-fast delay-150"></span>
+                    BUILD: v3.0.4
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Simple "Parallax" effect for terminal window on mouse move
+        const terminal = document.getElementById('terminal-window');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            terminal.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+</body>
+</html>

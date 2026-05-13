@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skeuomorphic Gradient UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="antialiased bg-[#F2F2F2] text-gray-800 min-h-screen relative overflow-x-hidden selection:bg-blue-500/30" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Animation Background -->
+    <div id="webgl-container" class="fixed inset-0 z-0 opacity-[0.03] pointer-events-none"></div>
+
+    <!-- Container Lines -->
+    <div class="fixed inset-0 z-0 pointer-events-none flex justify-center overflow-hidden">
+        <div class="w-full max-w-7xl h-full border-x border-black/[0.04] relative grid grid-cols-4 divide-x divide-black/[0.02]">
+            <div></div><div></div><div></div><div></div>
+            <div class="absolute top-1/4 -left-[3px] w-[5px] h-[5px] border border-black/10 bg-[#F2F2F2]"></div>
+            <div class="absolute top-1/4 -right-[3px] w-[5px] h-[5px] border border-black/10 bg-[#F2F2F2]"></div>
+            <div class="absolute top-3/4 -left-[3px] w-[5px] h-[5px] border border-black/10 bg-[#F2F2F2]"></div>
+            <div class="absolute top-3/4 -right-[3px] w-[5px] h-[5px] border border-black/10 bg-[#F2F2F2]"></div>
+        </div>
+    </div>
+
+    <!-- Masked Reveal (Background Title) -->
+    <div class="masked-title-container absolute top-20 left-0 w-full z-0 flex justify-center pointer-events-none">
+        <div class="px-8 flex flex-wrap justify-center gap-x-4 gap-y-2 text-5xl md:text-7xl tracking-tighter font-normal text-black/[0.04] uppercase text-center">
+            <span class="overflow-hidden inline-block"><span class="masked-word block translate-y-full">Chroma</span></span>
+            <span class="overflow-hidden inline-block"><span class="masked-word block translate-y-full">&</span></span>
+            <span class="overflow-hidden inline-block"><span class="masked-word block translate-y-full">Tint</span></span>
+            <span class="overflow-hidden inline-block"><span class="masked-word block translate-y-full">Generator</span></span>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center p-4 md:p-8">
+
+        <!-- Border Gradients (Wrapper) -->
+        <div class="p-[1px] rounded-[24px] bg-gradient-to-b from-white/40 via-white/10 to-black/10 group hover:scale-[1.02] transition-transform duration-500 ease-out shadow-2xl">
+
+            <!-- Main Widget Container - Beautiful Shadows (lg) & Skeuomorphic Surface -->
+            <div class="w-[340px] bg-gradient-to-b from-[#383838] to-[#222222] bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%224%22%20height=%224%22%3E%3Ccircle%20cx=%222%22%20cy=%222%22%20r=%220.5%22%20fill=%22rgba(255,255,255,0.03)%22/%3E%3C/svg%3E')] rounded-[23px] overflow-hidden ring-1 ring-[#111] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),_0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] text-[#EBEBEB]">
+
+                <!-- Header / Tabs -->
+                <div class="flex items-center justify-between p-3 border-b border-black/40 shadow-[0_1px_0_rgba(255,255,255,0.04)]">
+                    <div class="flex gap-1 bg-gradient-to-b from-[#181818] to-[#242424] p-1 rounded-xl ring-1 ring-black/50 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                        <button class="px-4 py-1.5 text-xs font-medium bg-gradient-to-b from-[#5C5C5C] to-[#3B3B3B] rounded-lg text-white ring-1 ring-black/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),_0px_2px_3px_-1px_rgba(0,0,0,0.3),_0px_1px_0px_0px_rgba(25,28,33,0.05),_0px_0px_0px_1px_rgba(25,28,33,0.15)] transition-all active:scale-95 cursor-pointer" style="text-shadow: 0 1px 2px rgba(0,0,0,0.6);">Manual</button>
+                        <button class="px-4 py-1.5 text-xs font-normal text-[#999999] hover:text-[#EBEBEB] transition-all active:scale-95 cursor-pointer" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.5);">Presets</button>
+                    </div>
+                    <div class="flex gap-1 pr-2 text-[#999999]">
+                        <button class="hover:text-white transition-all active:scale-90 p-1.5 hover:bg-white/5 rounded-md flex items-center justify-center cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.0)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><iconify-icon icon="solar:add-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                        <button class="hover:text-white transition-all active:scale-90 p-1.5 hover:bg-white/5 rounded-md flex items-center justify-center cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.0)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><iconify-icon icon="solar:close-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                    </div>
+                </div>
+
+                <!-- Body Padding -->
+                <div class="p-4">
+
+                    <!-- Gradient Visualizer Track -->
+                    <div id="gradient-track" class="relative h-14 mt-1 mb-2">
+                        <!-- Background gradient bar (Deeply Recessed) -->
+                        <div id="gradient-bar" class="absolute top-3 left-0 right-0 h-8 rounded-lg ring-1 ring-black/80 shadow-[inset_0_3px_6px_rgba(0,0,0,0.7),_0_1px_0_rgba(255,255,255,0.08)]"
+                             style="background: linear-gradient(to right, #F3F4F6 0%, #F2D574 32%, #E83925 66%, #1A6AF0 100%);">
+                            <div class="absolute inset-0 rounded-lg ring-1 ring-white/10 ring-inset pointer-events-none mix-blend-overlay"></div>
+                        </div>
+
+                        <!-- Handles (Skeuomorphic shape, interactive draggable) -->
+                        <div class="gradient-handle absolute top-0 flex flex-col items-center -translate-x-1/2 cursor-grab z-10 hover:scale-110 active:scale-95 transition-transform scale-90" style="left: 0%;" data-color="#F3F4F6">
+                            <svg width="20" height="28" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4)) drop-shadow(0 1px 1px rgba(0,0,0,0.3)); pointer-events: none;">
+                                <path d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 19.3496 21.341 20.6186 20.2443 21.3862L13.1466 26.3546C12.4647 26.8319 11.5353 26.8319 10.8534 26.3546L3.75574 21.3862C2.65901 20.6186 2 19.3496 2 18V6Z" fill="url(#gradHandle)" stroke="#111111" stroke-width="2"/>
+                                <path d="M4 6C4 4.89543 4.89543 4 6 4H18C19.1046 4 20 4.89543 20 6V18C20 18.7831 19.6178 19.5192 18.9815 19.9647L11.8837 24.933C11.4883 25.2098 10.9504 25.2098 10.555 24.933L3.45722 19.9647C2.82098 19.5192 2.43875 18.7831 2.43875 18V6Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                                <defs><linearGradient id="gradHandle" x1="12" y1="2" x2="12" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#F3F4F6"/><stop offset="1" stop-color="#A0A0A0"/></linearGradient></defs>
+                            </svg>
+                        </div>
+
+                        <div class="gradient-handle absolute top-0 flex flex-col items-center -translate-x-1/2 cursor-grab z-10 hover:scale-110 active:scale-95 transition-transform scale-90" style="left: 32%;" data-color="#F2D574">
+                            <svg width="20" height="28" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4)) drop-shadow(0 1px 1px rgba(0,0,0,0.3)); pointer-events: none;">
+                                <path d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 19.3496 21.341 20.6186 20.2443 21.3862L13.1466 26.3546C12.4647 26.8319 11.5353 26.8319 10.8534 26.3546L3.75574 21.3862C2.65901 20.6186 2 19.3496 2 18V6Z" fill="#F2D574" stroke="#111111" stroke-width="2"/>
+                                <path d="M4 6C4 4.89543 4.89543 4 6 4H18C19.1046 4 20 4.89543 20 6V18C20 18.7831 19.6178 19.5192 18.9815 19.9647L11.8837 24.933C11.4883 25.2098 10.9504 25.2098 10.555 24.933L3.45722 19.9647C2.82098 19.5192 2.43875 18.7831 2.43875 18V6Z" fill="white" fill-opacity="0.15"/>
+                            </svg>
+                        </div>
+
+                        <div class="gradient-handle absolute top-0 flex flex-col items-center -translate-x-1/2 cursor-grab z-10 hover:scale-110 active:scale-95 transition-transform scale-90" style="left: 66%;" data-color="#E83925">
+                            <svg width="20" height="28" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4)) drop-shadow(0 1px 1px rgba(0,0,0,0.3)); pointer-events: none;">
+                                <path d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 19.3496 21.341 20.6186 20.2443 21.3862L13.1466 26.3546C12.4647 26.8319 11.5353 26.8319 10.8534 26.3546L3.75574 21.3862C2.65901 20.6186 2 19.3496 2 18V6Z" fill="#E83925" stroke="#111111" stroke-width="2"/>
+                                <path d="M4 6C4 4.89543 4.89543 4 6 4H18C19.1046 4 20 4.89543 20 6V18C20 18.7831 19.6178 19.5192 18.9815 19.9647L11.8837 24.933C11.4883 25.2098 10.9504 25.2098 10.555 24.933L3.45722 19.9647C2.82098 19.5192 2.43875 18.7831 2.43875 18V6Z" fill="white" fill-opacity="0.15"/>
+                            </svg>
+                        </div>
+
+                        <div class="gradient-handle absolute top-0 flex flex-col items-center -translate-x-1/2 cursor-grab z-10 hover:scale-110 active:scale-95 transition-transform scale-90" style="left: 100%;" data-color="#1A6AF0">
+                            <svg width="20" height="28" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4)) drop-shadow(0 1px 1px rgba(0,0,0,0.3)); pointer-events: none;">
+                                <path d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 19.3496 21.341 20.6186 20.2443 21.3862L13.1466 26.3546C12.4647 26.8319 11.5353 26.8319 10.8534 26.3546L3.75574 21.3862C2.65901 20.6186 2 19.3496 2 18V6Z" fill="#1A6AF0" stroke="#111111" stroke-width="2"/>
+                                <path d="M4 6C4 4.89543 4.89543 4 6 4H18C19.1046 4 20 4.89543 20 6V18C20 18.7831 19.6178 19.5192 18.9815 19.9647L11.8837 24.933C11.4883 25.2098 10.9504 25.2098 10.555 24.933L3.45722 19.9647C2.82098 19.5192 2.43875 18.7831 2.43875 18V6Z" fill="white" fill-opacity="0.15"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Settings Row -->
+                    <div class="flex items-center justify-between mt-4 mb-4 pb-4 border-b border-black/40 shadow-[0_1px_0_rgba(255,255,255,0.04)]">
+                        <!-- Dropdown Skueo Surface -->
+                        <div class="w-28 flex items-center justify-between bg-gradient-to-b from-[#383838] to-[#2B2B2B] rounded-lg px-2.5 py-1.5 cursor-pointer hover:from-[#404040] hover:to-[#333333] active:scale-[0.98] transition-all ring-1 ring-black/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),_0px_2px_3px_-1px_rgba(0,0,0,0.2),_0px_1px_0px_0px_rgba(25,28,33,0.02),_0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                            <span class="text-xs font-medium text-[#EBEBEB]" style="text-shadow: 0 1px 1px rgba(0,0,0,0.6);">Linear</span>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="text-[#888] drop-shadow-sm" width="12"></iconify-icon>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex items-center gap-0.5 text-[#999999]">
+                            <button class="hover:text-white active:scale-90 p-1.5 rounded-md transition-all flex items-center cursor-pointer hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:bg-white/5"><iconify-icon icon="solar:minimize-square-3-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                            <div class="bg-gradient-to-b from-[#555] to-[#383838] text-white p-1.5 rounded-md flex items-center justify-center cursor-pointer ring-1 ring-black/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),_0px_2px_3px_-1px_rgba(0,0,0,0.2),_0px_1px_0px_0px_rgba(25,28,33,0.02),_0px_0px_0px_1px_rgba(25,28,33,0.08)] hover:from-[#5C5C5C] hover:to-[#404040] active:scale-95 transition-all">
+                                <iconify-icon icon="solar:widget-5-linear" style="stroke-width: 1.5;" width="14" class="drop-shadow-md"></iconify-icon>
+                            </div>
+                            <button class="hover:text-white active:scale-90 p-1.5 rounded-md transition-all flex items-center cursor-pointer hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:bg-white/5"><iconify-icon icon="solar:slider-vertical-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                            <div class="w-px h-3 bg-black/60 shadow-[1px_0_0_rgba(255,255,255,0.06)] mx-1"></div>
+                            <button class="hover:text-white active:scale-90 p-1.5 rounded-md transition-all flex items-center cursor-pointer hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:bg-white/5"><iconify-icon icon="solar:transfer-horizontal-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                            <button class="hover:text-white active:scale-90 p-1.5 rounded-md transition-all flex items-center cursor-pointer hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:bg-white/5"><iconify-icon icon="solar:refresh-square-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                        </div>
+                    </div>
+
+                    <!-- Stops Section Header -->
+                    <div class="flex items-center justify-between py-1 mb-2">
+                        <span class="text-xs font-medium text-[#EBEBEB]" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.5);">Nodes</span>
+                        <button class="text-[#999999] hover:text-white active:scale-90 transition-all p-1 hover:bg-white/5 rounded-md cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.0)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><iconify-icon icon="solar:add-linear" style="stroke-width: 1.5;" width="14"></iconify-icon></button>
+                    </div>
+
+                    <!-- Stops List (Skeuomorphic Interactive Rows) -->
+                    <div class="space-y-1.5 -mx-1">
+
+                        <!-- Row 1 (Selected/Active) -->
+                        <div class="group flex items-center gap-2 p-1.5 pr-2.5 bg-gradient-to-b from-[#404D6B] to-[#2B354D] rounded-xl hover:-translate-y-[1px] transition-all cursor-pointer ring-1 ring-[#1A2338] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),_0px_2px_3px_-1px_rgba(0,0,0,0.2),_0px_1px_0px_0px_rgba(25,28,33,0.02),_0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                            <div class="w-12 bg-gradient-to-b from-[#1C2233] to-[#232A3D] py-1 rounded-md text-center text-xs text-white ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">0%</span>
+                            </div>
+                            <div class="flex-1 flex items-center gap-2 bg-gradient-to-b from-[#1C2233] to-[#232A3D] py-1 px-2 rounded-md text-xs text-white ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <div class="w-3 h-3 rounded-[3px] bg-[#F3F4F6] ring-1 ring-black/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),_0_1px_1px_rgba(0,0,0,0.5)]"></div>
+                                <span class="tracking-wide" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">F3F4F6</span>
+                            </div>
+                            <div class="w-12 flex items-center justify-between bg-gradient-to-b from-[#1C2233] to-[#232A3D] py-1 px-2 rounded-md text-xs text-white ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">100</span>
+                                <span class="text-[#7A87A5] text-[10px]" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">%</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-[#7A87A5] hover:text-white px-0.5 active:scale-90 drop-shadow-md"><iconify-icon icon="solar:minus-linear" style="stroke-width: 1.5;" width="12"></iconify-icon></button>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="group flex items-center gap-2 p-1.5 pr-2.5 hover:bg-gradient-to-b hover:from-[#3A3A3A] hover:to-[#2B2B2B] rounded-xl hover:-translate-y-[1px] transition-all cursor-pointer border border-transparent hover:ring-1 hover:ring-black/60 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),_0px_2px_3px_-1px_rgba(0,0,0,0.1),_0px_1px_0px_0px_rgba(25,28,33,0.02),_0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                            <div class="w-12 bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 rounded-md text-center text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">32%</span>
+                            </div>
+                            <div class="flex-1 flex items-center gap-2 bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 px-2 rounded-md text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <div class="w-3 h-3 rounded-[3px] bg-[#F2D574] ring-1 ring-black/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_1px_1px_rgba(0,0,0,0.5)]"></div>
+                                <span class="tracking-wide" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">F2D574</span>
+                            </div>
+                            <div class="w-12 flex items-center justify-between bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 px-2 rounded-md text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">100</span>
+                                <span class="text-[#777] text-[10px]" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">%</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-[#666] hover:text-white px-0.5 active:scale-90"><iconify-icon icon="solar:minus-linear" style="stroke-width: 1.5;" width="12"></iconify-icon></button>
+                            </div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="group flex items-center gap-2 p-1.5 pr-2.5 hover:bg-gradient-to-b hover:from-[#3A3A3A] hover:to-[#2B2B2B] rounded-xl hover:-translate-y-[1px] transition-all cursor-pointer border border-transparent hover:ring-1 hover:ring-black/60 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),_0px_2px_3px_-1px_rgba(0,0,0,0.1),_0px_1px_0px_0px_rgba(25,28,33,0.02),_0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                            <div class="w-12 bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 rounded-md text-center text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">66%</span>
+                            </div>
+                            <div class="flex-1 flex items-center gap-2 bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 px-2 rounded-md text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <div class="w-3 h-3 rounded-[3px] bg-[#E83925] ring-1 ring-black/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_1px_1px_rgba(0,0,0,0.5)]"></div>
+                                <span class="tracking-wide" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">E83925</span>
+                            </div>
+                            <div class="w-12 flex items-center justify-between bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 px-2 rounded-md text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">100</span>
+                                <span class="text-[#777] text-[10px]" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">%</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-[#666] hover:text-white px-0.5 active:scale-90"><iconify-icon icon="solar:minus-linear" style="stroke-width: 1.5;" width="12"></iconify-icon></button>
+                            </div>
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="group flex items-center gap-2 p-1.5 pr-2.5 hover:bg-gradient-to-b hover:from-[#3A3A3A] hover:to-[#2B2B2B] rounded-xl hover:-translate-y-[1px] transition-all cursor-pointer border border-transparent hover:ring-1 hover:ring-black/60 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),_0px_2px_3px_-1px_rgba(0,0,0,0.1),_0px_1px_0px_0px_rgba(25,28,33,0.02),_0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                            <div class="w-12 bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 rounded-md text-center text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">100%</span>
+                            </div>
+                            <div class="flex-1 flex items-center gap-2 bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 px-2 rounded-md text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <div class="w-3 h-3 rounded-[3px] bg-[#1A6AF0] ring-1 ring-black/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_1px_1px_rgba(0,0,0,0.5)]"></div>
+                                <span class="tracking-wide" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">1A6AF0</span>
+                            </div>
+                            <div class="w-12 flex items-center justify-between bg-gradient-to-b from-[#1C1C1C] to-[#262626] py-1 px-2 rounded-md text-xs text-[#EBEBEB] ring-1 ring-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),_0_1px_0_rgba(255,255,255,0.05)]">
+                                <span style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">100</span>
+                                <span class="text-[#777] text-[10px]" style="text-shadow: 0 -1px 0 rgba(0,0,0,0.8);">%</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button class="text-[#666] hover:text-white px-0.5 active:scale-90"><iconify-icon icon="solar:minus-linear" style="stroke-width: 1.5;" width="12"></iconify-icon></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Interactions & Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Masked Staggered Word Reveal on Scroll
+            gsap.to(".masked-word", {
+                scrollTrigger: {
+                    trigger: ".masked-title-container",
+                    start: "top 75%",
+                },
+                y: "0%",
+                duration: 1,
+                stagger: 0.1,
+                ease: "power4.out"
+            });
+
+            // Subtle floating animation for main widget
+            gsap.to(".group", {
+                y: -8,
+                duration: 4.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // Draggable Gradient Stops
+            const track = document.getElementById('gradient-track');
+            const bar = document.getElementById('gradient-bar');
+            const handles = document.querySelectorAll('.gradient-handle');
+            let activeHandle = null;
+
+            handles.forEach(handle => {
+                handle.addEventListener('mousedown', startDrag);
+                handle.addEventListener('touchstart', startDrag, { passive: false });
+            });
+
+            function startDrag(e) {
+                e.preventDefault();
+                activeHandle = e.currentTarget;
+                activeHandle.style.zIndex = '20'; // Bring active handle to front
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('touchmove', drag, { passive: false });
+                document.addEventListener('mouseup', stopDrag);
+                document.addEventListener('touchend', stopDrag);
+            }
+
+            function drag(e) {
+                if (!activeHandle) return;
+                e.preventDefault();
+
+                const rect = track.getBoundingClientRect();
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+
+                let percentage = ((clientX - rect.left) / rect.width) * 100;
+                percentage = Math.max(0, Math.min(100, percentage)); // Clamp 0-100
+
+                activeHandle.style.left = percentage + '%';
+
+                // Update live gradient based on handle positions
+                let stops = Array.from(handles).map(h => ({
+                    color: h.getAttribute('data-color'),
+                    pos: parseFloat(h.style.left)
+                })).sort((a, b) => a.pos - b.pos);
+
+                bar.style.background = `linear-gradient(to right, ${stops.map(s => `${s.color} ${s.pos}%`).join(', ')})`;
+            }
+
+            function stopDrag() {
+                if (activeHandle) activeHandle.style.zIndex = '10';
+                activeHandle = null;
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('touchmove', drag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchend', stopDrag);
+            }
+        });
+
+        // WebGL Background Detail
+        const initWebGL = () => {
+            const container = document.getElementById('webgl-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+                },
+                vertexShader: `
+                    void main() {
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float u_time;
+                    uniform vec2 u_resolution;
+
+                    float random (in vec2 st) {
+                        return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                    }
+                    float noise (in vec2 st) {
+                        vec2 i = floor(st);
+                        vec2 f = fract(st);
+                        float a = random(i);
+                        float b = random(i + vec2(1.0, 0.0));
+                        float c = random(i + vec2(0.0, 1.0));
+                        float d = random(i + vec2(1.0, 1.0));
+                        vec2 u = f * f * (3.0 - 2.0 * f);
+                        return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                    }
+
+                    void main() {
+                        vec2 st = gl_FragCoord.xy/u_resolution.xy;
+                        st.x *= u_resolution.x/u_resolution.y;
+
+                        vec2 pos = vec2(st*3.0);
+                        float n = noise(pos + u_time * 0.2);
+                        n += noise(pos * 2.0 - u_time * 0.3) * 0.5;
+
+                        vec3 color = vec3(0.0);
+                        float intensity = smoothstep(0.2, 0.8, n);
+
+                        gl_FragColor = vec4(vec3(intensity), 1.0);
+                    }
+                `
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            const animate = function (time) {
+                requestAnimationFrame(animate);
+                material.uniforms.u_time.value = time * 0.001;
+                renderer.render(scene, camera);
+            };
+
+            animate(0);
+
+            window.addEventListener('resize', () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                material.uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        try {
+            initWebGL();
+        } catch(e) {
+            console.log("WebGL fallback: disabled");
+        }
+    </script>
+</body>
+</html>

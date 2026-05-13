@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-zinc-950 antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniVault - Advanced Crypto Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Premium Border Gradients */
+        .border-gradient-container {
+            position: relative;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            padding: 1px;
+            border-radius: inherit;
+            z-index: 1;
+        }
+        .border-gradient-container > div {
+            background-color: #0A0E12;
+            border-radius: calc(inherit - 1px);
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Subtle Glow */
+        .glow-accent {
+            box-shadow: 0 0 80px 0 rgba(109, 245, 198, 0.12);
+        }
+
+        /* Hide scrollbar for internal areas */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-zinc-300 min-h-screen overflow-x-hidden selection:bg-[#6df5c6]/30 selection:text-white">
+
+    <!-- Container Lines with Mini Squares -->
+    <div class="fixed inset-0 pointer-events-none z-50 flex justify-center opacity-30">
+        <div class="w-full max-w-7xl h-full border-x border-zinc-800/50 relative">
+            <!-- Top Squares -->
+            <div class="absolute -top-1 -left-1 w-2 h-2 bg-zinc-600"></div>
+            <div class="absolute -top-1 -right-1 w-2 h-2 bg-zinc-600"></div>
+            <!-- Mid Squares -->
+            <div class="absolute top-1/2 -left-1 w-2 h-2 bg-zinc-600 -translate-y-1/2"></div>
+            <div class="absolute top-1/2 -right-1 w-2 h-2 bg-zinc-600 -translate-y-1/2"></div>
+            <!-- Bottom Squares -->
+            <div class="absolute -bottom-1 -left-1 w-2 h-2 bg-zinc-600"></div>
+            <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-zinc-600"></div>
+        </div>
+    </div>
+
+    <!-- Main App Wrapper -->
+    <main class="max-w-[90rem] mx-auto min-h-screen p-4 md:p-8 flex items-center justify-center relative z-10">
+
+        <!-- App Window -->
+        <div class="w-full bg-[#070A0D] rounded-3xl border border-zinc-800/80 overflow-hidden relative shadow-2xl glow-accent">
+
+            <!-- Header -->
+            <header class="flex items-center justify-between px-6 py-5 md:px-10 relative z-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <iconify-icon icon="coolicons:hexagon" class="text-[#6df5c6] text-2xl" stroke-width="1.5"></iconify-icon>
+                    <span class="text-white font-medium text-lg tracking-tight">Omni<span class="text-zinc-500 font-normal italic">Vault</span></span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-1 bg-[#0f1419]/80 backdrop-blur-md p-1 rounded-full border border-zinc-800/50 text-sm font-medium">
+                    <a href="#" class="px-4 py-1.5 rounded-full bg-zinc-800 text-white shadow-sm transition-colors">Dashboard</a>
+                    <a href="#" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition-colors">Yield</a>
+                    <a href="#" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition-colors">Exchange</a>
+                    <a href="#" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition-colors">Institutional</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4 text-sm font-medium">
+                    <div class="hidden md:flex items-center gap-1 text-zinc-400 cursor-pointer hover:text-white transition-colors">
+                        Eng <iconify-icon icon="coolicons:chevron-down" class="text-xs"></iconify-icon>
+                    </div>
+                    <button class="bg-[#6df5c6] text-zinc-950 px-5 py-2 rounded-lg hover:bg-[#5ce0b2] transition-colors shadow-[0_0_15px_rgba(109,245,198,0.2)]">
+                        Enter App
+                    </button>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="relative pt-16 pb-24 md:pt-28 md:pb-32 px-6 md:px-10 flex flex-col items-center">
+
+                <!-- Background Beam Canvas -->
+                <canvas id="beamCanvas" class="absolute top-[20%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[120%] h-[400px] pointer-events-none z-0 opacity-70 mix-blend-screen"></canvas>
+
+                <!-- Central Glow Fallback -->
+                <div class="absolute top-[20%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[1px] bg-gradient-to-r from-transparent via-[#6df5c6] to-transparent shadow-[0_0_50px_rgba(109,245,198,0.6)] z-0"></div>
+
+                <!-- Top Subtitle -->
+                <div class="text-center relative z-10 mb-8">
+                    <iconify-icon icon="coolicons:star" class="text-[#6df5c6] text-xl mb-3 animate-pulse"></iconify-icon>
+                    <p class="text-zinc-400 text-sm md:text-base max-w-sm mx-auto leading-relaxed">
+                        The definitive architecture for modern finance.
+                    </p>
+                </div>
+
+                <!-- Central Typographical Focus -->
+                <div class="w-full max-w-4xl relative z-10 flex flex-col items-center text-center">
+                    <h1 class="text-5xl md:text-7xl leading-[1.05] text-white font-medium tracking-tight mb-8">
+                        <div class="overflow-hidden"><span class="block js-reveal translate-y-full">Orchestrate Your</span></div>
+                        <div class="overflow-hidden"><span class="block js-reveal translate-y-full">Digital Assets</span></div>
+                        <div class="overflow-hidden"><span class="block js-reveal translate-y-full">With Precision</span></div>
+                    </h1>
+
+                    <p class="text-zinc-400 text-sm md:text-base mb-12 max-w-xl mx-auto leading-relaxed">
+                        Consolidate wealth management, execute microsecond latency trades, and access deep liquidity pools across 4,000+ global markets—all secured by institutional-grade custody.
+                    </p>
+
+                    <button class="group relative px-8 py-4 bg-zinc-900 border border-[#6df5c6]/30 rounded-full flex items-center gap-4 hover:border-[#6df5c6] transition-all duration-300 shadow-[0_0_20px_rgba(109,245,198,0.1)] hover:shadow-[0_0_30px_rgba(109,245,198,0.2)] overflow-hidden mb-20">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#6df5c6]/0 via-[#6df5c6]/10 to-[#6df5c6]/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                        <span class="text-white font-medium text-sm relative z-10">Initialize Account</span>
+                        <div class="w-8 h-8 rounded-full bg-[#6df5c6] flex items-center justify-center relative z-10 shadow-[0_0_10px_rgba(109,245,198,0.5)]">
+                            <iconify-icon icon="coolicons:arrow-right" class="text-zinc-950 text-sm"></iconify-icon>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Restructured Density Grid -->
+                <div class="w-full max-w-6xl relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+
+                    <!-- Performance Card -->
+                    <div class="border-gradient-container rounded-3xl group">
+                        <div class="p-8 flex flex-col relative overflow-hidden">
+                            <!-- Inner subtle glow -->
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#6df5c6] rounded-full mix-blend-screen filter blur-[70px] opacity-0 group-hover:opacity-20 transition-opacity duration-700"></div>
+
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[#6df5c6]">
+                                    <iconify-icon icon="coolicons:wallet" class="text-xl"></iconify-icon>
+                                </div>
+                                <div class="inline-flex items-center gap-1.5 bg-zinc-800/60 border border-zinc-700/50 rounded-full px-3 py-1 text-xs text-zinc-300 backdrop-blur-sm">
+                                    0x4A...2F91
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <p class="text-zinc-500 text-xs font-medium mb-2">Total Capital</p>
+                                <h3 class="text-white text-3xl font-medium tracking-tight">$24,592<span class="text-zinc-500 text-xl font-normal">.80</span></h3>
+                            </div>
+
+                            <div class="mt-auto flex gap-3">
+                                <button class="flex-1 bg-zinc-900 hover:bg-zinc-800 transition-colors border border-zinc-800 text-white text-xs font-medium py-3 rounded-xl flex items-center justify-center gap-2">
+                                    Receive <iconify-icon icon="coolicons:arrow-down-right" class="text-zinc-400"></iconify-icon>
+                                </button>
+                                <button class="flex-1 bg-zinc-900 hover:bg-zinc-800 transition-colors border border-zinc-800 text-white text-xs font-medium py-3 rounded-xl flex items-center justify-center gap-2">
+                                    Send <iconify-icon icon="coolicons:arrow-up-right" class="text-zinc-400"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Market Pulse Card -->
+                    <div class="border-gradient-container rounded-3xl group">
+                        <div class="p-8 flex flex-col relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[#6df5c6]">
+                                    <iconify-icon icon="coolicons:chart-bar" class="text-xl"></iconify-icon>
+                                </div>
+                                <div class="text-[#6df5c6] text-xs font-medium bg-[#6df5c6]/10 px-2 py-1 rounded flex items-center gap-1">
+                                    <iconify-icon icon="coolicons:trending-up"></iconify-icon> +14.2%
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <p class="text-zinc-500 text-xs font-medium mb-1">24h Network Volume</p>
+                                <div class="text-white text-lg font-medium tracking-tight">$3.2B USD</div>
+                            </div>
+
+                            <!-- Integrated floating widget style info -->
+                            <div class="mt-auto bg-zinc-900/50 border border-zinc-800/80 rounded-2xl p-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-[#1A1F26] flex items-center justify-center text-white border border-zinc-700/50">
+                                        <iconify-icon icon="coolicons:disc"></iconify-icon>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="text-white text-sm font-medium">Cosmos</div>
+                                        <div class="text-zinc-500 text-xs">ATOM • 14.50</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-white text-sm font-medium">8.245</div>
+                                        <div class="text-red-400 text-xs flex items-center justify-end gap-1">
+                                            <iconify-icon icon="coolicons:arrow-down-right"></iconify-icon> 1.2%
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Institutional Integrity Card -->
+                    <div class="border-gradient-container rounded-3xl group">
+                        <div class="p-8 flex flex-col relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[#6df5c6]">
+                                    <iconify-icon icon="coolicons:shield" class="text-xl"></iconify-icon>
+                                </div>
+                                <div class="inline-flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-full px-3 py-1">
+                                    <iconify-icon icon="coolicons:check-circle" class="text-zinc-400 text-xs"></iconify-icon>
+                                    <span class="text-zinc-300 text-xs font-medium">CertiK Audited</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <h3 class="text-white text-2xl font-medium tracking-tight mb-2">Unbreachable Architecture</h3>
+                                <p class="text-zinc-500 text-sm leading-relaxed">
+                                    Multi-party computation (MPC) combined with hardware isolation protocols ensure absolute asset sovereignty.
+                                </p>
+                            </div>
+
+                            <!-- Chart Area (SVG Adapted from Source) -->
+                            <div class="mt-auto relative h-16 w-full">
+                                <svg viewBox="0 0 200 60" class="w-full h-full overflow-visible">
+                                    <defs>
+                                        <linearGradient id="chartGradientNew" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#6df5c6" stop-opacity="0.15"/>
+                                            <stop offset="100%" stop-color="#6df5c6" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0,60 L0,30 C30,30 40,15 60,20 C80,25 90,40 110,30 C130,20 140,10 160,15 C180,20 190,5 200,0 L200,60 Z" fill="url(#chartGradientNew)"/>
+                                    <path d="M0,30 C30,30 40,15 60,20 C80,25 90,40 110,30 C130,20 140,10 160,15 C180,20 190,5 200,0" fill="none" stroke="#6df5c6" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // GSAP ScrollTrigger Setup for Masked Reveal
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(".js-reveal", {
+            scrollTrigger: {
+                trigger: ".js-reveal",
+                start: "top 90%",
+            },
+            y: "0%",
+            duration: 1.2,
+            ease: "power4.out",
+            stagger: 0.15,
+            delay: 0.1
+        });
+
+        // Simulated WebGL Beam Animation via Canvas
+        const canvas = document.getElementById('beamCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let lines = [];
+        const numLines = 5;
+
+        function resize() {
+            width = canvas.width = canvas.offsetWidth;
+            height = canvas.height = canvas.offsetHeight;
+        }
+
+        class GlowingLine {
+            constructor(index) {
+                this.index = index;
+                this.amplitude = Math.random() * 25 + 10;
+                this.frequency = Math.random() * 0.002 + 0.001;
+                this.speed = Math.random() * 0.015 + 0.005;
+                this.phase = Math.random() * Math.PI * 2;
+                this.color = `rgba(109, 245, 198, ${Math.random() * 0.2 + 0.1})`;
+            }
+
+            draw(time) {
+                ctx.beginPath();
+                ctx.moveTo(0, height / 2);
+
+                for (let x = 0; x < width; x += 5) {
+                    let envelope = Math.sin((x / width) * Math.PI);
+                    let y = height / 2 +
+                            Math.sin(x * this.frequency + time * this.speed + this.phase) *
+                            this.amplitude * envelope;
+                    ctx.lineTo(x, y);
+                }
+
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = (Math.sin(time * 0.05 + this.index) + 1) * 2 + 1;
+
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#6df5c6';
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initLines() {
+            lines = [];
+            for (let i = 0; i < numLines; i++) {
+                lines.push(new GlowingLine(i));
+            }
+        }
+
+        function animate(time) {
+            ctx.clearRect(0, 0, width, height);
+
+            ctx.beginPath();
+            ctx.moveTo(0, height/2);
+            ctx.lineTo(width, height/2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.globalCompositeOperation = 'screen';
+            lines.forEach(line => line.draw(time));
+            ctx.globalCompositeOperation = 'source-over';
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        initLines();
+        requestAnimationFrame(animate);
+
+    </script>
+</body>
+</html>

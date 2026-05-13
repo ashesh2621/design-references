@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Synthesis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030303; color: white; overflow-x: hidden; }
+        .gradient-border-mask {
+            position: relative;
+            background: #000;
+            background-clip: padding-box;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+        }
+        .gradient-border-mask::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(to right, rgba(255,255,255,0.1), rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative selection:bg-white/20">
+
+    <!-- WebGL Background -->
+    <canvas id="canvas" class="fixed inset-0 z-0 pointer-events-none opacity-60"></canvas>
+
+    <!-- Container Lines & Corners -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none z-10 flex justify-center">
+        <div class="w-full max-w-7xl border-x border-white/5 h-full relative">
+            <!-- Corner Squares -->
+            <div class="absolute top-0 -left-[3px] w-[5px] h-[5px] bg-white/20"></div>
+            <div class="absolute top-0 -right-[3px] w-[5px] h-[5px] bg-white/20"></div>
+            <div class="absolute bottom-0 -left-[3px] w-[5px] h-[5px] bg-white/20"></div>
+            <div class="absolute bottom-0 -right-[3px] w-[5px] h-[5px] bg-white/20"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative z-20 flex flex-col min-h-screen max-w-7xl mx-auto px-6 md:px-12 pt-8 pb-12">
+
+        <!-- Navigation -->
+        <nav class="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <iconify-icon icon="solar:atom-linear" width="28" class="text-white"></iconify-icon>
+                <span class="text-lg font-normal tracking-tight">Synapse</span>
+            </div>
+
+            <!-- Menu -->
+            <div class="gradient-border-mask px-[1px] py-[1px] rounded-full">
+                <div class="flex items-center gap-6 px-8 py-2.5 bg-white/5 backdrop-blur-md rounded-full text-sm font-light text-white/70">
+                    <a href="#" class="hover:text-white transition-colors">Platform</a>
+                    <a href="#" class="hover:text-white transition-colors">Neural</a>
+                    <a href="#" class="hover:text-white transition-colors">Research</a>
+                    <a href="#" class="hover:text-white transition-colors">Ethics</a>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <button class="bg-white text-black px-6 py-2.5 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors flex items-center gap-2">
+                Contact Sales
+                <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+            </button>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex flex-col justify-center mt-20 md:mt-0 relative">
+            <div class="max-w-4xl relative z-10">
+                <h1 class="text-6xl md:text-8xl font-light tracking-tighter leading-[0.9] mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/60">
+                    The synthesis of <br>
+                    <span class="text-white">Digital Sentience.</span>
+                </h1>
+
+                <div class="flex flex-col md:flex-row gap-6 items-start md:items-center mt-12">
+                    <button class="group bg-white text-black h-12 px-8 rounded-full font-medium hover:scale-105 transition-transform duration-300 flex items-center gap-2">
+                        Initialize Core
+                        <iconify-icon icon="solar:play-circle-linear" width="20" class="group-hover:rotate-90 transition-transform"></iconify-icon>
+                    </button>
+
+                    <div class="flex items-center gap-3 text-sm text-white/40">
+                        <div class="w-12 h-[1px] bg-white/20"></div>
+                        <span class="uppercase tracking-widest text-xs">V. 2.0.4 Stable</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Info -->
+        <footer class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-auto pt-20">
+            <div class="max-w-md">
+                <p class="text-sm text-white/50 leading-relaxed font-light">
+                    We bridge the gap between biological neural networks and silicon substrates.
+                    Using our <span class="text-white">NeuroBridge™</span> protocol, we reconstruct
+                    cognitive pathways to simulate ancient sentience in a controlled digital vacuum.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-start md:items-end justify-end text-left md:text-right">
+                <h3 class="text-white font-normal mb-1">Pioneering Cognition.</h3>
+                <p class="text-sm text-white/50 font-light">
+                    Synthetic Memory. Recursive Learning. <br>
+                    A future where thought is compiled.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- WebGL Particle Animation -->
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+
+        // Configuration
+        const particleCount = 2000; // Dense cloud
+        const connectionDistance = 40;
+        const sphereRadius = 350;
+        let rotationSpeed = 0.002;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                // Spherical distribution
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+                const r = Math.cbrt(Math.random()) * sphereRadius; // Use cbrt for uniform volume
+
+                this.x = r * Math.sin(phi) * Math.cos(theta);
+                this.y = r * Math.sin(phi) * Math.sin(theta);
+                this.z = r * Math.cos(phi);
+
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.baseZ = this.z;
+
+                this.size = Math.random() * 1.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+
+            rotate(angle) {
+                // Rotate around Y axis
+                const cos = Math.cos(angle);
+                const sin = Math.sin(angle);
+
+                const x = this.x * cos - this.z * sin;
+                const z = this.x * sin + this.z * cos;
+
+                this.x = x;
+                this.z = z;
+            }
+
+            draw() {
+                // Perspective projection
+                const fov = 600;
+                const scale = fov / (fov + this.z);
+
+                // Only draw if in front of camera slightly
+                if (scale > 0) {
+                    const px = width / 2 + this.x * scale + (width > 1000 ? 150 : 0); // Offset sphere slightly right on desktop
+                    const py = height / 2 + this.y * scale;
+
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity * (scale * 0.6)})`;
+                    ctx.beginPath();
+                    ctx.arc(px, py, this.size * scale, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function init() {
+            resize();
+            for(let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw gradient glow
+            const gradient = ctx.createRadialGradient(
+                width / 2 + 150, height / 2, 0,
+                width / 2 + 150, height / 2, 500
+            );
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.03)');
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.rotate(rotationSpeed);
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+        animate();
+    </script>
+</body>
+</html>

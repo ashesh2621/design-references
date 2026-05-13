@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Initialization</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js for WebGL Shader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+                    },
+                    colors: {
+                        app: {
+                            shell: '#EBE9DF',
+                            shellDark: '#D4D2C6',
+                            bezel: '#0A0A0A',
+                            textOuter: '#4A4A48',
+                            textInner: '#F3F4F6',
+                            textMuted: '#A1A1AA',
+                            accent: '#E88D79', // Coral-orange
+                            success: '#8AA2C8', // Cornflower blue as success
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F4F3EE] text-app-textOuter font-sans antialiased min-h-screen flex items-center justify-center relative overflow-hidden selection:bg-app-accent selection:text-white">
+
+    <!-- Directive: Container Lines -->
+    <div class="absolute inset-0 pointer-events-none flex justify-between max-w-[1200px] mx-auto z-0 opacity-30 px-8 hidden lg:flex">
+        <!-- Left Line -->
+        <div class="relative w-[1px] h-full bg-gradient-to-b from-transparent via-[#C2C0B6] to-transparent">
+            <div class="absolute -left-[3px] top-[15%] w-1.5 h-1.5 border border-[#A3A198] bg-[#F4F3EE]"></div>
+            <div class="absolute -left-[3px] bottom-[15%] w-1.5 h-1.5 border border-[#A3A198] bg-[#F4F3EE]"></div>
+        </div>
+
+        <!-- Right Line -->
+        <div class="relative w-[1px] h-full bg-gradient-to-b from-transparent via-[#C2C0B6] to-transparent">
+            <div class="absolute -left-[3px] top-[15%] w-1.5 h-1.5 border border-[#A3A198] bg-[#F4F3EE]"></div>
+            <div class="absolute -left-[3px] bottom-[15%] w-1.5 h-1.5 border border-[#A3A198] bg-[#F4F3EE]"></div>
+        </div>
+    </div>
+
+    <!-- Peripheral Editorial Text -->
+    <div class="absolute top-8 left-8 text-[10px] tracking-widest uppercase text-app-textOuter/60 hidden md:block select-none" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+        Archival Study &middot; 04
+    </div>
+    <div class="absolute bottom-8 right-8 text-[10px] tracking-widest uppercase text-app-textOuter/60 hidden md:block select-none">
+        System Status // Awaiting Input
+    </div>
+
+    <!-- Main Object: Retro-Futurist Monitor Shell -->
+    <div class="relative z-10 w-full max-w-[800px] mx-4 bg-app-shell rounded-[24px] border border-white/50 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),inset_0_2px_4px_rgba(255,255,255,0.8),inset_0_-4px_10px_rgba(0,0,0,0.05)] p-4 md:p-6 flex flex-col transform-gpu" id="hardware-shell">
+
+        <!-- Outer Casing Details -->
+        <div class="w-full flex justify-between items-center mb-4 px-2">
+            <!-- Mac-style Hardware Indicators -->
+            <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F56] shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-[#27C93F] shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]"></div>
+            </div>
+            <div class="text-[10px] tracking-widest uppercase text-app-textOuter/50 font-medium">Terminal Mk.II</div>
+        </div>
+
+        <!-- Bezel -->
+        <div class="w-full bg-app-bezel rounded-[16px] p-2 md:p-3 shadow-[inset_0_4px_20px_rgba(0,0,0,0.8),0_2px_0_rgba(255,255,255,0.5)]">
+
+            <!-- CRT/Glass Screen Interface -->
+            <div class="relative w-full h-full min-h-[500px] max-h-[75vh] rounded-[10px] overflow-hidden flex flex-col shadow-[inset_0_0_40px_rgba(0,0,0,0.5)] bg-black" id="screen-container">
+
+                <!-- WebGL Background Shader Canvas -->
+                <div id="shader-canvas-container" class="absolute inset-0 z-0"></div>
+
+                <!-- Subtle Screen Glare/Reflection -->
+                <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+
+                <!-- Interface Content Scroll Area -->
+                <div class="relative z-20 w-full h-full flex flex-col p-6 md:p-10 overflow-y-auto" style="scrollbar-width: none;">
+
+                    <div class="max-w-xl mx-auto w-full flex flex-col h-full">
+
+                        <!-- Header -->
+                        <div class="mb-10 text-center">
+                            <!-- Directive: Masked Reveal Header -->
+                            <h1 class="text-3xl md:text-4xl font-serif font-medium tracking-tight text-white mb-3 flex flex-wrap justify-center gap-[0.2em]" id="reveal-title">
+                                <span class="overflow-hidden inline-block"><span class="inline-block reveal-word">System</span></span>
+                                <span class="overflow-hidden inline-block"><span class="inline-block reveal-word text-transparent bg-clip-text bg-gradient-to-r from-[#E5A993] to-[#E88D79]">Configuration</span></span>
+                            </h1>
+                            <p class="text-sm text-white/70 font-sans tracking-wide reveal-fade opacity-0">
+                                Required authorizations to initialize optimal operational parameters.
+                            </p>
+                        </div>
+
+                        <!-- Configuration Modules List -->
+                        <div class="flex flex-col gap-4 reveal-fade opacity-0 flex-grow">
+
+                            <!-- Directive: Border Gradients (Applied to all module cards) -->
+
+                            <!-- Module 1 -->
+                            <div class="relative p-[1px] rounded-xl overflow-hidden group">
+                                <span class="absolute inset-0 bg-gradient-to-b from-white/20 to-white/0 opacity-50 group-hover:opacity-100 transition-opacity duration-500"></span>
+                                <div class="relative bg-white/10 backdrop-blur-md rounded-[11px] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+                                    <div class="max-w-[300px]">
+                                        <h3 class="text-sm font-medium text-white mb-1 tracking-wide">Optical Feed Link</h3>
+                                        <p class="text-xs text-white/60 leading-relaxed">
+                                            Grants access to visual capture protocols. A system refresh may be required post-authorization.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <button class="px-4 py-2 bg-black/40 hover:bg-black/60 border border-white/10 rounded-lg text-xs font-medium text-white/90 transition-all duration-300 w-full md:w-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] active:scale-[0.98]">
+                                            Establish Link
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Module 2 -->
+                            <div class="relative p-[1px] rounded-xl overflow-hidden group">
+                                <span class="absolute inset-0 bg-gradient-to-b from-white/20 to-white/0 opacity-50 transition-opacity duration-500"></span>
+                                <div class="relative bg-white/10 backdrop-blur-md rounded-[11px] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+                                    <div class="max-w-[300px]">
+                                        <h3 class="text-sm font-medium text-white mb-1 tracking-wide">Tactile Input Relay</h3>
+                                        <p class="text-xs text-white/60 leading-relaxed">
+                                            Permits monitoring of peripheral inputs and keystroke metrics during active sessions.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <div class="px-3 py-1.5 rounded-lg bg-[#8AA2C8]/10 border border-[#8AA2C8]/30 flex items-center gap-2 w-full md:w-auto justify-center shadow-[inset_0_0_10px_rgba(138,162,200,0.1)]">
+                                            <iconify-icon icon="solar:check-circle-linear" class="text-[#8AA2C8] text-base" style="stroke-width: 1.5;"></iconify-icon>
+                                            <span class="text-xs font-medium text-[#8AA2C8] tracking-wide">Secured</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Module 3 -->
+                            <div class="relative p-[1px] rounded-xl overflow-hidden group">
+                                <span class="absolute inset-0 bg-gradient-to-b from-white/20 to-white/0 opacity-50 group-hover:opacity-100 transition-opacity duration-500"></span>
+                                <div class="relative bg-white/10 backdrop-blur-md rounded-[11px] p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+                                    <div class="max-w-[320px]">
+                                        <h3 class="text-sm font-medium text-white mb-1 tracking-wide">Telemetry Transmission</h3>
+                                        <p class="text-xs text-white/60 leading-relaxed mb-2">
+                                            Aggregates diagnostic data to refine system architecture. Content payloads remain isolated.
+                                        </p>
+                                        <a href="#" class="text-[10px] text-[#E5A993] hover:text-[#E88D79] tracking-wider uppercase transition-colors">Review Protocols</a>
+                                    </div>
+                                    <div class="pt-1 flex justify-end">
+                                        <!-- Custom Toggle -->
+                                        <button id="usage-toggle" class="w-[38px] h-[20px] rounded-full relative transition-all duration-400 bg-app-accent shadow-[0_0_15px_rgba(232,141,121,0.3)] border border-transparent" aria-checked="true" role="switch">
+                                            <div class="absolute top-[2px] bottom-[2px] left-[2px] w-[14px] bg-white rounded-full transition-transform duration-400 transform translate-x-[18px] shadow-sm" id="usage-toggle-knob"></div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Interface Footer -->
+                        <div class="w-full mt-8 pt-6 border-t border-white/10 flex flex-col items-center reveal-fade opacity-0 delay-200">
+
+                            <!-- Custom Checkbox -->
+                            <label class="flex items-center gap-3 cursor-pointer group mb-6">
+                                <div class="relative w-4 h-4">
+                                    <input type="checkbox" id="terms-checkbox" class="peer sr-only" />
+                                    <div class="w-full h-full rounded-[3px] border border-white/30 bg-black/20 peer-checked:bg-app-accent peer-checked:border-app-accent transition-all duration-300 flex items-center justify-center group-hover:border-white/50 backdrop-blur-sm">
+                                        <iconify-icon icon="solar:check-linear" class="text-white text-xs opacity-0 scale-50 peer-checked:opacity-100 peer-checked:scale-100 transition-all duration-300" style="stroke-width: 2;"></iconify-icon>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-normal text-white/60 select-none group-hover:text-white/90 transition-colors tracking-wide">
+                                    I acknowledge the <a href="#" class="text-white/80 hover:text-white underline decoration-white/30 underline-offset-2">Archival Directives</a> and <a href="#" class="text-white/80 hover:text-white underline decoration-white/30 underline-offset-2">Privacy Matrix</a>.
+                                </span>
+                            </label>
+
+                            <!-- Final Action Button wrapped in Directive: Border Gradient -->
+                            <div class="relative p-[1px] rounded-lg w-full max-w-[240px] overflow-hidden group">
+                                <span class="absolute inset-0 bg-gradient-to-b from-white/30 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" id="btn-glow"></span>
+                                <button id="continue-btn" disabled class="relative w-full py-2.5 rounded-[7px] text-xs font-medium text-white/40 bg-black/40 border border-white/10 cursor-not-allowed transition-all duration-500 flex items-center justify-center gap-2 backdrop-blur-md uppercase tracking-widest">
+                                    <iconify-icon icon="solar:lock-keyhole-linear" class="text-sm opacity-50 transition-all duration-300" id="btn-icon" style="stroke-width: 1.5;"></iconify-icon>
+                                    Initialize
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Casing Vents (Decorative) -->
+        <div class="flex justify-center gap-4 mt-4 opacity-30">
+            <div class="w-8 h-1 rounded-full bg-app-bezel shadow-[inset_0_1px_2px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.8)]"></div>
+            <div class="w-8 h-1 rounded-full bg-app-bezel shadow-[inset_0_1px_2px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.8)]"></div>
+            <div class="w-8 h-1 rounded-full bg-app-bezel shadow-[inset_0_1px_2px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.8)]"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- WebGL Atmospheric Shader (Three.js) ---
+        // Creates a slow ambient background drift with muted cornflower, dusty peach, and coral
+        function initShader() {
+            const container = document.getElementById('shader-canvas-container');
+            if(!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+            camera.position.z = 1;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: false, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // optimize performance
+            container.appendChild(renderer.domElement);
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) }
+                },
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float u_time;
+                    varying vec2 vUv;
+
+                    // Palette based on prompt
+                    vec3 cornflower = vec3(0.54, 0.63, 0.78); // #8AA2C8
+                    vec3 peach = vec3(0.89, 0.66, 0.57);      // #E5A993
+                    vec3 coral = vec3(0.90, 0.55, 0.47);      // #E88D79
+                    vec3 charcoal = vec3(0.12, 0.12, 0.14);   // Dark base for depth
+
+                    // Simple 2D noise function
+                    float random (in vec2 st) {
+                        return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                    }
+
+                    void main() {
+                        vec2 uv = vUv;
+
+                        // Slow fluid motion
+                        float t = u_time * 0.15;
+
+                        // Create overlapping sine waves for soft atmospheric drift
+                        float wave1 = sin(uv.x * 3.0 + t) * cos(uv.y * 2.0 - t * 0.8) * 0.5 + 0.5;
+                        float wave2 = cos(uv.x * 2.5 - t * 1.2) * sin(uv.y * 3.5 + t * 0.5) * 0.5 + 0.5;
+                        float wave3 = sin((uv.x + uv.y) * 2.0 + t) * 0.5 + 0.5;
+
+                        // Mix colors based on waves
+                        vec3 color = mix(charcoal, cornflower, wave1 * 0.8 + 0.2); // Base layer
+                        color = mix(color, peach, wave2 * 0.6);                    // Mid layer
+                        color = mix(color, coral, wave3 * 0.4 * wave1);            // Highlight layer
+
+                        // Add very subtle grain to avoid banding and add texture
+                        float grain = (random(uv + u_time) - 0.5) * 0.03;
+                        color += grain;
+
+                        gl_FragColor = vec4(color, 1.0);
+                    }
+                `
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.02;
+                material.uniforms.u_time.value = time;
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                renderer.setSize(width, height);
+                material.uniforms.u_resolution.value.set(width, height);
+            });
+        }
+
+        // --- GSAP Animations ---
+        function initGSAP() {
+            gsap.registerPlugin(ScrollTrigger);
+            const tl = gsap.timeline({ delay: 0.2 });
+
+            // Tactile hardware casing drop-in
+            tl.fromTo("#hardware-shell",
+                { scale: 0.98, opacity: 0, y: 10, rotationX: 2 },
+                { scale: 1, opacity: 1, y: 0, rotationX: 0, duration: 1.2, ease: "power3.out" }
+            );
+
+            // Directive: Masked Word Reveal
+            tl.fromTo(".reveal-word",
+                { y: "110%", rotateZ: 2 },
+                { y: "0%", rotateZ: 0, duration: 1, stagger: 0.15, ease: "power4.out" },
+                "-=0.6"
+            );
+
+            // Fade in glass interface elements sequentially
+            tl.fromTo(".reveal-fade",
+                { opacity: 0, y: 10, filter: "blur(4px)" },
+                { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.15, ease: "power2.out" },
+                "-=0.5"
+            );
+        }
+
+        // --- Interactivity ---
+        function initInteractions() {
+            // Usage Toggle Logic
+            const toggleBtn = document.getElementById('usage-toggle');
+            const toggleKnob = document.getElementById('usage-toggle-knob');
+            let isToggled = true;
+
+            toggleBtn.addEventListener('click', () => {
+                isToggled = !isToggled;
+                toggleBtn.setAttribute('aria-checked', isToggled);
+
+                if (isToggled) {
+                    toggleBtn.classList.remove('bg-white/20', 'shadow-none', 'border-white/10');
+                    toggleBtn.classList.add('bg-app-accent', 'shadow-[0_0_15px_rgba(232,141,121,0.3)]', 'border-transparent');
+                    toggleKnob.style.transform = 'translateX(18px)';
+                    toggleKnob.style.backgroundColor = 'white';
+                } else {
+                    toggleBtn.classList.remove('bg-app-accent', 'shadow-[0_0_15px_rgba(232,141,121,0.3)]', 'border-transparent');
+                    toggleBtn.classList.add('bg-white/20', 'shadow-none', 'border-white/10');
+                    toggleKnob.style.transform = 'translateX(0px)';
+                    toggleKnob.style.backgroundColor = '#E5E7EB'; // slightly dim knob when off
+                }
+            });
+
+            // Checkbox -> Final Action Button State
+            const checkbox = document.getElementById('terms-checkbox');
+            const continueBtn = document.getElementById('continue-btn');
+            const btnIcon = document.getElementById('btn-icon');
+            const btnGlow = document.getElementById('btn-glow');
+
+            checkbox.addEventListener('change', (e) => {
+                if(e.target.checked) {
+                    // Enable State (Glassmorphic glow)
+                    continueBtn.removeAttribute('disabled');
+                    continueBtn.classList.remove('text-white/40', 'bg-black/40', 'cursor-not-allowed');
+                    continueBtn.classList.add('text-white', 'bg-white/20', 'hover:bg-white/30', 'shadow-[0_4px_20px_rgba(0,0,0,0.2)]', 'cursor-pointer');
+                    btnIcon.setAttribute('icon', 'solar:arrow-right-linear');
+                    btnIcon.classList.remove('opacity-50');
+                    btnIcon.classList.add('translate-x-1');
+                    btnGlow.classList.replace('from-white/30', 'from-[#E5A993]/50'); // Match gradient
+                } else {
+                    // Disable State
+                    continueBtn.setAttribute('disabled', 'true');
+                    continueBtn.classList.add('text-white/40', 'bg-black/40', 'cursor-not-allowed');
+                    continueBtn.classList.remove('text-white', 'bg-white/20', 'hover:bg-white/30', 'shadow-[0_4px_20px_rgba(0,0,0,0.2)]', 'cursor-pointer');
+                    btnIcon.setAttribute('icon', 'solar:lock-keyhole-linear');
+                    btnIcon.classList.add('opacity-50');
+                    btnIcon.classList.remove('translate-x-1');
+                    btnGlow.classList.replace('from-[#E5A993]/50', 'from-white/30');
+                }
+            });
+        }
+
+        // Initialize on DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initShader();
+            initGSAP();
+            initInteractions();
+        });
+    </script>
+</body>
+</html>

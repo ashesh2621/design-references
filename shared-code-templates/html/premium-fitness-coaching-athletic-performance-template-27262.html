@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugo Rivera Fitness | Premium Coaching</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--color-bg-dark: #000000;
+--color-bg-base: #111111;
+--color-surface: #1A1A1A;
+--color-glass-bg: rgba(255, 255, 255, 0.03);
+--color-glass-border: rgba(255, 255, 255, 0.07);
+--color-border: #2A2A2A;
+--color-divider: #222222;
+--color-accent: #2563EB;
+--color-text-pri: #FFFFFF;
+--color-text-sec: #A0A0A0;
+--color-text-mut: #555555;
+}
+body {
+font-family: 'Sora', sans-serif;
+background-color: var(--color-bg-dark);
+color: var(--color-text-pri);
+}
+/* Scroll Animations */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+/* Ticker Animation */
+@keyframes scroll {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+.animate-scroll {
+animation: scroll 30s linear infinite;
+}
+.ticker-mask {
+mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+/* Hide Scrollbar for horizontal lists */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/* --- Adapted CTA Button --- */
+.cta-btn {
+cursor: pointer;
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+transition: all 0.25s ease;
+background: var(--color-accent); /* Strict rule: solid background */
+border-radius: 0.75rem;
+border: none;
+padding: 12px 24px;
+min-height: 48px;
+}
+.cta-btn::before {
+content: "";
+position: absolute;
+inset: 1px;
+background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
+border-radius: calc(0.75rem - 1px);
+z-index: 0;
+pointer-events: none;
+}
+.cta-btn:hover {
+box-shadow: 0 0 24px rgba(37, 99, 235, 0.3);
+}
+.cta-btn:active {
+transform: scale(0.97);
+}
+.points_wrapper {
+overflow: hidden;
+width: 100%;
+height: 100%;
+pointer-events: none;
+position: absolute;
+z-index: 1;
+}
+.points_wrapper .point {
+bottom: -10px;
+position: absolute;
+animation: floating-points infinite ease-in-out;
+width: 2px;
+height: 2px;
+background-color: rgba(255,255,255,0.7);
+border-radius: 9999px;
+}
+@keyframes floating-points {
+0% { transform: translateY(0); opacity: 0;}
+20% { opacity: 1; }
+85% { opacity: 0; }
+100% { transform: translateY(-55px); opacity: 0; }
+}
+/* Specific point delays */
+.points_wrapper .point:nth-child(1) { left: 10%; animation-duration: 2.35s; animation-delay: 0.2s; }
+.points_wrapper .point:nth-child(2) { left: 30%; animation-duration: 2.5s; animation-delay: 0.5s; }
+.points_wrapper .point:nth-child(3) { left: 25%; animation-duration: 2.2s; animation-delay: 0.1s; }
+.points_wrapper .point:nth-child(4) { left: 44%; animation-duration: 2.05s; }
+.points_wrapper .point:nth-child(5) { left: 50%; animation-duration: 1.9s; }
+.cta-btn-inner {
+z-index: 2;
+gap: 8px;
+position: relative;
+color: var(--color-text-pri);
+display: inline-flex;
+align-items: center;
+font-weight: 500;
+}
+.cta-btn-inner svg {
+transition: transform 0.3s ease;
+}
+.cta-btn:hover .cta-btn-inner svg {
+transform: translateX(4px);
+}
+/* FAQ Accordion Transitions */
+.faq-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+}
+.faq-item.active .faq-content {
+max-height: 200px; /* Arbitrary large height */
+padding-bottom: 1.5rem;
+}
+.faq-item.active .faq-icon {
+transform: rotate(45deg);
+}
+.faq-item.active {
+border-left-color: var(--color-accent);
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="text-lg selection:bg-[var(--color-accent)] selection:text-white">
+
+
+
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg-dark)]/70 backdrop-blur-xl border-b border-[var(--color-accent)] transition-all duration-300" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1040,&quot;h&quot;:80,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}">
+        <div class="md:px-8 flex h-20 max-w-7xl mr-auto ml-auto pr-6 pl-6 items-center justify-between" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1040,&quot;h&quot;:80,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}">
+    <a href="#" class="flex items-center gap-3 group" bis_size="{&quot;x&quot;:32,&quot;y&quot;:26,&quot;w&quot;:193,&quot;h&quot;:28,&quot;abs_x&quot;:512,&quot;abs_y&quot;:68}">
+        
+        <span class="hidden sm:block text-xl font-semibold tracking-tight" bis_size="{&quot;x&quot;:32,&quot;y&quot;:26,&quot;w&quot;:193,&quot;h&quot;:28,&quot;abs_x&quot;:512,&quot;abs_y&quot;:68}">Hugo Rivera Fitness</span>
+    </a>
+    
+    <div class="hidden md:flex gap-8 text-[var(--color-text-sec)] text-sm font-medium gap-x-8 gap-y-8 items-center" bis_size="{&quot;x&quot;:320,&quot;y&quot;:30,&quot;w&quot;:428,&quot;h&quot;:20,&quot;abs_x&quot;:800,&quot;abs_y&quot;:72}">
+        <a href="/#about-me" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:320,&quot;y&quot;:30,&quot;w&quot;:69,&quot;h&quot;:20,&quot;abs_x&quot;:800,&quot;abs_y&quot;:72}">About Me</a>
+        <a href="#results" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:421,&quot;y&quot;:30,&quot;w&quot;:52,&quot;h&quot;:20,&quot;abs_x&quot;:901,&quot;abs_y&quot;:72}">Results</a>
+        <a href="#faq" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:506,&quot;y&quot;:30,&quot;w&quot;:29,&quot;h&quot;:20,&quot;abs_x&quot;:986,&quot;abs_y&quot;:72}">FAQ</a>
+        <a href="/#buy-book" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:568,&quot;y&quot;:30,&quot;w&quot;:90,&quot;h&quot;:20,&quot;abs_x&quot;:1048,&quot;abs_y&quot;:72}">Buy My Book</a>
+        <a href="#program" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:690,&quot;y&quot;:30,&quot;w&quot;:58,&quot;h&quot;:20,&quot;abs_x&quot;:1170,&quot;abs_y&quot;:72}">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-4" bis_size="{&quot;x&quot;:843,&quot;y&quot;:20,&quot;w&quot;:165,&quot;h&quot;:40,&quot;abs_x&quot;:1323,&quot;abs_y&quot;:62}">
+        <button class="cta-btn hidden sm:inline-flex text-sm py-2 px-4 min-h-[40px]" bis_size="{&quot;x&quot;:843,&quot;y&quot;:20,&quot;w&quot;:165,&quot;h&quot;:40,&quot;abs_x&quot;:1323,&quot;abs_y&quot;:62}">
+            <span class="points_wrapper" bis_size="{&quot;x&quot;:843,&quot;y&quot;:20,&quot;w&quot;:165,&quot;h&quot;:40,&quot;abs_x&quot;:1323,&quot;abs_y&quot;:62}"><i class="point" bis_size="{&quot;x&quot;:860,&quot;y&quot;:68,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:1340,&quot;abs_y&quot;:110}"></i><i class="point" bis_size="{&quot;x&quot;:893,&quot;y&quot;:68,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:1373,&quot;abs_y&quot;:110}"></i><i class="point" bis_size="{&quot;x&quot;:884,&quot;y&quot;:68,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:1364,&quot;abs_y&quot;:110}"></i></span>
+            <span class="cta-btn-inner" bis_size="{&quot;x&quot;:859,&quot;y&quot;:30,&quot;w&quot;:133,&quot;h&quot;:20,&quot;abs_x&quot;:1339,&quot;abs_y&quot;:72}">
+                Book Consultation
+            </span>
+        </button>
+        <button class="md:hidden text-[var(--color-text-pri)] p-2" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"><line x1="4" x2="20" y1="12" y2="12" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"></line><line x1="4" x2="20" y1="6" y2="6" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"></line><line x1="4" x2="20" y1="18" y2="18" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"></line></svg>
+        </button>
+    </div>
+</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex overflow-hidden pt-20 relative items-center justify-center" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1040,&quot;h&quot;:689,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}">
+        <!-- Subtle Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--color-accent)]/20 rounded-full blur-[120px] pointer-events-none" bis_size="{&quot;x&quot;:220,&quot;y&quot;:44,&quot;w&quot;:600,&quot;h&quot;:600,&quot;abs_x&quot;:700,&quot;abs_y&quot;:86}"></div>
+
+        <div class="flex flex-col reveal active z-10 text-center max-w-4xl mr-auto ml-auto pr-6 pl-6 relative items-center" bis_size="{&quot;x&quot;:72,&quot;y&quot;:80,&quot;w&quot;:896,&quot;h&quot;:609,&quot;abs_x&quot;:552,&quot;abs_y&quot;:122}">
+            <div class="inline-flex gap-2 border-[var(--color-glass-border)] text-[var(--color-text-sec)] text-sm font-medium border rounded-full mb-8 pt-1.5 pr-3 pb-1.5 pl-3 gap-x-2 gap-y-2 items-center" bis_size="{&quot;x&quot;:379,&quot;y&quot;:80,&quot;w&quot;:281,&quot;h&quot;:33,&quot;abs_x&quot;:859,&quot;abs_y&quot;:122}">Accepting New Applicants for Q3<span class="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" bis_size="{&quot;x&quot;:640,&quot;y&quot;:92,&quot;w&quot;:8,&quot;h&quot;:8,&quot;abs_x&quot;:1120,&quot;abs_y&quot;:134}"></span></div>
+            
+            <h1 class="md:text-7xl lg:text-8xl leading-[1.05] bg-clip-text text-5xl font-semibold text-transparent tracking-tight bg-gradient-to-b from-white to-[var(--color-text-sec)] mb-8" bis_size="{&quot;x&quot;:96,&quot;y&quot;:145,&quot;w&quot;:848,&quot;h&quot;:192,&quot;abs_x&quot;:576,&quot;abs_y&quot;:187}">
+                Engineer Your Elite Physique.
+            </h1>
+            
+            <p class="md:text-2xl text-[var(--color-text-sec)] leading-relaxed text-xl max-w-2xl mr-auto mb-12 ml-auto" bis_size="{&quot;x&quot;:184,&quot;y&quot;:369,&quot;w&quot;:672,&quot;h&quot;:64,&quot;abs_x&quot;:664,&quot;abs_y&quot;:411}">
+                Data-driven programming and uncompromising accountability for those ready to transcend average.
+            </p>
+
+            <button class="cta-btn text-lg px-8 py-4 mb-16" bis_size="{&quot;x&quot;:384,&quot;y&quot;:481,&quot;w&quot;:272,&quot;h&quot;:60,&quot;abs_x&quot;:864,&quot;abs_y&quot;:523}">
+                <span class="points_wrapper" bis_size="{&quot;x&quot;:384,&quot;y&quot;:481,&quot;w&quot;:272,&quot;h&quot;:60,&quot;abs_x&quot;:864,&quot;abs_y&quot;:523}">
+                    <i class="point" bis_size="{&quot;x&quot;:411,&quot;y&quot;:549,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:891,&quot;abs_y&quot;:591}"></i><i class="point" bis_size="{&quot;x&quot;:465,&quot;y&quot;:549,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:945,&quot;abs_y&quot;:591}"></i><i class="point" bis_size="{&quot;x&quot;:452,&quot;y&quot;:549,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:932,&quot;abs_y&quot;:591}"></i><i class="point" bis_size="{&quot;x&quot;:504,&quot;y&quot;:549,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:984,&quot;abs_y&quot;:591}"></i><i class="point" bis_size="{&quot;x&quot;:520,&quot;y&quot;:549,&quot;w&quot;:2,&quot;h&quot;:2,&quot;abs_x&quot;:1000,&quot;abs_y&quot;:591}"></i>
+                </span>
+                <span class="cta-btn-inner" bis_size="{&quot;x&quot;:416,&quot;y&quot;:497,&quot;w&quot;:208,&quot;h&quot;:28,&quot;abs_x&quot;:896,&quot;abs_y&quot;:539}">
+                    Apply For Coaching
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:604,&quot;y&quot;:501,&quot;w&quot;:20,&quot;h&quot;:20,&quot;abs_x&quot;:1084,&quot;abs_y&quot;:543}" class=""><path d="M5 12h14" bis_size="{&quot;x&quot;:608,&quot;y&quot;:511,&quot;w&quot;:11,&quot;h&quot;:0,&quot;abs_x&quot;:1088,&quot;abs_y&quot;:553}"></path><path d="m12 5 7 7-7 7" bis_size="{&quot;x&quot;:614,&quot;y&quot;:505,&quot;w&quot;:5,&quot;h&quot;:11,&quot;abs_x&quot;:1094,&quot;abs_y&quot;:547}"></path></svg>
+                </span>
+            </button>
+
+            <!-- Social Proof Avatar Row -->
+            <div class="flex flex-col items-center gap-4" bis_size="{&quot;x&quot;:380,&quot;y&quot;:605,&quot;w&quot;:278,&quot;h&quot;:84,&quot;abs_x&quot;:860,&quot;abs_y&quot;:647}">
+                <div class="flex -space-x-4" bis_size="{&quot;x&quot;:432,&quot;y&quot;:605,&quot;w&quot;:176,&quot;h&quot;:48,&quot;abs_x&quot;:912,&quot;abs_y&quot;:647}">
+                    <div class="w-12 h-12 rounded-full border-2 border-[var(--color-bg-dark)] bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-border)]" bis_size="{&quot;x&quot;:432,&quot;y&quot;:605,&quot;w&quot;:48,&quot;h&quot;:48,&quot;abs_x&quot;:912,&quot;abs_y&quot;:647}"></div>
+                    <div class="w-12 h-12 rounded-full border-2 border-[var(--color-bg-dark)] bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-border)]" bis_size="{&quot;x&quot;:464,&quot;y&quot;:605,&quot;w&quot;:48,&quot;h&quot;:48,&quot;abs_x&quot;:944,&quot;abs_y&quot;:647}"></div>
+                    <div class="w-12 h-12 rounded-full border-2 border-[var(--color-bg-dark)] bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-border)]" bis_size="{&quot;x&quot;:496,&quot;y&quot;:605,&quot;w&quot;:48,&quot;h&quot;:48,&quot;abs_x&quot;:976,&quot;abs_y&quot;:647}"></div>
+                    <div class="w-12 h-12 rounded-full border-2 border-[var(--color-bg-dark)] bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-border)]" bis_size="{&quot;x&quot;:528,&quot;y&quot;:605,&quot;w&quot;:48,&quot;h&quot;:48,&quot;abs_x&quot;:1008,&quot;abs_y&quot;:647}"></div>
+                    <div class="w-12 h-12 rounded-full border-2 border-[var(--color-accent)] bg-[var(--color-surface)] flex items-center justify-center text-xs font-medium text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:560,&quot;y&quot;:605,&quot;w&quot;:48,&quot;h&quot;:48,&quot;abs_x&quot;:1040,&quot;abs_y&quot;:647}">
+                        +2k
+                    </div>
+                </div>
+                <p class="text-sm text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:380,&quot;y&quot;:669,&quot;w&quot;:278,&quot;h&quot;:20,&quot;abs_x&quot;:860,&quot;abs_y&quot;:711}">Join over <span class="text-[var(--color-text-pri)] font-medium" bis_size="{&quot;x&quot;:450,&quot;y&quot;:670,&quot;w&quot;:47,&quot;h&quot;:17,&quot;abs_x&quot;:930,&quot;abs_y&quot;:712}">2,100+</span> members transformed</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="border-y border-[var(--color-divider)] bg-[var(--color-surface)] py-12 reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:689,&quot;w&quot;:1040,&quot;h&quot;:173,&quot;abs_x&quot;:480,&quot;abs_y&quot;:731}">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-[var(--color-divider)]" bis_size="{&quot;x&quot;:0,&quot;y&quot;:738,&quot;w&quot;:1040,&quot;h&quot;:76,&quot;abs_x&quot;:480,&quot;abs_y&quot;:780}">
+            <div class="flex flex-col items-center text-center pt-8 md:pt-0" bis_size="{&quot;x&quot;:24,&quot;y&quot;:738,&quot;w&quot;:309,&quot;h&quot;:76,&quot;abs_x&quot;:504,&quot;abs_y&quot;:780}">
+                <span class="text-4xl md:text-5xl font-semibold text-[var(--color-accent)] tracking-tight mb-2" bis_size="{&quot;x&quot;:100,&quot;y&quot;:738,&quot;w&quot;:157,&quot;h&quot;:48,&quot;abs_x&quot;:580,&quot;abs_y&quot;:780}">2,100+</span>
+                <span class="text-sm text-[var(--color-text-sec)] uppercase tracking-wider font-medium" bis_size="{&quot;x&quot;:78,&quot;y&quot;:794,&quot;w&quot;:201,&quot;h&quot;:20,&quot;abs_x&quot;:558,&quot;abs_y&quot;:836}">Members Transformed</span>
+            </div>
+            <div class="flex flex-col items-center text-center pt-8 md:pt-0" bis_size="{&quot;x&quot;:365,&quot;y&quot;:738,&quot;w&quot;:309,&quot;h&quot;:76,&quot;abs_x&quot;:845,&quot;abs_y&quot;:780}">
+                <span class="text-4xl md:text-5xl font-semibold text-[var(--color-accent)] tracking-tight mb-2" bis_size="{&quot;x&quot;:475,&quot;y&quot;:738,&quot;w&quot;:91,&quot;h&quot;:48,&quot;abs_x&quot;:955,&quot;abs_y&quot;:780}">20+</span>
+                <span class="text-sm text-[var(--color-text-sec)] uppercase tracking-wider font-medium" bis_size="{&quot;x&quot;:448,&quot;y&quot;:794,&quot;w&quot;:144,&quot;h&quot;:20,&quot;abs_x&quot;:928,&quot;abs_y&quot;:836}">Years Coaching</span>
+            </div>
+            <div class="flex flex-col items-center text-center pt-8 md:pt-0" bis_size="{&quot;x&quot;:707,&quot;y&quot;:738,&quot;w&quot;:309,&quot;h&quot;:76,&quot;abs_x&quot;:1187,&quot;abs_y&quot;:780}">
+                <span class="text-4xl md:text-5xl font-semibold text-[var(--color-accent)] tracking-tight mb-2" bis_size="{&quot;x&quot;:798,&quot;y&quot;:738,&quot;w&quot;:126,&quot;h&quot;:48,&quot;abs_x&quot;:1278,&quot;abs_y&quot;:780}">500+</span>
+                <span class="text-sm text-[var(--color-text-sec)] uppercase tracking-wider font-medium" bis_size="{&quot;x&quot;:779,&quot;y&quot;:794,&quot;w&quot;:166,&quot;h&quot;:20,&quot;abs_x&quot;:1259,&quot;abs_y&quot;:836}">Competition Titles</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo Ticker -->
+    <section class="py-16 bg-[var(--color-bg-base)] overflow-hidden reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:863,&quot;w&quot;:1040,&quot;h&quot;:208,&quot;abs_x&quot;:480,&quot;abs_y&quot;:905}">
+        <div class="max-w-7xl mx-auto px-6 mb-8 text-center" bis_size="{&quot;x&quot;:0,&quot;y&quot;:927,&quot;w&quot;:1040,&quot;h&quot;:16,&quot;abs_x&quot;:480,&quot;abs_y&quot;:969}">
+            <p class="text-xs text-[var(--color-text-mut)] uppercase tracking-widest font-medium" bis_size="{&quot;x&quot;:24,&quot;y&quot;:927,&quot;w&quot;:992,&quot;h&quot;:16,&quot;abs_x&quot;:504,&quot;abs_y&quot;:969}">Trusted By Athletes Featured In</p>
+        </div>
+        <div class="relative w-full max-w-5xl mx-auto ticker-mask" bis_size="{&quot;x&quot;:8,&quot;y&quot;:975,&quot;w&quot;:1024,&quot;h&quot;:32,&quot;abs_x&quot;:488,&quot;abs_y&quot;:1017}">
+            <div class="flex w-[200%] animate-scroll items-center gap-16 md:gap-24 opacity-40" bis_size="{&quot;x&quot;:8,&quot;y&quot;:975,&quot;w&quot;:2048,&quot;h&quot;:32,&quot;abs_x&quot;:488,&quot;abs_y&quot;:1017}">
+                <!-- Repeated twice for seamless scroll -->
+                <div class="flex gap-16 md:gap-24 items-center shrink-0" bis_size="{&quot;x&quot;:8,&quot;y&quot;:975,&quot;w&quot;:1042,&quot;h&quot;:32,&quot;abs_x&quot;:488,&quot;abs_y&quot;:1017}">
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:8,&quot;y&quot;:975,&quot;w&quot;:168,&quot;h&quot;:32,&quot;abs_x&quot;:488,&quot;abs_y&quot;:1017}">MEN'S HEALTH</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:272,&quot;y&quot;:975,&quot;w&quot;:100,&quot;h&quot;:32,&quot;abs_x&quot;:752,&quot;abs_y&quot;:1017}">OXYGEN</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:468,&quot;y&quot;:975,&quot;w&quot;:216,&quot;h&quot;:32,&quot;abs_x&quot;:948,&quot;abs_y&quot;:1017}">MUSCLE &amp; FITNESS</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:780,&quot;y&quot;:975,&quot;w&quot;:53,&quot;h&quot;:32,&quot;abs_x&quot;:1260,&quot;abs_y&quot;:1017}">FLEX</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:930,&quot;y&quot;:975,&quot;w&quot;:120,&quot;h&quot;:32,&quot;abs_x&quot;:1410,&quot;abs_y&quot;:1017}">IRONMAN</span>
+                </div>
+                <div class="flex gap-16 md:gap-24 items-center shrink-0" bis_size="{&quot;x&quot;:1146,&quot;y&quot;:975,&quot;w&quot;:1042,&quot;h&quot;:32,&quot;abs_x&quot;:1626,&quot;abs_y&quot;:1017}">
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:1146,&quot;y&quot;:975,&quot;w&quot;:168,&quot;h&quot;:32,&quot;abs_x&quot;:1626,&quot;abs_y&quot;:1017}">MEN'S HEALTH</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:1410,&quot;y&quot;:975,&quot;w&quot;:100,&quot;h&quot;:32,&quot;abs_x&quot;:1890,&quot;abs_y&quot;:1017}">OXYGEN</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:1606,&quot;y&quot;:975,&quot;w&quot;:216,&quot;h&quot;:32,&quot;abs_x&quot;:2086,&quot;abs_y&quot;:1017}">MUSCLE &amp; FITNESS</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:1919,&quot;y&quot;:975,&quot;w&quot;:53,&quot;h&quot;:32,&quot;abs_x&quot;:2399,&quot;abs_y&quot;:1017}">FLEX</span>
+                    <span class="text-2xl font-semibold tracking-tighter text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:2068,&quot;y&quot;:975,&quot;w&quot;:120,&quot;h&quot;:32,&quot;abs_x&quot;:2548,&quot;abs_y&quot;:1017}">IRONMAN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adapted Testimonial Section -->
+    <section id="results" class="py-24 overflow-hidden reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:1071,&quot;w&quot;:1040,&quot;h&quot;:826,&quot;abs_x&quot;:480,&quot;abs_y&quot;:1113}">
+        <div class="max-w-7xl mx-auto px-6" bis_size="{&quot;x&quot;:0,&quot;y&quot;:1167,&quot;w&quot;:1040,&quot;h&quot;:634,&quot;abs_x&quot;:480,&quot;abs_y&quot;:1209}">
+            <div class="mb-16 text-center" bis_size="{&quot;x&quot;:24,&quot;y&quot;:1167,&quot;w&quot;:992,&quot;h&quot;:120,&quot;abs_x&quot;:504,&quot;abs_y&quot;:1209}">
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4" bis_size="{&quot;x&quot;:24,&quot;y&quot;:1167,&quot;w&quot;:992,&quot;h&quot;:48,&quot;abs_x&quot;:504,&quot;abs_y&quot;:1209}">Client Highlights</h2>
+                <p class="text-[var(--color-text-sec)] max-w-xl mx-auto" bis_size="{&quot;x&quot;:232,&quot;y&quot;:1231,&quot;w&quot;:576,&quot;h&quot;:56,&quot;abs_x&quot;:712,&quot;abs_y&quot;:1273}">Real people achieving unsustainable goals through sustainable, scientifically-backed protocols.</p>
+            </div>
+
+            <div class="relative flex items-center justify-center" style="min-height: 450px;" bis_size="{&quot;x&quot;:24,&quot;y&quot;:1351,&quot;w&quot;:992,&quot;h&quot;:450,&quot;abs_x&quot;:504,&quot;abs_y&quot;:1393}">
+                <div class="container max-w-full flex justify-center items-center h-full relative" bis_size="{&quot;x&quot;:24,&quot;y&quot;:1576,&quot;w&quot;:992,&quot;h&quot;:0,&quot;abs_x&quot;:504,&quot;abs_y&quot;:1618}">
+                    
+                    <!-- Card 1 (Back) -->
+                    <div class="absolute w-[300px] md:w-[340px] transition-transform duration-500 hover:z-10 hover:scale-105" style="transform: rotate(-10deg) translateX(-10%);" bis_size="{&quot;x&quot;:296,&quot;y&quot;:1419,&quot;w&quot;:381,&quot;h&quot;:325,&quot;abs_x&quot;:776,&quot;abs_y&quot;:1461}">
+                        <div class="bg-[var(--color-surface)] border border-[var(--color-border)] border-t-2 border-t-[var(--color-accent)] rounded-xl p-6 shadow-2xl relative overflow-hidden group" bis_size="{&quot;x&quot;:296,&quot;y&quot;:1419,&quot;w&quot;:381,&quot;h&quot;:325,&quot;abs_x&quot;:776,&quot;abs_y&quot;:1461}">
+                            <div class="absolute inset-0 bg-[var(--color-accent)] opacity-0 group-hover:opacity-5 transition-opacity duration-300" bis_size="{&quot;x&quot;:297,&quot;y&quot;:1421,&quot;w&quot;:379,&quot;h&quot;:322,&quot;abs_x&quot;:777,&quot;abs_y&quot;:1463}"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-accent)] mb-6 opacity-80" bis_size="{&quot;x&quot;:324,&quot;y&quot;:1495,&quot;w&quot;:27,&quot;h&quot;:27,&quot;abs_x&quot;:804,&quot;abs_y&quot;:1537}"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21z" bis_size="{&quot;x&quot;:327,&quot;y&quot;:1500,&quot;w&quot;:11,&quot;h&quot;:19,&quot;abs_x&quot;:807,&quot;abs_y&quot;:1542}"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.5c0 1-.5 1.5-1.5 1.5L17 21z" bis_size="{&quot;x&quot;:339,&quot;y&quot;:1498,&quot;w&quot;:11,&quot;h&quot;:19,&quot;abs_x&quot;:819,&quot;abs_y&quot;:1540}"></path></svg>
+                            <p class="text-sm leading-relaxed text-[var(--color-text-pri)] mb-8" bis_size="{&quot;x&quot;:333,&quot;y&quot;:1496,&quot;w&quot;:301,&quot;h&quot;:140,&quot;abs_x&quot;:813,&quot;abs_y&quot;:1538}">
+                                "The level of detail in the programming is unmatched. I dropped 12% body fat while increasing my lifts. Hugo doesn't guess; he calculates."
+                            </p>
+                            <div class="pt-4 border-t border-[var(--color-divider)] flex items-center justify-between" bis_size="{&quot;x&quot;:354,&quot;y&quot;:1617,&quot;w&quot;:294,&quot;h&quot;:98,&quot;abs_x&quot;:834,&quot;abs_y&quot;:1659}">
+                                <div class="flex items-center gap-3" bis_size="{&quot;x&quot;:357,&quot;y&quot;:1662,&quot;w&quot;:127,&quot;h&quot;:53,&quot;abs_x&quot;:837,&quot;abs_y&quot;:1704}">
+                                    <div class="w-8 h-8 rounded-full bg-[var(--color-border)]" bis_size="{&quot;x&quot;:357,&quot;y&quot;:1678,&quot;w&quot;:37,&quot;h&quot;:37,&quot;abs_x&quot;:837,&quot;abs_y&quot;:1720}"></div>
+                                    <div bis_size="{&quot;x&quot;:400,&quot;y&quot;:1662,&quot;w&quot;:84,&quot;h&quot;:45,&quot;abs_x&quot;:880,&quot;abs_y&quot;:1704}">
+                                        <div class="text-xs font-medium text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:400,&quot;y&quot;:1662,&quot;w&quot;:81,&quot;h&quot;:29,&quot;abs_x&quot;:880,&quot;abs_y&quot;:1704}">Marcus T.</div>
+                                        <div class="text-xs text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:403,&quot;y&quot;:1678,&quot;w&quot;:81,&quot;h&quot;:29,&quot;abs_x&quot;:883,&quot;abs_y&quot;:1720}">Entrepreneur</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Middle) -->
+                    <div class="absolute w-[300px] md:w-[340px] z-10 transition-transform duration-500 hover:z-20 hover:scale-105" style="transform: rotate(0deg);" bis_size="{&quot;x&quot;:350,&quot;y&quot;:1441,&quot;w&quot;:340,&quot;h&quot;:270,&quot;abs_x&quot;:830,&quot;abs_y&quot;:1483}">
+                        <div class="bg-[var(--color-surface)] border border-[var(--color-border)] border-t-2 border-t-[var(--color-accent)] rounded-xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.8)] relative overflow-hidden group" bis_size="{&quot;x&quot;:350,&quot;y&quot;:1441,&quot;w&quot;:340,&quot;h&quot;:270,&quot;abs_x&quot;:830,&quot;abs_y&quot;:1483}">
+                            <div class="absolute inset-0 bg-[var(--color-accent)] opacity-0 group-hover:opacity-5 transition-opacity duration-300" bis_size="{&quot;x&quot;:351,&quot;y&quot;:1442,&quot;w&quot;:338,&quot;h&quot;:267,&quot;abs_x&quot;:831,&quot;abs_y&quot;:1484}"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-accent)] mb-6 opacity-80" bis_size="{&quot;x&quot;:375,&quot;y&quot;:1466,&quot;w&quot;:24,&quot;h&quot;:24,&quot;abs_x&quot;:855,&quot;abs_y&quot;:1508}"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21z" bis_size="{&quot;x&quot;:377,&quot;y&quot;:1469,&quot;w&quot;:8,&quot;h&quot;:18,&quot;abs_x&quot;:857,&quot;abs_y&quot;:1511}"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.5c0 1-.5 1.5-1.5 1.5L17 21z" bis_size="{&quot;x&quot;:389,&quot;y&quot;:1469,&quot;w&quot;:8,&quot;h&quot;:18,&quot;abs_x&quot;:869,&quot;abs_y&quot;:1511}"></path></svg>
+                            <p class="text-sm leading-relaxed text-[var(--color-text-pri)] mb-8" bis_size="{&quot;x&quot;:375,&quot;y&quot;:1514,&quot;w&quot;:290,&quot;h&quot;:91,&quot;abs_x&quot;:855,&quot;abs_y&quot;:1556}">
+                                "I've worked with numerous coaches, but this system is different. It's an education in biomechanics and nutrition. Achieved my pro card in 18 months."
+                            </p>
+                            <div class="pt-4 border-t border-[var(--color-divider)] flex items-center justify-between" bis_size="{&quot;x&quot;:375,&quot;y&quot;:1637,&quot;w&quot;:290,&quot;h&quot;:48,&quot;abs_x&quot;:855,&quot;abs_y&quot;:1679}">
+                                <div class="flex items-center gap-3" bis_size="{&quot;x&quot;:375,&quot;y&quot;:1654,&quot;w&quot;:94,&quot;h&quot;:32,&quot;abs_x&quot;:855,&quot;abs_y&quot;:1696}">
+                                    <div class="w-8 h-8 rounded-full bg-[var(--color-border)]" bis_size="{&quot;x&quot;:375,&quot;y&quot;:1654,&quot;w&quot;:32,&quot;h&quot;:32,&quot;abs_x&quot;:855,&quot;abs_y&quot;:1696}"></div>
+                                    <div bis_size="{&quot;x&quot;:419,&quot;y&quot;:1654,&quot;w&quot;:50,&quot;h&quot;:32,&quot;abs_x&quot;:899,&quot;abs_y&quot;:1696}">
+                                        <div class="text-xs font-medium text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:419,&quot;y&quot;:1654,&quot;w&quot;:50,&quot;h&quot;:16,&quot;abs_x&quot;:899,&quot;abs_y&quot;:1696}">Sarah L.</div>
+                                        <div class="text-xs text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:419,&quot;y&quot;:1670,&quot;w&quot;:50,&quot;h&quot;:16,&quot;abs_x&quot;:899,&quot;abs_y&quot;:1712}">IFBB Pro</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 (Right) -->
+                    <div class="absolute w-[300px] md:w-[340px] transition-transform duration-500 hover:z-10 hover:scale-105" style="transform: rotate(8deg) translateX(10%);" bis_size="{&quot;x&quot;:366,&quot;y&quot;:1423,&quot;w&quot;:374,&quot;h&quot;:314,&quot;abs_x&quot;:846,&quot;abs_y&quot;:1465}">
+                        <div class="bg-[var(--color-surface)] border border-[var(--color-border)] border-t-2 border-t-[var(--color-accent)] rounded-xl p-6 shadow-2xl relative overflow-hidden group" bis_size="{&quot;x&quot;:366,&quot;y&quot;:1423,&quot;w&quot;:374,&quot;h&quot;:314,&quot;abs_x&quot;:846,&quot;abs_y&quot;:1465}">
+                            <div class="absolute inset-0 bg-[var(--color-accent)] opacity-0 group-hover:opacity-5 transition-opacity duration-300" bis_size="{&quot;x&quot;:367,&quot;y&quot;:1425,&quot;w&quot;:372,&quot;h&quot;:312,&quot;abs_x&quot;:847,&quot;abs_y&quot;:1467}"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-accent)] mb-6 opacity-80" bis_size="{&quot;x&quot;:422,&quot;y&quot;:1452,&quot;w&quot;:27,&quot;h&quot;:27,&quot;abs_x&quot;:902,&quot;abs_y&quot;:1494}"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1.5.5 1.5 1.5L5 21z" bis_size="{&quot;x&quot;:424,&quot;y&quot;:1455,&quot;w&quot;:10,&quot;h&quot;:18,&quot;abs_x&quot;:904,&quot;abs_y&quot;:1497}"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.5c0 1-.5 1.5-1.5 1.5L17 21z" bis_size="{&quot;x&quot;:436,&quot;y&quot;:1457,&quot;w&quot;:10,&quot;h&quot;:18,&quot;abs_x&quot;:916,&quot;abs_y&quot;:1499}"></path></svg>
+                            <p class="text-sm leading-relaxed text-[var(--color-text-pri)] mb-8" bis_size="{&quot;x&quot;:406,&quot;y&quot;:1499,&quot;w&quot;:300,&quot;h&quot;:130,&quot;abs_x&quot;:886,&quot;abs_y&quot;:1541}">
+                                "Accountability is the name of the game here. You aren't just given a spreadsheet; you are guided daily. Completely rewired my habits."
+                            </p>
+                            <div class="pt-4 border-t border-[var(--color-divider)] flex items-center justify-between" bis_size="{&quot;x&quot;:394,&quot;y&quot;:1621,&quot;w&quot;:294,&quot;h&quot;:88,&quot;abs_x&quot;:874,&quot;abs_y&quot;:1663}">
+                                <div class="flex items-center gap-3" bis_size="{&quot;x&quot;:394,&quot;y&quot;:1638,&quot;w&quot;:106,&quot;h&quot;:45,&quot;abs_x&quot;:874,&quot;abs_y&quot;:1680}">
+                                    <div class="w-8 h-8 rounded-full bg-[var(--color-border)]" bis_size="{&quot;x&quot;:394,&quot;y&quot;:1638,&quot;w&quot;:36,&quot;h&quot;:36,&quot;abs_x&quot;:874,&quot;abs_y&quot;:1680}"></div>
+                                    <div bis_size="{&quot;x&quot;:438,&quot;y&quot;:1644,&quot;w&quot;:62,&quot;h&quot;:39,&quot;abs_x&quot;:918,&quot;abs_y&quot;:1686}">
+                                        <div class="text-xs font-medium text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:440,&quot;y&quot;:1644,&quot;w&quot;:60,&quot;h&quot;:24,&quot;abs_x&quot;:920,&quot;abs_y&quot;:1686}">James C.</div>
+                                        <div class="text-xs text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:438,&quot;y&quot;:1660,&quot;w&quot;:60,&quot;h&quot;:24,&quot;abs_x&quot;:918,&quot;abs_y&quot;:1702}">Executive</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-24 bg-[var(--color-bg-base)] reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:1897,&quot;w&quot;:1040,&quot;h&quot;:878,&quot;abs_x&quot;:480,&quot;abs_y&quot;:1939}">
+        <div class="max-w-6xl mx-auto px-6" bis_size="{&quot;x&quot;:0,&quot;y&quot;:1993,&quot;w&quot;:1040,&quot;h&quot;:686,&quot;abs_x&quot;:480,&quot;abs_y&quot;:2035}">
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-center mb-16" bis_size="{&quot;x&quot;:24,&quot;y&quot;:1993,&quot;w&quot;:992,&quot;h&quot;:40,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2035}">The Distinction is Obvious.</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-stretch" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2097,&quot;w&quot;:992,&quot;h&quot;:410,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2139}">
+                <!-- Average Card -->
+                <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 md:p-10 flex flex-col opacity-80" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2097,&quot;w&quot;:472,&quot;h&quot;:410,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2139}">
+                    <h3 class="text-xl font-medium text-[var(--color-text-sec)] mb-8 pb-4 border-b border-[var(--color-divider)]" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2138,&quot;w&quot;:390,&quot;h&quot;:44,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2180}">The Average Gym-Goer</h3>
+                    <ul class="space-y-5 flex-1 text-[var(--color-text-sec)] text-base" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2214,&quot;w&quot;:390,&quot;h&quot;:252,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2256}">
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2214,&quot;w&quot;:390,&quot;h&quot;:48,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2256}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-text-mut)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2218,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2260}"><path d="M18 6 6 18" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2223,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2265}"></path><path d="m6 6 12 12" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2223,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2265}"></path></svg>
+                            Follows generic templates downloaded from influencers.
+                        </li>
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2282,&quot;w&quot;:390,&quot;h&quot;:48,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2324}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-text-mut)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2286,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2328}"><path d="M18 6 6 18" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2291,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2333}"></path><path d="m6 6 12 12" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2291,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2333}"></path></svg>
+                            Guesses their daily macro intake and caloric expenditure.
+                        </li>
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2350,&quot;w&quot;:390,&quot;h&quot;:48,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2392}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-text-mut)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2354,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2396}"><path d="M18 6 6 18" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2359,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2401}"></path><path d="m6 6 12 12" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2359,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2401}"></path></svg>
+                            Hits plateaus and assumes they need to "work harder."
+                        </li>
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2418,&quot;w&quot;:390,&quot;h&quot;:48,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2460}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-text-mut)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:64,&quot;y&quot;:2422,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:544,&quot;abs_y&quot;:2464}"><path d="M18 6 6 18" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2427,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2469}"></path><path d="m6 6 12 12" bis_size="{&quot;x&quot;:69,&quot;y&quot;:2427,&quot;w&quot;:9,&quot;h&quot;:9,&quot;abs_x&quot;:549,&quot;abs_y&quot;:2469}"></path></svg>
+                            Relies solely on motivation, leading to inconsistent routines.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Athlete Card -->
+                <div class="bg-[var(--color-surface)] border border-[var(--color-border)] border-l-4 border-l-[var(--color-accent)] rounded-2xl p-8 md:p-10 flex flex-col relative shadow-[0_0_30px_rgba(37,99,235,0.05)]" bis_size="{&quot;x&quot;:544,&quot;y&quot;:2097,&quot;w&quot;:472,&quot;h&quot;:410,&quot;abs_x&quot;:1024,&quot;abs_y&quot;:2139}">
+                    <h3 class="text-xl font-medium text-[var(--color-text-pri)] mb-8 pb-4 border-b border-[var(--color-divider)]" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2138,&quot;w&quot;:387,&quot;h&quot;:44,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2180}">The Hugo Rivera Athlete</h3>
+                    <ul class="space-y-5 flex-1 text-base text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2214,&quot;w&quot;:387,&quot;h&quot;:252,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2256}">
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2214,&quot;w&quot;:387,&quot;h&quot;:48,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2256}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-accent)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2218,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2260}"><polyline points="20 6 9 17 4 12" bis_size="{&quot;x&quot;:591,&quot;y&quot;:2223,&quot;w&quot;:12,&quot;h&quot;:8,&quot;abs_x&quot;:1071,&quot;abs_y&quot;:2265}"></polyline></svg>
+                            Executes a phase-specific protocol designed for their specific biomechanics.
+                        </li>
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2282,&quot;w&quot;:387,&quot;h&quot;:48,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2324}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-accent)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2286,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2328}"><polyline points="20 6 9 17 4 12" bis_size="{&quot;x&quot;:591,&quot;y&quot;:2291,&quot;w&quot;:12,&quot;h&quot;:8,&quot;abs_x&quot;:1071,&quot;abs_y&quot;:2333}"></polyline></svg>
+                            Tracks precise metabolic markers to ensure constant progressive overload.
+                        </li>
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2350,&quot;w&quot;:387,&quot;h&quot;:48,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2392}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-accent)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2354,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2396}"><polyline points="20 6 9 17 4 12" bis_size="{&quot;x&quot;:591,&quot;y&quot;:2359,&quot;w&quot;:12,&quot;h&quot;:8,&quot;abs_x&quot;:1071,&quot;abs_y&quot;:2401}"></polyline></svg>
+                            Utilizes data analysis to pivot instantly when adaptation slows.
+                        </li>
+                        <li class="flex items-start gap-3" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2418,&quot;w&quot;:387,&quot;h&quot;:48,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2460}">
+                            <svg class="shrink-0 mt-1 text-[var(--color-accent)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:588,&quot;y&quot;:2422,&quot;w&quot;:18,&quot;h&quot;:18,&quot;abs_x&quot;:1068,&quot;abs_y&quot;:2464}"><polyline points="20 6 9 17 4 12" bis_size="{&quot;x&quot;:591,&quot;y&quot;:2427,&quot;w&quot;:12,&quot;h&quot;:8,&quot;abs_x&quot;:1071,&quot;abs_y&quot;:2469}"></polyline></svg>
+                            Operates entirely on discipline and systemic accountability frameworks.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2571,&quot;w&quot;:992,&quot;h&quot;:108,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2613}">
+                <p class="text-xl font-medium mb-8" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2571,&quot;w&quot;:992,&quot;h&quot;:28,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2613}">Stop guessing. Start executing.</p>
+                <button class="cta-btn text-base px-6 py-3" bis_size="{&quot;x&quot;:409,&quot;y&quot;:2631,&quot;w&quot;:222,&quot;h&quot;:48,&quot;abs_x&quot;:889,&quot;abs_y&quot;:2673}">
+                    <span class="cta-btn-inner" bis_size="{&quot;x&quot;:433,&quot;y&quot;:2643,&quot;w&quot;:174,&quot;h&quot;:24,&quot;abs_x&quot;:913,&quot;abs_y&quot;:2685}">View Program Details</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / What You Get -->
+    <section id="program" class="py-24 overflow-hidden reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:2775,&quot;w&quot;:1040,&quot;h&quot;:716,&quot;abs_x&quot;:480,&quot;abs_y&quot;:2817}">
+        <div class="max-w-7xl mx-auto px-6 mb-12" bis_size="{&quot;x&quot;:0,&quot;y&quot;:2871,&quot;w&quot;:1040,&quot;h&quot;:144,&quot;abs_x&quot;:480,&quot;abs_y&quot;:2913}">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-2 block" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2871,&quot;w&quot;:992,&quot;h&quot;:16,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2913}">The Architecture</span>
+            <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2895,&quot;w&quot;:992,&quot;h&quot;:48,&quot;abs_x&quot;:504,&quot;abs_y&quot;:2937}">What You Get Inside.</h2>
+            <p class="text-[var(--color-text-sec)] max-w-xl" bis_size="{&quot;x&quot;:24,&quot;y&quot;:2959,&quot;w&quot;:576,&quot;h&quot;:56,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3001}">A comprehensive ecosystem engineered to remove friction from your transformation.</p>
+        </div>
+
+        <!-- Horizontal Scroll Area -->
+        <div class="flex overflow-x-auto gap-6 px-6 pb-12 no-scrollbar snap-x snap-mandatory" bis_size="{&quot;x&quot;:0,&quot;y&quot;:3063,&quot;w&quot;:1040,&quot;h&quot;:332,&quot;abs_x&quot;:480,&quot;abs_y&quot;:3105}">
+            <!-- Space element to align with max-w-7xl -->
+            <div class="shrink-0 w-0 md:w-[calc((100vw-80rem)/2)] hidden xl:block" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"></div>
+            
+            <!-- Card 1 -->
+            <div class="w-80 shrink-0 snap-center bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 hover:border-[var(--color-accent)]/50 transition-colors group" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3063,&quot;w&quot;:320,&quot;h&quot;:284,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3105}">
+                <div class="w-16 h-16 rounded-2xl bg-[var(--color-bg-dark)] border border-[var(--color-border)] flex items-center justify-center mb-6 group-hover:border-[var(--color-accent)]/30 transition-colors" bis_size="{&quot;x&quot;:56,&quot;y&quot;:3096,&quot;w&quot;:64,&quot;h&quot;:64,&quot;abs_x&quot;:536,&quot;abs_y&quot;:3138}">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:74,&quot;y&quot;:3114,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:554,&quot;abs_y&quot;:3156}"><path d="M22 12h-4l-3 9L9 3l-3 9H2" bis_size="{&quot;x&quot;:77,&quot;y&quot;:3117,&quot;w&quot;:23,&quot;h&quot;:21,&quot;abs_x&quot;:557,&quot;abs_y&quot;:3159}"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-[var(--color-text-pri)] mb-3" bis_size="{&quot;x&quot;:56,&quot;y&quot;:3184,&quot;w&quot;:254,&quot;h&quot;:28,&quot;abs_x&quot;:536,&quot;abs_y&quot;:3226}">Custom Training Block</h3>
+                <p class="text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:56,&quot;y&quot;:3224,&quot;w&quot;:254,&quot;h&quot;:91,&quot;abs_x&quot;:536,&quot;abs_y&quot;:3266}">Periodized programming built specifically for your anatomy, available equipment, and exact goal timeline.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="w-80 shrink-0 snap-center bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 hover:border-[var(--color-accent)]/50 transition-colors group" bis_size="{&quot;x&quot;:368,&quot;y&quot;:3063,&quot;w&quot;:320,&quot;h&quot;:284,&quot;abs_x&quot;:848,&quot;abs_y&quot;:3105}">
+                <div class="w-16 h-16 rounded-2xl bg-[var(--color-bg-dark)] border border-[var(--color-border)] flex items-center justify-center mb-6 group-hover:border-[var(--color-accent)]/30 transition-colors" bis_size="{&quot;x&quot;:400,&quot;y&quot;:3096,&quot;w&quot;:64,&quot;h&quot;:64,&quot;abs_x&quot;:880,&quot;abs_y&quot;:3138}">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:418,&quot;y&quot;:3114,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:898,&quot;abs_y&quot;:3156}"><path d="m11 17 2 2a1 1 0 1 0 3-3" bis_size="{&quot;x&quot;:431,&quot;y&quot;:3133,&quot;w&quot;:6,&quot;h&quot;:4,&quot;abs_x&quot;:911,&quot;abs_y&quot;:3175}"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" bis_size="{&quot;x&quot;:426,&quot;y&quot;:3117,&quot;w&quot;:16,&quot;h&quot;:16,&quot;abs_x&quot;:906,&quot;abs_y&quot;:3159}"></path><path d="m21 3 1 11h-2" bis_size="{&quot;x&quot;:442,&quot;y&quot;:3117,&quot;w&quot;:2,&quot;h&quot;:12,&quot;abs_x&quot;:922,&quot;abs_y&quot;:3159}"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3z" bis_size="{&quot;x&quot;:421,&quot;y&quot;:3117,&quot;w&quot;:11,&quot;h&quot;:21,&quot;abs_x&quot;:901,&quot;abs_y&quot;:3159}"></path><path d="M3 4h8s-.50 2.5-5 2.5H3" bis_size="{&quot;x&quot;:422,&quot;y&quot;:3119,&quot;w&quot;:9,&quot;h&quot;:2,&quot;abs_x&quot;:902,&quot;abs_y&quot;:3161}"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-[var(--color-text-pri)] mb-3" bis_size="{&quot;x&quot;:400,&quot;y&quot;:3184,&quot;w&quot;:254,&quot;h&quot;:28,&quot;abs_x&quot;:880,&quot;abs_y&quot;:3226}">Metabolic Nutrition</h3>
+                <p class="text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:400,&quot;y&quot;:3224,&quot;w&quot;:254,&quot;h&quot;:68,&quot;abs_x&quot;:880,&quot;abs_y&quot;:3266}">Dynamic macro protocols that adjust weekly based on your biofeedback and rate of progress.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="w-80 shrink-0 snap-center bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 hover:border-[var(--color-accent)]/50 transition-colors group" bis_size="{&quot;x&quot;:712,&quot;y&quot;:3063,&quot;w&quot;:320,&quot;h&quot;:284,&quot;abs_x&quot;:1192,&quot;abs_y&quot;:3105}">
+                <div class="w-16 h-16 rounded-2xl bg-[var(--color-bg-dark)] border border-[var(--color-border)] flex items-center justify-center mb-6 group-hover:border-[var(--color-accent)]/30 transition-colors" bis_size="{&quot;x&quot;:744,&quot;y&quot;:3096,&quot;w&quot;:64,&quot;h&quot;:64,&quot;abs_x&quot;:1224,&quot;abs_y&quot;:3138}">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:762,&quot;y&quot;:3114,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:1242,&quot;abs_y&quot;:3156}"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" bis_size="{&quot;x&quot;:765,&quot;y&quot;:3116,&quot;w&quot;:23,&quot;h&quot;:23,&quot;abs_x&quot;:1245,&quot;abs_y&quot;:3158}"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-[var(--color-text-pri)] mb-3" bis_size="{&quot;x&quot;:744,&quot;y&quot;:3184,&quot;w&quot;:254,&quot;h&quot;:28,&quot;abs_x&quot;:1224,&quot;abs_y&quot;:3226}">1-on-1 Strategy Calls</h3>
+                <p class="text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:744,&quot;y&quot;:3224,&quot;w&quot;:254,&quot;h&quot;:68,&quot;abs_x&quot;:1224,&quot;abs_y&quot;:3266}">Direct access logic sessions to troubleshoot plateaus, refine form, and realign mindset.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="w-80 shrink-0 snap-center bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 hover:border-[var(--color-accent)]/50 transition-colors group" bis_size="{&quot;x&quot;:1056,&quot;y&quot;:3063,&quot;w&quot;:320,&quot;h&quot;:284,&quot;abs_x&quot;:1536,&quot;abs_y&quot;:3105}">
+                <div class="w-16 h-16 rounded-2xl bg-[var(--color-bg-dark)] border border-[var(--color-border)] flex items-center justify-center mb-6 group-hover:border-[var(--color-accent)]/30 transition-colors" bis_size="{&quot;x&quot;:1088,&quot;y&quot;:3096,&quot;w&quot;:64,&quot;h&quot;:64,&quot;abs_x&quot;:1568,&quot;abs_y&quot;:3138}">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:1106,&quot;y&quot;:3114,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:1586,&quot;abs_y&quot;:3156}"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" bis_size="{&quot;x&quot;:1110,&quot;y&quot;:3119,&quot;w&quot;:21,&quot;h&quot;:21,&quot;abs_x&quot;:1590,&quot;abs_y&quot;:3161}"></rect><line x1="16" x2="16" y1="2" y2="6" bis_size="{&quot;x&quot;:1125,&quot;y&quot;:3116,&quot;w&quot;:0,&quot;h&quot;:4,&quot;abs_x&quot;:1605,&quot;abs_y&quot;:3158}"></line><line x1="8" x2="8" y1="2" y2="6" bis_size="{&quot;x&quot;:1116,&quot;y&quot;:3116,&quot;w&quot;:0,&quot;h&quot;:4,&quot;abs_x&quot;:1596,&quot;abs_y&quot;:3158}"></line><line x1="3" x2="21" y1="10" y2="10" bis_size="{&quot;x&quot;:1110,&quot;y&quot;:3126,&quot;w&quot;:21,&quot;h&quot;:0,&quot;abs_x&quot;:1590,&quot;abs_y&quot;:3168}"></line><path d="M8 14h.01" bis_size="{&quot;x&quot;:1116,&quot;y&quot;:3130,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:1596,&quot;abs_y&quot;:3172}"></path><path d="M12 14h.01" bis_size="{&quot;x&quot;:1120,&quot;y&quot;:3130,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:1600,&quot;abs_y&quot;:3172}"></path><path d="M16 14h.01" bis_size="{&quot;x&quot;:1125,&quot;y&quot;:3130,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:1605,&quot;abs_y&quot;:3172}"></path><path d="M8 18h.01" bis_size="{&quot;x&quot;:1116,&quot;y&quot;:3135,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:1596,&quot;abs_y&quot;:3177}"></path><path d="M12 18h.01" bis_size="{&quot;x&quot;:1120,&quot;y&quot;:3135,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:1600,&quot;abs_y&quot;:3177}"></path><path d="M16 18h.01" bis_size="{&quot;x&quot;:1125,&quot;y&quot;:3135,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:1605,&quot;abs_y&quot;:3177}"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-[var(--color-text-pri)] mb-3" bis_size="{&quot;x&quot;:1088,&quot;y&quot;:3184,&quot;w&quot;:254,&quot;h&quot;:28,&quot;abs_x&quot;:1568,&quot;abs_y&quot;:3226}">Weekly Audits</h3>
+                <p class="text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:1088,&quot;y&quot;:3224,&quot;w&quot;:254,&quot;h&quot;:68,&quot;abs_x&quot;:1568,&quot;abs_y&quot;:3266}">Rigorous weekend check-ins reviewing metrics, video form, and subjective fatigue indicators.</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="w-80 shrink-0 snap-center bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 hover:border-[var(--color-accent)]/50 transition-colors group" bis_size="{&quot;x&quot;:1400,&quot;y&quot;:3063,&quot;w&quot;:320,&quot;h&quot;:284,&quot;abs_x&quot;:1880,&quot;abs_y&quot;:3105}">
+                <div class="w-16 h-16 rounded-2xl bg-[var(--color-bg-dark)] border border-[var(--color-border)] flex items-center justify-center mb-6 group-hover:border-[var(--color-accent)]/30 transition-colors" bis_size="{&quot;x&quot;:1432,&quot;y&quot;:3096,&quot;w&quot;:64,&quot;h&quot;:64,&quot;abs_x&quot;:1912,&quot;abs_y&quot;:3138}">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:1450,&quot;y&quot;:3114,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:1930,&quot;abs_y&quot;:3156}"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" bis_size="{&quot;x&quot;:1455,&quot;y&quot;:3116,&quot;w&quot;:18,&quot;h&quot;:23,&quot;abs_x&quot;:1935,&quot;abs_y&quot;:3158}"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-[var(--color-text-pri)] mb-3" bis_size="{&quot;x&quot;:1432,&quot;y&quot;:3184,&quot;w&quot;:254,&quot;h&quot;:28,&quot;abs_x&quot;:1912,&quot;abs_y&quot;:3226}">Inner Circle Access</h3>
+                <p class="text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:1432,&quot;y&quot;:3224,&quot;w&quot;:254,&quot;h&quot;:68,&quot;abs_x&quot;:1912,&quot;abs_y&quot;:3266}">Private community of high-performing individuals sharing data, resources, and accountability.</p>
+            </div>
+            
+            <!-- End Spacer -->
+            <div class="shrink-0 w-6 md:w-[calc((100vw-80rem)/2)] hidden xl:block" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"></div>
+        </div>
+    </section>
+
+    <!-- Video Grid / Case Studies -->
+    <section class="py-24 bg-[var(--color-bg-base)] reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:3492,&quot;w&quot;:1040,&quot;h&quot;:549,&quot;abs_x&quot;:480,&quot;abs_y&quot;:3534}">
+        <div class="max-w-7xl mx-auto px-6" bis_size="{&quot;x&quot;:0,&quot;y&quot;:3588,&quot;w&quot;:1040,&quot;h&quot;:357,&quot;abs_x&quot;:480,&quot;abs_y&quot;:3630}">
+            <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3588,&quot;w&quot;:992,&quot;h&quot;:64,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3630}">
+                <div bis_size="{&quot;x&quot;:24,&quot;y&quot;:3588,&quot;w&quot;:396,&quot;h&quot;:64,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3630}" class="">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-mut)] mb-2 block" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3588,&quot;w&quot;:396,&quot;h&quot;:16,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3630}">Case Studies</span>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3612,&quot;w&quot;:396,&quot;h&quot;:40,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3654}">Real People. Real Data.</h2>
+                </div>
+                <button class="text-sm text-[var(--color-text-sec)] hover:text-[var(--color-text-pri)] transition-colors flex items-center gap-2" bis_size="{&quot;x&quot;:840,&quot;y&quot;:3632,&quot;w&quot;:176,&quot;h&quot;:20,&quot;abs_x&quot;:1320,&quot;abs_y&quot;:3674}">
+                    View All Case Studies
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:1000,&quot;y&quot;:3634,&quot;w&quot;:16,&quot;h&quot;:16,&quot;abs_x&quot;:1480,&quot;abs_y&quot;:3676}"><path d="M5 12h14" bis_size="{&quot;x&quot;:1004,&quot;y&quot;:3642,&quot;w&quot;:9,&quot;h&quot;:0,&quot;abs_x&quot;:1484,&quot;abs_y&quot;:3684}"></path><path d="m12 5 7 7-7 7" bis_size="{&quot;x&quot;:1008,&quot;y&quot;:3637,&quot;w&quot;:4,&quot;h&quot;:9,&quot;abs_x&quot;:1488,&quot;abs_y&quot;:3679}"></path></svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3700,&quot;w&quot;:992,&quot;h&quot;:245,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3742}">
+                <!-- Video Tile 1 -->
+                <div class="group cursor-pointer" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3700,&quot;w&quot;:314,&quot;h&quot;:245,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3742}">
+                    <div class="aspect-video bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-bg-dark)] border border-[var(--color-border)] rounded-xl relative overflow-hidden mb-4 group-hover:border-[var(--color-accent)] transition-colors duration-300" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3700,&quot;w&quot;:314,&quot;h&quot;:177,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3742}">
+                        <div class="absolute inset-0 flex items-center justify-center" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3701,&quot;w&quot;:313,&quot;h&quot;:175,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3743}">
+                            <div class="w-14 h-14 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-[var(--color-accent)]/80 transition-all duration-300" bis_size="{&quot;x&quot;:153,&quot;y&quot;:3760,&quot;w&quot;:56,&quot;h&quot;:56,&quot;abs_x&quot;:633,&quot;abs_y&quot;:3802}">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:169,&quot;y&quot;:3776,&quot;w&quot;:24,&quot;h&quot;:24,&quot;abs_x&quot;:649,&quot;abs_y&quot;:3818}"><polygon points="5 3 19 12 5 21 5 3" bis_size="{&quot;x&quot;:174,&quot;y&quot;:3779,&quot;w&quot;:14,&quot;h&quot;:18,&quot;abs_x&quot;:654,&quot;abs_y&quot;:3821}"></polygon></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="font-medium text-[var(--color-text-pri)] mb-1" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3893,&quot;w&quot;:314,&quot;h&quot;:28,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3935}">From Skinny-Fat to Stage Ready</h4>
+                    <p class="text-sm text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:24,&quot;y&quot;:3925,&quot;w&quot;:314,&quot;h&quot;:20,&quot;abs_x&quot;:504,&quot;abs_y&quot;:3967}">David M. — 24 Week Transformation</p>
+                </div>
+
+                <!-- Video Tile 2 -->
+                <div class="group cursor-pointer" bis_size="{&quot;x&quot;:362,&quot;y&quot;:3700,&quot;w&quot;:314,&quot;h&quot;:245,&quot;abs_x&quot;:842,&quot;abs_y&quot;:3742}">
+                    <div class="aspect-video bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-bg-dark)] border border-[var(--color-border)] rounded-xl relative overflow-hidden mb-4 group-hover:border-[var(--color-accent)] transition-colors duration-300" bis_size="{&quot;x&quot;:362,&quot;y&quot;:3700,&quot;w&quot;:314,&quot;h&quot;:177,&quot;abs_x&quot;:842,&quot;abs_y&quot;:3742}">
+                        <div class="absolute inset-0 flex items-center justify-center" bis_size="{&quot;x&quot;:363,&quot;y&quot;:3701,&quot;w&quot;:313,&quot;h&quot;:175,&quot;abs_x&quot;:843,&quot;abs_y&quot;:3743}">
+                            <div class="w-14 h-14 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-[var(--color-accent)]/80 transition-all duration-300" bis_size="{&quot;x&quot;:492,&quot;y&quot;:3760,&quot;w&quot;:56,&quot;h&quot;:56,&quot;abs_x&quot;:972,&quot;abs_y&quot;:3802}">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:508,&quot;y&quot;:3776,&quot;w&quot;:24,&quot;h&quot;:24,&quot;abs_x&quot;:988,&quot;abs_y&quot;:3818}" class=""><polygon points="5 3 19 12 5 21 5 3" bis_size="{&quot;x&quot;:513,&quot;y&quot;:3779,&quot;w&quot;:14,&quot;h&quot;:18,&quot;abs_x&quot;:993,&quot;abs_y&quot;:3821}"></polygon></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="font-medium text-[var(--color-text-pri)] mb-1" bis_size="{&quot;x&quot;:362,&quot;y&quot;:3893,&quot;w&quot;:314,&quot;h&quot;:28,&quot;abs_x&quot;:842,&quot;abs_y&quot;:3935}">Overcoming 5 Years of Plateaus</h4>
+                    <p class="text-sm text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:362,&quot;y&quot;:3925,&quot;w&quot;:314,&quot;h&quot;:20,&quot;abs_x&quot;:842,&quot;abs_y&quot;:3967}">Elena R. — 12 Week Strength Phase</p>
+                </div>
+
+                <!-- Video Tile 3 -->
+                <div class="group cursor-pointer" bis_size="{&quot;x&quot;:701,&quot;y&quot;:3700,&quot;w&quot;:314,&quot;h&quot;:245,&quot;abs_x&quot;:1181,&quot;abs_y&quot;:3742}">
+                    <div class="aspect-video bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-bg-dark)] border border-[var(--color-border)] rounded-xl relative overflow-hidden mb-4 group-hover:border-[var(--color-accent)] transition-colors duration-300" bis_size="{&quot;x&quot;:701,&quot;y&quot;:3700,&quot;w&quot;:314,&quot;h&quot;:177,&quot;abs_x&quot;:1181,&quot;abs_y&quot;:3742}">
+                        <div class="absolute inset-0 flex items-center justify-center" bis_size="{&quot;x&quot;:702,&quot;y&quot;:3701,&quot;w&quot;:313,&quot;h&quot;:175,&quot;abs_x&quot;:1182,&quot;abs_y&quot;:3743}">
+                            <div class="w-14 h-14 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-[var(--color-accent)]/80 transition-all duration-300" bis_size="{&quot;x&quot;:831,&quot;y&quot;:3760,&quot;w&quot;:56,&quot;h&quot;:56,&quot;abs_x&quot;:1311,&quot;abs_y&quot;:3802}">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:847,&quot;y&quot;:3776,&quot;w&quot;:24,&quot;h&quot;:24,&quot;abs_x&quot;:1327,&quot;abs_y&quot;:3818}"><polygon points="5 3 19 12 5 21 5 3" bis_size="{&quot;x&quot;:852,&quot;y&quot;:3779,&quot;w&quot;:14,&quot;h&quot;:18,&quot;abs_x&quot;:1332,&quot;abs_y&quot;:3821}"></polygon></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="font-medium text-[var(--color-text-pri)] mb-1" bis_size="{&quot;x&quot;:701,&quot;y&quot;:3893,&quot;w&quot;:314,&quot;h&quot;:28,&quot;abs_x&quot;:1181,&quot;abs_y&quot;:3935}">Post-Injury Rebuild Protocol</h4>
+                    <p class="text-sm text-[var(--color-text-sec)]" bis_size="{&quot;x&quot;:701,&quot;y&quot;:3925,&quot;w&quot;:314,&quot;h&quot;:20,&quot;abs_x&quot;:1181,&quot;abs_y&quot;:3967}">Thomas K. — 36 Week Functional Prep</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-24 reveal" bis_size="{&quot;x&quot;:0,&quot;y&quot;:4041,&quot;w&quot;:1040,&quot;h&quot;:622,&quot;abs_x&quot;:480,&quot;abs_y&quot;:4083}">
+        <div class="max-w-3xl mx-auto px-6" bis_size="{&quot;x&quot;:136,&quot;y&quot;:4137,&quot;w&quot;:768,&quot;h&quot;:430,&quot;abs_x&quot;:616,&quot;abs_y&quot;:4179}">
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-center" bis_size="{&quot;x&quot;:160,&quot;y&quot;:4137,&quot;w&quot;:720,&quot;h&quot;:40,&quot;abs_x&quot;:640,&quot;abs_y&quot;:4179}">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4" bis_size="{&quot;x&quot;:160,&quot;y&quot;:4225,&quot;w&quot;:720,&quot;h&quot;:342,&quot;abs_x&quot;:640,&quot;abs_y&quot;:4267}">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-[var(--color-surface)] border border-[var(--color-border)] border-l-2 border-l-transparent rounded-lg overflow-hidden transition-colors duration-300 cursor-pointer" bis_size="{&quot;x&quot;:160,&quot;y&quot;:4225,&quot;w&quot;:720,&quot;h&quot;:73,&quot;abs_x&quot;:640,&quot;abs_y&quot;:4267}">
+                    <div class="p-6 flex justify-between items-center" onclick="toggleFaq(this.parentElement)" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4226,&quot;w&quot;:717,&quot;h&quot;:72,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4268}">
+                        <h4 class="font-medium text-base text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:186,&quot;y&quot;:4250,&quot;w&quot;:371,&quot;h&quot;:24,&quot;abs_x&quot;:666,&quot;abs_y&quot;:4292}">Do I need extensive gym experience to apply?</h4>
+                        <svg class="faq-icon text-[var(--color-text-sec)] transition-transform duration-300 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:835,&quot;y&quot;:4252,&quot;w&quot;:20,&quot;h&quot;:20,&quot;abs_x&quot;:1315,&quot;abs_y&quot;:4294}"><path d="M5 12h14" bis_size="{&quot;x&quot;:839,&quot;y&quot;:4262,&quot;w&quot;:11,&quot;h&quot;:0,&quot;abs_x&quot;:1319,&quot;abs_y&quot;:4304}"></path><path d="M12 5v14" bis_size="{&quot;x&quot;:845,&quot;y&quot;:4256,&quot;w&quot;:0,&quot;h&quot;:11,&quot;abs_x&quot;:1325,&quot;abs_y&quot;:4298}"></path></svg>
+                    </div>
+                    <div class="faq-content px-6 text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4298,&quot;w&quot;:717,&quot;h&quot;:0,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4340}">
+                        No. While we work with elite competitors, our systems are built from the ground up. Whether you are a beginner looking for structural foundation or an advanced athlete needing micro-adjustments, the protocol is scaled to your precise entry point.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-[var(--color-surface)] border border-[var(--color-border)] border-l-2 border-l-transparent rounded-lg overflow-hidden transition-colors duration-300 cursor-pointer" bis_size="{&quot;x&quot;:160,&quot;y&quot;:4314,&quot;w&quot;:720,&quot;h&quot;:73,&quot;abs_x&quot;:640,&quot;abs_y&quot;:4356}">
+                    <div class="p-6 flex justify-between items-center" onclick="toggleFaq(this.parentElement)" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4315,&quot;w&quot;:717,&quot;h&quot;:72,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4357}">
+                        <h4 class="font-medium text-base text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:186,&quot;y&quot;:4339,&quot;w&quot;:336,&quot;h&quot;:24,&quot;abs_x&quot;:666,&quot;abs_y&quot;:4381}">How is this different from PDF templates?</h4>
+                        <svg class="faq-icon text-[var(--color-text-sec)] transition-transform duration-300 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:835,&quot;y&quot;:4341,&quot;w&quot;:20,&quot;h&quot;:20,&quot;abs_x&quot;:1315,&quot;abs_y&quot;:4383}"><path d="M5 12h14" bis_size="{&quot;x&quot;:839,&quot;y&quot;:4351,&quot;w&quot;:11,&quot;h&quot;:0,&quot;abs_x&quot;:1319,&quot;abs_y&quot;:4393}"></path><path d="M12 5v14" bis_size="{&quot;x&quot;:845,&quot;y&quot;:4345,&quot;w&quot;:0,&quot;h&quot;:11,&quot;abs_x&quot;:1325,&quot;abs_y&quot;:4387}"></path></svg>
+                    </div>
+                    <div class="faq-content px-6 text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4387,&quot;w&quot;:717,&quot;h&quot;:0,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4429}">
+                        PDFs are static; biology is dynamic. Our coaching is a feedback loop. You submit data (weight, measurements, video form, fatigue levels), and we adjust variables weekly. You are paying for constant course correction, not a piece of paper.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-[var(--color-surface)] border border-[var(--color-border)] border-l-2 border-l-transparent rounded-lg overflow-hidden transition-colors duration-300 cursor-pointer" bis_size="{&quot;x&quot;:160,&quot;y&quot;:4404,&quot;w&quot;:720,&quot;h&quot;:73,&quot;abs_x&quot;:640,&quot;abs_y&quot;:4446}">
+                    <div class="p-6 flex justify-between items-center" onclick="toggleFaq(this.parentElement)" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4405,&quot;w&quot;:717,&quot;h&quot;:72,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4447}">
+                        <h4 class="font-medium text-base text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:186,&quot;y&quot;:4429,&quot;w&quot;:284,&quot;h&quot;:24,&quot;abs_x&quot;:666,&quot;abs_y&quot;:4471}">What if I travel frequently for work?</h4>
+                        <svg class="faq-icon text-[var(--color-text-sec)] transition-transform duration-300 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:835,&quot;y&quot;:4431,&quot;w&quot;:20,&quot;h&quot;:20,&quot;abs_x&quot;:1315,&quot;abs_y&quot;:4473}"><path d="M5 12h14" bis_size="{&quot;x&quot;:839,&quot;y&quot;:4441,&quot;w&quot;:11,&quot;h&quot;:0,&quot;abs_x&quot;:1319,&quot;abs_y&quot;:4483}"></path><path d="M12 5v14" bis_size="{&quot;x&quot;:845,&quot;y&quot;:4435,&quot;w&quot;:0,&quot;h&quot;:11,&quot;abs_x&quot;:1325,&quot;abs_y&quot;:4477}"></path></svg>
+                    </div>
+                    <div class="faq-content px-6 text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4477,&quot;w&quot;:717,&quot;h&quot;:0,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4519}">
+                        We accommodate high-friction lifestyles. If you travel, we modify your program for hotel gym environments or band/bodyweight protocols. Nutrition parameters are adapted for dining out. Excuses are engineered out of the equation.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-[var(--color-surface)] border border-[var(--color-border)] border-l-2 border-l-transparent rounded-lg overflow-hidden transition-colors duration-300 cursor-pointer" bis_size="{&quot;x&quot;:160,&quot;y&quot;:4494,&quot;w&quot;:720,&quot;h&quot;:73,&quot;abs_x&quot;:640,&quot;abs_y&quot;:4536}">
+                    <div class="p-6 flex justify-between items-center" onclick="toggleFaq(this.parentElement)" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4494,&quot;w&quot;:717,&quot;h&quot;:72,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4536}">
+                        <h4 class="font-medium text-base text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:186,&quot;y&quot;:4518,&quot;w&quot;:325,&quot;h&quot;:24,&quot;abs_x&quot;:666,&quot;abs_y&quot;:4560}">How long until I see measurable results?</h4>
+                        <svg class="faq-icon text-[var(--color-text-sec)] transition-transform duration-300 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:835,&quot;y&quot;:4520,&quot;w&quot;:20,&quot;h&quot;:20,&quot;abs_x&quot;:1315,&quot;abs_y&quot;:4562}"><path d="M5 12h14" bis_size="{&quot;x&quot;:839,&quot;y&quot;:4530,&quot;w&quot;:11,&quot;h&quot;:0,&quot;abs_x&quot;:1319,&quot;abs_y&quot;:4572}"></path><path d="M12 5v14" bis_size="{&quot;x&quot;:845,&quot;y&quot;:4525,&quot;w&quot;:0,&quot;h&quot;:11,&quot;abs_x&quot;:1325,&quot;abs_y&quot;:4567}"></path></svg>
+                    </div>
+                    <div class="faq-content px-6 text-sm text-[var(--color-text-sec)] leading-relaxed" bis_size="{&quot;x&quot;:162,&quot;y&quot;:4566,&quot;w&quot;:717,&quot;h&quot;:0,&quot;abs_x&quot;:642,&quot;abs_y&quot;:4608}">
+                        Metabolic shifts occur within the first 14 days. Visual changes typically solidify by week 4-6. However, this is a long-term architecture. We require a minimum 12-week commitment to ensure physiological adaptations are permanent, not transient.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secondary CTA -->
+    <section class="border-y border-[var(--color-border)] overflow-hidden reveal pt-32 pb-32 relative" bis_size="{&quot;x&quot;:0,&quot;y&quot;:4663,&quot;w&quot;:1040,&quot;h&quot;:505,&quot;abs_x&quot;:480,&quot;abs_y&quot;:4705}">
+        <!-- Subtle radial glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[var(--color-accent)]/10 rounded-full blur-[100px] pointer-events-none" bis_size="{&quot;x&quot;:320,&quot;y&quot;:4716,&quot;w&quot;:400,&quot;h&quot;:400,&quot;abs_x&quot;:800,&quot;abs_y&quot;:4758}"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10" bis_size="{&quot;x&quot;:72,&quot;y&quot;:4792,&quot;w&quot;:896,&quot;h&quot;:248,&quot;abs_x&quot;:552,&quot;abs_y&quot;:4834}">
+            <h2 class="md:text-6xl text-4xl font-semibold tracking-tight mb-6" bis_size="{&quot;x&quot;:96,&quot;y&quot;:4792,&quot;w&quot;:848,&quot;h&quot;:60,&quot;abs_x&quot;:576,&quot;abs_y&quot;:4834}">Your Last Day of Guessing.</h2>
+            <p class="text-lg md:text-xl text-[var(--color-text-sec)] mb-10 max-w-2xl mx-auto" bis_size="{&quot;x&quot;:184,&quot;y&quot;:4876,&quot;w&quot;:672,&quot;h&quot;:56,&quot;abs_x&quot;:664,&quot;abs_y&quot;:4918}">Spots are strictly limited to ensure maximum bandwidth for each active roster athlete.</p>
+            
+            <button class="cta-btn text-lg px-10 py-5" bis_size="{&quot;x&quot;:376,&quot;y&quot;:4972,&quot;w&quot;:287,&quot;h&quot;:68,&quot;abs_x&quot;:856,&quot;abs_y&quot;:5014}">
+                <span class="cta-btn-inner" bis_size="{&quot;x&quot;:416,&quot;y&quot;:4992,&quot;w&quot;:207,&quot;h&quot;:28,&quot;abs_x&quot;:896,&quot;abs_y&quot;:5034}">
+                    Submit Application
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" bis_size="{&quot;x&quot;:604,&quot;y&quot;:4996,&quot;w&quot;:20,&quot;h&quot;:20,&quot;abs_x&quot;:1084,&quot;abs_y&quot;:5038}"><path d="M5 12h14" bis_size="{&quot;x&quot;:608,&quot;y&quot;:5006,&quot;w&quot;:11,&quot;h&quot;:0,&quot;abs_x&quot;:1088,&quot;abs_y&quot;:5048}"></path><path d="m12 5 7 7-7 7" bis_size="{&quot;x&quot;:614,&quot;y&quot;:5000,&quot;w&quot;:5,&quot;h&quot;:11,&quot;abs_x&quot;:1094,&quot;abs_y&quot;:5042}"></path></svg>
+                </span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-[var(--color-divider)] border-t pt-12 pb-12" bis_size="{&quot;x&quot;:0,&quot;y&quot;:5169,&quot;w&quot;:1040,&quot;h&quot;:120,&quot;abs_x&quot;:480,&quot;abs_y&quot;:5211}">
+        <div class="flex flex-col md:flex-row gap-6 max-w-7xl mr-auto ml-auto pr-6 pl-6 gap-x-6 gap-y-6 items-center justify-between" bis_size="{&quot;x&quot;:0,&quot;y&quot;:5218,&quot;w&quot;:1040,&quot;h&quot;:24,&quot;abs_x&quot;:480,&quot;abs_y&quot;:5260}">
+            <div class="flex items-center gap-3" bis_size="{&quot;x&quot;:24,&quot;y&quot;:5218,&quot;w&quot;:197,&quot;h&quot;:24,&quot;abs_x&quot;:504,&quot;abs_y&quot;:5260}">
+                <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[24px] h-[24px]" bis_size="{&quot;x&quot;:24,&quot;y&quot;:5218,&quot;w&quot;:24,&quot;h&quot;:24,&quot;abs_x&quot;:504,&quot;abs_y&quot;:5260}" stroke-width="2" data-icon-replaced="true" style="width: 24px; height: 24px; color: rgb(85, 85, 85);">
+                    <path d="M8 8V32H14V22H26V32H32V8H26V16H14V8H8Z" fill="currentColor" bis_size="{&quot;x&quot;:28,&quot;y&quot;:5222,&quot;w&quot;:14,&quot;h&quot;:14,&quot;abs_x&quot;:508,&quot;abs_y&quot;:5264}" class=""></path>
+                </svg>
+                <span class="font-medium text-base text-[var(--color-text-pri)]" bis_size="{&quot;x&quot;:60,&quot;y&quot;:5218,&quot;w&quot;:161,&quot;h&quot;:24,&quot;abs_x&quot;:540,&quot;abs_y&quot;:5260}">Hugo Rivera Fitness</span>
+            </div>
+            
+            <div class="text-[var(--color-text-mut)] md:text-left text-sm text-center" bis_size="{&quot;x&quot;:382,&quot;y&quot;:5220,&quot;w&quot;:271,&quot;h&quot;:20,&quot;abs_x&quot;:862,&quot;abs_y&quot;:5262}">© 2026 Hugo Rivera. All right reserved.<br class="md:hidden" bis_size="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:480,&quot;abs_y&quot;:42}"></div>
+
+            <div class="flex gap-6 text-sm text-[var(--color-text-sec)] font-medium" bis_size="{&quot;x&quot;:814,&quot;y&quot;:5220,&quot;w&quot;:202,&quot;h&quot;:20,&quot;abs_x&quot;:1294,&quot;abs_y&quot;:5262}">
+                <a href="#" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:814,&quot;y&quot;:5220,&quot;w&quot;:43,&quot;h&quot;:20,&quot;abs_x&quot;:1294,&quot;abs_y&quot;:5262}">Terms</a>
+                <a href="#" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:881,&quot;y&quot;:5220,&quot;w&quot;:51,&quot;h&quot;:20,&quot;abs_x&quot;:1361,&quot;abs_y&quot;:5262}">Privacy</a>
+                <a href="#" class="hover:text-[var(--color-text-pri)] transition-colors" bis_size="{&quot;x&quot;:957,&quot;y&quot;:5220,&quot;w&quot;:59,&quot;h&quot;:20,&quot;abs_x&quot;:1437,&quot;abs_y&quot;:5262}">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth Reveal Animation on Scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FAQ Accordion Logic
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+    </script>
+
+</body></html>

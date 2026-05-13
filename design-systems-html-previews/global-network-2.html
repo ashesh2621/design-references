@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 25vw 100%;
+            background-position: center top;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-6px) translateX(2px); }
+        }
+
+        .animate-float-1 { animation: float 6s ease-in-out infinite; }
+        .animate-float-2 { animation: float 7s ease-in-out infinite 1s; }
+        .animate-float-3 { animation: float 5s ease-in-out infinite 2s; }
+        .animate-float-4 { animation: float 8s ease-in-out infinite 0.5s; }
+        .animate-float-5 { animation: float 6.5s ease-in-out infinite 1.5s; }
+
+        iconify-icon {
+            display: inline-block;
+            vertical-align: -0.125em;
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-100 min-h-screen flex flex-col items-center pt-24 md:pt-32 overflow-x-hidden relative">
+
+    <!-- Header Section -->
+    <div class="relative z-10 w-full max-w-3xl px-6 text-center flex flex-col items-center">
+        <h1 class="text-3xl md:text-5xl leading-tight font-medium tracking-tight mb-8">
+            Build faster, <span class="text-slate-400">scale infinitely.</span><br class="hidden md:block">
+            <span class="text-slate-400 text-lg md:text-2xl font-normal tracking-normal mt-2 block">
+                Whenever you push code to your repository, we<br class="hidden md:block"> make it instantly available across the network.
+            </span>
+        </h1>
+
+        <div class="flex items-center gap-4 mt-2">
+            <button class="bg-white text-black px-5 py-2.5 rounded-full text-sm font-medium hover:bg-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0a0a0a] focus:ring-white">
+                Explore Platform
+            </button>
+            <button class="bg-transparent text-white border border-white/10 shadow-sm px-5 py-2.5 rounded-full text-sm font-medium hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0a0a0a] focus:ring-white/20">
+                Contact Sales
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Graphic Section -->
+    <div class="relative w-full max-w-[1200px] h-[500px] md:h-[600px] mt-16 md:mt-24 flex justify-center">
+
+        <!-- Canvas for drawing the 3D-like grid and glowing animations -->
+        <canvas id="globeCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- Overlay Nodes (Positioned absolutely over the canvas relative to parent) -->
+
+        <!-- Node 1: Top Left -->
+        <div id="node-1" class="absolute top-[25%] left-[30%] md:left-[35%] bg-[#111] border border-white/10 rounded-xl w-10 h-10 flex items-center justify-center shadow-sm z-10 animate-float-1">
+            <iconify-icon icon="solar:server-square-linear" class="text-slate-400 text-lg"></iconify-icon>
+        </div>
+
+        <!-- Node 2: Middle Right -->
+        <div id="node-2" class="absolute top-[50%] right-[30%] md:right-[35%] bg-[#111] border border-white/10 rounded-xl w-10 h-10 flex items-center justify-center shadow-sm z-10 animate-float-2">
+            <iconify-icon icon="solar:database-linear" class="text-slate-400 text-lg"></iconify-icon>
+        </div>
+
+        <!-- Node 3: Bottom Left -->
+        <div id="node-3" class="absolute top-[75%] left-[20%] md:left-[25%] bg-[#111] border border-white/10 rounded-xl w-10 h-10 flex items-center justify-center shadow-sm z-10 animate-float-3">
+            <iconify-icon icon="solar:cloud-linear" class="text-slate-400 text-lg"></iconify-icon>
+        </div>
+
+        <!-- Node 4: Center Lower -->
+        <div id="node-4" class="absolute top-[65%] left-[45%] md:left-[42%] bg-[#111] border border-white/10 rounded-xl w-10 h-10 flex items-center justify-center shadow-sm z-10 animate-float-4">
+            <iconify-icon icon="solar:shield-keyhole-linear" class="text-slate-400 text-lg"></iconify-icon>
+        </div>
+
+        <!-- Node 5: Bottom Right -->
+        <div id="node-5" class="absolute top-[65%] right-[20%] md:right-[22%] bg-[#111] border border-white/10 rounded-xl w-10 h-10 flex items-center justify-center shadow-sm z-10 animate-float-5">
+            <iconify-icon icon="solar:cpu-linear" class="text-slate-400 text-lg"></iconify-icon>
+        </div>
+
+        <!-- Bottom Status Badge -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-[#111]/80 backdrop-blur-md border border-white/10 rounded-lg py-1.5 px-3 flex items-center gap-2 shadow-sm z-20">
+            <span class="text-xs text-slate-300 font-mono tracking-tight">deployed</span>
+            <iconify-icon icon="solar:restart-linear" class="text-slate-500 text-sm"></iconify-icon>
+        </div>
+
+    </div>
+
+    <!-- Canvas Animation Logic -->
+    <script>
+        const canvas = document.getElementById('globeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, cx, cy;
+
+        const glowingPaths = [];
+
+        function resize() {
+            const dpr = window.devicePixelRatio || 1;
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            ctx.scale(dpr, dpr);
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+
+            cx = width / 2;
+            cy = 80;
+
+            initPaths();
+        }
+
+        function drawGrid() {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 1;
+
+            const latCount = 6;
+            for (let i = 1; i <= latCount; i++) {
+                const progress = i / latCount;
+                const currentY = cy + (height - cy) * progress * 0.9;
+                const radiusX = width * 0.45 * Math.sin(progress * Math.PI / 2);
+                const radiusY = 100 * progress;
+
+                ctx.beginPath();
+                if (ctx.ellipse) {
+                    ctx.ellipse(cx, currentY, radiusX, radiusY, 0, Math.PI, 0, true);
+                } else {
+                    ctx.arc(cx, currentY, radiusX, Math.PI, 0, true);
+                }
+                ctx.stroke();
+            }
+
+            const longCount = 13;
+            for (let i = 0; i < longCount; i++) {
+                const progress = i / (longCount - 1);
+                const targetX = cx + (width * 0.9) * (progress - 0.5);
+                const targetY = height;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                const cpY = cy + (height - cy) * 0.4;
+                const cpX = cx + (targetX - cx) * 0.8;
+
+                ctx.quadraticCurveTo(cpX, cpY, targetX, targetY);
+                ctx.stroke();
+            }
+        }
+
+        function initPaths() {
+            glowingPaths.length = 0;
+            const nodeIds = ['node-1', 'node-2', 'node-3', 'node-4', 'node-5'];
+
+            nodeIds.forEach((id, index) => {
+                const node = document.getElementById(id);
+                if (!node) return;
+                glowingPaths.push({
+                    x0: cx, y0: cy,
+                    node: node,
+                    progress: index * 0.2,
+                    speed: 0.002 + (Math.random() * 0.001),
+                    color: '#00e5ff'
+                });
+            });
+        }
+
+        function getQuadraticBezierPoint(t, p0, cp, p1) {
+            const u = 1 - t;
+            const tt = t * t;
+            const uu = u * u;
+            const p = {
+                x: uu * p0.x + 2 * u * t * cp.x + tt * p1.x,
+                y: uu * p0.y + 2 * u * t * cp.y + tt * p1.y
+            };
+            return p;
+        }
+
+        function drawGlows() {
+            const parentRect = canvas.parentElement.getBoundingClientRect();
+
+            glowingPaths.forEach(path => {
+                path.progress += path.speed;
+                if (path.progress > 1.2) path.progress = -0.2;
+
+                if (path.progress < 0 || path.progress > 1) return;
+
+                // Dynamically look up the current position of the floating node
+                const rect = path.node.getBoundingClientRect();
+                const targetX = rect.left - parentRect.left + rect.width / 2;
+                const targetY = rect.top - parentRect.top + rect.height / 2;
+
+                // Adjust control points so it bends along the globe grid
+                const cpx = cx + (targetX - cx) * 0.8;
+                const cpy = cy + (targetY - cy) * 0.4;
+
+                ctx.save();
+                ctx.beginPath();
+
+                const trailLength = 0.25;
+                const startT = Math.max(0, path.progress - trailLength);
+                const endT = Math.min(1, path.progress);
+
+                const steps = 15;
+                for (let i = 0; i <= steps; i++) {
+                    const t = startT + (endT - startT) * (i / steps);
+                    const pt = getQuadraticBezierPoint(t, {x: path.x0, y: path.y0}, {x: cpx, y: cpy}, {x: targetX, y: targetY});
+                    if (i === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                }
+
+                ctx.strokeStyle = path.color;
+                ctx.lineWidth = 1.5;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = path.color;
+                ctx.shadowBlur = 12;
+                ctx.stroke();
+
+                ctx.lineWidth = 0.5;
+                ctx.strokeStyle = '#ffffff';
+                ctx.shadowBlur = 0;
+                ctx.stroke();
+
+                ctx.restore();
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawGrid();
+            drawGlows();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+    </script>
+</body>
+</html>

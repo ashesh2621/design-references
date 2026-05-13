@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Instrument Cluster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[radial-gradient(ellipse_at_top,_#f5f5f5,_#d4d4d4)] text-neutral-200 font-['Inter',sans-serif] select-none antialiased flex items-center justify-center min-h-screen w-full m-0 p-8 overflow-hidden">
+
+    <!-- Ambient Presentation Texture -->
+    <div class="fixed inset-0 pointer-events-none opacity-[0.04]" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <!-- Presentation Frame (High Contrast Skeuomorphic Shell) -->
+    <div class="relative w-full max-w-7xl aspect-[21/9] rounded-[3rem] p-[3px] bg-[linear-gradient(to_bottom,#ffffff_0%,#d4d4d4_8%,#737373_50%,#1a1a1a_100%)] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.4),0_30px_60px_-30px_rgba(0,0,0,0.3),inset_0_2px_4px_rgba(255,255,255,0.9)] z-10">
+
+        <!-- Inner Screen Bezel -->
+        <div class="absolute inset-[3px] rounded-[calc(3rem-3px)] bg-[linear-gradient(to_bottom,#121212,#000000)] shadow-[inset_0_4px_20px_rgba(0,0,0,1),inset_0_0_0_1px_rgba(255,255,255,0.06)] overflow-hidden flex items-center justify-center">
+
+            <!-- Animated ambient background glow -->
+            <div id="ambient-bg" class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neutral-800/40 via-black to-black z-0 pointer-events-none origin-center" style="transition: transform 0.1s linear, opacity 0.1s linear;"></div>
+
+            <!-- Requested: Side Menu Button -->
+            <div class="absolute top-8 left-8 z-50 p-[1px] rounded-xl bg-[linear-gradient(to_bottom,rgba(255,255,255,0.2),transparent_40%,rgba(0,0,0,0.9))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                <button class="w-12 h-12 flex items-center justify-center rounded-xl bg-[linear-gradient(to_bottom,#2a2a2a,#0a0a0a)] active:scale-95 transition-transform" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -3px 8px rgba(0,0,0,0.9);">
+                    <iconify-icon icon="solar:sidebar-minimalistic-linear" class="text-neutral-300 text-xl" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9));" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Main Dashboard Container -->
+            <div class="relative w-full h-full flex flex-col justify-center items-center z-10" style="transform: perspective(1000px) rotateX(2deg); background: radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, transparent 70%);">
+
+                <!-- Grid Structural Elements -->
+                <div class="absolute inset-0 opacity-[0.02] pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 1px, transparent 12px);"></div>
+
+                <!-- Container Lines -->
+                <div class="absolute top-0 bottom-0 left-[23%] w-[1px] bg-white/[0.04] pointer-events-none"></div>
+                <div class="absolute top-0 bottom-0 right-[23%] w-[1px] bg-white/[0.04] pointer-events-none"></div>
+
+                <!-- Corner Brackets -->
+                <div class="absolute top-0 left-0 w-8 h-8 border-l border-t border-white/[0.15] pointer-events-none">
+                    <div class="absolute -top-[1px] -left-[1px] w-1.5 h-1.5 bg-white/[0.2]"></div>
+                </div>
+                <div class="absolute top-0 right-0 w-8 h-8 border-r border-t border-white/[0.15] pointer-events-none">
+                    <div class="absolute -top-[1px] -right-[1px] w-1.5 h-1.5 bg-white/[0.2]"></div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-8 h-8 border-l border-b border-white/[0.15] pointer-events-none">
+                    <div class="absolute -bottom-[1px] -left-[1px] w-1.5 h-1.5 bg-white/[0.2]"></div>
+                </div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-r border-b border-white/[0.15] pointer-events-none">
+                    <div class="absolute -bottom-[1px] -right-[1px] w-1.5 h-1.5 bg-white/[0.2]"></div>
+                </div>
+
+                <!-- Top Information Bar -->
+                <div class="absolute top-12 w-full flex justify-between px-48 items-start pointer-events-none z-20">
+                    <div class="text-neutral-300 font-extralight text-base tracking-wide flex items-start gap-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">
+                        23<span class="text-xs mt-0.5">&deg;C</span>
+                    </div>
+
+                    <div class="p-[1px] rounded bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
+                        <div class="flex flex-col items-center justify-center rounded px-3 py-1 bg-[linear-gradient(to_bottom,#262626,#0a0a0a)]" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -2px 6px rgba(0,0,0,0.8);">
+                            <span class="text-xs tracking-widest text-neutral-400 uppercase leading-none mb-0.5 font-extralight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">LIMIT</span>
+                            <span class="text-white font-light text-lg leading-none tracking-tight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">110</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gauge Cluster -->
+                <div class="flex items-center justify-center gap-6 translate-y-4 w-full z-20">
+
+                    <!-- Far Left Small Gauges -->
+                    <div class="flex flex-col gap-5 translate-y-6">
+                        <!-- Clock -->
+                        <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                            <div class="w-16 h-16 rounded-full bg-[linear-gradient(to_bottom,#262626,#0a0a0a)] relative flex items-center justify-center" style="box-shadow: inset 0px 1px 1px rgba(255,255,255,0.1), inset 0px -5px 12px rgba(0,0,0,0.9);">
+                                <svg class="absolute inset-0 w-full h-full" id="svg-clock"></svg>
+                                <div class="w-[1.5px] h-6 bg-red-600 rounded-full absolute bottom-1/2 origin-bottom transform rotate-[55deg]" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));"></div>
+                                <div class="w-[1.5px] h-4 bg-red-600/80 rounded-full absolute bottom-1/2 origin-bottom transform -rotate-[5deg]" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));"></div>
+                                <div class="w-1.5 h-1.5 rounded-full bg-[#1a1a1a] border border-neutral-500 absolute z-10" style="box-shadow: 0 2px 4px rgba(0,0,0,0.9);"></div>
+                            </div>
+                        </div>
+
+                        <!-- Drive Mode -->
+                        <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(220,38,38,0.4),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                            <div class="w-16 h-16 rounded-full bg-[linear-gradient(to_bottom,#262626,#0a0a0a)] flex items-center justify-center" style="box-shadow: inset 0px 1px 1px rgba(255,255,255,0.1), inset 0px -5px 12px rgba(0,0,0,0.9), inset 0 0 15px rgba(220,38,38,0.05);">
+                                <span class="text-red-500 text-xs font-light tracking-wide" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">TRACK</span>
+                            </div>
+                        </div>
+
+                        <!-- Tire Pressure -->
+                        <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                            <div class="w-16 h-16 rounded-full bg-[linear-gradient(to_bottom,#262626,#0a0a0a)] flex flex-col items-center justify-center relative" style="box-shadow: inset 0px 1px 1px rgba(255,255,255,0.1), inset 0px -5px 12px rgba(0,0,0,0.9);">
+                                <svg class="absolute inset-0 w-full h-full" id="svg-psi-ring"></svg>
+                                <span class="text-white text-xs font-light tracking-tight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">34</span>
+                                <span class="text-neutral-400 text-xs tracking-wider uppercase mt-0.5 font-extralight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">psi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Left Large Gauge (G-Force) -->
+                    <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_15px_30px_rgba(0,0,0,0.7)]">
+                        <div class="w-52 h-52 rounded-full bg-[linear-gradient(to_bottom,#212121,#050505)] relative flex items-center justify-center" style="box-shadow: inset 0px 2px 2px rgba(255,255,255,0.05), inset 0px -10px 25px rgba(0,0,0,0.9);">
+                            <svg class="absolute inset-0 w-full h-full opacity-80" id="svg-gforce"></svg>
+                            <!-- Center Crosshairs -->
+                            <div class="w-full h-[1px] bg-neutral-500/20 absolute"></div>
+                            <div class="h-full w-[1px] bg-neutral-500/20 absolute"></div>
+                            <!-- G-Force Dot -->
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500 absolute z-10 translate-x-4 translate-y-3 border border-red-300" style="box-shadow: 0 3px 6px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.5);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Center Gauge (Speedometer) -->
+                    <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.2),transparent_40%,rgba(0,0,0,0.9))] shadow-[0_20px_40px_rgba(0,0,0,0.8)] z-30 mx-4" style="transform: scale(1.05);">
+                        <div class="w-80 h-80 rounded-full bg-[linear-gradient(to_bottom,#1c1c1e,#000000)] relative flex items-center justify-center" style="box-shadow: inset 0px 2px 3px rgba(255,255,255,0.08), inset 0px -15px 35px rgba(0,0,0,1);">
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" id="svg-speedo"></svg>
+
+                            <!-- Center Data -->
+                            <div class="flex flex-col items-center justify-center z-10 mt-6">
+                                <span class="text-8xl font-extralight tracking-tight text-white tabular-nums leading-none" style="text-shadow: 0 4px 10px rgba(0,0,0,0.8), 0 1px 2px rgba(255,255,255,0.1);">72</span>
+                                <span class="text-neutral-400 text-xs tracking-wide font-extralight mt-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">km/h</span>
+                                <span class="text-neutral-500 text-xs tracking-wider mt-5 font-extralight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">12.4 L/100</span>
+                            </div>
+
+                            <!-- Needle Container -->
+                            <div class="absolute inset-0 pointer-events-none z-20" id="speed-needle-container" style="transform: rotate(-22deg); transition: transform 0.1s ease-out;">
+                                <div class="absolute bottom-1/2 left-1/2 w-[3px] bg-red-600 rounded-t-full origin-bottom -translate-x-1/2" style="height: 42%; box-shadow: 0 2px 6px rgba(0,0,0,0.8), inset 0 0 2px rgba(255,255,255,0.3);"></div>
+                                <!-- Needle Cap -->
+                                <div class="w-3 h-3 rounded-full bg-[#111] border border-neutral-600 absolute bottom-1/2 left-1/2 -translate-x-1/2 translate-y-1/2 z-30" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.9);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Large Gauge (Tachometer/Gear) -->
+                    <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_15px_30px_rgba(0,0,0,0.7)]">
+                        <div class="w-52 h-52 rounded-full bg-[linear-gradient(to_bottom,#212121,#050505)] relative flex items-center justify-center" style="box-shadow: inset 0px 2px 2px rgba(255,255,255,0.05), inset 0px -10px 25px rgba(0,0,0,0.9);">
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" id="svg-tach"></svg>
+
+                            <!-- Center Data -->
+                            <div class="flex flex-col items-center justify-center z-10 mt-2">
+                                <span class="text-6xl font-extralight tracking-tight text-white leading-none" style="text-shadow: 0 3px 8px rgba(0,0,0,0.8);">S</span>
+                                <span class="text-neutral-400 text-xs tracking-widest uppercase mt-3 font-extralight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">1800 rpm</span>
+                            </div>
+
+                            <!-- Needle Container -->
+                            <div class="absolute inset-0 pointer-events-none z-20" id="tach-needle-container" style="transform: rotate(-75deg); transition: transform 0.1s ease-out;">
+                                 <div class="absolute bottom-1/2 left-1/2 w-[2.5px] bg-red-600 rounded-t-full origin-bottom -translate-x-1/2" style="height: 40%; box-shadow: 0 2px 5px rgba(0,0,0,0.8), inset 0 0 1px rgba(255,255,255,0.3);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Far Right Small Gauges -->
+                    <div class="flex flex-col gap-5 translate-y-6">
+                        <!-- Temperature -->
+                        <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                            <div class="w-16 h-16 rounded-full bg-[linear-gradient(to_bottom,#262626,#0a0a0a)] flex flex-col items-center justify-center relative" style="box-shadow: inset 0px 1px 1px rgba(255,255,255,0.1), inset 0px -5px 12px rgba(0,0,0,0.9);">
+                                <svg class="absolute inset-0 w-full h-full" id="svg-temp-ring"></svg>
+                                <span class="text-white text-xs font-light tracking-tight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">90&deg;</span>
+                                <iconify-icon icon="solar:thermometer-linear" class="text-neutral-500 text-xs mt-0.5" style="filter: drop-shadow(0 1px 1px rgba(0,0,0,0.8));" stroke-width="1.5"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <!-- Compass -->
+                        <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                            <div class="w-16 h-16 rounded-full bg-[linear-gradient(to_bottom,#262626,#0a0a0a)] flex items-center justify-center relative" style="box-shadow: inset 0px 1px 1px rgba(255,255,255,0.1), inset 0px -5px 12px rgba(0,0,0,0.9);">
+                                 <svg class="absolute inset-0 w-full h-full" id="svg-compass-ring"></svg>
+                                 <span class="text-white text-xs font-light tracking-wider" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">NE</span>
+                                 <div class="w-1.5 h-1.5 bg-red-500 rounded-full absolute top-3 right-3 border border-red-300/50" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 2px 4px rgba(0,0,0,0.8);"></div>
+                            </div>
+                        </div>
+
+                        <!-- Fuel / Range -->
+                        <div class="rounded-full p-[1px] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent_40%,rgba(0,0,0,0.8))] shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+                            <div class="w-16 h-16 rounded-full bg-[linear-gradient(to_bottom,#262626,#0a0a0a)] flex flex-col items-center justify-center relative" style="box-shadow: inset 0px 1px 1px rgba(255,255,255,0.1), inset 0px -5px 12px rgba(0,0,0,0.9);">
+                                <svg class="absolute inset-0 w-full h-full" id="svg-fuel-ring"></svg>
+                                <span class="text-white text-xs font-light tracking-tight mt-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">160</span>
+                                <span class="text-neutral-400 text-xs tracking-wider uppercase font-extralight" style="text-shadow: 0 1px 2px rgba(0,0,0,0.9);">km</span>
+                                <iconify-icon icon="solar:gas-station-linear" class="text-neutral-500 text-xs absolute bottom-2" style="filter: drop-shadow(0 1px 1px rgba(0,0,0,0.8));" stroke-width="1.5"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Indicators -->
+                <div class="absolute bottom-16 right-56 flex gap-3 text-green-500/90 z-20" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));">
+                    <iconify-icon icon="solar:steering-wheel-linear" class="text-xl" id="lane-assist-icon" style="transition: opacity 0.5s;" stroke-width="1.5"></iconify-icon>
+                    <iconify-icon icon="solar:lamp-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                </div>
+
+                <!-- Steering Wheel Obscuration Simulation -->
+                <div class="absolute -bottom-[40%] w-[150%] h-[60%] bg-black rounded-[100%] z-40 pointer-events-none" style="filter: blur(40px); opacity: 0.95;"></div>
+                <div class="absolute -bottom-[30%] w-[80%] h-[40%] bg-[linear-gradient(to_bottom,#111,#000)] rounded-[100%] z-50 pointer-events-none border-t border-white/[0.03]" style="box-shadow: 0 -20px 50px rgba(0,0,0,0.9);"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic for SVG details, dial generation and animations -->
+    <script>
+        // Utility to convert polar to cartesian coordinates
+        function p2c(cx, cy, r, angleDeg) {
+            const angleRad = (angleDeg - 90) * Math.PI / 180.0;
+            return { x: cx + (r * Math.cos(angleRad)), y: cy + (r * Math.sin(angleRad)) };
+        }
+
+        function createDial(svgId, options) {
+            const svg = document.getElementById(svgId);
+            if (!svg) return;
+
+            svg.setAttribute('viewBox', '0 0 200 200');
+            const cx = 100, cy = 100;
+            let html = '';
+
+            // Outer subtle carved track
+            html += `<circle cx="${cx}" cy="${cy}" r="${options.radius + 2}" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="2" />`;
+            html += `<circle cx="${cx}" cy="${cy}" r="${options.radius + 1}" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1" />`;
+
+            const angleRange = options.endAngle - options.startAngle;
+            const steps = options.maxVal / options.step;
+            const anglePerStep = angleRange / steps;
+            const minorTicksPerStep = options.minorTicks || 4;
+
+            for (let i = 0; i <= steps; i++) {
+                const val = i * options.step;
+                const angle = options.startAngle + (i * anglePerStep);
+
+                // Major Tick with engraved shadow
+                const p1 = p2c(cx, cy, options.radius, angle);
+                const p2 = p2c(cx, cy, options.radius - options.majorTickLen, angle);
+                const p2s = p2c(cx, cy, options.radius - options.majorTickLen + 1, angle + 0.5); // shadow offset
+                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2s.x}" y2="${p2s.y}" stroke="rgba(0,0,0,0.8)" stroke-width="2" stroke-linecap="round"/>`;
+                html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>`;
+
+                // Text (using slightly thinner font weight than original per instructions)
+                if (!options.hideText) {
+                    const tp = p2c(cx, cy, options.radius - options.majorTickLen - 12, angle);
+                    html += `<text x="${tp.x}" y="${tp.y + 1}" fill="rgba(0,0,0,0.9)" font-size="${options.fontSize || 10}" font-family="Inter" font-weight="200" text-anchor="middle" dominant-baseline="central">${val}</text>`;
+                    html += `<text x="${tp.x}" y="${tp.y}" fill="rgba(255,255,255,0.7)" font-size="${options.fontSize || 10}" font-family="Inter" font-weight="200" text-anchor="middle" dominant-baseline="central">${val}</text>`;
+                }
+
+                // Minor Ticks
+                if (i < steps) {
+                    const minorAngleStep = anglePerStep / (minorTicksPerStep + 1);
+                    for (let j = 1; j <= minorTicksPerStep; j++) {
+                        const mAngle = angle + (j * minorAngleStep);
+                        const mp1 = p2c(cx, cy, options.radius, mAngle);
+                        const mp2 = p2c(cx, cy, options.radius - options.minorTickLen, mAngle);
+                        html += `<line x1="${mp1.x}" y1="${mp1.y}" x2="${mp2.x}" y2="${mp2.y}" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-linecap="round"/>`;
+                    }
+                }
+            }
+            svg.innerHTML = html;
+        }
+
+        // Initialize Gauges
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Speedometer (Center)
+            createDial('svg-speedo', {
+                startAngle: 220, endAngle: 140 + 360,
+                maxVal: 200, step: 20, minorTicks: 3,
+                radius: 94, majorTickLen: 8, minorTickLen: 4,
+                fontSize: 11
+            });
+
+            // Tachometer (Right)
+            createDial('svg-tach', {
+                startAngle: 210, endAngle: 150 + 360,
+                maxVal: 8, step: 1, minorTicks: 3,
+                radius: 94, majorTickLen: 6, minorTickLen: 3,
+                fontSize: 13, hideText: false
+            });
+
+            // G-Force (Left) - Engraved inner circles
+            const gSvg = document.getElementById('svg-gforce');
+            gSvg.setAttribute('viewBox', '0 0 200 200');
+            gSvg.innerHTML = `
+                <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(0,0,0,0.8)" stroke-width="1.5"/><circle cx="100" cy="100" r="89.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 4"/>
+                <circle cx="100" cy="100" r="30" fill="none" stroke="rgba(0,0,0,0.8)" stroke-width="1.5"/><circle cx="100" cy="100" r="29.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <text x="100" y="26" fill="rgba(0,0,0,0.8)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text><text x="100" y="25" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text>
+                <text x="100" y="181" fill="rgba(0,0,0,0.8)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text><text x="100" y="180" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text>
+                <text x="25" y="104" fill="rgba(0,0,0,0.8)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text><text x="25" y="103" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text>
+                <text x="175" y="104" fill="rgba(0,0,0,0.8)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text><text x="175" y="103" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Inter" font-weight="200" text-anchor="middle">1.15</text>
+            `;
+
+            // Small Rings (Clock, PSI, Temp, Fuel, Compass)
+            const ringOptions = { startAngle: 0, endAngle: 360, maxVal: 1, step: 1, minorTicks: 11, radius: 94, majorTickLen: 0, minorTickLen: 6, hideText: true };
+            createDial('svg-clock', ringOptions);
+            createDial('svg-psi-ring', { ...ringOptions, minorTicks: 23 });
+
+            // Partial rings for temp/fuel
+            const gaugeArcOpts = { startAngle: 220, endAngle: 140 + 360, maxVal: 1, step: 1, minorTicks: 15, radius: 94, majorTickLen: 0, minorTickLen: 4, hideText: true };
+            createDial('svg-temp-ring', gaugeArcOpts);
+            createDial('svg-fuel-ring', gaugeArcOpts);
+            createDial('svg-compass-ring', { ...ringOptions, minorTicks: 23 });
+
+
+            // --- Animations ---
+
+            const speedNeedle = document.getElementById('speed-needle-container');
+            const tachNeedle = document.getElementById('tach-needle-container');
+            const laneIcon = document.getElementById('lane-assist-icon');
+            const ambientBg = document.getElementById('ambient-bg');
+
+            let baseSpeedAngle = -22;
+            let baseTachAngle = -75;
+            let time = 0;
+
+            // Main physics and animation loop
+            setInterval(() => {
+                time += 0.01;
+
+                // Ambient Background Drift (Animate Background Directive)
+                const bgScale = 1 + Math.sin(time * 0.8) * 0.05;
+                const bgOpacity = 0.4 + Math.sin(time * 0.5) * 0.15;
+                ambientBg.style.transform = `scale(${bgScale})`;
+                ambientBg.style.opacity = bgOpacity;
+
+                // Needle vibration micro-jitter
+                const speedJitter = (Math.random() - 0.5) * 0.4;
+                const tachJitter = (Math.random() - 0.5) * 1.2;
+
+                speedNeedle.style.transform = `rotate(${baseSpeedAngle + speedJitter}deg)`;
+                tachNeedle.style.transform = `rotate(${baseTachAngle + tachJitter}deg)`;
+            }, 50);
+
+            // Blinking indicator loop
+            setInterval(() => {
+                laneIcon.style.opacity = laneIcon.style.opacity === '0.4' ? '1' : '0.4';
+            }, 800);
+        });
+    </script>
+</body>
+</html>

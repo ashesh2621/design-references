@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rstake.io | Vault Aggregator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Custom inner scrollbar for the right column */
+.custom-scroll::-webkit-scrollbar { width: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.2); }
+.custom-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
+/* Hide global scrollbar since we are using a framed layout */
+body::-webkit-scrollbar { display: none; }
+body { -ms-overflow-style: none; scrollbar-width: none; }
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style>
+<link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500&display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+
+<body class="h-[100dvh] overflow-hidden selection:bg-neutral-800 selection:text-white flex flex-col antialiased md:p-4 lg:p-5 text-neutral-400 bg-red-500 w-screen pt-2 pr-2 pb-2 pl-2" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Outer Frame Box -->
+    <div id="app-frame" class="flex-1 w-full flex flex-col bg-[#050505] rounded-3xl lg:rounded-[2.5rem] border border-white/10 overflow-hidden relative shadow-[0_0_80px_rgba(0,0,0,0.8)]">
+
+        <!-- Background Effect inside frame -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-40 mix-blend-screen">
+            <div class="absolute top-[-20%] left-[-10%] w-[50rem] h-[50rem] rounded-full blur-[120px] bg-teal-500/5"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40rem] h-[40rem] rounded-full blur-[100px] bg-white/5"></div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="shrink-0 h-16 lg:h-20 w-full border-b border-white/5 flex items-center justify-between px-6 lg:px-10 z-50 relative bg-[#050505]/50 backdrop-blur-xl">
+            <div class="flex gap-4 md:gap-12 items-center">
+                <a href="/#" class="flex items-center shrink-0">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/69070919-b621-471d-811c-a71473113748_800w.png" alt="RStake Logo" class="h-4 object-contain">
+                </a>
+                <div class="hidden lg:flex gap-8 items-center">
+                    <a href="#" class="transition-colors text-xs font-normal text-white tracking-wide">RStake</a>
+                    <a href="#" class="hover:text-white transition-colors text-xs font-normal text-neutral-500 tracking-wide">Блог</a>
+                    <a href="/#" class="hover:text-white transition-colors text-xs font-normal text-neutral-500 tracking-wide">Документация</a>
+                    <a href="#" class="hover:text-white transition-colors text-xs font-normal text-neutral-500 tracking-wide">Партнерам</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="hidden md:flex hover:text-white transition-colors text-xs font-normal text-neutral-500 items-center gap-2">
+                    <span class="text-white">RU</span>
+                    <span class="text-neutral-700">/</span>
+                    <span>EN</span>
+                </button>
+                <button class="flex hover:bg-neutral-200 transition-colors cursor-pointer bg-white h-9 rounded-full px-5 items-center justify-center">
+                    <span class="text-xs font-medium text-black whitespace-nowrap tracking-wide">Открыть вклад</span>
+                </button>
+                <button id="mobile-menu-btn" class="lg:hidden flex hover:bg-white/10 transition-colors w-9 h-9 rounded-full items-center justify-center border border-white/10">
+                    <iconify-icon id="icon-menu" icon="solar:hamburger-menu-linear" stroke-width="1.5" class="text-white text-base"></iconify-icon>
+                    <iconify-icon id="icon-close" icon="solar:close-circle-linear" stroke-width="1.5" class="text-white text-base hidden"></iconify-icon>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-[#050505]/95 backdrop-blur-2xl border-b border-white/5 flex-col px-6 py-8 gap-6 shadow-2xl">
+                <a href="#" class="text-xl font-medium tracking-tight text-white font-bricolage">RStake</a>
+                <a href="#" class="text-xl font-medium tracking-tight text-neutral-500 hover:text-white transition-colors font-bricolage">Блог</a>
+                <a href="/#" class="text-xl font-medium tracking-tight text-neutral-500 hover:text-white transition-colors font-bricolage">Документация</a>
+                <a href="#" class="text-xl font-medium tracking-tight text-neutral-500 hover:text-white transition-colors font-bricolage">Партнерам</a>
+                <div class="h-px w-full bg-white/5 my-2"></div>
+                <div class="flex gap-4">
+                    <span class="text-sm font-medium text-white">RU</span>
+                    <span class="text-neutral-700">/</span>
+                    <span class="text-sm font-normal text-neutral-500">EN</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Split Layout Area -->
+        <div class="flex-1 w-full flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden custom-scroll relative z-10">
+            
+            <!-- LEFT COLUMN (Sticky Hero / Main Text) -->
+            <div class="w-full lg:w-[45%] shrink-0 lg:h-full flex flex-col justify-center p-8 lg:p-16 xl:p-20 border-b lg:border-b-0 lg:border-r border-white/5 relative bg-[#050505]/40 min-h-[60vh] lg:min-h-0">
+                <div data-animate="true" class="mb-8 transition-all duration-700 ease-out">
+                    <div class="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 bg-white/[0.02] backdrop-blur-sm">
+                        <div class="w-1.5 h-1.5 rounded-full bg-teal-500"></div>
+                        <span class="text-xs font-normal text-neutral-300 tracking-wide uppercase">Децентрализованно</span>
+                    </div>
+                </div>
+                
+                <h1 data-animate="true" class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium text-white tracking-tighter leading-[0.9] font-bricolage transition-all duration-700 delay-100 ease-out">
+                    Ваш простой путь<br>
+                    <span class="text-neutral-500 italic font-light">к прибыли</span><br>
+                    в Defi.
+                </h1>
+                
+                <p data-animate="true" class="mt-8 lg:mt-12 text-base lg:text-lg font-light max-w-sm text-neutral-400 leading-relaxed transition-all duration-700 delay-200 ease-out">
+                    Автоматическое распределение средств по лучшим стратегиям. Минимальные риски, элегантное управление капиталом.
+                </p>
+
+                <div data-animate="true" class="mt-10 lg:mt-16 flex items-center gap-6 transition-all duration-700 delay-300 ease-out">
+                    <button class="flex hover:bg-white hover:text-black border border-white transition-all duration-300 cursor-pointer bg-transparent h-12 rounded-full px-8 items-center justify-center gap-3 group">
+                        <span class="text-sm font-medium text-white group-hover:text-black whitespace-nowrap tracking-wide">Начать работу</span>
+                        <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="text-white group-hover:text-black text-lg transition-colors"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (Scrollable Content) -->
+            <div class="w-full lg:w-[55%] lg:h-full lg:overflow-y-auto custom-scroll relative bg-[#0a0a0a]/20">
+                
+                <!-- Vaults Section -->
+                <section class="p-8 lg:p-16 xl:p-20 border-b border-white/5">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <h2 class="text-3xl lg:text-4xl font-medium text-white tracking-tight font-bricolage">Стратегии</h2>
+                        <div class="flex gap-3 items-center text-xs font-normal text-neutral-500">
+                            <span>Поддерживаемые сети:</span>
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="cryptocurrency-color:eth" width="16" height="16"></iconify-icon>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#0052FF"></circle><path fill-rule="evenodd" clip-rule="evenodd" d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17ZM12 14.5C13.3807 14.5 14.5 13.3807 14.5 12C14.5 10.6193 13.3807 9.5 12 9.5C10.6193 9.5 9.5 10.6193 9.5 12C9.5 13.3807 10.6193 14.5 12 14.5Z" fill="white"></path><rect y="10.75" width="12" height="2.5" fill="white"></rect></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
+                        <!-- ETH Vault -->
+                        <div data-animate="true" class="group relative flex flex-col border border-white/5 hover:border-white/20 rounded-3xl p-6 bg-transparent transition-all duration-500 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-b from-teal-500/0 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10 flex justify-between items-start mb-12">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                                        <iconify-icon icon="mdi:ethereum" width="20" height="20" class="text-black"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-medium text-white tracking-tight">ETH</h3>
+                                        <p class="text-xs font-light text-neutral-500 mt-0.5">Ethereum vault</p>
+                                    </div>
+                                </div>
+                                <iconify-icon icon="solar:arrow-up-right-linear" stroke-width="1.5" class="text-neutral-600 group-hover:text-white transition-colors text-xl"></iconify-icon>
+                            </div>
+                            <div class="relative z-10 flex items-end justify-between mt-auto">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Годовая (APY)</p>
+                                    <p class="text-3xl font-medium text-white tracking-tighter font-bricolage">6.84%</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">TVL</p>
+                                    <p class="text-sm font-medium text-neutral-300">$5.2M</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- USDC Vault -->
+                        <div data-animate="true" class="group relative flex flex-col border border-white/5 hover:border-white/20 rounded-3xl p-6 bg-transparent transition-all duration-500 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-b from-teal-500/0 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10 flex justify-between items-start mb-12">
+                                <div class="flex items-center gap-3">
+                                    <iconify-icon icon="cryptocurrency-color:usdc" width="40" height="40" class=""></iconify-icon>
+                                    <div class="">
+                                        <h3 class="text-lg font-medium text-white tracking-tight">USDC</h3>
+                                        <p class="text-xs font-light text-neutral-500 mt-0.5">Stable vault</p>
+                                    </div>
+                                </div>
+                                <iconify-icon icon="solar:arrow-up-right-linear" stroke-width="1.5" class="text-neutral-600 group-hover:text-white transition-colors text-xl"></iconify-icon>
+                            </div>
+                            <div class="relative z-10 flex items-end justify-between mt-auto">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Годовая (APY)</p>
+                                    <p class="text-3xl font-medium text-white tracking-tighter font-bricolage">14.3%</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">TVL</p>
+                                    <p class="text-sm font-medium text-neutral-300">$1.6M</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- WBTC Vault -->
+                        <div data-animate="true" class="group sm:col-span-2 relative flex flex-col sm:flex-row border border-white/5 hover:border-white/20 rounded-3xl p-6 bg-transparent transition-all duration-500 overflow-hidden items-start sm:items-center justify-between gap-8">
+                            <div class="absolute inset-0 bg-gradient-to-r from-teal-500/0 via-teal-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10 flex items-center gap-4">
+                                <iconify-icon icon="cryptocurrency-color:btc" width="48" height="48"></iconify-icon>
+                                <div>
+                                    <h3 class="text-xl font-medium text-white tracking-tight mb-1">WBTC</h3>
+                                    <p class="text-xs font-light text-neutral-500">Bitcoin vault</p>
+                                </div>
+                            </div>
+                            <div class="relative z-10 flex w-full sm:w-auto items-end sm:items-center justify-between sm:justify-end gap-8 lg:gap-16">
+                                <div class="text-left sm:text-right">
+                                    <p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">TVL</p>
+                                    <p class="text-base font-medium text-neutral-300">$2.7M</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Годовая (APY)</p>
+                                    <p class="text-4xl font-medium text-white tracking-tighter font-bricolage">4.8%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advantages Section -->
+                <section class="p-8 lg:p-16 xl:p-20 border-b border-white/5">
+                    <h2 class="text-3xl lg:text-4xl font-medium text-white tracking-tight font-bricolage mb-12">Преимущества</h2>
+                    <div class="flex flex-col gap-10">
+                        <div data-animate="true" class="flex flex-col sm:flex-row gap-6 sm:gap-12 items-start transition-all duration-700">
+                            <span class="text-4xl font-light text-neutral-800 font-bricolage leading-none">01</span>
+                            <div>
+                                <h3 class="text-xl font-medium text-white tracking-tight mb-3">Прибыль в пару кликов</h3>
+                                <p class="text-sm font-light leading-relaxed text-neutral-400 max-w-md">Мы заменяем сложные технические действия стейкинга, рестейкинга и пулов ликвидности одним элегантным инструментом.</p>
+                            </div>
+                        </div>
+                        <div class="h-px w-full bg-white/5"></div>
+                        <div data-animate="true" class="flex flex-col sm:flex-row gap-6 sm:gap-12 items-start opacity-0 translate-y-4 transition-all duration-700 delay-100">
+                            <span class="text-4xl font-light text-neutral-800 font-bricolage leading-none">02</span>
+                            <div>
+                                <h3 class="text-xl font-medium text-white tracking-tight mb-3">Безупречная безопасность</h3>
+                                <p class="text-sm font-light leading-relaxed text-neutral-400 max-w-md">Строгий аудит и работа исключительно с проверенными временем DeFi протоколами с высоким TVL.</p>
+                            </div>
+                        </div>
+                        <div class="h-px w-full bg-white/5"></div>
+                        <div data-animate="true" class="flex flex-col sm:flex-row gap-6 sm:gap-12 items-start opacity-0 translate-y-4 transition-all duration-700 delay-200">
+                            <span class="text-4xl font-light text-neutral-800 font-bricolage leading-none">03</span>
+                            <div>
+                                <h3 class="text-xl font-medium text-white tracking-tight mb-3">Максимальная отдача</h3>
+                                <p class="text-sm font-light leading-relaxed text-neutral-400 max-w-md">Автоматизация реинвестирования и минимизация издержек позволяют аккумулировать пиковую доходность.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tools / Interactive Stories Section -->
+                <section class="p-8 lg:p-16 xl:p-20 border-b border-white/5 overflow-hidden relative">
+                    <h2 class="text-3xl lg:text-4xl font-medium text-white tracking-tight font-bricolage mb-4 relative z-10">Инструментарий</h2>
+                    <p class="text-sm font-light text-neutral-500 mb-12 relative z-10 max-w-md">Анализируйте доходность и управляйте портфелем в интуитивно понятном, эстетичном интерфейсе.</p>
+
+                    <div class="relative w-full overflow-hidden rounded-[2rem] border border-white/10 bg-[#050505] z-10" style="min-height: 500px;">
+                        
+                        <!-- Progress Bars -->
+                        <div class="z-20 flex gap-2 p-6 absolute top-0 w-full">
+                            <div class="flex-1 h-1 bg-white/10 cursor-pointer overflow-hidden" onclick="goToStory(0)">
+                                <div class="h-full bg-white transition-all duration-300" id="story-progress-0" style="width:100%"></div>
+                            </div>
+                            <div class="flex-1 h-1 bg-white/10 cursor-pointer overflow-hidden" onclick="goToStory(1)">
+                                <div class="h-full bg-white transition-all duration-300" id="story-progress-1" style="width:0%"></div>
+                            </div>
+                            <div class="flex-1 h-1 bg-white/10 cursor-pointer overflow-hidden" onclick="goToStory(2)">
+                                <div class="h-full bg-white transition-all duration-300" id="story-progress-2" style="width:0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tap zones -->
+                        <div class="absolute inset-0 z-10 flex pointer-events-none">
+                            <div class="pointer-events-auto cursor-pointer w-1/3 h-full" onclick="prevStory()"></div>
+                            <div class="w-1/3 h-full pointer-events-none"></div>
+                            <div class="pointer-events-auto cursor-pointer w-1/3 h-full" onclick="nextStory()"></div>
+                        </div>
+
+                        <!-- Slide 0 -->
+                        <div class="story-slide absolute inset-0 flex flex-col items-center justify-center p-8 transition-opacity duration-500" id="story-slide-0" style="pointer-events:auto;">
+                            <h3 class="text-2xl font-medium text-white tracking-tight mb-2 text-center">Подключите кошелек</h3>
+                            <p class="text-xs font-light text-neutral-500 text-center max-w-xs mb-10">Используйте MetaMask или WalletConnect. Авторизация безопасна — мы не запрашиваем ключи.</p>
+                            
+                            <div class="w-full max-w-xs border border-white/10 rounded-2xl bg-black p-6 shadow-2xl">
+                                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center mx-auto mb-6">
+                                    <iconify-icon icon="solar:wallet-linear" class="text-xl text-white"></iconify-icon>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center gap-3 border border-white/10 rounded-xl p-3 bg-white/[0.02]">
+                                        <iconify-icon icon="cryptocurrency-color:eth" width="20" height="20"></iconify-icon>
+                                        <span class="text-sm text-white">MetaMask</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 border border-white/10 rounded-xl p-3 bg-white/[0.02]">
+                                        <div class="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center"><div class="w-2.5 h-2.5 rounded-full bg-teal-500"></div></div>
+                                        <span class="text-sm text-white">WalletConnect</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 1 -->
+                        <div class="story-slide absolute inset-0 flex flex-col items-center justify-center p-8 transition-opacity duration-500" id="story-slide-1" style="pointer-events:none;">
+                            <h3 class="text-2xl font-medium text-white tracking-tight mb-2 text-center">Выберите стратегию</h3>
+                            <p class="text-xs font-light text-neutral-500 text-center max-w-xs mb-10">Сравните APY и риски. Определитесь с активом для вклада.</p>
+                            
+                            <div class="w-full max-w-xs border border-white/10 rounded-2xl bg-black p-4 shadow-2xl flex flex-col gap-2">
+                                <div class="border border-white/20 rounded-xl p-3 bg-white/[0.05] flex justify-between items-center">
+                                    <div class="flex items-center gap-2">
+                                        <iconify-icon icon="mdi:ethereum" class="text-white text-xl"></iconify-icon>
+                                        <span class="text-sm text-white font-medium">ETH</span>
+                                    </div>
+                                    <span class="text-sm text-teal-400">6.84%</span>
+                                </div>
+                                <div class="border border-white/5 rounded-xl p-3 bg-transparent flex justify-between items-center">
+                                    <div class="flex items-center gap-2">
+                                        <iconify-icon icon="cryptocurrency-color:usdc" class="text-xl"></iconify-icon>
+                                        <span class="text-sm text-white font-medium">USDC</span>
+                                    </div>
+                                    <span class="text-sm text-white">14.3%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="story-slide absolute inset-0 flex flex-col items-center justify-center p-8 transition-opacity duration-500" id="story-slide-2" style="pointer-events:none;">
+                            <h3 class="text-2xl font-medium text-white tracking-tight mb-2 text-center">Следите за доходом</h3>
+                            <p class="text-xs font-light text-neutral-500 text-center max-w-xs mb-10">Контролируйте свои активы в реальном времени.</p>
+                            
+                            <div class="w-full max-w-xs border border-white/10 rounded-2xl bg-black p-6 shadow-2xl">
+                                <p class="text-[10px] uppercase text-neutral-500 tracking-widest mb-1">Ваш депозит</p>
+                                <div class="flex items-end gap-3 mb-6">
+                                    <span class="text-3xl font-medium text-white tracking-tighter">$130,000</span>
+                                    <span class="text-xs text-teal-400 mb-1">+16.3%</span>
+                                </div>
+                                <div class="h-16 w-full border-t border-white/10 flex items-center justify-center relative overflow-hidden">
+                                    <svg viewBox="0 0 100 30" preserveAspectRatio="none" class="w-full h-full opacity-50">
+                                        <path d="M0,25 L10,15 L20,28 L30,5 L40,20 L50,25 L60,5 L70,12 L80,25 L90,8 L100,20" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                    (function() {
+                        var current = 0; var total = 3; var autoTimer = null;
+                        function showStory(idx) {
+                            for (var i = 0; i < total; i++) {
+                                var slide = document.getElementById('story-slide-' + i);
+                                var progress = document.getElementById('story-progress-' + i);
+                                if (slide) {
+                                    slide.style.opacity = (i === idx) ? '1' : '0';
+                                    slide.style.pointerEvents = (i === idx) ? 'auto' : 'none';
+                                }
+                                if (progress) progress.style.width = (i < idx) ? '100%' : (i === idx ? '100%' : '0%');
+                            }
+                            current = idx;
+                        }
+                        window.goToStory = function(idx) { clearInterval(autoTimer); showStory(idx); startAuto(); };
+                        window.nextStory = function() { clearInterval(autoTimer); showStory((current + 1) % total); startAuto(); };
+                        window.prevStory = function() { clearInterval(autoTimer); showStory((current - 1 + total) % total); startAuto(); };
+                        function startAuto() {
+                            clearInterval(autoTimer);
+                            autoTimer = setInterval(function() { showStory((current + 1) % total); }, 4000);
+                        }
+                        showStory(0); startAuto();
+                    })();
+                    </script>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="p-8 lg:p-16 xl:p-20 border-b border-white/5">
+                    <h2 class="text-3xl lg:text-4xl font-medium text-white tracking-tight font-bricolage mb-12">Вопросы</h2>
+                    <div class="flex flex-col">
+                        <details class="group border-b border-white/5 [&amp;_summary::-webkit-details-marker]:hidden py-6 cursor-pointer">
+                            <summary class="flex items-center justify-between text-lg font-medium text-white tracking-tight">
+                                Как RStake генерирует прибыль?
+                                <span class="transition-transform duration-300 group-open:rotate-180 text-neutral-500"><iconify-icon icon="solar:alt-arrow-down-linear" class="text-xl"></iconify-icon></span>
+                            </summary>
+                            <div class="pt-4 text-sm font-light leading-relaxed text-neutral-400">Мы используем смарт-контракты для автоматического распределения ваших активов в проверенные DeFi протоколы. Прибыль регулярно реинвестируется.</div>
+                        </details>
+                        <details class="group border-b border-white/5 [&amp;_summary::-webkit-details-marker]:hidden py-6 cursor-pointer">
+                            <summary class="flex items-center justify-between text-lg font-medium text-white tracking-tight">
+                                Безопасно ли использовать платформу?
+                                <span class="transition-transform duration-300 group-open:rotate-180 text-neutral-500"><iconify-icon icon="solar:alt-arrow-down-linear" class="text-xl"></iconify-icon></span>
+                            </summary>
+                            <div class="pt-4 text-sm font-light leading-relaxed text-neutral-400">Да, мы проводим тщательный аудит и работаем только с надежными контрактами. Мы не имеем доступа к вашим закрытым ключам.</div>
+                        </details>
+                        <details class="group border-b border-white/5 [&amp;_summary::-webkit-details-marker]:hidden py-6 cursor-pointer">
+                            <summary class="flex items-center justify-between text-lg font-medium text-white tracking-tight">
+                                Какие комиссии взимаются?
+                                <span class="transition-transform duration-300 group-open:rotate-180 text-neutral-500"><iconify-icon icon="solar:alt-arrow-down-linear" class="text-xl"></iconify-icon></span>
+                            </summary>
+                            <div class="pt-4 text-sm font-light leading-relaxed text-neutral-400">Нет комиссий за ввод и вывод. Взимается только Performance Fee (комиссия за успех) — 10% от сгенерированной прибыли.</div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Footer / CTA -->
+                <footer class="p-8 lg:p-16 xl:p-20 flex flex-col pb-12 lg:pb-24">
+                    <h2 class="text-2xl font-medium text-white tracking-tight font-bricolage mb-6">Оставайтесь на связи</h2>
+                    <form class="flex flex-col sm:flex-row gap-4 w-full max-w-md mb-20" onsubmit="event.preventDefault();">
+                        <input type="text" placeholder="Email или @telegram" class="placeholder:text-neutral-600 focus:outline-none focus:border-white/30 transition-all text-sm font-light text-white bg-transparent border-b border-white/10 py-3 flex-grow">
+                        <button type="submit" class="hover:bg-white hover:text-black transition-colors border border-white text-sm font-medium text-white rounded-full py-3 px-8 whitespace-nowrap">
+                            Оставить заявку
+                        </button>
+                    </form>
+                    
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8 mt-auto pt-8 border-t border-white/5 text-xs font-light text-neutral-500">
+                        <span class="tracking-wide">© 2026 RStake</span>
+                        <div class="flex gap-6">
+                            <a href="#" class="hover:text-white transition-colors">X / Twitter</a>
+                            <a href="#" class="hover:text-white transition-colors">Telegram</a>
+                            <a href="#" class="hover:text-white transition-colors">Discord</a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-4');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('[data-animate="true"]').forEach((el) => { observer.observe(el); });
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+            if(mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        mobileMenu.classList.add('flex');
+                        iconMenu.classList.add('hidden');
+                        iconClose.classList.remove('hidden');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        iconMenu.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body></html>

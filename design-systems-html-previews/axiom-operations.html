@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom - Operations</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;300;400&amp;family=Playfair+Display:wght@300;400&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-[#7A9E7E] selection:text-[#181C19] font-['Geist',sans-serif] bg-[#181C19] text-[#E1E5DF] antialiased">
+
+    <!-- Atmospheric Aura Asset Underlay -->
+    <div class="fixed inset-0 w-full h-full z-[-2] pointer-events-none opacity-[0.15]">
+        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/911c502a-df6f-4eb8-8d42-731dcaa8ae27_3840w.webp" alt="Minimalist atmosphere" class="w-full h-full object-cover mix-blend-overlay">
+    </div>
+
+    <!-- WebGL Background -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full z-[-1] pointer-events-none"></canvas>
+
+    <!-- 45-degree Spatial Rhythm Grid -->
+    <div class="fixed inset-0 z-10 pointer-events-none opacity-[0.04]" style="background-image: repeating-linear-gradient(45deg, #E1E5DF 0, #E1E5DF 1px, transparent 1px, transparent 24px);"></div>
+
+    <!-- Master Frame Grid Shell -->
+    <div class="relative z-20 max-w-7xl mx-auto flex flex-col min-h-screen px-[16.8px] md:px-[28px] border-x border-[#7A9E7E]/20" style="border-image: linear-gradient(to bottom, rgba(122,158,126,0.3), rgba(122,158,126,0.05)) 1;">
+
+        <!-- Tactical Corners -->
+        <div class="absolute top-0 left-0 w-[3px] h-[3px] border-t border-l border-[#7A9E7E]/60 -translate-x-[1px] -translate-y-[1px]"></div>
+        <div class="absolute top-0 right-0 w-[3px] h-[3px] border-t border-r border-[#7A9E7E]/60 translate-x-[1px] -translate-y-[1px]"></div>
+        <div class="absolute bottom-0 left-0 w-[3px] h-[3px] border-b border-l border-[#7A9E7E]/60 -translate-x-[1px] translate-y-[1px]"></div>
+        <div class="absolute bottom-0 right-0 w-[3px] h-[3px] border-b border-r border-[#7A9E7E]/60 translate-x-[1px] translate-y-[1px]"></div>
+
+        <!-- Navigation -->
+        <nav class="flex items-center justify-between py-[22.4px]">
+            <div class="text-lg md:text-xl font-light tracking-tight font-['Playfair_Display',serif]">Axiom</div>
+
+            <div class="hidden md:flex items-center space-x-[33.6px]">
+                <a href="#" class="text-xs font-light text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">Endpoints</a>
+                <a href="#" class="text-xs font-light text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">Workflows</a>
+                <a href="#" class="text-xs font-light text-[#E1E5DF]/70 hover:text-[#E1E5DF] transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">Documentation</a>
+
+                <!-- Gradient border shell implementation -->
+                <div style="display:inline-block; padding:1px; border-radius:2px; background:linear-gradient(to right bottom, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0));">
+                    <button class="block bg-[#181C19] text-[#E1E5DF] px-[16.8px] py-[5.6px] text-xs font-light rounded-[1px] hover:bg-[#2C3B31] transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">
+                        Console
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-[#E1E5DF]" aria-label="Toggle Menu">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+            </button>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex flex-col justify-center pt-[96px] pb-[96px] max-w-3xl">
+            <!-- Eyebrow -->
+            <span class="text-xs font-light tracking-wider text-[#7A9E7E] uppercase mb-[22.4px]">Structural Economics</span>
+
+            <h1 class="gs-reveal font-['Playfair_Display',serif] text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-[#E1E5DF] leading-tight mb-[33.6px]">
+                Meditative capital routing sequenced for modern protocol engineers
+            </h1>
+
+            <p class="text-xs md:text-sm font-light text-[#E1E5DF]/70 leading-relaxed max-w-md mb-[44.8px]">
+                Orchestrate deep liquidity pools, automated treasury actions, and multi-layered settlements within a serene programmatic workspace. Architect your ledger systems efficiently through deterministic endpoints.
+            </p>
+
+            <div>
+                <!-- Gradient border shell implementation -->
+                <div style="display:inline-block; padding:1px; border-radius:2px; background:linear-gradient(to right bottom, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0));">
+                    <button class="block bg-[#7A9E7E] text-[#181C19] px-[22.4px] py-[11.2px] rounded-[1px] text-xs font-medium hover:bg-[#9FB9A2] transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">
+                        Initialize Environment
+                    </button>
+                </div>
+
+                <!-- Social Proof -->
+                <div class="mt-[28px] flex items-center gap-[11.2px] text-xs text-[#E1E5DF]/70 font-light">
+                    <div class="flex items-center text-[#7A9E7E] gap-[2px]">
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        <iconify-icon icon="solar:star-linear" width="14" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <span>4.9/5 aligned node consensus</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Logo Band -->
+        <footer class="absolute bottom-[5.6px] md:bottom-[11.2px] left-[16.8px] md:left-[28px] right-[16.8px] md:right-[28px] z-30 flex items-end pb-[11.2px]">
+            <div class="w-full flex justify-between items-center opacity-40 text-[#E1E5DF] mix-blend-screen">
+                <div class="flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:nasa" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:spacex" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden sm:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:uber" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden sm:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:visa" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden md:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:grab" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden md:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:bose" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden lg:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:discover" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden lg:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:dji" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden xl:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:nikon" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden xl:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:craftsman" width="64" height="64"></iconify-icon>
+                </div>
+                <div class="hidden 2xl:flex items-center justify-center">
+                    <iconify-icon icon="simple-icons:sony" width="64" height="64"></iconify-icon>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- GSAP Masked Reveal Animation ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        const setupTextAnimation = () => {
+            const revealElements = document.querySelectorAll('.gs-reveal');
+
+            revealElements.forEach(el => {
+                const text = el.innerText;
+                const words = text.split(' ');
+                el.innerHTML = '';
+
+                words.forEach(word => {
+                    const wrap = document.createElement('span');
+                    wrap.className = 'overflow-hidden inline-block align-top';
+
+                    const inner = document.createElement('span');
+                    inner.className = 'word-inner inline-block';
+                    inner.style.transform = 'translateY(110%)';
+                    inner.innerHTML = word + '&nbsp;';
+
+                    wrap.appendChild(inner);
+                    el.appendChild(wrap);
+                });
+
+                gsap.to(el.querySelectorAll('.word-inner'), {
+                    y: '0%',
+                    duration: 1.2,
+                    stagger: 0.04,
+                    ease: 'power4.out',
+                    delay: 0.2
+                });
+            });
+        };
+
+        // --- Three.js WebGL Background: Dot-matrix particle field ---
+        const initWebGL = () => {
+            const canvas = document.getElementById('bg-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 50;
+
+            const particles = 3200;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particles * 3);
+            const phases = new Float32Array(particles);
+
+            // Sparse space distribution
+            for(let i = 0; i < particles; i++) {
+                positions[i*3] = (Math.random() - 0.5) * 250;
+                positions[i*3+1] = (Math.random() - 0.5) * 250;
+                positions[i*3+2] = (Math.random() - 0.5) * 120 - 20;
+                phases[i] = Math.random() * Math.PI * 2;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('phase', new THREE.BufferAttribute(phases, 1));
+
+            const material = new THREE.ShaderMaterial({
+                transparent: true,
+                depthWrite: false,
+                uniforms: {
+                    u_time: { value: 0 },
+                    u_mouse: { value: new THREE.Vector2(0, 0) },
+                    u_color: { value: new THREE.Color('#E1E5DF') }
+                },
+                vertexShader: `
+                    uniform float u_time;
+                    uniform vec2 u_mouse;
+                    attribute float phase;
+                    varying float vAlpha;
+
+                    void main() {
+                        vec3 pos = position;
+
+                        // Pointer-reactive drift
+                        pos.x += u_mouse.x * 6.0 * (pos.z + 80.0) * 0.005;
+                        pos.y += u_mouse.y * 6.0 * (pos.z + 80.0) * 0.005;
+
+                        // Slow breathing pulse
+                        float breath = sin(u_time * 0.4 + phase) * 0.5 + 0.5;
+
+                        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                        gl_Position = projectionMatrix * mvPosition;
+
+                        // Distance attenuation
+                        gl_PointSize = (1.5 + breath * 1.5) * (100.0 / -mvPosition.z);
+
+                        // Soft depth fade
+                        vAlpha = smoothstep(-100.0, 30.0, pos.z) * (0.15 + breath * 0.3);
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 u_color;
+                    varying float vAlpha;
+
+                    void main() {
+                        // Soft circular dot
+                        vec2 xy = gl_PointCoord.xy - vec2(0.5);
+                        float ll = length(xy);
+                        if(ll > 0.5) discard;
+
+                        // Soft edge smoothing
+                        float alpha = smoothstep(0.5, 0.1, ll) * vAlpha;
+                        gl_FragColor = vec4(u_color, alpha * 0.6); // Controlled subtle opacity
+                    }
+                `
+            });
+
+            const points = new THREE.Mesh(geometry, material); // BufferGeometry works with Points
+            const particleSystem = new THREE.Points(geometry, material);
+            scene.add(particleSystem);
+
+            // Interaction state
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                targetX = (e.clientX / window.innerWidth) * 2 - 1;
+                targetY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            const resize = () => {
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            };
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            const animate = (time) => {
+                // Smooth pointer easing
+                mouseX += (targetX - mouseX) * 0.05;
+                mouseY += (targetY - mouseY) * 0.05;
+
+                material.uniforms.u_time.value = time * 0.001;
+                material.uniforms.u_mouse.value.set(mouseX, mouseY);
+
+                // Meditative drift
+                particleSystem.rotation.y = time * 0.00003;
+                particleSystem.rotation.x = time * 0.00001;
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            };
+
+            requestAnimationFrame(animate);
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTextAnimation();
+            initWebGL();
+        });
+    </script>
+
+</body></html>

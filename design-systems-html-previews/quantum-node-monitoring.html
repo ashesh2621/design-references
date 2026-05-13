@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Node Monitoring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#e5e5e5] min-h-screen flex items-center justify-center p-4 md:p-8 antialiased selection:bg-black selection:text-white font-normal" style="font-family: 'Space Mono', monospace;">
+
+    <!-- Main Wrapper - Remixed to 3-column equal grid mimicking mobile screens -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1300px] w-full mx-auto relative z-10">
+
+        <!-- Card 1 - Structural Overview -->
+        <div class="relative bg-[#050505] text-[#ededed] rounded-[2rem] overflow-hidden flex flex-col shadow-2xl w-full min-h-[600px] lg:min-h-[700px] border border-white/5 p-8">
+
+            <!-- Global Noise Overlay -->
+            <div class="absolute inset-0 pointer-events-none z-50 mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); opacity: 0.12;"></div>
+
+            <!-- Content Top -->
+            <div class="relative z-10 flex-1 flex flex-col">
+                <div class="flex justify-between items-center text-xs uppercase tracking-widest opacity-70 mb-12">
+                    <span>Sector 4</span>
+                    <iconify-icon icon="solar:radar-linear" class="text-xl"></iconify-icon>
+                </div>
+
+                <h2 class="text-4xl lg:text-5xl tracking-tight uppercase font-normal mb-4" style="font-family: 'Cormorant Garamond', serif;">
+                    Neural<br>Engine
+                </h2>
+                <div class="h-[1px] w-12 bg-white/20 mb-6"></div>
+                <p class="text-xs leading-relaxed opacity-60 uppercase tracking-widest">
+                    Initialization of synaptic pathways completed. Baseline metrics indicate optimal flow across all primary geometric sectors. Awaiting secondary cascade.
+                </p>
+
+                <div class="mt-8 flex gap-3">
+                    <div class="bg-white/10 px-3 py-1.5 rounded-full text-[10px] uppercase tracking-widest border border-white/10 backdrop-blur-sm">
+                        Node Alpha
+                    </div>
+                    <div class="bg-white/5 px-3 py-1.5 rounded-full text-[10px] uppercase tracking-widest border border-white/5 backdrop-blur-sm">
+                        Stable
+                    </div>
+                </div>
+            </div>
+
+            <!-- WebGL Container (Bottom cutoff) -->
+            <div id="canvas-card-1" class="absolute bottom-0 left-0 right-0 h-3/5 z-0 opacity-60 mix-blend-screen pointer-events-none translate-y-1/4 scale-110"></div>
+        </div>
+
+        <!-- Card 2 - Central Focal Point -->
+        <div class="relative bg-[#050505] text-[#ededed] rounded-[2rem] overflow-hidden flex flex-col justify-between items-center shadow-2xl w-full min-h-[600px] lg:min-h-[700px] border border-white/5 p-8 text-center">
+
+            <!-- Global Noise Overlay -->
+            <div class="absolute inset-0 pointer-events-none z-50 mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); opacity: 0.12;"></div>
+
+            <!-- Header -->
+            <div class="relative z-10 text-xs uppercase tracking-widest opacity-70 w-full flex justify-between items-center">
+                <button class="hover:opacity-100 transition-opacity"><iconify-icon icon="solar:alt-arrow-left-linear" class="text-xl"></iconify-icon></button>
+                <span>Resonance</span>
+                <button class="hover:opacity-100 transition-opacity"><iconify-icon icon="solar:menu-dots-circle-linear" class="text-xl"></iconify-icon></button>
+            </div>
+
+            <!-- Centered WebGL & Particles -->
+            <div id="canvas-card-2" class="absolute inset-0 z-0 opacity-90 mix-blend-screen pointer-events-none flex items-center justify-center scale-125"></div>
+            <div id="particle-container" class="absolute inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+            <!-- Bottom Content -->
+            <div class="relative z-10 mt-auto flex flex-col items-center">
+                <h3 class="text-2xl tracking-tight uppercase font-light mb-4" style="font-family: 'Inter', sans-serif;">
+                    Signal Lock
+                </h3>
+                <p class="text-xs leading-relaxed opacity-60 uppercase tracking-widest max-w-[200px]">
+                    Frequency established at 432Hz. Maintaining quantum entanglement protocols across the void.
+                </p>
+
+                <div class="mt-8 flex items-center justify-center w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-md">
+                    <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 - Data Stream/Logs -->
+        <div class="relative bg-[#050505] text-[#ededed] rounded-[2rem] overflow-hidden flex flex-col shadow-2xl w-full min-h-[600px] lg:min-h-[700px] border border-white/5 p-8">
+
+            <!-- Global Noise Overlay -->
+            <div class="absolute inset-0 pointer-events-none z-50 mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); opacity: 0.12;"></div>
+
+            <!-- Header -->
+            <div class="relative z-10 flex justify-between items-center text-xs uppercase tracking-widest opacity-70 mb-8 pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <iconify-icon icon="solar:history-linear" class="text-lg"></iconify-icon>
+                    <span>Event Stream</span>
+                </div>
+                <iconify-icon icon="solar:sort-vertical-linear" class="text-lg"></iconify-icon>
+            </div>
+
+            <!-- Log List -->
+            <div class="relative z-10 flex-1 flex flex-col gap-4 overflow-y-auto pr-2 custom-scrollbar">
+
+                <div class="bg-[#111111] rounded-2xl p-4 border border-white/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 bg-white/10 px-2 py-1 rounded text-[10px] uppercase tracking-widest">
+                            <iconify-icon icon="solar:shield-warning-linear" class="text-emerald-400"></iconify-icon>
+                            <span class="text-emerald-400">Verified</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest opacity-40">09:41 AM</span>
+                    </div>
+                    <div class="text-sm font-light opacity-90 leading-relaxed">Cryptographic handshake successful. Secondary firewalls have been synchronized.</div>
+                </div>
+
+                <div class="bg-transparent rounded-2xl p-4 border border-white/10 flex flex-col gap-3 ml-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] uppercase tracking-widest opacity-40">09:38 AM</span>
+                        <div class="flex items-center gap-2 px-2 py-1 rounded text-[10px] uppercase tracking-widest border border-white/10">
+                            <iconify-icon icon="solar:bolt-linear" class="opacity-70"></iconify-icon>
+                            <span class="opacity-70">Action</span>
+                        </div>
+                    </div>
+                    <div class="text-sm font-light opacity-60 leading-relaxed">Initiate power redistribution to auxiliary thermal vents.</div>
+                </div>
+
+                <div class="bg-[#111111] rounded-2xl p-4 border border-white/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 bg-white/5 px-2 py-1 rounded text-[10px] uppercase tracking-widest">
+                            <iconify-icon icon="solar:database-linear" class="opacity-70"></iconify-icon>
+                            <span class="opacity-70">Routine</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest opacity-40">09:15 AM</span>
+                    </div>
+                    <div class="text-sm font-light opacity-90 leading-relaxed">Compiling fragmented telemetry packages from orbital relays.</div>
+
+                    <!-- Nested pill -->
+                    <div class="mt-2 flex gap-2">
+                        <div class="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-md text-[10px] border border-white/5">
+                            <iconify-icon icon="solar:file-text-linear" class="opacity-50"></iconify-icon>
+                            <span class="opacity-70">Relay_04.log</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Action -->
+            <div class="relative z-10 mt-6 pt-6 flex items-center gap-4">
+                <button class="flex-1 bg-white text-black text-xs uppercase tracking-widest py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+                    <iconify-icon icon="solar:stop-circle-linear" class="text-lg"></iconify-icon>
+                    Halt Sequence
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        /* Hide scrollbar for clean look */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+    </style>
+
+    <script>
+        // --- WebGL Setup ---
+        function initWebGL(containerId, isDense, specificY = 0) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.z = isDense ? 4 : 3.5;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const segments = isDense ? 48 : 32;
+            const geometry = new THREE.SphereGeometry(1.5, segments, segments);
+
+            const wireframeGeo = new THREE.WireframeGeometry(geometry);
+            const lineMat = new THREE.LineBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.15,
+                linewidth: 1
+            });
+            const lines = new THREE.LineSegments(wireframeGeo, lineMat);
+            scene.add(lines);
+
+            const pointsMat = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.02,
+                transparent: true,
+                opacity: 0.6
+            });
+            const points = new THREE.Points(geometry, pointsMat);
+            scene.add(points);
+
+            // Positioning
+            lines.position.y = points.position.y = specificY;
+
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                lines.rotation.y += 0.0015;
+                lines.rotation.x += 0.0005;
+                points.rotation.y += 0.0015;
+                points.rotation.x += 0.0005;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // Initialize WebGL scenes for the new layout
+        // Card 1: Shifted down slightly
+        initWebGL('canvas-card-1', false, -0.5);
+        // Card 2: Centered, dense
+        initWebGL('canvas-card-2', true, 0);
+
+        // --- Ambient Particles for the center card ---
+        const particleContainer = document.getElementById('particle-container');
+        if (particleContainer) {
+            const particles = [];
+            const numParticles = 20;
+
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'absolute bg-white rounded-full';
+                particle.style.width = Math.random() > 0.5 ? '2px' : '3px';
+                particle.style.height = particle.style.width;
+                particle.style.left = (Math.random() * 100) + '%';
+                particle.style.opacity = (Math.random() * 0.2 + 0.05).toString();
+
+                particle._y = Math.random() * 100;
+                particle._speed = Math.random() * 0.05 + 0.02;
+
+                particleContainer.appendChild(particle);
+                particles.push(particle);
+            }
+
+            function animateParticles() {
+                particles.forEach(p => {
+                    p._y -= p._speed;
+                    if (p._y < -5) {
+                        p._y = 105;
+                        p.style.left = (Math.random() * 100) + '%';
+                    }
+                    p.style.top = p._y + '%';
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        }
+    </script>
+</body>
+</html>

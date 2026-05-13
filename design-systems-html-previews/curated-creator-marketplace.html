@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curated Creator Marketplace</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <!-- GSAP Core & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-[#0D0F10] text-[#F3EFE8] font-['Inter',sans-serif] antialiased min-h-screen relative overflow-x-hidden selection:bg-[#FF6A3D] selection:text-[#0D0F10] pb-32">
+
+  <!-- Dither Background Skill: WebGL Canvas -->
+  <canvas id="dither-bg" class="fixed inset-0 z-0 pointer-events-none w-full h-full opacity-60"></canvas>
+
+  <!-- Subtle Dot Grid Background -->
+  <div class="fixed inset-0 z-0 pointer-events-none opacity-20" style="background-image: radial-gradient(circle, #F3EFE8 1px, transparent 1px); background-size: 32px 32px; background-position: 0 0;"></div>
+
+  <div class="max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-16 pt-16 lg:pt-24 relative z-10 flex flex-col">
+
+    <!-- Top Section: Stats & Collage -->
+    <div class="flex flex-col lg:flex-row gap-16 lg:gap-20 justify-between">
+
+      <!-- Left Sidebar: Stats -->
+      <div class="flex flex-row flex-wrap lg:flex-col gap-10 lg:gap-14 shrink-0 lg:w-48 lg:pt-4">
+        <div class="flex flex-col gap-1 stat-item">
+          <span
+            class="stat-number font-['Bebas_Neue',sans-serif] text-5xl lg:text-7xl font-normal leading-none tracking-tight text-[#FF6A3D] drop-shadow-sm"
+            data-target="12500"
+            data-suffix="+"
+          >
+            0+
+          </span>
+          <span class="text-xs font-normal tracking-[0.15em] text-[#A8B0B3] uppercase mt-1">
+            Verified Talents
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-1 stat-item">
+          <span
+            class="stat-number font-['Bebas_Neue',sans-serif] text-5xl lg:text-7xl font-normal leading-none tracking-tight text-[#FF6A3D] drop-shadow-sm"
+            data-target="200"
+            data-suffix="+"
+          >
+            0+
+          </span>
+          <span class="text-xs font-normal tracking-[0.15em] text-[#A8B0B3] uppercase mt-1">
+            Leading Agencies
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-1 stat-item">
+          <span
+            class="stat-number font-['Bebas_Neue',sans-serif] text-5xl lg:text-7xl font-normal leading-none tracking-tight text-[#FF6A3D] drop-shadow-sm"
+            data-target="110"
+            data-suffix=""
+          >
+            0
+          </span>
+          <span class="text-xs font-normal tracking-[0.15em] text-[#A8B0B3] uppercase mt-1">
+            Creative Verticals
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Area: Title & Grid Collage -->
+      <div class="flex-1 flex flex-col items-center lg:items-end w-full">
+
+        <!-- Main Title -->
+        <h1 class="gsap-mask-text font-['Bebas_Neue',sans-serif] text-5xl sm:text-7xl lg:text-[6rem] xl:text-[6.6rem] font-normal leading-[0.92] tracking-tight text-[#F3EFE8] text-center lg:text-right uppercase max-w-4xl drop-shadow-md z-30">
+          Elite Creator Marketplace & Partner Agencies
+        </h1>
+
+        <!-- Centered Collage Wrapper -->
+        <div class="w-full flex justify-center lg:justify-center">
+          <div class="collage-wrapper grid grid-cols-12 grid-rows-6 gap-0 h-[460px] sm:h-[560px] lg:h-[640px] w-full max-w-5xl relative mt-24 lg:mt-28 pointer-events-none">
+
+            <!-- Floating Category Labels -->
+            <div class="floating-label absolute -top-20 left-[28%] z-40 flex items-center gap-2 text-xs tracking-[0.18em] text-[#A8B0B3] uppercase font-normal drop-shadow-md whitespace-nowrap">
+              <iconify-icon icon="solar:add-circle-linear" style="stroke-width: 1.5;" class="text-sm text-[#FF6A3D]"></iconify-icon>
+              Future & Innovation
+            </div>
+
+            <div class="floating-label absolute top-[18%] right-0 lg:-right-10 z-40 flex items-center gap-2 text-xs tracking-[0.18em] text-[#A8B0B3] uppercase font-normal drop-shadow-md whitespace-nowrap">
+              <iconify-icon icon="solar:add-circle-linear" style="stroke-width: 1.5;" class="text-sm text-[#FF6A3D]"></iconify-icon>
+              Style & Aesthetics
+            </div>
+
+            <div class="floating-label absolute -bottom-20 left-[44%] z-40 flex items-center gap-2 text-xs tracking-[0.18em] text-[#A8B0B3] uppercase font-normal drop-shadow-md whitespace-nowrap">
+              <iconify-icon icon="solar:add-circle-linear" style="stroke-width: 1.5;" class="text-sm text-[#FF6A3D]"></iconify-icon>
+              Interactive Gaming
+            </div>
+
+            <!-- Orange Block Left -->
+            <div class="collage-img col-start-1 col-span-3 row-start-2 row-span-3 bg-[#FF6A3D] relative overflow-hidden shadow-2xl">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/b179c389-961d-4816-8079-f4f799ef797e_3840w.webp" class="w-full h-full object-cover opacity-90 scale-[1.2] origin-top transform-gpu will-change-transform" alt="Creator Silhouette">
+            </div>
+
+            <!-- Image Block Top Left -->
+            <div class="collage-img col-start-3 col-span-2 row-start-1 row-span-2 bg-[#151819] z-10 relative overflow-hidden shadow-xl border border-[#202426]">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/32b25673-3939-4a61-94fb-cfdd0cb3124d_3840w.jpg" class="w-full h-full object-cover opacity-80 grayscale contrast-125 scale-[1.2] origin-top transform-gpu will-change-transform" alt="Creator workspace placeholder">
+              <div class="absolute inset-0 bg-[#0D0F10]/20"></div>
+            </div>
+
+            <!-- Dark Portrait Center Left -->
+            <div class="collage-img col-start-4 col-span-3 row-start-3 row-span-3 bg-[#202426] z-0 relative overflow-hidden shadow-xl border border-white/5">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7762d37c-9e5c-470e-a613-764b5f8f7c48_1600w.webp" class="w-full h-full object-cover object-top scale-[1.2] origin-top transform-gpu will-change-transform" alt="Creator Portrait">
+            </div>
+
+            <!-- Image Block Bottom Center -->
+            <div class="collage-img col-start-6 col-span-2 row-start-5 row-span-2 bg-[#151819] z-20 relative overflow-hidden shadow-2xl border border-[#202426]">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/33d0f48c-4eb3-4d3d-b193-d043289fa83c_3840w.jpg" class="w-full h-full object-cover opacity-75 grayscale contrast-125 scale-[1.2] origin-top transform-gpu will-change-transform" alt="Digital creator setup placeholder">
+              <div class="absolute inset-0 bg-[#0D0F10]/25"></div>
+            </div>
+
+            <!-- Orange Portrait Center Right -->
+            <div class="collage-img col-start-7 col-span-3 row-start-2 row-span-4 bg-[#FF6A3D] z-10 relative overflow-hidden shadow-2xl border border-black/20">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/dee707e7-67d1-4c28-9ed8-e0f71b46347b_1600w.webp" class="w-full h-full object-cover object-center opacity-90 scale-[1.2] origin-top transform-gpu will-change-transform" alt="Creator Portrait">
+            </div>
+
+            <!-- Image Block Right -->
+            <div class="collage-img col-start-9 col-span-2 row-start-2 row-span-2 bg-[#202426] z-20 relative overflow-hidden shadow-lg border border-[#151819]">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/998447a7-8dee-4f4c-b980-2502ad863884_3840w.jpg" class="w-full h-full object-cover opacity-80 grayscale contrast-125 scale-[1.2] origin-top transform-gpu will-change-transform" alt="Agency collaboration placeholder">
+              <div class="absolute inset-0 bg-[#0D0F10]/20"></div>
+            </div>
+
+            <!-- Dark Block Far Right Studio -->
+            <div class="collage-img col-start-10 col-span-3 row-start-4 row-span-2 bg-[#151819] border border-white/5 z-0 relative overflow-hidden shadow-xl flex items-center justify-center">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/3397d397-3f7d-4eba-9dff-93ea38cfc6a3_3840w.jpg" class="w-full h-full object-cover opacity-90 scale-[1.2] origin-top transform-gpu will-change-transform" alt="Production Studio">
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Section: Quote Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-40 lg:mt-52 relative z-30">
+
+      <!-- Left Card -->
+      <div class="quote-card bg-[#7D8588] relative flex flex-col sm:flex-row min-h-[400px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <div class="w-full sm:w-[40%] h-[300px] sm:h-full relative shrink-0">
+          <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/b69317f2-ba0a-457c-91ff-24431c9162bb_1600w.jpg" class="absolute bottom-0 left-0 sm:-left-4 w-full sm:w-[120%] h-full sm:h-[115%] object-cover object-top opacity-90 drop-shadow-[10px_10px_20px_rgba(0,0,0,0.4)]" alt="Creator Portrait">
+        </div>
+        <div class="w-full sm:w-[60%] p-8 sm:p-12 flex flex-col justify-between">
+          <div class="flex justify-end items-start text-xs text-[#151819] mb-8 border-b border-[#202426]/30 pb-6">
+            <div class="flex flex-col text-right">
+              <span class="font-medium tracking-widest uppercase mb-1">Elena Rostova</span>
+              <span class="opacity-80 font-medium tracking-wider uppercase text-xs">Future Tech Analyst</span>
+              <span class="opacity-80 font-medium tracking-wider uppercase text-xs">Apex Media Network</span>
+            </div>
+          </div>
+          <p class="gsap-mask-text text-3xl sm:text-4xl font-medium text-[#0D0F10] leading-[1.1] tracking-tight">
+            "My core ambition is to elevate digital journalism. That propels every piece I produce. Both on camera and in the edit."
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="quote-card bg-[#7D8588] relative flex flex-col sm:flex-row min-h-[400px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <div class="w-full sm:w-[40%] h-[300px] sm:h-full relative shrink-0">
+          <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a27b401a-37c6-41cc-8436-0010e5e8fe06_1600w.jpg" class="absolute bottom-0 left-0 sm:-left-4 w-full sm:w-[120%] h-full sm:h-[115%] object-cover object-top opacity-90 drop-shadow-[10px_10px_20px_rgba(0,0,0,0.4)]" alt="Creator Portrait">
+        </div>
+        <div class="w-full sm:w-[60%] p-8 sm:p-12 flex flex-col justify-between">
+          <div class="flex justify-end items-start text-xs text-[#151819] mb-8 border-b border-[#202426]/30 pb-6">
+            <div class="flex flex-col text-right">
+              <span class="font-medium tracking-widest uppercase mb-1">Marcus Sterling</span>
+              <span class="opacity-80 font-medium tracking-wider uppercase text-xs">Culture Architect</span>
+              <span class="opacity-80 font-medium tracking-wider uppercase text-xs">Premium Talent Co.</span>
+            </div>
+          </div>
+          <p class="gsap-mask-text text-3xl sm:text-4xl font-medium text-[#0D0F10] leading-[1.1] tracking-tight">
+            "I highly value my community. The dynamic we share is unparalleled. Every project feels exceptional, especially with forward-thinking brands."
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // ----------------------------------------------------
+      // 1. WEBGL DITHER BACKGROUND
+      // ----------------------------------------------------
+      function initWebGL() {
+        const canvas = document.getElementById('dither-bg');
+        if (!canvas) return;
+        const gl = canvas.getContext('webgl');
+        if (!gl) return;
+
+        const vsSource = `
+          attribute vec4 aVertexPosition;
+          void main() {
+            gl_Position = aVertexPosition;
+          }
+        `;
+
+        const fsSource = `
+          precision highp float;
+          uniform float uTime;
+          uniform vec2 uResolution;
+
+          float hash(vec2 p) {
+              return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+          }
+
+          float noise(vec2 p) {
+              vec2 i = floor(p);
+              vec2 f = fract(p);
+              vec2 u = f*f*(3.0-2.0*f);
+              return mix(mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),
+                         mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x), u.y);
+          }
+
+          float fbm(vec2 p) {
+              float f = 0.0;
+              float amp = 0.5;
+              for(int i = 0; i < 4; i++) {
+                  f += amp * noise(p);
+                  p *= 2.0;
+                  p += vec2(uTime * 0.04);
+                  amp *= 0.5;
+              }
+              return f;
+          }
+
+          float getBayer(vec2 uv) {
+              float x = mod(uv.x, 4.0);
+              float y = mod(uv.y, 4.0);
+              float m = 0.0;
+              if (x < 1.0) {
+                  if (y < 1.0) m = 0.0; else if (y < 2.0) m = 12.0; else if (y < 3.0) m = 3.0; else m = 15.0;
+              } else if (x < 2.0) {
+                  if (y < 1.0) m = 8.0; else if (y < 2.0) m = 4.0; else if (y < 3.0) m = 11.0; else m = 7.0;
+              } else if (x < 3.0) {
+                  if (y < 1.0) m = 2.0; else if (y < 2.0) m = 14.0; else if (y < 3.0) m = 1.0; else m = 13.0;
+              } else {
+                  if (y < 1.0) m = 10.0; else if (y < 2.0) m = 6.0; else if (y < 3.0) m = 9.0; else m = 5.0;
+              }
+              return m / 16.0;
+          }
+
+          void main() {
+              float pixelSize = 5.0;
+              vec2 fragCoord = gl_FragCoord.xy;
+              vec2 uv = floor(fragCoord / pixelSize);
+
+              float threshold = getBayer(uv);
+
+              vec2 nuv = uv / (uResolution.xy / pixelSize);
+              nuv.x *= uResolution.x / uResolution.y;
+
+              float n = fbm(nuv * 2.2 + vec2(uTime * 0.02));
+
+              vec2 center = gl_FragCoord.xy / uResolution.xy - 0.5;
+              center.x *= uResolution.x / uResolution.y;
+              float dist = length(center);
+              n = n * 1.3 - dist * 0.85;
+
+              float lum = smoothstep(0.0, 0.9, n);
+
+              float levels = 4.0;
+              float v = lum * levels;
+              float base = floor(v);
+              float frac = fract(v);
+              float dithered = base + step(threshold, frac);
+              dithered /= levels;
+
+              vec3 color;
+              if (dithered <= 0.25) {
+                  color = vec3(0.04, 0.05, 0.05);
+              } else if (dithered <= 0.5) {
+                  color = vec3(0.10, 0.12, 0.13);
+              } else if (dithered <= 0.75) {
+                  color = vec3(0.20, 0.22, 0.24);
+              } else {
+                  color = vec3(0.75, 0.76, 0.78);
+              }
+
+              gl_FragColor = vec4(color, 1.0);
+          }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error(gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const program = gl.createProgram();
+        gl.attachShader(program, vShader);
+        gl.attachShader(program, fShader);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const vertices = new Float32Array([
+            -1, -1,  1, -1, -1,  1,
+            -1,  1,  1, -1,  1,  1
+        ]);
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+        const positionLoc = gl.getAttribLocation(program, 'aVertexPosition');
+        gl.enableVertexAttribArray(positionLoc);
+        gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLoc = gl.getUniformLocation(program, 'uTime');
+        const resLoc = gl.getUniformLocation(program, 'uResolution');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function render(time) {
+            gl.uniform1f(timeLoc, time * 0.001);
+            gl.uniform2f(resLoc, canvas.width, canvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+      }
+      initWebGL();
+
+      // ----------------------------------------------------
+      // 2. GSAP SCROLLTRIGGER & ANIMATIONS
+      // ----------------------------------------------------
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Split text utility for Masked Word Reveal
+      document.querySelectorAll('.gsap-mask-text').forEach(el => {
+          const words = el.textContent.trim().split(/\s+/);
+          el.innerHTML = words.map(word =>
+              `<span class="inline-block overflow-hidden align-bottom pb-2 -mb-2"><span class="word-inner inline-block translate-y-[120%] will-change-transform">${word}</span></span>`
+          ).join(' ');
+      });
+
+      const tl = gsap.timeline();
+
+      // Top Stats Stagger Fade
+      tl.from(".stat-item", {
+          y: 35,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.15,
+          ease: "power3.out"
+      }, 0.2);
+
+      // Animated Stat Numbers
+      document.querySelectorAll(".stat-number").forEach((stat, index) => {
+        const target = Number(stat.dataset.target || 0);
+        const suffix = stat.dataset.suffix || "";
+        const counter = { value: 0 };
+
+        tl.to(counter, {
+          value: target,
+          duration: 1.6,
+          ease: "power3.out",
+          onUpdate: () => {
+            const currentValue = Math.floor(counter.value);
+            stat.textContent = currentValue.toLocaleString("en-US") + suffix;
+          },
+          onComplete: () => {
+            stat.textContent = target.toLocaleString("en-US") + suffix;
+          }
+        }, 0.45 + index * 0.12);
+      });
+
+      // Main H1 Word Reveal
+      const h1Inner = gsap.utils.toArray('h1.gsap-mask-text .word-inner');
+      if (h1Inner.length) {
+          tl.to(h1Inner, {
+              y: "0%",
+              duration: 1.2,
+              stagger: 0.04,
+              ease: "power4.out"
+          }, 0.4);
+      }
+
+      // Collage Image Entries
+      tl.from(".collage-img", {
+          y: 50,
+          opacity: 0,
+          duration: 1.4,
+          stagger: 0.08,
+          ease: "expo.out"
+      }, 0.6);
+
+      // Floating Labels Entries
+      tl.from(".floating-label", {
+          y: 20,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.15,
+          ease: "back.out(1.5)"
+      }, 1.0);
+
+      // Image Parallax Effect within Collage
+      gsap.utils.toArray('.collage-img img').forEach(img => {
+          gsap.to(img, {
+              yPercent: -15,
+              ease: "none",
+              scrollTrigger: {
+                  trigger: ".collage-wrapper",
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true
+              }
+          });
+      });
+
+      // Bottom Quote Cards Reveal
+      gsap.utils.toArray('.quote-card').forEach(card => {
+          gsap.from(card, {
+              y: 60,
+              opacity: 0,
+              duration: 1.2,
+              ease: "power3.out",
+              scrollTrigger: {
+                  trigger: card,
+                  start: "top 85%"
+              }
+          });
+
+          const quoteInner = card.querySelectorAll('.gsap-mask-text .word-inner');
+          if (quoteInner.length) {
+              gsap.to(quoteInner, {
+                  y: "0%",
+                  duration: 1,
+                  stagger: 0.03,
+                  ease: "power4.out",
+                  scrollTrigger: {
+                      trigger: card,
+                      start: "top 80%"
+                  }
+              });
+          }
+      });
+
+    });
+  </script>
+</body>
+</html>

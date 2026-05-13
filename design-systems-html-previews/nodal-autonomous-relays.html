@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nodal — Autonomous Relays</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ececec;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::selection {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Typography utilities */
+        .mask-wrap {
+            overflow: hidden;
+            display: block;
+        }
+
+        /* Subtle technical grid glow */
+        .grid-glow {
+            box-shadow: 0 0 20px rgba(255,255,255,0.03);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-white/20 font-light">
+
+    <!-- Foundational Image Layer -->
+    <div class="fixed inset-0 z-0 bg-[#050505]">
+        <!-- Full-bleed architectural/abstract photography -->
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+             alt="Architectural structure"
+             class="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity scale-105 transform origin-center"
+             id="hero-bg">
+
+        <!-- Directional Wash Overlays for readability -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/70 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-[#050505]/40 pt-32"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDIiLz4KPC9zdmc+')] opacity-20 mix-blend-overlay"></div>
+    </div>
+
+    <!-- Interactive Canvas Field (Subtle Technical Atmosphere) -->
+    <canvas id="ambient-canvas" class="fixed inset-0 z-[1] pointer-events-none opacity-40"></canvas>
+
+    <!-- Cinematic Corner Laser Canvas -->
+    <canvas id="laser-canvas" class="fixed inset-0 z-[2] pointer-events-none opacity-90 mix-blend-screen"></canvas>
+
+    <!-- Visible Structural Grid Scaffold -->
+    <div class="fixed inset-0 z-10 pointer-events-none flex justify-between px-6 md:px-16">
+        <!-- Left Outer Rail -->
+        <div class="w-[1px] h-full bg-white/[0.05] relative">
+            <div class="absolute top-24 -left-[3px] w-[7px] h-[1px] bg-white/20"></div>
+            <div class="absolute bottom-24 -left-[3px] w-[7px] h-[1px] bg-white/20"></div>
+        </div>
+        <!-- Center Guide (Desktop) -->
+        <div class="hidden md:block w-[1px] h-full bg-white/[0.02]"></div>
+        <!-- Right Outer Rail -->
+        <div class="w-[1px] h-full bg-white/[0.05] relative">
+            <div class="absolute top-24 -right-[3px] w-[7px] h-[1px] bg-white/20"></div>
+            <div class="absolute bottom-24 -right-[3px] w-[7px] h-[1px] bg-white/20"></div>
+        </div>
+        <!-- Horizontal Top Horizon Line -->
+        <div class="absolute top-24 left-0 w-full h-[1px] bg-white/[0.05]"></div>
+        <!-- Horizontal Bottom Baseline -->
+        <div class="absolute bottom-24 left-0 w-full h-[1px] bg-white/[0.05]"></div>
+    </div>
+
+    <!-- Micro-labels -->
+    <div class="fixed top-28 left-8 md:left-20 z-20 text-[10px] uppercase tracking-[0.2em] text-white/30 pointer-events-none transform -rotate-90 origin-top-left">
+        System Active // V.2.4
+    </div>
+
+    <!-- Sparse Top Navigation -->
+    <header class="fixed top-0 w-full px-6 md:px-16 h-24 flex items-center justify-between z-50">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <div class="w-6 h-6 border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm">
+                <iconify-icon icon="solar:programming-linear" width="14" stroke-width="1.5" class="text-white/80"></iconify-icon>
+            </div>
+            <span class="text-xs font-medium tracking-widest uppercase text-white/90">Nodal</span>
+        </div>
+
+        <!-- Links -->
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="#" class="text-xs tracking-wider text-white/50 hover:text-white transition-colors">Infrastructure</a>
+            <a href="#" class="text-xs tracking-wider text-white/50 hover:text-white transition-colors">Security</a>
+            <a href="#" class="text-xs tracking-wider text-white/50 hover:text-white transition-colors">Changelog</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-6">
+            <a href="#" class="hidden sm:block text-xs tracking-wider text-white/50 hover:text-white transition-colors">Authenticate</a>
+            <!-- Translucent button with thin border -->
+            <a href="#" class="group relative px-5 py-2.5 text-xs font-medium tracking-wider overflow-hidden bg-black/40 border border-white/10 backdrop-blur-md hover:bg-white/5 transition-all duration-500">
+                <div class="absolute inset-0 w-0 bg-white/5 group-hover:w-full transition-all duration-700 ease-out"></div>
+                <span class="relative z-10 text-white/90 flex items-center gap-2">
+                    Deploy
+                    <iconify-icon icon="solar:arrow-right-linear" width="14" class="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></iconify-icon>
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content: Anchored Layout -->
+    <main class="relative z-30 w-full min-h-screen flex flex-col justify-end pb-32 px-6 md:px-16 pt-32">
+
+        <!-- Grid scaffold container for content alignment -->
+        <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-end">
+
+            <!-- Anchored Left Column: Primary Typography -->
+            <section class="md:col-span-7 lg:col-span-6 flex flex-col">
+
+                <div class="flex items-center gap-3 mb-8 gsap-fade">
+                    <div class="w-1.5 h-1.5 bg-white/40 animate-pulse"></div>
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-medium text-white/40">Automated Routing Protocol</span>
+                </div>
+
+                <!-- Clean, confident sans-serif headlines -->
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.05] text-white/95 mb-8">
+                    <div class="mask-wrap"><div class="gsap-reveal">Sift the static.</div></div>
+                    <div class="mask-wrap"><div class="gsap-reveal text-white/50">Direct the current.</div></div>
+                </h1>
+
+                <p class="text-sm md:text-base font-normal text-white/50 max-w-md leading-relaxed mb-12 gsap-fade">
+                    Connect your active architecture. Nodal captures incoming feeds, parses intent, and compiles accurate responses—letting you restore vital mental capacity.
+                </p>
+
+                <!-- Restrained Actions -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 gsap-fade">
+                    <button class="group relative px-8 py-3.5 text-sm font-medium overflow-hidden border border-white/20 bg-black/50 backdrop-blur-md text-white/90 hover:bg-white/10 transition-colors duration-500">
+                        <!-- Small moving highlight sweep -->
+                        <div class="absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:left-[200%] transition-all duration-1000 ease-in-out"></div>
+                        <span class="relative z-10 flex items-center gap-3">
+                            Begin Sequence
+                            <iconify-icon icon="solar:plain-2-linear" width="16" class="text-white/50"></iconify-icon>
+                        </span>
+                    </button>
+
+                    <div class="flex items-center gap-4 text-[11px] font-medium uppercase tracking-widest text-white/30">
+                        <span>Compatible with</span>
+                        <div class="flex gap-3 text-white/40">
+                            <iconify-icon icon="solar:letter-linear" width="16"></iconify-icon>
+                            <iconify-icon icon="solar:server-square-linear" width="16"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Anchored Right Column: Supporting UI Overlay -->
+            <section class="md:col-span-5 lg:col-span-5 lg:col-start-8 relative gsap-fade-up">
+
+                <!-- Lightly framed, low-fill supporting card -->
+                <div class="relative bg-[#050505]/60 backdrop-blur-xl border border-white/10 p-6 md:p-8 grid-glow">
+                    <!-- Subtle corner markers -->
+                    <div class="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-white/30"></div>
+                    <div class="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-white/30"></div>
+
+                    <!-- Interface Header -->
+                    <div class="flex items-center justify-between pb-4 border-b border-white/[0.05] mb-6">
+                        <span class="text-[10px] uppercase tracking-[0.15em] text-white/40 flex items-center gap-2">
+                            <iconify-icon icon="solar:code-scan-linear" width="14"></iconify-icon>
+                            Feed Capture
+                        </span>
+                        <span class="text-[10px] text-white/20 font-mono">ID: 719.4</span>
+                    </div>
+
+                    <!-- Thread Simulation -->
+                    <div class="flex flex-col gap-8">
+
+                        <!-- Inbound Message -->
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex-shrink-0 flex items-center justify-center text-xs text-white/60">
+                                S
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-xs font-medium text-white/80">Sarah Vance</span>
+                                    <span class="text-[10px] text-white/30">14:02 UTC</span>
+                                </div>
+                                <p class="text-sm text-white/50 leading-relaxed">
+                                    Checking the recent rollout parameters. Are we still confirmed to run the server transition before the scheduled lockdown?
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Additive AI Response Line -->
+                        <div class="relative pl-12">
+                            <!-- Vertical connecting line -->
+                            <div class="absolute left-[15px] top-[-20px] bottom-0 w-[1px] bg-gradient-to-b from-white/10 to-transparent"></div>
+
+                            <div class="bg-white/[0.02] border border-white/[0.05] p-5 relative overflow-hidden group">
+                                <div class="absolute left-0 top-0 bottom-0 w-[2px] bg-white/20 group-hover:bg-white/50 transition-colors"></div>
+
+                                <div class="flex items-center gap-2 mb-3">
+                                    <iconify-icon icon="solar:cpu-bolt-linear" width="14" class="text-white/60"></iconify-icon>
+                                    <span class="text-[10px] uppercase tracking-widest text-white/60 font-medium">Response Compiled</span>
+                                </div>
+
+                                <div class="text-sm text-white/70 font-mono leading-relaxed opacity-80">
+                                    Sarah,<br><br>
+                                    Confirmed. Transition sequences are locked for Friday 02:00 UTC, leading the lockdown by 48 hours. I will track the diagnostics.<br><br>
+                                    Nodal
+                                </div>
+
+                                <div class="mt-5 flex gap-3">
+                                    <button class="text-xs bg-white text-black px-4 py-2 font-medium hover:bg-white/80 transition-colors">Execute</button>
+                                    <button class="text-xs text-white/50 px-4 py-2 border border-white/10 hover:bg-white/5 hover:text-white/90 transition-all">Modify</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Secondary Metric floating near the card -->
+                <div class="absolute -right-6 md:-right-12 bottom-12 border border-white/10 bg-[#050505]/80 backdrop-blur-md px-4 py-3 hidden lg:flex flex-col gap-1">
+                    <span class="text-[10px] uppercase tracking-widest text-white/40">Confidence</span>
+                    <span class="text-lg font-mono text-white/90">99.4%</span>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // --- Technical Atmosphere Canvas ---
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let lines = [];
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initLines();
+        }
+
+        function initLines() {
+            lines = [];
+            for (let i = 0; i < 5; i++) {
+                lines.push({
+                    y: Math.random() * height,
+                    speed: 0.1 + Math.random() * 0.2,
+                    opacity: 0.02 + Math.random() * 0.05,
+                    height: 1 + Math.random() * 2
+                });
+            }
+        }
+
+        function drawAmbient() {
+            ctx.clearRect(0, 0, width, height);
+
+            lines.forEach(line => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${line.opacity})`;
+                ctx.fillRect(0, line.y, width, line.height);
+
+                line.y -= line.speed;
+                if (line.y < -10) {
+                    line.y = height + 10;
+                }
+            });
+
+            requestAnimationFrame(drawAmbient);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawAmbient();
+
+        // --- Cinematic Corner Laser Canvas ---
+        const laserCanvas = document.getElementById('laser-canvas');
+        const lCtx = laserCanvas.getContext('2d');
+        let lw, lh;
+
+        function resizeLaser() {
+            lw = laserCanvas.width = window.innerWidth;
+            lh = laserCanvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeLaser);
+        resizeLaser();
+
+        let laserTime = 0;
+
+        function drawLasers() {
+            lCtx.clearRect(0, 0, lw, lh);
+
+            // Emitter locked to bottom center
+            const ex = lw / 2;
+            const ey = lh;
+
+            laserTime += 0.004;
+            const pulse = Math.sin(laserTime * 3) * 0.5 + 0.5;
+
+            // Base atmospheric bloom (haze)
+            const hazeRadius = 700 + pulse * 150;
+            const hazeGrad = lCtx.createRadialGradient(ex, ey, 0, ex, ey, hazeRadius);
+            hazeGrad.addColorStop(0, `rgba(255, 255, 255, ${0.1 + pulse * 0.02})`);
+            hazeGrad.addColorStop(0.3, `rgba(255, 255, 255, ${0.03 + pulse * 0.01})`);
+            hazeGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            lCtx.fillStyle = hazeGrad;
+            lCtx.beginPath();
+            lCtx.arc(ex, ey, hazeRadius, Math.PI, Math.PI * 2); // Top half only
+            lCtx.fill();
+
+            // Intense core hotspot flare
+            const flareRadius = 120 + pulse * 40;
+            const flareGrad = lCtx.createRadialGradient(ex, ey, 0, ex, ey, flareRadius);
+            flareGrad.addColorStop(0, `rgba(255, 255, 255, 0.95)`);
+            flareGrad.addColorStop(0.2, `rgba(255, 255, 255, 0.4)`);
+            flareGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            lCtx.fillStyle = flareGrad;
+            lCtx.beginPath();
+            lCtx.arc(ex, ey, flareRadius, Math.PI, Math.PI * 2);
+            lCtx.fill();
+
+            // 3 Asymmetric structural beams
+            const beams = [
+                { angle: -Math.PI * 0.85, length: lw * 1.5, thickness: 1.5, jitter: 0.015, intensity: 0.85 },
+                { angle: -Math.PI * 0.58, length: lw * 1.8, thickness: 2.5, jitter: 0.008, intensity: 1.0 },
+                { angle: -Math.PI * 0.22, length: lw * 1.5, thickness: 1.0, jitter: 0.025, intensity: 0.7 }
+            ];
+
+            beams.forEach((beam, i) => {
+                const waver = Math.sin(laserTime * 5 + i * 2) * beam.jitter;
+                const finalAngle = beam.angle + waver;
+
+                const tx = ex + Math.cos(finalAngle) * beam.length;
+                const ty = ey + Math.sin(finalAngle) * beam.length;
+
+                const beamPulse = Math.sin(laserTime * 4 + i) * 0.5 + 0.5;
+                const currentIntensity = beam.intensity * (0.8 + beamPulse * 0.2);
+
+                // Outer Halo
+                const haloGrad = lCtx.createLinearGradient(ex, ey, tx, ty);
+                haloGrad.addColorStop(0, `rgba(255, 255, 255, ${0.25 * currentIntensity})`);
+                haloGrad.addColorStop(0.5, `rgba(255, 255, 255, ${0.03 * currentIntensity})`);
+                haloGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                lCtx.beginPath();
+                lCtx.moveTo(ex, ey);
+                lCtx.lineTo(tx, ty);
+                lCtx.strokeStyle = haloGrad;
+                lCtx.lineWidth = beam.thickness * 14;
+                lCtx.lineCap = 'round';
+                lCtx.stroke();
+
+                // Bright Core
+                const coreGrad = lCtx.createLinearGradient(ex, ey, tx, ty);
+                coreGrad.addColorStop(0, `rgba(255, 255, 255, ${1.0 * currentIntensity})`);
+                coreGrad.addColorStop(0.6, `rgba(255, 255, 255, ${0.1 * currentIntensity})`);
+                coreGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                lCtx.beginPath();
+                lCtx.moveTo(ex, ey);
+                lCtx.lineTo(tx, ty);
+                lCtx.strokeStyle = coreGrad;
+                lCtx.lineWidth = beam.thickness;
+                lCtx.stroke();
+            });
+
+            requestAnimationFrame(drawLasers);
+        }
+
+        drawLasers();
+
+        // --- GSAP Motion Sequence ---
+        gsap.to("#hero-bg", {
+            scale: 1,
+            duration: 10,
+            ease: "power1.out"
+        });
+
+        gsap.from(".gsap-reveal", {
+            y: "110%",
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        gsap.from(".gsap-fade", {
+            opacity: 0,
+            y: 10,
+            duration: 1.5,
+            stagger: 0.2,
+            ease: "power2.out",
+            delay: 0.8
+        });
+
+        gsap.from(".gsap-fade-up", {
+            opacity: 0,
+            y: 30,
+            duration: 1.5,
+            ease: "power2.out",
+            delay: 1.2
+        });
+    </script>
+</body>
+</html>

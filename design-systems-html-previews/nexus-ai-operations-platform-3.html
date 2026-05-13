@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI - Operations Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; }
+        .clip-text-reveal { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-zinc-100 overflow-x-hidden antialiased selection:bg-blue-500/30 selection:text-blue-200 scroll-smooth">
+
+    <!-- WebGL Background -->
+    <canvas id="webgl-canvas" class="fixed top-0 left-0 w-full h-full -z-20 pointer-events-none"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center text-white">
+                    <iconify-icon icon="solar:infinity-linear" width="14" stroke-width="1.5"></iconify-icon>
+                </div>
+                <span class="text-zinc-100 font-medium tracking-tight text-sm">Nexus AI</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
+                <a href="#" class="hover:text-zinc-100 transition-colors">Platform</a>
+                <a href="#" class="hover:text-zinc-100 transition-colors">Solutions</a>
+                <a href="#" class="hover:text-zinc-100 transition-colors">Pricing</a>
+                <a href="#" class="hover:text-zinc-100 transition-colors">Docs</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-xs font-medium text-zinc-300 hover:text-white transition-colors">Sign In</a>
+                <a href="#" class="text-xs font-medium text-zinc-950 bg-zinc-100 px-3 py-1.5 rounded-full hover:bg-white transition-colors">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container Lines & Corner Squares Directive -->
+    <div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none flex justify-center">
+        <div class="w-full max-w-7xl h-full relative flex justify-between px-4 sm:px-8">
+            <div class="h-full w-px bg-zinc-800/30 relative">
+                <div class="absolute top-10 -left-[1.5px] w-1 h-1 bg-[#0a0a0a] border border-zinc-700"></div>
+                <div class="absolute bottom-10 -left-[1.5px] w-1 h-1 bg-[#0a0a0a] border border-zinc-700"></div>
+            </div>
+            <div class="h-full w-px bg-zinc-800/30 hidden md:block relative">
+                 <div class="absolute top-1/2 -left-[1.5px] w-1 h-1 bg-[#0a0a0a] border border-zinc-700"></div>
+            </div>
+            <div class="h-full w-px bg-zinc-800/30 hidden lg:block relative">
+                 <div class="absolute top-1/3 -left-[1.5px] w-1 h-1 bg-[#0a0a0a] border border-zinc-700"></div>
+            </div>
+            <div class="h-full w-px bg-zinc-800/30 relative">
+                <div class="absolute top-10 -left-[1.5px] w-1 h-1 bg-[#0a0a0a] border border-zinc-700"></div>
+                <div class="absolute bottom-10 -left-[1.5px] w-1 h-1 bg-[#0a0a0a] border border-zinc-700"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="relative z-10 flex flex-col items-center pt-32 pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+
+        <!-- Hero Section -->
+        <div class="text-center max-w-3xl mx-auto flex flex-col items-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-3 px-3 py-1.5 rounded-full border border-zinc-800 bg-zinc-900/50 backdrop-blur-sm mb-8">
+                <span class="text-[10px] font-semibold tracking-wide text-zinc-950 bg-zinc-100 px-2.5 py-0.5 rounded-full ring-2 ring-zinc-100/20 ring-offset-2 ring-offset-[#0f0f12]">UPDATE</span>
+                <span class="text-xs text-zinc-400">Sync infinite data sources</span>
+            </div>
+
+            <!-- Masked Reveal Directive Target -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-zinc-100 mb-6 leading-tight js-reveal-text">
+                Transform Your Operations Without the Overhead
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 js-fade-up opacity-0 translate-y-4">
+                Teams waste countless hours linking systems, structuring data, and tracking events—leading to slower execution and process fatigue. We've built a better way.
+            </p>
+
+            <!-- Interactive Skeuomorphic Button -->
+            <div class="inline-block js-fade-up opacity-0 translate-y-4">
+                <button class="group relative min-w-[160px] h-[60px] px-6 rounded-[22px] flex items-center justify-center gap-2.5 text-[#4A2B00] text-sm font-medium tracking-wide transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.95] shadow-[0_8px_24px_-6px_rgba(245,158,11,0.5),_inset_0_2px_5px_rgba(255,255,255,0.9),_inset_0_-4px_8px_rgba(180,83,9,0.7)] cursor-pointer" style="background: radial-gradient(120% 100% at 50% 0%, #FDE047 0%, #F59E0B 50%, #B45309 100%);">
+                    <span>Discover Nexus AI</span>
+                    <iconify-icon icon="solar:arrow-right-up-linear" width="18" stroke-width="1.5" class="transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- UI Mockup & Overlay Area -->
+        <div class="relative w-full mt-24 flex flex-col items-center js-mockup-section opacity-0 scale-[0.98]">
+
+            <!-- Premium Border Gradient for Mockup -->
+            <div class="w-full max-w-5xl rounded-2xl p-[1px] bg-gradient-to-b from-zinc-700/80 via-zinc-800/40 to-zinc-900/10 shadow-2xl relative flex" style="height: 600px;">
+                <!-- App UI Container -->
+                <div class="w-full h-full rounded-2xl overflow-hidden bg-[#0a0a0c] text-zinc-200 relative flex">
+
+                    <!-- Sidebar -->
+                    <div class="w-16 border-r border-zinc-800/80 bg-[#0f0f12] flex flex-col items-center py-4 z-10 shrink-0">
+                        <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white mb-8 shadow-[0_0_15px_rgba(37,99,235,0.4)]">
+                            <iconify-icon icon="solar:infinity-linear" width="20" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <div class="flex flex-col gap-6 text-zinc-500 w-full items-center">
+                            <iconify-icon icon="solar:widget-2-linear" width="20" stroke-width="1.5" class="text-blue-500"></iconify-icon>
+                            <iconify-icon icon="solar:calendar-linear" width="20" stroke-width="1.5" class="hover:text-zinc-300 transition-colors"></iconify-icon>
+                            <iconify-icon icon="solar:users-group-rounded-linear" width="20" stroke-width="1.5" class="hover:text-zinc-300 transition-colors"></iconify-icon>
+                            <iconify-icon icon="solar:chart-square-linear" width="20" stroke-width="1.5" class="hover:text-zinc-300 transition-colors"></iconify-icon>
+                            <iconify-icon icon="solar:inbox-linear" width="20" stroke-width="1.5" class="hover:text-zinc-300 transition-colors"></iconify-icon>
+                            <div class="w-4 h-px bg-zinc-800 my-2"></div>
+                            <iconify-icon icon="solar:settings-linear" width="20" stroke-width="1.5" class="hover:text-zinc-300 transition-colors"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Main App Area with Alpha Mask -->
+                    <div class="flex-1 flex flex-col bg-[#0a0a0c] overflow-hidden relative" style="-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);">
+                        <!-- App Header -->
+                        <div class="h-14 border-b border-zinc-800/80 flex items-center justify-between px-6 bg-[#0f0f12]/80 backdrop-blur-sm">
+                            <div class="text-xs font-medium text-zinc-400">Welcome back to Nexus AI</div>
+                            <iconify-icon icon="solar:bell-linear" width="18" stroke-width="1.5" class="text-zinc-500 hover:text-zinc-300 cursor-pointer"></iconify-icon>
+                        </div>
+
+                        <!-- App Content Split -->
+                        <div class="flex-1 flex overflow-hidden">
+                            <!-- Left Pane (List) -->
+                            <div class="w-[350px] border-r border-zinc-800/80 flex flex-col bg-[#0d0d10]">
+                                <!-- Tabs -->
+                                <div class="flex gap-6 px-6 pt-4 border-b border-zinc-800/80">
+                                    <div class="text-xs font-medium text-zinc-100 border-b-2 border-zinc-100 pb-2">Pending Review</div>
+                                    <div class="text-xs text-zinc-500 pb-2 hover:text-zinc-300 cursor-pointer">Automated</div>
+                                </div>
+                                <!-- Search & Filter -->
+                                <div class="p-4 flex gap-2">
+                                    <div class="flex-1 flex items-center gap-2 px-3 py-1.5 border border-zinc-800 rounded-md bg-[#141418] focus-within:border-zinc-600 transition-colors">
+                                        <iconify-icon icon="solar:magnifer-linear" width="14" class="text-zinc-500"></iconify-icon>
+                                        <input type="text" placeholder="Search..." class="bg-transparent border-none outline-none text-[10px] w-full text-zinc-200 placeholder:text-zinc-500">
+                                    </div>
+                                    <div class="px-3 py-1.5 border border-zinc-800 rounded-md bg-[#141418] flex items-center gap-2 text-[10px] text-zinc-400 hover:bg-zinc-800/50 cursor-pointer transition-colors">
+                                        <iconify-icon icon="solar:filter-linear" width="12"></iconify-icon> Filter
+                                    </div>
+                                </div>
+                                <!-- List -->
+                                <div class="flex-1 overflow-y-auto px-4 pb-4 space-y-1">
+                                    <div class="text-[10px] font-medium text-zinc-500 mb-2 mt-2 px-2 tracking-wide uppercase">Requires Action</div>
+                                    <!-- List Item 1 (Active) -->
+                                    <div class="flex items-center gap-3 p-2 rounded-lg bg-zinc-800/40 border border-zinc-700/50 cursor-pointer">
+                                        <div class="w-3 h-3 rounded-sm border border-zinc-600 bg-zinc-900"></div>
+                                        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=64&h=64&fit=crop&q=80" alt="JH" class="w-8 h-8 rounded-full object-cover shadow-[0_0_10px_rgba(249,115,22,0.2)]">
+                                        <div class="flex-1">
+                                            <div class="text-xs font-medium text-zinc-100">James Holden</div>
+                                            <div class="text-[10px] text-zinc-400">j.holden@roci.space</div>
+                                        </div>
+                                        <div class="text-[8px] font-medium text-zinc-500 uppercase">New Lead</div>
+                                    </div>
+                                    <!-- List Item 2 -->
+                                    <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-zinc-800/20 border border-transparent cursor-pointer transition-colors">
+                                        <div class="w-3 h-3 rounded-sm border border-zinc-700 bg-zinc-900/50"></div>
+                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&q=80" alt="NN" class="w-8 h-8 rounded-full object-cover">
+                                        <div class="flex-1">
+                                            <div class="text-xs font-medium text-zinc-300">Naomi Nagata</div>
+                                            <div class="text-[10px] text-zinc-500">naomi@tycho.net</div>
+                                        </div>
+                                        <div class="text-[8px] font-medium text-zinc-500 uppercase">Follow Up</div>
+                                    </div>
+                                     <!-- List Item 3 -->
+                                     <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-zinc-800/20 border border-transparent cursor-pointer transition-colors">
+                                        <div class="w-3 h-3 rounded-sm border border-zinc-700 bg-zinc-900/50"></div>
+                                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=64&h=64&fit=crop&q=80" alt="AB" class="w-8 h-8 rounded-full object-cover">
+                                        <div class="flex-1">
+                                            <div class="text-xs font-medium text-zinc-300">Amos Burton</div>
+                                            <div class="text-[10px] text-zinc-500">amos@baltimore.io</div>
+                                        </div>
+                                        <div class="text-[8px] font-medium text-zinc-500 uppercase">Qualified</div>
+                                    </div>
+                                     <!-- List Item 4 -->
+                                     <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-zinc-800/20 border border-transparent cursor-pointer transition-colors">
+                                        <div class="w-3 h-3 rounded-sm border border-zinc-700 bg-zinc-900/50"></div>
+                                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&q=80" alt="CA" class="w-8 h-8 rounded-full object-cover">
+                                        <div class="flex-1">
+                                            <div class="text-xs font-medium text-zinc-300">C. Avasarala</div>
+                                            <div class="text-[10px] text-zinc-500">chrisjen@un.gov</div>
+                                        </div>
+                                        <div class="text-[8px] font-medium text-zinc-500 uppercase">New Lead</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Pane (Detail) -->
+                            <div class="flex-1 bg-[#0a0a0c] p-8 flex flex-col gap-8">
+                                <!-- Detail Header -->
+                                <div class="flex items-center gap-4 border-b border-zinc-800/80 pb-6">
+                                    <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=128&h=128&fit=crop&q=80" alt="James Holden" class="w-12 h-12 rounded-full object-cover shadow-[0_0_15px_rgba(249,115,22,0.15)]">
+                                    <div>
+                                        <div class="text-lg font-medium text-zinc-100 flex items-center gap-2">
+                                            James Holden <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+                                        </div>
+                                        <div class="text-xs text-zinc-400 mt-0.5">Chief Technology Officer at Tycho</div>
+                                    </div>
+                                </div>
+
+                                <!-- Info Grid -->
+                                <div class="grid grid-cols-3 gap-8">
+                                    <div>
+                                        <div class="text-[10px] font-medium text-zinc-500 mb-1">Company Status</div>
+                                        <div class="text-xs text-zinc-200">Enterprise</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] font-medium text-zinc-500 mb-1">Industry</div>
+                                        <div class="text-xs text-zinc-200">Space Logistics</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] font-medium text-zinc-500 mb-1">Location</div>
+                                        <div class="text-xs text-zinc-200">Ceres Station</div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Card -->
+                                <div class="border border-zinc-800/80 rounded-xl bg-[#0f0f12] p-5 shadow-lg relative overflow-hidden">
+                                    <!-- Subtle inner glow -->
+                                    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-zinc-700/50 to-transparent"></div>
+
+                                    <div class="flex justify-between items-center mb-6">
+                                        <div class="flex items-center gap-2 text-xs font-medium text-zinc-100">
+                                            <iconify-icon icon="solar:bolt-linear" width="16" class="text-amber-500"></iconify-icon>
+                                            Suggested Outreach
+                                        </div>
+                                        <div class="text-[10px] font-medium text-blue-400 hover:text-blue-300 cursor-pointer transition-colors">Edit Template</div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <div class="text-[10px] text-zinc-500 mb-1">Campaign Target</div>
+                                        <div class="flex items-center gap-2">
+                                            <iconify-icon icon="solar:folder-linear" width="14" class="text-zinc-500"></iconify-icon>
+                                            <span class="text-xs text-zinc-200 font-medium">Q4 Supply Chain Optimization</span>
+                                            <span class="text-[8px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-medium border border-amber-500/10">High Priority</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4 mb-6">
+                                        <div>
+                                            <div class="text-[10px] text-zinc-500 mb-1">Account Executive</div>
+                                            <div class="flex items-center gap-2">
+                                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&q=80" alt="David B" class="w-6 h-6 rounded-full object-cover">
+                                                <span class="text-xs text-zinc-300">David B.</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="text-[10px] text-zinc-500 mb-1">Technical Lead</div>
+                                            <div class="flex items-center gap-2">
+                                                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=64&h=64&fit=crop&q=80" alt="Sarah M" class="w-6 h-6 rounded-full object-cover">
+                                                <span class="text-xs text-zinc-300">Sarah M.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                         <div class="text-[10px] text-zinc-500 mb-2">Schedule</div>
+                                         <div class="flex items-center gap-2 text-xs text-zinc-300">
+                                            <iconify-icon icon="solar:calendar-date-linear" width="14" class="text-zinc-500"></iconify-icon>
+                                            Nov 02, 2023 — Nov 16, 2023
+                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heavy Fade Overlay to blend Mockup into background -->
+            <div class="absolute bottom-0 left-0 w-full h-[60%] bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/95 to-transparent pointer-events-none z-20 flex flex-col justify-end items-start px-4 sm:px-8 pb-12">
+
+                <!-- Secondary Overlay Content -->
+                <div class="w-full flex flex-col md:flex-row justify-between items-end gap-6 max-w-5xl mx-auto translate-y-8">
+                    <div class="max-w-xl js-fade-up opacity-0 translate-y-4">
+                        <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-white mb-4 leading-tight">
+                            Amplify your output seamlessly
+                        </h2>
+                        <p class="text-sm sm:text-base text-zinc-400 max-w-lg">
+                            Our platform executes thousands of background actions daily, eliminating mundane workflows to maximize efficiency and preserve critical resources.
+                        </p>
+                    </div>
+
+                    <div class="p-[1px] rounded-full bg-zinc-800 shrink-0 js-fade-up opacity-0 translate-y-4 pointer-events-auto">
+                        <button class="px-5 py-2 rounded-full bg-[#0a0a0a] text-white text-sm font-medium tracking-wide hover:bg-zinc-900 transition-colors border border-zinc-800">
+                            Try Nexus AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="w-full max-w-5xl mt-8 pt-12 relative js-fade-up opacity-0 translate-y-8">
+            <!-- Border Gradients Directive: Glowing top divider -->
+            <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-blue-400 blur-sm opacity-30"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-0 relative z-10">
+                <!-- Stat 1 -->
+                <div class="px-6 lg:border-r border-zinc-800/50 flex flex-col items-start group">
+                    <div class="text-[10px] font-medium tracking-widest text-blue-400 mb-3 uppercase">Output</div>
+                    <div class="text-4xl font-medium tracking-tight text-white mb-4 group-hover:scale-105 transition-transform origin-left">350%</div>
+                    <p class="text-xs text-zinc-500 leading-relaxed pr-4">Teams report massive gains in deployment speed and pipeline management within weeks.</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="px-6 lg:border-r border-zinc-800/50 flex flex-col items-start group">
+                    <div class="text-[10px] font-medium tracking-widest text-blue-400 mb-3 uppercase">Capital Saved</div>
+                    <div class="text-4xl font-medium tracking-tight text-white mb-4 group-hover:scale-105 transition-transform origin-left">$3.8M</div>
+                    <p class="text-xs text-zinc-500 leading-relaxed pr-4">Cost reductions achieved by consolidating legacy toolchains and minimizing human error margins.</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="px-6 lg:border-r border-zinc-800/50 flex flex-col items-start group">
+                    <div class="text-[10px] font-medium tracking-widest text-blue-400 mb-3 uppercase">Hours Saved</div>
+                    <div class="text-4xl font-medium tracking-tight text-white mb-4 group-hover:scale-105 transition-transform origin-left">92,000</div>
+                    <p class="text-xs text-zinc-500 leading-relaxed pr-4">Time formerly drained by tedious tracking is immediately reclaimed for mission-critical planning.</p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="px-6 flex flex-col items-start group">
+                    <div class="text-[10px] font-medium tracking-widest text-blue-400 mb-3 uppercase">Deployment</div>
+                    <div class="text-4xl font-medium tracking-tight text-white mb-4 group-hover:scale-105 transition-transform origin-left">&lt; 2 MO</div>
+                    <p class="text-xs text-zinc-500 leading-relaxed pr-4">Our onboarding process is optimized to help organizations see measurable impact almost instantly.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- WebGL Background Animation (Three.js Atmospheric Tech Backdrop) ---
+        const initWebGL = () => {
+            const canvas = document.getElementById('webgl-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const scene = new THREE.Scene();
+            // Dense near-black base background
+            scene.background = new THREE.Color(0x050505);
+            // Deep fog for alpha falloff and distance fade
+            scene.fog = new THREE.FogExp2(0x050505, 0.04);
+
+            // Low-angle perspective camera
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(0, 1.5, 5);
+
+            // 1. Receding Ghosted Plane Grid
+            const gridHelper = new THREE.GridHelper(100, 50, 0xffffff, 0xffffff);
+            gridHelper.material.transparent = true;
+            gridHelper.material.opacity = 0.06;
+            scene.add(gridHelper);
+
+            // 2. Sparse Floating Particles
+            const particleCount = 300;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const phases = new Float32Array(particleCount);
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 40;     // x
+                positions[i * 3 + 1] = Math.random() * 10;         // y
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 40; // z
+                phases[i] = Math.random() * Math.PI * 2;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('phase', new THREE.BufferAttribute(phases, 1));
+
+            // Custom shader for translucent additive glow and soft bobbing
+            const particleMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uColor: { value: new THREE.Color(0xffffff) }
+                },
+                vertexShader: `
+                    uniform float uTime;
+                    attribute float phase;
+                    varying float vAlpha;
+                    void main() {
+                        vec3 pos = position;
+                        // Soft sinusoidal vertical bobbing
+                        pos.y += sin(uTime * 0.5 + phase) * 0.3;
+                        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                        gl_Position = projectionMatrix * mvPosition;
+                        // Distance size attenuation
+                        gl_PointSize = (10.0 / -mvPosition.z);
+                        vAlpha = 1.0;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 uColor;
+                    varying float vAlpha;
+                    void main() {
+                        // Circular shape mask
+                        float d = distance(gl_PointCoord, vec2(0.5));
+                        if (d > 0.5) discard;
+                        // Soft luminous bloom falloff
+                        float alpha = smoothstep(0.5, 0.1, d) * 0.3 * vAlpha;
+                        gl_FragColor = vec4(uColor, alpha);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const particles = new THREE.Points(geometry, particleMaterial);
+            scene.add(particles);
+
+            // 3. Smooth Parallax Camera Input Tracking
+            let mouseX = 0;
+            let mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const time = clock.getElapsedTime();
+
+                // Infinite forward drift (grid cell size is 2 units)
+                gridHelper.position.z = (time * 1.5) % 2;
+
+                // Particle update and slow environmental rotation
+                particleMaterial.uniforms.uTime.value = time;
+                particles.rotation.y = time * 0.015;
+
+                // Camera smoothly lags behind cursor for depth effect
+                const targetX = mouseX * 1.5;
+                const targetY = 1.5 + mouseY * 0.5;
+                camera.position.x += (targetX - camera.position.x) * 0.03;
+                camera.position.y += (targetY - camera.position.y) * 0.03;
+                camera.lookAt(0, 1.5, -10);
+
+                renderer.render(scene, camera);
+            };
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            animate();
+        };
+
+        // --- GSAP Animations (Masked Reveal & ScrollTriggers) ---
+        const initGSAP = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Masked Staggered Word Reveal
+            const revealTexts = document.querySelectorAll('.js-reveal-text');
+
+            revealTexts.forEach(textEl => {
+                const words = textEl.innerText.trim().split(/\s+/);
+                textEl.innerHTML = '';
+
+                words.forEach((word, i) => {
+                    const wrapper = document.createElement('span');
+                    wrapper.style.display = 'inline-block';
+                    wrapper.style.overflow = 'hidden';
+                    wrapper.style.verticalAlign = 'bottom';
+
+                    const inner = document.createElement('span');
+                    inner.style.display = 'inline-block';
+                    inner.style.transform = 'translateY(100%)';
+                    inner.innerText = word;
+
+                    wrapper.appendChild(inner);
+                    textEl.appendChild(wrapper);
+
+                    if (i < words.length - 1) {
+                        textEl.appendChild(document.createTextNode(' '));
+                    }
+                });
+
+                const inners = textEl.querySelectorAll('span > span');
+                gsap.to(inners, {
+                    y: '0%',
+                    duration: 1,
+                    ease: 'power4.out',
+                    stagger: 0.05,
+                    scrollTrigger: {
+                        trigger: textEl,
+                        start: 'top 85%',
+                    }
+                });
+            });
+
+            // 2. Simple Fade Ups
+            gsap.utils.toArray('.js-fade-up').forEach(el => {
+                gsap.to(el, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 90%',
+                    }
+                });
+            });
+
+            // 3. Mockup Scale In
+            gsap.to('.js-mockup-section', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.5,
+                ease: 'expo.out',
+                scrollTrigger: {
+                    trigger: '.js-mockup-section',
+                    start: 'top 70%',
+                }
+            });
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initWebGL();
+            setTimeout(initGSAP, 100);
+        });
+    </script>
+</body>
+</html>

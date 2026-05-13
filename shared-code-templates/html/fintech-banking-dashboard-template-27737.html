@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jamuna Bank - LDBP Approval System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script
+defer=""
+src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"
+></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+/* Custom UI Elements & Chart Visuals */
+.chart-donut {
+background: conic-gradient(#4f46e5 0% 45%, #eab308 45% 75%, #ef4444 75% 100%);
+border-radius: 50%;
+position: relative;
+}
+.chart-donut::before {
+content: "";
+position: absolute;
+inset: 20%;
+background-color: white;
+border-radius: 50%;
+}
+/* Custom Toggle Switch */
+.toggle-checkbox:checked {
+right: 0;
+border-color: #4f46e5;
+}
+.toggle-checkbox:checked + .toggle-label {
+background-color: #4f46e5;
+}
+/* Custom Range Slider */
+input[type=range]::-webkit-slider-thumb {
+-webkit-appearance: none;
+height: 1rem;
+width: 1rem;
+border-radius: 50%;
+background: #ffffff;
+border: 2px solid #4f46e5;
+cursor: pointer;
+margin-top: -0.35rem;
+box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+input[type=range]::-webkit-slider-runnable-track {
+width: 100%;
+height: 0.25rem;
+cursor: pointer;
+background: #e2e8f0;
+border-radius: 0.25rem;
+}
+/* Hide scrollbar for cleaner look */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body
+    class="bg-slate-50 text-slate-900 font-sans antialiased text-sm overflow-hidden"
+    x-data="{ currentTab: 'dashboard' }"
+  >
+    <div class="flex h-screen w-full">
+      <!-- Sidebar Navigation -->
+      <aside
+        class="w-64 bg-slate-900 text-white flex flex-col hidden md:flex shrink-0"
+      >
+        <div
+          class="h-16 flex items-center px-6 border-b border-slate-800 shrink-0"
+        >
+          <div
+            class="flex items-center gap-2 font-medium tracking-tight text-lg"
+          >
+            <div
+              class="w-8 h-8 rounded bg-indigo-500 flex items-center justify-center text-white font-semibold"
+            >
+              JB
+            </div>
+            <span>LDBP Matrix</span>
+          </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+          <p
+            class="px-3 text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 mt-4"
+          >
+            Workspace
+          </p>
+          <button
+            @click="currentTab = 'dashboard'"
+            :class="{ 'bg-slate-800 text-white': currentTab === 'dashboard', 'text-slate-300 hover:bg-slate-800/50 hover:text-white': currentTab !== 'dashboard' }"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors text-left"
+          >
+            <iconify-icon
+              icon="solar:pie-chart-2-linear"
+              stroke-width="1.5"
+              class="text-lg"
+            ></iconify-icon>
+            Dashboard
+          </button>
+          <button
+            @click="currentTab = 'origination'"
+            :class="{ 'bg-slate-800 text-white': currentTab === 'origination', 'text-slate-300 hover:bg-slate-800/50 hover:text-white': currentTab !== 'origination' }"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors text-left"
+          >
+            <iconify-icon
+              icon="solar:document-add-linear"
+              stroke-width="1.5"
+              class="text-lg"
+            ></iconify-icon>
+            Bill Purchase Init
+          </button>
+          <button
+            @click="currentTab = 'customer'"
+            :class="{ 'bg-slate-800 text-white': currentTab === 'customer', 'text-slate-300 hover:bg-slate-800/50 hover:text-white': currentTab !== 'customer' }"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors text-left"
+          >
+            <iconify-icon
+              icon="solar:users-group-rounded-linear"
+              stroke-width="1.5"
+              class="text-lg"
+            ></iconify-icon>
+            Customer Profile
+          </button>
+
+          <p
+            class="px-3 text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 mt-8"
+          >
+            Configuration
+          </p>
+          <button
+            @click="currentTab = 'banklimit'"
+            :class="{ 'bg-slate-800 text-white': currentTab === 'banklimit', 'text-slate-300 hover:bg-slate-800/50 hover:text-white': currentTab !== 'banklimit' }"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors text-left"
+          >
+            <iconify-icon
+              icon="solar:bank-linear"
+              stroke-width="1.5"
+              class="text-lg"
+            ></iconify-icon>
+            Bank Limit Setup
+          </button>
+          <button
+            @click="currentTab = 'delegation'"
+            :class="{ 'bg-slate-800 text-white': currentTab === 'delegation', 'text-slate-300 hover:bg-slate-800/50 hover:text-white': currentTab !== 'delegation' }"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors text-left"
+          >
+            <iconify-icon
+              icon="solar:network-linear"
+              stroke-width="1.5"
+              class="text-lg"
+            ></iconify-icon>
+            Role Delegation
+          </button>
+          <button
+            @click="currentTab = 'rules'"
+            :class="{ 'bg-slate-800 text-white': currentTab === 'rules', 'text-slate-300 hover:bg-slate-800/50 hover:text-white': currentTab !== 'rules' }"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors text-left"
+          >
+            <iconify-icon
+              icon="solar:shield-check-linear"
+              stroke-width="1.5"
+              class="text-lg"
+            ></iconify-icon>
+            Exception Rules
+          </button>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800 shrink-0">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-medium"
+            >
+              RM
+            </div>
+            <div>
+              <div class="text-sm font-medium text-white">Dealing Officer</div>
+              <div class="text-xs text-slate-400">Gulshan Branch Maker</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main
+        class="flex-1 flex flex-col h-screen overflow-hidden bg-white rounded-l-2xl shadow-[inset_1px_0_10px_rgba(0,0,0,0.05)] border-l border-slate-200"
+      >
+        <!-- Top Header -->
+        <header
+          class="h-16 flex items-center justify-between px-6 border-b border-slate-200 shrink-0 bg-white/80 backdrop-blur-md"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-slate-500 hover:text-slate-700">
+              <iconify-icon
+                icon="solar:hamburger-menu-linear"
+                class="text-xl"
+              ></iconify-icon>
+            </button>
+            <div class="relative w-64 hidden sm:block">
+              <iconify-icon
+                icon="solar:magnifer-linear"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              ></iconify-icon>
+              <input
+                type="text"
+                placeholder="Search LC, Customer or LDBP..."
+                class="w-full pl-9 pr-3 py-1.5 bg-slate-100 border-transparent rounded-md text-sm focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none"
+              />
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div
+              class="flex items-center gap-2 px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100 text-xs font-medium"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Auto Refresh: On
+            </div>
+            <button
+              class="relative text-slate-500 hover:text-slate-700 transition-colors"
+            >
+              <iconify-icon
+                icon="solar:bell-linear"
+                class="text-xl"
+              ></iconify-icon>
+              <span
+                class="absolute top-0 right-0 w-2 h-2 rounded-full bg-red-500 border border-white"
+              ></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Scrollable Page Content -->
+        <div class="flex-1 overflow-y-auto p-6 bg-slate-50/50">
+          <!-- 1. DASHBOARD VIEW -->
+          <div x-show="currentTab === 'dashboard'" class="space-y-6">
+            <div class="flex items-center justify-between">
+              <h1 class="text-xl font-semibold tracking-tight text-slate-900">
+                Workflow Overview
+              </h1>
+              <div class="flex gap-2">
+                <button
+                  class="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-md text-sm font-medium hover:bg-slate-50 flex items-center gap-2 shadow-sm"
+                >
+                  <iconify-icon icon="solar:calendar-linear"></iconify-icon>
+                  Today
+                </button>
+                <button
+                  class="px-3 py-1.5 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors"
+                >
+                  Export Report
+                </button>
+              </div>
+            </div>
+
+            <!-- KPI Cards (Top Section) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              <div
+                class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm cursor-pointer hover:border-indigo-300 hover:shadow-md transition-all group"
+              >
+                <div
+                  class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1 group-hover:text-indigo-600 transition-colors"
+                >
+                  Pending Validation
+                </div>
+                <div class="text-2xl font-semibold text-slate-900">42</div>
+                <div class="text-xs text-slate-400 mt-2">
+                  Maker/Checker level
+                </div>
+              </div>
+              <div
+                class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm cursor-pointer hover:border-indigo-300 hover:shadow-md transition-all group"
+              >
+                <div
+                  class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1 group-hover:text-indigo-600 transition-colors"
+                >
+                  Pending Recom.
+                </div>
+                <div class="text-2xl font-semibold text-slate-900">18</div>
+                <div class="text-xs text-slate-400 mt-2">Wholesale Banking</div>
+              </div>
+              <div
+                class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm cursor-pointer hover:border-indigo-300 hover:shadow-md transition-all group"
+              >
+                <div
+                  class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1 group-hover:text-indigo-600 transition-colors"
+                >
+                  Pending Approval
+                </div>
+                <div class="text-2xl font-semibold text-slate-900">07</div>
+                <div class="text-xs text-slate-400 mt-2">CRM / Management</div>
+              </div>
+              <div
+                class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm cursor-pointer hover:border-emerald-300 hover:shadow-md transition-all group"
+              >
+                <div
+                  class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1 group-hover:text-emerald-600 transition-colors"
+                >
+                  Approved Today
+                </div>
+                <div class="text-2xl font-semibold text-emerald-600">24</div>
+                <div class="text-xs text-slate-400 mt-2">
+                  Completed workflow
+                </div>
+              </div>
+              <div
+                class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm cursor-pointer hover:border-red-300 hover:shadow-md transition-all group"
+              >
+                <div
+                  class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1 group-hover:text-red-600 transition-colors"
+                >
+                  Rejected Today
+                </div>
+                <div class="text-2xl font-semibold text-red-500">03</div>
+                <div class="text-xs text-slate-400 mt-2">
+                  Returned to branch
+                </div>
+              </div>
+              <div
+                class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 shadow-sm"
+              >
+                <div class="text-xs text-indigo-600 font-medium mb-1">
+                  Total In Pipeline
+                </div>
+                <div class="text-2xl font-semibold text-indigo-900">67</div>
+                <div class="text-xs text-indigo-500 mt-2">
+                  All active records
+                </div>
+              </div>
+            </div>
+
+            <!-- Aging Indicators (SLA Monitoring) -->
+            <div>
+              <h2 class="text-sm font-medium text-slate-900 mb-3">
+                SLA &amp; Aging Status
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div
+                  class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-emerald-400"
+                >
+                  <div class="flex items-center gap-3">
+                    <div class="p-2 bg-emerald-50 rounded text-emerald-600">
+                      <iconify-icon
+                        icon="solar:clock-circle-linear"
+                        class="text-lg"
+                      ></iconify-icon>
+                    </div>
+                    <div>
+                      <div class="text-xs font-medium text-slate-500">
+                        Pending &gt; 1 Day
+                      </div>
+                      <div class="text-sm font-semibold text-slate-900">
+                        45 Records
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded"
+                  >
+                    Within SLA
+                  </span>
+                </div>
+                <div
+                  class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-amber-400"
+                >
+                  <div class="flex items-center gap-3">
+                    <div class="p-2 bg-amber-50 rounded text-amber-600">
+                      <iconify-icon
+                        icon="solar:hourglass-line-linear"
+                        class="text-lg"
+                      ></iconify-icon>
+                    </div>
+                    <div>
+                      <div class="text-xs font-medium text-slate-500">
+                        Pending &gt; 3 Days
+                      </div>
+                      <div class="text-sm font-semibold text-slate-900">
+                        12 Records
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded"
+                  >
+                    Nearing SLA
+                  </span>
+                </div>
+                <div
+                  class="bg-white px-4 py-3 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-red-500"
+                >
+                  <div class="flex items-center gap-3">
+                    <div class="p-2 bg-red-50 rounded text-red-600">
+                      <iconify-icon
+                        icon="solar:danger-triangle-linear"
+                        class="text-lg"
+                      ></iconify-icon>
+                    </div>
+                    <div>
+                      <div class="text-xs font-medium text-slate-500">
+                        SLA Breached
+                      </div>
+                      <div class="text-sm font-semibold text-slate-900">
+                        10 Records
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-medium text-red-600 bg-red-50 px-2 py-1 rounded"
+                  >
+                    Action Req
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Bar Chart: Volume by Bank -->
+              <div
+                class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col"
+              >
+                <div class="flex justify-between items-center mb-6">
+                  <div>
+                    <h3 class="text-sm font-medium text-slate-900">
+                      LDBP Exposure by Bank
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                      Top issuing banks by purchase amount
+                    </p>
+                  </div>
+                  <select
+                    class="text-xs border-slate-200 rounded-md py-1 pl-2 pr-6 text-slate-600 focus:ring-indigo-500 focus:border-indigo-500"
+                  >
+                    <option>Amount</option>
+                    <option>Volume</option>
+                  </select>
+                </div>
+                <div class="flex-1 flex items-end gap-2 h-48 mt-auto px-2">
+                  <!-- Mock Bars -->
+                  <div
+                    class="relative flex-1 group h-[85%] bg-indigo-100 rounded-t-sm hover:bg-indigo-200 transition-colors cursor-pointer"
+                  >
+                    <div
+                      class="absolute bottom-full mb-2 hidden group-hover:block w-max bg-slate-800 text-white text-xs px-2 py-1 rounded left-1/2 -translate-x-1/2 z-10 shadow-lg"
+                    >
+                      City Bank: ৳45M
+                    </div>
+                  </div>
+                  <div
+                    class="relative flex-1 group h-[60%] bg-indigo-500 rounded-t-sm hover:bg-indigo-600 transition-colors cursor-pointer"
+                  >
+                    <div
+                      class="absolute bottom-full mb-2 hidden group-hover:block w-max bg-slate-800 text-white text-xs px-2 py-1 rounded left-1/2 -translate-x-1/2 z-10 shadow-lg"
+                    >
+                      Brac Bank: ৳32M
+                    </div>
+                  </div>
+                  <div
+                    class="relative flex-1 group h-[95%] bg-indigo-500 rounded-t-sm hover:bg-indigo-600 transition-colors cursor-pointer"
+                  >
+                    <div
+                      class="absolute bottom-full mb-2 hidden group-hover:block w-max bg-slate-800 text-white text-xs px-2 py-1 rounded left-1/2 -translate-x-1/2 z-10 shadow-lg"
+                    >
+                      Islami Bank: ৳52M
+                    </div>
+                  </div>
+                  <div
+                    class="relative flex-1 group h-[40%] bg-indigo-100 rounded-t-sm hover:bg-indigo-200 transition-colors cursor-pointer"
+                  ></div>
+                  <div
+                    class="relative flex-1 group h-[30%] bg-indigo-100 rounded-t-sm hover:bg-indigo-200 transition-colors cursor-pointer"
+                  ></div>
+                  <div
+                    class="relative flex-1 group h-[70%] bg-indigo-500 rounded-t-sm hover:bg-indigo-600 transition-colors cursor-pointer"
+                  ></div>
+                  <div
+                    class="relative flex-1 group h-[20%] bg-indigo-100 rounded-t-sm hover:bg-indigo-200 transition-colors cursor-pointer"
+                  ></div>
+                </div>
+                <div
+                  class="flex items-center justify-between text-[10px] text-slate-400 mt-3 pt-2 border-t border-slate-100"
+                >
+                  <span class="flex-1 text-center truncate">City Bank</span>
+                  <span class="flex-1 text-center truncate">Brac</span>
+                  <span
+                    class="flex-1 text-center truncate font-medium text-slate-700"
+                  >
+                    IBBL
+                  </span>
+                  <span class="flex-1 text-center truncate">EBL</span>
+                  <span class="flex-1 text-center truncate">Mutual</span>
+                  <span
+                    class="flex-1 text-center truncate font-medium text-slate-700"
+                  >
+                    UCB
+                  </span>
+                  <span class="flex-1 text-center truncate">Dutch</span>
+                </div>
+              </div>
+
+              <!-- Donut Chart: Maturity -->
+              <div
+                class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center"
+              >
+                <div class="w-full mb-4">
+                  <h3 class="text-sm font-medium text-slate-900">
+                    Maturity Distribution
+                  </h3>
+                  <p class="text-xs text-slate-500">
+                    Upcoming liquidity pressure
+                  </p>
+                </div>
+                <div
+                  class="relative w-40 h-40 chart-donut flex items-center justify-center shadow-inner"
+                >
+                  <div class="text-center z-10">
+                    <div class="text-2xl font-semibold text-slate-900">142</div>
+                    <div
+                      class="text-[10px] text-slate-500 uppercase tracking-wider"
+                    >
+                      Total Bills
+                    </div>
+                  </div>
+                </div>
+                <div class="w-full mt-6 space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                      <span class="text-slate-600">Overdue</span>
+                    </div>
+                    <span class="font-medium">12%</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                      <span class="text-slate-600">0-15 Days</span>
+                    </div>
+                    <span class="font-medium">35%</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                      <span class="text-slate-600">16-30+ Days</span>
+                    </div>
+                    <span class="font-medium">53%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Grid (Export LC Ready to Purchase) -->
+            <div
+              class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"
+            >
+              <div
+                class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50/50"
+              >
+                <div>
+                  <h3 class="text-sm font-medium text-slate-900">
+                    Export LC Pipeline
+                  </h3>
+                  <p class="text-xs text-slate-500">
+                    Pending recommendation/approval grid
+                  </p>
+                </div>
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Filter table..."
+                    class="text-xs border-slate-200 rounded-md py-1.5 pl-3 pr-3 text-slate-900 focus:ring-indigo-500 focus:border-indigo-500 w-48 shadow-sm"
+                  />
+                  <button
+                    class="px-2 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-md hover:bg-slate-50 shadow-sm"
+                  >
+                    <iconify-icon icon="solar:filter-linear"></iconify-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table
+                  class="w-full text-left border-collapse whitespace-nowrap"
+                >
+                  <thead>
+                    <tr
+                      class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 font-medium tracking-wide"
+                    >
+                      <th class="py-3 px-4">LC Number</th>
+                      <th class="py-3 px-4">LDBP Number</th>
+                      <th class="py-3 px-4">Customer Details</th>
+                      <th class="py-3 px-4">Issuing Bank &amp; Branch</th>
+                      <th class="py-3 px-4 text-right">Accept Amt.</th>
+                      <th class="py-3 px-4 text-center">Tenor / Mat. Date</th>
+                      <th class="py-3 px-4 text-center">CIB Status</th>
+                      <th class="py-3 px-4 text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-sm">
+                    <tr
+                      class="hover:bg-slate-50 transition-colors cursor-pointer group"
+                    >
+                      <td class="py-3 px-4">
+                        <div class="font-medium text-slate-900">0451230001</div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div
+                          class="font-medium text-slate-900 group-hover:text-indigo-600"
+                        >
+                          LDBP-23-0891
+                        </div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="font-medium text-slate-900">
+                          Acme Garments Ltd.
+                        </div>
+                        <div class="text-xs text-slate-500">
+                          Gulshan Branch | App: ZARA
+                        </div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="text-slate-900">City Bank PLC</div>
+                        <div class="text-xs text-slate-500">Motijheel Br.</div>
+                      </td>
+                      <td
+                        class="py-3 px-4 text-right font-medium text-slate-900"
+                      >
+                        ৳ 12,500,000
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <div class="text-slate-900">90 Days</div>
+                        <div class="text-xs text-slate-500">12 Oct 2023</div>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span
+                          class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        >
+                          Standard
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <button
+                          @click="currentTab = 'origination'"
+                          class="px-3 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded text-xs font-medium transition-colors border border-indigo-200 hover:border-indigo-600"
+                        >
+                          Purchase Initiate
+                        </button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-slate-50 transition-colors cursor-pointer group"
+                    >
+                      <td class="py-3 px-4">
+                        <div class="font-medium text-slate-900">0451230045</div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div
+                          class="font-medium text-slate-900 group-hover:text-indigo-600"
+                        >
+                          LDBP-23-0892
+                        </div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="font-medium text-slate-900">
+                          Bengal Plastics Ltd.
+                        </div>
+                        <div class="text-xs text-slate-500">
+                          Banani Branch | App: IKEA
+                        </div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="text-slate-900">Islami Bank BD</div>
+                        <div class="text-xs text-slate-500">Local Office</div>
+                      </td>
+                      <td
+                        class="py-3 px-4 text-right font-medium text-slate-900"
+                      >
+                        ৳ 8,250,000
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <div class="text-slate-900">60 Days</div>
+                        <div class="text-xs text-slate-500">05 Nov 2023</div>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span
+                          class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        >
+                          Standard
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <button
+                          @click="currentTab = 'origination'"
+                          class="px-3 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded text-xs font-medium transition-colors border border-indigo-200 hover:border-indigo-600"
+                        >
+                          Purchase Initiate
+                        </button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-slate-50 transition-colors cursor-pointer group"
+                    >
+                      <td class="py-3 px-4">
+                        <div class="font-medium text-slate-900">0451230112</div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div
+                          class="font-medium text-slate-900 group-hover:text-indigo-600"
+                        >
+                          LDBP-23-0893
+                        </div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="font-medium text-slate-900">
+                          Texmaco Fashions
+                        </div>
+                        <div class="text-xs text-slate-500">
+                          Dhanmondi Branch | App: H&amp;M
+                        </div>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="text-slate-900">BRAC Bank PLC</div>
+                        <div class="text-xs text-slate-500">Asad Gate Br.</div>
+                      </td>
+                      <td
+                        class="py-3 px-4 text-right font-medium text-slate-900"
+                      >
+                        ৳ 21,000,000
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <div class="text-slate-900">120 Days</div>
+                        <div class="text-xs text-slate-500">20 Dec 2023</div>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span
+                          class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-red-50 text-red-700 border border-red-200"
+                        >
+                          Substandard
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <button
+                          @click="currentTab = 'origination'"
+                          class="px-3 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded text-xs font-medium transition-colors border border-indigo-200 hover:border-indigo-600"
+                        >
+                          Purchase Initiate
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. CUSTOMER PROFILE SETUP VIEW -->
+          <div
+            x-show="currentTab === 'customer'"
+            class="max-w-5xl mx-auto space-y-6"
+            style="display: none;"
+          >
+            <div class="border-b border-slate-200 pb-4">
+              <h1 class="text-xl font-semibold tracking-tight text-slate-900">
+                Customer Profile Setup
+              </h1>
+              <p class="text-sm text-slate-500 mt-1">
+                Fetch customer intelligence and define pre-approved limits.
+              </p>
+            </div>
+
+            <!-- Fetch Section -->
+            <div
+              class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-end gap-4"
+            >
+              <div class="flex-1 max-w-md">
+                <label class="block text-xs font-medium text-slate-700 mb-1.5">
+                  CASA Account Number *
+                </label>
+                <div class="relative">
+                  <iconify-icon
+                    icon="solar:wallet-2-linear"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg"
+                  ></iconify-icon>
+                  <input
+                    type="text"
+                    value="1012345678901"
+                    class="w-full pl-10 pr-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-shadow shadow-sm"
+                    placeholder="Enter account number"
+                  />
+                </div>
+              </div>
+              <button
+                class="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800 shadow-sm transition-colors flex items-center gap-2 h-[38px]"
+              >
+                <iconify-icon icon="solar:cloud-download-linear"></iconify-icon>
+                Fetch Details
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Auto-Fetched Output Fields -->
+              <div class="lg:col-span-1 space-y-6">
+                <div
+                  class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"
+                >
+                  <h3
+                    class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4"
+                  >
+                    Core Information
+                  </h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-xs text-slate-500 mb-1">
+                        Customer Name
+                      </label>
+                      <div
+                        class="text-sm font-medium text-slate-900 bg-slate-50 px-3 py-2 rounded border border-slate-100"
+                      >
+                        Acme Garments Ltd.
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs text-slate-500 mb-1">
+                          CIF ID
+                        </label>
+                        <div
+                          class="text-sm font-medium text-slate-900 bg-slate-50 px-3 py-2 rounded border border-slate-100"
+                        >
+                          CIF88902
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-500 mb-1">
+                          Segment
+                        </label>
+                        <div
+                          class="text-sm font-medium text-slate-900 bg-slate-50 px-3 py-2 rounded border border-slate-100"
+                        >
+                          Corporate
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs text-slate-500 mb-1">
+                        Account Status
+                      </label>
+                      <div
+                        class="flex items-center gap-2 text-sm font-medium text-emerald-700 bg-emerald-50 px-3 py-2 rounded border border-emerald-100"
+                      >
+                        <span
+                          class="w-2 h-2 rounded-full bg-emerald-500"
+                        ></span>
+                        Active
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CIB Info -->
+                <div
+                  class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <h3
+                      class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+                    >
+                      CIB Information
+                    </h3>
+                    <a
+                      href="#"
+                      class="text-xs text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1"
+                    >
+                      View Report
+                      <iconify-icon
+                        icon="solar:external-link-linear"
+                      ></iconify-icon>
+                    </a>
+                  </div>
+                  <div class="space-y-3">
+                    <div
+                      class="flex justify-between items-center pb-2 border-b border-slate-100"
+                    >
+                      <span class="text-xs text-slate-500">Status</span>
+                      <span
+                        class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100"
+                      >
+                        Standard
+                      </span>
+                    </div>
+                    <div
+                      class="flex justify-between items-center pb-2 border-b border-slate-100"
+                    >
+                      <span class="text-xs text-slate-500">Report Date</span>
+                      <span class="text-xs font-medium text-slate-900">
+                        10 Aug 2023
+                      </span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-xs text-slate-500">Expiry Date</span>
+                      <span class="text-xs font-medium text-slate-900">
+                        09 Aug 2024
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Financials & Assessment -->
+              <div class="lg:col-span-2 space-y-6">
+                <!-- Financial Insights -->
+                <div
+                  class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"
+                >
+                  <h3
+                    class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4"
+                  >
+                    Facility Limit Position (from CBS)
+                  </h3>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div
+                      class="p-3 bg-slate-50 rounded-lg border border-slate-100"
+                    >
+                      <div
+                        class="text-[10px] text-slate-500 uppercase tracking-wide mb-1"
+                      >
+                        Approved Limit
+                      </div>
+                      <div class="text-lg font-semibold text-slate-900">
+                        ৳ 50M
+                      </div>
+                    </div>
+                    <div
+                      class="p-3 bg-slate-50 rounded-lg border border-slate-100"
+                    >
+                      <div
+                        class="text-[10px] text-slate-500 uppercase tracking-wide mb-1"
+                      >
+                        Utilized
+                      </div>
+                      <div class="text-lg font-semibold text-slate-900">
+                        ৳ 32M
+                      </div>
+                    </div>
+                    <div
+                      class="p-3 bg-indigo-50 rounded-lg border border-indigo-100"
+                    >
+                      <div
+                        class="text-[10px] text-indigo-600 uppercase tracking-wide mb-1"
+                      >
+                        Available
+                      </div>
+                      <div class="text-lg font-semibold text-indigo-700">
+                        ৳ 18M
+                      </div>
+                    </div>
+                    <div class="p-3 bg-red-50 rounded-lg border border-red-100">
+                      <div
+                        class="text-[10px] text-red-600 uppercase tracking-wide mb-1"
+                      >
+                        Overdue
+                      </div>
+                      <div class="text-lg font-semibold text-red-700">৳ 0</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LDBP Performance Table -->
+                <div
+                  class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden"
+                >
+                  <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                    <h3 class="text-sm font-medium text-slate-900">
+                      LDBP Performance (Last 12 Months)
+                    </h3>
+                  </div>
+                  <table class="w-full text-left text-sm border-collapse">
+                    <thead>
+                      <tr
+                        class="border-b border-slate-100 text-xs text-slate-500 font-medium bg-slate-50/80"
+                      >
+                        <th class="py-2.5 px-4 font-medium">Category</th>
+                        <th class="py-2.5 px-4 text-right font-medium">
+                          Quantity
+                        </th>
+                        <th class="py-2.5 px-4 text-right font-medium">
+                          Amount (BDT)
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      <tr>
+                        <td class="py-2 px-4 text-slate-600">Purchased</td>
+                        <td class="py-2 px-4 text-right font-medium">45</td>
+                        <td class="py-2 px-4 text-right font-medium">
+                          120,500,000
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 px-4 text-slate-600">Realized</td>
+                        <td class="py-2 px-4 text-right font-medium">38</td>
+                        <td class="py-2 px-4 text-right font-medium">
+                          95,000,000
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 px-4 text-slate-600">Outstanding</td>
+                        <td class="py-2 px-4 text-right font-medium">7</td>
+                        <td class="py-2 px-4 text-right font-medium">
+                          25,500,000
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 px-4 text-slate-600">Proposed</td>
+                        <td
+                          class="py-2 px-4 text-right font-medium text-indigo-600"
+                        >
+                          2
+                        </td>
+                        <td
+                          class="py-2 px-4 text-right font-medium text-indigo-600"
+                        >
+                          8,000,000
+                        </td>
+                      </tr>
+                      <tr class="bg-slate-50 font-semibold">
+                        <td class="py-2.5 px-4 text-slate-900">
+                          Total Pipeline
+                        </td>
+                        <td class="py-2.5 px-4 text-right text-slate-900">9</td>
+                        <td class="py-2.5 px-4 text-right text-slate-900">
+                          33,500,000
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- System Suggestion & User Action -->
+                <div
+                  class="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100 flex flex-col sm:flex-row gap-6"
+                >
+                  <div class="flex-1 space-y-4">
+                    <div
+                      class="flex items-center gap-2 text-indigo-700 text-sm font-medium mb-2"
+                    >
+                      <iconify-icon
+                        icon="solar:lightbulb-bolt-linear"
+                      ></iconify-icon>
+                      System Suggestion
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs text-slate-500 mb-1">
+                          Proposed Limit
+                        </label>
+                        <input
+                          type="text"
+                          value="60,000,000"
+                          class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-md text-sm font-medium focus:border-indigo-500 outline-none text-indigo-900"
+                        />
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-500 mb-1">
+                          Risk Rating
+                        </label>
+                        <div
+                          class="px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-md text-sm font-medium border border-emerald-200 text-center"
+                        >
+                          Low Risk
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="flex-1 space-y-4 border-t sm:border-t-0 sm:border-l border-indigo-200 pt-4 sm:pt-0 sm:pl-6"
+                  >
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-slate-700 mb-1"
+                      >
+                        Final Approved Limit *
+                      </label>
+                      <input
+                        type="text"
+                        value="60,000,000"
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-semibold focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-slate-700 mb-1"
+                      >
+                        Remarks
+                      </label>
+                      <textarea
+                        rows="2"
+                        class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-xs focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                        placeholder="Enter justification..."
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end gap-3 pt-4">
+                  <button
+                    class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-md text-sm font-medium hover:bg-slate-50 shadow-sm transition-colors"
+                  >
+                    Save Draft
+                  </button>
+                  <button
+                    class="px-5 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors flex items-center gap-2"
+                  >
+                    Submit for Approval
+                    <iconify-icon
+                      icon="solar:arrow-right-linear"
+                    ></iconify-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. BILL PURCHASE ORIGINATION -->
+          <div
+            x-show="currentTab === 'origination'"
+            class="max-w-4xl mx-auto space-y-6"
+            style="display: none;"
+          >
+            <div
+              class="border-b border-slate-200 pb-4 flex justify-between items-end"
+            >
+              <div>
+                <h1 class="text-xl font-semibold tracking-tight text-slate-900">
+                  LDBP Origination
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">
+                  Initiate Bill Purchase request from branch level.
+                </p>
+              </div>
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-md border border-emerald-200 text-xs font-medium"
+              >
+                <iconify-icon
+                  icon="solar:check-circle-linear"
+                  class="text-lg"
+                ></iconify-icon>
+                Green Field Eligible
+              </div>
+            </div>
+            <div
+              class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label
+                    class="block text-xs font-medium text-slate-700 mb-1.5"
+                  >
+                    LC Number *
+                  </label>
+                  <input
+                    type="text"
+                    value="LC-2023-9981"
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-xs font-medium text-slate-700 mb-1.5"
+                  >
+                    Document Ref Number/LDBC number *
+                  </label>
+                  <input
+                    type="text"
+                    value="DOC-771-A"
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-xs font-medium text-slate-700 mb-1.5"
+                  >
+                    Credit Customer Account
+                  </label>
+                  <select
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                  >
+                    <option>1012345678901 - Acme Garments</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- CIB Info -->
+              <div
+                class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <h3
+                    class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+                  >
+                    CIB Information
+                  </h3>
+                  <a
+                    href="#"
+                    class="text-xs text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1"
+                  >
+                    View Report
+                    <iconify-icon
+                      icon="solar:external-link-linear"
+                    ></iconify-icon>
+                  </a>
+                </div>
+                <div class="space-y-3">
+                  <div
+                    class="flex justify-between items-center pb-2 border-b border-slate-100"
+                  >
+                    <span class="text-xs text-slate-500">Status</span>
+                    <span
+                      class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100"
+                    >
+                      Standard
+                    </span>
+                  </div>
+                  <div
+                    class="flex justify-between items-center pb-2 border-b border-slate-100"
+                  >
+                    <span class="text-xs text-slate-500">Report Date</span>
+                    <span class="text-xs font-medium text-slate-900">
+                      10 Aug 2023
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-slate-500">Expiry Date</span>
+                    <span class="text-xs font-medium text-slate-900">
+                      09 Aug 2024
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Financial Insights -->
+              <div
+                class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm lg:col-span-2"
+              >
+                <h3
+                  class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4"
+                >
+                  Facility Limit Position (from CBS)
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div
+                    class="p-3 bg-slate-50 rounded-lg border border-slate-100"
+                  >
+                    <div
+                      class="text-[10px] text-slate-500 uppercase tracking-wide mb-1"
+                    >
+                      Approved Limit
+                    </div>
+                    <div class="text-lg font-semibold text-slate-900">
+                      ৳ 50M
+                    </div>
+                  </div>
+                  <div
+                    class="p-3 bg-slate-50 rounded-lg border border-slate-100"
+                  >
+                    <div
+                      class="text-[10px] text-slate-500 uppercase tracking-wide mb-1"
+                    >
+                      Utilized
+                    </div>
+                    <div class="text-lg font-semibold text-slate-900">
+                      ৳ 32M
+                    </div>
+                  </div>
+                  <div
+                    class="p-3 bg-indigo-50 rounded-lg border border-indigo-100"
+                  >
+                    <div
+                      class="text-[10px] text-indigo-600 uppercase tracking-wide mb-1"
+                    >
+                      Available
+                    </div>
+                    <div class="text-lg font-semibold text-indigo-700">
+                      ৳ 18M
+                    </div>
+                  </div>
+                  <div class="p-3 bg-red-50 rounded-lg border border-red-100">
+                    <div
+                      class="text-[10px] text-red-600 uppercase tracking-wide mb-1"
+                    >
+                      Overdue
+                    </div>
+                    <div class="text-lg font-semibold text-red-700">৳ 0</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LDBP Performance Table -->
+              <div
+                class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden lg:col-span-3"
+              >
+                <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                  <h3 class="text-sm font-medium text-slate-900">
+                    LDBP Performance (Last 12 Months)
+                  </h3>
+                </div>
+                <table class="w-full text-left text-sm border-collapse">
+                  <thead>
+                    <tr
+                      class="border-b border-slate-100 text-xs text-slate-500 font-medium bg-slate-50/80"
+                    >
+                      <th class="py-2.5 px-4 font-medium">Category</th>
+                      <th class="py-2.5 px-4 text-right font-medium">
+                        Quantity
+                      </th>
+                      <th class="py-2.5 px-4 text-right font-medium">
+                        Amount (BDT)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr>
+                      <td class="py-2 px-4 text-slate-600">Purchased</td>
+                      <td class="py-2 px-4 text-right font-medium">45</td>
+                      <td class="py-2 px-4 text-right font-medium">
+                        120,500,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-4 text-slate-600">Realized</td>
+                      <td class="py-2 px-4 text-right font-medium">38</td>
+                      <td class="py-2 px-4 text-right font-medium">
+                        95,000,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-4 text-slate-600">Outstanding</td>
+                      <td class="py-2 px-4 text-right font-medium">7</td>
+                      <td class="py-2 px-4 text-right font-medium">
+                        25,500,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-4 text-slate-600">Proposed</td>
+                      <td
+                        class="py-2 px-4 text-right font-medium text-indigo-600"
+                      >
+                        2
+                      </td>
+                      <td
+                        class="py-2 px-4 text-right font-medium text-indigo-600"
+                      >
+                        8,000,000
+                      </td>
+                    </tr>
+                    <tr class="bg-slate-50 font-semibold">
+                      <td class="py-2.5 px-4 text-slate-900">Total Pipeline</td>
+                      <td class="py-2.5 px-4 text-right text-slate-900">9</td>
+                      <td class="py-2.5 px-4 text-right text-slate-900">
+                        33,500,000
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden"
+            >
+              <!-- Inputs & Auto-fetch -->
+              <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                <!-- Readonly LC Details -->
+                <div class="space-y-4">
+                  <h3
+                    class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+                  >
+                    LC Details (Auto-fetched)
+                  </h3>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div
+                      class="bg-slate-50 p-2.5 rounded border border-slate-100"
+                    >
+                      <div class="text-[10px] text-slate-500 uppercase">
+                        LC Amount &amp; Curr
+                      </div>
+                      <div class="text-sm font-medium text-slate-900 mt-0.5">
+                        USD 250,000.00
+                      </div>
+                    </div>
+                    <div
+                      class="bg-slate-50 p-2.5 rounded border border-slate-100"
+                    >
+                      <div class="text-[10px] text-slate-500 uppercase">
+                        Issuing Bank
+                      </div>
+                      <div
+                        class="text-sm font-medium text-slate-900 mt-0.5 truncate"
+                        title="City Bank PLC"
+                      >
+                        City Bank PLC
+                      </div>
+                    </div>
+                    <div
+                      class="bg-slate-50 p-2.5 rounded border border-slate-100"
+                    >
+                      <div class="text-[10px] text-slate-500 uppercase">
+                        Acceptance Date
+                      </div>
+                      <div class="text-sm font-medium text-slate-900 mt-0.5">
+                        15 Oct 2023
+                      </div>
+                    </div>
+                    <div
+                      class="bg-slate-50 p-2.5 rounded border border-slate-100"
+                    >
+                      <div class="text-[10px] text-slate-500 uppercase">
+                        Maturity Date
+                      </div>
+                      <div class="text-sm font-medium text-slate-900 mt-0.5">
+                        14 Jan 2024
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- System Validations -->
+                <div class="space-y-4">
+                  <h3
+                    class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex justify-between"
+                  >
+                    System Validations
+                    <span
+                      class="text-indigo-600 font-medium capitalize text-[10px]"
+                    >
+                      Auto-Checked
+                    </span>
+                  </h3>
+                  <div class="space-y-2.5">
+                    <div
+                      class="flex items-center justify-between p-2 rounded bg-emerald-50 border border-emerald-100"
+                    >
+                      <span
+                        class="text-xs text-slate-700 flex items-center gap-2"
+                      >
+                        <iconify-icon
+                          icon="solar:user-check-linear"
+                          class="text-emerald-600"
+                        ></iconify-icon>
+                        Customer Limit
+                      </span>
+                      <span
+                        class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded"
+                      >
+                        Green
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center justify-between p-2 rounded bg-emerald-50 border border-emerald-100"
+                    >
+                      <span
+                        class="text-xs text-slate-700 flex items-center gap-2"
+                      >
+                        <iconify-icon
+                          icon="solar:bank-linear"
+                          class="text-emerald-600"
+                        ></iconify-icon>
+                        Bank Limit Status
+                      </span>
+                      <span
+                        class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded"
+                      >
+                        Green
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200"
+                    >
+                      <span
+                        class="text-xs text-slate-700 flex items-center gap-2"
+                      >
+                        <iconify-icon
+                          icon="solar:document-text-linear"
+                          class="text-slate-500"
+                        ></iconify-icon>
+                        CIB Status
+                      </span>
+                      <span
+                        class="text-[10px] font-medium text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200"
+                      >
+                        Valid
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200"
+                    >
+                      <span
+                        class="text-xs text-slate-700 flex items-center gap-2"
+                      >
+                        <iconify-icon
+                          icon="solar:verified-check-linear"
+                          class="text-slate-500"
+                        ></iconify-icon>
+                        BBID Verification
+                      </span>
+                      <span
+                        class="text-[10px] font-medium text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200"
+                      >
+                        Done
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transaction Calculation Area -->
+              <div class="p-6 bg-slate-50 border-t border-slate-200">
+                <h3 class="text-sm font-medium text-slate-900 mb-4">
+                  Transaction Details
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <div>
+                    <label
+                      class="block text-xs font-medium text-slate-700 mb-1.5 flex justify-between"
+                    >
+                      Purchase Amount
+                      <span class="text-[10px] text-slate-400 font-normal">
+                        Max: BDT 27.5M
+                      </span>
+                    </label>
+                    <div class="relative">
+                      <span
+                        class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm font-medium"
+                      >
+                        ৳
+                      </span>
+                      <input
+                        type="text"
+                        value="24,750,000"
+                        class="w-full pl-7 pr-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-semibold focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label
+                      class="block text-xs font-medium text-slate-700 mb-1.5"
+                    >
+                      Margin % (Policy Default)
+                    </label>
+                    <div class="relative">
+                      <input
+                        type="number"
+                        value="10"
+                        class="w-full pl-3 pr-8 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                      />
+                      <span
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"
+                      >
+                        %
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <label
+                      class="block text-xs font-medium text-slate-700 mb-1.5"
+                    >
+                      Rate of Interest
+                    </label>
+                    <div class="relative">
+                      <input
+                        type="number"
+                        value="9.5"
+                        class="w-full pl-3 pr-8 py-2 bg-slate-100 border border-slate-200 rounded-md text-sm text-slate-600 cursor-not-allowed outline-none"
+                        readonly=""
+                      />
+                      <span
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"
+                      >
+                        %
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Documents & Flags -->
+              <div
+                class="p-6 border-t border-slate-200 flex flex-col md:flex-row gap-6"
+              >
+                <div class="flex-1 space-y-3">
+                  <h3 class="text-xs font-semibold text-slate-700 mb-2">
+                    Required Documents
+                  </h3>
+                  <div class="flex items-center flex-wrap gap-3 text-sm">
+                    <a
+                      href="#"
+                      class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm"
+                    >
+                      <iconify-icon
+                        icon="solar:file-text-linear"
+                      ></iconify-icon>
+                      LC Copy
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm"
+                    >
+                      <iconify-icon
+                        icon="solar:file-check-linear"
+                      ></iconify-icon>
+                      Acceptance Copy
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm"
+                    >
+                      <iconify-icon icon="solar:document-linear"></iconify-icon>
+                      Commercial Invoice
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm"
+                    >
+                      <iconify-icon
+                        icon="solar:chart-square-linear"
+                      ></iconify-icon>
+                      CIB Report
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm"
+                    >
+                      <iconify-icon icon="solar:gallery-linear"></iconify-icon>
+                      BBID Proof Screenshot
+                    </a>
+                  </div>
+                  <div
+                    class="mt-4 border-2 border-dashed border-slate-300 rounded-lg p-4 text-center hover:bg-slate-50 transition-colors cursor-pointer"
+                  >
+                    <iconify-icon
+                      icon="solar:upload-linear"
+                      class="text-2xl text-slate-400 mb-1"
+                    ></iconify-icon>
+                    <div class="text-xs text-slate-600">
+                      Click to upload additional documents (ERC/IRC if req)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="w-full md:w-64 space-y-4">
+                  <div>
+                    <label
+                      class="block text-xs font-medium text-slate-700 mb-1.5"
+                    >
+                      Exception Type (Auto-tagged)
+                    </label>
+                    <select
+                      class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-md text-sm text-slate-600 outline-none"
+                      disabled=""
+                    >
+                      <option>None (Green Field)</option>
+                    </select>
+                  </div>
+                  <div class="pt-4 flex flex-col gap-2">
+                    <button
+                      class="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors"
+                    >
+                      Submit Request
+                    </button>
+                    <div class="flex gap-2">
+                      <button
+                        class="flex-1 py-2 bg-white border border-slate-300 text-slate-700 rounded-md text-sm font-medium hover:bg-slate-50 shadow-sm transition-colors"
+                      >
+                        Draft
+                      </button>
+                      <button
+                        class="flex-1 py-2 bg-white border border-slate-300 text-red-600 rounded-md text-sm font-medium hover:bg-red-50 shadow-sm transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. BANK LIMIT SETUP (Simplified View to show design system) -->
+          <div
+            x-show="currentTab === 'banklimit'"
+            class="max-w-4xl mx-auto space-y-6"
+            style="display: none;"
+          >
+            <div class="border-b border-slate-200 pb-4">
+              <h1 class="text-xl font-semibold tracking-tight text-slate-900">
+                Bank Limit Setup
+              </h1>
+              <p class="text-sm text-slate-500 mt-1">
+                Define and monitor exposure limits per issuing bank.
+              </p>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-slate-200 shadow-sm p-6"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                  <label
+                    class="block text-xs font-medium text-slate-700 mb-1.5"
+                  >
+                    Bank Name
+                  </label>
+                  <select
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                  >
+                    <option>City Bank PLC</option>
+                    <option>BRAC Bank PLC</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    class="block text-xs font-medium text-slate-700 mb-1.5"
+                  >
+                    Bank Type
+                  </label>
+                  <select
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none shadow-sm"
+                  >
+                    <option>Local Private Commercial</option>
+                  </select>
+                </div>
+              </div>
+
+              <h3
+                class="text-sm font-medium text-slate-900 border-b border-slate-100 pb-2 mb-4"
+              >
+                Limit Configuration
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">
+                    Total Exposure Limit (BDT)
+                  </label>
+                  <input
+                    type="text"
+                    value="500,000,000"
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-medium focus:border-indigo-500 outline-none shadow-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">
+                    Single Tx Limit (BDT)
+                  </label>
+                  <input
+                    type="text"
+                    value="50,000,000"
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-medium focus:border-indigo-500 outline-none shadow-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">
+                    Tenor Limit (Days)
+                  </label>
+                  <input
+                    type="number"
+                    value="180"
+                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-medium focus:border-indigo-500 outline-none shadow-sm"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="flex items-center justify-between bg-slate-50 p-4 rounded-lg border border-slate-200"
+              >
+                <div>
+                  <div class="text-sm font-medium text-slate-900">
+                    Exception Handling Required
+                  </div>
+                  <div class="text-xs text-slate-500">
+                    Route to management if limit exceeded.
+                  </div>
+                </div>
+                <!-- Toggle -->
+                <label class="relative inline-block w-10 h-5">
+                  <input
+                    type="checkbox"
+                    class="opacity-0 w-0 h-0 toggle-checkbox absolute peer"
+                    checked=""
+                  />
+                  <span
+                    class="toggle-label absolute cursor-pointer top-0 left-0 right-0 bottom-0 bg-slate-300 rounded-full transition-colors duration-200 before:absolute before:content-[''] before:h-3.5 before:w-3.5 before:left-[3px] before:bottom-[3px] before:bg-white before:rounded-full before:transition-transform before:duration-200 peer-checked:bg-indigo-600 peer-checked:before:translate-x-5"
+                  ></span>
+                </label>
+              </div>
+
+              <div class="mt-6 flex justify-end gap-3">
+                <button
+                  class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-md text-sm font-medium hover:bg-slate-50 shadow-sm transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  class="px-5 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors"
+                >
+                  Save Limits
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. ROLE DELEGATION & 6. RULES (Combined visual logic for brevity, showing layout mastery) -->
+          <div
+            x-show="currentTab === 'delegation' || currentTab === 'rules'"
+            class="max-w-5xl mx-auto space-y-6"
+            style="display: none;"
+          >
+            <div
+              class="border-b border-slate-200 pb-4 flex justify-between items-center"
+            >
+              <div>
+                <h1 class="text-xl font-semibold tracking-tight text-slate-900">
+                  Matrix &amp; Rule Configuration
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">
+                  Define auto-approval, delegation, and escalation logic.
+                </p>
+              </div>
+              <button
+                class="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800 shadow-sm transition-colors flex items-center gap-2"
+              >
+                <iconify-icon icon="solar:play-circle-linear"></iconify-icon>
+                Test Rule Engine
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Green Field Setup -->
+              <div
+                class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-full"
+              >
+                <div
+                  class="p-4 border-b border-slate-200 bg-emerald-50/30 flex items-center gap-2"
+                >
+                  <iconify-icon
+                    icon="solar:shield-check-linear"
+                    class="text-emerald-600 text-lg"
+                  ></iconify-icon>
+                  <h2 class="text-sm font-semibold text-slate-900">
+                    Green Field Conditions
+                  </h2>
+                </div>
+                <div class="p-5 flex-1 space-y-5">
+                  <p class="text-xs text-slate-500">
+                    All conditions below must pass for Auto-Approval at
+                    Branch/CRM level.
+                  </p>
+
+                  <div class="space-y-4">
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-slate-700">
+                          Cust Limit Utilization ≤
+                        </span>
+                        <span class="text-slate-900 font-semibold">80%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="80"
+                        class="w-full"
+                      />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-slate-700">
+                          Bank Limit Utilization ≤
+                        </span>
+                        <span class="text-slate-900 font-semibold">90%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="90"
+                        class="w-full"
+                      />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                      <div
+                        class="p-2.5 border border-slate-200 rounded flex items-center gap-2"
+                      >
+                        <input
+                          type="checkbox"
+                          checked=""
+                          class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 h-4 w-4"
+                        />
+                        <span class="text-xs text-slate-700">
+                          CIB = Standard
+                        </span>
+                      </div>
+                      <div
+                        class="p-2.5 border border-slate-200 rounded flex items-center gap-2"
+                      >
+                        <input
+                          type="checkbox"
+                          checked=""
+                          class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 h-4 w-4"
+                        />
+                        <span class="text-xs text-slate-700">
+                          BBID Verified
+                        </span>
+                      </div>
+                      <div
+                        class="p-2.5 border border-slate-200 rounded flex items-center gap-2 col-span-2"
+                      >
+                        <input
+                          type="checkbox"
+                          checked=""
+                          class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 h-4 w-4"
+                        />
+                        <span class="text-xs text-slate-700">
+                          No Adverse Clause in LC
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between"
+                >
+                  <span class="text-xs font-medium text-slate-700">
+                    Auto Approval Level:
+                  </span>
+                  <select
+                    class="text-xs border-slate-300 rounded py-1 pl-2 pr-6 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  >
+                    <option>Branch Manager</option>
+                    <option>CRM Head</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Exception Mapping -->
+              <div
+                class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-full"
+              >
+                <div
+                  class="p-4 border-b border-slate-200 bg-red-50/30 flex items-center gap-2"
+                >
+                  <iconify-icon
+                    icon="solar:danger-triangle-linear"
+                    class="text-red-500 text-lg"
+                  ></iconify-icon>
+                  <h2 class="text-sm font-semibold text-slate-900">
+                    Exception &amp; Escalation Mapping
+                  </h2>
+                </div>
+                <div class="p-5 flex-1 space-y-4">
+                  <p class="text-xs text-slate-500">
+                    Define routing when green field conditions fail.
+                  </p>
+
+                  <div class="space-y-3">
+                    <!-- Exception Item -->
+                    <div
+                      class="p-3 border border-slate-200 rounded-lg flex flex-col gap-2 bg-slate-50/50"
+                    >
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-medium text-slate-900">
+                          Customer Limit Exceeded
+                        </span>
+                        <span
+                          class="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded"
+                        >
+                          Red Flag
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-2 mt-1">
+                        <iconify-icon
+                          icon="solar:routing-2-linear"
+                          class="text-slate-400"
+                        ></iconify-icon>
+                        <span class="text-[10px] text-slate-500">
+                          Routes to:
+                        </span>
+                        <span
+                          class="text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100"
+                        >
+                          Management (MD/CEO)
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Exception Item -->
+                    <div
+                      class="p-3 border border-slate-200 rounded-lg flex flex-col gap-2 bg-slate-50/50"
+                    >
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-medium text-slate-900">
+                          Bank Limit Exceeded
+                        </span>
+                        <span
+                          class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded"
+                        >
+                          Warning
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-2 mt-1">
+                        <iconify-icon
+                          icon="solar:routing-2-linear"
+                          class="text-slate-400"
+                        ></iconify-icon>
+                        <span class="text-[10px] text-slate-500">
+                          Routes to:
+                        </span>
+                        <span
+                          class="text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100"
+                        >
+                          Wholesale Division Head
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      class="w-full py-2 border border-dashed border-slate-300 rounded-lg text-xs font-medium text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors flex items-center justify-center gap-1"
+                    >
+                      <iconify-icon
+                        icon="solar:add-circle-linear"
+                      ></iconify-icon>
+                      Add Exception Rule
+                    </button>
+                  </div>
+                </div>
+                <div class="p-4 border-t border-slate-200 bg-slate-50">
+                  <button
+                    class="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors"
+                  >
+                    Save Rule Matrix
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Dashboard Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        surface: 'rgba(10, 12, 16, 0.6)',
+                        surfaceLight: 'rgba(255, 255, 255, 0.03)',
+                        accent: '#2DD4BF', // Cyan/Teal accent
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#030508] text-slate-300 font-sans overflow-hidden w-screen h-screen selection:bg-accent/30 selection:text-white" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Background Container -->
+    <div id="webgl-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-70 mix-blend-screen"></div>
+
+    <!-- Main Viewport Scaling Container -->
+    <main class="relative z-10 w-full h-full flex items-center justify-center p-4" style="perspective: 1200px;">
+
+        <!-- Scaled Wrapper to ensure everything fits in viewport while maintaining complex layout -->
+        <div id="composition-wrapper" class="relative w-[1400px] h-[900px] transform-gpu origin-center" style="transform-style: preserve-3d;">
+
+            <!-- Center Hero Card -->
+            <div class="glass-panel absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] z-30 rounded-3xl backdrop-blur-2xl bg-surface border border-white/[0.06] flex flex-col overflow-hidden"
+                 style="box-shadow: 0 40px 100px -20px rgba(0,0,0,0.8), inset 0 1px 0 0 rgba(255,255,255,0.1); transform: translate3d(-50%, -50%, 40px);">
+
+                <!-- Header -->
+                <div class="flex items-center justify-between px-8 py-5 border-b border-white/[0.04]">
+                    <div class="flex items-center gap-2 text-white">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-accent to-blue-500 flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <span class="text-base font-medium tracking-tight">YOUOR</span>
+                    </div>
+                    <div class="flex items-center gap-6 text-xs font-medium text-white/50">
+                        <button class="hover:text-white transition-colors">Dashboard</button>
+                        <button class="px-4 py-1.5 rounded-full bg-accent/10 text-accent border border-accent/20">Explore</button>
+                        <button class="hover:text-white transition-colors">Settings</button>
+                    </div>
+                </div>
+
+                <!-- Main Image Area -->
+                <div class="p-8 pb-10 flex-1 flex flex-col items-center justify-center relative">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface/80 z-10 pointer-events-none"></div>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5ee0a38a-b5d3-4531-8793-98beed4af162_1600w.jpg"
+                         alt="Abstract 3D Shape"
+                         class="w-full h-[380px] object-cover rounded-2xl border border-white/[0.04]"
+                         style="box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);">
+                </div>
+            </div>
+
+            <!-- Latest Projects Card (Top Right) -->
+            <div class="glass-panel absolute right-[60px] top-[80px] w-[460px] z-20 rounded-2xl backdrop-blur-xl bg-surface border border-white/[0.06] p-6 flex flex-col gap-5"
+                 style="box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6), inset 0 1px 0 0 rgba(255,255,255,0.08); transform: translate3d(0, 0, 10px) rotateY(-5deg) rotateX(2deg);">
+
+                <h2 class="text-lg text-white font-medium tracking-tight flex items-center justify-between">
+                    Latest Projects
+                    <iconify-icon icon="solar:menu-dots-circle-linear" class="text-white/40 text-xl"></iconify-icon>
+                </h2>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <!-- Project Item -->
+                    <div class="flex flex-col gap-3 items-center group cursor-pointer">
+                        <div class="w-full aspect-square rounded-xl overflow-hidden border border-white/[0.05] relative">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/724142aa-44a6-48d3-9cf3-761e00d05b78_1600w.jpg" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="w-16 h-1 rounded-full bg-white/[0.08]"></div>
+                    </div>
+                    <!-- Project Item -->
+                    <div class="flex flex-col gap-3 items-center group cursor-pointer">
+                        <div class="w-full aspect-square rounded-xl overflow-hidden border border-white/[0.05] relative">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e534354d-c5f2-4399-a1d9-2f50338e8c47_1600w.jpg" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="w-12 h-1 rounded-full bg-accent/40"></div>
+                    </div>
+                    <!-- Project Item -->
+                    <div class="flex flex-col gap-3 items-center group cursor-pointer">
+                        <div class="w-full aspect-square rounded-xl overflow-hidden border border-white/[0.05] relative">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/bfef5098-c30f-4cd9-b4ac-04b2673ab943_1600w.jpg" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="w-20 h-1 rounded-full bg-white/[0.08]"></div>
+                    </div>
+                </div>
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent mt-2"></div>
+                <div class="flex justify-between items-center px-2">
+                    <span class="text-xs text-white/40">Updated 2h ago</span>
+                    <button class="text-xs text-accent hover:text-white transition-colors">View All</button>
+                </div>
+            </div>
+
+            <!-- Our Services Card (Bottom Left) -->
+            <div class="glass-panel absolute left-[40px] bottom-[60px] w-[620px] z-25 rounded-2xl backdrop-blur-xl bg-surface border border-white/[0.06] p-7"
+                 style="box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6), inset 0 1px 0 0 rgba(255,255,255,0.08); transform: translate3d(0, 0, 20px) rotateY(3deg) rotateX(-2deg);">
+
+                <h2 class="text-xl text-white font-medium tracking-tight mb-6">Our Services</h2>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <!-- Service 1 -->
+                    <div class="bg-surfaceLight border border-white/[0.04] rounded-xl p-5 flex flex-col gap-4 hover:bg-white/[0.05] transition-colors cursor-pointer group">
+                        <iconify-icon icon="solar:cpu-bolt-linear" class="text-2xl text-accent" stroke-width="1.5"></iconify-icon>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 class="text-sm text-white font-medium">Processing</h3>
+                            <p class="text-xs text-white/40 leading-relaxed">High-performance computational infrastructure.</p>
+                        </div>
+                        <div class="mt-auto pt-4 flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full border border-accent flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                            </div>
+                            <span class="text-xs text-white/60">Active</span>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-surfaceLight border border-white/[0.04] rounded-xl p-5 flex flex-col gap-4 hover:bg-white/[0.05] transition-colors cursor-pointer group">
+                        <iconify-icon icon="solar:shield-keyhole-linear" class="text-2xl text-white/70 group-hover:text-white transition-colors" stroke-width="1.5"></iconify-icon>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 class="text-sm text-white font-medium">Security</h3>
+                            <p class="text-xs text-white/40 leading-relaxed">Enterprise-grade encryption and monitoring.</p>
+                        </div>
+                        <div class="mt-auto pt-4 flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white/40 transition-colors"></div>
+                            <span class="text-xs text-white/40">Setup</span>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-surfaceLight border border-white/[0.04] rounded-xl p-5 flex flex-col gap-4 hover:bg-white/[0.05] transition-colors cursor-pointer group">
+                        <iconify-icon icon="solar:database-linear" class="text-2xl text-white/70 group-hover:text-white transition-colors" stroke-width="1.5"></iconify-icon>
+                        <div class="flex flex-col gap-1.5">
+                            <h3 class="text-sm text-white font-medium">Storage</h3>
+                            <p class="text-xs text-white/40 leading-relaxed">Distributed and redundant data lakes.</p>
+                        </div>
+                        <div class="mt-auto pt-4 flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white/40 transition-colors"></div>
+                            <span class="text-xs text-white/40">Setup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Us Card (Bottom Right) -->
+            <div class="glass-panel absolute right-[90px] bottom-[100px] w-[340px] z-10 rounded-2xl backdrop-blur-xl bg-surface border border-white/[0.06] p-7 flex flex-col gap-5"
+                 style="box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5), inset 0 1px 0 0 rgba(255,255,255,0.08); transform: translate3d(0, 0, -10px) rotateY(-8deg);">
+
+                <h2 class="text-lg text-white font-medium tracking-tight">Contact Us</h2>
+                <p class="text-xs text-white/40 leading-relaxed">Reach out to our systems team for priority deployment access.</p>
+
+                <div class="flex flex-col gap-4 mt-2">
+                    <div class="relative">
+                        <iconify-icon icon="solar:letter-linear" class="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-lg"></iconify-icon>
+                        <input type="text" placeholder="Enter your email address"
+                               class="w-full bg-black/20 border border-white/[0.08] rounded-lg py-2.5 pl-10 pr-4 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent/50 focus:bg-white/[0.02] transition-colors">
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button class="flex-1 bg-accent hover:bg-accent/90 text-black text-xs font-medium py-2.5 rounded-lg transition-colors">
+                            Send Request
+                        </button>
+                        <button class="px-4 py-2.5 rounded-lg border border-white/[0.08] text-xs text-white/60 hover:text-white hover:bg-white/[0.02] transition-colors">
+                            Docs
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Floating Elements based on reference -->
+            <div class="glass-panel absolute left-[120px] top-[140px] w-12 h-12 rounded-full border border-accent/30 bg-accent/5 flex items-center justify-center z-10 backdrop-blur-md"
+                 style="transform: translate3d(0,0,-20px);">
+                <div class="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
+            </div>
+
+            <div class="glass-panel absolute right-[250px] bottom-[20px] w-24 h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent z-10"
+                 style="transform: rotate(-45deg);"></div>
+
+        </div>
+    </main>
+
+    <script>
+        // 1. Responsive Scaling Logic (Ensures UI fits in viewport perfectly)
+        function resizeLayout() {
+            const wrapper = document.getElementById('composition-wrapper');
+            const targetWidth = 1400;
+            const targetHeight = 900;
+
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Calculate scale to fit within viewport with a little padding (95%)
+            const scaleX = windowWidth / targetWidth;
+            const scaleY = windowHeight / targetHeight;
+            const scale = Math.min(scaleX, scaleY) * 0.95;
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener('resize', resizeLayout);
+        resizeLayout();
+
+        // 2. WebGL Background Animation (Three.js)
+        function initWebGL() {
+            const container = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Create a particle wave geometry
+            const geometry = new THREE.BufferGeometry();
+            const count = 3000;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            const color1 = new THREE.Color('#2DD4BF'); // Accent Cyan
+            const color2 = new THREE.Color('#3B82F6'); // Blue
+            const color3 = new THREE.Color('#8B5CF6'); // Purple
+
+            for(let i = 0; i < count; i++) {
+                const i3 = i * 3;
+                // Scatter points in a wide plane
+                positions[i3] = (Math.random() - 0.5) * 20; // x
+                positions[i3+1] = (Math.random() - 0.5) * 10; // y
+                positions[i3+2] = (Math.random() - 0.5) * 10; // z
+
+                // Mix colors randomly
+                const mixedColor = color1.clone().lerp(
+                    Math.random() > 0.5 ? color2 : color3,
+                    Math.random()
+                );
+
+                colors[i3] = mixedColor.r;
+                colors[i3+1] = mixedColor.g;
+                colors[i3+2] = mixedColor.b;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            // Custom shader material for soft glowing points
+            const material = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            camera.position.z = 5;
+            camera.position.y = 1;
+            camera.lookAt(0, 0, 0);
+
+            // Animation Loop
+            let clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // Animate points forming a slow wave
+                const positions = particles.geometry.attributes.position.array;
+                for(let i = 0; i < count; i++) {
+                    const i3 = i * 3;
+                    const x = positions[i3];
+                    const z = positions[i3+2];
+                    // Gentle sine wave motion
+                    positions[i3+1] = Math.sin(elapsedTime * 0.5 + x) * 0.5 + Math.cos(elapsedTime * 0.3 + z) * 0.5;
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+
+                // Slowly rotate entire system
+                particles.rotation.y = elapsedTime * 0.05;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Handle WebGL Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // Initialize WebGL after a slight delay to ensure DOM is ready
+        setTimeout(initWebGL, 100);
+
+        // 3. GSAP Animations for UI Elements
+        document.addEventListener("DOMContentLoaded", (event) => {
+            // Entrance Animation
+            gsap.from(".glass-panel", {
+                y: 60,
+                opacity: 0,
+                rotationX: 5,
+                duration: 1.5,
+                stagger: 0.15,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // Subtle Ambient Floating (Simulating depth without breaking layout)
+            const panels = document.querySelectorAll('.glass-panel');
+
+            panels.forEach((panel, index) => {
+                // Generate random subtle movements
+                const randomY = Math.random() * 15 + 10; // 10-25px movement
+                const randomDuration = Math.random() * 2 + 4; // 4-6s duration
+
+                // Extract current transform string to preserve base 3D positioning
+                const currentTransform = panel.style.transform || "";
+
+                // We wrap the panel's content in a GSAP animation rather than overwriting the base transform
+                // which handles the layout. Actually, animating CSS vars or a wrapper is cleaner,
+                // but for inline ease, we animate an internal property or just y offset.
+                gsap.to(panel, {
+                    y: `+=${randomY}`,
+                    duration: randomDuration,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut",
+                    delay: index * 0.2
+                });
+            });
+
+            // Ambient background movement for the wrapper based on mouse position
+            const wrapper = document.getElementById('composition-wrapper');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20; // max 20deg rotation
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+                gsap.to(wrapper, {
+                    rotationY: x,
+                    rotationX: -y,
+                    duration: 2,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

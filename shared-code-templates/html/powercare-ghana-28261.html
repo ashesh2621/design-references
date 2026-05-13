@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerCare - Intelligent Grid Telemetry</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/2.0.0/iconify-icon.min.js"></script>
+<style>
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0B1F3B; }
+::-webkit-scrollbar-thumb { background: rgba(254, 200, 55, 0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(254, 200, 55, 0.4); }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.1/dist/unicornStudio.umd.js"></script>
+<style>
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-20px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float 6s ease-in-out infinite 3s; }
+</style>
+<link id="all-fonts-link-font-inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-inter">
+.font-inter { font-family: 'Inter', sans-serif !important; }
+</style>  <style>
+/* 3D Transform utilities */
+</style>
+<script>
+// Configure Tailwind to include our custom 3D transform utilities
+tailwind.config = {
+theme: {
+extend: {
+// Add any custom theme extensions here if needed
+}
+},
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+// Generate rotate-x utilities
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateXUtilities[`.-rotate-x-${value}`] = {
+'--tw-rotate-x': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-y utilities
+rotateValues.forEach((value) => {
+rotateYUtilities[`.rotate-y-${value}`] = {
+'--tw-rotate-y': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateYUtilities[`.-rotate-y-${value}`] = {
+'--tw-rotate-y': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-z utilities
+rotateValues.forEach((value) => {
+rotateZUtilities[`.rotate-z-${value}`] = {
+'--tw-rotate-z': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateZUtilities[`.-rotate-z-${value}`] = {
+'--tw-rotate-z': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Perspective utilities
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+// Transform style utilities
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({
+...rotateXUtilities,
+...rotateYUtilities,
+...rotateZUtilities,
+...perspectiveUtilities,
+...transformStyleUtilities,
+});
+}
+]
+};
+</script><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="bg-[#0B1F3B] text-slate-300 antialiased overflow-x-hidden selection:bg-[#FEC837]/30 font-inter">
+    <div class="aura-background-component top-0 w-full -z-10 absolute h-[1000px] bg-[#0B1F3B]" data-alpha-mask="81" style="; mask-image: linear-gradient(to bottom, transparent, black 0%, black 81%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 81%, transparent)">
+      <div class="absolute w-full h-full left-0 top-0 -z-10" data-us-project="aH0ZsntZ1TcKHIyweEA8"></div>
+      <script type="text/javascript">
+        !function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.1/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();
+      </script>
+    </div>
+
+    <header class="fixed top-0 w-full z-50 pt-4 px-4 lg:px-8">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-2 relative w-full">
+        <div class="flex-1 flex items-center justify-between rounded-full px-4 md:px-8 py-2 md:py-3 border shadow-2xl w-full gap-4 bg-white/5 backdrop-blur-xl border-white/10">
+          <a href="#" class="flex items-center shrink-0">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/bfe8b4b1-ab53-41ed-911f-0d96e60df38b_320w.png" alt="PowerCare Logo" class="md:w-10 md:h-10 w-8 h-8 object-contain">
+          </a>
+
+          <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+            <a href="#" class="text-white flex items-center gap-2">Home</a>
+            <a href="#" class="hover:text-white transition-colors">Features</a>
+            <a href="#" class="hover:text-white transition-colors">For Homes</a>
+            <a href="#" class="hover:text-white transition-colors">
+              For Business
+            </a>
+            <a href="#" class="hover:text-white transition-colors flex items-center gap-1">
+              Pricing
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-3 md:gap-6 shrink-0">
+            <a href="#" class="hidden md:flex text-sm font-medium text-slate-300 hover:text-white transition-colors items-center gap-1">
+              Login
+              <iconify-icon icon="solar:arrow-right-up-linear" class="text-xs"></iconify-icon>
+            </a>
+            <a href="#" class="px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-[#DCE5F2] text-[#13151A] text-xs md:text-sm font-medium hover:bg-white transition-colors shadow-sm whitespace-nowrap">
+              Download App
+            </a>
+            <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-1 text-slate-400 hover:text-white flex items-center justify-center">
+              <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden w-full rounded-2xl border shadow-2xl p-5 flex flex-col gap-4 bg-white/5 backdrop-blur-xl border-white/10">
+          <nav class="flex flex-col gap-4 text-sm font-medium text-slate-300">
+            <a href="#" class="text-white flex items-center gap-2">Home</a>
+            <a href="#" class="hover:text-white transition-colors">Features</a>
+            <a href="#" class="hover:text-white transition-colors">For Homes</a>
+            <a href="#" class="hover:text-white transition-colors">
+              For Business
+            </a>
+            <div class="h-px w-full bg-white/5 my-1"></div>
+            <a href="#" class="text-white flex items-center justify-between">
+              Login
+              <iconify-icon icon="solar:arrow-right-up-linear" class="text-xs"></iconify-icon>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="">
+      <section class="overflow-hidden transition-colors duration-1000 pt-32 pb-20 relative" id="section-emmdp34bi3r7qnm6s">
+        <div class="flex flex-col lg:flex-row-reverse lg:gap-24 max-w-[1200px] z-10 mr-auto ml-auto pt-10 pr-6 pl-6 relative gap-x-16 gap-y-16 items-center">
+          <div class="flex-1 lg:text-left flex flex-col text-center justify-center">
+            Stop guessing when your power will run out.
+            <br>
+            Track usage, get alerts early, and top up — all from your phone.
+          </div>
+          <a href="#" class="inline-flex mt-8 px-8 py-3.5 rounded-full bg-[#FEC837] text-black text-sm font-medium hover:bg-[#eab308] transition-colors shadow-sm whitespace-nowrap">
+            Get Early Access
+          </a>
+
+          <div class="flex-1 lg:max-w-none flex w-full h-[500px] max-w-lg mr-auto ml-auto relative items-center justify-center">
+            <div class="flex w-full h-[500px] z-20 relative perspective-[1000px] items-center justify-center">
+              <!-- Left Phone (Background) -->
+              <div class="absolute left-[5%] lg:-left-2 top-[15%] z-10 animate-float-delayed">
+                <div class="w-[220px] h-[450px] bg-slate-50 rounded-[2.2rem] border-[6px] border-[#4B5E80] shadow-2xl transform -rotate-[12deg] scale-95 overflow-hidden flex flex-col relative">
+                  <div class="absolute top-1.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-black rounded-full z-20"></div>
+                  <div class="flex-1 flex flex-col pt-8 pr-3 pl-3">
+                    <div class="text-center text-[9px] font-bold text-slate-800 mb-3 tracking-tight">
+                      AIC Power House &gt; Main
+                    </div>
+                    <div class="flex justify-between gap-1.5 mb-3">
+                      <div class="flex-1 bg-white p-1.5 rounded shadow-sm border border-slate-100 text-center">
+                        <div class="text-[6px] text-slate-400 font-bold uppercase tracking-tighter">
+                          Monthly Peak...
+                        </div>
+                        <div class="text-xs font-bold text-slate-800 mt-0.5">
+                          10.11
+                        </div>
+                        <div class="text-[6px] text-slate-400">kW/month</div>
+                      </div>
+                      <div class="flex-1 bg-[#3A5592] p-1.5 rounded shadow-sm text-center text-white">
+                        <div class="text-[6px] opacity-80 font-bold uppercase tracking-tighter">
+                          Today's Usage
+                        </div>
+                        <div class="text-xs font-bold mt-0.5">5844</div>
+                        <div class="text-[6px] opacity-80">W/day</div>
+                      </div>
+                    </div>
+                    <div class="flex-1 border-t border-slate-200 relative pt-3 flex flex-col">
+                      <div class="absolute top-1.5 right-0 text-[8px] font-bold text-[#3A5592]">
+                        5:08:18 PM
+                      </div>
+                      <div class="mt-6 flex-1 w-full relative flex items-end pb-4">
+                        <svg class="absolute bottom-4 w-[184px] h-[147px]" viewBox="0 0 100 100" preserveAspectRatio="none" stroke-width="2" data-icon-replaced="true" style="color: rgb(203, 213, 225); width: 184px; height: 147px;">
+                          <path d="M0,80 L20,80 L20,50 L40,50 L40,40 L60,40 L60,60 L80,60 L80,20 L100,20 L100,100 L0,100 Z" fill="rgba(58, 85, 146, 0.15)" stroke="#3A5592" stroke-width="1.5" class=""></path>
+                        </svg>
+                        <div class="w-full h-px border-t border-slate-200 absolute bottom-4"></div>
+                        <div class="w-full flex justify-between absolute bottom-1 text-[6px] text-slate-400 px-1">
+                          <span>5:04</span>
+                          <span>5:05</span>
+                          <span>5:06</span>
+                          <span>5:07</span>
+                          <span>5:08</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-around py-2 text-[6px] font-medium text-slate-400 bg-white">
+                      <div class="text-white bg-[#3A5592] rounded-full px-1.5 py-0.5">
+                        Live
+                      </div>
+                      <div>Mix</div>
+                      <div>Hr</div>
+                      <div>Day</div>
+                      <div>Wk</div>
+                      <div>Mo</div>
+                      <div>Yr</div>
+                    </div>
+                    <div class="flex items-center justify-around pt-2 pb-3 bg-white">
+                      <div class="flex flex-col items-center gap-0.5 text-[#3A5592]">
+                        <iconify-icon icon="solar:home-2-bold" class="text-[12px]"></iconify-icon>
+                        <span class="text-[5px] font-bold">Home</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:devices-linear" class="text-[12px]"></iconify-icon>
+                        <span class="text-[5px]">Devices</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:chart-linear" class="text-[12px]"></iconify-icon>
+                        <span class="text-[5px]">Usage</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:leaf-linear" class="text-[12px]"></iconify-icon>
+                        <span class="text-[5px]">Discover</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:hamburger-menu-linear" class="text-[12px]"></iconify-icon>
+                        <span class="text-[5px]">Menu</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Phone (Foreground) -->
+              <div class="absolute right-[5%] lg:right-4 top-[5%] z-20 animate-float">
+                <div class="w-[260px] h-[520px] bg-white rounded-[2.5rem] border-[8px] border-[#53658C] shadow-[0_40px_80px_rgba(0,0,0,0.5)] transform rotate-[10deg] overflow-hidden flex flex-col relative">
+                  <div class="absolute top-1.5 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full z-20"></div>
+                  <div class="flex-1 flex flex-col pt-10 pr-3 pl-3">
+                    <div class="flex justify-between items-center mb-4 px-1">
+                      <iconify-icon icon="solar:alt-arrow-left-linear" class="text-slate-800 text-sm"></iconify-icon>
+                      <div class="text-center text-[10px] font-bold text-slate-800 tracking-tight">
+                        AIC Power House &gt; Main
+                      </div>
+                      <iconify-icon icon="solar:hamburger-menu-linear" class="text-slate-400 text-sm"></iconify-icon>
+                    </div>
+                    <div class="flex justify-between gap-0 rounded-lg overflow-hidden border border-slate-200 shadow-sm mb-4">
+                      <div class="flex-1 bg-white p-2 text-center flex flex-col justify-center border-r border-slate-100">
+                        <div class="text-[6px] text-slate-400 font-bold uppercase tracking-tight">
+                          Monthly Arrears
+                          <br>
+                          Points
+                        </div>
+                        <div class="text-xs font-bold text-slate-800 mt-1">
+                          GHS0.00
+                        </div>
+                      </div>
+                      <div class="flex-1 bg-[#3A5592] p-2 text-center text-white flex flex-col justify-center">
+                        <div class="text-[5px] opacity-80 font-bold uppercase tracking-tight">
+                          4 PM - 5 PM
+                          <br>
+                          Overpaid (GHS)
+                        </div>
+                        <div class="text-sm font-bold mt-1">GHS11.25</div>
+                        <div class="text-[5px] opacity-80">per hour</div>
+                      </div>
+                    </div>
+                    <div class="text-[7px] text-slate-500 font-semibold mb-2 ml-1 text-center">
+                      4 PM - 5 PM Jan 16, 2024
+                    </div>
+                    <div class="flex-1 w-full relative flex items-end pb-8">
+                      <svg class="w-[220px] h-[259px] absolute top-0 right-0 bottom-8 left-0" viewBox="0 0 100 100" preserveAspectRatio="none" stroke-width="2" data-icon-replaced="true" style="color: rgb(203, 213, 225); width: 220px; height: 259px">
+                        <g fill="#3A5592" class="">
+                          <rect x="0" y="50" width="1" height="50" class=""></rect>
+                          <rect x="2" y="45" width="1" height="55" class=""></rect>
+                          <rect x="4" y="48" width="1" height="52" class=""></rect>
+                          <rect x="6" y="50" width="1" height="50"></rect>
+                          <rect x="8" y="49" width="1" height="51" class=""></rect>
+                          <rect x="10" y="45" width="1" height="55"></rect>
+                          <rect x="12" y="50" width="1" height="50"></rect>
+                          <rect x="14" y="52" width="1" height="48"></rect>
+                          <rect x="16" y="50" width="1" height="50"></rect>
+                          <rect x="18" y="45" width="1" height="55"></rect>
+                          <rect x="20" y="48" width="1" height="52" class=""></rect>
+                          <rect x="22" y="49" width="1" height="51" class=""></rect>
+                          <rect x="24" y="80" width="1" height="20"></rect>
+                          <rect x="26" y="85" width="1" height="15"></rect>
+                          <rect x="28" y="80" width="1" height="20" class=""></rect>
+                          <rect x="30" y="82" width="1" height="18"></rect>
+                          <rect x="32" y="85" width="1" height="15"></rect>
+                          <rect x="34" y="80" width="1" height="20"></rect>
+                          <rect x="36" y="75" width="1" height="25"></rect>
+                          <rect x="38" y="60" width="1" height="40" class=""></rect>
+                          <rect x="40" y="50" width="1" height="50"></rect>
+                          <rect x="42" y="45" width="1" height="55"></rect>
+                          <rect x="44" y="40" width="1" height="60"></rect>
+                          <rect x="46" y="38" width="1" height="62"></rect>
+                          <rect x="48" y="40" width="1" height="60"></rect>
+                          <rect x="50" y="42" width="1" height="58"></rect>
+                          <rect x="52" y="40" width="1" height="60"></rect>
+                          <rect x="54" y="35" width="1" height="65"></rect>
+                          <rect x="56" y="20" width="1" height="80"></rect>
+                          <rect x="58" y="15" width="1" height="85"></rect>
+                          <rect x="60" y="10" width="1" height="90"></rect>
+                          <rect x="62" y="5" width="1" height="95" class=""></rect>
+                          <rect x="64" y="12" width="1" height="88"></rect>
+                          <rect x="66" y="10" width="1" height="90"></rect>
+                          <rect x="68" y="15" width="1" height="85"></rect>
+                          <rect x="70" y="8" width="1" height="92"></rect>
+                          <rect x="72" y="5" width="1" height="95"></rect>
+                          <rect x="74" y="3" width="1" height="97"></rect>
+                        </g>
+                        <line x1="0" y1="20" x2="100" y2="20" stroke="#f1f5f9" stroke-width="0.5" class=""></line>
+                        <line x1="0" y1="40" x2="100" y2="40" stroke="#f1f5f9" stroke-width="0.5"></line>
+                        <line x1="0" y1="60" x2="100" y2="60" stroke="#f1f5f9" stroke-width="0.5" class=""></line>
+                        <line x1="0" y1="80" x2="100" y2="80" stroke="#f1f5f9" stroke-width="0.5"></line>
+                        <line x1="0" y1="100" x2="100" y2="100" stroke="#e2e8f0" stroke-width="1"></line>
+                      </svg>
+                      <div class="absolute w-full flex justify-between bottom-5 text-[6px] text-slate-400 px-1">
+                        <span>4:15</span>
+                        <span class="">4:30</span>
+                        <span>4:45</span>
+                        <span>5:00</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-around py-2 text-[7px] font-semibold text-slate-400 border-t border-slate-100 mt-auto">
+                      <div>Live</div>
+                      <div>Mix</div>
+                      <div class="text-white bg-[#3A5592] rounded-full px-2 py-0.5 shadow">
+                        Hr
+                      </div>
+                      <div>Day</div>
+                      <div>Wk</div>
+                      <div>Mo</div>
+                      <div>Yr</div>
+                    </div>
+                    <div class="flex items-center justify-around pt-2 pb-3 bg-white">
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:home-2-linear" class="text-[14px]"></iconify-icon>
+                        <span class="text-[5px]">Home</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:devices-linear" class="text-[14px]"></iconify-icon>
+                        <span class="text-[5px]">Devices</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-[#3A5592]">
+                        <iconify-icon icon="solar:chart-bold" class="text-[14px]"></iconify-icon>
+                        <span class="text-[5px] font-bold">Usage</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:leaf-linear" class="text-[14px]"></iconify-icon>
+                        <span class="text-[5px]">Discover</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5 text-slate-400">
+                        <iconify-icon icon="solar:hamburger-menu-linear" class="text-[14px]"></iconify-icon>
+                        <span class="text-[5px]">Menu</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-[1000px] mx-auto px-6 mt-16 lg:mt-24 opacity-40 grayscale flex justify-between items-center gap-8 flex-wrap z-10 relative">
+          <div class="flex gap-2 text-2xl font-bold text-white tracking-tighter gap-x-2 gap-y-2 items-center">
+            <iconify-icon icon="solar:bolt-bold" class="text-3xl text-[#FEC837]" width="30" height="30" style="color: rgb(254, 200, 55);"></iconify-icon>
+            ECG
+          </div>
+          <div class="flex text-2xl font-bold text-white tracking-tighter gap-x-2 gap-y-2 items-center">
+            <iconify-icon icon="solar:transmission-bold" class="text-3xl text-[#FEC837]"></iconify-icon>
+            GRIDCo
+          </div>
+          <div class="flex items-center gap-2 text-2xl font-bold text-white tracking-tighter">
+            <iconify-icon icon="solar:wallet-bold" class="text-3xl text-[#FEC837]"></iconify-icon>
+            Airtel Money
+          </div>
+          <div class="flex items-center gap-2 text-xl font-bold text-white tracking-tighter leading-none">
+            <iconify-icon icon="solar:card-send-bold" class="text-3xl text-[#FEC837]"></iconify-icon>
+            <div class="flex flex-col">
+              <span>MTN</span>
+              <span class="text-sm">MoMo</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-2xl font-bold text-white tracking-tighter">
+            <iconify-icon icon="solar:card-bold" class="text-3xl text-[#FEC837]"></iconify-icon>
+            Visa
+          </div>
+        </div>
+      </section>
+      <section class="bg-[#0B1F3B] py-32 relative">
+        <!-- Subtle grid background -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 80px 80px; mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <!-- Header -->
+          <div class="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20 lg:mb-32">
+            <div class="max-w-2xl">
+              Electricity in Ghana is prepaid — but once you've loaded credit,
+              you're on your own. PowerCare adds the missing layer: real-time
+              visibility into your consumption, so you're never caught off guard
+              again.
+            </div>
+            <div class="flex items-center gap-4 text-xs tracking-widest text-slate-500 uppercase font-mono mt-8 lg:mt-0">
+              <div class="h-px w-16 bg-[#FEC837]/50"></div>
+              VISIBILITY · REAL-TIME
+            </div>
+          </div>
+
+          <!-- Cards Grid Container -->
+          <div class="border border-white/5 bg-[#0B1F3B]/40 relative z-10 backdrop-blur-md">
+            <!-- Top Row: 3 cols -->
+            <div class="flex flex-col md:flex-row-reverse justify-between items-start gap-12 mb-20 lg:mb-32 mt-20 border-t border-white/5 pt-20">
+              <div class="max-w-2xl">
+                <h2 class="text-5xl md:text-7xl font-normal text-white tracking-tight leading-none mb-8">
+                  One App.
+                  <br>
+                  <span class="text-slate-500">Full Control.</span>
+                </h2>
+                <p class="text-lg text-slate-400 font-light leading-relaxed max-w-lg">
+                  Whether you're at home or managing multiple properties,
+                  PowerCare gives you a single view of your electricity — usage
+                  trends, low-balance warnings, and top-up history. Wherever you
+                  are.
+                </p>
+              </div>
+              <div class="flex items-center gap-4 text-xs tracking-widest text-slate-500 uppercase font-mono mt-8 lg:mt-0">
+                <div class="h-px w-16 bg-[#FEC837]/50"></div>
+                AWARENESS · IN YOUR POCKET
+              </div>
+            </div>
+
+            <!-- Bottom Row: 2 cols -->
+            <div class="grid grid-cols-1 md:grid-cols-2">
+              <!-- Card 4 -->
+              <div class="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-white/5 hover:bg-white/[0.02] transition-colors group relative flex flex-col">
+                <div class="absolute top-8 right-8 text-slate-600 group-hover:text-[#FEC837] transition-colors">
+                  <iconify-icon icon="solar:scanner-linear" width="28" height="28" class=""></iconify-icon>
+                </div>
+                <div class="mt-20 mb-12 max-w-sm">
+                  PowerCare detects your consumption patterns and sends you
+                  alerts before your balance runs critically low — not after the
+                  lights go out.
+                </div>
+                <div class="flex items-center gap-6 mt-auto">
+                  <span class="px-3 py-1.5 bg-[#FEC837]/10 text-[#FEC837] text-xs rounded border border-[#FEC837]/20 font-mono tracking-wide">
+                    Low Balance Warning
+                  </span>
+                  <span class="text-slate-500 text-xs font-mono tracking-wide">
+                    Outage Notification
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="p-8 lg:p-12 hover:bg-white/[0.02] transition-colors group relative flex flex-col">
+                <div class="absolute top-8 right-8 text-slate-600 group-hover:text-[#FEC837] transition-colors">
+                  <iconify-icon icon="solar:letter-linear" width="28" height="28"></iconify-icon>
+                </div>
+                <div class="mt-20 mb-12 max-w-sm">
+                  Recharge your meter directly from the app in seconds. Multiple
+                  payment options, saved meter numbers, and instant confirmation
+                  — no queues, no stress.
+                </div>
+                <div class="flex items-center mt-auto">
+                  <div class="flex gap-4 text-xs font-medium w-full">
+                    <div class="flex items-center gap-1.5 text-slate-400">
+                      <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                      Standard
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[#FEC837] ml-auto">
+                      <span class="w-2 h-2 rounded-full shadow-[0_0_10px_rgba(254,200,55,0.5)] bg-[#FEC837]"></span>
+                      PowerCare Advance
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="antialiased overflow-x-hidden lg:pb-40 lg:pt-40 text-slate-300 font-sans bg-[#0B1F3B] pt-12 pr-2 pb-12 pl-2 relative">
+        <div class="max-w-[1600px] mx-auto mb-12 px-6 lg:px-12 flex flex-col items-start gap-4">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center w-6 h-6 rounded bg-[#0f172a] border border-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+              <iconify-icon icon="solar:cpu-bolt-linear" width="14" height="14" class="text-[#FEC837]"></iconify-icon>
+            </div>
+            <span class="text-xs font-light uppercase tracking-[0.3em] text-slate-500">
+              INFRASTRUCTURE VISIBILITY HUB
+            </span>
+          </div>
+          <h2 class="leading-none md:text-7xl tracking-tight text-3xl font-normal text-white">
+            Centralized Power
+            <span class="text-[#FEC837]">Management Console</span>
+          </h2>
+          <div class="h-px w-32 bg-gradient-to-r from-[#FEC837]/60 to-transparent mt-2"></div>
+          <p class="text-lg text-slate-400 font-light leading-relaxed max-w-2xl mt-6">
+            For businesses, landlords, and Airbnb operators managing multiple
+            meters — PowerCare's dashboard gives you a live overview of every
+            property's electricity status in one place.
+          </p>
+        </div>
+
+        <div class="min-h-full flex flex-col lg:flex-row overflow-hidden max-w-[1600px] rounded-[2.5rem] mr-auto ml-auto relative" style="background-color: #071427; background-image: linear-gradient(145deg, #0B1F3B 0%, #020617 100%); box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 2px 1px rgba(255,255,255,0.06), inset 0 -2px 5px rgba(0,0,0,0.4); border: 1px solid #1e293b">
+          <div class="absolute top-6 left-6 w-3 h-3 rounded-full bg-[#020617] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center">
+            <div class="w-1.5 h-px bg-black rotate-45"></div>
+          </div>
+          <div class="absolute top-6 right-6 w-3 h-3 rounded-full bg-[#020617] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center">
+            <div class="w-1.5 h-px bg-black -rotate-12"></div>
+          </div>
+          <div class="absolute bottom-6 left-6 w-3 h-3 rounded-full bg-[#020617] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center">
+            <div class="w-1.5 h-px bg-black rotate-90"></div>
+          </div>
+          <div class="absolute bottom-6 right-6 w-3 h-3 rounded-full bg-[#020617] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center">
+            <div class="w-1.5 h-px bg-black rotate-[60deg]"></div>
+          </div>
+
+          <aside class="lg:w-28 flex flex-row lg:flex-col lg:py-10 lg:border-b-0 lg:border-r z-10 bg-[#071427] w-full border-[#1e293b] border-b pt-4 pr-4 pb-4 pl-4 shadow-[1px_0_0_rgba(255,255,255,0.03)] items-center justify-between">
+            <div class="flex flex-row lg:flex-col items-center gap-8 lg:gap-14">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-[#FEC837] active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                <span class="font-normal tracking-tight text-xl">PC</span>
+              </div>
+              <nav class="flex flex-row lg:flex-col gap-6 lg:gap-8 relative">
+                <div class="absolute left-0 -ml-2 lg:ml-0 lg:-left-2 top-0 h-10 w-1 lg:w-1 lg:h-10 bg-[#FEC837] rounded-full shadow-[0_0_8px_rgba(254,200,55,0.6)] hidden lg:block"></div>
+                <button class="w-10 h-10 flex items-center justify-center rounded-xl text-[#FEC837] transition-all active:scale-95" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                  <iconify-icon icon="solar:widget-5-linear" width="24" height="24" class=""></iconify-icon>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-300 transition-colors">
+                  <iconify-icon icon="solar:routing-2-linear" width="24" height="24"></iconify-icon>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-300 transition-colors">
+                  <iconify-icon icon="solar:pulse-linear" width="24" height="24" class=""></iconify-icon>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-300 transition-colors">
+                  <iconify-icon icon="solar:chart-square-linear" width="24" height="24"></iconify-icon>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-300 transition-colors">
+                  <iconify-icon icon="solar:document-text-linear" width="24" height="24" class=""></iconify-icon>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-300 transition-colors">
+                  <iconify-icon icon="solar:settings-linear" width="24" height="24"></iconify-icon>
+                </button>
+              </nav>
+            </div>
+            <div class="flex flex-row lg:flex-col items-center gap-6 lg:gap-10">
+              <button class="relative w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                <iconify-icon icon="solar:bell-linear" width="22" height="22"></iconify-icon>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full shadow-[0_0_6px_rgba(244,63,94,0.8)]"></span>
+              </button>
+              <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#020617] shadow-[0_2px_8px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.2)]">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/18402393-542f-4c7c-bb03-7c2e86173843_320w.jpg" alt="Operator" class="opacity-80 contrast-125 grayscale-[50%] object-cover w-full h-auto">
+              </div>
+            </div>
+          </aside>
+
+          <main class="flex-1 lg:p-10 overflow-y-auto z-10 max-h-screen pt-4 pr-4 pb-4 pl-4 relative space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-4 rounded-[2rem] p-8 flex flex-col justify-between relative overflow-hidden" style="background-color: #020617; background-image: linear-gradient(to bottom, #020617 0%, #0f172a 100%); box-shadow: inset 0 15px 30px rgba(0,0,0,0.9), inset 0 2px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.04); border: 1px solid #000;">
+                <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%); background-size: 100% 4px;"></div>
+                <div class="absolute top-[-20%] left-[-10%] w-[120%] h-[50%] bg-gradient-to-b from-white/5 to-transparent rotate-[-15deg] pointer-events-none rounded-[100%]"></div>
+                <div class="flex z-20 relative items-start justify-between">
+                  <div class="space-y-6">
+                    <div class="flex bg-[#020617] w-20 h-20 border-white/5 border rounded-2xl relative shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)] items-center justify-center">
+                      <iconify-icon icon="solar:server-square-linear" width="48" height="48" class="text-slate-300"></iconify-icon>
+                    </div>
+                    <h1 class="text-7xl tracking-tight font-normal" style="color: #22d3ee; text-shadow: 0 0 15px rgba(34,211,238,0.4);">
+                      4.8
+                      <span class="text-3xl text-[#FEC837] ml-1">★</span>
+                    </h1>
+                    <div class="flex items-center gap-2 text-slate-400">
+                      <iconify-icon icon="solar:star-bold" width="20" height="20" class="text-[#FEC837]"></iconify-icon>
+                      <span class="text-xs font-normal tracking-tight uppercase">
+                        Average App Rating
+                      </span>
+                    </div>
+                  </div>
+                  <button class="w-12 h-12 rounded-full flex items-center justify-center text-slate-400 active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                    <iconify-icon icon="solar:magnifer-linear" width="20" height="20"></iconify-icon>
+                  </button>
+                </div>
+                <div class="mt-12 space-y-3 text-slate-500 z-20 relative border-t border-white/5 pt-6">
+                  <div class="flex items-center gap-3">
+                    <iconify-icon icon="solar:map-point-linear" width="18" height="18" class="text-slate-600"></iconify-icon>
+                    <span class="text-xs font-normal tracking-tight uppercase">
+                      Primary Core, NA
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <iconify-icon icon="solar:calendar-date-linear" width="18" height="18" class="text-slate-600"></iconify-icon>
+                    <span class="text-xs font-normal tracking-tight uppercase text-slate-400">
+                      Live Sync
+                      <span class="text-slate-700 mx-2">|</span>
+                      Uptime 342d
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 space-y-6">
+                <h2 class="text-xl tracking-tight font-normal text-slate-400 flex items-center gap-2">
+                  <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(34,211,238,0.8)]"></div>
+                  METRICS OVERVIEW
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 gap-x-6 gap-y-6">
+                  <div class="overflow-hidden rounded-3xl pt-6 pr-6 pb-6 pl-6 relative space-y-4" style="background-color: #0b1221; box-shadow: inset 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 3px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.03); border: 1px solid #020617">
+                    <div class="flex justify-between items-center">
+                      CURRENT LOAD
+                    </div>
+                    <div class="h-20 flex items-end gap-1 px-2 border-b border-white/5 pb-2">
+                      <svg class="w-full h-full text-cyan-400 opacity-80" viewBox="0 0 100 40" fill="none">
+                        <path d="M0 20 Q 10 5, 20 20 T 40 20 T 60 20 T 80 20 T 100 20" stroke="currentColor" stroke-width="2" fill="none" class=""></path>
+                        <line x1="0" y1="20" x2="100" y2="20" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"></line>
+                      </svg>
+                    </div>
+                    <div class="flex justify-between items-end">
+                      <div class="text-3xl tracking-tight font-light" style="color: #22d3ee; text-shadow: 0 0 8px rgba(34,211,238,0.4);">
+                        60.01
+                        <span class="text-xs font-light text-slate-600 ml-1">
+                          Hz
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col h-full rounded-3xl pt-6 pr-6 pb-6 pl-6 relative" style="background-color: #0b1221; box-shadow: inset 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 3px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.03); border: 1px solid #020617">
+                    <div class="flex items-center gap-2 mb-4">
+                      <iconify-icon icon="solar:wallet-linear" width="16" height="16" class="text-slate-500"></iconify-icon>
+                      <span class="text-slate-500 text-xs font-medium uppercase tracking-widest">
+                        BALANCE
+                      </span>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-4xl md:text-5xl tracking-tight font-light text-cyan-400 leading-none mb-2" style="text-shadow: rgba(34,211,238,0.3) 0px 0px 8px;">
+                        HEALTHY
+                      </div>
+                      <div class="text-slate-300 text-sm font-medium uppercase tracking-widest mb-6">
+                        STATUS
+                      </div>
+                    </div>
+                    <div class="flex gap-1 w-full h-1.5 mt-auto">
+                      <div class="flex-1 rounded-l-full shadow-[0_0_8px_rgba(34,211,238,0.4)] bg-cyan-400"></div>
+                      <div class="flex-1 shadow-[0_0_8px_rgba(34,211,238,0.4)] bg-cyan-400"></div>
+                      <div class="flex-1 shadow-[0_0_8px_rgba(34,211,238,0.4)] bg-cyan-400"></div>
+                      <div class="flex-1 bg-[#020617] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)]"></div>
+                      <div class="flex-1 bg-[#020617] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)] rounded-r-full"></div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-3xl pt-6 pr-6 pb-6 pl-6 relative space-y-4" style="background-color: #0b1221; box-shadow: inset 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 3px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.03); border: 1px solid #020617">
+                    <div class="flex justify-between items-center">
+                      <p class="text-slate-500 text-xs font-normal uppercase tracking-widest">
+                        Demand Curve
+                      </p>
+                      <iconify-icon icon="solar:chart-linear" width="16" height="16" class="text-slate-600"></iconify-icon>
+                    </div>
+                    <div class="relative pt-2 h-16">
+                      <svg class="w-full h-full" viewBox="0 0 100 50">
+                        <path d="M 10 50 Q 30 10 50 20 T 90 50" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"></path>
+                        <path d="M 10 50 Q 30 10 50 20 T 90 50" stroke="#0ea5e9" stroke-width="1" stroke-dasharray="2 4" fill="none"></path>
+                        <circle cx="50" cy="20" r="4" fill="#0ea5e9" stroke="#020617" stroke-width="2" class=""></circle>
+                      </svg>
+                    </div>
+                    <div class="flex justify-between text-xs font-normal">
+                      <div class="flex flex-col">
+                        <span class="text-slate-600 uppercase text-xs">
+                          Peak Start
+                        </span>
+                        <span class="text-slate-300">14:00</span>
+                      </div>
+                      <div class="flex flex-col items-end">
+                        <span class="text-slate-600 uppercase text-xs">
+                          Expected Drop
+                        </span>
+                        <span class="text-slate-300">18:30</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div class="p-5 rounded-2xl flex items-center justify-between border border-[#1e293b]" style="background-color: #020617; background-image: linear-gradient(to bottom, #020617 0%, #0f172a 100%); box-shadow: inset 0 15px 30px rgba(0,0,0,0.9), inset 0 2px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.04); border: 1px solid #000;">
+                    <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%); background-size: 100% 4px; border-radius: 1rem;"></div>
+                    <div class="space-y-1 z-20">
+                      <p class="text-slate-600 text-xs font-normal uppercase tracking-widest">
+                        Active Nodes
+                      </p>
+                      <div class="text-xl tracking-tight font-light" style="color: #22d3ee; text-shadow: 0 0 8px rgba(34,211,238,0.4);">
+                        1,042
+                      </div>
+                    </div>
+                    <div class="flex bg-[#0b1221] w-8 h-8 border-[#1e293b] border rounded-full shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] items-center justify-center z-20">
+                      <iconify-icon icon="solar:server-square-linear" width="14" height="14" class="text-slate-500"></iconify-icon>
+                    </div>
+                  </div>
+                  <div class="flex border-[#1e293b] border rounded-2xl pt-5 pr-5 pb-5 pl-5 items-center justify-between" style="background-color: #020617; background-image: linear-gradient(to bottom, #020617 0%, #0f172a 100%); box-shadow: inset 0 15px 30px rgba(0,0,0,0.9), inset 0 2px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.04); border: 1px solid #000">
+                    <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%); background-size: 100% 4px; border-radius: 1rem;"></div>
+                    <div class="space-y-1 z-20">
+                      <p class="text-slate-600 text-xs font-normal uppercase tracking-widest">
+                        Efficiency
+                      </p>
+                      <div class="text-xl tracking-tight font-light" style="color: #22d3ee; text-shadow: 0 0 8px rgba(34,211,238,0.4);">
+                        0.98
+                        <span class="text-xs text-cyan-800 ml-1">PF</span>
+                      </div>
+                    </div>
+                    <div class="flex bg-[#0b1221] w-8 h-8 border-[#1e293b] border rounded-full shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] items-center justify-center z-20">
+                      <iconify-icon icon="solar:bolt-circle-linear" width="14" height="14" class="text-slate-500"></iconify-icon>
+                    </div>
+                  </div>
+                  <div class="p-5 rounded-2xl flex items-center justify-between border border-[#1e293b]" style="background-color: #020617; background-image: linear-gradient(to bottom, #020617 0%, #0f172a 100%); box-shadow: inset 0 15px 30px rgba(0,0,0,0.9), inset 0 2px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.04); border: 1px solid #000;">
+                    <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%); background-size: 100% 4px; border-radius: 1rem;"></div>
+                    <div class="space-y-1 z-20">
+                      <p class="text-slate-600 text-xs font-normal uppercase tracking-widest">
+                        Alerts
+                      </p>
+                      <div class="text-xl tracking-tight font-light text-slate-400">
+                        0
+                      </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-[#1e293b] bg-[#0b1221] flex items-center justify-center shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] z-20">
+                      <iconify-icon icon="solar:shield-warning-linear" width="14" height="14" class="text-emerald-500"></iconify-icon>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10">
+              <div class="lg:col-span-4 space-y-6">
+                <div class="flex justify-between items-center px-1">
+                  <h2 class="text-xl tracking-tight font-normal text-slate-400">
+                    USAGE FORECAST
+                  </h2>
+                  <button class="px-4 py-2 rounded-lg text-xs font-normal tracking-widest uppercase flex items-center gap-2 text-slate-400 active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                    7 DAY
+                    <iconify-icon icon="solar:alt-arrow-down-linear" width="14" height="14"></iconify-icon>
+                  </button>
+                </div>
+                <div class="rounded-[2rem] p-6 space-y-3" style="background-color: #0b1221; box-shadow: inset 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 3px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.03); border: 1px solid #020617;">
+                  <div class="flex items-center justify-between py-3 px-4 bg-[#0f172a] rounded-xl border border-black/80 shadow-[0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)]">
+                    <div class="flex items-center gap-4 w-1/3">
+                      <iconify-icon icon="solar:graph-up-linear" width="20" height="20" class="text-cyan-400"></iconify-icon>
+                      <span class="text-base text-slate-200 font-light tracking-tight">
+                        460M
+                        <span class="text-slate-600 text-xs ml-1">/320M</span>
+                      </span>
+                    </div>
+                    <span class="text-slate-500 w-1/3 text-center text-xs font-normal tracking-widest uppercase">
+                      13 Nov
+                    </span>
+                    <span class="text-slate-600 w-1/3 text-right text-xs font-normal">
+                      MON
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between py-3 px-4 bg-[#0f172a] rounded-xl border border-black/80 shadow-[0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)]">
+                    <div class="flex items-center gap-4 w-1/3">
+                      <iconify-icon icon="solar:chart-square-linear" width="20" height="20" class="text-slate-500"></iconify-icon>
+                      <span class="text-base text-slate-200 font-light tracking-tight">
+                        480M
+                        <span class="text-slate-600 text-xs ml-1">/340M</span>
+                      </span>
+                    </div>
+                    <span class="text-slate-500 w-1/3 text-center text-xs font-normal tracking-widest uppercase">
+                      14 Nov
+                    </span>
+                    <span class="text-slate-600 w-1/3 text-right text-xs font-normal">
+                      TUE
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between py-3 px-4 bg-[#0f172a] rounded-xl border border-black/80 shadow-[0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)]">
+                    <div class="flex items-center gap-4 w-1/3">
+                      <iconify-icon icon="solar:graph-new-linear" width="20" height="20" class="text-blue-500"></iconify-icon>
+                      <span class="text-base text-slate-200 font-light tracking-tight">
+                        510M
+                        <span class="text-slate-600 text-xs ml-1">/380M</span>
+                      </span>
+                    </div>
+                    <span class="text-slate-500 w-1/3 text-center text-xs font-normal tracking-widest uppercase">
+                      15 Nov
+                    </span>
+                    <span class="text-slate-600 w-1/3 text-right text-xs font-normal">
+                      WED
+                    </span>
+                  </div>
+
+                  <div class="mt-6 bg-gradient-to-r from-[#1a0f18] to-[#0f172a] border border-rose-900/30 rounded-xl p-4 flex items-center justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-rose-600 shadow-[0_0_10px_rgba(225,29,72,0.8)]"></div>
+                    <div class="flex items-center gap-4 pl-2">
+                      <iconify-icon icon="solar:danger-triangle-linear" width="28" height="28" class="text-rose-500"></iconify-icon>
+                      <div class="">
+                        <p class="text-xs text-rose-500/70 uppercase tracking-widest font-normal">
+                          Imminent
+                        </p>
+                        <p class="text-lg font-light text-slate-200 tracking-tight">
+                          Load Spike
+                        </p>
+                        <p class="text-xs text-slate-500 uppercase font-normal">
+                          Expected within 2 hrs
+                        </p>
+                      </div>
+                    </div>
+                    <div class="w-16 h-10 bg-[#020617] border border-black rounded shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] flex items-end px-1 pb-1">
+                      <div class="w-full flex gap-1 items-end h-full pt-2">
+                        <div class="w-1/4 bg-rose-800/40 h-1/4 rounded-sm"></div>
+                        <div class="w-1/4 bg-rose-700/60 h-2/4 rounded-sm"></div>
+                        <div class="w-1/4 bg-rose-500 h-full rounded-sm shadow-[0_0_4px_#f43f5e]"></div>
+                        <div class="w-1/4 bg-rose-600/80 h-3/4 rounded-sm"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 space-y-6">
+                <div class="flex justify-between items-center px-1">
+                  <h2 class="text-xl tracking-tight font-normal text-slate-400">
+                    METER OVERVIEW
+                  </h2>
+                  <div class="flex gap-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse"></div>
+                      <span class="text-xs text-cyan-400 uppercase tracking-widest font-normal">
+                        Live
+                      </span>
+                    </div>
+                    <button class="px-4 py-2 rounded-lg text-xs font-normal tracking-widest uppercase flex items-center gap-2 text-slate-400 active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                      REGION
+                      <iconify-icon icon="solar:alt-arrow-down-linear" width="14" height="14"></iconify-icon>
+                    </button>
+                  </div>
+                </div>
+                <div class="overflow-hidden flex h-[400px] rounded-[2rem] pt-8 pr-8 pb-8 pl-8 relative items-center justify-center" style="background-color: #020617; background-image: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 70%); box-shadow: inset 0 0 40px rgba(0,0,0,1); border: 4px solid #0b1221">
+                  <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%); background-size: 100% 4px;"></div>
+                  <svg class="opacity-[0.2] absolute top-0 right-0 bottom-0 left-0 w-[844px] h-[393px]" viewBox="0 0 800 400" preserveAspectRatio="none" stroke-width="2" data-icon-replaced="true" style="width: 844px; height: 393px; color: rgb(203, 213, 225);">
+                    <defs>
+                      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#06b6d4" stroke-width="1"></path>
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" class=""></rect>
+                    <circle cx="400" cy="200" r="100" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="4 4" class=""></circle>
+                    <circle cx="400" cy="200" r="200" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="4 4"></circle>
+                    <circle cx="400" cy="200" r="300" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="4 4"></circle>
+                    <line x1="0" y1="200" x2="800" y2="200" stroke="#06b6d4" stroke-width="1" opacity="0.5"></line>
+                    <line x1="400" y1="0" x2="400" y2="400" stroke="#06b6d4" stroke-width="1" opacity="0.5"></line>
+                  </svg>
+
+                  <div class="absolute top-6 left-6 border border-cyan-900/30 bg-black/60 backdrop-blur-sm p-3 rounded text-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.1)] z-20">
+                    <p class="text-xs uppercase tracking-widest mb-2 opacity-70">
+                      Load Density
+                    </p>
+                    <div class="h-1.5 w-32 bg-gradient-to-r from-blue-900 via-cyan-500 to-rose-500 rounded-sm"></div>
+                    <div class="flex justify-between text-xs mt-1 opacity-60">
+                      <span>MIN</span>
+                      <span>MAX</span>
+                    </div>
+                  </div>
+
+                  <div class="absolute top-[30%] left-[60%] flex flex-col items-center z-20">
+                    <div class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] animate-ping absolute"></div>
+                    <div class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] relative z-10 border border-white/50"></div>
+                    <div class="mt-2 bg-black/80 border border-cyan-900/50 px-2 py-1 rounded text-xs text-cyan-400 font-mono">
+                      SEC-A: OK
+                    </div>
+                  </div>
+                  <div class="absolute bottom-[40%] left-[35%] flex flex-col items-center z-20">
+                    <div class="w-4 h-4 rounded-full bg-rose-400 shadow-[0_0_15px_#fb7185] animate-ping absolute" style="animation-duration: 2s;"></div>
+                    <div class="w-4 h-4 rounded-full bg-rose-400 shadow-[0_0_15px_#fb7185] relative z-10 border border-white/50"></div>
+                    <div class="mt-3 bg-[#020617] border border-[#1e293b] p-3 rounded-lg flex flex-col items-center shadow-[0_10px_20px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.05)]">
+                      <p class="text-xs text-slate-500 mb-1 uppercase tracking-widest font-normal">
+                        Sub B
+                      </p>
+                      <div class="text-xl tracking-tight font-light mb-1" style="color: #fb7185; text-shadow: 0 0 8px rgba(251, 113, 133, 0.4);">
+                        Alert
+                      </div>
+                      <div class="flex gap-3 text-xs text-slate-500 uppercase border-t border-[#1e293b] pt-2 w-full justify-center">
+                        <span class="flex items-center gap-1 font-normal">
+                          <iconify-icon icon="solar:flash-linear" width="10" height="10"></iconify-icon>
+                          Drop
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="absolute right-6 bottom-6 flex flex-col gap-3 z-20">
+                    <button class="w-12 h-12 rounded-xl flex items-center justify-center text-slate-400 active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                      <iconify-icon icon="solar:add-circle-linear" width="24" height="24" class=""></iconify-icon>
+                    </button>
+                    <button class="w-12 h-12 rounded-xl flex items-center justify-center text-slate-400 active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                      <iconify-icon icon="solar:minus-circle-linear" width="24" height="24"></iconify-icon>
+                    </button>
+                    <div class="w-8 border-b border-[#1e293b] my-1 mx-auto"></div>
+                    <button class="w-12 h-12 rounded-xl flex items-center justify-center text-cyan-400 shadow-[inset_0_0_10px_rgba(34,211,238,0.1)] active:scale-95 transition-transform" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.2); border: 1px solid #020617;">
+                      <iconify-icon icon="solar:target-linear" width="24" height="24"></iconify-icon>
+                    </button>
+                  </div>
+
+                  <div class="absolute bottom-0 left-0 right-0 h-8 bg-[#020617] border-t border-[#1e293b] flex items-center px-4 justify-between z-20">
+                    <div class="flex gap-4 text-xs text-cyan-600/60 font-mono uppercase font-normal">
+                      <span>SYS.OP: NORMAL</span>
+                      <span class="">LINK: SECURE</span>
+                    </div>
+                    <div class="text-xs text-slate-600 font-mono font-normal">
+                      NET-A / REGION-1
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <section class="bg-[#0B1F3B] border-white/5 border-t pt-40 pb-40">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="">
+              <div class="text-xs font-medium uppercase tracking-widest mb-4 flex items-center gap-2 text-[#FEC837]">
+                <span class="w-8 h-px bg-[#FEC837]/50"></span>
+                RELIABILITY
+              </div>
+              <h2 class="md:text-2xl text-lg font-medium text-white tracking-tight mb-6">
+                PowerCare is built on real consumption data from your household
+                or business. Track daily, weekly, and monthly usage trends — and
+                see exactly what's driving your electricity spend. Plan smarter.
+                Waste less. Stay ahead.
+              </h2>
+              <p class="text-lg text-slate-400 mb-8 leading-relaxed font-light">
+                Powercare is built on advanced machine learning models. Our
+                algorithms analyze historical and real-time grid data,
+                identifying anomalies before they cause downtime. It's the most
+                effective way to maximize uptime and reduce operational costs.
+              </p>
+            </div>
+            <div class="bg-[#0b1221] border border-white/5 rounded-3xl p-6 md:p-8 shadow-xl">
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full border border-slate-700 flex items-center justify-center">
+                    <iconify-icon icon="solar:graph-up-linear" class="text-sm text-[#FEC837]"></iconify-icon>
+                  </div>
+                  <h3 class="text-sm font-medium text-white">
+                    Uptime: Standard vs PowerCare Users
+                  </h3>
+                </div>
+                <div class="flex gap-4 text-xs font-medium">
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                    Without PowerCare
+                  </div>
+                  <div class="flex items-center gap-1.5 text-white">
+                    <span class="w-2 h-2 rounded-full shadow-[0_0_10px_rgba(254,200,55,0.5)] bg-[#FEC837]"></span>
+                    With PowerCare
+                  </div>
+                </div>
+              </div>
+              <div class="relative h-64 flex items-end justify-between gap-2 md:gap-4 mt-8 px-2 md:px-8">
+                <div class="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-slate-500 py-1 -ml-4 font-medium">
+                  <span>100%</span>
+                  <span class="">99%</span>
+                  <span>98%</span>
+                  <span class="">95%</span>
+                  <span>90%</span>
+                  <span class="">Off</span>
+                </div>
+                <div class="absolute left-0 top-[25%] w-full border-t border-dashed z-0 border-[#FEC837]/30"></div>
+                <div class="w-full relative group h-full flex items-end z-10">
+                  <div class="w-full bg-slate-800 rounded-t-md h-[80%] absolute bottom-0"></div>
+                  <div class="w-full bg-gradient-to-t rounded-t-md h-[99%] absolute bottom-0 opacity-90 transition-all group-hover:opacity-100 from-[#FEC837] to-amber-300"></div>
+                </div>
+                <div class="w-full relative group h-full flex items-end z-10">
+                  <div class="w-full bg-slate-800 rounded-t-md h-[85%] absolute bottom-0"></div>
+                  <div class="w-full bg-gradient-to-t rounded-t-md h-[99.5%] absolute bottom-0 opacity-90 transition-all group-hover:opacity-100 from-[#FEC837] to-amber-300"></div>
+                </div>
+                <div class="w-full relative group h-full flex items-end z-10">
+                  <div class="w-full bg-slate-800 rounded-t-md h-[75%] absolute bottom-0"></div>
+                  <div class="w-full bg-gradient-to-t rounded-t-md h-[98%] absolute bottom-0 opacity-90 transition-all group-hover:opacity-100 from-[#FEC837] to-amber-300"></div>
+                </div>
+                <div class="w-full relative group h-full flex items-end z-10">
+                  <div class="w-full bg-slate-800 rounded-t-md h-[90%] absolute bottom-0"></div>
+                  <div class="w-full bg-gradient-to-t rounded-t-md h-[99.9%] absolute bottom-0 opacity-90 transition-all group-hover:opacity-100 from-[#FEC837] to-amber-300"></div>
+                </div>
+                <div class="w-full relative group h-full flex items-end z-10">
+                  <div class="w-full bg-slate-800 rounded-t-md h-[82%] absolute bottom-0"></div>
+                  <div class="w-full bg-gradient-to-t rounded-t-md h-[99%] absolute bottom-0 opacity-90 transition-all group-hover:opacity-100 from-[#FEC837] to-amber-300"></div>
+                </div>
+              </div>
+              <div class="flex justify-between mt-4 px-2 md:px-8 text-xs text-slate-500 uppercase tracking-wider font-medium">
+                <span class="">Q1</span>
+                <span class="">Q2</span>
+                <span class="">Q3</span>
+                <span>Q4</span>
+                <span>YTD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="overflow-hidden lg:pt-32 lg:pb-32 bg-[#0B1F3B] pt-24 pb-24 relative">
+  <div class="absolute inset-0 pointer-events-none z-0 opacity-40 mix-blend-overlay" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%); background-size: 100% 4px;"></div>
+  
+  <div class="max-w-[1200px] mx-auto px-6 relative z-10 flex flex-col items-center">
+    
+    <!-- Eyebrow -->
+    <div class="text-[11px] font-medium uppercase tracking-[0.2em] mb-6 flex items-center gap-4 text-[#FEC837]">
+      <span class="w-12 h-px bg-gradient-to-r from-transparent to-[#FEC837]/50"></span>
+      WHAT POWERCARE DOES FOR YOU
+      <span class="w-12 h-px bg-gradient-to-l from-transparent to-[#FEC837]/50"></span>
+    </div>
+    
+    <!-- Headline -->
+    <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium text-white tracking-tight mb-20 text-center leading-[1.1]">
+      Everything you need. <br class="hidden sm:block">
+      <span class="text-slate-400">Nothing you don't.</span>
+    </h2>
+
+    <!-- Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+      
+      <!-- Card 1 -->
+      <div class="rounded-2xl p-8 flex flex-col h-full hover:-translate-y-2 transition-transform duration-500 relative group" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 15px 30px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05), inset 0 -1px 2px rgba(0,0,0,0.5); border: 1px solid #000">
+        <div class="absolute -top-[1px] left-1/2 -translate-x-1/2 w-12 h-[2px] bg-[#FEC837] shadow-[0_0_10px_#FEC837] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]" style="background: linear-gradient(135deg, #eab308 0%, #a16207 100%); border: 1px solid #713f12;">
+          <i data-lucide="bell" class="text-white w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-medium text-white mb-4 tracking-tight">Smart Alerts</h3>
+        <p class="text-sm text-slate-400 font-light leading-relaxed mb-10 flex-grow">
+          Get notified before your balance hits zero — not after the lights go out. PowerCare monitors your usage 24/7 and warns you early.
+        </p>
+        <div class="pt-4 border-t border-[#1e293b] mt-auto">
+          <span class="text-[11px] uppercase tracking-widest text-[#FEC837] font-medium block">
+            Low Balance · Outage Warning · Usage Spike
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="rounded-2xl p-8 flex flex-col h-full hover:-translate-y-2 transition-transform duration-500 relative group" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 15px 30px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05), inset 0 -1px 2px rgba(0,0,0,0.5); border: 1px solid #000">
+        <div class="absolute -top-[1px] left-1/2 -translate-x-1/2 w-12 h-[2px] bg-[#7BC063] shadow-[0_0_10px_#7BC063] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="flex w-12 h-12 rounded-xl mb-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] items-center justify-center" style="background: linear-gradient(135deg, #7BC063 0%, #4d823b 100%); border: 1px solid #3f6b30">
+          <i data-lucide="zap" class="w-[20px] h-[20px]" stroke-width="2" data-icon-replaced="true" style="color: rgb(255, 255, 255); width: 20px; height: 20px;"></i>
+        </div>
+        <h3 class="text-xl font-medium text-white mb-4 tracking-tight">Instant Top-Up</h3>
+        <p class="text-sm text-slate-400 font-light leading-relaxed mb-10 flex-grow">
+          Recharge your meter in seconds directly from the app. Save your meter number, choose your payment method, and confirm — done.
+        </p>
+        <div class="pt-4 border-t border-[#1e293b] mt-auto">
+          <span class="text-[11px] uppercase tracking-widest text-[#7BC063] font-medium block">
+            MTN MoMo · Airtel Money · Card Payment
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="rounded-2xl p-8 flex flex-col h-full hover:-translate-y-2 transition-transform duration-500 relative group" style="background-image: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%); box-shadow: 0 15px 30px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05), inset 0 -1px 2px rgba(0,0,0,0.5); border: 1px solid #000">
+        <div class="absolute -top-[1px] left-1/2 -translate-x-1/2 w-12 h-[2px] bg-[#2dd4bf] shadow-[0_0_10px_#2dd4bf] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]" style="background: linear-gradient(135deg, #2dd4bf 0%, #0f766e 100%); border: 1px solid #115e59;">
+          <i data-lucide="bar-chart-2" class="text-white w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-medium text-white mb-4 tracking-tight">Usage Insights</h3>
+        <p class="text-sm text-slate-400 font-light leading-relaxed mb-10 flex-grow">
+          Track your daily, weekly, and monthly electricity consumption. See your spending trends and know exactly where your credit is going.
+        </p>
+        <div class="pt-4 border-t border-[#1e293b] mt-auto">
+          <span class="text-[11px] uppercase tracking-widest text-[#2dd4bf] font-medium block">
+            Daily Trends · Monthly Reports · Spend Tracking
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+      <footer class="bg-[#020617] py-24 px-6 md:px-12 border-t border-white/5 relative z-10">
+        <div class="max-w-[1200px] mx-auto">
+          <!-- Top Two Columns -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-12 lg:gap-24 items-start">
+            <!-- Left Column -->
+            <div class="flex flex-col items-start text-left">
+              <h2 class="leading-[1.1] md:text-6xl text-5xl font-normal text-white tracking-tight mb-10">No surprises. <br class=""> <span class="text-[#FEC837]">Just power.</span></h2>
+              <div class="flex flex-col sm:flex-row gap-4 mt-2 w-full sm:w-auto">
+                <button class="px-6 py-3.5 rounded-xl bg-white text-[#020617] text-base font-medium flex items-center justify-center gap-2 hover:bg-slate-200 transition-colors w-full sm:w-auto">
+                  <iconify-icon icon="ic:baseline-apple" class="text-xl"></iconify-icon>
+                  Coming Soon — App Store
+                </button>
+                <button class="px-6 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white text-base font-medium flex items-center justify-center gap-2 hover:bg-white/10 transition-colors w-full sm:w-auto">
+                  <iconify-icon icon="mdi:google-play" class="text-xl"></iconify-icon>
+                  Coming Soon — Google Play
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column (Card) -->
+            <div class="bg-white/[0.03] rounded-3xl p-8 lg:p-10 flex flex-col items-start text-left border border-white/5 h-full justify-center">
+              <h3 class="text-xl text-white font-medium mb-3 tracking-tight">
+                Need PowerCare for your home or business?
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                Join thousands of Ghanaian homes and businesses staying ahead of
+                their electricity. Download the PowerCare app when it launches —
+                and get free credit on us.
+              </p>
+              <a href="#" class="text-sm text-white border-b border-white hover:text-slate-300 hover:border-slate-300 transition-colors pb-0.5 font-medium">
+                Learn about PC Core Device
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Section -->
+          <div class="mt-32 flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+            <!-- Links Bottom Left -->
+            <div class="flex flex-col gap-6 text-sm">
+              <div class="flex flex-wrap gap-6 text-white font-medium">
+                <a href="#" class="hover:text-slate-300 transition-colors">
+                  Privacy Policy
+                </a>
+                <a href="#" class="hover:text-slate-300 transition-colors">
+                  For Homes
+                </a>
+                <a href="#" class="hover:text-slate-300 transition-colors">
+                  For Business
+                </a>
+              </div>
+              <div class="text-xs text-slate-500 font-normal">
+                PowerCare · Professionally installed. Built for Ghana's
+                electricity system.
+              </div>
+            </div>
+
+            <!-- Links Bottom Right -->
+            <div class="flex flex-col gap-6 text-sm md:text-right">
+              <div class="flex flex-wrap gap-6 text-white font-medium md:justify-end">
+                <a href="#" class="hover:text-slate-300 transition-colors flex items-center gap-1">
+                  Contact Us
+                  <iconify-icon icon="solar:arrow-right-up-linear" class="text-xs text-slate-400"></iconify-icon>
+                </a>
+                <a href="mailto:powercaregh@gmail.com" class="hover:text-slate-300 transition-colors flex items-center gap-1">
+                  powercaregh@gmail.com
+                  <iconify-icon icon="solar:arrow-right-up-linear" class="text-xs text-slate-400"></iconify-icon>
+                </a>
+              </div>
+              <div class="text-xs text-slate-500 font-normal">
+                +233 24 164 9604
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  
+</body></html>

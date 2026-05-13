@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Financial Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-50 min-h-screen flex flex-col font-sans overflow-hidden selection:bg-emerald-500/30">
+
+    <!-- Navigation -->
+    <nav class="flex items-center justify-between px-6 md:px-12 py-6 z-20 relative w-full">
+        <div class="flex items-center gap-3">
+            <iconify-icon icon="solar:wallet-money-linear" width="24" height="24" class="text-emerald-400" style="stroke-width: 1.5;"></iconify-icon>
+            <span class="text-sm font-medium tracking-tight uppercase">Axiom</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8 text-xs font-normal text-zinc-400 tracking-wide">
+            <a href="#" class="hover:text-zinc-50 transition-colors">Products</a>
+            <a href="#" class="hover:text-zinc-50 transition-colors">Integrations</a>
+            <a href="#" class="hover:text-zinc-50 transition-colors">Customers</a>
+            <a href="#" class="hover:text-zinc-50 transition-colors">Documentation</a>
+            <a href="#" class="hover:text-zinc-50 transition-colors">Pricing</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="#" class="hidden sm:block px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
+                Sign In
+            </a>
+            <!-- Button with subtle gradient border -->
+            <div class="relative p-[1px] rounded-full bg-gradient-to-r from-emerald-500/50 to-cyan-500/50 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+                <a href="#" class="block px-5 py-2 bg-zinc-950 text-xs font-medium text-white hover:bg-zinc-900 transition-colors rounded-full">
+                    Get API Keys
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow relative flex flex-col justify-end pb-20 md:pb-32 z-10 w-full">
+
+        <!-- Animation Canvas Container -->
+        <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+            <canvas id="finance-canvas" class="w-full h-full"></canvas>
+
+            <!-- Central Ledger/Engine UI Card -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] bg-zinc-900/80 backdrop-blur-xl rounded-2xl shadow-2xl z-10 border border-white/10 flex flex-col p-6">
+                <div class="flex justify-between items-center mb-4 border-b border-white/5 pb-4">
+                    <span class="text-xs font-normal text-zinc-400 flex items-center gap-2">
+                        <iconify-icon icon="solar:chart-square-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                        Live Ledger
+                    </span>
+                    <div class="flex items-center gap-1 text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full text-xs font-medium">
+                       <iconify-icon icon="solar:arrow-right-up-linear" width="14" height="14" style="stroke-width: 1.5;"></iconify-icon>
+                       Syncing
+                    </div>
+                </div>
+                <div class="text-xs font-normal text-zinc-500 mb-1">Total Processed Volume</div>
+                <div class="text-3xl font-medium tracking-tight text-white mb-6">$14,204,890.52</div>
+
+                <!-- Micro Activity Chart -->
+                <div class="flex items-end gap-1.5 h-12 w-full mt-auto">
+                    <div class="w-full bg-zinc-700/50 rounded-t-[2px] h-[30%]"></div>
+                    <div class="w-full bg-zinc-700/50 rounded-t-[2px] h-[45%]"></div>
+                    <div class="w-full bg-zinc-700/50 rounded-t-[2px] h-[25%]"></div>
+                    <div class="w-full bg-emerald-500/40 rounded-t-[2px] h-[60%]"></div>
+                    <div class="w-full bg-emerald-500/70 rounded-t-[2px] h-[85%]"></div>
+                    <div class="w-full bg-emerald-400 rounded-t-[2px] h-full shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
+                </div>
+            </div>
+
+            <!-- Floating Output Nodes -->
+            <div class="absolute z-20 w-32 h-10 bg-zinc-900 border border-zinc-700/60 rounded-lg shadow-xl flex items-center px-3 gap-2" style="left: calc(50% + 220px); top: calc(50% - 80px); transform: translateY(-50%);">
+                <div class="w-5 h-5 rounded bg-blue-500/20 flex items-center justify-center text-blue-400">
+                    <iconify-icon icon="solar:server-square-linear" width="14" height="14" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <span class="text-zinc-300 text-xs font-medium tracking-tight">ERP Sync</span>
+            </div>
+
+            <div class="absolute z-20 w-32 h-10 bg-zinc-900 border border-zinc-700/60 rounded-lg shadow-xl flex items-center px-3 gap-2" style="left: calc(50% + 260px); top: calc(50%); transform: translateY(-50%);">
+                <div class="w-5 h-5 rounded bg-amber-500/20 flex items-center justify-center text-amber-400">
+                    <iconify-icon icon="solar:safe-square-linear" width="14" height="14" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <span class="text-zinc-300 text-xs font-medium tracking-tight">Treasury</span>
+            </div>
+
+            <div class="absolute z-20 w-32 h-10 bg-zinc-900 border border-zinc-700/60 rounded-lg shadow-xl flex items-center px-3 gap-2" style="left: calc(50% + 200px); top: calc(50% + 80px); transform: translateY(-50%);">
+                <div class="w-5 h-5 rounded bg-purple-500/20 flex items-center justify-center text-purple-400">
+                    <iconify-icon icon="solar:document-text-linear" width="14" height="14" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <span class="text-zinc-300 text-xs font-medium tracking-tight">Tax Auth</span>
+            </div>
+        </div>
+
+        <!-- Headline & Copy -->
+        <div class="px-6 md:px-12 z-20 relative max-w-3xl">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.05] text-white">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500">Financial infrastructure</span><br />
+                for the modern web
+            </h1>
+            <p class="mt-6 text-sm md:text-base text-zinc-400 font-normal leading-relaxed max-w-xl">
+                Consolidate banking data, automate multi-currency reconciliation, and stream real-time ledger updates across your entire organization with a single unified API.
+            </p>
+            <div class="mt-8 flex items-center gap-4">
+                <a href="#" class="px-5 py-2.5 bg-white text-zinc-950 text-xs font-medium tracking-wide rounded-full hover:bg-zinc-200 transition-colors shadow-lg shadow-white/10">
+                    Explore Platform
+                </a>
+                <a href="#" class="px-5 py-2.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-2">
+                    Read the Docs <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Canvas Animation Script -->
+    <script>
+        const canvas = document.getElementById('finance-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Transaction data streams configuration
+        const colors = ['#10b981', '#34d399', '#3b82f6', '#0ea5e9', '#71717a'];
+        const numLines = 60;
+        const lines = Array.from({ length: numLines }, () => createLine(true));
+
+        function createLine(randomX = false) {
+            return {
+                x: randomX ? Math.random() * -width : -200,
+                length: Math.random() * 80 + 30,
+                speed: Math.random() * 5 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                thickness: Math.random() > 0.8 ? 3 : 1.5,
+                offsetY: (Math.random() - 0.5) * 200 // Spread vertically to hit the ledger UI
+            };
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            const centerY = height / 2;
+            const centerX = width / 2;
+            const cardLeft = centerX - 160; // Half of w-[320px]
+            const cardRight = centerX + 160;
+
+            // 1. Draw Network Grid (Right Side)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+            const gridSpacing = 20;
+            const gridStartX = cardRight + 30;
+
+            for (let x = gridStartX; x < width; x += gridSpacing) {
+                for (let y = centerY - 150; y < centerY + 150; y += gridSpacing) {
+                    const opacity = Math.max(0, 1 - ((x - gridStartX) / (width - gridStartX)));
+                    if (opacity > 0) {
+                        ctx.fillStyle = `rgba(16, 185, 129, ${opacity * 0.1})`; // Emerald tint grid
+                        ctx.fillRect(x, y, 2, 2);
+                    }
+                }
+            }
+
+            // 2. Draw Outbound API Connections (Card to Nodes)
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1.5;
+
+            // Connect to ERP Sync
+            ctx.beginPath();
+            ctx.moveTo(cardRight, centerY - 80);
+            ctx.lineTo(centerX + 220, centerY - 80);
+            ctx.stroke();
+
+            // Connect to Treasury
+            ctx.beginPath();
+            ctx.moveTo(cardRight, centerY);
+            ctx.lineTo(centerX + 260, centerY);
+            ctx.stroke();
+
+            // Connect to Tax Auth
+            ctx.beginPath();
+            ctx.moveTo(cardRight, centerY + 80);
+            ctx.lineTo(centerX + 200, centerY + 80);
+            ctx.stroke();
+
+            // Draw pulses along the static lines
+            const time = Date.now() / 1000;
+            ctx.fillStyle = '#10b981';
+            const pulseDist1 = (time * 100) % (220 - 160);
+            const pulseDist2 = (time * 120) % (260 - 160);
+            const pulseDist3 = (time * 80) % (200 - 160);
+
+            ctx.fillRect(cardRight + pulseDist1, centerY - 81, 4, 3);
+            ctx.fillRect(cardRight + pulseDist2, centerY - 1, 4, 3);
+            ctx.fillRect(cardRight + pulseDist3, centerY + 79, 4, 3);
+
+            // 3. Draw Inbound Transaction Streams (Left Side)
+            ctx.lineCap = 'round';
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const yPos = centerY + line.offsetY;
+
+                // Opacity fades in as it enters, fades out near the card
+                const distToCard = cardLeft - (line.x + line.length);
+                let alpha = 1;
+                if (distToCard < 100) {
+                    alpha = Math.max(0, distToCard / 100);
+                } else if (line.x < -100) {
+                    alpha = Math.max(0, (line.x + 200) / 100);
+                }
+
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                ctx.moveTo(line.x, yPos);
+
+                const endX = Math.min(line.x + line.length, cardLeft);
+
+                if (line.x < cardLeft) {
+                    ctx.lineTo(endX, yPos);
+                    ctx.strokeStyle = line.color;
+                    ctx.lineWidth = line.thickness;
+                    ctx.stroke();
+
+                    // Leading point glow
+                    if (line.color === '#10b981' || line.color === '#34d399') {
+                        ctx.fillStyle = '#fff';
+                        ctx.beginPath();
+                        ctx.arc(endX, yPos, line.thickness, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1;
+
+                // Move line
+                line.x += line.speed;
+
+                // Reset
+                if (line.x > cardLeft) {
+                    lines[i] = createLine();
+                }
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>

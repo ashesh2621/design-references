@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next-Gen Web3 Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="text-white min-h-screen flex flex-col relative overflow-hidden" style="font-family: 'Inter', sans-serif; background-color: #040a0f;">
+
+    <!-- Subtle radial background glow -->
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 50% 25%, rgba(10,35,40,0.7) 0%, rgba(4,10,15,0) 60%);"></div>
+
+    <!-- Navigation Header -->
+    <header class="w-full px-6 md:px-12 py-8 flex justify-between items-center max-w-[1600px] mx-auto z-20 relative">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2 text-[#2dd4bf] hover:opacity-80 transition cursor-pointer">
+            <iconify-icon icon="solar:double-alt-arrow-up-linear" class="text-3xl" stroke-width="1.5"></iconify-icon>
+            <span class="text-2xl font-medium tracking-tight">Axiom</span>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-10 text-sm text-gray-300 font-normal">
+            <a href="#" class="hover:text-white transition">Platform</a>
+            <a href="#" class="hover:text-white transition">Updates</a>
+            <div class="flex items-center gap-1.5 cursor-pointer hover:text-white transition group">
+                Engineers
+                <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs text-gray-500 group-hover:text-white transition" stroke-width="1.5"></iconify-icon>
+            </div>
+        </nav>
+
+        <!-- Social Icons -->
+        <div class="hidden sm:flex items-center gap-3">
+            <a href="#" class="w-9 h-9 flex items-center justify-center border border-gray-800 bg-[#10101c]/50 rounded text-gray-500 hover:text-white hover:border-gray-600 transition">
+                <span class="text-xs font-normal">X</span>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center border border-gray-800 bg-[#10101c]/50 rounded text-gray-500 hover:text-white hover:border-gray-600 transition">
+                <span class="text-xs font-normal">in</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Content -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 pt-4 pb-48 z-20 relative">
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-tight leading-[1.15] mb-6 max-w-4xl mx-auto">
+            Scale Without<br/>Limits
+        </h1>
+
+        <p class="text-base md:text-lg text-[#a1a1aa] max-w-[42rem] leading-relaxed mb-10 font-light">
+            Axiom provides infinite bandwidth for distributed systems, empowering modern teams to deploy seamlessly.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+            <button class="px-7 py-3 rounded text-[#2dd4bf] font-normal text-sm border border-[#2dd4bf]/30 bg-[#2dd4bf]/[0.04] hover:bg-[#2dd4bf]/10 hover:border-[#2dd4bf]/50 transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(100px circle at center, rgba(45,212,191,0.15) 0%, transparent 100%);"></div>
+                Request Access
+            </button>
+            <button class="px-7 py-3 rounded text-white font-normal text-sm border border-gray-600 hover:bg-gray-800/40 transition-all duration-300">
+                Read Documentation
+            </button>
+        </div>
+    </main>
+
+    <!-- Animated Wave Graphic Background -->
+    <div class="absolute bottom-0 left-0 w-full h-[45vh] flex items-stretch z-10 overflow-hidden" id="wave-container" style="mask-image: linear-gradient(to top, black 50%, transparent 100%); -webkit-mask-image: linear-gradient(to top, black 50%, transparent 100%);">
+        <!-- Bars injected via Javascript -->
+    </div>
+
+    <script>
+        // Generate and animate the background wave bars to match the visual reference perfectly
+        const container = document.getElementById('wave-container');
+        const numBars = window.innerWidth > 768 ? 32 : 16;
+        const bars = [];
+
+        // CSS Gradient that mimics the glowing metallic band
+        const gradientStyle = `
+            background-image: linear-gradient(
+                180deg,
+                #040a0f 0%,
+                #081a20 30%,
+                #14b8a6 48%,
+                #ffffff 50%,
+                #14b8a6 52%,
+                #081a20 70%,
+                #040a0f 100%
+            );
+            background-size: 100% 600%;
+            transition: background-position 0.1s linear;
+        `;
+
+        for (let i = 0; i < numBars; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'flex-1';
+            // Subtle separation line between bars
+            if (i !== numBars - 1) {
+                bar.style.borderRight = '1px solid rgba(0,0,0,0.8)';
+            }
+            bar.style.cssText += gradientStyle;
+            container.appendChild(bar);
+            bars.push(bar);
+        }
+
+        let time = 0;
+        function animateWave() {
+            time += 0.01;
+            bars.forEach((bar, index) => {
+                // Compose two sine waves for an organic, overlapping wave pattern
+                const wave1 = Math.sin((index * 0.35) - time * 1.5);
+                const wave2 = Math.sin((index * 0.15) + time * 0.8);
+
+                // Calculate position percentage and apply to background-position-y
+                const combinedWave = (wave1 + wave2) * 12 + 50;
+                bar.style.backgroundPositionY = `${combinedWave}%`;
+            });
+            requestAnimationFrame(animateWave);
+        }
+
+        animateWave();
+
+        // Handle resize slightly to keep density consistent
+        window.addEventListener('resize', () => {
+            if (window.innerWidth < 768 && bars.length > 16) {
+                while(container.firstChild) container.removeChild(container.firstChild);
+                bars.length = 0;
+                // Re-init logic could go here for perfection, keeping it simple for the single-file setup
+            }
+        });
+    </script>
+</body>
+</html>

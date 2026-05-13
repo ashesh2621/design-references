@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetry Dashboard Comparison</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-black h-screen w-full overflow-hidden text-gray-900 selection:bg-cyan-200">
+
+    <!-- Main Split Container -->
+    <main class="relative h-full w-full flex flex-col md:flex-row">
+
+        <!-- Left Side: Light Mode Minimalist -->
+        <section class="relative w-full md:w-1/2 h-full p-8 md:p-12 flex flex-col overflow-hidden">
+            <!-- Animated Background -->
+            <div id="bg-anim-left" class="absolute inset-0 z-0" style="background: linear-gradient(45deg, #f5f5f7 0%, #e8e8ea 50%, #f5f5f7 100%); background-size: 200% 200%;"></div>
+
+            <!-- Subtle Diagonal Pattern -->
+            <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 10px);"></div>
+
+            <!-- Framed Grid & Container Lines -->
+            <div class="absolute top-0 bottom-0 left-8 md:left-12 right-8 md:right-12 border-l border-r border-gray-300/50 z-0 pointer-events-none">
+                <!-- Mini Corner Squares -->
+                <div class="absolute top-8 -left-[5px] w-2.5 h-2.5 bg-gray-200 border border-gray-300/50" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);"></div>
+                <div class="absolute top-8 -right-[5px] w-2.5 h-2.5 bg-gray-200 border border-gray-300/50" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);"></div>
+                <div class="absolute bottom-8 -left-[5px] w-2.5 h-2.5 bg-gray-200 border border-gray-300/50" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);"></div>
+                <div class="absolute bottom-8 -right-[5px] w-2.5 h-2.5 bg-gray-200 border border-gray-300/50" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);"></div>
+
+                <!-- L-Brackets -->
+                <div class="absolute top-8 left-0 w-4 h-4 border-t border-l border-gray-400 transform -translate-x-[1px] -translate-y-[1px]"></div>
+                <div class="absolute top-8 right-0 w-4 h-4 border-t border-r border-gray-400 transform translate-x-[1px] -translate-y-[1px]"></div>
+                <div class="absolute bottom-8 left-0 w-4 h-4 border-b border-l border-gray-400 transform -translate-x-[1px] translate-y-[1px]"></div>
+                <div class="absolute bottom-8 right-0 w-4 h-4 border-b border-r border-gray-400 transform translate-x-[1px] translate-y-[1px]"></div>
+            </div>
+
+            <!-- Top Left Floating Controls -->
+            <div class="absolute top-4 left-4 flex items-center gap-1.5 rounded-lg p-1.5 text-white z-10"
+                 style="background: linear-gradient(180deg, rgba(60,60,60,0.6) 0%, rgba(20,20,20,0.8) 100%);
+                        box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), inset 0 -1px 1px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.3);
+                        backdrop-filter: blur(12px);
+                        border: 1px solid rgba(255,255,255,0.05);">
+                <button class="p-1.5 hover:bg-white/10 rounded transition-colors flex items-center justify-center" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);">
+                    <iconify-icon icon="solar:maximize-square-minimalistic-linear" class="text-lg"></iconify-icon>
+                </button>
+                <button class="p-1.5 hover:bg-white/10 rounded transition-colors flex items-center justify-center" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);">
+                    <iconify-icon icon="solar:pip-2-linear" class="text-lg"></iconify-icon>
+                </button>
+            </div>
+
+            <header class="relative z-10">
+                <h1 class="text-4xl md:text-5xl tracking-tight font-normal text-gray-900 mt-12 md:mt-0" style="text-shadow: 0 1px 1px rgba(255,255,255,0.8);">Telemetry Data</h1>
+            </header>
+
+            <div class="flex-1 flex flex-col justify-center items-center w-full max-w-sm mx-auto relative z-10">
+                <!-- Speed Output -->
+                <div class="w-full flex items-baseline justify-between mb-4 px-2">
+                    <div class="flex items-baseline gap-2">
+                        <span id="left-speed-num" class="text-9xl leading-none font-thin tracking-tighter text-gray-900 tabular-nums" style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">0</span>
+                    </div>
+                    <span class="text-xl font-normal text-gray-800">km/h</span>
+                </div>
+
+                <!-- Speed Bar (Skeuomorphic) -->
+                <div class="w-full h-3.5 rounded-full overflow-hidden mb-16 relative"
+                     style="background: linear-gradient(180deg, #c0c0c5 0%, #e2e2e7 100%); box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,1);">
+                    <div id="left-speed-bar" class="h-full w-0 transition-all duration-[2500ms] ease-out rounded-full"
+                         style="background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -1px 1px rgba(0,0,0,0.2);"></div>
+                </div>
+
+                <!-- Range Output -->
+                <div class="w-full flex items-end justify-between mb-3 px-2">
+                    <iconify-icon icon="solar:bolt-linear" class="text-2xl text-gray-700"></iconify-icon>
+                    <span id="left-range-num" class="text-lg font-normal text-gray-800 tabular-nums">0 km</span>
+                </div>
+
+                <!-- Range Bar (Skeuomorphic) -->
+                <div class="w-full h-3.5 rounded-full relative"
+                     style="background: linear-gradient(180deg, #c0c0c5 0%, #e2e2e7 100%); box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,1);">
+                    <div id="left-range-bar" class="absolute top-0 left-0 h-full w-0 transition-all duration-[2500ms] ease-out flex items-center justify-end pr-1.5 rounded-full"
+                         style="background: linear-gradient(180deg, #475569 0%, #1e293b 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), inset 0 -1px 1px rgba(0,0,0,0.3);">
+                        <div class="w-1.5 h-1.5 bg-white rounded-full" style="box-shadow: 0 1px 2px rgba(0,0,0,0.5);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Dark Mode Detailed -->
+        <section class="relative w-full md:w-1/2 h-full flex items-center justify-center p-8 overflow-hidden">
+            <!-- Animated Background -->
+            <div id="bg-anim-right" class="absolute inset-0 z-0" style="background: linear-gradient(45deg, #050505 0%, #151515 50%, #050505 100%); background-size: 200% 200%;"></div>
+
+            <!-- Subtle Diagonal Pattern -->
+            <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 10px);"></div>
+
+            <!-- Framed Grid & Container Lines -->
+            <div class="absolute top-0 bottom-0 left-8 md:left-12 right-8 md:right-12 border-l border-r border-white/5 z-0 pointer-events-none">
+                <div class="absolute top-8 -left-[5px] w-2.5 h-2.5 bg-gray-900 border border-white/10" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);"></div>
+                <div class="absolute top-8 -right-[5px] w-2.5 h-2.5 bg-gray-900 border border-white/10" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);"></div>
+                <div class="absolute bottom-8 -left-[5px] w-2.5 h-2.5 bg-gray-900 border border-white/10" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);"></div>
+                <div class="absolute bottom-8 -right-[5px] w-2.5 h-2.5 bg-gray-900 border border-white/10" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);"></div>
+
+                <div class="absolute top-8 left-0 w-4 h-4 border-t border-l border-gray-600 transform -translate-x-[1px] -translate-y-[1px]"></div>
+                <div class="absolute top-8 right-0 w-4 h-4 border-t border-r border-gray-600 transform translate-x-[1px] -translate-y-[1px]"></div>
+                <div class="absolute bottom-8 left-0 w-4 h-4 border-b border-l border-gray-600 transform -translate-x-[1px] translate-y-[1px]"></div>
+                <div class="absolute bottom-8 right-0 w-4 h-4 border-b border-r border-gray-600 transform translate-x-[1px] translate-y-[1px]"></div>
+            </div>
+
+            <div class="relative w-[340px] h-[340px] flex items-center justify-center z-10">
+                <!-- SVG Dial Base -->
+                <svg id="right-dial-svg" class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 340 340" style="filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));">
+                    <!-- Bottom Range Arc Background -->
+                    <path d="M 94.6 288.6 A 140 140 0 0 0 245.4 288.6" stroke="#334155" stroke-width="4" fill="none" stroke-linecap="round" class="transform rotate-90 origin-center" />
+                    <!-- Bottom Range Arc Active -->
+                    <path id="right-range-arc" d="M 94.6 288.6 A 140 140 0 0 0 245.4 288.6" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160" class="transform rotate-90 origin-center transition-all duration-[2500ms] ease-out" />
+                </svg>
+
+                <!-- Center Content -->
+                <div class="absolute flex flex-col items-center justify-center pt-4">
+                    <span id="right-speed-num" class="text-8xl leading-none font-thin tracking-tighter text-white tabular-nums" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);">0</span>
+                    <span class="text-lg font-normal text-gray-400 mt-2">km/h</span>
+                </div>
+
+                <!-- Bottom Range Text -->
+                <div class="absolute bottom-8 flex items-center gap-1.5 text-white bg-black px-2 rounded-md" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.8);">
+                    <iconify-icon icon="solar:bolt-linear" class="text-lg text-cyan-400"></iconify-icon>
+                    <span id="right-range-text" class="text-sm font-normal tabular-nums">0 km</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overlay Floating Text Box (Border Gradient & Masked Reveal) -->
+        <div class="absolute bottom-28 md:bottom-24 left-1/2 md:left-[45%] transform -translate-x-1/2 z-20 w-[90%] md:w-auto max-w-lg p-[1px] rounded-xl"
+             style="background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);">
+            <div class="bg-[#2a2a2a]/80 backdrop-blur-xl rounded-xl p-4 md:p-5 shadow-2xl w-full h-full"
+                 style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.4), 0 10px 30px rgba(0,0,0,0.5);">
+                <p class="text-white text-lg md:text-xl font-normal leading-snug flex flex-wrap gap-x-1.5 gap-y-1">
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">Evaluating</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">clean,</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">bright-mode</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">telemetry</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">against</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">striking,</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">high-visibility</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">dark</span></span>
+                    <span class="overflow-hidden block"><span class="reveal-word block opacity-0 translate-y-full">instrumentation.</span></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Video Player Chrome Bottom Controls -->
+        <div class="absolute bottom-4 left-4 right-4 z-30 p-[1px] rounded-xl"
+             style="background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.05) 100%);">
+            <div class="flex items-center gap-4 bg-[#1a1a1a]/80 backdrop-blur-xl rounded-xl p-3 px-4 shadow-2xl w-full h-full"
+                 style="box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), inset 0 -1px 2px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.8);">
+
+                <button class="text-white hover:text-cyan-400 transition-colors flex items-center justify-center drop-shadow-md">
+                    <iconify-icon icon="solar:restart-circle-linear" class="text-2xl"></iconify-icon>
+                </button>
+                <button class="text-white hover:text-cyan-400 transition-colors flex items-center justify-center drop-shadow-md">
+                    <iconify-icon icon="solar:play-circle-linear" class="text-2xl"></iconify-icon>
+                </button>
+                <button class="text-white hover:text-cyan-400 transition-colors flex items-center justify-center drop-shadow-md">
+                    <iconify-icon icon="solar:forward-15-seconds-linear" class="text-2xl"></iconify-icon>
+                </button>
+
+                <span class="text-white/80 text-xs font-normal tabular-nums ml-2">02:14</span>
+
+                <!-- Timeline -->
+                <div class="flex-1 h-2 rounded-full mx-2 relative cursor-pointer group"
+                     style="background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 100%); box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.1);">
+                    <div class="absolute top-0 left-0 h-full rounded-full w-[25%] transition-all"
+                         style="background: linear-gradient(180deg, #ffffff 0%, #d1d5db 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 0 5px rgba(255,255,255,0.3);"></div>
+                    <div class="absolute top-1/2 left-[25%] -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                         style="background: radial-gradient(circle at 50% 10%, #fff 0%, #e2e8f0 100%); box-shadow: inset 0 -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.4);"></div>
+                </div>
+
+                <span class="text-white/60 text-xs font-normal tabular-nums mr-2">14:59</span>
+
+                <div class="flex items-center gap-3">
+                    <button class="text-white hover:text-cyan-400 transition-colors flex items-center justify-center drop-shadow-md">
+                        <iconify-icon icon="solar:volume-loud-linear" class="text-xl"></iconify-icon>
+                    </button>
+                    <button class="text-white hover:text-cyan-400 transition-colors flex items-center justify-center drop-shadow-md">
+                        <iconify-icon icon="solar:subtitles-linear" class="text-xl"></iconify-icon>
+                    </button>
+                    <button class="text-white hover:text-cyan-400 transition-colors flex items-center justify-center ml-2 drop-shadow-md">
+                        <iconify-icon icon="solar:full-screen-linear" class="text-xl"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Target Values
+            const targetSpeed = 165;
+            const targetRange = 412;
+            const maxSpeed = 240;
+            const duration = 2000; // ms
+
+            // Number Animation Function
+            const animateValue = (id, start, end, duration, formatStr = '') => {
+                const obj = document.getElementById(id);
+                if (!obj) return;
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const easeProgress = 1 - Math.pow(1 - progress, 4);
+                    const currentVal = Math.floor(easeProgress * (end - start) + start);
+                    obj.innerHTML = currentVal + formatStr;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            // Trigger animations after slight delay
+            setTimeout(() => {
+                const speedPercentage = (targetSpeed / maxSpeed) * 100;
+                document.getElementById('left-speed-bar').style.width = `${speedPercentage}%`;
+                document.getElementById('left-range-bar').style.width = '75%';
+
+                animateValue('left-speed-num', 0, targetSpeed, duration);
+                animateValue('left-range-num', 0, targetRange, duration, ' km');
+
+                animateValue('right-speed-num', 0, targetSpeed, duration);
+                animateValue('right-range-text', 0, targetRange, duration, ' km');
+
+                document.getElementById('right-range-arc').style.strokeDashoffset = '40';
+            }, 300);
+
+            // Generate Right Side SVG Dial Ticks dynamically
+            const svg = document.getElementById('right-dial-svg');
+            const cx = 170, cy = 170;
+            const radius = 145;
+            const textRadius = 110;
+            const startAngle = -135;
+            const endAngle = 135;
+            const totalRange = endAngle - startAngle;
+            const tickCount = 60;
+            const activeSpeedRatio = targetSpeed / maxSpeed;
+
+            for (let i = 0; i <= tickCount; i++) {
+                const ratio = i / tickCount;
+                const angle = startAngle + (ratio * totalRange);
+                const rad = angle * (Math.PI / 180);
+                const isMajor = i % 10 === 0;
+
+                const tickLength = isMajor ? 14 : 7;
+                const adjRad = (angle + 90) * (Math.PI / 180);
+
+                const x1 = cx + radius * Math.cos(adjRad);
+                const y1 = cy + radius * Math.sin(adjRad);
+                const x2 = cx + (radius - tickLength) * Math.cos(adjRad);
+                const y2 = cy + (radius - tickLength) * Math.sin(adjRad);
+
+                const isActive = ratio <= activeSpeedRatio;
+                const strokeColor = isActive ? '#22d3ee' : '#1e293b';
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1);
+                line.setAttribute('y1', y1);
+                line.setAttribute('x2', x2);
+                line.setAttribute('y2', y2);
+                line.setAttribute('stroke', strokeColor);
+                line.setAttribute('stroke-width', isMajor ? '2.5' : '1.5');
+                line.setAttribute('stroke-linecap', 'round');
+
+                if (isActive) {
+                    line.style.opacity = '0';
+                    line.style.transition = `opacity 300ms ease-out ${(ratio * duration)}ms`;
+                    setTimeout(() => line.style.opacity = '1', 10);
+                }
+
+                svg.appendChild(line);
+
+                if (isMajor) {
+                    const val = Math.round(ratio * maxSpeed);
+                    const tx = cx + textRadius * Math.cos(adjRad);
+                    const ty = cy + textRadius * Math.sin(adjRad);
+
+                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    text.setAttribute('x', tx);
+                    text.setAttribute('y', ty);
+                    text.setAttribute('fill', '#22d3ee');
+                    text.setAttribute('class', 'text-xs font-normal');
+                    text.setAttribute('text-anchor', 'middle');
+                    text.setAttribute('alignment-baseline', 'middle');
+                    text.setAttribute('transform', `rotate(90 ${tx} ${ty})`);
+                    text.textContent = val;
+                    svg.appendChild(text);
+                }
+            }
+
+            // GSAP Background Animation
+            gsap.to("#bg-anim-left, #bg-anim-right", {
+                backgroundPosition: "100% 100%",
+                duration: 20,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // GSAP Masked Reveal for Copy
+            gsap.to(".reveal-word", {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                stagger: 0.05,
+                ease: "power3.out",
+                delay: 0.5
+            });
+        });
+    </script>
+</body>
+</html>

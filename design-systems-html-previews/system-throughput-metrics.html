@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Throughput Metrics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-[100dvh] flex items-center justify-center p-4 sm:p-8 text-neutral-300 overflow-hidden antialiased font-light" style="font-family: 'Inter', sans-serif; background-color: #0a0a0a; background-image: radial-gradient(circle at 50% -20%, #171717 0%, #0a0a0a 70%);">
+
+    <!-- ASCII Dither Background -->
+    <div data-ascii-dither-bg aria-hidden="true" style="position:absolute;top:0;left:0;right:0;bottom:auto;height:100vh;z-index:0;pointer-events:none;overflow:hidden"></div>
+
+    <!-- Container Lines & Framing -->
+    <div class="relative z-10 w-full max-w-2xl aspect-square mx-auto group">
+
+        <!-- Left Container Line -->
+        <div class="absolute -left-6 top-0 bottom-0 w-px bg-neutral-800/80 gsap-line origin-top hidden sm:block">
+            <div class="absolute -top-px -left-px w-[3px] h-[3px] bg-neutral-500"></div>
+            <div class="absolute -bottom-px -left-px w-[3px] h-[3px] bg-neutral-500"></div>
+            <!-- Number Detail 01 -->
+            <div class="absolute top-8 -left-5 -rotate-90 text-xs text-neutral-500 tracking-widest gsap-fade">01_TRX</div>
+        </div>
+
+        <!-- Right Container Line -->
+        <div class="absolute -right-6 top-0 bottom-0 w-px bg-neutral-800/80 gsap-line origin-top hidden sm:block">
+            <div class="absolute -top-px -left-px w-[3px] h-[3px] bg-neutral-500"></div>
+            <div class="absolute -bottom-px -left-px w-[3px] h-[3px] bg-neutral-500"></div>
+            <!-- Number Detail 02 -->
+            <div class="absolute bottom-8 -right-5 -rotate-90 text-xs text-neutral-500 tracking-widest gsap-fade">02_CORE</div>
+        </div>
+
+        <!-- Premium Border Gradient Substrate -->
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-neutral-600/30 via-neutral-900/50 to-neutral-400/20 gsap-fade" style="padding: 1px;">
+
+            <!-- Inner Panel -->
+            <div class="w-full h-full bg-[#050505] rounded-[15px] relative overflow-hidden flex flex-col border border-white/5 shadow-2xl">
+
+                <!-- Number Detail 03 (Inner) -->
+                <div class="absolute top-6 right-6 text-xs text-neutral-600 tracking-widest pointer-events-none gsap-fade">03_BND</div>
+
+                <!-- Top Header Section -->
+                <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start gap-4 p-6 sm:p-10 pointer-events-none">
+                    <div class="pointer-events-auto gsap-fade">
+                        <div class="text-xs text-neutral-500 tracking-widest font-light mb-2 uppercase">System Bandwidth</div>
+                        <div class="flex items-baseline gap-3 sm:gap-4">
+                            <h1 class="text-3xl sm:text-4xl font-thin tracking-tight text-white">842.10P</h1>
+                            <span class="text-xs sm:text-sm font-light text-neutral-300 tracking-wide">+12.45%</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Dropdown Component -->
+                    <button class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded bg-neutral-900/80 border border-neutral-700/60 text-xs font-light text-neutral-400 hover:bg-neutral-800/80 hover:text-white transition-all backdrop-blur-sm gsap-fade">
+                        ALL-TIME
+                        <iconify-icon icon="solar:slider-vertical-1-linear" class="text-sm opacity-80" style="stroke-width: 1.5px;"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- WebGL Chart Area -->
+                <div class="relative flex-1 w-full mt-[-10px] sm:mt-[-20px] overflow-hidden gsap-fade">
+                    <canvas id="webgl-canvas" class="absolute inset-0 w-full h-full cursor-crosshair opacity-90"></canvas>
+
+                    <!-- Dynamic HTML Overlay: Tooltip tracking 3D point -->
+                    <div id="data-tooltip" class="absolute top-0 left-0 pointer-events-none opacity-0 transition-opacity duration-500 ease-in-out z-20" style="transform: translate(16px, -100%);">
+                        <!-- Connecting Line -->
+                        <div class="absolute bottom-[-30px] left-[-16px] w-px h-[30px] bg-gradient-to-t from-transparent to-neutral-400"></div>
+
+                        <!-- Tooltip Card -->
+                        <div class="border border-neutral-700 bg-[#050505]/95 backdrop-blur-md pl-4 pr-6 py-3 rounded relative shadow-lg">
+                            <!-- Tech Corner Accents -->
+                            <div class="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-white/60"></div>
+                            <div class="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-white/60"></div>
+
+                            <div class="text-white font-light text-sm mb-0.5 tracking-wide" id="tooltip-val">840.20P</div>
+                            <div class="text-neutral-300 font-thin mb-1.5 text-xs">+12.45% <span class="text-neutral-500 ml-1">(+9.1P)</span></div>
+                            <div class="text-neutral-500 text-xs tracking-wide uppercase">T4 Baseline</div>
+                        </div>
+                    </div>
+
+                    <!-- X-Axis Label -->
+                    <div class="absolute bottom-6 right-10 text-xs font-light text-neutral-600 tracking-widest uppercase pointer-events-none">T4 Baseline</div>
+
+                    <!-- Subtle Horizontal Baseline -->
+                    <div class="absolute bottom-12 left-10 right-10 border-b border-dashed border-neutral-800/80 pointer-events-none"></div>
+                </div>
+
+                <!-- Future Industrial UI Accents -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1 opacity-60">
+                    <div class="w-6 h-px bg-neutral-600"></div>
+                    <div class="w-1 h-[3px] bg-white"></div>
+                    <div class="w-6 h-px bg-neutral-600"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASCII Dither Script -->
+    <script src="https://api.asc11.com/storage/v1/object/public/published-scripts/exports/20260311130629322-7efd7ec3-20260311125908409-9cd61b31-ascii-dither-background.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // GSAP Entrance Animations
+            gsap.from(".gsap-fade", { y: 15, opacity: 0, duration: 1.2, stagger: 0.1, ease: "power2.out", delay: 0.1 });
+            gsap.from(".gsap-line", { scaleY: 0, duration: 1.5, ease: "power3.inOut" });
+
+            // WebGL Setup
+            const canvas = document.getElementById('webgl-canvas');
+            const tooltip = document.getElementById('data-tooltip');
+            const tooltipVal = document.getElementById('tooltip-val');
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-10, 10, 5, -5, 0.1, 100);
+            camera.position.z = 10;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Base Data Points
+            const dataPoints = [
+                [-9, -1.0], [-8, -1.1], [-7, -1.2], [-6, -1.5], [-5.5, -1.4], [-5, -2.0],
+                [-4, -1.8], [-3.5, -2.2], [-3, -2.0], [-2.5, -2.5], [-2, -2.3], [-1.5, -2.8],
+                [-1, -2.6], [-0.5, -1.0], [0, -1.2], [0.5, -0.5], [1, -0.6], [1.5, -0.2],
+                [2, -0.4], [2.5, 0.0], [3, -0.2], [3.5, -0.2], [4, -0.1], [4.5, -0.2],
+                [5, 0.2], [5.5, 2.8], [6, 0.4], [6.5, 0.4], [7, 2.2], [7.5, -0.1],
+                [8, 0.0], [8.5, -0.5], [9, 0.2], [9.5, -0.1]
+            ];
+            const vectors = dataPoints.map(p => new THREE.Vector3(p[0], p[1], 0));
+            const topCurve = new THREE.CatmullRomCurve3(vectors);
+
+            // Generate Topography Lines
+            const lines = [];
+            const numLines = 6;
+            const lineGroup = new THREE.Group();
+
+            for (let i = 0; i < numLines; i++) {
+                const offsetVectors = vectors.map(v => new THREE.Vector3(v.x, v.y - (i * 0.45), v.z - (i * 0.8)));
+                const curve = new THREE.CatmullRomCurve3(offsetVectors);
+                curve.tension = 0.5;
+                const points = curve.getPoints(250);
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+
+                const material = new THREE.LineBasicMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: Math.max(0.1, 0.8 - (i * 0.15)),
+                    blending: THREE.NormalBlending
+                });
+
+                const line = new THREE.Line(geometry, material);
+                lineGroup.add(line);
+                lines.push({ mesh: line, index: i, basePoints: points });
+            }
+            scene.add(lineGroup);
+
+            // Active Point Indicator
+            const pointGroup = new THREE.Group();
+            const sphereGeo = new THREE.SphereGeometry(0.08, 16, 16);
+            const sphereMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+            pointGroup.add(sphere);
+            scene.add(pointGroup);
+
+            // Interaction Variables
+            let targetProgress = 0.8;
+            let currentProgress = 0.8;
+            let isHovering = false;
+            let mouseX = -100;
+
+            canvas.addEventListener('mousemove', (e) => {
+                isHovering = true;
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                targetProgress = Math.max(0.02, Math.min(0.98, x));
+
+                // Map mouse for wave attraction
+                mouseX = (e.clientX - rect.left) / rect.width * 20 - 10;
+            });
+
+            canvas.addEventListener('mouseleave', () => {
+                isHovering = false;
+                targetProgress = 0.8;
+                mouseX = -100;
+            });
+
+            // Resize & Camera
+            function resize() {
+                const width = canvas.clientWidth;
+                const height = canvas.clientHeight;
+                renderer.setSize(width, height, false);
+                const aspect = width / height;
+                const frustumHeight = 12;
+                const frustumWidth = frustumHeight * aspect;
+
+                camera.left = -frustumWidth / 2;
+                camera.right = frustumWidth / 2;
+                camera.top = frustumHeight / 2;
+                camera.bottom = -frustumHeight / 2;
+                camera.position.x = 1;
+                camera.position.y = -1.5;
+                camera.updateProjectionMatrix();
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const time = clock.getElapsedTime();
+
+                // Smooth follow for point progress
+                currentProgress += (targetProgress - currentProgress) * 0.08;
+                const activePos = topCurve.getPoint(currentProgress);
+
+                // Dynamic Loop & Magnetic Attraction
+                lines.forEach((lineData) => {
+                    const positions = lineData.mesh.geometry.attributes.position;
+                    for(let i = 0; i < positions.count; i++) {
+                        const x = lineData.basePoints[i].x;
+                        const baseY = lineData.basePoints[i].y;
+
+                        // Base looping wave animation
+                        let y = baseY + Math.sin(time * 1.5 + x * 0.6) * 0.15;
+
+                        // Magnetic attract on hover
+                        if(isHovering) {
+                            const distX = Math.abs(x - mouseX);
+                            if(distX < 2.5) {
+                                const pull = (2.5 - distX) * 0.25;
+                                y += pull * (lineData.index === 0 ? 1 : 0.4);
+                            }
+                        }
+                        positions.setY(i, y);
+                    }
+                    positions.needsUpdate = true;
+                });
+
+                // Bind dot position to the dynamic top line
+                const pointIdx = Math.max(0, Math.min(249, Math.floor(currentProgress * 250)));
+                const dynamicY = lines[0].mesh.geometry.attributes.position.getY(pointIdx);
+                pointGroup.position.set(activePos.x, dynamicY, activePos.z);
+
+                renderer.render(scene, camera);
+
+                // Update Tooltip Position & Data
+                const vector = pointGroup.position.clone();
+                vector.project(camera);
+                const screenX = (vector.x * 0.5 + 0.5) * canvas.clientWidth;
+                const screenY = (-(vector.y * 0.5) + 0.5) * canvas.clientHeight;
+
+                tooltip.style.left = `${screenX}px`;
+                tooltip.style.top = `${screenY}px`;
+
+                if (tooltip.style.opacity === "0") {
+                    setTimeout(() => { tooltip.style.opacity = "1"; }, 600);
+                }
+
+                // Simulate data update
+                if(isHovering) {
+                    const simVal = (750 + (currentProgress * 115)).toFixed(2);
+                    tooltipVal.innerText = `${simVal}P`;
+                } else {
+                    tooltipVal.innerText = `842.10P`;
+                }
+            }
+
+            animate();
+        });
+    </script>
+</body>
+</html>

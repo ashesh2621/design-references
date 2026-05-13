@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>
+Le Yéti de Villard - Location Chalet Villard-Reculas, Alpe d'Huez
+</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+body { font-family: 'Inter', sans-serif; }
+.clip-bottom { clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%); }
+.clip-top-bottom { clip-path: polygon(50% 0%, 100% 10%, 100% 90%, 50% 100%, 0 90%, 0 10%); }
+/* Custom Select styling to remove default arrow */
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1rem; }
+</style>
+<!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body
+    class="text-slate-800 bg-slate-50 antialiased selection:bg-amber-500 selection:text-white"
+  >
+    <!-- Top Bar -->
+    <div
+      class="bg-[#0A261D] text-slate-300 py-2 border-b border-white/10 hidden md:block"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 flex justify-between items-center text-xs font-medium"
+      >
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+            Villard-Reculas, Alpe d'Huez, France
+          </span>
+          <span class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+            contact@yetidevillard.fr
+          </span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-amber-500 transition-colors">
+            <i
+              data-lucide="facebook"
+              class="w-3.5 h-3.5"
+              stroke-width="1.5"
+            ></i>
+          </a>
+          <a href="#" class="hover:text-amber-500 transition-colors">
+            <i
+              data-lucide="instagram"
+              class="w-3.5 h-3.5"
+              stroke-width="1.5"
+            ></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      class="absolute top-10 left-0 right-0 z-50 px-6 py-4 transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-2 text-white">
+          <i
+            data-lucide="mountain-snow"
+            class="w-8 h-8 text-amber-500"
+            stroke-width="1.5"
+          ></i>
+          <span class="text-xl tracking-tight font-semibold">
+            Le Yéti de Villard
+          </span>
+        </div>
+
+        <div
+          class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/90"
+        >
+          <a
+            href="#caracteristiques"
+            class="hover:text-amber-500 transition-colors"
+          >
+            Caractéristiques
+          </a>
+          <a href="#activites" class="hover:text-amber-500 transition-colors">
+            Activités
+          </a>
+          <a href="#tarifs" class="hover:text-amber-500 transition-colors">
+            Tarifs
+          </a>
+          <a href="#contact" class="hover:text-amber-500 transition-colors">
+            Contact
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a
+            href="#contact"
+            class="hidden lg:flex bg-amber-500 text-[#0A261D] px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-400 transition-colors"
+          >
+            Contactez-nous
+          </a>
+          <button class="lg:hidden text-white">
+            <i data-lucide="menu" class="w-6 h-6" stroke-width="1.5"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div
+      class="relative min-h-[90vh] flex items-center justify-center clip-bottom"
+    >
+      <div
+        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551524559-8af4e6624178?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=2070&amp;q=80')] bg-cover bg-center"
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-[#0A261D]/80 via-[#0A261D]/60 to-[#0A261D]/90"
+      ></div>
+
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+        <div class="flex justify-center gap-2 text-amber-500 mb-6">
+          <i
+            data-lucide="star"
+            class="w-5 h-5 fill-current"
+            stroke-width="1.5"
+          ></i>
+          <i
+            data-lucide="star"
+            class="w-5 h-5 fill-current"
+            stroke-width="1.5"
+          ></i>
+          <i
+            data-lucide="star"
+            class="w-5 h-5 fill-current"
+            stroke-width="1.5"
+          ></i>
+          <i
+            data-lucide="star"
+            class="w-5 h-5 fill-current"
+            stroke-width="1.5"
+          ></i>
+          <i
+            data-lucide="star"
+            class="w-5 h-5 fill-current"
+            stroke-width="1.5"
+          ></i>
+        </div>
+        <span
+          class="text-amber-500 text-xs font-semibold tracking-widest uppercase mb-4 block"
+        >
+          Location Chalet Villard-Reculas
+        </span>
+        <h1
+          class="text-4xl md:text-5xl lg:text-6xl tracking-tight font-semibold text-white leading-tight mb-6"
+        >
+          Un lieu d'exception à
+          <br />
+          Villard-Reculas
+        </h1>
+        <p
+          class="text-base md:text-lg text-slate-300 max-w-2xl mx-auto mb-10 font-medium leading-relaxed"
+        >
+          Sur le domaine de l'Alpe d'Huez, découvrez Le Yéti de Villard : un
+          chalet d'exception de 170m² pour 14 personnes, directement accessible
+          depuis les pistes.
+        </p>
+        <div
+          class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+        >
+          <a
+            href="#contact"
+            class="bg-amber-500 text-[#0A261D] px-8 py-3.5 rounded-full text-base font-semibold hover:bg-amber-400 transition-colors w-full sm:w-auto"
+          >
+            Contactez-nous
+          </a>
+          <a
+            href="#caracteristiques"
+            class="bg-transparent border border-white text-white px-8 py-3.5 rounded-full text-base font-semibold hover:bg-white/10 transition-colors w-full sm:w-auto"
+          >
+            Découvrir le chalet
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Présentation rapide -->
+    <section id="caracteristiques" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span
+          class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-2 block"
+        >
+          Présentation rapide
+        </span>
+        <h2
+          class="text-3xl md:text-4xl tracking-tight font-semibold text-slate-900"
+        >
+          Caractéristiques principales
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div
+          class="bg-white rounded-3xl p-8 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all text-center"
+        >
+          <div
+            class="bg-slate-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-[#0A261D] mx-auto"
+          >
+            <i data-lucide="home" class="w-8 h-8" stroke-width="1.5"></i>
+          </div>
+          <h3 class="text-xl tracking-tight font-semibold text-slate-900 mb-3">
+            Chalet
+          </h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            170 m² avec une vue panoramique sur le domaine.
+          </p>
+        </div>
+        <div
+          class="bg-[#0A261D] rounded-3xl p-8 shadow-xl text-white text-center"
+        >
+          <div
+            class="bg-white/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-amber-500 mx-auto"
+          >
+            <i data-lucide="users" class="w-8 h-8" stroke-width="1.5"></i>
+          </div>
+          <h3 class="text-xl tracking-tight font-semibold text-white mb-3">
+            Capacité
+          </h3>
+          <p class="text-base text-slate-300 leading-relaxed">
+            14 personnes, avec 6 chambres et leurs salles de bain.
+          </p>
+        </div>
+        <div
+          class="bg-white rounded-3xl p-8 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all text-center"
+        >
+          <div
+            class="bg-slate-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-[#0A261D] mx-auto"
+          >
+            <i data-lucide="flame" class="w-8 h-8" stroke-width="1.5"></i>
+          </div>
+          <h3 class="text-xl tracking-tight font-semibold text-slate-900 mb-3">
+            Extérieur
+          </h3>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Une terrasse orientée sud-ouest avec bain nordique à 38°C.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-12 px-6 max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span
+            class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-4 block"
+          >
+            Notre chalet
+          </span>
+          <h2
+            class="text-3xl md:text-4xl tracking-tight font-semibold text-slate-900 mb-6"
+          >
+            Un chalet d'exception
+          </h2>
+          <p class="text-base text-slate-600 mb-6 leading-relaxed">
+            Le Yéti de Villard est un chalet de 170 m², construit en 2021, situé
+            à Villard-Reculas, sur le domaine de l'Alpe d'Huez. Il vous faut
+            environ 10 minutes en télésiège ou seulement 12 minutes en voiture
+            pour rejoindre la station de l'Alpe d'Huez.
+          </p>
+          <p class="text-base text-slate-600 mb-8 leading-relaxed">
+            Le chalet est accessible directement depuis les pistes et surplombe
+            la station. Les remontées mécaniques se trouvent à 150 mètres, tout
+            comme le départ de l'école de ski ESF. Orienté plein sud et ouest,
+            il profite d'un ensoleillement optimal tout au long de la journée.
+          </p>
+          <a
+            href="#equipements"
+            class="inline-block bg-amber-500/20 text-amber-700 px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-500/30 transition-colors mb-12"
+          >
+            Voir les caractéristiques
+          </a>
+
+          <div class="flex flex-wrap gap-12 border-t border-slate-200 pt-8">
+            <div>
+              <h4
+                class="text-2xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                170m²
+              </h4>
+              <p class="text-sm text-slate-500 font-medium">
+                Surface habitable
+              </p>
+            </div>
+            <div>
+              <h4
+                class="text-2xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                14
+              </h4>
+              <p class="text-sm text-slate-500 font-medium">Personnes</p>
+            </div>
+            <div>
+              <h4
+                class="text-2xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                250km
+              </h4>
+              <p class="text-sm text-slate-500 font-medium">De pistes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-8">
+          <div class="flex gap-6 items-start">
+            <div class="bg-slate-100 p-4 rounded-2xl text-[#0A261D] shrink-0">
+              <i
+                data-lucide="mountain-snow"
+                class="w-8 h-8"
+                stroke-width="1.5"
+              ></i>
+            </div>
+            <div>
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                Vue panoramique
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Vues imprenables sur les massifs montagneux. Orientation sud et
+                ouest pour un ensoleillement maximal.
+              </p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start">
+            <div class="bg-slate-100 p-4 rounded-2xl text-[#0A261D] shrink-0">
+              <i data-lucide="snowflake" class="w-8 h-8" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                Sur les pistes
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Remontées mécaniques à 150 mètres et ESF à proximité. Ski room
+                privatif avec chauffe-chaussures.
+              </p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start">
+            <div class="bg-slate-100 p-4 rounded-2xl text-[#0A261D] shrink-0">
+              <i data-lucide="sun" class="w-8 h-8" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                Le plus ensoleillé
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Le domaine de l'Alpe d'Huez est l'un des plus ensoleillés de
+                France.
+              </p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start">
+            <div class="bg-slate-100 p-4 rounded-2xl text-[#0A261D] shrink-0">
+              <i
+                data-lucide="shopping-bag"
+                class="w-8 h-8"
+                stroke-width="1.5"
+              ></i>
+            </div>
+            <div>
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-2"
+              >
+                Commerces à pied
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Boucherie, fromagerie, supérette à deux pas pour profiter
+                pleinement de votre séjour.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie Photos -->
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span
+          class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-2 block"
+        >
+          Galerie
+        </span>
+        <h2
+          class="text-3xl md:text-4xl tracking-tight font-semibold text-slate-900"
+        >
+          Découvrez le chalet en images
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden h-full">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c08904ba-4495-446b-afc2-dd2ec890a7c3_1600w.jpg"
+            alt="Modern Alpine Wooden Chalet in the Snow"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8a93c6c1-2d23-477d-98b9-105de80cc9f8_800w.jpg"
+            alt="Alpine Chalet Terrace at Sunset"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/6982710a-8edd-4e3a-809a-bc271c90bea1_800w.jpg"
+            alt="Alpine Infinity Pool with Snowy Mountain View"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f2b4ee89-fa85-4c5e-82e0-4f151a2c4d2c_800w.jpg"
+            alt="Cozy Alpine Cabin Living Room with Fireplace"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ca5be89e-5465-49e5-b24e-5facdb7e7095_800w.jpg"
+            alt="Cozy Modern Alpine Cabin Living Room"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e27f9c84-db95-4d42-8e92-6e361b3573cd_800w.jpg"
+            alt="Rustic Wooden Chalet Dining Room with Snowy View"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ebb27bcc-e671-4fc6-998b-b1da8af371eb_800w.jpg"
+            alt="Modern Rustic Dining Room with Set Table"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/020630b8-e2d5-46ed-ad4b-7c6ef8ef442d_800w.jpg"
+            alt="Cozy Attic Bedroom in a Wooden Alpine Chalet"
+            class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+      </div>
+      <p class="text-center text-sm text-slate-500 mt-8 font-medium">
+        <a
+          href="https://photos.app.goo.gl/kj4KWyuXgrpMvijq9"
+          target="_blank"
+          class="text-amber-600 hover:underline"
+        >
+          Voir l'album photo complet →
+        </a>
+      </p>
+    </section>
+
+    <!-- Équipements -->
+    <section
+      id="equipements"
+      class="bg-[#0A261D] py-24 px-6 rounded-t-[3rem] rounded-b-[3rem] my-10 relative overflow-hidden"
+    >
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-16">
+          <span
+            class="text-amber-500 text-xs font-semibold tracking-widest uppercase mb-2 block"
+          >
+            Équipements
+          </span>
+          <h2
+            class="text-3xl md:text-4xl tracking-tight font-semibold text-white"
+          >
+            Tout ce qu'il vous faut pour un séjour parfait
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-[#12362A] rounded-3xl p-8 border border-white/5">
+            <div
+              class="bg-white/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-amber-500"
+            >
+              <i
+                data-lucide="shield-check"
+                class="w-8 h-8"
+                stroke-width="1.5"
+              ></i>
+            </div>
+            <h3 class="text-xl tracking-tight font-semibold text-white mb-4">
+              Informations essentielles
+            </h3>
+            <ul class="text-sm text-slate-300 space-y-3 font-medium">
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Bain nordique
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Internet
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Linge de maison fourni
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Serviettes fournies
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Chauffage &amp; sèche-cheveux
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Bureau &amp; parking
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Détecteurs &amp; trousse de secours
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-[#12362A] rounded-3xl p-8 border border-white/5">
+            <div
+              class="bg-white/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-amber-500"
+            >
+              <i data-lucide="utensils" class="w-8 h-8" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-xl tracking-tight font-semibold text-white mb-4">
+              Cuisine équipée
+            </h3>
+            <ul class="text-sm text-slate-300 space-y-3 font-medium">
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Four &amp; micro-ondes
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Réfrigérateur
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Lave-vaisselle
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Plaques de cuisson
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Grille-pain &amp; bouilloire
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Machine à glaçons
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Vaisselle pour enfants
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-[#12362A] rounded-3xl p-8 border border-white/5">
+            <div
+              class="bg-white/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-amber-500"
+            >
+              <i data-lucide="tv" class="w-8 h-8" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-xl tracking-tight font-semibold text-white mb-4">
+              Activités &amp; loisirs
+            </h3>
+            <ul class="text-sm text-slate-300 space-y-3 font-medium">
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Télévision &amp; box câble/satellite
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Jeux d'échecs &amp; livres
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Randonnées
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                250 km de pistes
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Patinage sur glace &amp; VTT
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Ski / snowboard
+              </li>
+              <li class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                Parapente &amp; raquettes
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bain Nordique -->
+    <section class="py-24 max-w-7xl mx-auto px-6">
+      <div
+        class="flex flex-col lg:flex-row gap-0 rounded-[2.5rem] overflow-hidden bg-[#0A261D]"
+      >
+        <div class="lg:w-1/2 h-80 lg:h-auto relative">
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/1431719d-2f9b-4652-bc3f-2dcad128b08c_1600w.jpg"
+            class="absolute inset-0 w-full h-full object-cover"
+            alt="Bain nordique"
+          />
+        </div>
+        <div class="lg:w-1/2 p-10 md:p-16 flex flex-col justify-center">
+          <span
+            class="text-amber-500 text-xs font-semibold tracking-widest uppercase mb-4 block"
+          >
+            Bien-être
+          </span>
+          <h2
+            class="text-3xl md:text-4xl tracking-tight font-semibold text-white mb-6"
+          >
+            Bain Nordique privatif
+          </h2>
+          <p class="text-base text-slate-300 mb-6 leading-relaxed">
+            Le chalet dispose d'un bain nordique privatif. Situé au bout de la
+            terrasse, il vous permet de vous détendre après une longue journée
+            de ski ou de randonnée, tout en profitant des paysages somptueux
+            qu'offre la station.
+          </p>
+          <p class="text-base text-slate-300 mb-10 leading-relaxed">
+            Vous pourrez profiter du panorama de jour comme de nuit, dans une
+            eau filtrée chauffée à environ 38°C. Le bain nordique est ouvert
+            toute l'année, pour vos vacances en famille ou entre amis.
+          </p>
+
+          <div class="flex gap-12 border-t border-white/10 pt-8">
+            <div>
+              <div
+                class="text-4xl tracking-tight font-semibold text-white mb-1"
+              >
+                38
+                <span class="text-amber-500">°C</span>
+              </div>
+              <div class="text-sm font-medium text-slate-400">Eau filtrée</div>
+            </div>
+            <div>
+              <div
+                class="text-4xl tracking-tight font-semibold text-white mb-1"
+              >
+                365
+                <span class="text-amber-500">j</span>
+              </div>
+              <div class="text-sm font-medium text-slate-400">
+                Ouvert toute l'année
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activités -->
+    <section id="activites" class="bg-slate-50 py-24 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-2 block"
+          >
+            Activités
+          </span>
+          <h2
+            class="text-3xl md:text-4xl tracking-tight font-semibold text-slate-900"
+          >
+            Découvrez les activités
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group"
+          >
+            <div class="h-60 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&amp;q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute -bottom-6 left-6 bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-[#0A261D] shadow-lg border border-slate-100 z-10"
+              >
+                <i
+                  data-lucide="snowflake"
+                  class="w-7 h-7"
+                  stroke-width="1.5"
+                ></i>
+              </div>
+            </div>
+            <div class="p-8 pt-10">
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-3"
+              >
+                Ski &amp; Snowboard
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                250 km de pistes pour tous les niveaux : 25 vertes, 34 bleues,
+                21 rouges et 5 noires. ESF à 150m.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group"
+          >
+            <div class="h-60 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&amp;q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute -bottom-6 left-6 bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-[#0A261D] shadow-lg border border-slate-100 z-10"
+              >
+                <i
+                  data-lucide="footprints"
+                  class="w-7 h-7"
+                  stroke-width="1.5"
+                ></i>
+              </div>
+            </div>
+            <div class="p-8 pt-10">
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-3"
+              >
+                Randonnées
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Sentier de la Cascade, de l'Oratoire, des Lacs, des Chamois...
+                Pour tous les niveaux.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group"
+          >
+            <div class="h-60 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1601024445121-e5b82f020549?w=600&amp;q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute -bottom-6 left-6 bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-[#0A261D] shadow-lg border border-slate-100 z-10"
+              >
+                <i data-lucide="plane" class="w-7 h-7" stroke-width="1.5"></i>
+              </div>
+            </div>
+            <div class="p-8 pt-10">
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-3"
+              >
+                Parapente
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Sports aériens : parapente, deltaplane et vol à voile au-dessus
+                des paysages alpins.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group"
+          >
+            <div class="h-60 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1576858574144-9ae1ebcf5ae5?w=600&amp;q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="VTT en montagne sur les virages de l'Alpe d'Huez"
+              />
+              <div
+                class="absolute -bottom-6 left-6 bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-[#0A261D] shadow-lg border border-slate-100 z-10"
+              >
+                <i data-lucide="bike" class="w-7 h-7" stroke-width="1.5"></i>
+              </div>
+            </div>
+            <div class="p-8 pt-10">
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-3"
+              >
+                VTT &amp; Tour de France
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Les 21 virages mythiques de l'Alpe d'Huez et les sentiers VTT en
+                été.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group"
+          >
+            <div class="h-60 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=600&amp;q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute -bottom-6 left-6 bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-[#0A261D] shadow-lg border border-slate-100 z-10"
+              >
+                <i data-lucide="music" class="w-7 h-7" stroke-width="1.5"></i>
+              </div>
+            </div>
+            <div class="p-8 pt-10">
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-3"
+              >
+                La Folie Douce &amp; Tomorrowland
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Profitez des événements et lieux de vie nocturne de l'Alpe
+                d'Huez.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group"
+          >
+            <div class="h-60 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1551698618-83532516cef8?w=600&amp;q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Patinoire en montagne"
+              />
+              <div
+                class="absolute -bottom-6 left-6 bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-[#0A261D] shadow-lg border border-slate-100 z-10"
+              >
+                <i data-lucide="dog" class="w-7 h-7" stroke-width="1.5"></i>
+              </div>
+            </div>
+            <div class="p-8 pt-10">
+              <h3
+                class="text-xl tracking-tight font-semibold text-slate-900 mb-3"
+              >
+                Activités famille
+              </h3>
+              <p class="text-base text-slate-600 leading-relaxed">
+                Chien de traineau, ski joering, acrobranche, patinoire, escape
+                game et bien d'autres.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span
+          class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-2 block"
+        >
+          Tarifs
+        </span>
+        <h2
+          class="text-3xl md:text-4xl tracking-tight font-semibold text-slate-900"
+        >
+          Nos tarifs de location
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div
+          class="bg-white rounded-3xl p-8 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all"
+        >
+          <span
+            class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-2 block"
+          >
+            Basse saison
+          </span>
+          <h3 class="text-2xl tracking-tight font-semibold text-slate-900 mb-2">
+            3 200€
+            <span class="text-base font-medium text-slate-500">/ semaine</span>
+          </h3>
+          <p class="text-sm text-slate-500 mb-6 font-medium">
+            458€ / jour - 4 nuits minimum
+          </p>
+          <ul
+            class="text-sm text-slate-600 space-y-3 font-medium border-t border-slate-100 pt-6"
+          >
+            <li class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+              22 avril au 31 juin
+            </li>
+            <li class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+              1er septembre au 1er décembre
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-[#0A261D] rounded-3xl p-8 shadow-xl text-white relative">
+          <span
+            class="absolute top-6 right-6 bg-amber-500 text-[#0A261D] text-xs font-semibold px-3 py-1 rounded-full"
+          >
+            Populaire
+          </span>
+          <span
+            class="text-amber-500 text-xs font-semibold tracking-widest uppercase mb-2 block"
+          >
+            Moyenne saison
+          </span>
+          <h3 class="text-2xl tracking-tight font-semibold text-white mb-2">
+            4 200€
+            <span class="text-base font-medium text-slate-400">/ semaine</span>
+          </h3>
+          <p class="text-sm text-slate-400 mb-6 font-medium">
+            600€ / jour - 4 nuits minimum
+          </p>
+          <ul
+            class="text-sm text-slate-300 space-y-3 font-medium border-t border-white/10 pt-6"
+          >
+            <li class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+              1er juillet au 31 août
+            </li>
+            <li class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+              Saison estivale
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="bg-white rounded-3xl p-8 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all"
+        >
+          <span
+            class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-2 block"
+          >
+            Haute saison
+          </span>
+          <h3 class="text-2xl tracking-tight font-semibold text-slate-900 mb-2">
+            7 300€
+            <span class="text-base font-medium text-slate-500">/ semaine</span>
+          </h3>
+          <p class="text-sm text-slate-500 mb-6 font-medium">
+            1 042€ / jour - 7 nuits minimum
+          </p>
+          <ul
+            class="text-sm text-slate-600 space-y-3 font-medium border-t border-slate-100 pt-6"
+          >
+            <li class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+              2 décembre au 21 avril
+            </li>
+            <li class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+              Saison de ski
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6 mt-12">
+        <div class="bg-slate-50 rounded-2xl p-6 text-center">
+          <i
+            data-lucide="clock"
+            class="w-6 h-6 text-amber-500 mx-auto mb-3"
+            stroke-width="1.5"
+          ></i>
+          <h4 class="font-semibold text-slate-900 mb-1">Arrivée 16h</h4>
+          <p class="text-sm text-slate-500">Départ 10h</p>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-6 text-center">
+          <i
+            data-lucide="sparkles"
+            class="w-6 h-6 text-amber-500 mx-auto mb-3"
+            stroke-width="1.5"
+          ></i>
+          <h4 class="font-semibold text-slate-900 mb-1">Ménage 600€</h4>
+          <p class="text-sm text-slate-500">Sortie obligatoire</p>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-6 text-center">
+          <i
+            data-lucide="coffee"
+            class="w-6 h-6 text-amber-500 mx-auto mb-3"
+            stroke-width="1.5"
+          ></i>
+          <h4 class="font-semibold text-slate-900 mb-1">Petit-déjeuner</h4>
+          <p class="text-sm text-slate-500">16€/adulte - 12€/enfant</p>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-6 text-center">
+          <i
+            data-lucide="credit-card"
+            class="w-6 h-6 text-amber-500 mx-auto mb-3"
+            stroke-width="1.5"
+          ></i>
+          <h4 class="font-semibold text-slate-900 mb-1">Acompte 50%</h4>
+          <p class="text-sm text-slate-500">Solde à 30 jours</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avis Clients -->
+    <section
+      class="py-24 bg-slate-100 relative overflow-hidden rounded-[3rem] mx-6 mb-10"
+    >
+      <div
+        class="absolute inset-0 opacity-10"
+        style="background-image: radial-gradient(circle at 2px 2px, black 1px, transparent 0); background-size: 40px 40px;"
+      ></div>
+
+      <div class="max-w-4xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-12">
+          <span
+            class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-4 block"
+          >
+            Avis Clients
+          </span>
+          <h2
+            class="text-3xl md:text-4xl tracking-tight font-semibold text-slate-900"
+          >
+            Ce qu'ils en disent
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-3xl p-8 shadow-sm">
+            <div class="flex gap-1 text-amber-500 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+            </div>
+            <p class="text-base text-slate-600 italic leading-relaxed mb-6">
+              "Nous avons passé un séjour magnifique dans ce chalet de montagne
+              ! La vue est magnifique et le chalet très confortable. La cheminée
+              est très agréable et le bain nordique absolument génial pour
+              regarder les étoiles en pleine nuit ! Nous recommandons vivement."
+            </p>
+            <h4 class="text-lg tracking-tight font-semibold text-slate-900">
+              Alexis Guillemin
+            </h4>
+          </div>
+
+          <div class="bg-white rounded-3xl p-8 shadow-sm">
+            <div class="flex gap-1 text-amber-500 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-current"
+                stroke-width="1.5"
+              ></i>
+            </div>
+            <p class="text-base text-slate-600 italic leading-relaxed mb-6">
+              "Séjour inoubliable à Villard-Reculas, le chalet est sur les
+              pistes et on est sur le domaine de l'Alpe d'Huez en 10 minutes !
+              Les enfants étaient au cours de ski à l'ESF en 5 minutes, et nous
+              avons profité du bain nordique toute la semaine."
+            </p>
+            <h4 class="text-lg tracking-tight font-semibold text-slate-900">
+              Sophie Sakakini Poisson
+            </h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-7xl mx-auto px-6 py-24">
+      <div class="bg-[#0A261D] rounded-[2.5rem] p-8 md:p-12">
+        <div class="text-center mb-10">
+          <span
+            class="text-amber-500 text-xs font-semibold tracking-widest uppercase mb-2 block"
+          >
+            Contact
+          </span>
+          <h2
+            class="text-3xl md:text-4xl tracking-tight font-semibold text-white mb-4"
+          >
+            Contactez-nous
+          </h2>
+          <p class="text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            N'hésitez pas à nous contacter si vous avez besoin d'informations
+            supplémentaires sur la location du chalet ou sur les différentes
+            activités à faire autour de Villard-Reculas et de l'Alpe d'Huez.
+          </p>
+        </div>
+
+        <form class="max-w-3xl mx-auto grid gap-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block text-xs font-medium text-slate-300 mb-2 uppercase tracking-wider"
+              >
+                Nom*
+              </label>
+              <input
+                type="text"
+                placeholder="Votre nom"
+                class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-3 px-4 focus:outline-none focus:border-amber-500 font-medium placeholder:text-white/40"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-medium text-slate-300 mb-2 uppercase tracking-wider"
+              >
+                Email*
+              </label>
+              <input
+                type="email"
+                placeholder="Votre adresse email"
+                class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-3 px-4 focus:outline-none focus:border-amber-500 font-medium placeholder:text-white/40"
+              />
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block text-xs font-medium text-slate-300 mb-2 uppercase tracking-wider"
+              >
+                Date d'arrivée souhaitée*
+              </label>
+              <input
+                type="date"
+                class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-3 px-4 focus:outline-none focus:border-amber-500 font-medium [color-scheme:dark]"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-medium text-slate-300 mb-2 uppercase tracking-wider"
+              >
+                Date de départ*
+              </label>
+              <input
+                type="date"
+                class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-3 px-4 focus:outline-none focus:border-amber-500 font-medium [color-scheme:dark]"
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              class="block text-xs font-medium text-slate-300 mb-2 uppercase tracking-wider"
+            >
+              Message*
+            </label>
+            <textarea
+              rows="5"
+              placeholder="Votre message"
+              class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-3 px-4 focus:outline-none focus:border-amber-500 font-medium placeholder:text-white/40"
+            ></textarea>
+          </div>
+          <div class="text-center mt-4">
+            <button
+              type="submit"
+              class="bg-amber-500 text-[#0A261D] px-10 py-3.5 rounded-full text-base font-semibold hover:bg-amber-400 transition-colors"
+            >
+              Envoyer
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0A261D] text-slate-300 pt-20 pb-12 rounded-t-[3rem]">
+      <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-12 border-b border-white/10 pb-12"
+      >
+        <div>
+          <div class="flex items-center gap-2 text-white mb-6">
+            <i
+              data-lucide="mountain-snow"
+              class="w-8 h-8 text-amber-500"
+              stroke-width="1.5"
+            ></i>
+            <span class="text-xl tracking-tight font-semibold">
+              Le Yéti de Villard
+            </span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-8">
+            Société de location de chalet à Villard-Reculas, sur le domaine de
+            l'Alpe d'Huez. Un lieu d'exception pour vos vacances en famille ou
+            entre amis.
+          </p>
+          <div class="flex items-center gap-4">
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-amber-500 hover:text-[#0A261D] transition-colors"
+            >
+              <i data-lucide="facebook" class="w-4 h-4" stroke-width="1.5"></i>
+            </a>
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-amber-500 hover:text-[#0A261D] transition-colors"
+            >
+              <i data-lucide="instagram" class="w-4 h-4" stroke-width="1.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-lg tracking-tight font-semibold text-white mb-6">
+            Menu
+          </h4>
+          <ul class="space-y-4 text-sm font-medium text-slate-400">
+            <li>
+              <a
+                href="#caracteristiques"
+                class="hover:text-amber-500 transition-colors"
+              >
+                Caractéristiques
+              </a>
+            </li>
+            <li>
+              <a
+                href="#activites"
+                class="hover:text-amber-500 transition-colors"
+              >
+                Activités
+              </a>
+            </li>
+            <li>
+              <a href="#tarifs" class="hover:text-amber-500 transition-colors">
+                Tarifs
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="hover:text-amber-500 transition-colors">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg tracking-tight font-semibold text-white mb-6">
+            Nous contacter
+          </h4>
+          <ul class="space-y-4 text-sm font-medium text-slate-400">
+            <li class="flex items-start gap-3">
+              <i
+                data-lucide="map-pin"
+                class="w-5 h-5 text-amber-500 shrink-0"
+                stroke-width="1.5"
+              ></i>
+              <span>
+                Villard-Reculas
+                <br />
+                Domaine de l'Alpe d'Huez, France
+              </span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i
+                data-lucide="mail"
+                class="w-5 h-5 text-amber-500 shrink-0"
+                stroke-width="1.5"
+              ></i>
+              <span>contact@yetidevillard.fr</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-500"
+      >
+        <p>© 2024 Le Yéti de Villard. Tous droits réservés.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-white transition-colors">
+            Mentions légales
+          </a>
+          <a href="#" class="hover:text-white transition-colors">
+            Politique de confidentialité
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

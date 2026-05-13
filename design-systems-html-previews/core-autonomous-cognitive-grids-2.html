@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core — Autonomous Cognitive Grids</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+</head>
+<body class="dark bg-[#050505] text-zinc-300 font-sans antialiased relative min-h-screen overflow-x-hidden selection:bg-indigo-500/30 selection:text-white flex flex-col items-center" style="font-family: 'Inter', sans-serif; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 16px);">
+
+    <!-- WebGL Fullscreen Laser Core & Smokes -->
+    <canvas id="laser-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 mix-blend-screen opacity-80"></canvas>
+
+    <!-- Framed Grid Master Container -->
+    <div class="relative w-full max-w-6xl mx-auto border-x border-white/[0.06] min-h-screen flex flex-col z-20">
+
+        <!-- Navigation Grid Cell -->
+        <div class="relative w-full border-b border-white/[0.06] flex justify-center py-6 px-4 md:px-8">
+            <!-- Grid Corner L-Brackets -->
+            <div class="absolute -bottom-px -left-px w-3 h-3 border-b border-l border-zinc-500/50"></div>
+            <div class="absolute -bottom-px -right-px w-3 h-3 border-b border-r border-zinc-500/50"></div>
+
+            <header class="w-full flex justify-between items-center">
+                <!-- Skeuomorphic Brand Badge -->
+                <div class="p-[1px] rounded-xl bg-gradient-to-b from-white/15 to-transparent shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                    <div class="flex items-center gap-2.5 py-2 px-3.5 rounded-[11px] bg-gradient-to-b from-[#1a1a1a] to-[#0c0c0c] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),_inset_0_-1px_2px_rgba(0,0,0,0.6)] cursor-pointer group">
+                        <iconify-icon icon="solar:cpu-bolt-linear" width="18" stroke-width="1.5" class="text-indigo-500 group-hover:text-indigo-400 transition-colors drop-shadow-[0_0_8px_rgba(99,102,241,0.6)]"></iconify-icon>
+                        <span class="font-normal text-sm tracking-tight text-zinc-200 drop-shadow-md">Core</span>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-10">
+                    <a href="#" class="text-xs text-zinc-400 hover:text-zinc-100 transition-colors drop-shadow-sm">Topology</a>
+                    <a href="#" class="text-xs text-zinc-400 hover:text-zinc-100 transition-colors drop-shadow-sm">Nodes</a>
+                    <a href="#" class="text-xs text-zinc-400 hover:text-zinc-100 transition-colors drop-shadow-sm">Assets</a>
+                    <a href="#" class="text-xs text-zinc-400 hover:text-zinc-100 transition-colors drop-shadow-sm">Observability</a>
+                </nav>
+
+                <!-- Skeuomorphic Primary Button -->
+                <button class="relative group rounded-lg p-[1px] bg-gradient-to-b from-zinc-300 to-zinc-600 drop-shadow-lg transition-transform active:scale-95">
+                    <div class="bg-gradient-to-b from-zinc-100 to-zinc-300 text-zinc-900 rounded-[7px] py-1.5 px-5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),_inset_0_-1px_1px_rgba(0,0,0,0.2)] flex items-center justify-center font-normal text-xs">
+                        Initialize Core
+                    </div>
+                </button>
+            </header>
+        </div>
+
+        <!-- Hero Grid Cell -->
+        <main class="relative w-full border-b border-white/[0.06] flex flex-col items-center text-center py-24 md:py-32 px-4 md:px-8">
+            <!-- Grid Corner L-Brackets -->
+            <div class="absolute -bottom-px -left-px w-3 h-3 border-b border-l border-zinc-500/50"></div>
+            <div class="absolute -bottom-px -right-px w-3 h-3 border-b border-r border-zinc-500/50"></div>
+
+            <!-- Skeuomorphic Status Indicator -->
+            <div class="p-[1px] rounded-full bg-gradient-to-b from-white/10 to-transparent mb-10 shadow-[0_4px_10px_rgba(0,0,0,0.4)]">
+                <div class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-[#1c1c1c] to-[#0a0a0a] px-3.5 py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),_inset_0_-1px_2px_rgba(0,0,0,0.5)]">
+                    <div class="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_0_8px_2px_rgba(99,102,241,0.8)] animate-pulse"></div>
+                    <span class="text-xs text-zinc-400 tracking-wide drop-shadow-sm">Kernel 5.1 Online</span>
+                </div>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-zinc-100 leading-[1.1] max-w-4xl drop-shadow-md">
+                Architecture engineered for <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(to bottom, #ffffff, #888888);">autonomous cognitive grids</span>
+            </h1>
+
+            <p class="mt-8 text-sm md:text-base text-zinc-400 max-w-2xl leading-relaxed font-light drop-shadow-sm">
+                Deploy self-optimizing intelligent agents within your isolated environments. A robust, state-preserving network designed for seamless model orchestration and high-speed execution.
+            </p>
+
+            <div class="mt-12 flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto">
+                <!-- Skeuomorphic Primary Action -->
+                <button class="w-full sm:w-auto relative group rounded-lg p-[1px] bg-gradient-to-b from-zinc-200 to-zinc-500 drop-shadow-xl transition-transform active:scale-95">
+                    <div class="bg-gradient-to-b from-zinc-50 to-zinc-300 text-zinc-950 rounded-[7px] py-2.5 px-8 shadow-[inset_0_1px_2px_rgba(255,255,255,1),_inset_0_-1px_2px_rgba(0,0,0,0.2)] flex items-center justify-center font-normal text-sm">
+                        Deploy Agent
+                    </div>
+                </button>
+
+                <!-- Skeuomorphic Secondary Action -->
+                <button class="w-full sm:w-auto relative group rounded-lg p-[1px] bg-gradient-to-b from-white/15 to-white/5 drop-shadow-lg transition-transform active:scale-95">
+                    <div class="bg-gradient-to-b from-[#222] to-[#0f0f0f] text-zinc-300 rounded-[7px] py-2.5 px-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),_inset_0_-1px_2px_rgba(0,0,0,0.6)] flex items-center justify-center gap-2 text-sm font-normal">
+                        Inspect System
+                        <iconify-icon icon="solar:arrow-right-up-linear" width="16" stroke-width="1.5" class="text-zinc-500 group-hover:text-zinc-300 transition-colors"></iconify-icon>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+        <!-- Trust Grid Cell -->
+        <div class="relative w-full border-b border-white/[0.06] flex flex-col items-center py-16 px-4">
+            <!-- Grid Corner L-Brackets -->
+            <div class="absolute -bottom-px -left-px w-3 h-3 border-b border-l border-zinc-500/50"></div>
+            <div class="absolute -bottom-px -right-px w-3 h-3 border-b border-r border-zinc-500/50"></div>
+
+            <p class="text-xs text-zinc-500 mb-8 uppercase tracking-[0.2em] font-normal drop-shadow-sm">Deployed across secure environments</p>
+            <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-700">
+                <div class="flex items-center gap-2.5 text-zinc-400 drop-shadow-md"><iconify-icon icon="solar:server-minimalistic-linear" width="20" stroke-width="1.5"></iconify-icon><span class="text-xs font-normal tracking-tight">Vanguard</span></div>
+                <div class="flex items-center gap-2.5 text-zinc-400 drop-shadow-md"><iconify-icon icon="solar:database-linear" width="20" stroke-width="1.5"></iconify-icon><span class="text-xs font-normal tracking-tight">Onyx</span></div>
+                <div class="flex items-center gap-2.5 text-zinc-400 drop-shadow-md"><iconify-icon icon="solar:shield-network-linear" width="20" stroke-width="1.5"></iconify-icon><span class="text-xs font-normal tracking-tight">Aegis</span></div>
+                <div class="flex items-center gap-2.5 text-zinc-400 drop-shadow-md"><iconify-icon icon="solar:code-circle-linear" width="20" stroke-width="1.5"></iconify-icon><span class="text-xs font-normal tracking-tight">Syntax</span></div>
+                <div class="flex items-center gap-2.5 text-zinc-400 drop-shadow-md"><iconify-icon icon="solar:box-linear" width="20" stroke-width="1.5"></iconify-icon><span class="text-xs font-normal tracking-tight">Hyperion</span></div>
+            </div>
+        </div>
+
+        <!-- Command Interface Grid Cell -->
+        <section class="relative w-full flex flex-col items-center py-24 px-4 md:px-12">
+
+            <!-- Structural Background Glow for Terminal -->
+            <div class="absolute inset-0 pointer-events-none opacity-[0.15]" style="background: radial-gradient(circle at center, rgba(99,102,241,0.5) 0%, transparent 60%); filter: blur(50px);"></div>
+
+            <!-- Skeuomorphic Terminal Frame with Border Gradient -->
+            <div class="w-full max-w-4xl p-[1px] rounded-xl bg-gradient-to-b from-white/20 via-white/5 to-transparent shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] relative z-10">
+
+                <!-- Inner Terminal Body -->
+                <div class="rounded-[11px] bg-gradient-to-b from-[#181818] to-[#080808] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),_inset_0_-2px_4px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col">
+
+                    <!-- Top Reflective Highlight -->
+                    <div class="absolute top-0 left-10 right-10 h-[1px] opacity-60" style="background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent); box-shadow: 0 0 12px 1px rgba(99, 102, 241, 0.6);"></div>
+
+                    <!-- Skeuomorphic Terminal Header -->
+                    <div class="w-full h-11 border-b border-[#000] bg-gradient-to-b from-[#242424] to-[#161616] flex items-center px-5 justify-between select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+                        <div class="flex items-center gap-4">
+                            <!-- Carved Window Controls -->
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-gradient-to-b from-[#333] to-[#111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),_0_1px_0_rgba(255,255,255,0.1)] border border-[#000]"></div>
+                                <div class="w-3 h-3 rounded-full bg-gradient-to-b from-[#333] to-[#111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),_0_1px_0_rgba(255,255,255,0.1)] border border-[#000]"></div>
+                                <div class="w-3 h-3 rounded-full bg-gradient-to-b from-[#333] to-[#111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),_0_1px_0_rgba(255,255,255,0.1)] border border-[#000]"></div>
+                            </div>
+                            <div class="h-4 w-px bg-white/5 shadow-[1px_0_0_rgba(0,0,0,0.5)]"></div>
+                            <div class="flex items-center gap-2.5">
+                                <iconify-icon icon="solar:terminal-linear" width="14" stroke-width="1.5" class="text-zinc-500 drop-shadow-sm"></iconify-icon>
+                                <span class="text-xs text-zinc-400 font-normal tracking-widest uppercase drop-shadow-md" style="font-family: 'JetBrains Mono', monospace;">core-daemon --tty</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-zinc-600 drop-shadow-sm">
+                            <iconify-icon icon="solar:maximize-square-minimalistic-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Terminal Console Content -->
+                    <div class="w-full p-6 text-xs md:text-sm leading-relaxed overflow-x-auto text-zinc-300 shadow-[inset_0_10px_20px_rgba(0,0,0,0.4)]" style="font-family: 'JetBrains Mono', monospace;">
+                        <!-- Execution Block 1 -->
+                        <div class="flex items-center group">
+                            <span class="text-indigo-500 mr-3 drop-shadow-[0_0_5px_rgba(99,102,241,0.6)]">❯</span>
+                            <span class="text-zinc-100 drop-shadow-sm">core pull secure-protocols</span>
+                        </div>
+                        <div class="text-zinc-500 pl-5 mt-1.5 drop-shadow-sm">Authenticating zero-trust handshake...</div>
+                        <div class="pl-5 mt-1 text-zinc-400 flex items-center gap-2 drop-shadow-sm">
+                            <div class="w-1 h-1 rounded-full bg-zinc-600 shadow-[inset_0_1px_1px_rgba(0,0,0,0.5)]"></div>
+                            Synchronizing cognitive shards (3.8GB)
+                        </div>
+                        <div class="text-zinc-300 pl-5 mt-1.5 flex items-center gap-2">
+                            <iconify-icon icon="solar:check-circle-linear" width="14" class="text-emerald-500 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]"></iconify-icon>
+                            <span class="drop-shadow-sm">secure-protocols verified.</span>
+                        </div>
+
+                        <!-- Execution Block 2 -->
+                        <div class="flex items-center mt-6 group">
+                            <span class="text-indigo-500 mr-3 drop-shadow-[0_0_5px_rgba(99,102,241,0.6)]">❯</span>
+                            <span class="text-zinc-100 drop-shadow-sm">core launch agent --mode deep-learn --persistence true</span>
+                        </div>
+                        <div class="text-zinc-500 pl-5 mt-1.5 flex justify-between max-w-md drop-shadow-sm">
+                            <span>Indexing synaptic weights...</span>
+                            <span>[1.8s]</span>
+                        </div>
+                        <div class="pl-5 mt-1 drop-shadow-sm">
+                            <span class="text-zinc-500">Memory allocation:</span>
+                            <span class="text-zinc-300"> 2.4M tokens</span>
+                        </div>
+                        <div class="pl-5 mt-1">
+                            <span class="text-zinc-500 drop-shadow-sm">Execution bounds:</span>
+                            <span class="text-indigo-400 drop-shadow-[0_0_6px_rgba(99,102,241,0.5)]"> isolated</span>
+                        </div>
+
+                        <!-- Execution Block 3 -->
+                        <div class="flex items-center mt-6 group">
+                            <span class="text-indigo-500 mr-3 drop-shadow-[0_0_5px_rgba(99,102,241,0.6)]">❯</span>
+                            <span class="text-zinc-100 drop-shadow-sm">core run "optimize operational bandwidth"</span>
+                        </div>
+                        <div class="text-zinc-500 pl-5 mt-1.5 drop-shadow-sm">Mapping infrastructure topography...</div>
+                        <div class="text-zinc-400 pl-5 mt-1 drop-shadow-sm">Distributing intelligent tasks at 35,000 ops/s</div>
+
+                        <!-- Skeuomorphic Inline Alert -->
+                        <div class="pl-5 mt-3">
+                            <div class="p-[1px] rounded-md bg-gradient-to-b from-white/10 to-transparent inline-block max-w-md w-full">
+                                <div class="bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] rounded-[5px] p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),_inset_0_-1px_2px_rgba(0,0,0,0.5),_0_4px_6px_rgba(0,0,0,0.3)]">
+                                    <div class="flex items-center gap-2 text-zinc-200 mb-1.5">
+                                        <iconify-icon icon="solar:bolt-linear" width="14" class="text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]"></iconify-icon>
+                                        <span class="text-xs drop-shadow-sm">System Optimization Complete</span>
+                                    </div>
+                                    <div class="text-zinc-500 text-xs drop-shadow-sm">Realigned 12 routes across 4 clusters. Latency decreased by 42%.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pulsing Cursor -->
+                        <div class="flex items-center mt-6">
+                            <span class="text-indigo-500 mr-3 drop-shadow-[0_0_5px_rgba(99,102,241,0.6)]">❯</span>
+                            <span class="w-2 h-[18px] bg-zinc-300 animate-pulse inline-block shadow-[0_0_8px_rgba(255,255,255,0.4)]"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- WebGL Laser & Smoke Skill ---
+        function initLaser() {
+            const canvas = document.getElementById('laser-canvas');
+            const gl = canvas.getContext('webgl', { alpha: true });
+            if (!gl) return;
+
+            const vsSource = `
+                attribute vec2 position;
+                void main() { gl_Position = vec4(position, 0.0, 1.0); }
+            `;
+
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                float random(vec2 st) { return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123); }
+                float noise(vec2 st) {
+                    vec2 i = floor(st); vec2 f = fract(st);
+                    float a = random(i); float b = random(i + vec2(1.0, 0.0));
+                    float c = random(i + vec2(0.0, 1.0)); float d = random(i + vec2(1.0, 1.0));
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                }
+                float fbm(vec2 st) {
+                    float v = 0.0; float a = 0.5; vec2 shift = vec2(100.0);
+                    mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.50));
+                    for (int i = 0; i < 4; ++i) {
+                        v += a * noise(st); st = rot * st * 2.0 + shift; a *= 0.5;
+                    }
+                    return v;
+                }
+
+                void main() {
+                    vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / u_resolution.y;
+
+                    float d = abs(uv.x);
+
+                    // Core beam structure
+                    float core = 0.001 / max(d, 0.0001);
+
+                    // Soft Halo
+                    float halo = exp(-d * 18.0) * 0.5;
+                    float pulse = 0.85 + 0.15 * sin(u_time * 1.5);
+                    halo *= pulse;
+
+                    // Drifting volumetric smoke
+                    vec2 smokeUv = uv * vec2(2.5, 1.2) - vec2(0.0, u_time * 0.1);
+                    float n = fbm(smokeUv * 4.0);
+                    float smokeMask = exp(-d * 3.5);
+                    float smoke = smoothstep(0.1, 0.9, n) * smokeMask * 0.8;
+
+                    // Indigo color structure
+                    vec3 color = vec3(0.388, 0.400, 0.945); // #6366f1
+                    vec3 finalColor = color * (halo + smoke) + vec3(0.95, 0.95, 1.0) * core * 0.9;
+
+                    // Fade out dramatically towards edges and bottom
+                    float verticalFade = smoothstep(-0.8, 0.6, uv.y + 0.3);
+                    finalColor *= verticalFade;
+
+                    gl_FragColor = vec4(finalColor, verticalFade * 0.8);
+                }
+            `;
+
+            function compileShader(type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            }
+
+            const program = gl.createProgram();
+            gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+            gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1, -1,  1, -1,  -1, 1,
+                -1,  1,  1, -1,   1, 1
+            ]), gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(program, 'position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const resLoc = gl.getUniformLocation(program, 'u_resolution');
+            const timeLoc = gl.getUniformLocation(program, 'u_time');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform2f(resLoc, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            let startTime = performance.now();
+            function render(now) {
+                gl.uniform1f(timeLoc, (now - startTime) * 0.001);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initLaser();
+        });
+    </script>
+</body>
+</html>

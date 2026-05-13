@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>AfterWordsAI Deck</title><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="">
+  <div class="aw-deck">
+  <style>
+    .aw-deck {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050505;
+      color: #fff;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+
+    .aw-slide {
+      min-height: 680px;
+      padding: 70px;
+      display: none;
+      position: relative;
+    }
+
+    .aw-slide.active { display: block; }
+
+    .aw-dark {
+      background:
+        radial-gradient(circle at top right, rgba(90,200,255,.25), transparent 35%),
+        linear-gradient(135deg, #050505, #111);
+    }
+
+    .aw-light {
+      background:
+        radial-gradient(circle at top right, rgba(90,200,255,.22), transparent 35%),
+        linear-gradient(135deg, #ffffff, #eef8ff);
+      color: #080808;
+    }
+
+    .aw-logo {
+      position: absolute;
+      right: 55px;
+      top: 45px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #60cfff;
+    }
+
+    .aw-label {
+      color: #60cfff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 76px;
+      line-height: .95;
+      margin: 0 0 25px;
+      letter-spacing: -3px;
+    }
+
+    h2 {
+      font-size: 46px;
+      line-height: 1.05;
+      margin: 0 0 20px;
+      letter-spacing: -1.5px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.45;
+      margin: 0;
+      max-width: 780px;
+    }
+
+    .aw-blue { color: #60cfff; }
+
+    .aw-hero-left,
+    .aw-center-left {
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 760px;
+      padding-top: 30px;
+    }
+
+    .aw-center-left p {
+      font-size: 24px;
+      line-height: 1.5;
+    }
+
+    .aw-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .aw-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 45px;
+    }
+
+    .aw-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .aw-light .aw-card {
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 16px 40px rgba(0,0,0,.08);
+    }
+
+    .aw-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: #60cfff;
+      margin-bottom: 10px;
+    }
+
+    .aw-small {
+      font-size: 15px;
+      opacity: .78;
+      line-height: 1.45;
+    }
+
+    .aw-card ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .aw-card li {
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      opacity: .82;
+    }
+
+    .aw-wide-card {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+    }
+
+    .aw-list {
+      margin-top: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .aw-list div {
+      font-size: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .aw-light .aw-list div {
+      border-bottom: 1px solid rgba(0,0,0,.10);
+    }
+
+    .aw-chart {
+      margin-top: 45px;
+      height: 250px;
+      display: flex;
+      align-items: flex-end;
+      gap: 26px;
+    }
+
+    .aw-bar {
+      flex: 1;
+      background: linear-gradient(180deg, #60cfff, #0b8fc6);
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      min-height: 35px;
+    }
+
+    .aw-bar span {
+      position: absolute;
+      top: -34px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-weight: 800;
+      color: #080808;
+    }
+
+    .aw-bar label {
+      position: absolute;
+      bottom: -34px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .aw-win-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .aw-win-strip {
+      width: 100%;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 20px;
+      padding: 22px 28px;
+      box-shadow: 0 14px 32px rgba(0,0,0,.08);
+      font-size: 18px;
+      line-height: 1.45;
+      color: #202020;
+    }
+
+    .aw-win-strip b {
+      color: #080808;
+      font-weight: 800;
+    }
+
+    .aw-pill-row {
+      margin-top: 35px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .aw-pill {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid rgba(96,207,255,.45);
+      border-radius: 999px;
+      color: #60cfff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .aw-summary-note {
+      text-align: center;
+      color: #fff;
+      font-size: 18px;
+      margin-top: 24px;
+      opacity: .9;
+    }
+
+    .aw-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #050505;
+      padding: 18px 30px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .aw-nav button {
+      background: #60cfff;
+      color: #050505;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .aw-progress {
+      color: #fff;
+      font-size: 14px;
+      opacity: .75;
+    }
+
+    @media(max-width: 800px) {
+      .aw-slide { padding: 40px 28px; min-height: 720px; }
+      h1 { font-size: 52px; }
+      h2 { font-size: 34px; }
+      .aw-grid-3, .aw-grid-2 { grid-template-columns: 1fr; }
+      .aw-wide-card { grid-column: auto; }
+      .aw-logo { right: 28px; top: 28px; }
+      .aw-win-strip { font-size: 16px; }
+    }
+  </style>
+
+  <section class="aw-slide aw-dark active">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-hero-left">
+      <div class="aw-label"></div>
+      <h1 class="">No Work<br><span class="aw-blue">AfterWords.</span></h1>
+      <p>AfterWordsAI turns every meeting into ready-to-send emails, executive reports, action plans, and research documents within minutes.</p>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-light">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-center-left">
+      <div class="aw-label">What We Are</div>
+      <h2>The goal</h2>
+      <p>Our goal at AfterWordsAI is to eliminates the manual work that happens after every meeting by automatically generating polished, ready-to-use business outputs with no prompting required.</p>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-dark">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Market Problem</div>
+    <h2>Meetings create work after the meeting.</h2>
+
+    <div class="aw-grid-3">
+      <div class="aw-card">
+        <div class="aw-number">01</div>
+        <h3>Capture Friction</h3>
+        <ul>
+          <li>Take notes or actively listen</li>
+          <li>Miss important context</li>
+          <li>Lose details after the meeting</li>
+        </ul>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">02</div>
+        <h3>Delayed Follow-Up</h3>
+        <ul>
+          <li>Write emails manually</li>
+          <li>Assign owners later</li>
+          <li>Delay action and accountability</li>
+        </ul>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">03</div>
+        <h3>Research Drag</h3>
+        <ul>
+          <li>Research issues after meetings</li>
+          <li>Build reports from scratch</li>
+          <li>Slow down decisions</li>
+        </ul>
+      </div>
+
+      <div class="aw-card aw-wide-card">
+        <h3>Estimated Time Wasted Per Person</h3>
+        <ul>
+          <li><b>Notes cleanup:</b> 10–15 minutes per meeting</li>
+          <li><b>Follow-up email:</b> 10–20 minutes per meeting</li>
+          <li><b>Action tracking:</b> 10–15 minutes per meeting</li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-light">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Market Demand</div>
+    <h2>A fast-growing market looking beyond notes.</h2>
+    <p>The AI meeting assistant category is projected to grow from <b>$3.47B in 2025</b> to <b>$21.48B by 2033</b>.</p>
+
+    <div class="aw-chart">
+      <div class="aw-bar" style="height:55px;"><span>$3.47B</span><label>2025</label></div>
+      <div class="aw-bar" style="height:115px;"><span>$8B+</span><label>2028</label></div>
+      <div class="aw-bar" style="height:230px;"><span>$21.48B</span><label>2033</label></div>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-dark">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Solution</div>
+    <h2>AfterWordsAI generates the work, not just the notes.</h2>
+    <p>After the meeting ends, AfterWordsAI automatically produces a complete business output suite.</p>
+
+    <div class="aw-list">
+      <div>✓ Executive-ready meeting report</div>
+      <div>✓ Client-facing and internal follow-up emails</div>
+      <div>✓ Action plan with owners, deadlines, and priorities</div>
+      <div>✓ Research brief for problems raised during the meeting</div>
+      <div>✓ Strategic, brainstorming questions, risks, and next-step AI suggestions</div>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-light">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Why Afterwords</div>
+    <h2>Built for corporate outcomes.</h2>
+
+    <div class="aw-grid-3">
+      <div class="aw-card">
+        <div class="aw-number">1</div>
+        <h3>Workflow</h3>
+        <p class="aw-small">From conversation to execution-ready documentation in one automated process.</p>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">4+</div>
+        <h3>Output Types</h3>
+        <p class="aw-small">Reports, emails, action plans, research briefs, and strategic questions.</p>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">2 min</div>
+        <h3>Speed</h3>
+        <p class="aw-small">Structured outputs generated within minutes after the meeting.</p>
+      </div>
+    </div>
+
+    <div class="aw-win-stack">
+      <div class="aw-win-strip">
+        <b>No Prompting Required:</b> AfterWordsAI automatically understands the meeting and generates the right business outputs without user input.
+      </div>
+
+      <div class="aw-win-strip">
+        <b>Executive-Ready Format:</b> Decisions, owners, risks, deadlines, and implications are structured so teams can act immediately.
+      </div>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-dark">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Universal Use </div>
+    <h2>Useful at every level of a company.</h2>
+
+    <div class="aw-grid-2">
+      <div class="aw-card">
+        <h3>Executives &amp; Leaders</h3>
+        <ul>
+          <li>See key decisions quickly</li>
+          <li>Review risks and implications</li>
+          <li>Use leadership-ready reports</li>
+        </ul>
+      </div>
+
+      <div class="aw-card">
+        <h3>Managers &amp; Operators</h3>
+        <ul>
+          <li>Track action items</li>
+          <li>Assign owners and deadlines</li>
+          <li>Improve follow-through</li>
+        </ul>
+      </div>
+
+      <div class="aw-card">
+        <h3>Sales &amp; Client Teams</h3>
+        <ul>
+          <li>Send faster follow-ups</li>
+          <li>Confirm client decisions</li>
+          <li>Improve professional communication</li>
+        </ul>
+      </div>
+
+      <div class="aw-card">
+        <h3>Consultants &amp; Advisors</h3>
+        <ul>
+          <li>Create executive reports</li>
+          <li>Build research-backed documents</li>
+          <li>Reduce manual admin work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-light">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Growth Forecast</div>
+    <h2>Focused enterprise growth target.</h2>
+
+    <div class="aw-grid-3">
+      <div class="aw-card">
+        <div class="aw-number">3</div>
+        <h3>Year 1 Enterprises</h3>
+        <p class="aw-small">Initial enterprise adoption through pilots and high-value meeting workflows.</p>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">500</div>
+        <h3>Year 1 Users</h3>
+        <p class="aw-small">Early adoption across enterprise teams, leadership groups, and client-facing roles.</p>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">12 mo.</div>
+        <h3>First-Year Focus</h3>
+        <p class="aw-small">Build proof, refine product-market fit, and repeat the sales motion.</p>
+      </div>
+    </div>
+
+    <div class="aw-grid-3">
+      <div class="aw-card">
+        <div class="aw-number">6–8</div>
+        <h3>Year 5 Enterprises</h3>
+        <p class="aw-small">Expanded enterprise footprint across repeatable corporate use cases.</p>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">3K–5K</div>
+        <h3>Year 5 Users</h3>
+        <p class="aw-small">Projected users across leadership, sales, consulting, operations, and client-service teams.</p>
+      </div>
+
+      <div class="aw-card">
+        <div class="aw-number">5 yr.</div>
+        <h3>Growth Horizon</h3>
+        <p class="aw-small">Scale through templates, enterprise adoption, and standardized post-meeting workflows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="aw-slide aw-dark">
+    <div class="aw-logo">AfterWordsAI</div>
+    <div class="aw-label">Summary</div>
+    <h2>The meeting ends.<br><span class="aw-blue">The work is already done.</span></h2>
+    <p>AfterWordsAI helps companies reduce post-meeting admin, improve accountability, accelerate decisions, and turn conversations into professional business outputs instantly.</p>
+
+    <div class="aw-pill-row">
+      <span class="aw-pill">d.sieto@afterwordsai.net</span>
+      <span class="aw-pill">k.stoyanov@afterwordsai.net</span>
+      
+    </div>
+
+    <div class="aw-summary-note">
+      
+    </div>
+  </section>
+
+  <div class="aw-nav">
+    <button onclick="awMove(-1)">Back</button>
+    <div class="aw-progress"><span id="awCurrent">1</span> / <span id="awTotal">9</span></div>
+    <button onclick="awMove(1)" class="">Next</button>
+  </div>
+
+  <script>
+    let awIndex = 0;
+    const awSlides = document.querySelectorAll('.aw-slide');
+    document.getElementById('awTotal').textContent = awSlides.length;
+
+    function awShow(index) {
+      awSlides.forEach(slide => slide.classList.remove('active'));
+      awSlides[index].classList.add('active');
+      document.getElementById('awCurrent').textContent = index + 1;
+    }
+
+    function awMove(step) {
+      awIndex = (awIndex + step + awSlides.length) % awSlides.length;
+      awShow(awIndex);
+    }
+  </script>
+</div>
+
+
+```
+</body></html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Compute Cluster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="font-sans antialiased text-slate-100 min-h-screen flex flex-col" style="background: linear-gradient(180deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);">
+
+    <!-- Main Structural Container -->
+    <div class="max-w-6xl mx-auto w-full flex-grow flex flex-col border-x border-slate-800/80 relative bg-slate-950/20 backdrop-blur-[2px]">
+
+        <!-- Top Corner Squares -->
+        <div class="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+        <div class="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+
+        <!-- Header Section -->
+        <header class="pt-24 pb-20 px-6 text-center border-b border-slate-800/80 relative z-10">
+            <h1 class="text-5xl md:text-6xl font-light tracking-tight text-white max-w-3xl mx-auto leading-tight">
+                The genesis of <br> quantum computation
+            </h1>
+
+            <!-- Header Bottom Corner Squares -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="border-b border-slate-800/80 relative z-10 bg-slate-900/40">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-800/80 text-center">
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-light text-slate-50 tracking-tight">1,400+</div>
+                    <div class="text-sm text-slate-400 max-w-[160px] leading-relaxed">
+                        active superconducting qubits
+                    </div>
+                    <!-- Internal Grid Intersection Square -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-light text-slate-100 tracking-tight">
+                        8.6<span class="text-fuchsia-400/80 font-extralight ml-1 text-3xl">EFLOPS</span>
+                    </div>
+                    <div class="text-sm text-slate-400 max-w-[160px] leading-relaxed">
+                        sustained processing capability
+                    </div>
+                    <!-- Internal Grid Intersection Square -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6 relative">
+                    <div class="text-4xl font-light text-slate-200 tracking-tight">0.0001%</div>
+                    <div class="text-sm text-slate-400 max-w-[160px] leading-relaxed">
+                        hardware coherence error rate
+                    </div>
+                    <!-- Internal Grid Intersection Square -->
+                    <div class="hidden lg:block absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-3 py-14 px-6">
+                    <div class="text-4xl font-light text-slate-300 tracking-tight">850B+</div>
+                    <div class="text-sm text-slate-400 max-w-[160px] leading-relaxed">
+                        system states simulated per second
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Stats Bottom Corner Squares -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+        </section>
+
+        <!-- Animation Section -->
+        <main class="flex-grow relative overflow-hidden min-h-[500px]">
+
+            <!-- Controls -->
+            <div class="absolute top-6 right-6 flex gap-2 z-20">
+                <button id="pauseBtn" class="w-8 h-8 flex items-center justify-center bg-slate-900/60 hover:bg-slate-800/80 backdrop-blur-md border border-slate-700/50 rounded text-slate-300 transition-all cursor-pointer" aria-label="Pause execution">
+                    <iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center bg-slate-900/60 hover:bg-slate-800/80 backdrop-blur-md border border-slate-700/50 rounded text-slate-300 transition-all cursor-pointer" aria-label="Engine settings">
+                    <iconify-icon icon="solar:settings-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Canvas Container -->
+            <canvas id="computeCanvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
+
+            <!-- Bottom Corner Squares -->
+            <div class="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+            <div class="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-fuchsia-500/70 z-20"></div>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('computeCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width, height;
+        let particles = [];
+        let isPlaying = true;
+        let animationFrameId;
+
+        function resize() {
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            initParticles();
+        }
+
+        class QuantumState {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                // Expanding upwards and outwards like a quantum computing tree
+                this.angle = Math.PI + (Math.random() * Math.PI);
+                if (Math.random() > 0.4) {
+                    this.angle = Math.PI * 1.35 + (Math.random() * Math.PI * 0.3);
+                }
+
+                this.speed = 0.8 + Math.random() * 3.0;
+                this.distance = initial ? Math.random() * (height * 1.2) : Math.random() * 30;
+                this.maxLength = 10 + Math.random() * 150;
+                this.length = 0;
+                this.alpha = 0;
+            }
+
+            update() {
+                this.distance += this.speed;
+                this.length = Math.min(this.maxLength, this.distance * 0.9);
+
+                const normalizedDist = this.distance / (height * 1.2);
+                this.alpha = Math.min(1, this.distance / 80) * Math.max(0, 1 - normalizedDist);
+
+                if (this.distance > height * 1.4) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                const originX = width / 2;
+                const originY = height + 40;
+
+                const startX = originX + Math.cos(this.angle) * this.distance;
+                const startY = originY + Math.sin(this.angle) * this.distance;
+                const endX = originX + Math.cos(this.angle) * (this.distance + this.length);
+                const endY = originY + Math.sin(this.angle) * (this.distance + this.length);
+
+                // Depth effect tailored for a dark neon look
+                const distRatio = Math.min(1, this.distance / height);
+                const hue = 260 + (distRatio * 60); // Shifts from deep purple to neon pink
+                const lightness = 50 + (distRatio * 30); // Brightens dramatically as it comes closer
+
+                const color = `hsla(${hue}, 95%, ${lightness}%, ${this.alpha})`;
+                const tailColor = `hsla(${hue}, 95%, ${Math.max(10, lightness - 20)}%, ${this.alpha * 0.02})`;
+
+                ctx.beginPath();
+                const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+                gradient.addColorStop(0, tailColor);
+                gradient.addColorStop(1, color);
+
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 0.5 + (distRatio * 2.5); // Emphasize closer threads
+                ctx.stroke();
+
+                // Leading node representing a qubit state
+                ctx.beginPath();
+                ctx.arc(endX, endY, 0.5 + (distRatio * 2), 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${hue}, 100%, ${lightness + 15}%, ${this.alpha * 1.2})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 120 : 350;
+            for(let i=0; i<particleCount; i++) {
+                particles.push(new QuantumState());
+            }
+        }
+
+        function animate() {
+            if (!isPlaying) return;
+
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(animationFrameId);
+            resize();
+            if(isPlaying) animate();
+        });
+
+        resize();
+        animate();
+
+        const pauseBtn = document.getElementById('pauseBtn');
+        pauseBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                pauseBtn.innerHTML = '<iconify-icon icon="solar:pause-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+                animate();
+            } else {
+                pauseBtn.innerHTML = '<iconify-icon icon="solar:play-linear" width="16" height="16" style="stroke-width: 1.5;"></iconify-icon>';
+                cancelAnimationFrame(animationFrameId);
+            }
+        });
+    </script>
+</body>
+</html>

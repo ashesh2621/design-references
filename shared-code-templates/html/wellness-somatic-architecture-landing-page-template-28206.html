@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en"><head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BODY RHYTHM | Somatic Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+:root {
+--bg: #0f0e0e;
+--surface: #1a1919;
+--text-main: #e0dedb;
+--text-muted: #757370;
+--accent: #cd5c45;
+--accent-soft: #a89f91;
+--font-display: 'Syne', sans-serif;
+--font-body: 'Cormorant Garamond', serif;
+--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+background-color: transparent;
+color: var(--text-main);
+font-family: var(--font-body);
+font-size: 18px;
+overflow-x: hidden;
+cursor: none;
+}
+/* --- FIXED ANIMATED WALLPAPER --- */
+#global-animated-bg {
+position: fixed;
+top: 0; left: 0;
+width: 100vw; height: 100vh;
+z-index: -2;
+pointer-events: none;
+background: #0f0e0e;
+}
+/* hue-rotate(250deg) + saturate(2) dials in exactly #f8401c */
+#global-animated-bg > div {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+filter: hue-rotate(250deg) saturate(2) brightness(1);
+}
+/* --- KILL ALL WRAPPER BACKGROUNDS --- */
+html, body,
+div[class*="aura"], div[id*="aura"],
+div[class*="page"], div[class*="wrapper"],
+div[class*="container"], div[class*="layout"],
+main, #landing-view, #app, #root, #__next {
+background: transparent !important;
+background-color: transparent !important;
+}
+/* --- SECTION TINTS --- */
+/* Hero: 100% clear — animation fully visible */
+.section:first-of-type {
+background: transparent !important;
+}
+/* All other sections + service grid: 12% dark tint only, no blur */
+.section,
+.service-grid {
+background: rgba(10, 9, 9, 0.12) !important;
+}
+/* Hero wins again after the generic rule */
+.section:first-of-type {
+background: transparent !important;
+}
+.service-grid { position: relative; }
+.service-panel { background: transparent !important; }
+.service-panel:nth-child(2) { background: rgba(255,255,255,0.015) !important; }
+/* --- TEXTURE --- */
+.noise-overlay {
+position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+pointer-events: none; z-index: 999; opacity: 0.04;
+background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+.cursor {
+position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+background: var(--accent); border-radius: 50%;
+transform: translate(-50%,-50%); pointer-events: none; z-index: 1000;
+transition: width 0.3s, height 0.3s, background 0.3s;
+}
+.cursor-follower {
+position: fixed; top: 0; left: 0; width: 40px; height: 40px;
+border: 1px solid rgba(255,255,255,0.2); border-radius: 50%;
+transform: translate(-50%,-50%); pointer-events: none; z-index: 999;
+transition: transform 0.1s;
+}
+.display-xl {
+font-family: var(--font-display);
+font-size: clamp(4rem, 15vw, 12rem);
+font-weight: 700; line-height: 0.85; letter-spacing: -0.04em;
+text-transform: uppercase; color: transparent;
+-webkit-text-stroke: 1px rgba(255,255,255,0.2); transition: 0.5s;
+}
+.display-xl.filled { color: var(--text-main); -webkit-text-stroke: 0; }
+.heading-lg { font-family: var(--font-body); font-size: clamp(2rem,5vw,4rem); font-weight: 300; line-height: 1.1; }
+.label { font-family: var(--font-display); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 1rem; display: block; }
+.tracking-tight { letter-spacing: -0.02em; }
+.font-display { font-family: var(--font-display); }
+nav {
+position: fixed; top: 0; width: 100%; padding: 2rem 4rem;
+display: flex; justify-content: space-between; align-items: center;
+z-index: 100; mix-blend-mode: difference;
+}
+.nav-logo { font-family: var(--font-display); font-weight: 700; letter-spacing: -1px; font-size: 1.2rem; }
+.section {
+min-height: 100vh; padding: 4rem;
+display: flex; flex-direction: column; justify-content: center;
+border-bottom: 1px solid rgba(255,255,255,0.05); position: relative;
+}
+.menu-overlay {
+position: fixed; inset: 0; background: var(--bg);
+z-index: 90; transform: translateY(-100%);
+transition: transform 0.8s var(--ease);
+display: flex; flex-direction: column;
+overflow-y: auto; padding: 6rem 4rem 2rem 4rem;
+}
+.menu-overlay.open { transform: translateY(0); }
+.menu-category { margin-bottom: 2rem; }
+.menu-header { font-family: var(--font-display); font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+.menu-link { display: block; font-family: var(--font-body); font-size: 1.5rem; color: var(--text-main); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.3s; }
+.menu-link:hover { color: var(--accent); }
+.menu-link.highlight { color: var(--accent); font-style: italic; }
+.footer-nav-col h4 { font-family: var(--font-display); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1rem; }
+.footer-nav-col a { display: block; font-family: var(--font-display); font-size: 0.85rem; color: var(--text-main); text-decoration: none; margin-bottom: 0.5rem; opacity: 0.7; transition: opacity 0.3s; }
+.footer-nav-col a:hover { opacity: 1; }
+.hero-content { position: relative; z-index: 2; }
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; width: 100%; }
+.service-panel { padding: 4rem; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid rgba(255,255,255,0.05); transition: background 0.5s; }
+.service-panel:hover { background: rgba(255,255,255,0.04) !important; }
+.service-list li { list-style: none; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1.2rem; display: flex; justify-content: space-between; color: var(--text-muted); }
+.service-list li span { color: var(--text-main); }
+.reveal { opacity: 0; transform: translateY(40px); transition: 1.2s var(--ease); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) {
+nav { padding: 1.5rem; }
+.section, .menu-overlay { padding: 1.5rem; }
+.menu-overlay { padding-top: 6rem; }
+.service-grid { grid-template-columns: 1fr; height: auto; }
+.service-panel { height: 60vh; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.menu-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.invisible { visibility: hidden !important; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap">
+<style>
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }
+</style>
+<style>
+.invisible { visibility: hidden !important; }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js"></script>
+<script src="https://www.aura.build/FxFilter.js"></script>
+<link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap"><style id="all-fonts-style-font-playfair">
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-bricolage">
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style><link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-roboto">
+.font-roboto { font-family: 'Roboto', sans-serif !important; }
+</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-montserrat">
+.font-montserrat { font-family: 'Montserrat', sans-serif !important; }
+</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-poppins">
+.font-poppins { font-family: 'Poppins', sans-serif !important; }
+</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&display=swap"><style id="all-fonts-style-font-instrument-serif">
+.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }
+</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap"><style id="all-fonts-style-font-merriweather">
+.font-merriweather { font-family: 'Merriweather', serif !important; }
+</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"><style id="all-fonts-style-font-jakarta">
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"><style id="all-fonts-style-font-manrope">
+.font-manrope { font-family: 'Manrope', sans-serif !important; }
+</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-space-grotesk">
+.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }
+</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap"><style id="all-fonts-style-font-work-sans">
+.font-work-sans { font-family: 'Work Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap"><style id="all-fonts-style-font-pt-serif">
+.font-pt-serif { font-family: 'PT Serif', serif !important; }
+</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-geist-mono">
+.font-geist-mono { font-family: 'Geist Mono', monospace !important; }
+</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"><style id="all-fonts-style-font-space-mono">
+.font-space-mono { font-family: 'Space Mono', monospace !important; }
+</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-quicksand">
+.font-quicksand { font-family: 'Quicksand', sans-serif !important; }
+</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"><style id="all-fonts-style-font-nunito">
+.font-nunito { font-family: 'Nunito', sans-serif !important; }
+</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&display=swap"><style id="all-fonts-style-font-newsreader">
+.font-newsreader { font-family: 'Newsreader', serif !important; }
+</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"><style id="all-fonts-style-font-google-sans-flex">
+.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }
+</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-oswald">
+.font-oswald { font-family: 'Oswald', sans-serif !important; }
+</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-dm-sans">
+.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"><style id="all-fonts-style-font-cormorant">
+.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }
+</style><link id="all-fonts-link-font-inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"><style id="all-fonts-style-font-inter">
+.font-inter { font-family: 'Inter', sans-serif !important; }
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="">
+    <!-- WALLPAPER: fixed, #f8401c via hue-rotate(250deg) saturate(2) -->
+    <div id="global-animated-bg">
+      <div style="position:absolute;width:100%;height:100%;left:0;top:0;filter:sepia(1) saturate(5) hue-rotate(340deg) brightness(1.1);">
+        <div data-us-project="vTTCp5g4cVl9nwjlT56Z" style="position:absolute;width:100%;height:100%;left:0;top:0;"></div>
+      </div>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="setTimeout(function(){if(typeof UnicornStudio !== 'undefined'){UnicornStudio.init()}else{let s=document.createElement('script');s.src='https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg';s.onload=function(){UnicornStudio.init()};document.head.appendChild(s);}}, 100)" style="display: none;" alt="">
+    </div>
+
+    <div class="noise-overlay"></div>
+    <div class="cursor" style="transform: translate(38px, 893px) translate(-50%, -50%);"></div>
+    <div class="cursor-follower" style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); background-color: transparent; transform: translate(0px, 0px) translate(-50%, -50%);"></div>
+
+    <nav class="">
+      <div class="nav-logo z-50">
+        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/03c35867-d0e9-4a50-898c-b1d90b510b6f_320w.png" alt="The Body Rhythm Logo" class="h-12 w-auto object-contain mix-blend-screen bg-transparent border-none">
+      </div>
+      <button id="menu-toggle" class="hover-trigger z-50 text-white flex items-center gap-2 group focus:outline-none">
+        <span class="font-display uppercase text-xs tracking-[0.2em] group-hover:text-[var(--accent)] transition-colors duration-300">
+          Menu
+        </span>
+        <div class="p-2 border border-white/20 rounded-full group-hover:border-[var(--accent)] transition-colors duration-300">
+          <iconify-icon icon="lucide:menu" width="20" height="20" stroke-width="1.5"></iconify-icon>
+        </div>
+      </button>
+    </nav>
+
+    <div id="menu-overlay" class="menu-overlay">
+      <div class="w-full max-w-7xl mx-auto flex flex-col h-full justify-between">
+        <div class="menu-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+          <div>
+            <div class="menu-category">
+              <div class="menu-header">The Method</div>
+              <a href="#" class="menu-link hover-trigger">Why It Works</a>
+              <a href="#" class="menu-link hover-trigger">
+                Meet the Practitioner
+              </a>
+            </div>
+            <div class="menu-category">
+              <div class="menu-header">Therapies</div>
+              <a href="#" class="menu-link hover-trigger">GYROTONIC®</a>
+              <a href="#" class="menu-link hover-trigger">
+                MPS Dolphin Neurostim
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="menu-category">
+              <div class="menu-header">Solutions</div>
+              <a href="#" class="menu-link hover-trigger">
+                Nervous System Regulation
+              </a>
+              <a href="#" class="menu-link hover-trigger highlight">
+                C-Section &amp; Scar Release
+              </a>
+              <a href="#" class="menu-link hover-trigger">
+                Tech Neck &amp; Posture
+              </a>
+              <a href="#" class="menu-link hover-trigger">
+                Chronic Pain Management
+              </a>
+            </div>
+            <div class="menu-category">
+              <div class="menu-header">Results</div>
+              <a href="#" class="menu-link hover-trigger">Case Studies</a>
+              <a href="#" class="menu-link hover-trigger">Testimonials</a>
+            </div>
+          </div>
+          <div>
+            <div class="menu-category">
+              <div class="menu-header">New Clients</div>
+              <a href="#" class="menu-link hover-trigger">First Visit FAQ</a>
+              <a href="#" class="menu-link hover-trigger">
+                Pricing &amp; Packages
+              </a>
+            </div>
+            <div class="mt-8">
+              <a href="#book" onclick="toggleMenu()" class="inline-flex items-center justify-between w-full p-6 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-300 group hover-trigger">
+                <span class="font-display uppercase tracking-widest text-sm">
+                  Start Your Reset
+                </span>
+                <iconify-icon icon="lucide:arrow-right" width="20" stroke-width="1.5" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-12 pb-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="footer-nav-col">
+              <h4>Locations</h4>
+              <a href="#" class="hover-trigger flex items-center gap-2">
+                <iconify-icon icon="lucide:map-pin" width="14"></iconify-icon>
+                Santa Monica | Ocean Park
+              </a>
+              <a href="#" class="hover-trigger flex items-center gap-2">
+                <iconify-icon icon="lucide:map-pin" width="14"></iconify-icon>
+                Los Angeles | Westside
+              </a>
+            </div>
+            <div class="footer-nav-col">
+              <h4>Quick Links</h4>
+              <a href="#" class="hover-trigger">Teacher Training</a>
+              <a href="#" class="hover-trigger">Gift Cards</a>
+              <a href="#" class="hover-trigger">Client Portal</a>
+            </div>
+            <div class="footer-nav-col">
+              <h4>Legal</h4>
+              <a href="#" class="hover-trigger">Privacy Policy</a>
+              <a href="#" class="hover-trigger">Medical Disclaimer</a>
+              <a href="#" class="hover-trigger">Terms of Service</a>
+            </div>
+            <div class="footer-nav-col">
+              <h4>Social</h4>
+              <a href="#" class="hover-trigger flex items-center gap-2">
+                <iconify-icon icon="lucide:instagram" width="14"></iconify-icon>
+                Instagram
+              </a>
+              <a href="#" class="hover-trigger flex items-center gap-2">
+                <iconify-icon icon="lucide:youtube" width="14"></iconify-icon>
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="">
+      <!-- HERO: fully transparent -->
+      <section class="section" style="align-items:center; text-align:center; background:transparent !important">
+        <div class="hero-content" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+          <span class="label reveal active xl:bg-clip-text xl:text-transparent text-4xl font-semibold bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-[#ffffff] to-[#b9c7da]" style="text-align: center">
+            kynare modern healthcare
+          </span>
+          <h1 class="display-xl reveal active hover-trigger tracking-tight" onmouseenter="this.classList.add('filled')" onmouseleave="this.classList.remove('filled')" style="font-family: &quot;Helios Extended&quot;, sans-serif; text-align: center">
+            ecosystems
+          </h1>
+          <p class="reveal active md:text-3xl text-2xl italic tracking-wider font-playfair drop-shadow-xl" style="max-width:800px; margin-top:2.5rem; color:var(--text-main); line-height:1.5; text-align:center">
+            What IF, we redefine healthcare, from fragmented care to a
+            continuous journey of recovery &amp; resilience through our embedded
+            ecosystems?
+          </p>
+        </div>
+      </section>
+
+      <!-- FRAGMENTED CARE: light tint -->
+      <section class="section flex flex-col text-center items-center justify-center">
+        <span class="label reveal text-[var(--accent)] uppercase text-sm font-semibold italic text-[#f8401c] tracking-[0.15em] font-display mb-4 active">
+          The Gap the industry ignores
+        </span>
+        <h2 class="heading-lg reveal leading-tight text-8xl font-light tracking-tight max-w-4xl mb-20 active">
+          FRAGMENTED CARE
+          <br>
+          <span class="text-[var(--accent)] font-bold italic text-slate-50">
+            ERODES TRUST
+          </span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-left w-full max-w-6xl pr-4 pl-4 gap-x-8 gap-y-8">
+          <div class="reveal flex flex-col gap-4 h-full active">
+            <article class="relative overflow-hidden lg:rounded-3xl group shadow-xl backdrop-blur-lg w-full h-full rounded-md bg-[length:300%_auto] bg-no-repeat bg-left" style="background-image:linear-gradient(to right,#0f172a 0%,#1e3a8a 25%,#7dd3fc 50%,#ffffff 75%,#ea580c 100%); background-blend-mode:color;">
+              <div class="z-10 flex flex-col lg:p-8 min-h-[320px] lg:min-h-[400px] h-full pt-6 pr-6 pb-6 pl-6 relative justify-between bg-black/60">
+                <div class="flex items-start justify-between">
+                  <div class="flex flex-wrap gap-2">
+                    <span class="uppercase text-3xl font-black text-orange-500/90 tracking-wider bg-white/15 ring-white/30 ring-1 rounded-md pt-1 pr-3 pb-1 pl-3 backdrop-blur-sm">
+                      PROBLEM 1
+                    </span>
+                  </div>
+                </div>
+                <div class="mt-auto">
+                  <h3 class="-translate-y-16 -translate-y-2 text-5xl font-bold text-white tracking-tighter font-bricolage text-center mb-2 -translate-y-8">
+                    TRUST GAP
+                  </h3>
+                  <blockquote class="mb-4">
+                    <p class="leading-relaxed text-2xl text-white/85 translate-y-3">
+                      Clients navigate a disconnected landscape where
+                      professionals rarely speak the same language.
+                    </p>
+                  </blockquote>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="reveal flex flex-col gap-4 h-full active">
+            <article class="relative overflow-hidden lg:rounded-3xl group shadow-xl backdrop-blur-lg w-full h-full rounded-md bg-center bg-[length:300%_auto] bg-no-repeat" style="background-image:linear-gradient(to right,#0f172a 0%,#1e3a8a 25%,#7dd3fc 50%,#ffffff 75%,#ea580c 100%); background-blend-mode:color;">
+              <div class="z-10 flex flex-col lg:p-8 min-h-[320px] lg:min-h-[400px] h-full pt-6 pr-6 pb-6 pl-6 relative justify-between bg-black/60">
+                <div class="flex items-start justify-between">
+                  <div class="flex flex-wrap gap-2">
+                    <span class="uppercase text-3xl font-black text-orange-500/90 tracking-wider bg-white/15 ring-white/30 ring-1 rounded-md pt-1 pr-3 pb-1 pl-3 backdrop-blur-sm">
+                      PROBLEM 2
+                    </span>
+                  </div>
+                </div>
+                <div class="mt-auto">
+                  <h3 class="-translate-y-8 text-5xl font-bold text-white tracking-tighter font-bricolage text-center mb-2 translate-y-8">
+                    SYSTEMIC FAILURE
+                  </h3>
+                  <blockquote class="mb-4">
+                    <p class="leading-relaxed text-2xl text-white/85 translate-y-8">
+                      Intervention are short sighted, fixed on isolated pain
+                      points rather than the body's integrated movement systems.
+                    </p>
+                  </blockquote>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="reveal flex flex-col gap-4 h-full active">
+            <article class="relative overflow-hidden lg:rounded-3xl group shadow-xl backdrop-blur-lg w-full h-full rounded-md bg-[length:300%_auto] bg-no-repeat bg-right" style="background-image:linear-gradient(to right,#0f172a 0%,#1e3a8a 25%,#7dd3fc 50%,#ffffff 75%,#ea580c 100%); background-blend-mode:color;">
+              <div class="flex flex-col lg:p-8 min-h-[320px] lg:min-h-[400px] h-full z-10 pt-6 pr-6 pb-6 pl-6 relative justify-between bg-black/80">
+                <div class="flex items-start justify-between">
+                  <div class="flex flex-wrap gap-2">
+                    <span class="uppercase text-3xl font-extrabold text-orange-500/90 tracking-wider bg-white/15 rounded-md ring-white/30 ring-1 pt-1 pr-3 pb-1 pl-3 backdrop-blur-sm">
+                      PROBLEM 3
+                    </span>
+                  </div>
+                </div>
+                <div class="mt-auto">
+                  <h3 class="-translate-y-12 text-5xl font-bold text-white tracking-tighter font-bricolage text-center mb-2 translate-y-1">
+                    CO-EXIST ≠ INTEGRATION
+                  </h3>
+                  <blockquote class="mb-4">
+                    <p class="leading-relaxed text-2xl text-white/85 translate-y-6">
+                      Client moves between rooms, not along a unified system.
+                      Convenience without a continuum.
+                    </p>
+                    <footer class="mt-3 flex items-center gap-3">
+                      <div class="text-xs"></div>
+                    </footer>
+                  </blockquote>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="service-grid">
+        <style>
+          .service-grid { display:flex !important; flex-direction:column !important; height:auto !important; }
+          .service-panel { width:100% !important; height:auto !important; min-height:50vh !important; border-right:none !important; border-bottom:1px solid rgba(255,255,255,0.05) !important; padding:4rem 2rem !important; }
+          @media (min-width:768px) { .service-panel { padding:6rem 4rem !important; } }
+        </style>
+        <section class="container border-x max-w-7xl border-white/10 border-b mr-auto ml-auto pt-24 pr-6 pb-24 pl-6">
+          <style>
+            .testimonial-item {
+              transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+              opacity: 0.15;
+              filter: blur(4px);
+              transform: scale(0.96) translateX(-10px);
+            }
+            .testimonial-item.active {
+              opacity: 1;
+              filter: blur(0);
+              transform: scale(1) translateX(0);
+            }
+            .avatar-indicator {
+              transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+              opacity: 0.3;
+              filter: grayscale(100%);
+              transform: scale(1);
+              border-color: rgba(255, 255, 255, 0.05);
+              box-shadow: none;
+            }
+            .avatar-indicator.active {
+              opacity: 1;
+              filter: grayscale(0%);
+              transform: scale(1.4);
+              border-color: rgba(255, 255, 255, 0.8);
+              box-shadow: 0 0 40px -5px rgba(168, 85, 247, 0.4);
+              z-index: 20;
+            }
+            .avatar-indicator::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              border-radius: 9999px;
+              box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            }
+          </style>
+
+          <!-- Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-24 gap-12 relative z-10">
+            <div class="flex-1">
+              <h2 class="uppercase leading-[0.9] md:text-7xl lg:text-7xl text-6xl font-semibold text-white tracking-tight font-sans">
+                What if HEALTHCARE WORKED DIFFERENTLY ?
+              </h2>
+            </div>
+
+            <div class="flex flex-col justify-end items-start lg:items-end lg:text-right max-w-md gap-12">
+              <p class="leading-relaxed text-xl font-medium italic text-zinc-400 text-right">
+                SCROLL FOR MODERN HEALTHCARE ECOSYSTEM
+              </p>
+              <div class="w-full flex justify-end"></div>
+            </div>
+          </div>
+
+          <!-- Main Content Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 min-h-[800px] relative gap-x-12 gap-y-12">
+            <!-- Left Column: Testimonial Quotes (Scrollable) -->
+            <div class="lg:col-span-9 flex flex-col gap-40 lg:pb-40 pt-12 pb-12 gap-x-40 gap-y-40">
+              <!-- Quote 1 -->
+              <div class="testimonial-item group relative aura-reveal" data-index="0">
+                <div class="md:pl-12 relative">
+                  <!-- Big Quote Icon -->
+                  <div class="absolute -left-2 -top-6 md:-left-12 md:-top-8 opacity-20">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" class="text-white transform rotate-180">
+                      <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z" class=""></path>
+                    </svg>
+                  </div>
+
+                  <blockquote class="md:text-5xl leading-[1.1] text-3xl font-light text-white tracking-tight mb-8">
+                    A structured system where medical insights, modern
+                    rehabilitation, and performance are embedded under 1 system.
+                  </blockquote>
+
+                  <div class="flex gap-4 gap-x-4 gap-y-4 items-center">
+                    <!-- Mobile Inline Avatar -->
+                    <div class="lg:hidden overflow-hidden w-24 h-24 sm:w-32 sm:h-32">
+                      <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bde2a0f-5b3c-4ff0-a349-bc676fca64ab_320w.png" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-5xl font-medium text-white">
+                        A NEW PARADIGM
+                      </span>
+                      <span class="text-[10px] uppercase text-xl font-medium italic text-zinc-500 tracking-wider font-mono">
+                        KYNARE ECOSYSTEMS
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quote 2 -->
+              <div class="testimonial-item group relative" data-index="1">
+                <div class="md:pl-12 relative">
+                  <div class="absolute -left-2 -top-6 md:-left-12 md:-top-8 opacity-20">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" class="text-white transform rotate-180">
+                      <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z" class=""></path>
+                    </svg>
+                  </div>
+                  <blockquote class="md:text-5xl leading-[1.1] text-3xl font-light text-white tracking-tight mb-8">
+                    Through Innerflow restoration, we instill the client's
+                    ability to be present in life, and complete confidence to
+                    thrive daily.
+                  </blockquote>
+                  <div class="flex items-center gap-4">
+                    <div class="lg:hidden overflow-hidden w-24 h-24 sm:w-32 sm:h-32">
+                      <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2ef439f8-3e1b-4c95-b0d1-f32fbac7a9c6_320w.png" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-5xl font-medium text-white">
+                        BEYOND MENTAL BARRIERS
+                      </span>
+                      <span class="text-[10px] uppercase text-xl font-medium italic text-zinc-500 tracking-wider font-mono">
+                        kynare ecosystems
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quote 3 -->
+              <div class="testimonial-item group relative" data-index="2">
+                <div class="md:pl-12 relative">
+                  <div class="absolute -left-2 -top-6 md:-left-12 md:-top-8 opacity-20">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" class="text-white transform rotate-180">
+                      <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z" class=""></path>
+                    </svg>
+                  </div>
+                  <blockquote class="text-3xl text-white font-light leading-[1.1] tracking-tight mb-8 md:text-5xl">
+                    The industry is in need for an ecosystem where medical
+                    insights, modern physical therapy, and strength performance
+                    are embedded in 1 journey to strive human resilience.
+                  </blockquote>
+                  <div class="flex items-center gap-4">
+                    <div class="lg:hidden overflow-hidden w-24 h-24 sm:w-32 sm:h-32">
+                      <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ebbd4833-ab65-4712-b7d2-0174b4aedca6_320w.png" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-5xl font-medium text-white">
+                        MARKET EVOLUTION
+                      </span>
+                      <span class="text-[10px] uppercase text-xl font-medium italic text-zinc-500 tracking-wider font-mono">
+                        KYNARE ECOSYSTEMS
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Sticky Avatars (Desktop) -->
+            <div class="hidden lg:flex lg:col-span-3 sticky flex-col gap-8 h-fit pr-4 top-[40vh] items-end">
+              <div class="overflow-hidden cursor-pointer avatar-indicator relative w-40 h-40 lg:w-48 lg:h-48" data-target="0">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bde2a0f-5b3c-4ff0-a349-bc676fca64ab_320w.png" class="w-full h-full object-contain transition-all">
+              </div>
+              <div class="overflow-hidden cursor-pointer avatar-indicator relative w-40 h-40 lg:w-48 lg:h-48" data-target="1">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2ef439f8-3e1b-4c95-b0d1-f32fbac7a9c6_320w.png" class="w-full h-full object-contain transition-all">
+              </div>
+              <div class="relative overflow-hidden cursor-pointer avatar-indicator w-40 h-40 lg:w-48 lg:h-48" data-target="2">
+                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ebbd4833-ab65-4712-b7d2-0174b4aedca6_320w.png" class="w-full h-full object-contain transition-all">
+              </div>
+              <style>
+                .avatar-indicator {
+                  border-radius: 0 !important;
+                  border: none !important;
+                  box-shadow: none !important;
+                }
+                .avatar-indicator.active {
+                  border-radius: 0 !important;
+                  border: none !important;
+                  box-shadow: none !important;
+                }
+                .avatar-indicator::after {
+                  display: none !important;
+                }
+              </style>
+            </div>
+          </div>
+
+          <script>
+            (function() {
+              // Intersection Observer with a tight margin to detect middle of viewport
+              const options = {
+                root: null,
+                rootMargin: '-45% 0px -45% 0px',
+                threshold: 0
+              };
+
+              const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                    const index = entry.target.getAttribute('data-index');
+                    updateActiveState(index);
+                  }
+                });
+              }, options);
+
+              // Observe all testimonial items
+              const items = document.querySelectorAll('.testimonial-item');
+              items.forEach(item => observer.observe(item));
+
+              // Click to scroll functionality for avatars
+              const avatars = document.querySelectorAll('.avatar-indicator');
+              avatars.forEach(avatar => {
+                avatar.addEventListener('click', () => {
+                  const targetIndex = avatar.getAttribute('data-target');
+                  const targetItem = document.querySelector(`.testimonial-item[data-index="${targetIndex}"]`);
+                  if (targetItem) {
+                    targetItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    updateActiveState(targetIndex);
+                  }
+                });
+              });
+
+              function updateActiveState(index) {
+                // Toggle active class on text items
+                items.forEach(item => {
+                  if (item.getAttribute('data-index') === index) {
+                    item.classList.add('active');
+                  } else {
+                    item.classList.remove('active');
+                  }
+                });
+
+                // Toggle active class on avatars
+                avatars.forEach(avatar => {
+                  if (avatar.getAttribute('data-target') === index) {
+                    avatar.classList.add('active');
+                  } else {
+                    avatar.classList.remove('active');
+                  }
+                });
+              }
+
+              // Initialize first item as active
+              setTimeout(() => updateActiveState('0'), 100);
+            })();
+          </script>
+        </section>
+        <section class="sm:p-8 bg-zinc-900 border-zinc-800 border rounded-3xl pt-6 pr-6 pb-6 pl-6">
+          <div class="flex items-center gap-2 text-sm text-zinc-400"></div>
+          <div class="mt-2">
+            <h2 class="text-[44px] sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.9] font-semibold text-white tracking-tighter font-sans">
+              KYNARE ECOSYSTEM
+            </h2>
+            
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- Metrics card -->
+            <article class="sm:p-6 flex flex-col min-h-[420px] bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-5 pr-5 pb-5 pl-5 backdrop-blur-lg justify-between">
+              <div class="space-y-5">
+                <div class="flex items-end gap-2">
+                  <span class="sm:text-4xl -translate-y-4 -translate-y-6 -translate-y-3 text-5xl font-medium text-white tracking-tighter font-geist translate-y-1">
+                    Medical Diagnostics &amp; Services
+                  </span>
+                </div>
+                <p class="-translate-y-6 -translate-y-4 -translate-y-3 -translate-x-1 text-2xl text-slate-50 tracking-tighter font-geist -translate-y-1">
+                  In-house Sports Physician providing the full range of
+                  musculoskeletal, pain related interventions. Diagnosis to
+                  improve rehabilitation &amp; training outcomes.
+                </p>
+
+                <div class="flex items-center gap-2"></div>
+                <div class="flex flex-col gap-3 mt-4">
+                  <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 w-[34px] h-[34px]" data-icon-replaced="true" style="width: 34px; height: 34px; color: rgb(220, 38, 38)">
+                      <path d="M3 7V5a2 2 0 0 1 2-2h2" class=""></path>
+                      <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                      <path d="M21 17v2a2 2 0 0 1-2 2h-2" class=""></path>
+                      <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                      <circle cx="12" cy="12" r="1" class=""></circle>
+                      <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" class=""></path>
+                    </svg>
+                    <span class="text-lg font-normal text-zinc-400 font-geist translate-y-1">
+                      Ultrasound Scans
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 w-[36px] h-[36px]" data-lucide="computer" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(59, 130, 246); width: 36px; height: 36px;">
+                      <rect width="14" height="8" x="5" y="2" rx="2"></rect>
+                      <rect width="20" height="8" x="2" y="14" rx="2" class=""></rect>
+                      <path d="M6 18h2"></path>
+                      <path d="M12 18h6"></path>
+                    </svg>
+                    <span class="text-lg font-normal text-zinc-400 font-geist">
+                      US- Guided Procedures
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="width: 38px; height: 38px; color: rgb(192, 132, 252);" class="shrink-0 w-[38px] h-[38px]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" data-mingcute="share-2-line" data-icon-set="mingcute" data-icon-replaced="true" stroke-width="0.5">
+                      <g fill="none" fill-rule="evenodd" class="">
+                        <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                        <path fill="#be185d" d="M18.5 2a3.5 3.5 0 1 1-2.506 5.943L11.67 10.21c.213.555.33 1.16.33 1.79a5 5 0 0 1-.33 1.79l4.324 2.267a3.5 3.5 0 1 1-.93 1.771l-4.475-2.346a5 5 0 1 1 0-6.963l4.475-2.347A3.5 3.5 0 0 1 18.5 2m0 15a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3M7 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6m11.5-5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3" class=""></path>
+                      </g>
+                    </svg>
+                    <span class="text-lg font-normal text-zinc-400 font-geist">
+                      PRP, HLA, PIT
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="width: 34px; height: 34px;" class="shrink-0 w-[34px] h-[34px] text-yellow-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" data-solar="bag-heart-outline" data-icon-set="solar" data-icon-replaced="true" stroke-width="0.5">
+                      <path fill="#fde047" fill-rule="evenodd" d="M12 2.75A2.25 2.25 0 0 0 9.75 5v.26c.557-.01 1.168-.01 1.84-.01h.821c.67 0 1.282 0 1.84.01V5A2.25 2.25 0 0 0 12 2.75m3.75 2.578V5a3.75 3.75 0 1 0-7.5 0v.328q-.214.018-.414.043c-1.01.125-1.842.387-2.55.974S4.168 7.702 3.86 8.672c-.3.94-.526 2.147-.81 3.666l-.021.11c-.402 2.143-.718 3.832-.777 5.163c-.06 1.365.144 2.495.914 3.422c.77.928 1.843 1.336 3.195 1.529c1.32.188 3.037.188 5.218.188h.845c2.18 0 3.898 0 5.217-.188c1.352-.193 2.426-.601 3.196-1.529s.972-2.057.913-3.422c-.058-1.331-.375-3.02-.777-5.163l-.02-.11c-.285-1.519-.512-2.727-.81-3.666c-.31-.97-.72-1.74-1.428-2.327c-.707-.587-1.54-.85-2.55-.974a11 11 0 0 0-.414-.043M8.02 6.86c-.855.105-1.372.304-1.776.64c-.403.334-.694.805-.956 1.627c-.267.84-.478 1.958-.774 3.537c-.416 2.217-.711 3.8-.764 5.013c-.052 1.19.14 1.88.569 2.399c.43.517 1.073.832 2.253 1c1.2.172 2.812.174 5.068.174h.72c2.257 0 3.867-.002 5.068-.173c1.18-.169 1.823-.484 2.253-1.001c.43-.518.621-1.208.57-2.4c-.054-1.211-.349-2.795-.765-5.012c-.296-1.58-.506-2.696-.774-3.537c-.262-.822-.552-1.293-.956-1.628s-.92-.534-1.776-.64c-.876-.108-2.013-.109-3.62-.109h-.72c-1.607 0-2.744.001-3.62.11m2.222 5.43c-.23.08-.492.33-.492.907c0 .214.141.545.51.971c.348.403.809.786 1.227 1.093c.226.166.333.242.42.288c.054.029.069.029.093.029c.025 0 .04 0 .094-.03a4 4 0 0 0 .42-.287c.418-.307.878-.69 1.227-1.093c.368-.426.51-.757.51-.971c0-.576-.263-.827-.493-.907c-.25-.088-.714-.06-1.24.443a.75.75 0 0 1-1.037 0c-.525-.503-.989-.531-1.239-.443M12 11.234c-.716-.471-1.525-.616-2.254-.36c-.933.327-1.496 1.226-1.496 2.323c0 .77.441 1.45.875 1.952c.453.525 1.014.984 1.474 1.321l.07.052c.352.26.752.556 1.331.556c.58 0 .98-.296 1.33-.556l.07-.052c.461-.337 1.022-.796 1.475-1.32c.434-.502.875-1.183.875-1.953c0-1.097-.562-1.996-1.495-2.323c-.73-.256-1.539-.111-2.255.36" clip-rule="evenodd" class=""></path>
+                    </svg>
+                    <span class="text-lg font-normal text-zinc-400 font-geist">
+                      IV Infusion Therapy &amp; Blood Assessments
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-3"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial columns -->
+            <div class="grid grid-rows-[auto_1fr] gap-4">
+              <article class="flex bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex w-9 h-9 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8d6daa33-22d4-4a48-9661-f21a559592fc_320w.png)] bg-center bg-no-repeat items-center justify-center bg-contain"></div>
+                  <div class="">
+                    <p class="leading-tight text-2xl font-medium text-white tracking-tight font-geist">
+                      The Spectrum
+                    </p>
+                    <p class="text-base text-zinc-400 font-geist">
+                      Core service &amp; anchor of the KYNARE Ecosystem
+                    </p>
+                  </div>
+                </div>
+                <span class="text-zinc-600"></span>
+              </article>
+
+              <article class="sm:p-6 flex flex-col min-h-[420px] bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-5 pr-5 pb-5 pl-5 backdrop-blur-lg justify-between">
+                <div class="flex -translate-y-3 text-3xl font-medium text-slate-50 tracking-tighter font-geist text-left items-center justify-between">
+                  Modern Physical Therapy. Movement. Strength Performance,
+                  delivered by the same practitioner.
+                </div>
+                <p class="sm:text-3xl leading-snug text-2xl font-medium italic text-white tracking-tighter font-geist text-right">
+                  Movement assessment guides rehab &amp; informs performance.
+                </p>
+              </article>
+            </div>
+
+            <div class="grid grid-rows-[1fr_auto] gap-4">
+              <article class="flex flex-col min-h-[420px] bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-6 pr-6 pb-6 pl-6 backdrop-blur-lg justify-between">
+                <p class="leading-snug text-2xl font-normal italic text-white tracking-tighter font-geist text-right sm:text-3xl">
+                  New AI integration into daily sessions. (Assessment, Knowledge
+                  Base, KYNAssist)
+                </p>
+
+                <div class="flex flex-col gap-3 mt-6 w-full">
+                  <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg gap-x-3 gap-y-3 items-center">
+                    <div class="flex shrink-0 w-9 h-9 items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[40px] h-[40px]" data-lucide="brain" data-icon-set="lucide" data-icon-replaced="true" style="width: 40px; height: 40px; color: rgb(8, 145, 178);">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" class=""></path>
+                        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" class=""></path>
+                        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" class=""></path>
+                        <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M19.938 10.5a4 4 0 0 1 .585.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516" class=""></path>
+                        <path d="M19.967 17.484A4 4 0 0 1 18 18" class=""></path>
+                      </svg>
+                    </div>
+                    <div class="">
+                      <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                        Physical Therapy
+                      </p>
+                      <p class="text-base text-zinc-400 font-geist">
+                        Rehabilitation
+                      </p>
+                    </div>
+                  </article>
+                  <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center">
+                    <div class="flex shrink-0 w-9 h-9 items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" class="w-[40px] h-[40px]" data-lucide="axe" data-icon-set="lucide" data-icon-replaced="true" style="width: 40px; height: 40px; color: rgb(192, 132, 252);">
+                        <path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9"></path>
+                        <path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z" class=""></path>
+                      </svg>
+                    </div>
+                    <div class="">
+                      <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                        Body Re-calibration
+                      </p>
+                      <p class="text-base text-zinc-400 font-geist">
+                        Movement Strategy
+                      </p>
+                    </div>
+                  </article>
+                  <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center">
+                    <div class="h-9 w-9 flex items-center justify-center shrink-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="battery-full" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(225, 29, 72);">
+                        <rect width="16" height="10" x="2" y="7" rx="2" ry="2" class=""></rect>
+                        <line x1="22" x2="22" y1="11" y2="13"></line>
+                        <line x1="6" x2="6" y1="11" y2="13"></line>
+                        <line x1="10" x2="10" y1="11" y2="13"></line>
+                        <line x1="14" x2="14" y1="11" y2="13"></line>
+                      </svg>
+                    </div>
+                    <div class="">
+                      <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                        Performance
+                      </p>
+                      <p class="text-base text-zinc-400 font-geist">
+                        Strength Training
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </article>
+
+              <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center">
+                <div class="h-9 w-9 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="boxes" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(190, 242, 100);">
+                    <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" class=""></path>
+                    <path d="m7 16.5-4.74-2.85"></path>
+                    <path d="m7 16.5 5-3"></path>
+                    <path d="M7 16.5v5.17" class=""></path>
+                    <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path>
+                    <path d="m17 16.5-5-3" class=""></path>
+                    <path d="m17 16.5 4.74-2.85"></path>
+                    <path d="M17 16.5v5.17" class=""></path>
+                    <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" class=""></path>
+                    <path d="M12 8 7.26 5.15"></path>
+                    <path d="m12 8 4.74-2.85"></path>
+                    <path d="M12 13.5V8"></path>
+                  </svg>
+                </div>
+                <div class="">
+                  <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                    EDUCATION &amp; LICENSING
+                  </p>
+                  <p class="text-base text-zinc-400 font-geist">
+                    Onboarding, Licensable Curriculum, INTI Elective, Ground up
+                    changes.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="grid grid-rows-[auto_1fr] gap-4">
+              <article class="flex bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0a8cae77-3b2e-45d4-9211-1e54a3d9b23f_320w.png" alt="Digital Neural Network Brain Illustration" class="shrink-0 w-12 h-12 object-contain mr-2 ml-2 scale-150">
+                  <div class="">
+                    <p class="leading-tight text-2xl font-medium text-white tracking-tight font-geist">
+                      Neuro Rehabilitation
+                    </p>
+                    <p class="text-base text-zinc-400 font-geist">
+                      Stroke, Neurological Related Conditions.
+                    </p>
+                  </div>
+                </div>
+                <span class="text-zinc-600"></span>
+              </article>
+
+              <article class="sm:p-6 flex flex-col min-h-[420px] bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-5 pr-5 pb-5 pl-5 backdrop-blur-lg justify-between">
+                <p class="sm:text-3xl leading-snug text-2xl font-medium text-white tracking-tighter font-geist text-right">
+                  Underserved market, lacking specialised equipment, leading to
+                  laboured practitioners.
+                </p>
+                <div class="flex flex-col gap-3 mt-6 w-full">
+                  <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg gap-x-3 gap-y-3 items-center">
+                    <div class="flex shrink-0 w-9 h-9 items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[40px] h-[40px] text-stone-100" data-lucide="brain" data-icon-set="lucide" data-icon-replaced="true" style="width: 40px; height: 40px;">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" class=""></path>
+                        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path>
+                        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" class=""></path>
+                        <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M19.938 10.5a4 4 0 0 1 .585.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516" class=""></path>
+                        <path d="M19.967 17.484A4 4 0 0 1 18 18"></path>
+                      </svg>
+                    </div>
+                    <div class="">
+                      <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                        Overhead Harness
+                      </p>
+                      <p class="text-base text-zinc-400 font-geist">
+                        Valuable safety tool that builds massive trust.
+                      </p>
+                    </div>
+                  </article>
+                  <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center">
+                    <div class="flex shrink-0 w-9 h-9 items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="w-[40px] h-[40px] text-red-700" data-lucide="axe" data-icon-set="lucide" data-icon-replaced="true" style="width: 40px; height: 40px;">
+                        <path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9" class=""></path>
+                        <path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z" class=""></path>
+                      </svg>
+                    </div>
+                    <div class="">
+                      <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                        VR Interface
+                      </p>
+                      <p class="text-base text-zinc-400 font-geist">
+                        Evidence based interface that allows for multiples
+                        training stimulus.
+                      </p>
+                    </div>
+                  </article>
+                  <article class="flex gap-3 bg-zinc-800/50 border-zinc-800 border rounded-2xl pt-4 pr-4 pb-4 pl-4 backdrop-blur-lg items-center">
+                    <div class="h-9 w-9 flex items-center justify-center shrink-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[42px] h-[42px] text-amber-700" data-lucide="battery-full" data-icon-set="lucide" data-icon-replaced="true" style="width: 42px; height: 42px;">
+                        <rect width="16" height="10" x="2" y="7" rx="2" ry="2" class=""></rect>
+                        <line x1="22" x2="22" y1="11" y2="13"></line>
+                        <line x1="6" x2="6" y1="11" y2="13"></line>
+                        <line x1="10" x2="10" y1="11" y2="13"></line>
+                        <line x1="14" x2="14" y1="11" y2="13" class=""></line>
+                      </svg>
+                    </div>
+                    <div class="">
+                      <p class="leading-tight text-xl font-medium text-white tracking-tight font-geist">
+                        Functional CrossOver
+                      </p>
+                      <p class="text-base text-zinc-400 font-geist">
+                        Integrating the neuro rehab with strength performance
+                        zones.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <div class="w-full border-b border-white/5 relative z-10 group" style="background:rgba(10,9,9,0.12);">
+          <div class="flex flex-col md:flex-row md:px-16 md:py-16 border-white/5 border-b pt-12 pr-8 pb-12 pl-8 items-end justify-between">
+            <div class="">
+              
+              
+            </div>
+            <button class="hover-trigger mt-6 md:mt-0 flex items-center gap-3 text-sm uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-300">
+              <span class="translate-x-3 translate-y-8">EXPLORE TRUE INTEGRATION</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="" style="color: rgb(205, 92, 69);" data-icon-set="lucide" data-lucide="arrow-down-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 7l10 10m0-10v10H7"></path></svg>
+            </button>
+          </div>
+          <section class="sm:px-6 scroll-reveal [--fx-filter:blur(2px)_liquid-glass(0.4,10)_saturate(1.25)_noise(0.5,1,0)] max-w-7xl mr-auto ml-auto pt-20 pr-4 pb-20 pl-4" id="process">
+            <div class="text-center mb-16 slide-up visible">
+              
+              <h2 class="text-gradient sm:bg-clip-text sm:text-transparent sm:text-9xl text-5xl font-semibold tracking-wide font-playfair bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-[#ffffff] via-[#6f7180] to-[#e0e0e0] mb-6 brightness-150">EMBEDDED ECOSYSTEM</h2>
+              <p class="text-4xl font-semibold text-slate-50 max-w-4xl mr-auto ml-auto">4 disciplines embedded into a complete healthcare journey.</p>
+            </div>
+
+            <div class="relative" id="timeline-container">
+              <!-- Enhanced Progress Line -->
+              <div class="absolute left-1/2 transform -translate-x-0.5 w-1 h-full bg-slate-200 hidden lg:block rounded-full overflow-hidden">
+                <div id="progress-line" class="w-full progress-line rounded-full" style="height: 100%; background: linear-gradient(rgb(71, 85, 105), rgb(100, 116, 139)); transition: height 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: rgba(71, 85, 105, 0.3) 0px 0px 10px;"></div>
+              </div>
+
+              <div class="space-y-20" id="timeline-steps">
+                <!-- Step 1 -->
+                <div class="flex flex-col lg:flex-row gap-12 timeline-step animate-in gap-x-12 gap-y-12 items-center" data-step="1" style="opacity: 1; transform: translateY(0px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+                  <div class="flex-1 lg:text-right lg:pr-12">
+                    <div class="glass hover-lift bg-white/80 border-slate-200/60 border rounded-3xl pt-8 pr-8 pb-8 pl-8 transform transition-all duration-500">
+                      <div class="flex gap-4 lg:justify-end mb-6 items-center">
+                        <span class="uppercase text-sm font-medium text-slate-600 tracking-wider">
+                          Step 01
+                        </span>
+                      </div>
+                      <h3 class="text-3xl font-light font-playfair mb-4 text-slate-800">
+                        Initial Consultation
+                      </h3>
+                      <p class="leading-relaxed text-slate-600 mb-6">
+                        We begin with a detailed conversation about your vision,
+                        style preferences, and the occasion for your custom
+                        piece. Understanding your lifestyle and aesthetic goals
+                        is our first priority.
+                      </p>
+                      <div class="flex items-center gap-2 text-sm text-slate-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="">
+                          <circle cx="12" cy="12" r="10" class=""></circle>
+                          <polyline points="12,6 12,12 16,14" class=""></polyline>
+                        </svg>
+                        <span>Duration: 60-90 minutes</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="w-6 h-6 z-10 flex-shrink-0 rounded-full shadow-lg timeline-dot active" data-dot="1" style="background: rgb(71, 85, 105); transform: scale(1); opacity: 1; transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: rgba(71, 85, 105, 0.4) 0px 0px 20px;"></div>
+                  <div class="flex-1 lg:pl-12"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 timeline-step animate-in" data-step="2" style="opacity: 1; transform: translateY(0px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+                  <div class="flex-1 lg:pr-12"></div>
+                  <div class="w-6 h-6 z-10 flex-shrink-0 rounded-full shadow-lg timeline-dot active" data-dot="2" style="background: rgb(71, 85, 105); transform: scale(1); opacity: 1; transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: rgba(71, 85, 105, 0.4) 0px 0px 20px;"></div>
+                  <div class="flex-1 lg:pl-12">
+                    <div class="glass hover-lift bg-white/80 border-slate-200/60 border rounded-3xl pt-8 pr-8 pb-8 pl-8 transform transition-all duration-500">
+                      <div class="flex gap-4 mb-6 items-center">
+                        <span class="uppercase text-sm font-medium text-slate-600 tracking-wider">
+                          Step 02
+                        </span>
+                      </div>
+                      <h3 class="text-3xl font-light font-playfair mb-4 text-slate-800">
+                        Design &amp; Sketching
+                      </h3>
+                      <p class="leading-relaxed text-slate-600 mb-6">
+                        Our designers create detailed sketches and color
+                        palettes based on your requirements and personal
+                        aesthetic. We'll present multiple concepts for your
+                        consideration.
+                      </p>
+                      <div class="flex items-center gap-2 text-sm text-slate-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="">
+                          <circle cx="12" cy="12" r="10" class=""></circle>
+                          <polyline points="12,6 12,12 16,14" class=""></polyline>
+                        </svg>
+                        <span class="">Duration: 3-5 days</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 timeline-step" data-step="3" style="opacity: 1; transform: translateY(0px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+                  <div class="flex-1 lg:text-right lg:pr-12">
+                    <div class="glass border rounded-3xl p-8 hover-lift bg-white/80 border-slate-200/60 transform transition-all duration-500">
+                      <div class="flex items-center gap-4 lg:justify-end mb-6">
+                        <span class="uppercase text-sm font-medium text-slate-600 tracking-wider">
+                          Step 03
+                        </span>
+                      </div>
+                      <h3 class="text-3xl font-light font-playfair mb-4 text-slate-800">
+                        Measurements &amp; Fitting
+                      </h3>
+                      <p class="leading-relaxed text-slate-600 mb-6">
+                        Precise measurements are taken and a fitting schedule is
+                        established to ensure the perfect fit. We create a
+                        custom pattern specifically for your body.
+                      </p>
+                      <div class="flex items-center gap-2 text-sm text-slate-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="">
+                          <circle cx="12" cy="12" r="10" class=""></circle>
+                          <polyline points="12,6 12,12 16,14" class=""></polyline>
+                        </svg>
+                        <span>Duration: 45-60 minutes</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="w-6 h-6 z-10 flex-shrink-0 rounded-full shadow-lg timeline-dot" data-dot="3" style="background: rgb(71, 85, 105); transform: scale(1); opacity: 1; transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: rgba(71, 85, 105, 0.4) 0px 0px 20px;"></div>
+                  <div class="flex-1 lg:pl-12"></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 timeline-step" data-step="4" style="opacity: 1; transform: translateY(0px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+                  <div class="flex-1 lg:pr-12"></div>
+                  <div class="w-6 h-6 z-10 flex-shrink-0 rounded-full shadow-lg timeline-dot" data-dot="4" style="background: rgb(71, 85, 105); transform: scale(1); opacity: 1; transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: rgba(71, 85, 105, 0.4) 0px 0px 20px;"></div>
+                  <div class="flex-1 lg:pl-12">
+                    <div class="glass border rounded-3xl p-8 hover-lift bg-white/80 border-slate-200/60 transform transition-all duration-500">
+                      <div class="flex items-center gap-4 mb-6">
+                        <span class="uppercase text-sm font-medium text-slate-600 tracking-wider">
+                          Step 04
+                        </span>
+                      </div>
+                      <h3 class="text-3xl font-light font-playfair mb-4 text-slate-800">
+                        Final Creation
+                      </h3>
+                      <p class="leading-relaxed text-slate-600 mb-6">
+                        Your masterpiece is carefully crafted by our skilled
+                        artisans with meticulous attention to every detail.
+                        Quality checks ensure perfection at every stage.
+                      </p>
+                      <div class="flex items-center gap-2 text-sm text-slate-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="">
+                          <circle cx="12" cy="12" r="10" class=""></circle>
+                          <polyline points="12,6 12,12 16,14" class=""></polyline>
+                        </svg>
+                        <span>Duration: 4-6 weeks</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <script>
+              // Enhanced timeline animation with scroll-triggered reveal per step
+              function initSmoothTimeline() {
+                  const progressLine = document.getElementById('progress-line');
+                  const timelineSteps = document.querySelectorAll('.timeline-step');
+                  const timelineContainer = document.getElementById('timeline-container');
+
+                  if (!timelineSteps.length) return;
+
+                  // Reset step to initial state
+                  function resetStep(step, dot) {
+                      step.style.opacity = '0';
+                      step.style.transform = 'translateY(50px)';
+                      if (dot) {
+                          dot.style.background = '#e2e8f0';
+                          dot.style.transform = 'scale(0.8)';
+                          dot.style.opacity = '0.5';
+                          dot.style.boxShadow = 'none';
+                      }
+                  }
+
+                  // Animate step into view
+                  function animateStep(step, dot) {
+                      step.style.opacity = '1';
+                      step.style.transform = 'translateY(0px)';
+                      if (dot) {
+                          dot.style.background = '#475569';
+                          dot.style.transform = 'scale(1)';
+                          dot.style.opacity = '1';
+                          dot.style.boxShadow = '0 0 20px rgba(71, 85, 105, 0.4)';
+                      }
+                  }
+
+                  // Initialize elements
+                  timelineSteps.forEach(step => {
+                      const stepNum = step.getAttribute('data-step');
+                      const dot = document.querySelector(`.timeline-dot[data-dot="${stepNum}"]`);
+                      resetStep(step, dot);
+                  });
+
+                  if (progressLine) {
+                      progressLine.style.height = '0%';
+                  }
+
+                  // Observe container for the progress line
+                  if (progressLine && timelineContainer) {
+                      const containerObserver = new IntersectionObserver((entries) => {
+                          entries.forEach(entry => {
+                              if (entry.isIntersecting) {
+                                  progressLine.style.height = '100%';
+                              } else if (entry.boundingClientRect.top > 0) {
+                                  progressLine.style.height = '0%';
+                              }
+                          });
+                      }, {
+                          threshold: 0.1
+                      });
+                      containerObserver.observe(timelineContainer);
+                  }
+
+                  // Observe each step individually
+                  const stepObserver = new IntersectionObserver((entries) => {
+                      entries.forEach(entry => {
+                          const step = entry.target;
+                          const stepNum = step.getAttribute('data-step');
+                          const dot = document.querySelector(`.timeline-dot[data-dot="${stepNum}"]`);
+
+                          if (entry.isIntersecting) {
+                              animateStep(step, dot);
+                          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+                              // Reset when scrolling back up past the step
+                              resetStep(step, dot);
+                          }
+                      });
+                  }, {
+                      threshold: 0.3,
+                      rootMargin: '0px 0px -15% 0px'
+                  });
+
+                  timelineSteps.forEach(step => stepObserver.observe(step));
+              }
+
+              // Initialize when DOM is ready
+              if (document.readyState === 'loading') {
+                  document.addEventListener('DOMContentLoaded', initSmoothTimeline);
+              } else {
+                  initSmoothTimeline();
+              }
+            </script>
+          
+                
+                
+            </section>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section" id="book" style="justify-content:center; align-items:center; text-align:center;">
+        <h2 class="display-xl hover-trigger tracking-tight" id="footer-text">
+          Begin
+        </h2>
+        <br>
+        <p style="color:var(--text-muted);">
+          Santa Monica, CA • By Appointment Only
+        </p>
+        <a href="mailto:hello@thebodyrhythm.com" style="margin-top:2rem; color:var(--accent); text-transform:uppercase; letter-spacing:2px; text-decoration:none; border-bottom:1px solid var(--accent);">
+          hello@thebodyrhythm.com
+        </a>
+      </section>
+    </main>
+
+    <script>
+      const menuToggle = document.getElementById('menu-toggle');
+      const menuOverlay = document.getElementById('menu-overlay');
+      const menuIcon = menuToggle.querySelector('iconify-icon');
+      const menuText = menuToggle.querySelector('span');
+      let isMenuOpen = false;
+
+      function toggleMenu() {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          menuOverlay.classList.add('open');
+          menuIcon.setAttribute('icon','lucide:x');
+          menuText.textContent = "Close";
+          document.body.style.overflow = 'hidden';
+        } else {
+          menuOverlay.classList.remove('open');
+          menuIcon.setAttribute('icon','lucide:menu');
+          menuText.textContent = "Menu";
+          document.body.style.overflow = '';
+        }
+      }
+      menuToggle.addEventListener('click', toggleMenu);
+
+      const cursor = document.querySelector('.cursor');
+      const follower = document.querySelector('.cursor-follower');
+      let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        cursor.style.transform = `translate(${mouseX}px,${mouseY}px) translate(-50%,-50%)`;
+      });
+
+      function animateCursor() {
+        followerX += (mouseX - followerX) * 0.1;
+        followerY += (mouseY - followerY) * 0.1;
+        follower.style.transform = `translate(${followerX}px,${followerY}px) translate(-50%,-50%)`;
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      function updateHoverTriggers() {
+        document.querySelectorAll('.hover-trigger').forEach(trigger => {
+          trigger.addEventListener('mouseenter', () => {
+            follower.style.width = '80px'; follower.style.height = '80px';
+            follower.style.border = '1px solid var(--accent)';
+            follower.style.backgroundColor = 'rgba(205,92,69,0.1)';
+          });
+          trigger.addEventListener('mouseleave', () => {
+            follower.style.width = '40px'; follower.style.height = '40px';
+            follower.style.border = '1px solid rgba(255,255,255,0.2)';
+            follower.style.backgroundColor = 'transparent';
+          });
+        });
+      }
+      updateHoverTriggers();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      const footerText = document.getElementById('footer-text');
+      if (footerText) {
+        footerText.addEventListener('mouseenter', () => footerText.classList.add('filled'));
+        footerText.addEventListener('mouseleave', () => footerText.classList.remove('filled'));
+      }
+    </script>
+  
+</body></html>

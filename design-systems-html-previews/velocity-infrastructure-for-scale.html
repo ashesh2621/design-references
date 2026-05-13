@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity - Infrastructure for Scale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-[#1a5bfa] font-sans text-white antialiased relative min-h-screen flex flex-col selection:bg-white/30 overflow-x-hidden">
+
+    <!-- Background Stripes & Gradient -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex w-full h-full" style="background: linear-gradient(to bottom, #1a5bfa 0%, #1a5bfa 60%, #cbd5e1 100%);">
+        <div class="w-full h-full max-w-[1400px] mx-auto flex justify-evenly px-4 md:px-8">
+            <div class="h-full border-r border-white/10 w-full"></div>
+            <div class="h-full border-r border-white/10 w-full"></div>
+            <div class="h-full border-r border-white/10 w-full hidden md:block"></div>
+            <div class="h-full border-r border-white/10 w-full hidden md:block"></div>
+            <div class="h-full border-r border-white/10 w-full hidden lg:block"></div>
+            <div class="h-full w-full hidden lg:block"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex-1 flex flex-col items-center">
+
+        <!-- Hero Section (Centered Layout) -->
+        <section class="w-full flex flex-col items-center justify-center pt-32 pb-16 text-center z-20">
+            <div class="max-w-4xl mx-auto flex flex-col items-center">
+                <h1 id="hero-title" class="text-4xl md:text-6xl lg:text-7xl font-normal tracking-tight text-white mb-10">
+                    <!-- Text injected and animated via GSAP -->
+                </h1>
+
+                <!-- Border Gradient CTA -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 100%); padding: 1px; border-radius: 9999px; display: inline-block;">
+                    <a href="#" class="bg-[#1a5bfa]/80 backdrop-blur-md text-white px-8 py-3.5 rounded-full font-normal text-sm inline-flex items-center justify-center transition-all hover:bg-white/10 shadow-lg shadow-black/10">
+                        Begin building
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spinning Cards Container (Full Width / No Crop) -->
+        <section class="w-full h-[500px] md:h-[600px] lg:h-[800px] relative flex items-center justify-center overflow-visible z-10 -mt-10 md:-mt-20">
+            <!-- Mouse Tilt Wrapper -->
+            <div id="tilt-wrapper" class="w-full h-full flex items-center justify-center" style="perspective: 1200px;">
+                <!-- Continuous Spin Wrapper -->
+                <div id="spin-wrapper" class="relative flex items-center justify-center w-[600px] h-[600px] transform scale-[0.5] sm:scale-[0.6] md:scale-[0.8] lg:scale-[1] xl:scale-[1.1]" style="transform-style: preserve-3d;">
+
+                    <!-- Card 1 (Solid, 0deg) -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="transform: rotate(0deg) translateZ(10px);">
+                        <div class="pointer-events-auto relative w-[320px] h-[200px] bg-white shadow-2xl overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105" style="transform: translateY(-240px);">
+                            <div class="absolute inset-0 flex flex-col justify-center gap-6" style="transform: scale(2) rotate(45deg);">
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                            </div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-between z-10 text-[#1a5bfa]">
+                                <div>
+                                    <h3 class="text-sm font-normal tracking-tight">Julian Bates</h3>
+                                    <p class="text-xs font-light text-[#1a5bfa]/70 mt-1">Lead Architect</p>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div class="flex flex-col gap-0.5">
+                                        <p class="text-xs font-light text-[#1a5bfa]/80">99 Cloud Way, NY</p>
+                                        <p class="text-xs font-light text-[#1a5bfa]/80">julian@velocity.dev</p>
+                                    </div>
+                                    <div class="w-6 h-6 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(45deg);"><div class="w-full h-[2px] bg-[#1a5bfa]"></div></div>
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(-45deg);"><div class="w-full h-[2px] bg-[#1a5bfa]"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Glass Blur, 60deg) -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="transform: rotate(60deg) translateZ(20px);">
+                        <div class="pointer-events-auto relative w-[320px] h-[200px] bg-white/5 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105" style="transform: translateY(-240px);">
+                            <div class="absolute inset-0 flex flex-col justify-center gap-6" style="transform: scale(2) rotate(45deg);">
+                                <div class="w-full h-12 bg-white/5"></div>
+                                <div class="w-full h-12 bg-white/5"></div>
+                                <div class="w-full h-12 bg-white/5"></div>
+                            </div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-between z-10 text-white">
+                                <div>
+                                    <h3 class="text-sm font-normal tracking-tight">Sophia Lin</h3>
+                                    <p class="text-xs font-light text-white/70 mt-1">Product Head</p>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div class="flex flex-col gap-0.5">
+                                        <p class="text-xs font-light text-white/80">99 Cloud Way, NY</p>
+                                        <p class="text-xs font-light text-white/80">sophia@velocity.dev</p>
+                                    </div>
+                                    <div class="w-6 h-6 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(45deg);"><div class="w-full h-[2px] bg-white"></div></div>
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(-45deg);"><div class="w-full h-[2px] bg-white"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 (Solid, 120deg) -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="transform: rotate(120deg) translateZ(30px);">
+                        <div class="pointer-events-auto relative w-[320px] h-[200px] bg-white shadow-2xl overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105" style="transform: translateY(-240px);">
+                            <div class="absolute inset-0 flex flex-col justify-center gap-6" style="transform: scale(2) rotate(45deg);">
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                            </div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-between z-10 text-[#1a5bfa]">
+                                <div>
+                                    <h3 class="text-sm font-normal tracking-tight">Omar Tariq</h3>
+                                    <p class="text-xs font-light text-[#1a5bfa]/70 mt-1">Data Engineer</p>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div class="flex flex-col gap-0.5">
+                                        <p class="text-xs font-light text-[#1a5bfa]/80">99 Cloud Way, NY</p>
+                                        <p class="text-xs font-light text-[#1a5bfa]/80">omar@velocity.dev</p>
+                                    </div>
+                                    <div class="w-6 h-6 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(45deg);"><div class="w-full h-[2px] bg-[#1a5bfa]"></div></div>
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(-45deg);"><div class="w-full h-[2px] bg-[#1a5bfa]"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 (Glass Blur, 180deg) -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="transform: rotate(180deg) translateZ(40px);">
+                        <div class="pointer-events-auto relative w-[320px] h-[200px] bg-white/5 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105" style="transform: translateY(-240px);">
+                            <div class="absolute inset-0 flex flex-col justify-center gap-6" style="transform: scale(2) rotate(45deg);">
+                                <div class="w-full h-12 bg-white/5"></div>
+                                <div class="w-full h-12 bg-white/5"></div>
+                                <div class="w-full h-12 bg-white/5"></div>
+                            </div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-between z-10 text-white">
+                                <div>
+                                    <h3 class="text-sm font-normal tracking-tight">Clara Rhys</h3>
+                                    <p class="text-xs font-light text-white/70 mt-1">Security Ops</p>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div class="flex flex-col gap-0.5">
+                                        <p class="text-xs font-light text-white/80">99 Cloud Way, NY</p>
+                                        <p class="text-xs font-light text-white/80">clara@velocity.dev</p>
+                                    </div>
+                                    <div class="w-6 h-6 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(45deg);"><div class="w-full h-[2px] bg-white"></div></div>
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(-45deg);"><div class="w-full h-[2px] bg-white"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 (Solid, 240deg) -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="transform: rotate(240deg) translateZ(50px);">
+                        <div class="pointer-events-auto relative w-[320px] h-[200px] bg-white shadow-2xl overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105" style="transform: translateY(-240px);">
+                            <div class="absolute inset-0 flex flex-col justify-center gap-6" style="transform: scale(2) rotate(45deg);">
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                                <div class="w-full h-12 bg-[#1a5bfa]/5"></div>
+                            </div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-between z-10 text-[#1a5bfa]">
+                                <div>
+                                    <h3 class="text-sm font-normal tracking-tight">Evan Wright</h3>
+                                    <p class="text-xs font-light text-[#1a5bfa]/70 mt-1">Systems Admin</p>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div class="flex flex-col gap-0.5">
+                                        <p class="text-xs font-light text-[#1a5bfa]/80">99 Cloud Way, NY</p>
+                                        <p class="text-xs font-light text-[#1a5bfa]/80">evan@velocity.dev</p>
+                                    </div>
+                                    <div class="w-6 h-6 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(45deg);"><div class="w-full h-[2px] bg-[#1a5bfa]"></div></div>
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(-45deg);"><div class="w-full h-[2px] bg-[#1a5bfa]"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 (Glass Blur, 300deg) -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="transform: rotate(300deg) translateZ(60px);">
+                        <div class="pointer-events-auto relative w-[320px] h-[200px] bg-white/5 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105" style="transform: translateY(-240px);">
+                            <div class="absolute inset-0 flex flex-col justify-center gap-6" style="transform: scale(2) rotate(45deg);">
+                                <div class="w-full h-12 bg-white/5"></div>
+                                <div class="w-full h-12 bg-white/5"></div>
+                                <div class="w-full h-12 bg-white/5"></div>
+                            </div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-between z-10 text-white">
+                                <div>
+                                    <h3 class="text-sm font-normal tracking-tight">Maya Patel</h3>
+                                    <p class="text-xs font-light text-white/70 mt-1">UX Director</p>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div class="flex flex-col gap-0.5">
+                                        <p class="text-xs font-light text-white/80">99 Cloud Way, NY</p>
+                                        <p class="text-xs font-light text-white/80">maya@velocity.dev</p>
+                                    </div>
+                                    <div class="w-6 h-6 relative">
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(45deg);"><div class="w-full h-[2px] bg-white"></div></div>
+                                        <div class="absolute inset-0 flex items-center justify-center" style="transform: rotate(-45deg);"><div class="w-full h-[2px] bg-white"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Links Section -->
+        <footer class="pt-32 pb-8 mt-auto w-full z-20">
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-8 justify-between mb-24 text-sm w-full">
+
+                <!-- Brand Info & Badges -->
+                <div class="flex flex-col gap-8 max-w-sm text-white/90">
+                    <div>
+                        <div class="flex items-center gap-2 font-medium text-base tracking-tight text-white mb-4">
+                            <iconify-icon icon="solar:layers-minimalistic-linear" width="24" stroke-width="1.5"></iconify-icon>
+                            Velocity
+                        </div>
+                        <p class="leading-relaxed font-light text-white/80">
+                            Infrastructure designed for massive scale. Systems that empower your engineering teams to deploy faster and safer.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-5">
+                        <a href="#" class="text-white/60 hover:text-white transition-colors"><iconify-icon icon="solar:twitter-linear" width="22" stroke-width="1.5"></iconify-icon></a>
+                        <a href="#" class="text-white/60 hover:text-white transition-colors"><iconify-icon icon="solar:github-linear" width="22" stroke-width="1.5"></iconify-icon></a>
+                        <a href="#" class="text-white/60 hover:text-white transition-colors"><iconify-icon icon="solar:discord-linear" width="22" stroke-width="1.5"></iconify-icon></a>
+                    </div>
+
+                    <!-- Trust Badges with Border Gradients -->
+                    <div class="flex items-center gap-4 mt-2">
+                        <div style="background: linear-gradient(135deg, #10b981 0%, rgba(255,255,255,0.1) 100%); padding: 1px; border-radius: 50%;">
+                            <div class="bg-[#154ee0] w-16 h-16 rounded-full flex flex-col items-center justify-center text-center shadow-inner">
+                                <span class="font-normal text-xs tracking-tight">SOC 2</span>
+                                <span class="text-[9px] text-white/60 mt-0.5">Type II</span>
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.05) 100%); padding: 1px; border-radius: 50%;">
+                            <div class="bg-[#154ee0] w-16 h-16 rounded-full flex flex-col items-center justify-center text-center shadow-inner">
+                                <iconify-icon icon="solar:shield-check-linear" width="16" stroke-width="1.5" class="mb-0.5 text-white/90"></iconify-icon>
+                                <span class="font-normal text-xs tracking-tight">ISO</span>
+                                <span class="text-[9px] text-white/60">Certified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 flex-1 lg:max-w-3xl lg:justify-end">
+                    <div class="text-white/90">
+                        <h3 class="font-medium mb-5 uppercase tracking-wider text-xs text-white/50">Solutions</h3>
+                        <ul class="space-y-3 font-light">
+                            <li><a href="#" class="hover:text-white transition-colors">Compute</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Storage</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Networking</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="text-white/90">
+                        <h3 class="font-medium mb-5 uppercase tracking-wider text-xs text-white/50">Enterprise</h3>
+                        <ul class="space-y-3 font-light">
+                            <li><a href="#" class="hover:text-white transition-colors">Customers</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Compliance</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="text-white/90">
+                        <h3 class="font-medium mb-5 uppercase tracking-wider text-xs text-white/50">About Us</h3>
+                        <ul class="space-y-3 font-light">
+                            <li><a href="#" class="hover:text-white transition-colors">Our Story</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="text-white/90">
+                        <h3 class="font-medium mb-5 uppercase tracking-wider text-xs text-white/50">Developers</h3>
+                        <ul class="space-y-3 font-light">
+                            <li><a href="#" class="hover:text-white transition-colors">API Docs</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Status</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">GitHub</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-light border-t border-white/10 pt-8" style="color: #cbd5e1;">
+                <div>
+                    &copy; 2024 Velocity Systems. All rights reserved.
+                </div>
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookie Settings</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // GSAP Masked Staggered Word Reveal
+            const titleElement = document.getElementById('hero-title');
+            const lines = [
+                "Architect your next breakthrough.",
+                "Deploy with Velocity.",
+                "Grow beyond boundaries."
+            ];
+
+            lines.forEach((line) => {
+                const lineDiv = document.createElement('div');
+                const words = line.split(' ');
+
+                words.forEach(word => {
+                    const wrapper = document.createElement('span');
+                    wrapper.style.overflow = 'hidden';
+                    wrapper.style.display = 'inline-block';
+                    wrapper.style.marginRight = '0.25em';
+                    wrapper.style.verticalAlign = 'top';
+
+                    const inner = document.createElement('span');
+                    inner.textContent = word;
+                    inner.style.display = 'inline-block';
+                    inner.classList.add('reveal-word');
+
+                    wrapper.appendChild(inner);
+                    lineDiv.appendChild(wrapper);
+                });
+                titleElement.appendChild(lineDiv);
+            });
+
+            gsap.fromTo('.reveal-word',
+                { y: '110%', opacity: 0 },
+                {
+                    y: '0%',
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: 'power4.out',
+                    stagger: 0.05,
+                    scrollTrigger: {
+                        trigger: '#hero-title',
+                        start: 'top 85%',
+                    }
+                }
+            );
+
+            // WebGL-like Interaction (Mouse Tilt & Auto Spin)
+            const spinWrapper = document.getElementById('spin-wrapper');
+
+            // Continuous slow rotation
+            gsap.to(spinWrapper, {
+                rotationZ: 360,
+                duration: 70,
+                repeat: -1,
+                ease: "none"
+            });
+
+            // Smooth mouse tilt parallax
+            let mouseX = 0;
+            let mouseY = 0;
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX - windowHalfX) * 0.025;
+                mouseY = (e.clientY - windowHalfY) * 0.025;
+            });
+
+            const xTo = gsap.quickTo("#tilt-wrapper", "rotateY", {duration: 0.8, ease: "power3.out"});
+            const yTo = gsap.quickTo("#tilt-wrapper", "rotateX", {duration: 0.8, ease: "power3.out"});
+
+            gsap.ticker.add(() => {
+                xTo(mouseX);
+                yTo(-mouseY);
+            });
+        });
+    </script>
+</body>
+</html>

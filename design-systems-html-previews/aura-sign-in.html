@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Sign In</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+</head>
+<body class="text-gray-200 antialiased opacity-0 transition-opacity duration-1000 ease-out selection:bg-blue-500/30 selection:text-blue-100"
+      style="font-family: 'Inter', sans-serif; background-color: #050505; background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 4px 4px;"
+      onload="document.body.classList.remove('opacity-0')">
+
+    <!-- Tiny Noise Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-[9999] mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.08%22/%3E%3C/svg%3E');"></div>
+
+    <!-- Skill: Container Lines (Vertical guides with mini squares) -->
+    <div class="fixed inset-0 pointer-events-none flex justify-center z-0">
+        <div class="w-full max-w-7xl h-full border-l border-r border-white/[0.04] relative">
+            <div class="absolute -left-[3px] top-40 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+            <div class="absolute -right-[3px] top-40 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+            <div class="absolute -left-[3px] bottom-40 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+            <div class="absolute -right-[3px] bottom-40 w-1.5 h-1.5 border border-white/20 bg-[#050505]"></div>
+        </div>
+    </div>
+
+    <main class="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 pt-12 pb-12 overflow-hidden">
+
+        <!-- Header Branding -->
+        <div class="flex items-center gap-1.5 text-sm font-normal tracking-wide text-gray-400 mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
+            <span class="tracking-widest uppercase">Aura</span>
+            <iconify-icon icon="solar:bolt-linear" class="text-blue-500 text-base" style="stroke-width: 1.5;"></iconify-icon>
+        </div>
+
+        <div class="w-full max-w-md">
+            <h1 class="text-3xl sm:text-4xl tracking-tight font-normal text-center leading-tight mb-8 text-white">
+                Back to the Engine
+            </h1>
+
+            <!-- Login Card with Border Gradient -->
+            <div class="relative p-[1px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-blue-500/5 group"
+                 style="background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%);">
+
+                <div class="relative bg-[#0a0a0a]/90 backdrop-blur-3xl rounded-[calc(1.5rem-1px)] p-8 sm:p-10 flex flex-col">
+
+                    <!-- Google Auth Button -->
+                    <button class="flex items-center justify-center gap-3 w-full py-3 px-4 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] transition-colors duration-200 text-sm font-normal text-gray-200 mb-6">
+                        <iconify-icon icon="solar:star-circle-linear" class="text-lg text-blue-400" style="stroke-width: 1.5;"></iconify-icon>
+                        Continue with Google
+                    </button>
+
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-[1px] flex-1 bg-white/5"></div>
+                        <span class="text-xs text-gray-500 uppercase tracking-widest">or email</span>
+                        <div class="h-[1px] flex-1 bg-white/5"></div>
+                    </div>
+
+                    <!-- Form Inputs -->
+                    <form class="space-y-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs text-gray-500 ml-1 font-normal">Email address</label>
+                            <input type="email" placeholder="name@example.com"
+                                   class="w-full bg-[#050505] border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all placeholder:text-gray-700 text-gray-200">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center ml-1">
+                                <label class="text-xs text-gray-500 font-normal">Password</label>
+                                <a href="#" class="text-xs text-blue-400/80 hover:text-blue-400 transition-colors">Forgot?</a>
+                            </div>
+                            <input type="password" placeholder="••••••••"
+                                   class="w-full bg-[#050505] border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all placeholder:text-gray-700 text-gray-200">
+                        </div>
+
+                        <!-- Main Submit Button with Ripple Effect -->
+                        <div class="relative group mt-8">
+                            <div class="absolute inset-0 bg-blue-500 blur-[20px] opacity-20 rounded-xl scale-95 transition-opacity duration-500 group-hover:opacity-40 pointer-events-none"></div>
+                            <button type="button" id="main-btn" class="relative flex items-center justify-center w-full h-12 rounded-xl outline-none transition-transform duration-300 active:scale-[0.98] overflow-hidden"
+                                    style="background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+                                           box-shadow: inset 0px 1px 2px rgba(255, 255, 255, 0.3),
+                                                       0px 8px 16px -4px rgba(29, 78, 216, 0.5);">
+
+                                <div class="absolute inset-0 rounded-xl p-[1px] pointer-events-none"
+                                     style="background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;"></div>
+
+                                <canvas id="webgl-ripple" class="absolute inset-0 w-full h-full rounded-xl pointer-events-none mix-blend-screen opacity-50"></canvas>
+
+                                <div class="relative z-10 flex items-center justify-center gap-2 pointer-events-none">
+                                    <span class="text-white text-sm font-semibold tracking-wide" style="text-shadow: 0px 1px 2px rgba(0,0,0,0.2);">
+                                        Sign In
+                                    </span>
+                                    <iconify-icon icon="solar:arrow-right-linear" class="text-white text-base" style="stroke-width: 1.5;"></iconify-icon>
+                                </div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <p class="mt-8 text-center text-xs text-gray-500">
+                New to the platform? <a href="#" class="text-gray-300 hover:text-white transition-colors underline underline-offset-4 decoration-gray-700">Create an account</a>
+            </p>
+        </div>
+
+        <!-- Hero Canvas Background (Dithered dots) -->
+        <canvas id="hero-canvas" class="fixed inset-0 w-full h-full -z-10 opacity-40"></canvas>
+    </main>
+
+    <script>
+        // Hero Background Simulation
+        const heroCanvas = document.getElementById('hero-canvas');
+        const ctx = heroCanvas.getContext('2d');
+        let width, height, time = 0;
+
+        function resizeHero() {
+            width = heroCanvas.width = window.innerWidth;
+            height = heroCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeHero);
+        resizeHero();
+
+        function drawHero() {
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, width, height);
+            const spacing = 32;
+            for(let i = 0; i <= width / spacing; i++) {
+                for(let j = 0; j <= height / spacing; j++) {
+                    const x = i * spacing;
+                    const y = j * spacing;
+                    const wave = Math.sin(x * 0.002 + y * 0.002 + time) * 0.5 + 0.5;
+                    ctx.fillStyle = `rgba(59, 130, 246, ${wave * 0.15})`;
+                    ctx.fillRect(x, y, 1, 1);
+                }
+            }
+            time += 0.01;
+            requestAnimationFrame(drawHero);
+        }
+        drawHero();
+
+        // Ripple Effect
+        const rippleCanvas = document.getElementById('webgl-ripple');
+        const gl = rippleCanvas.getContext('webgl', { alpha: true });
+        if (gl) {
+            const vsSource = `attribute vec4 p; void main() { gl_Position = p; }`;
+            const fsSource = `precision mediump float; uniform vec2 r; uniform vec2 c; uniform float t;
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / r;
+                    vec2 cp = c / r; cp.y = 1.0 - cp.y;
+                    float d = length(uv - cp) * (r.x/r.y);
+                    float w = sin(d * 30.0 - t * 20.0);
+                    float env = smoothstep(t * 1.5 + 0.1, t * 1.5, d) * smoothstep(t * 1.5 - 0.3, t * 1.5, d);
+                    gl_FragColor = vec4(1.0, 1.0, 1.0, w * env * (1.0 - t) * 0.4);
+                }`;
+            const program = gl.createProgram();
+            const createSh = (s, ty) => { const sh = gl.createShader(ty); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+            gl.attachShader(program, createSh(vsSource, gl.VERTEX_SHADER));
+            gl.attachShader(program, createSh(fsSource, gl.FRAGMENT_SHADER));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+            const pos = gl.getAttribLocation(program, "p");
+            gl.enableVertexAttribArray(pos);
+            gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+            const rL = gl.getUniformLocation(program, "r"), cL = gl.getUniformLocation(program, "c"), tL = gl.getUniformLocation(program, "t");
+            let st = 0, ani = false;
+            const resz = () => { rippleCanvas.width = rippleCanvas.clientWidth; rippleCanvas.height = rippleCanvas.clientHeight; gl.viewport(0,0,rippleCanvas.width,rippleCanvas.height); gl.uniform2f(rL, rippleCanvas.width, rippleCanvas.height); };
+            window.addEventListener('resize', resz); resz();
+            const render = (now) => {
+                if (!ani) return; const el = (now - st) / 1000.0;
+                gl.uniform1f(tL, el); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                if (el < 1.0) requestAnimationFrame(render); else { ani = false; gl.clear(gl.COLOR_BUFFER_BIT); }
+            };
+            document.getElementById('main-btn').addEventListener('mousedown', (e) => {
+                const rect = rippleCanvas.getBoundingClientRect();
+                gl.uniform2f(cL, e.clientX - rect.left, e.clientY - rect.top);
+                st = performance.now(); if (!ani) { ani = true; requestAnimationFrame(render); }
+            });
+        }
+    </script>
+</body>
+</html>

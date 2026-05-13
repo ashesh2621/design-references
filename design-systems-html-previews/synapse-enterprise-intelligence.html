@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" class="antialiased selection:bg-white/20"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapse | Enterprise Intelligence</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f4f4f5',
+                            900: '#18181b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js for WebGL Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="bg-[#0a0a0c] text-brand-50 min-h-screen relative overflow-x-hidden font-sans">
+
+    <!-- 1. Background Asset (Aura Architecture) & Overlays -->
+    <div class="fixed inset-0 -z-30 bg-black">
+        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5ee0a38a-b5d3-4531-8793-98beed4af162_3840w.jpg" alt="Futuristic Ring City" class="w-full h-full object-cover object-center opacity-70">
+        <!-- Gradient to ensure text legibility mimicking the reference lighting -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-[#0a0a0c] opacity-90"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c]/80 via-transparent to-transparent"></div>
+    </div>
+
+    <!-- 2. WebGL Canvas Directive -->
+    <canvas id="webgl-canvas" class="fixed inset-0 -z-20 pointer-events-none opacity-40 mix-blend-screen"></canvas>
+
+    <!-- 3. Diagonal Texture Directive -->
+    <div class="fixed inset-0 pointer-events-none -z-10 opacity-[0.03]" style="background-image: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 12px);"></div>
+
+    <!-- 4. Framed Grid Layout Directive -->
+    <div class="fixed inset-3 md:inset-6 border border-white/10 pointer-events-none z-50">
+        <!-- L-Shaped Corner Brackets -->
+        <div class="absolute -top-[1px] -left-[1px] w-4 h-4 border-t border-l border-white/40"></div>
+        <div class="absolute -top-[1px] -right-[1px] w-4 h-4 border-t border-r border-white/40"></div>
+        <div class="absolute -bottom-[1px] -left-[1px] w-4 h-4 border-b border-l border-white/40"></div>
+        <div class="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b border-r border-white/40"></div>
+
+        <!-- Subtle Alignment Guide Lines -->
+        <div class="absolute top-1/2 left-0 w-2 h-[1px] bg-white/20"></div>
+        <div class="absolute top-1/2 right-0 w-2 h-[1px] bg-white/20"></div>
+        <div class="absolute bottom-0 left-1/2 w-[1px] h-2 bg-white/20"></div>
+    </div>
+
+    <!-- Main Content Application -->
+    <main class="relative min-h-screen flex flex-col justify-between px-6 py-10 md:px-16 md:py-16 z-10 max-w-[1920px] mx-auto w-full">
+
+        <!-- Top Navigation -->
+        <nav class="flex items-center justify-between w-full z-20">
+            <!-- Logo -->
+            <div class="flex items-center gap-2.5 text-white cursor-pointer group">
+                <iconify-icon icon="solar:infinity-linear" class="text-xl md:text-2xl text-white/80 group-hover:text-white transition-colors" stroke-width="1.5"></iconify-icon>
+                <span class="font-medium tracking-wide text-sm md:text-base">Synapse</span>
+            </div>
+
+            <!-- Center Links -->
+            <div class="hidden md:flex items-center gap-10 text-sm text-white/60 font-medium">
+                <a href="#" class="text-white relative after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:w-full after:h-[1px] after:bg-white/80 transition-colors">Platform</a>
+                <a href="#" class="hover:text-white transition-colors">Architecture</a>
+                <a href="#" class="hover:text-white transition-colors">Intelligence</a>
+                <a href="#" class="hover:text-white transition-colors">Global</a>
+            </div>
+
+            <!-- Right Action -->
+            <div class="hidden md:block">
+                <a href="#" class="text-sm font-medium text-white/90 hover:text-white transition-all px-1 group flex items-center gap-2">
+                    Initialize Core
+                    <iconify-icon icon="solar:arrow-right-linear" class="text-base opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></iconify-icon>
+                </a>
+            </div>
+            <!-- Mobile Menu Icon -->
+            <div class="md:hidden text-white/80 cursor-pointer">
+                <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+            </div>
+        </nav>
+
+        <!-- Bottom Content Area mirroring reference composition -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-end w-full pb-8 md:pb-12 mt-32 lg:mt-0">
+
+            <!-- Left Side: Hero Copy -->
+            <div class="lg:col-span-6 xl:col-span-5 flex flex-col gap-6 md:gap-8">
+                <!-- Masked Reveal Header -->
+                <h1 class="reveal-text text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-white font-light tracking-tighter">
+                    Synthesize global data into clear strategic vectors.
+                </h1>
+
+                <p class="text-white/60 text-sm md:text-base max-w-md font-medium leading-relaxed">
+                    Synapse captures ambient telemetry from across your infrastructure and deploys adaptive models to isolate the signals that dictate market movement.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <!-- Border Gradient Button Directive -->
+                    <div class="relative p-[1px] inline-flex group rounded-sm overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-white/40 via-white/10 to-white/40 group-hover:from-white/60 group-hover:via-white/20 group-hover:to-white/60 transition-all duration-500 rounded-sm"></div>
+                        <a href="#" class="relative bg-[#0a0a0c]/90 backdrop-blur-xl px-6 py-3.5 text-xs md:text-sm font-medium text-white/90 group-hover:text-white transition-colors w-full flex items-center justify-center rounded-sm">
+                            Deploy Infrastructure
+                        </a>
+                    </div>
+
+                    <a href="#" class="px-6 py-3.5 text-xs md:text-sm font-medium text-white/60 hover:text-white transition-colors border border-transparent hover:border-white/10 rounded-sm bg-transparent hover:bg-white/5 backdrop-blur-sm">
+                        Read Whitepaper
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Quote Box mirroring reference -->
+            <div class="lg:col-span-5 xl:col-span-4 lg:col-start-8 xl:col-start-9 w-full">
+                <!-- Exact structural match to the reference's dashed box -->
+                <div class="relative p-8 border border-dashed border-white/20 bg-black/20 backdrop-blur-md">
+                    <!-- Corner Pluses matching reference -->
+                    <span class="absolute -top-2 -left-1.5 text-white/40 text-xs font-mono">+</span>
+                    <span class="absolute -top-2 -right-1.5 text-white/40 text-xs font-mono">+</span>
+                    <span class="absolute -bottom-2 -left-1.5 text-white/40 text-xs font-mono">+</span>
+                    <span class="absolute -bottom-2 -right-1.5 text-white/40 text-xs font-mono">+</span>
+
+                    <p class="text-white/70 text-sm leading-relaxed font-medium mb-6">
+                        "Raw telemetry without architecture is merely static. <span class="text-white font-semibold">Contextualized intelligence</span> is the bedrock upon which every dominant enterprise constructs its future."
+                    </p>
+
+                    <div class="flex items-center justify-end gap-3 text-right">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-white/90 font-medium">Dr. Aris Thorne</span>
+                            <span class="text-xs text-white/40">Chief Architect, Nexus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Interactions & WebGL Logic -->
+    <script>
+        // --- 1. Masked Word Reveal Logic (GSAP ScrollTrigger Directive) ---
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const revealElements = document.querySelectorAll('.reveal-text');
+
+            revealElements.forEach(el => {
+                const text = el.innerText;
+                const words = text.split(' ');
+                el.innerHTML = ''; // Clear original
+
+                words.forEach(word => {
+                    // Outer span for masking (overflow hidden)
+                    const wrapper = document.createElement('span');
+                    wrapper.className = 'inline-flex overflow-hidden pb-1 -mb-1 mr-[0.25em] align-top';
+
+                    // Inner span for animating
+                    const inner = document.createElement('span');
+                    inner.className = 'reveal-word inline-block translate-y-[110%] opacity-0';
+                    inner.innerText = word;
+
+                    wrapper.appendChild(inner);
+                    el.appendChild(wrapper);
+                });
+            });
+
+            // Animate on load/scroll
+            gsap.to('.reveal-word', {
+                scrollTrigger: {
+                    trigger: '.reveal-text',
+                    start: 'top 95%',
+                },
+                y: '0%',
+                opacity: 1,
+                duration: 1.2,
+                stagger: 0.04,
+                ease: 'power4.out',
+                delay: 0.2 // Slight delay for smooth initial load perception
+            });
+        });
+
+        // --- 2. WebGL Subtle Background Animation Directive ---
+        const initWebGL = () => {
+            const canvas = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+
+            // Camera setup
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer setup
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Create subtle particle field (representing data vectors)
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 800;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                // Spread particles in a wide subtle space
+                posArray[i] = (Math.random() - 0.5) * 15;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            // Material
+            const material = new THREE.PointsMaterial({
+                size: 0.015,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, material);
+            scene.add(particlesMesh);
+
+            // Animation Loop
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) - 0.5;
+                mouseY = (event.clientY / window.innerHeight) - 0.5;
+            });
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                // Gentle constant rotation
+                particlesMesh.rotation.y += 0.0005;
+                particlesMesh.rotation.x += 0.0002;
+
+                // Subtle parallax on mouse move
+                particlesMesh.position.x += (mouseX * 0.5 - particlesMesh.position.x) * 0.05;
+                particlesMesh.position.y += (-mouseY * 0.5 - particlesMesh.position.y) * 0.05;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // Initialize WebGL
+        initWebGL();
+    </script>
+
+</body></html>

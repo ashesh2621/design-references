@@ -1,0 +1,1172 @@
+<html lang="en"><head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEOSIX B.V. — IT Consulting &amp; Software Development</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+* { font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+.hero-bg {
+background: linear-gradient(to bottom, #ffffff 0%, #EDEFFF 100%);
+position: relative;
+overflow: hidden;
+}
+/* Ensure hero animation (canvas) stays above background gradient */
+#hero #bg-canvas { z-index: 1; }
+#hero .pill,
+#hero > .flex-1,
+#hero > .z-10 { position: relative; z-index: 10; }
+.hero-bg::after {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(9,32,201,0.07) 0%, transparent 70%),
+radial-gradient(ellipse 40% 40% at 20% 80%, rgba(9,32,201,0.05) 0%, transparent 60%),
+radial-gradient(ellipse 30% 30% at 85% 85%, rgba(255,255,255,0.5) 0%, transparent 60%);
+pointer-events: none;
+z-index: 2;
+}
+.pill {
+background: rgba(255,255,255,0.92);
+backdrop-filter: blur(8px);
+border: 1px solid rgba(255,255,255,0.9);
+box-shadow: 0 4px 24px rgba(9,32,201,0.10), 0 1px 4px rgba(0,0,0,0.06);
+}
+.nav-left {
+background: rgba(255,255,255,0.97);
+backdrop-filter: blur(12px);
+box-shadow: 0 2px 20px rgba(9,32,201,0.08), 0 1px 4px rgba(0,0,0,0.05);
+}
+.nav-right {
+background: rgba(30,30,35,0.97);
+backdrop-filter: blur(12px);
+box-shadow: 0 2px 20px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.10);
+}
+.service-card:hover {
+box-shadow: 0 8px 40px rgba(9,32,201,0.10), 0 2px 8px rgba(0,0,0,0.04);
+transform: translateY(-2px);
+}
+.service-card {
+transition: all 0.25s ease;
+}
+.pillar-card:hover {
+box-shadow: 0 8px 32px rgba(9,32,201,0.10);
+transform: translateY(-2px);
+}
+.pillar-card {
+transition: all 0.25s ease;
+}
+.why-row:hover {
+background: rgba(9,32,201,0.03);
+}
+.why-row {
+transition: background 0.2s ease;
+}
+input:focus, textarea:focus {
+outline: none;
+border-color: #0920C9;
+box-shadow: 0 0 0 3px rgba(9,32,201,0.08);
+}
+.fade-in {
+opacity: 0;
+transform: translateY(24px);
+transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+opacity: 1;
+transform: translateY(0);
+}
+@keyframes wordIn {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wordOut {
+from { opacity: 1; transform: translateY(0); }
+to { opacity: 0; transform: translateY(-12px); }
+}
+.word-in { animation: wordIn 0.4s ease forwards; }
+.word-out { animation: wordOut 0.4s ease forwards; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #0920C9; border-radius: 3px; }
+.btn-primary {
+background: #0920C9;
+color: #fff;
+border-radius: 12px;
+font-weight: 500;
+transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+box-shadow: 0 2px 12px rgba(9,32,201,0.18);
+}
+.btn-primary:hover {
+background: #0718a8;
+transform: translateY(-1px);
+box-shadow: 0 6px 20px rgba(9,32,201,0.28);
+}
+.mobile-menu {
+display: none;
+}
+.mobile-menu.open {
+display: flex;
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+#hero {
+height: 100vh;
+height: 100svh;
+min-height: 450px;
+box-sizing: border-box;
+}
+@media (max-height: 750px) {
+#hero { padding-top: 5.5rem !important; padding-bottom: 1.5rem !important; }
+#hero .mt-8 { margin-top: 1.5rem !important; }
+#hero .mb-5 { margin-bottom: 1rem !important; }
+}
+@media (max-height: 650px) {
+#hero { padding-top: 4.5rem !important; padding-bottom: 1rem !important; }
+#hero .mt-6 { margin-top: 0.75rem !important; }
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="bg-white text-[#131417] antialiased overflow-x-hidden">
+    <!-- SPLIT HEADER -->
+    <header class="fixed z-50 flex md:px-8 gap-3 bg-slate-50 pr-4 pl-4 right-0 left-0 gap-x-3 gap-y-3 items-center justify-between">
+      <!-- Left pill: Logo + Nav links -->
+      <div class="nav-left flex w-full rounded-none pt-4 pr-4 pb-4 pl-4 gap-x-2 gap-y-2 items-center justify-between" style="box-shadow: none">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 shrink-0 border-gray-100 border-r mr-1 pr-4">
+          <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/633dd641-ce10-45cd-ab29-7361ea9efb02_800w.png" alt="Geosix" class="w-auto h-7 object-contain">
+        </a>
+
+        <!-- Nav links (hidden on mobile) -->
+        <div class="hidden md:flex items-center gap-0.5">
+          <a href="#about" class="text-xs font-medium text-[#131417]/70 hover:text-[#0920C9] px-3 py-1.5 rounded-lg hover:bg-[#E1E3F9]/60 transition-all whitespace-nowrap">
+            About
+          </a>
+          <a href="#approach" class="text-xs font-medium text-[#131417]/70 hover:text-[#0920C9] px-3 py-1.5 rounded-lg hover:bg-[#E1E3F9]/60 transition-all whitespace-nowrap">
+            Our Approach
+          </a>
+          <a href="#services" class="text-xs font-medium text-[#131417]/70 hover:text-[#0920C9] px-3 py-1.5 rounded-lg hover:bg-[#E1E3F9]/60 transition-all whitespace-nowrap">
+            Services
+          </a>
+          <a href="#why" class="text-xs font-medium text-[#131417]/70 hover:text-[#0920C9] px-3 py-1.5 rounded-lg hover:bg-[#E1E3F9]/60 transition-all whitespace-nowrap">
+            Why Us
+          </a>
+          <a href="#contact" class="text-xs font-medium text-[#131417]/70 hover:text-[#0920C9] px-3 py-1.5 rounded-lg hover:bg-[#E1E3F9]/60 transition-all whitespace-nowrap">
+            Contacts
+          </a>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button id="mobileToggle" class="md:hidden ml-2 p-1.5 rounded-lg hover:bg-[#E1E3F9]/60 transition-all">
+          <i data-lucide="menu" class="w-4 h-4 text-[#131417]" stroke-width="1.5"></i>
+        </button>
+      </div>
+
+      <!-- Right pill: Contact Us (dark) -->
+      <a href="#contact" class="nav-right hidden items-center gap-2 shrink-0 whitespace-nowrap transition-opacity hover:opacity-90 md:flex text-sm font-medium text-slate-950 bg-slate-50 rounded pt-3.5 pr-6 pb-3.5 pl-6" style="box-shadow: none;">
+        Contact Us
+      </a>
+
+      <!-- Mobile dropdown menu -->
+      <div id="mobileMenu" class="mobile-menu absolute top-full left-4 right-4 mt-2 nav-left rounded-2xl flex-col p-3 gap-0.5">
+        <a href="#about" class="text-sm font-medium text-[#131417]/80 hover:text-[#0920C9] px-3 py-2.5 rounded-xl hover:bg-[#E1E3F9]/60 transition-all">
+          About
+        </a>
+        <a href="#approach" class="text-sm font-medium text-[#131417]/80 hover:text-[#0920C9] px-3 py-2.5 rounded-xl hover:bg-[#E1E3F9]/60 transition-all">
+          Our Approach
+        </a>
+        <a href="#services" class="text-sm font-medium text-[#131417]/80 hover:text-[#0920C9] px-3 py-2.5 rounded-xl hover:bg-[#E1E3F9]/60 transition-all">
+          Services
+        </a>
+        <a href="#why" class="text-sm font-medium text-[#131417]/80 hover:text-[#0920C9] px-3 py-2.5 rounded-xl hover:bg-[#E1E3F9]/60 transition-all">
+          Why Us
+        </a>
+        <a href="#contact" class="text-sm font-medium text-[#131417]/80 hover:text-[#0920C9] px-3 py-2.5 rounded-xl hover:bg-[#E1E3F9]/60 transition-all">
+          Contacts
+        </a>
+        <div class="pt-2 mt-1 border-t border-gray-100">
+          <a href="#contact" class="btn-primary flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg flex flex-col pt-0 pb-10 relative items-center justify-center" id="hero">
+      <canvas id="bg-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-100 mix-blend-multiply" width="2132" height="1482" style="width: 1066px; height: 741px;"></canvas>
+      <!-- Floating pills -->
+
+      <!-- Centered headline -->
+      <div class="flex-1 flex flex-col z-10 text-center max-h-fit mt-[2%] mb-[1%] pr-4 pl-4 items-center justify-center">
+        <h1 class="leading-none select-none md:max-w-fit md:text-left flex flex-col items-center md:block font-semibold tracking-tight text-center w-full mr-auto ml-auto" style="font-size: clamp(3.2rem, 11vw, 9.5rem); font-size: clamp(2.5rem, min(11vw, 14vh), 9.5rem); font-size: clamp(2.5rem, min(11vw, 14svh), 9.5rem); line-height: 0.93; color:#0f1117">
+          <span class="block md:pl-[24%] max-w-fit pl-[24%]">Technology</span>
+          <span class="block max-w-fit">that moves</span>
+          <span class="block max-w-fit" style="color:#0920C9">
+            <span class="word-in">your business</span>
+          </span>
+          <span class="block md:pl-[48%] max-w-fit" style="color:#0f1117">
+            forward
+          </span>
+        </h1>
+
+        <!-- Mobile pills -->
+        
+      </div>
+
+      <!-- Bottom row: description + CTA — left aligned at bottom -->
+      <div class="z-10 md:px-8 w-full max-w-6xl mt-0 mr-auto ml-auto pr-8 pl-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 gap-x-6 gap-y-6">
+          <div class="max-w-xs">
+            <p class="leading-relaxed text-base font-normal text-[#131417]/60 mb-5">
+              We help companies design, build, and scale digital products.
+            </p>
+            <a href="#contact" class="btn-primary flex justify-center items-center gap-2 text-sm font-medium w-full rounded pt-3.5 pr-7 pb-3.5 pl-7">
+              Contact us
+              <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 md:py-32 bg-white relative">
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 md:px-8">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+          <div class="fade-in">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E1E3F9] mb-6">
+              <span class="w-1.5 h-1.5 rounded-full" style="background:#0920C9;"></span>
+              <span class="text-xs font-medium" style="color:#0920C9;">
+                About
+              </span>
+            </div>
+            <h2 class="font-semibold tracking-tight leading-tight text-[#131417] mb-8" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+              About
+              <br>
+              <span style="color:#0920C9;">GEOSIX</span>
+            </h2>
+            <div class="relative w-48 h-48 mt-4 hidden md:block">
+              <div class="absolute inset-0 rounded-3xl opacity-10" style="background:linear-gradient(135deg,#0920C9,#4B5CF0);"></div>
+              <div class="absolute inset-4 rounded-2xl opacity-15" style="background:linear-gradient(135deg,#0920C9,#E1E3F9);"></div>
+              <div class="absolute inset-8 rounded-xl" style="background:linear-gradient(135deg,#0920C9,#4B5CF0);opacity:0.2;"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:#0920C9;">
+                  <span class="text-white font-semibold" style="font-size:1rem;letter-spacing:-0.03em;">
+                    GS
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fade-in">
+            <p class="text-base font-normal leading-relaxed text-[#131417]/70 mb-6">
+              GEOSIX B.V. is an IT consulting and software development company
+              working with businesses that need a technical partner who thinks
+              alongside them. We combine deep engineering expertise with
+              business understanding to deliver solutions that actually fit the
+              problem.
+            </p>
+            <p class="text-base font-normal leading-relaxed text-[#131417]/70 mb-10">
+              Based in Curaçao, we work with clients across industries and time
+              zones — delivering internationally, with the accountability of a
+              close-knit team.
+            </p>
+            <div class="flex flex-wrap gap-6 md:hidden mb-6">
+              <div>
+                <div class="font-semibold text-[#131417] tracking-tight" style="font-size:1.5rem;">
+                  50+
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  Projects delivered
+                </div>
+              </div>
+              <div>
+                <div class="font-semibold text-[#131417] tracking-tight" style="font-size:1.5rem;">
+                  12+
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  Industries served
+                </div>
+              </div>
+              <div>
+                <div class="font-semibold text-[#131417] tracking-tight" style="font-size:1.5rem;">
+                  8+
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  Years of practice
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH / PILLARS SECTION -->
+    <section id="approach" class="py-20 md:py-32 relative" style="background:#F7F8FE;">
+      <div class="w-full max-w-6xl mx-auto px-5 md:px-8">
+        <div class="mb-14 fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E1E3F9] mb-6">
+            <span class="w-1.5 h-1.5 rounded-full" style="background:#0920C9;"></span>
+            <span class="text-xs font-medium" style="color:#0920C9;">
+              Our Approach
+            </span>
+          </div>
+          <h2 class="font-semibold tracking-tight text-[#131417] leading-tight" style="font-size: clamp(1.8rem, 4.5vw, 3rem);">
+            What our work
+            <br>
+            is based on
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="pillar-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="font-semibold text-xs" style="color:#0920C9;">
+                01
+              </span>
+              <div class="flex-1 h-px bg-[#E1E3F9]"></div>
+            </div>
+            <i data-lucide="code-2" class="w-7 h-7 mb-4 text-[#0920C9]" stroke-width="1.5"></i>
+            <h3 class="font-semibold text-sm text-[#131417] mb-3 leading-snug tracking-tight">
+              Engineering depth
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55">
+              From backend architecture to frontend interfaces — our team covers
+              the full stack with senior-level ownership at every layer.
+            </p>
+          </div>
+          <div class="pillar-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="font-semibold text-xs" style="color:#0920C9;">
+                02
+              </span>
+              <div class="flex-1 h-px bg-[#E1E3F9]"></div>
+            </div>
+            <i data-lucide="bar-chart-2" class="w-7 h-7 mb-4 text-[#0920C9]" stroke-width="1.5"></i>
+            <h3 class="font-semibold text-sm text-[#131417] mb-3 leading-snug tracking-tight">
+              Business-first thinking
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55">
+              We don't recommend technology for its own sake. Every
+              architectural decision is weighed against your actual business
+              context and constraints.
+            </p>
+          </div>
+          <div class="pillar-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="font-semibold text-xs" style="color:#0920C9;">
+                03
+              </span>
+              <div class="flex-1 h-px bg-[#E1E3F9]"></div>
+            </div>
+            <i data-lucide="handshake" class="w-7 h-7 mb-4 text-[#0920C9]" stroke-width="1.5"></i>
+            <h3 class="font-semibold text-sm text-[#131417] mb-3 leading-snug tracking-tight">
+              Long-term partnership
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55">
+              We're not a project shop. We build relationships with clients who
+              want a team that understands their product over time, and gets
+              better at serving it.
+            </p>
+          </div>
+          <div class="pillar-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="font-semibold text-xs" style="color:#0920C9;">
+                04
+              </span>
+              <div class="flex-1 h-px bg-[#E1E3F9]"></div>
+            </div>
+            <i data-lucide="eye" class="w-7 h-7 mb-4 text-[#0920C9]" stroke-width="1.5"></i>
+            <h3 class="font-semibold text-sm text-[#131417] mb-3 leading-snug tracking-tight">
+              Transparent delivery
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55">
+              You have visibility into every sprint, every decision, and every
+              tradeoff — from kickoff to deployment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 md:py-32 bg-white relative">
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 md:px-8">
+        <div class="mb-14 fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E1E3F9] mb-6">
+            <span class="w-1.5 h-1.5 rounded-full" style="background:#0920C9;"></span>
+            <span class="text-xs font-medium" style="color:#0920C9;">
+              Services
+            </span>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <h2 class="font-semibold tracking-tight text-[#131417] leading-tight" style="font-size: clamp(1.8rem, 4.5vw, 3rem);">
+              Services built for
+              <br>
+              real problems
+            </h2>
+            <p class="text-sm text-[#131417]/55 max-w-xs leading-relaxed">
+              We cover the full scope of IT consulting and software delivery
+              with teams that stay engaged for the long haul.
+            </p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="service-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E1E3F9;">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <span class="text-xs font-medium text-[#131417]/30">01</span>
+            </div>
+            <h3 class="font-semibold text-sm text-[#131417] mb-2 leading-snug tracking-tight">
+              IT consulting &amp; strategy
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55 mb-5">
+              We help businesses make better technology decisions — evaluating
+              options, identifying risks, and defining a clear path forward
+              before committing to a direction.
+            </p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Technology stack assessment
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Digital transformation roadmaps
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Architecture review &amp; recommendations
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Vendor &amp; platform evaluation
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                IT governance &amp; process design
+              </li>
+            </ul>
+          </div>
+          <div class="service-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E1E3F9;">
+                <i data-lucide="monitor-smartphone" class="w-5 h-5 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <span class="text-xs font-medium text-[#131417]/30">02</span>
+            </div>
+            <h3 class="font-semibold text-sm text-[#131417] mb-2 leading-snug tracking-tight">
+              Custom software development
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55 mb-5">
+              End-to-end development of web and mobile applications designed for
+              your specific workflows and built to scale alongside your
+              business.
+            </p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Web application development
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Mobile apps (iOS &amp; Android)
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                API design &amp; backend systems
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                SaaS product engineering
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Legacy system modernisation
+              </li>
+            </ul>
+          </div>
+          <div class="service-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E1E3F9;">
+                <i data-lucide="link" class="w-5 h-5 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <span class="text-xs font-medium text-[#131417]/30">03</span>
+            </div>
+            <h3 class="font-semibold text-sm text-[#131417] mb-2 leading-snug tracking-tight">
+              Systems integration
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55 mb-5">
+              We connect your tools, platforms, and data sources into coherent
+              systems that remove friction and give your team a single, reliable
+              operational layer.
+            </p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                ERP &amp; CRM integrations
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Third-party API connections
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Data pipeline architecture
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Middleware &amp; event-driven systems
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Cloud infrastructure setup
+              </li>
+            </ul>
+          </div>
+          <div class="service-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E1E3F9;">
+                <i data-lucide="cloud" class="w-5 h-5 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <span class="text-xs font-medium text-[#131417]/30">04</span>
+            </div>
+            <h3 class="font-semibold text-sm text-[#131417] mb-2 leading-snug tracking-tight">
+              Cloud &amp; DevOps
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55 mb-5">
+              We design and implement the infrastructure layer that keeps your
+              software reliable, scalable, and cost-efficient — from initial
+              setup to ongoing operations.
+            </p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Cloud migration (AWS, GCP, Azure)
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                CI/CD pipeline setup
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Container orchestration (Kubernetes)
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Infrastructure as code
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Monitoring &amp; incident response
+              </li>
+            </ul>
+          </div>
+          <div class="service-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E1E3F9;">
+                <i data-lucide="pen-tool" class="w-5 h-5 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <span class="text-xs font-medium text-[#131417]/30">05</span>
+            </div>
+            <h3 class="font-semibold text-sm text-[#131417] mb-2 leading-snug tracking-tight">
+              Product design &amp; UX
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55 mb-5">
+              We design interfaces that work: grounded in user research, aligned
+              with your business logic, and built for the engineers who will
+              implement them.
+            </p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                UX research &amp; user journey mapping
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Wireframing &amp; interactive prototypes
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                UI design systems
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Usability testing
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Design-to-development handoff
+              </li>
+            </ul>
+          </div>
+          <div class="service-card bg-white rounded-2xl p-7 border border-[#E1E3F9] fade-in">
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E1E3F9;">
+                <i data-lucide="shield-check" class="w-5 h-5 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <span class="text-xs font-medium text-[#131417]/30">06</span>
+            </div>
+            <h3 class="font-semibold text-sm text-[#131417] mb-2 leading-snug tracking-tight">
+              Technical support &amp; maintenance
+            </h3>
+            <p class="text-xs leading-relaxed text-[#131417]/55 mb-5">
+              Ongoing support for live systems — covering performance
+              monitoring, security patches, feature updates, and rapid response
+              when things need attention.
+            </p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                24/7 system monitoring
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Security audits &amp; patching
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Performance optimisation
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Feature development &amp; iteration
+              </li>
+              <li class="flex items-center gap-2 text-xs text-[#131417]/60">
+                <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#0920C9;"></span>
+                Documentation &amp; knowledge transfer
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY GEOSIX SECTION -->
+    <section id="why" class="md:py-32 pt-20 pb-20 relative" style="background:#E1E3F9">
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 md:px-8">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-20 gap-x-12 gap-y-12 items-start">
+          <div class="fade-in gap-x-12 gap-y-12">
+            <div class="inline-flex bg-white rounded-full mb-6 pt-1.5 pr-3 pb-1.5 pl-3 gap-x-2 gap-y-12 items-center">
+              <span class="w-1.5 h-1.5 rounded-full" style="background:#0920C9;"></span>
+              <span class="text-xs font-medium" style="color:#0920C9;">
+                Why Us
+              </span>
+            </div>
+            <h2 class="leading-tight font-semibold text-[#131417] tracking-tight mb-6" style="font-size: clamp(1.8rem, 4.5vw, 3rem)">
+              GEOSIX is a
+              <br>
+              <span style="color:#0920C9" class="">reliable partner</span>
+            </h2>
+            <p class="text-sm text-[#131417]/60 leading-relaxed mb-8 max-w-sm">
+              We work in focused engagements with clear ownership. The people
+              you speak with are the people doing the work.
+            </p>
+            <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium">
+              Contact us
+              <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.5"></i>
+            </a>
+          </div>
+          <div class="fade-in space-y-2 gap-x-12 gap-y-12">
+            <div class="why-row flex cursor-default -mx-3 bg-slate-50 border-[#131417]/10 rounded border-b pt-5 pr-3 pb-5 pl-3 gap-x-5 gap-y-5 items-center">
+              <span class="font-semibold text-lg w-8 flex-shrink-0 leading-none" style="color:#0920C9;">
+                I
+              </span>
+              <div class="">
+                <div class="font-semibold text-sm text-[#131417] tracking-tight">
+                  Senior-led teams
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  Every engagement is staffed by experienced engineers, not
+                  juniors under a lead.
+                </div>
+              </div>
+            </div>
+            <div class="why-row flex gap-5 cursor-default -mx-3 bg-slate-50 border-[#131417]/10 rounded border-b pt-5 pr-3 pb-5 pl-3 gap-x-5 gap-y-5 items-center">
+              <span class="font-semibold text-lg w-8 flex-shrink-0 leading-none" style="color:#0920C9;">
+                II
+              </span>
+              <div class="">
+                <div class="font-semibold text-sm text-[#131417] tracking-tight">
+                  Full-cycle ownership
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  We take responsibility from architecture to launch, and
+                  beyond.
+                </div>
+              </div>
+            </div>
+            <div class="why-row flex gap-5 cursor-default -mx-3 bg-slate-50 border-[#131417]/10 rounded border-b pt-5 pr-3 pb-5 pl-3 gap-x-5 gap-y-5 items-center">
+              <span class="flex-shrink-0 leading-none text-lg font-semibold w-8" style="color:#0920C9">
+                III
+              </span>
+              <div class="">
+                <div class="font-semibold text-sm text-[#131417] tracking-tight">
+                  No technology dogma
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  We pick what fits your problem, not what's trending in our
+                  toolbox.
+                </div>
+              </div>
+            </div>
+            <div class="why-row flex gap-5 cursor-default -mx-3 bg-slate-50 border-[#131417]/10 rounded border-b pt-5 pr-3 pb-5 pl-3 gap-x-5 gap-y-5 items-center">
+              <span class="font-semibold text-lg w-8 flex-shrink-0 leading-none" style="color:#0920C9;">
+                IV
+              </span>
+              <div class="">
+                <div class="font-semibold text-sm text-[#131417] tracking-tight">
+                  International delivery
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  Clients across time zones, delivered with structure and clear
+                  communication.
+                </div>
+              </div>
+            </div>
+            <div class="why-row flex cursor-default -mx-3 bg-slate-50 rounded pt-5 pr-3 pb-5 pl-3 gap-x-5 gap-y-5 items-center">
+              <span class="font-semibold text-lg w-8 flex-shrink-0 leading-none" style="color:#0920C9;">
+                V
+              </span>
+              <div class="">
+                <div class="font-semibold text-sm text-[#131417] tracking-tight">
+                  Honest timelines
+                </div>
+                <div class="text-xs text-[#131417]/50 mt-0.5">
+                  We tell you what's realistic, not what you want to hear.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="md:py-32 bg-white pt-20 pb-20 relative" id="contact">
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 md:px-8">
+        <div class="mb-14 fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E1E3F9] mb-6">
+            <span class="w-1.5 h-1.5 rounded-full" style="background:#0920C9;"></span>
+            <span class="text-xs font-medium" style="color:#0920C9;">
+              Contact
+            </span>
+          </div>
+          <h2 class="font-semibold tracking-tight text-[#131417] leading-tight" style="font-size: clamp(1.8rem, 4.5vw, 3rem);">
+            Let's talk about
+            <br>
+            your project
+          </h2>
+          <p class="text-sm text-[#131417]/55 mt-4 max-w-md leading-relaxed">
+            Tell us what you're working on — or what's not working yet. We'll
+            come back with an honest view of how we can help and what that would
+            look like in practice.
+          </p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 fade-in">
+            <div class="bg-white border-[#E1E3F9] border rounded-2xl pt-11 pr-8 pb-11 pl-8" style="box-shadow: 0 4px 32px rgba(9,32,201,0.05)">
+              <form class="space-y-5" id="contactForm">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-[#131417]/60 mb-2">
+                      First name
+                    </label>
+                    <input type="text" placeholder="Jane" class="w-full px-4 py-3 rounded-xl border border-[#E1E3F9] text-sm text-[#131417] bg-white transition-all">
+                  </div>
+                  <div class="">
+                    <label class="block text-xs font-medium text-[#131417]/60 mb-2">
+                      Last name
+                    </label>
+                    <input type="text" placeholder="Smith" class="w-full px-4 py-3 rounded-xl border border-[#E1E3F9] text-sm text-[#131417] bg-white transition-all">
+                  </div>
+                </div>
+                <div class="">
+                  <label class="block text-xs font-medium text-[#131417]/60 mb-2">
+                    Work email
+                  </label>
+                  <input type="email" placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl border border-[#E1E3F9] text-sm text-[#131417] bg-white transition-all">
+                </div>
+                <div class="">
+                  <label class="block text-xs font-medium text-[#131417]/60 mb-2">
+                    Tell us about your project
+                  </label>
+                  <textarea rows="5" placeholder="Describe what you're building, what's not working, or what you'd like to change..." class="w-full px-4 py-3 rounded-xl border border-[#E1E3F9] text-sm text-[#131417] bg-white resize-none transition-all"></textarea>
+                </div>
+                <button type="submit" class="btn-primary flex gap-2 text-sm font-medium w-full rounded-xl pt-3.5 pr-6 pb-3.5 pl-6 items-center justify-center">
+                  Send message
+                  <i data-lucide="send" class="w-4 h-4" stroke-width="1.5"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+          <div class="fade-in flex flex-col gap-4">
+            <div class="bg-white rounded-2xl p-6 border border-[#E1E3F9] flex items-start gap-4" style="box-shadow: 0 2px 16px rgba(9,32,201,0.04);">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#E1E3F9;">
+                <i data-lucide="mail" class="w-4 h-4 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-medium text-[#131417]/40 mb-1">
+                  Email
+                </div>
+                <a href="mailto:info@geosix.net" class="text-sm font-medium text-[#131417] hover:text-[#0920C9] transition-colors">
+                  info@geosix.net
+                </a>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-[#E1E3F9] flex items-start gap-4" style="box-shadow: 0 2px 16px rgba(9,32,201,0.04);">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#E1E3F9;">
+                <i data-lucide="phone" class="w-4 h-4 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-medium text-[#131417]/40 mb-1">
+                  Phone
+                </div>
+                <a href="tel:+442045772987" class="text-sm font-medium text-[#131417] hover:text-[#0920C9] transition-colors">
+                  +44 20 4577 2987
+                </a>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-[#E1E3F9] flex items-start gap-4" style="box-shadow: 0 2px 16px rgba(9,32,201,0.04);">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#E1E3F9;">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#0920C9]" stroke-width="1.5"></i>
+              </div>
+              <div class="">
+                <div class="text-xs font-medium text-[#131417]/40 mb-1">
+                  Address
+                </div>
+                <p class="text-sm font-medium text-[#131417] leading-relaxed">
+                  Abraham Mendez Chumaceiro Boulevard 03,
+                  <br>
+                  4750 Willemstad, Curaçao
+                </p>
+              </div>
+            </div>
+            <div class="rounded-2xl p-6 border border-[#E1E3F9]" style="background:#E1E3F9;">
+              <i data-lucide="clock" class="w-5 h-5 text-[#0920C9] mb-3" stroke-width="1.5"></i>
+              <p class="text-xs text-[#131417]/60 leading-relaxed">
+                We typically respond within one business day. If your matter is
+                urgent, email us directly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-[#E1E3F9] py-10">
+      <div class="w-full max-w-6xl mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <div class="flex h-7 items-center justify-center">
+  <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/633dd641-ce10-45cd-ab29-7361ea9efb02_800w.png" alt="Geosix" class="h-7 w-auto object-contain">
+</div>
+              
+            </div>
+            <p class="text-xs text-[#131417]/40 max-w-xs leading-relaxed">
+              IT consulting &amp; software development.
+              <br>
+              Based in Curaçao, working globally.
+            </p>
+            <a href="mailto:info@geosix.net" class="text-xs text-[#131417]/50 hover:text-[#0920C9] transition-colors">
+              info@geosix.net
+            </a>
+          </div>
+          <nav class="flex flex-wrap gap-x-6 gap-y-2">
+            <a href="#about" class="text-xs font-medium text-[#131417]/55 hover:text-[#0920C9] transition-colors">
+              About
+            </a>
+            <a href="#approach" class="text-xs font-medium text-[#131417]/55 hover:text-[#0920C9] transition-colors">
+              Our Approach
+            </a>
+            <a href="#services" class="text-xs font-medium text-[#131417]/55 hover:text-[#0920C9] transition-colors">
+              Services
+            </a>
+            <a href="#why" class="text-xs font-medium text-[#131417]/55 hover:text-[#0920C9] transition-colors">
+              Why Us
+            </a>
+            <a href="#contact" class="text-xs font-medium text-[#131417]/55 hover:text-[#0920C9] transition-colors">
+              Contacts
+            </a>
+          </nav>
+          <div class="text-xs text-[#131417]/35">
+            © GEOSIX B.V. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+
+      // Mobile menu toggle
+      const toggle = document.getElementById('mobileToggle');
+      const menu = document.getElementById('mobileMenu');
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('open');
+      });
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => menu.classList.remove('open'));
+      });
+
+      // Fade-in on scroll
+      const fadeEls = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, 60);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      fadeEls.forEach(el => observer.observe(el));
+
+      // Word cycling
+      const words = ['your business', 'digital products', 'real outcomes', 'your team'];
+      let current = 0;
+      const wordEl = document.getElementById('cycleWord');
+
+      function cycleWord() {
+        wordEl.classList.remove('word-in');
+        wordEl.classList.add('word-out');
+        setTimeout(() => {
+          current = (current + 1) % words.length;
+          wordEl.textContent = words[current];
+          wordEl.classList.remove('word-out');
+          wordEl.classList.add('word-in');
+        }, 400);
+      }
+      setInterval(cycleWord, 2800);
+
+      // Contact form
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        btn.innerHTML = '✓ Message sent!';
+        btn.style.background = '#16a34a';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.innerHTML = 'Send message';
+          btn.style.background = '';
+          btn.disabled = false;
+          form.reset();
+          lucide.createIcons();
+        }, 3500);
+      });
+    </script>
+
+    <script>
+      function initBg() {
+          if (typeof THREE === 'undefined') {
+              setTimeout(initBg, 50);
+              return;
+          }
+          const canvas = document.getElementById('bg-canvas');
+          const hero = document.getElementById('hero');
+          if (!canvas || !hero) return;
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false });
+          function resize() {
+              const width = hero.offsetWidth;
+              const height = hero.offsetHeight;
+              renderer.setSize(width, height);
+              material.uniforms.uResolution.value.set(width, height);
+          }
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          const scene = new THREE.Scene();
+          const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+          const geometry = new THREE.PlaneGeometry(2, 2);
+          const material = new THREE.ShaderMaterial({
+              uniforms: {
+                  uTime: { value: 0 },
+                  uResolution: { value: new THREE.Vector2(hero.offsetWidth, hero.offsetHeight) }
+              },
+              vertexShader: `
+                  void main() {
+                      gl_Position = vec4(position, 1.0);
+                  }
+              `,
+              fragmentShader: `
+                  uniform float uTime;
+                  uniform vec2 uResolution;
+                  float mod289(float x){return x - floor(x * (1.0 / 289.0)) * 289.0;}
+                  vec4 mod289(vec4 x){return x - floor(x * (1.0 / 289.0)) * 289.0;}
+                  vec4 perm(vec4 x){return mod289(((x * 34.0) + 1.0) * x);}
+                  float noise(vec3 p){
+                      vec3 a = floor(p);
+                      vec3 d = p - a;
+                      d = d * d * (3.0 - 2.0 * d);
+                      vec4 b = a.xxyy + vec4(0.0, 1.0, 0.0, 1.0);
+                      vec4 k1 = perm(b.xyxy);
+                      vec4 k2 = perm(k1.xyxy + b.zzww);
+                      vec4 c = k2 + a.zzzz;
+                      vec4 k3 = perm(c);
+                      vec4 k4 = perm(c + 1.0);
+                      vec4 o1 = fract(k3 * (1.0 / 41.0));
+                      vec4 o2 = fract(k4 * (1.0 / 41.0));
+                      vec4 o3 = o2 * d.z + o1 * (1.0 - d.z);
+                      vec2 o4 = o3.yw * d.x + o3.xz * (1.0 - d.x);
+                      return o4.y * d.y + o4.x * (1.0 - d.y);
+                  }
+                  const int bayerMatrix[16] = int[](
+                      0, 8, 2, 10,
+                      12, 4, 14, 6,
+                      3, 11, 1, 9,
+                      15, 7, 13, 5
+                  );
+                  int getBayer(int x, int y) {
+                      return bayerMatrix[x + y * 4];
+                  }
+                  void main() {
+                      vec2 uv = gl_FragCoord.xy / uResolution.xy;
+                      float t = uTime * 0.15;
+                      float n1 = noise(vec3(uv.x * 2.0 + t, uv.y * 1.5 - t * 0.5, t));
+                      float n2 = noise(vec3(uv.x * 6.0 - t * 1.2, uv.y * 3.0, t * 1.5));
+                      float intensity = (n1 * 0.6 + n2 * 0.4);
+                      vec2 focalPoint = vec2(0.8, 0.2);
+                      float dist = distance(uv, focalPoint);
+                      float glow = smoothstep(1.2, 0.0, dist);
+                      float luminance = intensity * glow * 1.8;
+                      float pixelScale = 3.0;
+                      int dX = int(mod(gl_FragCoord.x / pixelScale, 4.0));
+                      int dY = int(mod(gl_FragCoord.y / pixelScale, 4.0));
+                      float ditherThreshold = float(getBayer(dX, dY)) / 16.0;
+                      float ditheredOutput = step(ditherThreshold, luminance);
+                      vec3 baseColor = vec3(1.0, 1.0, 1.0);
+                      vec3 midColor = vec3(0.96, 0.97, 1.0);
+                      vec3 highlightColor = vec3(0.612, 0.659, 1.0);
+                      vec3 atmosphericColor = mix(baseColor, midColor, luminance);
+                      vec3 finalColor = mix(atmosphericColor, highlightColor, ditheredOutput * luminance * 0.5);
+                      float vignette = smoothstep(1.5, 0.3, length(uv - vec2(0.5)));
+                      finalColor = mix(vec3(1.0), finalColor, vignette);
+                      gl_FragColor = vec4(finalColor, 1.0);
+                  }
+              `
+          });
+          const mesh = new THREE.Mesh(geometry, material);
+          scene.add(mesh);
+          resize();
+          const clock = new THREE.Clock();
+          function animate() {
+              requestAnimationFrame(animate);
+              material.uniforms.uTime.value = clock.getElapsedTime();
+              renderer.render(scene, camera);
+          }
+          animate();
+          window.addEventListener('resize', resize);
+      }
+      if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initBg);
+      } else {
+          initBg();
+      }
+    </script>
+  
+</body></html>

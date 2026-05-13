@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalable Computing Tiers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="text-slate-200 antialiased min-h-screen flex flex-col items-center justify-center relative py-24 selection:bg-blue-500/20" style="font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: radial-gradient(circle at top center, #0f172a 0%, #020617 100%); overflow-x: hidden;">
+
+    <!-- Ambient Signal Flow Canvas -->
+    <div id="webgl-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.9;"></div>
+
+    <div class="z-10 w-full max-w-6xl px-4 flex flex-col items-center">
+
+        <!-- Header -->
+        <div class="text-center mb-20 relative">
+            <h1 class="text-4xl md:text-5xl font-extralight tracking-tight mb-10 text-white drop-shadow-sm">
+                Scalable computing<br>for global networks
+            </h1>
+
+            <!-- Toggle -->
+            <div class="inline-flex items-center p-1 border border-slate-800/60 bg-slate-900/30 backdrop-blur-sm">
+                <button class="px-8 py-2.5 text-xs font-light tracking-wide text-white bg-slate-800/60 border border-slate-700/50 transition-all">
+                    MONTHLY BILLING
+                </button>
+                <button class="px-8 py-2.5 text-xs font-light tracking-wide text-slate-500 hover:text-slate-300 transition-colors">
+                    YEARLY CONTRACT
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 w-full items-center relative z-10">
+
+            <!-- Background structural lines -->
+            <div class="absolute inset-0 pointer-events-none flex justify-center items-center opacity-40 z-0 hidden md:flex">
+                <div class="w-[800px] h-[800px] border border-slate-800/40 absolute"></div>
+                <div class="w-[600px] h-[600px] border border-slate-800/40 absolute"></div>
+                <div class="w-[1px] h-full bg-slate-800/40 absolute left-1/3"></div>
+                <div class="w-[1px] h-full bg-slate-800/40 absolute right-1/3"></div>
+            </div>
+
+            <!-- Card 1: Instance -->
+            <div class="relative p-8 pt-12 flex flex-col items-center text-center z-10 transition-all duration-500 hover:-translate-y-1 border border-slate-800/60 bg-slate-900/30 backdrop-blur-md hover:border-slate-700/60 hover:bg-slate-800/40 group/card">
+
+                <!-- Corner Indicators -->
+                <div class="absolute -top-[1px] -left-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+                <div class="absolute -top-[1px] -right-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+                <div class="absolute -bottom-[1px] -left-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+                <div class="absolute -bottom-[1px] -right-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+
+                <!-- Top Node Icon -->
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 flex items-center justify-center border border-slate-800/60 bg-slate-900 backdrop-blur-md group-hover/card:border-slate-600/60 transition-colors">
+                    <div class="w-3 h-3 border border-slate-600 group-hover/card:border-slate-400 transition-colors"></div>
+                </div>
+
+                <span class="text-slate-400 text-xs font-light px-3 py-1 uppercase tracking-widest mb-6 border border-slate-800/60 group-hover/card:border-slate-700/60 transition-colors bg-slate-900/50">Instance</span>
+
+                <div class="flex items-baseline justify-center gap-1 mb-2">
+                    <span class="text-5xl font-extralight tracking-tight text-white">$29</span>
+                    <span class="text-xs text-slate-500 font-light">/ MO</span>
+                </div>
+                <p class="text-sm text-slate-400 mb-8">For standalone deployments</p>
+
+                <div class="w-full h-px mb-8 bg-gradient-to-r from-transparent via-slate-800/60 to-transparent group-hover/card:via-slate-700/60 transition-colors"></div>
+
+                <ul class="flex flex-col gap-4 w-full text-left mb-10">
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        15GB secure storage
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Base API access
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Up to 5 active threads
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Basic system metrics
+                    </li>
+                </ul>
+
+                <button class="mt-auto w-full py-3 transition-colors flex items-center justify-center gap-2 text-xs font-light tracking-wide group text-slate-300 hover:text-white border border-slate-800/60 hover:border-slate-700/60 hover:bg-slate-800/40 bg-slate-900/50">
+                    <div class="w-1.5 h-1.5 border border-slate-500 group-hover:bg-slate-300 transition-colors"></div>
+                    START INSTANCE
+                </button>
+            </div>
+
+            <!-- Card 2: Network (Active Signal) -->
+            <div class="relative p-8 pt-14 pb-12 md:-my-6 flex flex-col items-center text-center z-20 transition-all duration-500 hover:-translate-y-1 border border-blue-900/50 bg-slate-800/40 backdrop-blur-md hover:border-blue-800/60 hover:shadow-[0_0_40px_rgba(59,130,246,0.15)] group/card">
+
+                <!-- Corner Indicators -->
+                <div class="absolute -top-[1px] -left-[1px] w-1 h-1 bg-blue-500/60"></div>
+                <div class="absolute -top-[1px] -right-[1px] w-1 h-1 bg-blue-500/60"></div>
+                <div class="absolute -bottom-[1px] -left-[1px] w-1 h-1 bg-blue-500/60"></div>
+                <div class="absolute -bottom-[1px] -right-[1px] w-1 h-1 bg-blue-500/60"></div>
+
+                <!-- Top Active Icon -->
+                <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 flex items-center justify-center z-30 border border-blue-900/60 bg-slate-900 group-hover/card:border-blue-700/60 transition-colors shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                    <div class="w-4 h-4 bg-blue-500/80 group-hover/card:bg-blue-400 transition-colors shadow-[0_0_10px_rgba(59,130,246,0.6)]"></div>
+                </div>
+
+                <span class="text-blue-300 bg-blue-950/40 text-xs font-light px-4 py-1.5 uppercase tracking-widest mb-6 border border-blue-900/50">Network</span>
+
+                <div class="flex items-baseline justify-center gap-1 mb-2">
+                    <span class="text-6xl font-extralight tracking-tight text-white drop-shadow-sm">$99</span>
+                    <span class="text-xs text-slate-400 font-light">/ MO</span>
+                </div>
+                <p class="text-sm text-blue-100/60 mb-8">Perfect for load-balanced tasks</p>
+
+                <div class="w-full h-px mb-8 bg-gradient-to-r from-transparent via-blue-900/50 to-transparent"></div>
+
+                <ul class="flex flex-col gap-4 w-full text-left mb-10">
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <div class="flex items-center justify-center text-blue-400 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Includes Instance features
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <div class="flex items-center justify-center text-blue-400 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        5TB shared volume
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <div class="flex items-center justify-center text-blue-400 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Uncapped active threads
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <div class="flex items-center justify-center text-blue-400 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Deep observability suite
+                    </li>
+                </ul>
+
+                <button class="mt-auto w-full py-3.5 transition-all flex items-center justify-center gap-2 text-xs font-light tracking-wide text-blue-100 bg-blue-950/60 hover:bg-blue-900/60 border border-blue-800/60 hover:border-blue-600/60 shadow-[0_0_10px_rgba(59,130,246,0.1)]">
+                    <div class="w-1.5 h-1.5 bg-blue-400"></div>
+                    LAUNCH NETWORK
+                </button>
+
+                <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-xs text-blue-500/60 tracking-widest uppercase whitespace-nowrap">
+                    - PREFERRED ARCHITECTURE -
+                </div>
+            </div>
+
+            <!-- Card 3: Matrix -->
+            <div class="relative p-8 pt-12 flex flex-col items-center text-center z-10 transition-all duration-500 hover:-translate-y-1 border border-slate-800/60 bg-slate-900/30 backdrop-blur-md hover:border-slate-700/60 hover:bg-slate-800/40 group/card">
+
+                <!-- Corner Indicators -->
+                <div class="absolute -top-[1px] -left-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+                <div class="absolute -top-[1px] -right-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+                <div class="absolute -bottom-[1px] -left-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+                <div class="absolute -bottom-[1px] -right-[1px] w-1 h-1 bg-slate-600/50 opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
+
+                <!-- Top Grid Icon -->
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 flex items-center justify-center border border-slate-800/60 bg-slate-900 backdrop-blur-md group-hover/card:border-slate-600/60 transition-colors">
+                    <div class="w-3 h-3 border border-slate-600 flex items-center justify-center group-hover/card:border-slate-400 transition-colors">
+                        <div class="w-1 h-1 bg-slate-600 group-hover/card:bg-slate-400 transition-colors"></div>
+                    </div>
+                </div>
+
+                <span class="text-slate-400 text-xs font-light px-3 py-1 uppercase tracking-widest mb-6 border border-slate-800/60 group-hover/card:border-slate-700/60 transition-colors bg-slate-900/50">Matrix</span>
+
+                <div class="flex items-baseline justify-center gap-1 mb-2">
+                    <span class="text-5xl font-extralight tracking-tight text-white">$199</span>
+                    <span class="text-xs text-slate-500 font-light">/ MO</span>
+                </div>
+                <p class="text-sm text-slate-400 mb-8">For massive scale operations</p>
+
+                <div class="w-full h-px mb-8 bg-gradient-to-r from-transparent via-slate-800/60 to-transparent group-hover/card:via-slate-700/60 transition-colors"></div>
+
+                <ul class="flex flex-col gap-4 w-full text-left mb-10">
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Includes Network features
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Infinite secure volumes
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Bespoke API endpoints
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-300">
+                        <div class="flex items-center justify-center text-slate-500 shrink-0">
+                            <iconify-icon icon="solar:check-square-linear" width="16" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        Dedicated bandwidth allocation
+                    </li>
+                </ul>
+
+                <button class="mt-auto w-full py-3 transition-colors flex items-center justify-center gap-2 text-xs font-light tracking-wide group text-slate-300 hover:text-white border border-slate-800/60 hover:border-slate-700/60 hover:bg-slate-800/40 bg-slate-900/50">
+                    <div class="w-1.5 h-1.5 bg-slate-600 group-hover:bg-slate-300 transition-colors"></div>
+                    REQUEST MATRIX SETUP
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const initWebGL = () => {
+            const container = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const interactiveGroup = new THREE.Group();
+            scene.add(interactiveGroup);
+
+            const group = new THREE.Group();
+            interactiveGroup.add(group);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+            const pointLight = new THREE.PointLight(0x3b82f6, 3.0, 50);
+            pointLight.position.set(5, 15, 5);
+            scene.add(pointLight);
+
+            // Signal Flow Particles
+            const particlesGeo = new THREE.BufferGeometry();
+            const particlesCount = 6000;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                const radius = 4.0 + Math.random() * 0.3;
+                const u = Math.random();
+                const v = Math.random();
+                const theta = 2 * Math.PI * u;
+                const phi = Math.acos(2 * v - 1);
+
+                posArray[i] = radius * Math.sin(phi) * Math.cos(theta);
+                posArray[i+1] = radius * Math.sin(phi) * Math.sin(theta);
+                posArray[i+2] = radius * Math.cos(phi);
+            }
+
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMat = new THREE.PointsMaterial({
+                size: 0.025,
+                color: 0x3b82f6, // Blue accent
+                transparent: true,
+                opacity: 0.85, // Brighter
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+            group.add(particlesMesh);
+
+            // Infrastructural Orbital Rings
+            const createRing = (radius, rotationX, rotationY) => {
+                const geometry = new THREE.TorusGeometry(radius, 0.0015, 16, 120);
+                const material = new THREE.MeshBasicMaterial({
+                    color: 0x1e293b, // slate-800
+                    transparent: true,
+                    opacity: 0.4
+                });
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.rotation.x = rotationX;
+                mesh.rotation.y = rotationY;
+                return mesh;
+            };
+
+            group.add(createRing(4.4, Math.PI / 2, 0));
+            group.add(createRing(4.7, Math.PI / 4, Math.PI / 4));
+            group.add(createRing(5.0, -Math.PI / 4, Math.PI / 6));
+
+            camera.position.z = 8.5;
+            camera.position.y = 1.0;
+            camera.lookAt(0, 0, 0);
+
+            let mouseX = 0;
+            let mouseY = 0;
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                // Calm, near-linear flow
+                group.rotation.y += 0.0008;
+                group.rotation.x += 0.0004;
+
+                interactiveGroup.rotation.x += (mouseY * 0.08 - interactiveGroup.rotation.x) * 0.02;
+                interactiveGroup.rotation.y += (mouseX * 0.08 - interactiveGroup.rotation.y) * 0.02;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', initWebGL);
+    </script>
+</body>
+</html>

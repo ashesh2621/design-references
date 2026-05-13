@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WHITE_DRAINER | RECOVERY_OS</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=VT323&display=swap" rel="stylesheet">
+<!-- CSS Framework -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Dependencies -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+body {
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+background-color: #050505;
+}
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+.text-balance { text-wrap: balance; }
+.magnetic-wrap { display: inline-block; }
+.noise-bg {
+position: fixed;
+inset: 0;
+z-index: 9998;
+pointer-events: none;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+opacity: 0.03;
+mix-blend-mode: screen;
+}
+.crt-image {
+filter: grayscale(100%) brightness(0.8) contrast(1.2);
+mix-blend-mode: screen;
+}
+.clip-hero { clip-path: inset(0 100% 0 0); }
+.split-char { display: inline-block; opacity: 0; transform: translateY(100%); }
+.glow-border {
+position: relative;
+}
+.glow-border::before {
+content: '';
+position: absolute;
+inset: -1px;
+background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.25), transparent);
+z-index: -1;
+opacity: 0;
+transition: opacity 0.5s ease;
+}
+.glow-border:hover::before {
+opacity: 1;
+}
+#scroll-progress {
+transform-origin: top;
+transform: scaleY(0);
+}
+@keyframes scan {
+0% { transform: translateY(-100%); }
+100% { transform: translateY(400%); }
+}
+@keyframes spin-slow {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+@keyframes defi-pulse {
+0%, 100% { opacity: 0.3; }
+50% { opacity: 1; }
+}
+.animate-spin-slow {
+animation: spin-slow 10s linear infinite;
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+
+<body class="text-white selection:bg-white selection:text-black font-['Fira_Code'] bg-[#050505]">
+
+<!-- Background (image) added by Aura -->
+<div class="fixed top-0 w-full h-screen bg-cover bg-center -z-10" style="background-image: url(&quot;https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/3fe74fb4-73c9-4d97-9266-88de9aef7417_3840w.png&quot;);; mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)" data-alpha-mask="80"></div>
+
+    <div class="fixed z-[9999] w-1 h-full top-0 right-0">
+        <div class="w-full h-full bg-white/20" id="scroll-progress"></div>
+    </div>
+
+    <div class="noise-bg"></div>
+
+    <nav id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[90%] max-w-7xl flex items-center justify-between px-6 py-4 rounded-none bg-[#050505]/80 backdrop-blur-md border border-white/10 transition-colors duration-300">
+        <a href="#" class="text-white hover-trigger nav-item scramble-text text-3xl font-light tracking-tight font-['VT323']" data-text="WHITE_DRAINER">WHITE_DRAINER</a>
+        <div class="hidden md:flex items-center gap-12 font-['Fira_Code'] text-base font-light text-gray-400">
+            <a href="#services" class="hover:text-white transition-colors hover-trigger nav-item relative overflow-hidden group">
+                &gt; SERVICES
+                <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"></span>
+            </a>
+            <a href="#advantages" class="hover:text-white transition-colors hover-trigger nav-item relative overflow-hidden group">
+                &gt; CAPABILITIES
+                <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"></span>
+            </a>
+            <a href="#process" class="hover:text-white transition-colors hover-trigger nav-item relative overflow-hidden group">
+                &gt; PROCESS
+                <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"></span>
+            </a>
+        </div>
+        <a href="#contact" class="hover-trigger transition-all overflow-hidden group hover:border-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] block text-base font-light text-white bg-white/5 border-white/20 border rounded-none pt-2 pr-6 pb-2 pl-6 relative">
+            <span class="z-10 relative">&gt; SAFE YOUR ASSETS</span>
+        </a>
+    </nav>
+
+    <main class="z-10">
+        <section class="min-h-[100dvh] flex flex-col md:flex-row overflow-hidden border-white/10 border-b relative bg-[#050505]">
+            <div class="w-full md:w-[55%] h-[50dvh] md:h-[100dvh] relative z-0 hero-image-wrap clip-hero border-r border-white/10" style="clip-path: inset(0px 0% 0px 0px);">
+                <div class="flex overflow-hidden md:translate-x-[15%] bg-[#050505] absolute top-0 right-0 bottom-0 left-0 items-center justify-center">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f87a8a49-731f-4f54-a8d2-07c23421f6eb_1600w.png" alt="Space Invader" class="animate-[defi-pulse_4s_ease-in-out_infinite] bg-center mix-blend-screen w-full max-w-[600px] object-cover mr-auto ml-auto drop-shadow-[0_0_40px_rgba(168,85,247,0.3)]">
+                </div>
+                <div class="md:bg-gradient-to-r bg-center bg-gradient-to-t from-[#050505] via-transparent to-transparent absolute top-0 right-0 bottom-0 left-0 pointer-events-none z-10"></div>
+            </div>
+            
+            <div class="md:w-[45%] flex flex-col md:px-16 lg:px-24 min-h-[50dvh] md:min-h-[100dvh] z-10 text-white w-full pt-24 pr-8 pb-24 pl-8 relative justify-center">
+                <div class="hero-content z-10 relative">
+                    <div class="uppercase flex text-base font-light text-gray-400 tracking-widest font-['Fira_Code'] mb-8 gap-x-3 gap-y-3 items-center">
+                        ANTI-DRAIN SERVICE
+                    </div>
+                    <h1 class="md:text-8xl lg:text-9xl leading-[1.1] text-7xl tracking-tight mb-8">
+                        <span class="font-['VT323'] block text-white font-light">&gt; ASSET</span>
+                        <span class="font-['Fira_Code'] text-white font-light block mt-2 text-6xl md:text-7xl lg:text-8xl tracking-tight">RECOVERY_</span>
+                    </h1>
+                    <p class="font-['Fira_Code'] text-lg text-gray-400 max-w-2xl leading-relaxed mb-12 uppercase border-l border-white/30 pl-5 font-light">
+                        HELPING SECURE AND RECOVER ASSETS FROM COMPROMISED WALLETS. PREVENTING FURTHER LOSSES THROUGH TACTICAL EXTRACTION AND FRONT-RUNNING OPERATIONS.
+                    </p>
+                    
+                    <div class="flex items-center gap-6 group hover-trigger cursor-pointer w-max">
+                        <div class="w-12 h-[1px] bg-white/30 group-hover:w-24 group-hover:bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"></div>
+                        <span class="font-['Fira_Code'] text-base text-gray-500 uppercase tracking-widest group-hover:text-white transition-colors font-light">SCROLL_DOWN</span>
+                    </div>
+                </div>
+                
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none z-0"></div>
+            </div>
+        </section>
+
+        <section class="min-h-[100dvh] bg-[#050505] border-white/10 border-b pt-32 pr-6 pb-32 pl-6 relative" id="services">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 scroll-reveal-y">
+                    <div class="">
+                        <div class="font-['Fira_Code'] text-base text-gray-400 mb-4 uppercase tracking-widest font-light">&gt; SYS.MODULES</div>
+                        <h2 class="font-['VT323'] text-6xl md:text-7xl tracking-tight font-light text-white uppercase">
+                            WE CAN HELP WITH
+                        </h2>
+                    </div>
+                    <p class="font-['Fira_Code'] text-base text-gray-500 max-w-xs mt-6 md:mt-0 uppercase tracking-widest leading-relaxed font-light">
+                        Precision asset extraction and protocol unlocking.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="feature-card glow-border relative bg-white/[0.02] backdrop-blur-sm p-8 min-h-[28rem] flex flex-col justify-between border border-white/10 hover-trigger overflow-hidden group transition-all duration-500 hover:bg-[#0d0714] hover:border-[#c084fc]/30">
+                        <div class="absolute top-0 right-0 w-16 h-16 border-l border-b border-white/10 group-hover:border-[#c084fc]/50 transition-colors z-20"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-center mb-12">
+                                <div class="font-['Fira_Code'] text-base text-gray-600 group-hover:text-[#c084fc] transition-colors font-light">01</div>
+                                <iconify-icon icon="solar:wallet-linear" class="w-6 h-6 text-gray-600 group-hover:text-[#c084fc] transition-colors" width="24" height="24"></iconify-icon>
+                            </div>
+                            <h3 class="font-['VT323'] text-4xl font-light tracking-tight text-white mb-4 uppercase">&gt; Tokens</h3>
+                            <p class="font-['Fira_Code'] text-base text-gray-400 leading-relaxed max-w-[90%] uppercase font-light">Recovery of tokens currently held on balance in compromised accounts.</p>
+                        </div>
+                        
+                        <div class="absolute bottom-0 right-0 w-full h-48 opacity-20 group-hover:opacity-100 transition-all duration-700 pointer-events-none flex justify-end items-end pr-8 pb-4 overflow-hidden z-0">
+                            <svg class="absolute right-24 bottom-12 w-20 h-20 text-[#d8b4fe] translate-y-12 group-hover:translate-y-0 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.05"></circle>
+                                <circle cx="12" cy="12" r="6" stroke-dasharray="2 2"></circle>
+                                <path d="M12 8v8M10 10h4M10 14h4"></path>
+                            </svg>
+                            <svg class="absolute right-8 bottom-6 w-28 h-28 text-[#c084fc] translate-y-16 group-hover:translate-y-0 transition-transform duration-700 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10" fill="#0d0714"></circle>
+                                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1"></circle>
+                                <circle cx="12" cy="12" r="7"></circle>
+                                <path d="M12 7v10M10 10h4M10 14h4"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="feature-card glow-border relative bg-white/[0.02] backdrop-blur-sm p-8 min-h-[28rem] flex flex-col justify-between border border-white/10 hover-trigger overflow-hidden group transition-all duration-500 hover:bg-[#0d0714] hover:border-[#c084fc]/30">
+                        <div class="absolute top-0 right-0 w-16 h-16 border-l border-b border-white/10 group-hover:border-[#c084fc]/50 transition-colors z-20"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-center mb-12">
+                                <div class="font-['Fira_Code'] text-base text-gray-600 group-hover:text-[#c084fc] transition-colors font-light">02</div>
+                                <iconify-icon icon="solar:lock-unlocked-linear" class="w-6 h-6 text-gray-600 group-hover:text-[#c084fc] transition-colors" width="24" height="24"></iconify-icon>
+                            </div>
+                            <h3 class="font-['VT323'] text-4xl font-light tracking-tight text-white mb-4 uppercase">&gt; DeFi Locks</h3>
+                            <p class="leading-relaxed uppercase text-base text-gray-400 font-['Fira_Code'] max-w-[90%] font-light">Unlocking and withdrawing assets trapped in complex DeFi protocols.</p>
+                        </div>
+                        
+                        <div class="absolute bottom-0 left-0 w-full h-48 opacity-20 group-hover:opacity-100 transition-all duration-700 pointer-events-none flex items-center justify-center px-8 z-0">
+                            <div class="flex items-center w-full max-w-[240px] justify-between relative translate-y-8 group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                                <div class="w-12 h-12 rounded-full border border-[#c084fc] flex items-center justify-center bg-[#050505] z-10 text-[#c084fc] shadow-[0_0_15px_rgba(192,132,252,0.2)] relative">
+                                    <iconify-icon icon="solar:database-linear" width="24"></iconify-icon>
+                                    <div class="absolute inset-0 rounded-full border border-[#c084fc] animate-ping opacity-20"></div>
+                                </div>
+                                <div class="absolute left-6 right-6 h-[2px] top-1/2 -translate-y-1/2 bg-gradient-to-r from-[#c084fc]/20 via-[#c084fc] to-[#c084fc]/20 opacity-50 group-hover:animate-[defi-pulse_1.5s_ease-in-out_infinite]"></div>
+                                <div class="absolute left-[30%] w-2 h-2 rounded-full bg-[#d8b4fe] top-1/2 -translate-y-1/2 shadow-[0_0_10px_#c084fc] opacity-0 group-hover:opacity-100 transition-opacity delay-300"></div>
+                                <div class="absolute right-[30%] w-2 h-2 rounded-full bg-[#d8b4fe] top-1/2 -translate-y-1/2 shadow-[0_0_10px_#c084fc] opacity-0 group-hover:opacity-100 transition-opacity delay-500"></div>
+                                <div class="w-14 h-14 rounded-lg border border-[#c084fc] flex items-center justify-center bg-[#050505] z-10 text-[#c084fc] rotate-45 shadow-[0_0_15px_rgba(192,132,252,0.2)]">
+                                    <iconify-icon icon="solar:routing-2-linear" width="24" class="-rotate-45"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card glow-border min-h-[28rem] flex flex-col hover-trigger overflow-hidden group transition-all duration-500 hover:bg-[#0d0714] hover:border-[#c084fc]/30 border-white/10 border pt-8 pr-8 pb-8 pl-8 relative backdrop-blur-sm justify-between">
+                        <div class="absolute top-0 right-0 w-16 h-16 border-l border-b border-white/10 group-hover:border-[#c084fc]/50 transition-colors z-20"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-center mb-12">
+                                <div class="font-['Fira_Code'] text-base text-gray-600 group-hover:text-[#c084fc] transition-colors font-light">03</div>
+                                <iconify-icon icon="solar:box-linear" class="w-6 h-6 text-gray-600 group-hover:text-[#c084fc] transition-colors" width="24" height="24"></iconify-icon>
+                            </div>
+                            <h3 class="font-['VT323'] text-4xl font-light tracking-tight text-white mb-4 uppercase">&gt; Airdrops</h3>
+                            <p class="font-['Fira_Code'] text-base text-gray-400 leading-relaxed max-w-[90%] uppercase font-light">Claiming unvested airdrops and extracting pending protocol rewards.</p>
+                        </div>
+                        
+                        <div class="absolute bottom-0 left-0 w-full h-48 opacity-20 group-hover:opacity-100 transition-all duration-700 pointer-events-none flex justify-center items-end pb-6 z-0">
+                            <div class="flex flex-col items-center -translate-y-16 group-hover:translate-y-0 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                                <svg class="w-32 h-24 text-[#c084fc]" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M10 40 C 10 0, 90 0, 90 40" fill="currentColor" fill-opacity="0.1"></path>
+                                    <path d="M10 40 Q 30 30 50 40 Q 70 30 90 40" stroke-width="1.5"></path>
+                                    <line x1="15" y1="40" x2="40" y2="70" stroke-dasharray="3 3"></line>
+                                    <line x1="35" y1="35" x2="46" y2="70" stroke-dasharray="3 3"></line>
+                                    <line x1="65" y1="35" x2="54" y2="70" stroke-dasharray="3 3"></line>
+                                    <line x1="85" y1="40" x2="60" y2="70" stroke-dasharray="3 3"></line>
+                                </svg>
+                                <div class="w-14 h-14 border border-[#c084fc] bg-[#050505] flex items-center justify-center relative -mt-3 shadow-[0_0_20px_rgba(192,132,252,0.3)]">
+                                    <div class="w-full h-[1px] bg-[#c084fc] absolute top-1/2 -translate-y-1/2"></div>
+                                    <div class="h-full w-[1px] bg-[#c084fc] absolute left-1/2 -translate-x-1/2"></div>
+                                    <iconify-icon icon="solar:star-fall-linear" class="text-[#d8b4fe] bg-[#050505] z-10 absolute -top-3 -right-3" width="16"></iconify-icon>
+                                    <iconify-icon icon="solar:box-minimalistic-linear" class="text-[#c084fc] bg-[#050505] z-10" width="24"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="overflow-hidden bg-[#050505] border-white/10 border-b pt-32 pr-6 pb-32 pl-6 relative" id="advantages">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="flex flex-col md:flex-row md:items-end scroll-reveal-y mb-24 items-start justify-between">
+                    <div class="">
+                        <div class="font-['Fira_Code'] text-base text-gray-400 mb-4 uppercase tracking-widest font-light">&gt; SYS.CAPABILITIES</div>
+                        <h2 class="font-['VT323'] text-6xl md:text-7xl tracking-tight font-light text-white uppercase">
+                            OUR ADVANTAGES
+                        </h2>
+                    </div>
+                    <p class="font-['Fira_Code'] text-base text-gray-500 max-w-sm mt-6 md:mt-0 uppercase tracking-widest leading-relaxed font-light">
+                        Proprietary infrastructure and non-standard extraction methods.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 scroll-reveal-y">
+                    <div class="glow-border relative bg-white/[0.02] backdrop-blur-sm p-8 border border-white/10 hover-trigger group transition-all hover:bg-[#0d0714] hover:border-[#c084fc]/30">
+                        <div class="flex items-center gap-4 mb-4">
+                            <iconify-icon icon="solar:shield-check-linear" class="text-[#c084fc] w-6 h-6" width="24" height="24" style="color: rgb(168, 85, 247);"></iconify-icon>
+                            <h3 class="font-['VT323'] text-4xl text-white uppercase tracking-tight m-0 font-light">&gt; Proven Strategies</h3>
+                        </div>
+                        <p class="font-['Fira_Code'] text-base text-gray-400 leading-relaxed uppercase font-light">Ready-made, battle-tested strategies for various complex extraction and recovery scenarios.</p>
+                    </div>
+                    
+                    <div class="glow-border relative bg-white/[0.02] backdrop-blur-sm p-8 border border-white/10 hover-trigger group transition-all hover:bg-[#0d0714] hover:border-[#c084fc]/30">
+                        <div class="flex items-center gap-4 mb-4">
+                            <iconify-icon icon="solar:server-square-linear" class="text-[#c084fc] w-6 h-6" width="24" height="24" style="color: rgb(168, 85, 247);"></iconify-icon>
+                            <h3 class="font-['VT323'] text-4xl text-white uppercase tracking-tight m-0 font-light">&gt; Custom Infrastructure</h3>
+                        </div>
+                        <p class="font-['Fira_Code'] text-base text-gray-400 leading-relaxed uppercase font-light">Proprietary infrastructure for running custom software and high-speed nodes natively.</p>
+                    </div>
+
+                    
+                </div>
+
+                <div class="scroll-reveal-y border-white/10 border-t mt-24 pt-16">
+                    <div class="uppercase text-sm text-gray-500 tracking-widest font-['Fira_Code'] text-center mb-10 font-light">&gt; SUCCESSFUL_RECOVERY_CASES</div>
+                    <div class="flex overflow-hidden relative w-full font-['VT323'] text-4xl md:text-5xl text-gray-500 uppercase tracking-tight py-4 font-light" style="-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+                        <style>
+                            @keyframes marquee-scroll {
+                                0% { transform: translateX(0); }
+                                100% { transform: translateX(-50%); }
+                            }
+                            .animate-marquee-scroll {
+                                animation: marquee-scroll 25s linear infinite;
+                                display: flex;
+                                width: max-content;
+                            }
+                            .animate-marquee-scroll:hover {
+                                animation-play-state: paused;
+                            }
+                        </style>
+                        <div class="animate-marquee-scroll">
+                            <div class="flex gap-x-6 items-center shrink-0 pr-6">
+                                <span class="hover:text-white transition-colors cursor-default">Odos</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Nillion</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Zora</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Layer3</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Curve</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Caldera</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">MUX</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Rainbow</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Monad</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Espresso</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default text-gray-300">And Others</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                            </div>
+                            <div class="flex gap-x-6 items-center shrink-0 pr-6">
+                                <span class="hover:text-white transition-colors cursor-default">Odos</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Nillion</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Zora</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Layer3</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Curve</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Caldera</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">MUX</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Rainbow</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Monad</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default">Espresso</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                                <span class="hover:text-white transition-colors cursor-default text-gray-300">And Others</span>
+                                <span class="text-gray-800 text-3xl">//</span>
+                            </div>
+                        </div>
+                    </div><div class="sm:p-6 flex flex-col sm:flex-row gap-6 group transition-all duration-300 hover:bg-[#0d0714] hover:border-[#c084fc]/30 scroll-reveal-y max-w-4xl border-white/10 border-0 mt-12 mr-auto ml-auto pt-4 pr-4 pb-4 pl-4 backdrop-blur-sm gap-x-6 gap-y-6 items-center justify-between" style="-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+                        <div class="flex gap-4 sm:text-left flex-col sm:flex-row text-center gap-x-4 gap-y-4 items-center">
+                            <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 group-hover:border-[#c084fc]/50 group-hover:text-[#c084fc] text-white transition-colors shrink-0">
+                                <iconify-icon icon="solar:chat-round-like-linear" width="24" class=""></iconify-icon>
+                            </div>
+                            <p class="uppercase leading-relaxed text-base text-gray-400 tracking-widest font-['Fira_Code'] font-light">You can check out reviews of our work in our Telegram</p>
+                        </div>
+                        <a href="https://t.me/WD_feedback" target="_blank" rel="noopener noreferrer" class="shrink-0 font-['Fira_Code'] text-sm text-white uppercase tracking-widest border border-white/20 bg-transparent px-6 py-3 hover:border-white transition-all duration-300 flex items-center gap-2 font-light">
+                            &gt; WD_FEEDBACK
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="16" class="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="overflow-hidden bg-[#050505] border-white/10 border-b pt-32 pr-6 pb-32 pl-6 relative" id="process">
+            <div class="max-w-7xl mr-auto ml-auto">
+    <div class="text-center mb-16 scroll-reveal-y">
+        <h2 class="md:text-5xl uppercase scramble-text text-4xl font-light text-white tracking-tight font-['Fira_Code'] mb-4" data-text="&gt; HOW_THE_WORK">&gt; HOW_IT_WORKS</h2>
+        <p class="uppercase text-base font-light text-gray-500 tracking-widest font-['Fira_Code']">End-to-End Asset Recovery // Encrypted</p>
+    </div>
+
+    <div class="border border-white/10 bg-white/[0.02] backdrop-blur-sm rounded-none overflow-hidden scroll-reveal-y hover-trigger group">
+        <div class="flex bg-white/5 border-white/10 border-b pt-3 pr-4 pb-3 pl-4 items-center justify-between">
+            <div class="flex gap-2">
+                <div class="w-2 h-2 bg-white/30 rounded-full"></div>
+                <div class="w-2 h-2 bg-white/30 rounded-full"></div>
+                <div class="w-2 h-2 bg-gray-400/50 rounded-full"></div>
+            </div>
+            <div class="uppercase text-sm text-gray-500 tracking-widest font-['Fira_Code'] font-light">WHITE_DRAINER.EXE - ROOT ACCESS</div>
+        </div>
+        
+        <div class="p-6 md:p-12 flex flex-col gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="hover:bg-white/[0.05] hover:border-white/30 transition-colors duration-300 group/step border-white/10 border pt-6 pr-6 pb-6 pl-6 relative">
+                    <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/30 group-hover/step:border-[#c084fc] transition-colors"></div>
+                    <div class="uppercase text-sm font-light text-purple-500 tracking-widest font-['Fira_Code'] mb-4">01 / ONBOARDING</div>
+                    <div class="leading-relaxed text-base text-gray-300 font-['Fira_Code'] font-light">Send compromised wallets to the telegram bot</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="hover:bg-white/[0.05] hover:border-white/30 transition-colors duration-300 group/step border-white/10 border pt-6 pr-6 pb-6 pl-6 relative">
+                    <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/30 group-hover/step:border-[#c084fc] transition-colors"></div>
+                    <div class="uppercase text-sm font-light text-purple-500 tracking-widest font-['Fira_Code'] mb-4">02 // SCAN</div>
+                    <div class="leading-relaxed text-base text-gray-300 font-['Fira_Code'] font-light">Full audit of rewards and token unlock schedules.</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="border border-white/10 bg-white/[0.02] p-6 hover:bg-white/[0.05] hover:border-white/30 transition-colors duration-300 relative group/step">
+                    <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/30 group-hover/step:border-[#c084fc] transition-colors"></div>
+                    <div class="uppercase text-sm font-light text-purple-600 tracking-widest font-['Fira_Code'] mb-4">03 // RECEIVE</div>
+                    <div class="leading-relaxed text-base text-gray-300 font-['Fira_Code'] font-light">Funds secured. We take our fee, you get the rest. No upfront costs.</div>
+                </div>
+            </div>
+
+            <!-- Conclusion -->
+            
+        </div>
+    </div>
+</div>
+        </section>
+
+        <section class="bg-[#050505] border-white/10 border-b pt-32 pr-6 pb-32 pl-6 relative" id="terms">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-16 scroll-reveal-y flex flex-col md:flex-row justify-between items-end border-b border-white/10 pb-8">
+                    <h2 class="font-['VT323'] text-5xl md:text-6xl tracking-tight text-white uppercase scramble-text font-light" data-text="&gt; TERMS_&_FEES">&gt; TERMS_&amp;_FEES</h2>
+                    <span class="font-['Fira_Code'] text-base text-gray-500 uppercase tracking-widest mt-4 md:mt-0 font-light">TRANSPARENT_AGREEMENT</span>
+                </div>
+
+                <div class="space-y-0">
+                    <div class="faq-item border-b border-white/10 group scroll-reveal-y">
+                        <button class="flex hover-trigger text-left w-full pt-6 pb-6 items-center justify-between">
+                            <span class="font-['Fira_Code'] text-lg text-gray-300 uppercase group-hover:text-white transition-colors font-light">01 // Security Guarantee</span>
+                            <iconify-icon icon="solar:add-circle-linear" class="w-5 h-5 text-gray-500 group-hover:text-white transition-transform duration-300 faq-icon" width="20" height="20"></iconify-icon>
+                        </button>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" style="height: 0px;">
+                            <p class="leading-relaxed uppercase text-base text-gray-400 font-['Fira_Code'] max-w-2xl pb-6 font-light"> Our protocol operates entirely on white-hat transaction bundling.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border-b border-white/10 group scroll-reveal-y">
+                        <button class="flex hover-trigger text-left w-full pt-6 pb-6 items-center justify-between">
+                            <span class="font-['Fira_Code'] text-lg text-gray-300 uppercase group-hover:text-white transition-colors font-light">02 // Fee Structure</span>
+                            <iconify-icon icon="solar:add-circle-linear" class="w-5 h-5 text-gray-500 group-hover:text-white transition-transform duration-300 faq-icon" width="20" height="20"></iconify-icon>
+                        </button>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" style="height: 0px;">
+                            <p class="font-['Fira_Code'] text-base text-gray-400 leading-relaxed pb-6 uppercase max-w-2xl font-light">
+                                Fee: 10–50% depending on complexity, the specific blockchain network, and the number of wallets involved.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border-b border-white/10 group scroll-reveal-y">
+                        <button class="flex hover-trigger text-left w-full pt-6 pb-6 items-center justify-between">
+                            <span class="font-['Fira_Code'] text-lg text-gray-300 uppercase group-hover:text-white transition-colors font-light">03 // Payment Terms</span>
+                            <iconify-icon icon="solar:add-circle-linear" class="w-5 h-5 text-gray-500 group-hover:text-white transition-transform duration-300 faq-icon" width="20" height="20"></iconify-icon>
+                        </button>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" style="height: 70px;">
+                            <p class="font-['Fira_Code'] text-base text-gray-400 leading-relaxed pb-6 uppercase max-w-2xl font-light">
+                                Payment: Success-fee only. Our share is strictly paid after the successful recovery and transfer back to you.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <section class="min-h-[50dvh] flex flex-col overflow-hidden bg-[#050505] border-white/5 border-b pt-32 pb-32 relative items-center justify-center" id="contact">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] md:w-[30vw] md:h-[30vw] bg-white opacity-[0.01] rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="relative z-10 text-center flex flex-col items-center px-6 w-full max-w-2xl">
+                <div class="font-['Fira_Code'] text-base text-gray-400 mb-6 uppercase tracking-widest scramble-text font-light" data-text="&gt; READY_STATE">&gt; READY_STATE</div>
+                <h2 class="font-['VT323'] text-6xl md:text-8xl font-light tracking-tight text-white mb-10 uppercase leading-[0.9]">
+                    INITIATE <br>
+                    <span class="text-purple-600">RECOVERY.</span>
+                </h2>
+                
+                <div class="magnetic-wrap hover-trigger w-full md:w-auto" id="gravity-btn-wrap">
+                    <button class="w-full md:w-auto relative bg-transparent text-white border border-white/20 px-10 py-5 text-base font-['Fira_Code'] font-light flex items-center justify-center gap-4 transition-all duration-500 hover:border-white hover:bg-white/5 group overflow-hidden uppercase tracking-widest">
+                        <span class="relative z-10 transition-colors duration-300">&gt; CONTACT @WHITE_DRAINER</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="relative z-10 group-hover:translate-x-2 transition-transform duration-300"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-3 w-full justify-center opacity-80">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    <p class="font-['Fira_Code'] text-base text-gray-500 uppercase tracking-widest font-light">AWAITING TRANSMISSION // <span class="text-gray-300">SECURE CONNECTION</span></p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="flex flex-col md:px-16 overflow-hidden bg-[#030303] pt-24 pr-8 pb-8 pl-8 relative justify-between" id="footer">
+            
+            <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center opacity-40">
+                <div class="absolute w-[600px] h-[600px] bg-blue-500/5 blur-[100px] rounded-full"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(rgba(100,150,255,0.25)_1px,transparent_1px)] bg-[size:14px_14px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)]"></div>
+            </div>
+
+            <div class="w-full max-w-[1400px] mx-auto flex flex-col h-full relative z-10">
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end w-full mb-16 gap-12">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-12 md:gap-20 font-['Fira_Code'] text-base text-gray-300 w-full md:w-auto font-light">
+                        
+                        <div class="flex flex-col gap-4">
+                            <h4 class="font-['Fira_Code'] text-base text-white tracking-widest pb-3 border-b border-gray-600 w-full sm:w-[90%] mb-2 uppercase font-light">/SERVICES</h4>
+                            <a href="#services" class="hover:text-white transition-colors w-max flex items-center gap-2">&gt; TOKEN_RESCUE</a>
+                            <a href="#services" class="hover:text-white transition-colors w-max flex items-center gap-2">&gt; DEFI_UNLOCKS</a>
+                            <a href="#services" class="hover:text-white transition-colors w-max flex items-center gap-2">&gt; CLAIM_REWARDS</a>
+                        </div>
+
+                        <div class="flex flex-col gap-4">
+                            <h4 class="font-['Fira_Code'] text-base text-white tracking-widest pb-3 border-b border-gray-600 w-full sm:w-[90%] mb-2 uppercase font-light">/SUPPORT</h4>
+                            <a href="#advantages" class="hover:text-white transition-colors w-max flex items-center gap-2">&gt; CAPABILITIES</a>
+                            <a href="#process" class="hover:text-white transition-colors w-max flex items-center gap-2">&gt; PROCESS</a>
+                            <a href="#terms" class="hover:text-white transition-colors w-max flex items-center gap-2">&gt; TERMS</a>
+                        </div>
+
+                        <div class="flex flex-col gap-4">
+                            <h4 class="font-['Fira_Code'] text-base text-white tracking-widest pb-3 border-b border-gray-600 w-full sm:w-[90%] mb-2 uppercase font-light">/ROOT</h4>
+                            
+                            
+                            
+                            <div class="mt-2 flex gap-4 text-white items-center">
+                                <a href="#contact" class="hover:text-gray-400 transition-colors bg-white text-black rounded-full p-[3px] flex items-center justify-center w-6 h-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"></path></svg>
+                                </a>
+                                <a href="https://x.com/WHITE_DRAINER" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition-colors bg-white text-black rounded-full p-[3px] flex items-center justify-center w-6 h-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:text-right md:mt-0 flex flex-col text-base text-gray-300 tracking-widest font-['Fira_Code'] text-left mt-8 justify-end font-light">
+                        
+                        <p class="uppercase">&gt; (C) 2026 WHITE_DRAINER</p>
+                    </div>
+                </div>
+                
+                <div class="w-full flex flex-col items-center justify-end border-t border-gray-600/50 pt-10" id="footer-brand">
+                    <h2 class="font-['VT323'] font-light tracking-tight text-[16vw] md:text-[14vw] leading-[0.75] text-white select-none uppercase w-full text-center">WHITE_DRAINER</h2>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                gsap.registerPlugin(ScrollTrigger);
+
+                let lenis;
+                if (typeof Lenis !== 'undefined') {
+                    lenis = new Lenis({
+                        lerp: 0.08,
+                        smoothWheel: true,
+                        touchMultiplier: 1.5,
+                    });
+                    lenis.on('scroll', ScrollTrigger.update);
+                    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+                    gsap.ticker.lagSmoothing(0, 0);
+                }
+
+                gsap.to('#scroll-progress', {
+                    scaleY: 1,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: document.body,
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: 0.1
+                    }
+                });
+
+                const magnetics = document.querySelectorAll('.magnetic-wrap');
+                magnetics.forEach(wrap => {
+                    const btn = wrap.querySelector('button');
+                    if(!btn) return;
+                    
+                    wrap.addEventListener('mousemove', (e) => {
+                        const rect = wrap.getBoundingClientRect();
+                        const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+                        const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+                        gsap.to(btn, { x, y, duration: 0.4, ease: 'power3.out' });
+                    });
+                    wrap.addEventListener('mouseleave', () => {
+                        gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.3)' });
+                    });
+                });
+
+                const chars = '!<>-_\\/[]{}—=+*^?#________';
+                document.querySelectorAll('.scramble-text').forEach(el => {
+                    const originalText = el.getAttribute('data-text');
+                    if (!originalText) return;
+                    
+                    ScrollTrigger.create({
+                        trigger: el,
+                        start: "top 90%",
+                        onEnter: () => scrambleText(el, originalText)
+                    });
+                    
+                    el.addEventListener('mouseenter', () => scrambleText(el, originalText));
+                });
+
+                function scrambleText(element, finalString) {
+                    let iteration = 0;
+                    clearInterval(element.interval);
+                    
+                    element.interval = setInterval(() => {
+                        element.innerText = finalString
+                            .split("")
+                            .map((letter, index) => {
+                                if(index < iteration) return finalString[index];
+                                return chars[Math.floor(Math.random() * chars.length)];
+                            })
+                            .join("");
+                        
+                        if(iteration >= finalString.length) clearInterval(element.interval);
+                        iteration += 1 / 3; 
+                    }, 30);
+                }
+
+                const faqItems = document.querySelectorAll('.faq-item');
+                faqItems.forEach(item => {
+                    const btn = item.querySelector('button');
+                    const content = item.querySelector('.faq-content');
+                    const icon = item.querySelector('.faq-icon');
+                    
+                    btn.addEventListener('click', () => {
+                        const isOpen = item.classList.contains('active');
+                        
+                        faqItems.forEach(other => {
+                            other.classList.remove('active');
+                            gsap.to(other.querySelector('.faq-content'), { height: 0, duration: 0.4, ease: 'power3.out' });
+                            gsap.to(other.querySelector('.faq-icon'), { rotation: 0, duration: 0.3 });
+                        });
+
+                        if (!isOpen) {
+                            item.classList.add('active');
+                            gsap.set(content, { height: 'auto' });
+                            const h = content.offsetHeight;
+                            gsap.set(content, { height: 0 });
+                            gsap.to(content, { height: h, duration: 0.5, ease: 'power3.out' });
+                            gsap.to(icon, { rotation: 45, duration: 0.3 });
+                        }
+                    });
+                });
+
+                let ctx = gsap.context(() => {
+                    const tlPreload = gsap.timeline();
+                    
+                    tlPreload.to('.hero-image-wrap', {
+                        clipPath: 'inset(0 0% 0 0)',
+                        duration: 1.2,
+                        ease: 'power4.out'
+                    })
+                    .from('.hero-content > *', {
+                        y: 30,
+                        opacity: 0,
+                        stagger: 0.05,
+                        duration: 0.4,
+                        ease: 'power3.out'
+                    }, "-=0.8");
+
+                    gsap.utils.toArray('.scroll-reveal-y').forEach(el => {
+                        gsap.from(el, {
+                            scrollTrigger: { trigger: el, start: "top 85%" },
+                            y: 40,
+                            opacity: 0,
+                            duration: 0.8,
+                            ease: 'power3.out'
+                        });
+                    });
+
+                    gsap.utils.toArray('.scroll-reveal-stagger').forEach(el => {
+                        const html = el.innerHTML;
+                        el.innerHTML = `<div class="overflow-hidden"><div class="stagger-el">${html}</div></div>`;
+                        
+                        gsap.from(el.querySelector('.stagger-el'), {
+                            scrollTrigger: { trigger: el, start: "top 85%" },
+                            yPercent: 100,
+                            opacity: 0,
+                            duration: 1,
+                            ease: 'power4.out'
+                        });
+                    });
+
+                    gsap.from('#footer-brand', {
+                        scrollTrigger: { trigger: '#footer', start: 'top bottom', end: 'bottom bottom', scrub: 1 },
+                        y: -100,
+                        opacity: 0,
+                        scale: 0.95,
+                        ease: 'none'
+                    });
+                });
+
+                window.addEventListener("unload", () => {
+                    ctx.revert();
+                    if (lenis) lenis.destroy();
+                });
+
+            } catch (err) {
+                console.error("Animation block error", err);
+            }
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modular Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .reveal-overflow {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+        }
+        .reveal-word {
+            display: inline-block;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+
+        .gradient-border-container {
+            position: relative;
+            background: #0f0f0f;
+            border-radius: 0.75rem;
+            z-index: 1;
+        }
+        .gradient-border-container::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 0.8rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%);
+            z-index: -1;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 1px;
+        }
+
+        .halftone-bg {
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.01) 25%,
+                transparent 25%,
+                transparent 75%,
+                rgba(255,255,255,0.01) 75%,
+                rgba(255,255,255,0.01)
+            ),
+            repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.01) 25%,
+                #0a0a0a 25%,
+                #0a0a0a 75%,
+                rgba(255,255,255,0.01) 75%,
+                rgba(255,255,255,0.01)
+            );
+            background-position: 0 0, 2px 2px;
+            background-size: 4px 4px;
+        }
+    </style>
+</head>
+<body class="font-['Inter'] antialiased text-neutral-300 bg-[#0a0a0a] overflow-hidden min-h-screen w-full relative selection:bg-neutral-800 selection:text-neutral-100">
+
+    <!-- Half-tone Pattern Overlay -->
+    <div class="absolute inset-0 pointer-events-none halftone-bg z-0 opacity-80"></div>
+
+    <!-- WebGL Canvas Container -->
+    <div id="canvas-container" class="absolute inset-0 z-0"></div>
+
+    <!-- SVG Connection Lines -->
+    <svg id="connection-lines" class="absolute inset-0 w-full h-full pointer-events-none z-[5]">
+        <path id="line-1" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path id="line-2" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path id="line-3" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 4" />
+    </svg>
+
+    <!-- Main Content Layer -->
+    <main class="relative z-10 w-full h-screen pointer-events-none flex flex-col justify-between p-8 md:p-20">
+
+        <!-- Top Area: Typography (Right Aligned) -->
+        <div class="w-full flex justify-end">
+            <div class="max-w-md pointer-events-auto text-right">
+                <h1 class="text-3xl md:text-5xl leading-[1.1] tracking-tight font-medium text-neutral-100 mb-5 mask-target">
+                    Modular Core<br>Architecture
+                </h1>
+                <p class="text-sm md:text-base text-neutral-400 leading-relaxed ml-auto max-w-[18rem] mask-target-p">
+                    Streamline performance metrics by deploying only the essential operational nodes required for execution.
+                </p>
+            </div>
+        </div>
+
+        <!-- Middle Area: Fixed Stats Labels (Left Aligned) -->
+        <div class="absolute left-8 md:left-20 top-1/2 -translate-y-1/2 flex flex-col gap-16 pointer-events-auto z-10">
+            <div id="label-1" class="text-xs text-neutral-400 font-medium tracking-wide flex items-center gap-3 opacity-0 transition-opacity duration-1000 bg-neutral-900/50 px-3 py-1.5 rounded-full border border-white/5 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-neutral-100 shadow-[0_0_8px_rgba(255,255,255,0.5)]"></span> Node Alpha: 0.64 MB
+            </div>
+            <div id="label-2" class="text-xs text-neutral-400 font-medium tracking-wide flex items-center gap-3 opacity-0 transition-opacity duration-1000 bg-neutral-900/50 px-3 py-1.5 rounded-full border border-white/5 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span> Cache Proxy: 1.28 MB
+            </div>
+            <div id="label-3" class="text-xs text-neutral-400 font-medium tracking-wide flex items-center gap-3 opacity-0 transition-opacity duration-1000 bg-neutral-900/50 px-3 py-1.5 rounded-full border border-white/5 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-neutral-600"></span> Render State: 0.12 MB
+            </div>
+        </div>
+
+        <!-- Bottom Area: Widget (Left Aligned) -->
+        <div class="w-full flex justify-start pointer-events-auto">
+            <div class="w-full max-w-[24rem]">
+                <div class="gradient-border-container p-6 shadow-2xl shadow-black/40">
+
+                    <!-- Widget Header -->
+                    <div class="flex justify-between items-end mb-4">
+                        <h3 class="text-neutral-100 text-sm font-medium tracking-tight flex items-center gap-2">
+                            System Allocation
+                            <iconify-icon icon="solar:info-circle-linear" class="text-neutral-500 text-xs"></iconify-icon>
+                        </h3>
+                        <span class="text-neutral-400 text-xs tracking-wide font-medium">32.45 MB Total</span>
+                    </div>
+
+                    <!-- Progress Bar (Neutral palette) -->
+                    <div class="h-1.5 w-full rounded-full flex overflow-hidden mb-6 bg-neutral-800">
+                        <div class="h-full bg-neutral-200 w-[15%]"></div>
+                        <div class="h-full bg-neutral-400 w-[25%]"></div>
+                        <div class="h-full bg-neutral-500 w-[10%]"></div>
+                        <div class="h-full bg-neutral-600 w-[20%]"></div>
+                        <div class="h-full bg-neutral-700 w-[5%]"></div>
+                        <div class="h-full bg-neutral-900 w-[25%] border-l border-white/5"></div>
+                    </div>
+
+                    <!-- Legend Grid -->
+                    <div class="grid grid-cols-3 gap-y-3 gap-x-4 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-200"></span>
+                            <span class="text-xs text-neutral-400">Renderer</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+                            <span class="text-xs text-neutral-400">Physics</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-500"></span>
+                            <span class="text-xs text-neutral-400">Logic</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-600"></span>
+                            <span class="text-xs text-neutral-400">Audio</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-700"></span>
+                            <span class="text-xs text-neutral-400">Network</span>
+                        </div>
+                        <div class="flex items-center gap-2 border border-white/10 rounded-sm p-[1px]">
+                            <span class="w-1 h-1 rounded-full bg-neutral-400 ml-[1px]"></span>
+                            <span class="text-xs text-neutral-400">Assets</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Timeline visual -->
+                    <div class="w-full h-8 bg-neutral-900/50 rounded-lg border border-white/5 flex items-center px-2 justify-between relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-around opacity-20">
+                            <script>
+                                for(let i=0; i<40; i++) {
+                                    document.write(`<div class="w-px h-2 bg-neutral-400"></div>`);
+                                }
+                            </script>
+                        </div>
+                        <div class="absolute h-full w-px bg-neutral-100 z-10 left-[75%] shadow-[0_0_12px_rgba(255,255,255,0.6)] mix-blend-screen"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        function wrapWords(selector) {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => {
+                const text = el.innerHTML;
+                const words = text.split(/(<br>|\s+)/);
+                el.innerHTML = '';
+                words.forEach(word => {
+                    if (word === '<br>') {
+                        el.innerHTML += '<br>';
+                    } else if (word.trim() !== '') {
+                        el.innerHTML += `<span class="reveal-overflow"><span class="reveal-word">${word}</span></span> `;
+                    } else {
+                        el.innerHTML += word;
+                    }
+                });
+            });
+        }
+
+        wrapWords('.mask-target');
+
+        const pEl = document.querySelector('.mask-target-p');
+        if(pEl) {
+             const text = pEl.innerText;
+             pEl.innerHTML = `<span class="reveal-overflow block"><span class="reveal-word block" style="transform: translateY(120%);">${text}</span></span>`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            gsap.to('.mask-target .reveal-word', {
+                y: '0%',
+                duration: 1,
+                stagger: 0.08,
+                ease: 'power4.out',
+                delay: 0.2
+            });
+
+            gsap.to('.mask-target-p .reveal-word', {
+                y: '0%',
+                duration: 1.2,
+                ease: 'power3.out',
+                delay: 0.6
+            });
+
+            setTimeout(() => {
+                document.querySelectorAll('[id^="label-"]').forEach((el, index) => {
+                    setTimeout(() => el.classList.remove('opacity-0'), index * 200);
+                });
+            }, 1200);
+        });
+
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+
+        scene.fog = new THREE.FogExp2(0x0a0a0a, 0.02);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(15, 12, 35);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const wireMaterial = new THREE.LineBasicMaterial({
+            color: 0x666666,
+            transparent: true,
+            opacity: 0.8,
+            linewidth: 1
+        });
+
+        const group = new THREE.Group();
+        group.position.x = 5;
+        const parts = [];
+
+        function createWireframeObj(geometry, yOffset) {
+            const edges = new THREE.EdgesGeometry(geometry);
+            const line = new THREE.LineSegments(edges, wireMaterial);
+            line.position.y = yOffset;
+
+            line.userData = {
+                baseY: 0,
+                targetY: yOffset,
+                rotationSpeed: (Math.random() - 0.5) * 0.015
+            };
+
+            line.position.y = 0;
+
+            group.add(line);
+            parts.push(line);
+            return line;
+        }
+
+        const coreGeo = new THREE.CylinderGeometry(5, 5, 6, 32, 4);
+        createWireframeObj(coreGeo, 0);
+
+        const gear1Geo = new THREE.TorusGeometry(3.5, 0.8, 16, 24);
+        gear1Geo.rotateX(Math.PI / 2);
+        createWireframeObj(gear1Geo, 1.5);
+
+        const gear2Geo = new THREE.TorusGeometry(2, 0.5, 16, 16);
+        gear2Geo.rotateX(Math.PI / 2);
+        createWireframeObj(gear2Geo, -1.5);
+
+        const topCapGeo = new THREE.CylinderGeometry(4.5, 5, 2, 32);
+        createWireframeObj(topCapGeo, 6);
+
+        const topDetailGeo = new THREE.CylinderGeometry(3, 3, 3, 16);
+        createWireframeObj(topDetailGeo, 8.5);
+
+        const botCapGeo = new THREE.CylinderGeometry(5, 4.5, 2, 32);
+        createWireframeObj(botCapGeo, -5);
+
+        const botDetailGeo = new THREE.CylinderGeometry(2, 3, 2, 8);
+        createWireframeObj(botDetailGeo, -7);
+
+        const sideGearGeo = new THREE.CylinderGeometry(4, 4, 1, 24);
+        const sideGear = createWireframeObj(sideGearGeo, 0);
+        sideGear.userData.targetX = -10;
+        sideGear.userData.targetY = 4;
+        sideGear.userData.targetZ = 3;
+        sideGear.rotation.x = 0.5;
+
+        const sideDiscGeo = new THREE.CylinderGeometry(6, 6, 0.2, 32);
+        const sideDisc = createWireframeObj(sideDiscGeo, 0);
+        sideDisc.userData.targetX = 12;
+        sideDisc.userData.targetY = -3;
+        sideDisc.userData.targetZ = -2;
+        sideDisc.rotation.x = -0.4;
+        sideDisc.rotation.z = 0.2;
+
+        scene.add(group);
+
+        const labels = [
+            { el: document.getElementById('label-1'), targetPart: parts[3], offset: new THREE.Vector3(0, 3, 0), pathId: 'line-1' },
+            { el: document.getElementById('label-2'), targetPart: sideGear, offset: new THREE.Vector3(0, 0, 0), pathId: 'line-2' },
+            { el: document.getElementById('label-3'), targetPart: sideDisc, offset: new THREE.Vector3(0, 0, 0), pathId: 'line-3' }
+        ];
+
+        let explodeProgress = 0;
+
+        gsap.to({ val: 0 }, {
+            val: 1,
+            duration: 3,
+            ease: "power3.inOut",
+            delay: 0.2,
+            onUpdate: function() {
+                explodeProgress = this.targets()[0].val;
+            }
+        });
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX);
+            mouseY = (event.clientY - windowHalfY);
+        });
+
+        function updateConnections() {
+            labels.forEach(item => {
+                if(!item.targetPart || !item.el) return;
+
+                const pos = new THREE.Vector3();
+                item.targetPart.getWorldPosition(pos);
+                pos.add(item.offset);
+                pos.project(camera);
+
+                const startX = (pos.x * .5 + .5) * window.innerWidth;
+                const startY = (pos.y * -.5 + .5) * window.innerHeight;
+
+                const rect = item.el.getBoundingClientRect();
+                const endX = rect.right + 16;
+                const endY = rect.top + rect.height / 2;
+
+                const path = document.getElementById(item.pathId);
+                if(path) {
+                    const ctrlX1 = startX - (startX - endX) * 0.4;
+                    const ctrlX2 = endX + (startX - endX) * 0.4;
+                    path.setAttribute('d', `M ${startX} ${startY} C ${ctrlX1} ${startY}, ${ctrlX2} ${endY}, ${endX} ${endY}`);
+                }
+            });
+        }
+
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            targetX = mouseX * 0.0003;
+            targetY = mouseY * 0.0003;
+
+            group.rotation.y += 0.05 * (targetX - group.rotation.y);
+            group.rotation.x += 0.05 * (targetY - group.rotation.x);
+            group.rotation.y -= 0.0005;
+
+            parts.forEach(part => {
+                const currentY = THREE.MathUtils.lerp(0, part.userData.targetY || 0, explodeProgress);
+                part.position.y = currentY;
+
+                if (part.userData.targetX) part.position.x = THREE.MathUtils.lerp(0, part.userData.targetX, explodeProgress);
+                if (part.userData.targetZ) part.position.z = THREE.MathUtils.lerp(0, part.userData.targetZ, explodeProgress);
+
+                part.rotation.y += part.userData.rotationSpeed;
+            });
+
+            updateConnections();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

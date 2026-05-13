@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova System Resonance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body class="bg-[#030304] min-h-screen flex items-center justify-center p-4 sm:p-8 font-sans antialiased text-white selection:bg-indigo-500/30 overflow-hidden m-0 relative">
+
+    <!-- WebGL Animated Dots Background -->
+    <canvas id="dots-canvas" class="absolute inset-0 z-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- 3D Perspective Container -->
+    <div class="w-full max-w-[420px] mx-auto relative z-10 group flex items-center justify-center" style="perspective: 1200px;">
+
+        <!-- Glowing Ambient Backdrop -->
+        <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 via-purple-500/5 to-transparent rounded-[32px] blur-3xl opacity-60 transition duration-700 pointer-events-none"></div>
+
+        <!-- The Tilt Card -->
+        <div id="tilt-card" class="relative w-full rounded-[24px] transition-transform duration-300 ease-out will-change-transform shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]" style="transform-style: preserve-3d;">
+
+            <!-- Premium Border Gradient Overlay -->
+            <div class="absolute inset-0 rounded-[24px] bg-gradient-to-b from-white/15 via-white/5 to-white/5 p-[1px] z-0 pointer-events-none"></div>
+
+            <!-- Main Inner Card -->
+            <div class="relative w-full h-full bg-[#0a0b0e]/80 backdrop-blur-2xl rounded-[23px] overflow-hidden flex flex-col aspect-square sm:aspect-[4/5]" style="transform-style: preserve-3d;">
+
+                <!-- Specular Shine Overlay -->
+                <div id="shine" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300 z-50 rounded-[23px]" style="background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 60%);"></div>
+
+                <!-- Top Row (Header) -->
+                <div class="flex border-b border-white/5 h-[25%] min-h-[90px]">
+                    <!-- Logo Area -->
+                    <div class="flex-1 p-6 flex items-center relative overflow-hidden">
+                        <div class="relative" style="transform: translateZ(30px);">
+                            <h1 class="text-3xl sm:text-4xl font-normal tracking-tight text-white flex items-baseline">
+                                Nova<span class="text-indigo-400 text-5xl leading-none ml-1">.</span>
+                            </h1>
+                        </div>
+                    </div>
+                    <!-- Active Status Indicator -->
+                    <div class="w-[30%] border-l border-white/5 relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-white/[0.02] to-transparent">
+                        <div class="relative flex items-center justify-center w-full h-full" style="transform: translateZ(20px);">
+                            <div class="absolute w-12 h-12 rounded-full border border-indigo-500/20 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+                            <div class="absolute w-5 h-5 rounded-full border border-indigo-500/40 animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+                            <div class="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_12px_rgba(129,140,248,0.9)]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row (Main Content) -->
+                <div class="flex flex-1">
+                    <!-- Left Column (Stats) -->
+                    <div class="w-[35%] border-r border-white/5 flex flex-col">
+                        <!-- Data Visual Decor -->
+                        <div class="h-[40%] border-b border-white/5 relative overflow-hidden flex items-end px-4 pb-4 bg-gradient-to-b from-transparent to-white/[0.01]">
+                            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px); background-size: 6px 6px; background-position: center bottom;"></div>
+                            <span class="text-xs font-mono text-white/30 z-10 uppercase tracking-widest">Index</span>
+                        </div>
+                        <!-- Solid Stat Area -->
+                        <div class="flex-1 bg-white/[0.02] p-5 flex flex-col justify-end relative">
+                            <div class="relative z-10" style="transform: translateZ(40px);">
+                                <div class="text-5xl sm:text-6xl font-light tracking-tight text-white mb-2 leading-none flex items-start">
+                                    <span id="counter">0</span>
+                                    <span class="text-xl text-indigo-400 font-light ml-0.5 mt-1">%</span>
+                                </div>
+                                <div class="text-xs text-white/40 tracking-wide font-normal uppercase">Efficiency</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Details) -->
+                    <div class="flex-1 flex flex-col relative bg-gradient-to-br from-transparent to-white/[0.01]">
+                        <!-- Top Nav Bar -->
+                        <div class="h-12 border-b border-white/5 flex items-center justify-between px-4 font-mono text-xs text-white/40 bg-white/[0.01]">
+                            <button aria-label="Previous Sequence" class="hover:text-white transition-colors p-1.5 rounded hover:bg-white/5 flex items-center justify-center">
+                                <iconify-icon icon="solar:alt-arrow-left-linear" class="text-lg"></iconify-icon>
+                            </button>
+                            <span class="tracking-widest uppercase text-white/60" style="transform: translateZ(20px);">Seq: Aether</span>
+                            <button aria-label="Next Sequence" class="hover:text-white transition-colors p-1.5 rounded hover:bg-white/5 flex items-center justify-center">
+                                <iconify-icon icon="solar:alt-arrow-right-linear" class="text-lg"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-end relative overflow-hidden">
+                            <iconify-icon icon="solar:server-square-linear" class="absolute top-6 right-6 text-7xl text-white/[0.03] -rotate-6 pointer-events-none"></iconify-icon>
+
+                            <div class="relative z-10" style="transform: translateZ(30px);">
+                                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-indigo-500/20 bg-indigo-500/10 mb-4 sm:mb-5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+                                    <span class="text-xs font-mono text-indigo-300 uppercase tracking-widest">Live Sync</span>
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-normal tracking-tight text-white mb-2">
+                                    System Resonance
+                                </h2>
+                                <p class="text-xs sm:text-sm text-white/50 leading-relaxed max-w-[95%] font-light">
+                                    Real-time harmonization telemetry and node synchronization latency across the distributed Aether grid architecture.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 3D Tilt Interaction
+        const card = document.getElementById('tilt-card');
+        const container = card.parentElement;
+        const shine = document.getElementById('shine');
+
+        const maxRotation = 8;
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const xPct = x / rect.width;
+            const yPct = y / rect.height;
+
+            const rotateX = ((0.5 - yPct) * maxRotation * 2).toFixed(2);
+            const rotateY = ((xPct - 0.5) * maxRotation * 2).toFixed(2);
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            shine.style.opacity = '1';
+            shine.style.background = `radial-gradient(circle at ${xPct * 100}% ${yPct * 100}%, rgba(255,255,255,0.08) 0%, transparent 60%)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            shine.style.opacity = '0';
+        });
+
+        // Sequence Animations (Entrance & Counter)
+        window.addEventListener('load', () => {
+            // Initial subtle drop-in tilt
+            card.style.transform = `rotateX(6deg) rotateY(-6deg)`;
+            setTimeout(() => {
+                card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            }, 800);
+
+            // Counter animation
+            const counterElement = document.getElementById('counter');
+            let currentCount = 0;
+            const targetCount = 94;
+            const duration = 1600;
+            const startTime = performance.now();
+
+            function animateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+
+                currentCount = Math.floor(easeOutQuart * targetCount);
+                counterElement.innerText = currentCount;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateCounter);
+                } else {
+                    counterElement.innerText = targetCount;
+                }
+            }
+            requestAnimationFrame(animateCounter);
+        });
+
+        // WebGL Ambient Dots Animation
+        const canvas = document.getElementById('dots-canvas');
+        const gl = canvas.getContext('webgl');
+
+        if (gl) {
+            const program = gl.createProgram();
+
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                gl.attachShader(program, shader);
+            };
+
+            // Vertex Shader
+            compileShader(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }');
+
+            // Fragment Shader: Drifting interactive dots grid
+            compileShader(gl.FRAGMENT_SHADER, `
+                precision lowp float;
+                uniform vec2 u_res;
+                uniform float u_time;
+                uniform vec2 u_mouse;
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_res;
+                    vec2 st = uv;
+                    st.x *= u_res.x / u_res.y;
+
+                    vec2 mouse_uv = u_mouse / u_res;
+                    mouse_uv.y = 1.0 - mouse_uv.y;
+                    mouse_uv.x *= u_res.x / u_res.y;
+
+                    // Grid sizing
+                    vec2 grid = st * 45.0;
+
+                    // Subtle organic drifting
+                    grid.y -= u_time * 0.25;
+                    grid.x += sin(u_time * 0.15) * 0.3;
+
+                    vec2 gv = fract(grid) - 0.5;
+
+                    // Mouse interaction radius
+                    float mouseDist = length(st - mouse_uv);
+                    float mouseInfluence = smoothstep(0.4, 0.0, mouseDist);
+
+                    // Dot rendering and sizing
+                    float size = 0.05 + mouseInfluence * 0.08;
+                    float dotShape = smoothstep(size, size - 0.02, length(gv));
+
+                    // Colors
+                    vec3 bgColor = vec3(0.012, 0.012, 0.016);
+                    vec3 dotColor = vec3(0.18, 0.20, 0.25) + (vec3(0.3, 0.4, 0.9) * mouseInfluence * 0.9);
+
+                    // Radial vignette for edge fading
+                    float vignette = uv.x * uv.y * (1.0 - uv.x) * (1.0 - uv.y);
+                    vignette = smoothstep(0.0, 0.06, vignette);
+
+                    vec3 finalColor = mix(bgColor, dotColor, dotShape * vignette);
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `);
+
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, 'p');
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resLocation = gl.getUniformLocation(program, 'u_res');
+            const timeLocation = gl.getUniformLocation(program, 'u_time');
+            const mouseLocation = gl.getUniformLocation(program, 'u_mouse');
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            };
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            const render = (time) => {
+                gl.uniform2f(resLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeLocation, time * 0.001);
+                gl.uniform2f(mouseLocation, mouseX, mouseY);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            };
+
+            requestAnimationFrame(render);
+        }
+    </script>
+</body>
+</html>

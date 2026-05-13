@@ -1,0 +1,871 @@
+<html lang="en" class="scroll-smooth"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Medcity - Medical Healthcare Template">
+<title>Medcity - Medical Healthcare</title>
+<!-- Fonts: Quicksand and Roboto as per original -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&amp;family=Roboto:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<!-- Iconify Script -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<!-- Tailwind CSS (via CDN for single file portability) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Roboto', 'sans-serif'],
+heading: ['Quicksand', 'sans-serif'],
+},
+colors: {
+primary: '#1d2a4d',      // Deep Blue
+secondary: '#21cdc0',    // Bright Teal
+accent: '#18223d',       // Darker Blue
+body: '#7f88a6',         // Gray text
+light: '#f4f7fa',        // Light bg
+},
+letterSpacing: {
+tight: '-0.025em',
+},
+boxShadow: {
+'custom': '0 5px 30px rgba(29, 42, 77, 0.08)',
+}
+}
+}
+}
+</script>
+<style>
+/* Custom Animations & Styles that Tailwind utilities don't cover purely */
+.preloader {
+position: fixed;
+top: 0; left: 0; width: 100%; height: 100%;
+background: #fff;
+z-index: 9999;
+display: flex;
+justify-content: center;
+align-items: center;
+transition: opacity 0.5s ease;
+}
+.loading span {
+display: inline-block;
+width: 10px;
+height: 10px;
+background-color: #21cdc0;
+border-radius: 50%;
+margin: 0 3px;
+animation: bounce 0.6s infinite alternate;
+}
+.loading span:nth-child(2) { animation-delay: 0.1s; background-color: #1d2a4d; }
+.loading span:nth-child(3) { animation-delay: 0.2s; }
+.loading span:nth-child(4) { animation-delay: 0.3s; background-color: #1d2a4d; }
+@keyframes bounce {
+to { transform: translateY(-10px); }
+}
+/* Hero Fade Slider */
+.fade-slide {
+position: absolute;
+inset: 0;
+opacity: 0;
+transition: opacity 1s ease-in-out;
+z-index: 0;
+}
+.fade-slide.active {
+opacity: 1;
+z-index: 1;
+}
+/* Hide scrollbar for horizonal scroll areas */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-cormorant">.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }</style></head>
+<body class="font-sans text-body antialiased bg-white selection:bg-secondary selection:text-white">
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" style="opacity: 0; display: none;">
+        <div class="loading"><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full relative z-40">
+        <!-- Topbar -->
+        <div class="bg-white border-b border-gray-100 py-2 hidden lg:block">
+            <div class="container mx-auto px-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2 text-sm text-primary font-medium">
+                    <iconify-icon icon="solar:danger-circle-linear" class="text-secondary text-lg"></iconify-icon>
+                    <span>Our Clinic sees over 10,000 patients every year.</span>
+                    <a href="#" class="underline decoration-secondary underline-offset-2 hover:text-secondary transition-colors">Hear their real stories</a>
+                </div>
+                <ul class="flex items-center space-x-6 text-sm font-medium text-primary">
+                    <li class="flex items-center gap-2">
+                        <iconify-icon icon="solar:phone-calling-linear" class="text-secondary text-lg"></iconify-icon>
+                        <a href="tel:+5565454117" class="hover:text-secondary transition-colors">Emergency: (002) 01061245741</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <iconify-icon icon="solar:map-point-linear" class="text-secondary text-lg"></iconify-icon>
+                        <span>Brooklyn, New York</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <iconify-icon icon="solar:clock-circle-linear" class="text-secondary text-lg"></iconify-icon>
+                        <span>Mon - Fri: 8:00 am - 7:00 pm</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Navbar -->
+        <nav id="navbar" class="bg-white shadow-sm transition-all duration-300 sticky top-0">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-heading font-bold text-primary tracking-tighter flex items-center gap-1">
+                    MED<span class="text-secondary">CITY</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <ul class="flex space-x-6 font-heading font-semibold text-primary">
+                        <li class="group relative cursor-pointer">
+                            <a href="#" class="text-secondary flex items-center gap-1">Home <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs"></iconify-icon></a>
+                            <!-- Dropdown Mock -->
+                            <div class="absolute top-full left-0 w-48 bg-white shadow-custom rounded-b-lg py-2 hidden group-hover:block border-t-2 border-secondary animate-fade-in">
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary text-sm">Home Main</a>
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary text-sm">Home Dentist</a>
+                            </div>
+                        </li>
+                        <li class="hover:text-secondary transition-colors cursor-pointer flex items-center gap-1">About Us <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs"></iconify-icon></li>
+                        <li class="hover:text-secondary transition-colors cursor-pointer flex items-center gap-1">Doctors <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs"></iconify-icon></li>
+                        
+                        
+                        
+                    </ul>
+                    
+                    <div class="flex items-center gap-4 border-l border-gray-200 pl-6">
+                        <button class="text-primary hover:text-secondary transition-colors text-xl">
+                            <iconify-icon icon="solar:magnifer-linear"></iconify-icon>
+                        </button>
+                        <a href="#appointment" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-full font-heading font-semibold text-sm transition-colors duration-300 flex items-center gap-2">
+                            <iconify-icon icon="solar:calendar-linear" class="text-lg"></iconify-icon>
+                            <span>Appointment</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden text-primary text-3xl">
+                    <iconify-icon icon="solar:hamburger-menu-linear"></iconify-icon>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t p-4 absolute w-full shadow-lg">
+                <ul class="space-y-4 font-heading font-semibold text-primary">
+                    <li><a href="#" class="block text-secondary">Home</a></li>
+                    <li><a href="#" class="block">About Us</a></li>
+                    <li><a href="#" class="block">Doctors</a></li>
+                    
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Slider / Hero Section -->
+    <section class="relative h-[650px] w-full overflow-hidden bg-gray-900">
+        <!-- Slide 1 -->
+        <div class="fade-slide active flex items-center" id="slide1">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&amp;w=2068&amp;auto=format&amp;fit=crop" alt="Dentist" class="w-full h-full object-cover opacity-60">
+            </div>
+            <div class="container mx-auto px-4 relative z-10 pt-20">
+                <div class="max-w-3xl">
+                    <span class="block text-secondary font-heading font-semibold text-xl mb-4 tracking-wide">The Best Medical And General Practice Care!</span>
+                    <h2 class="text-white font-heading font-bold text-5xl md:text-6xl leading-tight mb-6 tracking-tight">Vibrant Smile For <br>Healthy Lifestyle!!</h2>
+                    <p class="text-gray-200 text-lg mb-10 max-w-xl font-light">The health and well-being of our patients and their health care team will always be our priority, so we follow the best practices for cleanliness.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="bg-secondary hover:bg-white hover:text-primary text-white px-8 py-3.5 rounded-full font-heading font-semibold transition-all duration-300 flex items-center gap-2">
+                            Our Services <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                        <a href="#" class="bg-white text-primary hover:bg-secondary hover:text-white px-8 py-3.5 rounded-full font-heading font-semibold transition-all duration-300 flex items-center gap-2">
+                            More About Us <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2 (Hidden by default logic) -->
+        <div class="fade-slide flex items-center" id="slide2">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&amp;w=2068&amp;auto=format&amp;fit=crop" alt="Dental Care" class="w-full h-full object-cover opacity-60">
+            </div>
+            <div class="container mx-auto px-4 relative z-10 pt-20">
+                <div class="max-w-3xl">
+                    <span class="block text-secondary font-heading font-semibold text-xl mb-4 tracking-wide">World Class Dental Services</span>
+                    <h2 class="text-white font-heading font-bold text-5xl md:text-6xl leading-tight mb-6 tracking-tight">Best Care For <br>Dental Health!</h2>
+                    <p class="text-gray-200 text-lg mb-10 max-w-xl font-light">The health and well-being of our patients and their health care team will always be our priority.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="bg-secondary hover:bg-white hover:text-primary text-white px-8 py-3.5 rounded-full font-heading font-semibold transition-all duration-300 flex items-center gap-2">
+                            Our Services <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arrows -->
+        <div class="absolute top-1/2 -translate-y-1/2 left-4 md:left-10 z-20">
+            <button class="w-12 h-12 border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-secondary hover:border-secondary transition-all" onclick="prevSlide()">
+                <iconify-icon icon="solar:arrow-left-linear" class="text-xl"></iconify-icon>
+            </button>
+        </div>
+        <div class="absolute top-1/2 -translate-y-1/2 right-4 md:right-10 z-20">
+            <button class="w-12 h-12 border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-secondary hover:border-secondary transition-all" onclick="nextSlide()">
+                <iconify-icon icon="solar:arrow-right-linear" class="text-xl"></iconify-icon>
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Layout 4 (Floating Cards) -->
+    <section class="-mt-20 container z-30 mt-9 mr-auto ml-auto pb-20 relative">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Item 1 -->
+            <div class="bg-white p-8 rounded-lg shadow-custom group hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-14 h-14 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-3xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:heart-pulse-linear"></iconify-icon>
+                </div>
+                <h4 class="text-primary font-heading font-bold text-xl mb-3">Cosmetic Dentistry</h4>
+                <p class="text-body text-sm leading-relaxed mb-4">Cosmetic dentistry is generally used to refer to dental work that improves the appearance of teeth.</p>
+                <a href="#" class="inline-flex items-center text-secondary font-semibold text-sm hover:underline">
+                    Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                </a>
+            </div>
+             <!-- Item 2 -->
+             <div class="bg-white p-8 rounded-lg shadow-custom group hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-14 h-14 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-3xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:bone-broken-linear"></iconify-icon>
+                </div>
+                <h4 class="text-primary font-heading font-bold text-xl mb-3">Implant Dentistry</h4>
+                <p class="text-body text-sm leading-relaxed mb-4">Dental implants are surgical fixtures placed in the jawbone, which then fuse with jawbone.</p>
+                <a href="#" class="inline-flex items-center text-secondary font-semibold text-sm hover:underline">
+                    Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                </a>
+            </div>
+             <!-- Item 3 -->
+             <div class="bg-white p-8 rounded-lg shadow-custom group hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-14 h-14 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-3xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:smile-circle-linear" class=""></iconify-icon>
+                </div>
+                <h4 class="text-primary font-heading font-bold text-xl mb-3">Dental Care</h4>
+                <p class="text-body text-sm leading-relaxed mb-4">By placing a strong emphasis on oral health and hygiene, general dentists help people avoid pain.</p>
+                <a href="#" class="inline-flex items-center text-secondary font-semibold text-sm hover:underline">
+                    Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                </a>
+            </div>
+             <!-- Item 4 -->
+             <div class="bg-white p-8 rounded-lg shadow-custom group hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-14 h-14 bg-blue-50 text-secondary rounded-full flex items-center justify-center text-3xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                    <iconify-icon icon="solar:user-hand-up-linear"></iconify-icon>
+                </div>
+                <h4 class="text-primary font-heading font-bold text-xl mb-3">Pediatric Dentistry</h4>
+                <p class="text-body text-sm leading-relaxed mb-4">Pediatric dentists are dedicated to the oral health of children, they have the experience.</p>
+                <a href="#" class="inline-flex items-center text-secondary font-semibold text-sm hover:underline">
+                    Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-10 md:py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-primary font-heading font-bold text-3xl md:text-4xl mb-6 leading-tight tracking-tight">Improving The Quality Of Your Life Through Better Health.</h3>
+                    <p class="text-body mb-6 leading-relaxed">Our goal is to deliver quality of care in a courteous, respectful, and compassionate manner. We hope you will allow us to care for you and to be the first and best choice for healthcare.</p>
+                    <p class="text-body mb-8 leading-relaxed">We will work with you to develop individualised care plans, including management of chronic diseases. We are committed to being the region’s premier healthcare network.</p>
+                    
+                    <div class="flex items-center gap-8">
+                        <a href="#" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full font-heading font-semibold transition-colors">Meet Our Doctors</a>
+                        <div class="opacity-70">
+                            <!-- Simple SVG signature simulation -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="40" viewBox="0 0 24 24" fill="none" stroke="#1d2a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="headphones" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(127, 136, 166);"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="relative rounded-lg overflow-hidden h-[400px] shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&amp;w=2080&amp;auto=format&amp;fit=crop" alt="About" class="w-full h-full object-cover">
+                        <a href="#" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-white rounded-full flex items-center justify-center text-secondary hover:text-primary transition-colors cursor-pointer shadow-xl animate-pulse">
+                            <iconify-icon icon="solar:play-circle-linear" class="text-5xl ml-1"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid Layout (Parallax-like) -->
+    <section class="py-24 bg-gray-50 relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+             <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&amp;w=2053&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover opacity-5" style="">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div class="">
+                    <h3 class="text-primary font-heading font-bold text-3xl md:text-4xl mb-4 tracking-tight">Providing Care for The Sickest In Community.</h3>
+                </div>
+                <div class="">
+                    <p class="text-primary font-medium mb-6">Medcity has been present in Europe since 1990, offering innovative solutions, specializing in medical services for treatment of medical infrastructure.</p>
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="bg-primary hover:bg-secondary text-white px-7 py-3 rounded-full font-heading font-semibold transition-colors flex items-center gap-2">
+                            Make Appointment <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                        <a href="#" class="text-secondary font-semibold hover:text-primary transition-colors flex items-center gap-2">
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-xl"></iconify-icon> Our Core Values
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0.5 bg-gray-200 border border-gray-200">
+                <!-- Grid Item 1 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:heart-angle-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Medical Advices &amp; Check Ups</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 2 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:stethoscope-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Trusted Medical Treatment</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 3 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:ambulance-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Emergency Help Available 24/7</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 4 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:test-tube-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Medical Research Professionals</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 5 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:user-circle-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Only Qualified Doctors</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 6 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:hospital-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Cutting Edge Facility</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 7 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:bill-list-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Affordable Prices For All</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Grid Item 8 -->
+                <div class="bg-white p-8 group hover:bg-gray-50 transition-colors">
+                    <iconify-icon icon="solar:adhesive-plaster-linear" class="text-5xl text-gray-300 group-hover:text-secondary mb-4 transition-colors"></iconify-icon>
+                    <h4 class="text-primary font-heading font-bold text-lg mb-4">Quality Care For Every Patient</h4>
+                    <a href="#" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white group-hover:border-secondary transition-all">
+                        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 max-w-2xl mx-auto">
+                <p class="text-primary font-medium">
+                    Serve the community by improving the quality of life through better health. We have put protocols to protect our patients.
+                    <a href="#" class="text-secondary hover:text-primary transition-colors inline-flex items-center ml-1">Contact Us <iconify-icon icon="solar:arrow-right-linear" class="ml-1 text-sm"></iconify-icon></a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Process -->
+    <section class="py-24 bg-primary relative overflow-hidden">
+        <!-- Overlay BG placeholder -->
+        <div class="z-0 absolute top-0 right-0 bottom-0 left-0">
+             
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="mb-16">
+                <h2 class="text-secondary font-heading font-semibold text-lg mb-2">Caring For The Health Of You And Your Family.</h2>
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/2">
+                        <h3 class="text-white font-heading font-bold text-3xl md:text-4xl leading-tight tracking-tight">We Provide All Aspects Of Medical Practice For Your Whole Family!</h3>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <p class="font-medium text-gray-50 mb-8">We will work with you to develop individualised care plans, including management of chronic diseases. If we cannot assist, we can provide referrals.</p>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-300 text-sm font-medium">
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-secondary mr-2"></span> Fractures and dislocations</li>
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-secondary mr-2"></span> Health Assessments</li>
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-secondary mr-2"></span> Desensitisation injections</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Scroll Container (Replacing Slick Slider) -->
+            <div class="flex overflow-x-auto gap-6 pb-8 snap-x no-scrollbar">
+                <!-- Step 1 -->
+                <div class="min-w-[280px] md:min-w-[300px] snap-center">
+                    <div class="relative pl-4 border-l-2 border-gray-700 hover:border-secondary transition-colors duration-300">
+                        <span class="absolute -left-[9px] top-0 text-gray-600 font-heading font-bold text-xl bg-primary px-1">01</span>
+                        <div class="mb-4 mt-8 text-secondary text-4xl">
+                            <iconify-icon icon="solar:clipboard-check-linear"></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-heading font-bold text-lg mb-3">Fill In Our Medical Application</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Medcity offers low-cost health coverage for adults with limited income, you can enroll.</p>
+                        <a href="#" class="text-secondary font-semibold text-sm hover:text-white transition-colors flex items-center">
+                            Doctors' Timetable <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="min-w-[280px] md:min-w-[300px] snap-center">
+                    <div class="relative pl-4 border-l-2 border-gray-700 hover:border-secondary transition-colors duration-300">
+                        <span class="absolute -left-[9px] top-0 text-gray-600 font-heading font-bold text-xl bg-primary px-1">02</span>
+                        <div class="mb-4 mt-8 text-secondary text-4xl">
+                            <iconify-icon icon="solar:dna-linear" class=""></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-heading font-bold text-lg mb-3">Review Family Medical History</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Regular health exams can help find all the problems, also can find it early chances.</p>
+                        <a href="#" class="text-secondary font-semibold text-sm hover:text-white transition-colors flex items-center">
+                            Start A Check Up <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="min-w-[280px] md:min-w-[300px] snap-center">
+                    <div class="relative pl-4 border-l-2 border-gray-700 hover:border-secondary transition-colors duration-300">
+                        <span class="absolute -left-[9px] top-0 text-gray-600 font-heading font-bold text-xl bg-primary px-1">03</span>
+                        <div class="mb-4 mt-8 text-secondary text-4xl">
+                            <iconify-icon icon="solar:jar-of-pills-linear" class=""></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-heading font-bold text-lg mb-3">Choose Our Care Programs</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">We have protocols to protect our patients while continuing to provide necessary care.</p>
+                        <a href="#" class="text-secondary font-semibold text-sm hover:text-white transition-colors flex items-center">
+                            Explore Programs <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="min-w-[280px] md:min-w-[300px] snap-center">
+                    <div class="relative pl-4 border-l-2 border-gray-700 hover:border-secondary transition-colors duration-300">
+                        <span class="absolute -left-[9px] top-0 text-gray-600 font-heading font-bold text-xl bg-primary px-1">04</span>
+                        <div class="mb-4 mt-8 text-secondary text-4xl">
+                            <iconify-icon icon="solar:stethoscope-linear"></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-heading font-bold text-lg mb-3">Introduce Qualified Doctors</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Our administration and support staff have exceptional skills and trained to assist you.</p>
+                        <a href="#" class="text-secondary font-semibold text-sm hover:text-white transition-colors flex items-center">
+                            Meet Our Doctors <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Bar -->
+    <div class="bg-secondary py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-6">
+                    <iconify-icon icon="solar:shield-warning-linear" class="text-white text-6xl opacity-80"></iconify-icon>
+                    <div class="">
+                        <h4 class="text-white font-heading font-bold text-xl mb-1">True Healthcare For Your Family!</h4>
+                        <p class="text-white/90 text-sm max-w-xl">Serve the community by improving the quality of life through better health. We have put protocols to protect our patients.</p>
+                    </div>
+                </div>
+                <a href="#" class="border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-3 rounded-full font-heading font-semibold transition-colors flex-shrink-0 flex items-center gap-2">
+                    Healthcare Programs <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <section class="bg-white opacity-20 pt-24 pb-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h3 class="text-primary font-heading font-bold text-3xl md:text-4xl mb-4 tracking-tight">Meet Our Doctors</h3>
+                <p class="text-body">Our administration and support staff all have exceptional people skills and trained to assist you with all medical enquiries.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Member 1 -->
+                <div class="group">
+                    <div class="rounded-lg overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&amp;w=2070&amp;auto=format&amp;fit=crop" class="w-full h-[350px] object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="text-primary font-heading font-bold text-xl"><a href="#" class="hover:text-secondary">Mike Dooley</a></h5>
+                        <p class="text-secondary font-medium text-sm mb-3">Cardiology Specialist</p>
+                        <p class="text-body text-sm mb-4 line-clamp-3">Muldoone obtained his undergraduate degree in Biomedical Engineering at Tulane University prior to attending St George's University.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <a href="#" class="text-secondary font-semibold text-sm hover:underline flex items-center">Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon></a>
+                            <div class="flex gap-3 text-gray-400">
+                                <a href="#" class="hover:text-secondary"><iconify-icon icon="brandico:facebook"></iconify-icon></a>
+                                <a href="#" class="hover:text-secondary"><iconify-icon icon="brandico:twitter-bird"></iconify-icon></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Member 2 -->
+                 <div class="group">
+                    <div class="rounded-lg overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&amp;w=1974&amp;auto=format&amp;fit=crop" class="w-full h-[350px] object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="text-primary font-heading font-bold text-xl"><a href="#" class="hover:text-secondary">Dermatologists</a></h5>
+                        <p class="text-secondary font-medium text-sm mb-3">Skin Specialist</p>
+                        <p class="text-body text-sm mb-4 line-clamp-3">Brian specializes in treating skin, hair, nail, and mucous membrane. He also address cosmetic issues.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <a href="#" class="text-secondary font-semibold text-sm hover:underline flex items-center">Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon></a>
+                            <div class="flex gap-3 text-gray-400">
+                                <a href="#" class="hover:text-secondary"><iconify-icon icon="brandico:facebook"></iconify-icon></a>
+                                <a href="#" class="hover:text-secondary"><iconify-icon icon="brandico:twitter-bird"></iconify-icon></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Member 3 -->
+                 <div class="group">
+                    <div class="rounded-lg overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&amp;w=2070&amp;auto=format&amp;fit=crop" class="w-full h-[350px] object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="text-primary font-heading font-bold text-xl"><a href="#" class="hover:text-secondary">Maria Andaloro</a></h5>
+                        <p class="text-secondary font-medium text-sm mb-3">Pediatrician</p>
+                        <p class="text-body text-sm mb-4 line-clamp-3">Andaloro graduated from medical school and completed 3 years residency program in pediatrics.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <a href="#" class="text-secondary font-semibold text-sm hover:underline flex items-center">Read More <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon></a>
+                            <div class="flex gap-3 text-gray-400">
+                                <a href="#" class="hover:text-secondary"><iconify-icon icon="brandico:facebook"></iconify-icon></a>
+                                <a href="#" class="hover:text-secondary"><iconify-icon icon="brandico:twitter-bird"></iconify-icon></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Info Section (Gradient Overlay) -->
+    <section class="py-20 relative bg-gradient-to-r from-blue-900 via-primary to-teal-800" id="appointment">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1538108149393-fbbd81895907?q=80&amp;w=2128&amp;auto=format&amp;fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <div class="lg:w-5/12 text-white">
+                    <h3 class="font-heading font-bold text-3xl md:text-4xl mb-6 leading-tight">Committed To Build A Positive, Safe, Patient Focused Culture.</h3>
+                    <p class="text-gray-200 mb-8 font-light">Today the hospital is recognised as a world renowned institution, not only providing outstanding care and treatment, our goal is to deliver quality care in a respectful &amp; compassionate manner.</p>
+                    
+                    <div class="flex items-center gap-6 mb-10">
+                        <a href="#" class="bg-white text-primary hover:bg-secondary hover:text-white px-7 py-3 rounded-full font-heading font-semibold transition-colors flex items-center gap-2">
+                            Find A Doctor <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                        <a href="#" class="border border-white text-white hover:bg-white hover:text-primary px-7 py-3 rounded-full font-heading font-semibold transition-colors">
+                            Contact Us
+                        </a>
+                    </div>
+                    
+                    <ul class="space-y-3">
+                         <li class="flex items-center text-sm"><span class="w-2 h-2 rounded-full bg-secondary mr-3"></span> Fractures and dislocations</li>
+                         <li class="flex items-center text-sm"><span class="w-2 h-2 rounded-full bg-secondary mr-3"></span> Health Assessments</li>
+                         <li class="flex items-center text-sm"><span class="w-2 h-2 rounded-full bg-secondary mr-3"></span> Desensitisation injections</li>
+                         
+                    </ul>
+                </div>
+
+                <div class="lg:w-7/12">
+                    <div class="bg-white rounded-xl p-8 shadow-2xl">
+                        <div class="mb-6">
+                            <h4 class="text-primary font-heading font-bold text-2xl">Book An Appointment</h4>
+                            <p class="text-body text-sm mt-2">Please feel welcome to contact our friendly reception staff with any general or medical enquiry.</p>
+                        </div>
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="relative">
+                                    <iconify-icon icon="solar:widget-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <select class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary appearance-none">
+                                        <option value="0">Choose Clinic</option>
+                                        <option value="1">Pathology Clinic</option>
+                                        <option value="2">Dentist Clinic</option>
+                                    </select>
+                                </div>
+                                <div class="relative">
+                                    <iconify-icon icon="solar:user-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <select class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary appearance-none">
+                                        <option value="0">Choose Doctor</option>
+                                        <option value="1">Ahmed Abdallah</option>
+                                        <option value="2">Mahmoud Begha</option>
+                                    </select>
+                                </div>
+                                <div class="relative">
+                                    <iconify-icon icon="solar:user-id-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <input type="text" placeholder="Name" class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="relative">
+                                    <iconify-icon icon="solar:letter-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <input type="email" placeholder="Email" class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="relative">
+                                    <iconify-icon icon="solar:phone-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <input type="text" placeholder="Phone" class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="relative">
+                                    <iconify-icon icon="solar:calendar-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <input type="date" class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary">
+                                </div>
+                                <div class="relative">
+                                    <iconify-icon icon="solar:clock-circle-linear" class="absolute left-4 top-3.5 text-gray-400"></iconify-icon>
+                                    <input type="time" class="w-full bg-gray-50 border border-gray-200 text-gray-700 rounded h-12 pl-10 pr-4 focus:outline-none focus:border-secondary">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-secondary hover:bg-primary text-white font-heading font-bold py-4 rounded transition-colors flex justify-center items-center gap-2 mt-4">
+                                Book Appointment <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-5/12">
+                    <h3 class="text-primary font-heading font-bold text-3xl md:text-4xl mb-4">Inspiring Stories!</h3>
+                    <div class="w-16 h-1 bg-secondary rounded"></div>
+                </div>
+                <div class="lg:w-7/12">
+                    <div class="mb-8">
+                        <h3 class="text-primary font-heading font-medium text-xl leading-relaxed italic">
+                            “Their doctors include highly qualified practitioners who come from a range of backgrounds and bring with them a diversity of skills and special interests. They also have registered nurses on staff who are available to triage any urgent matters.”
+                        </h3>
+                    </div>
+                    
+                    <div class="flex gap-6">
+                        <div class="flex items-center gap-3 cursor-pointer opacity-100 transition-opacity">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-bold text-primary text-sm">Sami Wade</h4>
+                                <p class="text-xs text-secondary">7oroof Inc</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 cursor-pointer opacity-50 hover:opacity-100 transition-opacity">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div class="">
+                                <h4 class="font-bold text-primary text-sm">Sonia Blake</h4>
+                                <p class="text-xs text-secondary">Web Inc</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="pb-20 pt-0">
+        <div class="container mr-auto ml-auto pr-4 pl-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="rounded-lg overflow-hidden h-40 group relative">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Doctor Portrait">
+                </div>
+                <div class="rounded-lg overflow-hidden h-40 group relative">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Female Doctor">
+                </div>
+                <div class="rounded-lg overflow-hidden h-40 group relative">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Medical Professional">
+                </div>
+                <div class="rounded-lg overflow-hidden h-40 group relative">
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Doctor Consultation">
+                </div>
+                <div class="rounded-lg overflow-hidden h-40 hidden md:block group relative">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Senior Doctor">
+                </div>
+                <div class="rounded-lg overflow-hidden h-40 hidden lg:block group relative">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Specialist">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary pt-20 pb-8 text-white">
+        <div class="container mx-auto px-4 border-b border-gray-700 pb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- About -->
+                <div>
+                    <a href="#" class="text-2xl font-heading font-bold text-white tracking-tighter flex items-center gap-1 mb-6">
+                        MED<span class="text-secondary">CITY</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Our goal is to deliver quality of care in a courteous, respectful, and compassionate manner. We hope you will allow us to care for you.</p>
+                    <a href="#" class="text-secondary font-bold text-sm hover:text-white transition-colors flex items-center">
+                        Make Appointment <iconify-icon icon="solar:arrow-right-linear" class="ml-1"></iconify-icon>
+                    </a>
+                </div>
+                <!-- Departments -->
+                <div class="">
+                    <h6 class="text-lg font-bold font-heading mb-6">Departments</h6>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class=""><a href="#" class="hover:text-secondary transition-colors">Neurology Clinic</a></li>
+                        <li class=""><a href="#" class="hover:text-secondary transition-colors">Cardiology Clinic</a></li>
+                        <li class=""><a href="#" class="hover:text-secondary transition-colors">Pathology Clinic</a></li>
+                        
+                        
+                    </ul>
+                </div>
+                <!-- Links -->
+                <div class="">
+                    <h6 class="text-lg font-bold font-heading mb-6">Links</h6>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class=""><a href="#" class="hover:text-secondary transition-colors">About Us</a></li>
+                        <li class=""><a href="#" class="hover:text-secondary transition-colors">Our Clinic</a></li>
+                        <li class=""><a href="#" class="hover:text-secondary transition-colors">Our Doctors</a></li>
+                        
+                        
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h6 class="text-lg font-bold font-heading mb-6">Quick Contacts</h6>
+                    <p class="text-gray-400 text-sm mb-4">If you have any questions or need help, feel free to contact with our team.</p>
+                    <a href="tel:01061245741" class="text-xl font-bold text-secondary flex items-center gap-2 mb-4 hover:text-white transition-colors">
+                        <iconify-icon icon="solar:phone-calling-linear"></iconify-icon> 01061245741
+                    </a>
+                    <p class="text-gray-300 text-sm mb-6">2307 Beverley Rd Brooklyn, New York 11226 United States.</p>
+                    <div class="flex items-center justify-between">
+                         <a href="#" class="bg-secondary hover:bg-white hover:text-primary text-white text-xs font-bold px-4 py-3 rounded transition-colors flex items-center gap-2">
+                             Get Directions <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                         </a>
+                         <div class="flex gap-3">
+                             <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-secondary transition-colors"><iconify-icon icon="brandico:facebook" class="text-xs"></iconify-icon></a>
+                             <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-secondary transition-colors"><iconify-icon icon="brandico:twitter-bird" class="text-xs"></iconify-icon></a>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <div>
+                    © 2020 DataSoft, All Rights Reserved. With Love by <a href="#" class="text-secondary hover:underline">7oroof.com</a>
+                </div>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-secondary">Terms &amp; Conditions</a>
+                    <a href="#" class="hover:text-secondary">Privacy Policy</a>
+                    <a href="#" class="hover:text-secondary">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-8 right-8 bg-secondary hover:bg-primary text-white w-10 h-10 rounded shadow-lg flex items-center justify-center transition-all duration-300 z-50">
+        <iconify-icon icon="solar:arrow-up-linear" class="text-xl"></iconify-icon>
+    </button>
+
+    <script>
+        // Preloader Logic
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Sticky Navbar & Scroll Top Button
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+                scrollTopBtn.classList.remove('opacity-0', 'invisible');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+                scrollTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Simple Fade Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.fade-slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto slide
+        setInterval(nextSlide, 5000);
+    </script>
+
+</body></html>

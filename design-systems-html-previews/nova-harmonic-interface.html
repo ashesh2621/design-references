@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Harmonic Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0a0a0b] flex items-center justify-center min-h-screen font-sans overflow-hidden text-neutral-300 relative selection:bg-purple-500/30">
+
+    <!-- Background WebGL/Canvas Lines -->
+    <canvas id="bg-canvas" class="fixed inset-0 z-0 opacity-[0.15] pointer-events-none"></canvas>
+
+    <!-- Main Plugin Container -->
+    <!-- Applying Border Gradient via background clip technique -->
+    <div id="plugin-container" class="relative z-10 w-[840px] max-w-[95vw] rounded-[2rem] p-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_100px_rgba(0,0,0,0.4)] opacity-0 scale-95"
+         style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);">
+
+        <div class="bg-gradient-to-b from-[#1e1e22] to-[#141416] rounded-[calc(2rem-1px)] w-full h-full p-8 flex flex-col gap-10 relative overflow-hidden">
+
+            <!-- Subtle Top Highlight -->
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+            <!-- Header Section -->
+            <div class="flex items-center justify-between pb-6 border-b border-black/40 shadow-[0_1px_0_rgba(255,255,255,0.02)] relative z-20">
+                <div class="flex items-center gap-4">
+                    <!-- Power Button -->
+                    <button class="w-12 h-12 rounded-full bg-[#151517] flex items-center justify-center shadow-[inset_0_3px_5px_rgba(0,0,0,0.6),0_1px_0_rgba(255,255,255,0.05),0_0_15px_rgba(0,0,0,0.5)] border border-black group transition-all duration-300 hover:bg-[#1a1a1c]">
+                        <iconify-icon icon="solar:power-linear" class="text-purple-500 text-xl drop-shadow-[0_0_8px_rgba(168,85,247,0.8)] transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(168,85,247,1)]" style="stroke-width: 1.5;"></iconify-icon>
+                    </button>
+
+                    <div class="flex flex-col overflow-hidden">
+                        <div class="overflow-hidden">
+                            <h1 class="text-xl font-normal tracking-tight text-neutral-100 leading-tight translate-y-full reveal-text">Nova</h1>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-xs tracking-[0.2em] text-neutral-500 translate-y-full reveal-text block">HARMONIC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preset Dropdown -->
+                <div class="bg-[#0a0a0c] rounded-full px-5 py-2.5 flex items-center gap-4 shadow-[inset_0_2px_6px_rgba(0,0,0,0.8),0_1px_0_rgba(255,255,255,0.03)] border border-black/80 cursor-pointer group hover:bg-[#0d0d0f] transition-colors">
+                    <div class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_#c084fc]"></div>
+                    <div class="overflow-hidden">
+                        <span class="text-sm font-light text-neutral-300 translate-y-full reveal-text block">Analog Tape Emulation</span>
+                    </div>
+                    <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 group-hover:text-neutral-300 transition-colors" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+
+                <!-- Undo/Redo -->
+                <div class="flex items-center gap-3">
+                    <button class="w-10 h-10 rounded-full bg-[#151517] flex items-center justify-center shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),0_1px_0_rgba(255,255,255,0.05)] border border-black hover:bg-[#1a1a1c] transition-colors text-neutral-500 hover:text-neutral-300">
+                        <iconify-icon icon="solar:undo-left-linear" class="text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-[#151517] flex items-center justify-center shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),0_1px_0_rgba(255,255,255,0.05)] border border-black hover:bg-[#1a1a1c] transition-colors text-neutral-500 hover:text-neutral-300">
+                        <iconify-icon icon="solar:undo-right-linear" class="text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Controls Area -->
+            <div class="flex items-center justify-between px-4 relative z-20">
+
+                <!-- Left Vertical Sliders -->
+                <div class="flex gap-12 ui-section opacity-0 translate-y-4">
+                    <!-- Weight Slider -->
+                    <div class="flex flex-col items-center">
+                        <span class="text-xs tracking-[0.15em] text-neutral-500 mb-6 font-light">WEIGHT</span>
+                        <div class="relative h-48 w-1.5 flex justify-center">
+                            <!-- Track -->
+                            <div class="absolute inset-y-0 w-full bg-black rounded-full shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] overflow-hidden">
+                                <!-- Fill -->
+                                <div class="absolute bottom-0 w-full bg-purple-500 rounded-full shadow-[0_0_12px_rgba(168,85,247,0.8)] slider-fill-v origin-bottom" data-target="45" style="height: 0%;"></div>
+                            </div>
+                            <!-- Thumb -->
+                            <div class="absolute w-8 h-10 bg-gradient-to-b from-[#2a2a2d] to-[#151517] rounded shadow-[0_8px_16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)] border border-black/80 flex items-center justify-center cursor-pointer slider-thumb-v" style="bottom: 0%; transform: translateY(50%);">
+                                <div class="w-4 h-[2px] bg-black rounded-full shadow-[0_1px_0_rgba(255,255,255,0.05)]"></div>
+                            </div>
+                        </div>
+                        <span class="text-sm font-normal text-neutral-400 mt-8 value-counter" data-target="45">00</span>
+                    </div>
+
+                    <!-- Push Slider -->
+                    <div class="flex flex-col items-center">
+                        <span class="text-xs tracking-[0.15em] text-neutral-500 mb-6 font-light">PUSH</span>
+                        <div class="relative h-48 w-1.5 flex justify-center">
+                            <!-- Track -->
+                            <div class="absolute inset-y-0 w-full bg-black rounded-full shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] overflow-hidden">
+                                <!-- Fill -->
+                                <div class="absolute bottom-0 w-full bg-purple-500 rounded-full shadow-[0_0_12px_rgba(168,85,247,0.8)] slider-fill-v origin-bottom" data-target="90" style="height: 0%;"></div>
+                            </div>
+                            <!-- Thumb -->
+                            <div class="absolute w-8 h-10 bg-gradient-to-b from-[#2a2a2d] to-[#151517] rounded shadow-[0_8px_16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)] border border-black/80 flex items-center justify-center cursor-pointer slider-thumb-v" style="bottom: 0%; transform: translateY(50%);">
+                                <div class="w-4 h-[2px] bg-black rounded-full shadow-[0_1px_0_rgba(255,255,255,0.05)]"></div>
+                            </div>
+                        </div>
+                        <span class="text-sm font-normal text-white mt-8 value-counter" data-target="90">00</span>
+                    </div>
+                </div>
+
+                <!-- Center Large Knob -->
+                <div class="relative w-[280px] h-[280px] rounded-full bg-[#131315] shadow-[0_15px_40px_rgba(0,0,0,0.9),inset_0_2px_5px_rgba(255,255,255,0.03),inset_0_-2px_5px_rgba(0,0,0,0.6)] flex items-center justify-center ui-section opacity-0 scale-95 border border-black/50">
+
+                    <!-- Recessed Track Area -->
+                    <div class="w-[240px] h-[240px] rounded-full bg-[#080809] shadow-[inset_0_5px_15px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.02)] relative flex items-center justify-center">
+
+                        <!-- SVG Glow Arc -->
+                        <!--
+                            Radius: 104. Circumference: ~653.
+                            We want an arc starting from roughly bottom-left to bottom-right.
+                            Dasharray = 653. Gap at bottom ~ 130px.
+                            Max fill offset = 653 - (653 - 130) = 130.
+                            Rotation to center the gap at bottom.
+                        -->
+                        <svg class="absolute w-full h-full rotate-[135deg]" viewBox="0 0 240 240" style="filter: drop-shadow(0 0 8px rgba(168,85,247,0.5));">
+                            <!-- Background Track -->
+                            <circle cx="120" cy="120" r="104" fill="none" stroke="#18181a" stroke-width="6" stroke-linecap="round" stroke-dasharray="653" stroke-dashoffset="160" />
+                            <!-- Active Purple Track -->
+                            <circle id="main-arc" cx="120" cy="120" r="104" fill="none" stroke="#a855f7" stroke-width="6" stroke-linecap="round" stroke-dasharray="653" stroke-dashoffset="653" data-target-offset="310" />
+                        </svg>
+
+                        <!-- Inner Turning Knob -->
+                        <div class="w-[190px] h-[190px] rounded-full bg-gradient-to-br from-[#262629] to-[#0e0e10] shadow-[0_10px_25px_rgba(0,0,0,0.9),inset_0_2px_4px_rgba(255,255,255,0.06),inset_0_-2px_4px_rgba(0,0,0,0.4)] relative z-10 flex flex-col items-center justify-center border border-black/60 group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
+
+                            <!-- Position Indicator Dot -->
+                            <div class="absolute top-4 w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_10px_#c084fc,inset_0_1px_2px_rgba(255,255,255,0.8)] indicator-dot" style="transform-origin: 50% 95px; transform: rotate(-135deg);"></div>
+
+                            <!-- Value Display -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="overflow-hidden">
+                                    <span class="text-5xl font-light tracking-tight text-white translate-y-full reveal-text flex items-baseline">
+                                        <span class="value-counter" data-target="68">0</span><span class="text-3xl ml-0.5">%</span>
+                                    </span>
+                                </div>
+                                <div class="overflow-hidden mt-2">
+                                    <span class="text-[10px] tracking-[0.25em] text-neutral-500 translate-y-full reveal-text block">INTENSITY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Horizontal Sliders -->
+                <div class="flex flex-col gap-10 w-48 ui-section opacity-0 translate-y-4">
+
+                    <!-- Drift -->
+                    <div class="flex items-center gap-4">
+                        <span class="w-16 text-right text-[10px] tracking-[0.15em] text-neutral-500 font-light">DRIFT</span>
+                        <div class="flex-1 h-1.5 bg-black rounded-full relative shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]">
+                            <div class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-gradient-to-b from-neutral-200 to-neutral-400 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_1px_white] cursor-pointer slider-thumb-h" style="left: 0%;" data-target="22"></div>
+                        </div>
+                        <span class="w-6 text-right text-xs font-normal text-neutral-400 value-counter" data-target="22">00</span>
+                    </div>
+
+                    <!-- Warp -->
+                    <div class="flex items-center gap-4">
+                        <span class="w-16 text-right text-[10px] tracking-[0.15em] text-neutral-500 font-light">WARP</span>
+                        <div class="flex-1 h-1.5 bg-black rounded-full relative shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]">
+                            <div class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-gradient-to-b from-neutral-200 to-neutral-400 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_1px_white] cursor-pointer slider-thumb-h" style="left: 0%;" data-target="8"></div>
+                        </div>
+                        <span class="w-6 text-right text-xs font-normal text-neutral-400 value-counter" data-target="8" data-pad="true">00</span>
+                    </div>
+
+                    <!-- Hiss -->
+                    <div class="flex items-center gap-4">
+                        <span class="w-16 text-right text-[10px] tracking-[0.15em] text-neutral-500 font-light">HISS</span>
+                        <div class="flex-1 h-1.5 bg-black rounded-full relative shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]">
+                            <div class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-gradient-to-b from-neutral-200 to-neutral-400 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_1px_white] cursor-pointer slider-thumb-h" style="left: 0%;" data-target="12"></div>
+                        </div>
+                        <span class="w-6 text-right text-xs font-normal text-neutral-400 value-counter" data-target="12">00</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Mix Slider -->
+            <div class="pt-6 border-t border-black/40 shadow-[0_-1px_0_rgba(255,255,255,0.01)] flex items-center gap-6 relative z-20 ui-section opacity-0 translate-y-4">
+                <span class="text-xs tracking-[0.15em] text-neutral-500 font-light w-8">DRY</span>
+
+                <div class="flex-1 relative h-2 flex items-center group cursor-pointer">
+                    <!-- Background Track -->
+                    <div class="absolute w-full h-full bg-[#050505] rounded-full shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] overflow-hidden">
+                        <!-- Fill -->
+                        <div class="absolute h-full bg-purple-500 rounded-full shadow-[0_0_10px_rgba(168,85,247,0.6)] mix-fill origin-left" style="width: 0%;" data-target="85"></div>
+                    </div>
+                    <!-- Center Tick -->
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1px] h-3 bg-white/10"></div>
+                    <!-- Thumb -->
+                    <div class="absolute w-4 h-6 bg-gradient-to-b from-[#2a2a2d] to-[#151517] rounded shadow-[0_4px_8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)] border border-black/80 flex items-center justify-center mix-thumb" style="left: 0%; transform: translate(-50%, 0);">
+                        <div class="w-[2px] h-3 bg-purple-500 rounded-full shadow-[0_0_4px_#a855f7]"></div>
+                    </div>
+                </div>
+
+                <span class="text-xs tracking-[0.15em] text-purple-400 font-normal drop-shadow-[0_0_6px_rgba(168,85,247,0.5)] w-8 text-right">WET</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // WebGL/Canvas Background Animation
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 1, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(168, 85, 247, 0.3)';
+                ctx.fill();
+            }
+        }
+
+        function initCanvas() {
+            resize();
+            window.addEventListener('resize', resize);
+            particles = Array.from({ length: 100 }, () => new Particle());
+            animateCanvas();
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(168, 85, 247, ${0.15 - dist/800})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        initCanvas();
+
+        // GSAP UI Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            // Container reveal
+            tl.to("#plugin-container", {
+                duration: 1.2,
+                opacity: 1,
+                scale: 1,
+                ease: "expo.out"
+            });
+
+            // Masked Text Reveal
+            tl.to(".reveal-text", {
+                y: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power4.out"
+            }, "-=0.8");
+
+            // Stagger UI sections
+            tl.to(".ui-section", {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 0.8,
+                stagger: 0.15
+            }, "-=0.6");
+
+            // Animate Vertical Sliders
+            document.querySelectorAll('.slider-fill-v').forEach((fill, index) => {
+                const target = fill.getAttribute('data-target');
+                const thumb = fill.parentElement.nextElementSibling;
+
+                tl.to(fill, {
+                    height: `${target}%`,
+                    duration: 1.5,
+                    ease: "power2.inOut"
+                }, "-=0.4");
+
+                tl.to(thumb, {
+                    bottom: `${target}%`,
+                    duration: 1.5,
+                    ease: "power2.inOut"
+                }, "<");
+            });
+
+            // Animate Horizontal Sliders
+            document.querySelectorAll('.slider-thumb-h').forEach((thumb) => {
+                const target = thumb.getAttribute('data-target');
+                tl.to(thumb, {
+                    left: `${target}%`,
+                    duration: 1.5,
+                    ease: "power2.inOut"
+                }, "-=1.5");
+            });
+
+            // Animate Bottom Mix Slider
+            const mixFill = document.querySelector('.mix-fill');
+            const mixThumb = document.querySelector('.mix-thumb');
+            const mixTarget = mixFill.getAttribute('data-target');
+
+            tl.to(mixFill, {
+                width: `${mixTarget}%`,
+                duration: 1.5,
+                ease: "power2.inOut"
+            }, "-=1.5");
+
+            tl.to(mixThumb, {
+                left: `${mixTarget}%`,
+                duration: 1.5,
+                ease: "power2.inOut"
+            }, "<");
+
+            // Animate Center Knob Arc & Indicator
+            const mainArc = document.getElementById('main-arc');
+            const targetOffset = mainArc.getAttribute('data-target-offset');
+            const indicator = document.querySelector('.indicator-dot');
+
+            // Calculate rotation based on percentage (68%). Total degrees ~270.
+            // Map 0-100 to -135deg to 135deg
+            const targetRotation = -135 + ((68 / 100) * 270);
+
+            tl.to(mainArc, {
+                strokeDashoffset: targetOffset,
+                duration: 2,
+                ease: "power3.inOut"
+            }, "-=1.5");
+
+            tl.to(indicator, {
+                rotation: targetRotation,
+                duration: 2,
+                ease: "power3.inOut"
+            }, "<");
+
+            // Animate Numbers
+            document.querySelectorAll('.value-counter').forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const pad = counter.getAttribute('data-pad') === 'true';
+
+                gsap.to({ val: 0 }, {
+                    val: target,
+                    duration: 2,
+                    ease: "power2.out",
+                    onUpdate: function() {
+                        let currentVal = Math.round(this.targets()[0].val);
+                        if (pad && currentVal < 10) currentVal = '0' + currentVal;
+                        counter.innerText = currentVal;
+                    }
+                }, "-=2");
+            });
+        });
+    </script>
+</body>
+</html>

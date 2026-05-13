@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Network Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-black text-white font-['Inter',system-ui,sans-serif] selection:bg-emerald-500 selection:text-black min-h-screen flex flex-col p-4 md:p-6 overflow-x-hidden">
+
+    <!-- Outermost Framework Container -->
+    <div class="flex-1 flex flex-col border border-white/10 rounded-3xl overflow-hidden bg-neutral-950/30 relative">
+
+        <!-- HEADER / NAV -->
+        <header class="flex justify-between items-center p-6 lg:px-10 border-b border-white/10 z-20 relative bg-black/50 backdrop-blur-xl">
+            <!-- Branding -->
+            <div class="flex items-center gap-4">
+                <div class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/20 bg-white/5">
+                    <iconify-icon icon="solar:cpu-bolt-linear" stroke-width="1.5" class="text-lg text-emerald-400"></iconify-icon>
+                </div>
+                <div class="font-['Inter_Tight',system-ui,sans-serif] font-normal tracking-widest text-xs uppercase text-neutral-300">Net_Core</div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-10 font-['JetBrains_Mono',monospace] text-xs uppercase tracking-widest text-neutral-500">
+                <a href="#topology" class="hover:text-emerald-400 transition-colors duration-300">Topology</a>
+                <a href="#telemetry" class="hover:text-emerald-400 transition-colors duration-300">Telemetry</a>
+                <a href="#clusters" class="hover:text-emerald-400 transition-colors duration-300">Clusters</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-6">
+                <button class="hidden sm:flex items-center gap-2 text-xs font-['JetBrains_Mono',monospace] text-neutral-400 hover:text-white transition-colors">
+                    <iconify-icon icon="solar:programming-linear" stroke-width="1.5" class="text-base"></iconify-icon>
+                    Documentation
+                </button>
+                <a href="#authenticate" class="group relative px-5 py-2.5 font-['JetBrains_Mono',monospace] text-xs uppercase tracking-widest bg-white text-black rounded-md overflow-hidden transition-all duration-300 hover:bg-emerald-400">
+                    <span class="relative z-10 flex items-center gap-2 font-normal">
+                        Authenticate
+                        <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="transition-transform group-hover:translate-x-1"></iconify-icon>
+                    </span>
+                </a>
+            </div>
+        </header>
+
+        <!-- SPLIT LAYOUT MAIN -->
+        <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 relative z-10">
+
+            <!-- LEFT PANEL: Proposition & Typography -->
+            <section class="lg:col-span-7 flex flex-col justify-center p-8 md:p-16 lg:p-24 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden bg-black/40">
+
+                <!-- Status Badge -->
+                <div class="gsap-ui inline-flex items-center gap-3 text-xs font-['JetBrains_Mono',monospace] text-emerald-400 mb-10 border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 rounded-full w-fit opacity-0" style="transform: translateY(1rem);">
+                    <div class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </div>
+                    System Status: Optimal
+                </div>
+
+                <!-- Hero Title -->
+                <h1 class="gsap-reveal font-['Inter_Tight',system-ui,sans-serif] font-light tracking-tighter leading-[0.95] text-5xl md:text-7xl lg:text-8xl mb-8">
+                    Sub-millisecond<br>architecture.
+                </h1>
+
+                <!-- Supporting Copy -->
+                <p class="gsap-reveal font-['Inter',system-ui,sans-serif] font-light text-base md:text-lg text-neutral-400 max-w-xl leading-relaxed mb-12">
+                    Deploy planetary-scale networks engineered for absolute zero-lag execution. We build the silent engine behind next-generation computational supremacy.
+                </p>
+
+                <!-- CTA Area -->
+                <div class="gsap-ui flex flex-wrap items-center gap-6 opacity-0" style="transform: translateY(1rem);">
+                    <a href="#deploy" class="group flex items-center gap-3 px-8 py-4 bg-transparent border border-white/20 text-white hover:border-emerald-400 hover:text-emerald-400 rounded-lg transition-all duration-300 font-['Inter_Tight',system-ui,sans-serif] text-sm">
+                        Deploy Infrastructure
+                        <iconify-icon icon="solar:rocket-linear" stroke-width="1.5" class="text-lg transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Background decorative grid (Left side) -->
+                <div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px); background-size: 4rem 4rem; z-index: -1;"></div>
+            </section>
+
+            <!-- RIGHT PANEL: Data Visuals & Metrics -->
+            <section class="lg:col-span-5 flex flex-col bg-neutral-950">
+
+                <!-- Interactive Visualization Window -->
+                <div class="gsap-ui flex-1 relative border-b border-white/10 overflow-hidden min-h-[40vh] opacity-0" id="canvas-container">
+                    <div class="absolute top-6 left-6 z-10 flex items-center gap-2">
+                        <iconify-icon icon="solar:radar-linear" stroke-width="1.5" class="text-neutral-500 text-sm"></iconify-icon>
+                        <span class="text-xs font-['JetBrains_Mono',monospace] text-neutral-500 tracking-widest uppercase">Node Visualization</span>
+                    </div>
+                    <!-- WebGL Canvas targeted to this specific container -->
+                    <canvas id="webgl-canvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+
+                    <!-- Vignette overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/50 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+
+                <!-- Metrics Data Grid -->
+                <div class="grid grid-cols-2 lg:h-56">
+                    <!-- Metric 1 -->
+                    <div class="gsap-ui border-r border-white/10 p-6 md:p-8 flex flex-col justify-between opacity-0 hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-2 text-neutral-500 mb-6">
+                            <iconify-icon icon="solar:transfer-horizontal-linear" stroke-width="1.5" class="text-sm"></iconify-icon>
+                            <span class="text-xs font-['JetBrains_Mono',monospace] uppercase tracking-widest">Peak Bandwidth</span>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-['Inter_Tight',system-ui,sans-serif] font-light tracking-tighter text-white">10<span class="text-xl md:text-2xl text-neutral-600 ml-1 font-normal tracking-normal">Tbps</span></div>
+                            <div class="text-xs font-['JetBrains_Mono',monospace] text-emerald-500 mt-2 flex items-center gap-1">
+                                <iconify-icon icon="solar:arrow-right-up-linear" stroke-width="1.5"></iconify-icon>
+                                99.999% SLA
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metric 2 -->
+                    <div class="gsap-ui p-6 md:p-8 flex flex-col justify-between opacity-0 hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-2 text-neutral-500 mb-6">
+                            <iconify-icon icon="solar:stopwatch-linear" stroke-width="1.5" class="text-sm"></iconify-icon>
+                            <span class="text-xs font-['JetBrains_Mono',monospace] uppercase tracking-widest">Request Latency</span>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-['Inter_Tight',system-ui,sans-serif] font-light tracking-tighter text-white">0.8<span class="text-xl md:text-2xl text-neutral-600 ml-1 font-normal tracking-normal">ms</span></div>
+                            <div class="text-xs font-['JetBrains_Mono',monospace] text-neutral-500 mt-2 flex items-center gap-1">
+                                <iconify-icon icon="solar:global-linear" stroke-width="1.5"></iconify-icon>
+                                Cross-region
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // GSAP Initialization
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Word Reveal Animation for Typography
+        const revealElements = document.querySelectorAll('.gsap-reveal');
+
+        revealElements.forEach((el, index) => {
+            const htmlStr = el.innerHTML;
+            el.innerHTML = '';
+
+            // Split tokens by space or br, maintaining structure
+            const tokens = htmlStr.trim().split(/(\s+|<br\s*\/?>)/i).filter(t => t.length > 0);
+            const targets = [];
+
+            tokens.forEach(token => {
+                if (/<br\s*\/?>/i.test(token)) {
+                    el.appendChild(document.createElement('br'));
+                } else if (token.trim().length > 0) {
+                    const mask = document.createElement('span');
+                    mask.style.display = 'inline-flex';
+                    mask.style.overflow = 'hidden';
+                    mask.style.verticalAlign = 'bottom';
+                    mask.style.paddingTop = '0.1em';
+                    mask.style.paddingBottom = '0.1em';
+
+                    const inner = document.createElement('span');
+                    inner.innerHTML = token;
+                    inner.style.display = 'inline-block';
+                    inner.style.transform = 'translateY(110%)';
+                    inner.style.transformOrigin = 'bottom left';
+
+                    mask.appendChild(inner);
+                    el.appendChild(mask);
+
+                    el.appendChild(document.createTextNode(' '));
+                    targets.push(inner);
+                }
+            });
+
+            gsap.to(targets, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 95%",
+                },
+                y: '0%',
+                duration: 1.0,
+                stagger: 0.02,
+                ease: "power3.out",
+                delay: index * 0.15 + 0.1
+            });
+        });
+
+        // Fade in for structural UI elements
+        gsap.to('.gsap-ui', {
+            scrollTrigger: {
+                trigger: '.gsap-ui',
+                start: "top 95%",
+            },
+            y: 0,
+            opacity: 1,
+            duration: 1.0,
+            stagger: 0.1,
+            ease: "power2.out",
+            delay: 0.4
+        });
+
+        // Contained WebGL Shader Configuration
+        const canvas = document.getElementById('webgl-canvas');
+        const container = document.getElementById('canvas-container');
+        const gl = canvas.getContext('webgl');
+
+        const vsSource = `
+            attribute vec2 a_position;
+            void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+        `;
+
+        const fsSource = `
+            precision mediump float;
+            uniform vec2 u_resolution;
+            uniform vec2 u_mouse;
+            uniform float u_time;
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                st.x *= u_resolution.x / u_resolution.y;
+
+                vec2 m = u_mouse / u_resolution.xy;
+                m.x *= u_resolution.x / u_resolution.y;
+
+                float dist = distance(st, m);
+
+                // Tech scanner effect
+                float ripple = sin(dist * 25.0 - u_time * 2.0) * 0.015;
+                ripple *= exp(-dist * 8.0);
+
+                vec2 warpedSt = st + normalize(st - m) * ripple;
+
+                // Tighter grid for dashboard feel
+                float gridDensity = 90.0;
+                vec2 grid = fract(warpedSt * gridDensity) - 0.5;
+
+                float radius = 0.06;
+                float dot = 1.0 - smoothstep(radius, radius + 0.05, length(grid));
+
+                vec3 bg = vec3(0.04, 0.04, 0.04);
+                // Emerald/Cyan accent mapping
+                vec3 accent = vec3(0.1, 0.8, 0.5);
+                vec3 secondary = vec3(0.2, 0.2, 0.25);
+
+                float highlight = exp(-dist * 5.0) * 0.8;
+                float scanline = sin(warpedSt.y * 100.0 - u_time * 5.0) * 0.05;
+
+                vec3 dotColor = mix(secondary, accent, highlight + sin(u_time + warpedSt.x * 5.0)*0.2);
+
+                vec3 finalColor = mix(bg, dotColor, dot * (0.3 + highlight)) + scanline;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, "a_position");
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const resolutionLoc = gl.getUniformLocation(program, "u_resolution");
+        const mouseLoc = gl.getUniformLocation(program, "u_mouse");
+        const timeLoc = gl.getUniformLocation(program, "u_time");
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Track mouse relative to the container for correct interaction
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = rect.height - (e.clientY - rect.top);
+        });
+
+        // Ensure starting mouse position is somewhat centered
+        setTimeout(() => {
+            const rect = container.getBoundingClientRect();
+            mouseX = rect.width / 2;
+            mouseY = rect.height / 2;
+        }, 100);
+
+        function resize() {
+            const rect = container.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform2f(resolutionLoc, canvas.width, canvas.height);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function render(time) {
+            gl.uniform1f(timeLoc, time * 0.001);
+            gl.uniform2f(mouseLoc, mouseX, mouseY);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+    </script>
+</body>
+</html>

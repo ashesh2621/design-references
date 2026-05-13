@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethel - Command your cellular timeline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-neutral-50 text-neutral-900 selection:bg-lime-500/30 overflow-x-hidden antialiased min-h-screen flex flex-col" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Navigation -->
+    <nav class="absolute top-0 left-0 right-0 z-50 px-6 py-5 border-b border-neutral-200/60 bg-white/50" style="backdrop-filter: blur(12px);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-lime-400 to-lime-600 flex items-center justify-center shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                    <iconify-icon icon="solar:infinity-linear" class="text-neutral-950" width="20"></iconify-icon>
+                </div>
+                <span class="text-neutral-900 font-medium tracking-tight text-lg">Aethel</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-light text-neutral-500">
+                <a href="#" class="hover:text-neutral-900 transition-colors">Platform</a>
+                <a href="#" class="hover:text-neutral-900 transition-colors">Research</a>
+                <a href="#" class="hover:text-neutral-900 transition-colors">Software</a>
+                <a href="#" class="hover:text-neutral-900 transition-colors">Memberships</a>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#" class="text-sm font-light text-neutral-500 hover:text-neutral-900 transition-colors hidden md:block">Sign in</a>
+                <button class="h-9 px-4 rounded-full bg-neutral-900 border border-transparent text-white text-sm font-light hover:bg-neutral-800 transition-colors shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                    Reserve access
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <main class="relative flex-1 flex items-center pt-32 pb-20 lg:pt-0 lg:pb-0">
+
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-1/2 left-[70%] -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-lime-400/20 rounded-full pointer-events-none" style="filter: blur(140px);"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10 w-full">
+
+            <!-- Left Column: Content -->
+            <div class="lg:col-span-5 flex flex-col items-start relative z-20 pt-10 lg:pt-0">
+
+                <!-- Eyebrow -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 mb-8 text-xs font-light text-neutral-200 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                    <span class="flex h-2 w-2 rounded-full bg-lime-400 relative">
+                        <span class="absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75 animate-ping"></span>
+                    </span>
+                    Aethel OS 3.0 • The Vitality Release
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight text-neutral-900 leading-[1.05] mb-6">
+                    Command your <br/>
+                    <span class="text-neutral-400">cellular timeline.</span>
+                </h1>
+
+                <!-- Supporting Copy -->
+                <p class="text-lg text-neutral-600 mb-10 max-w-md font-light leading-relaxed">
+                    Always-on bio-tracking, adaptive cardiac zones, and live cellular age metrics. Aethel transforms your biometric signals into actionable lifespan protocols.
+                </p>
+
+                <!-- CTA Cluster -->
+                <div class="flex flex-wrap items-center gap-4 mb-12 w-full">
+                    <button class="h-12 px-6 rounded-full bg-lime-400 text-neutral-950 font-medium hover:bg-lime-300 transition-colors flex items-center gap-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        Reserve access <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                    </button>
+                    <button class="h-12 px-6 rounded-full bg-neutral-900 border border-transparent text-white font-light hover:bg-neutral-800 transition-colors flex items-center gap-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                        <iconify-icon icon="solar:play-circle-linear" width="20"></iconify-icon> Explore platform
+                    </button>
+                </div>
+
+                <!-- Proof Layer -->
+                <div class="flex items-center gap-4 pt-8 border-t border-neutral-200 w-full max-w-md">
+                    <div class="flex -space-x-2">
+                        <img src="https://i.pravatar.cc/100?img=33" class="w-8 h-8 rounded-full border-2 border-neutral-50 object-cover" alt="User">
+                        <img src="https://i.pravatar.cc/100?img=47" class="w-8 h-8 rounded-full border-2 border-neutral-50 object-cover" alt="User">
+                        <img src="https://i.pravatar.cc/100?img=12" class="w-8 h-8 rounded-full border-2 border-neutral-50 object-cover" alt="User">
+                    </div>
+                    <div class="text-xs text-neutral-500 font-light leading-tight">
+                        Joined by over <span class="text-neutral-900 font-medium">15,000+</span><br/> pioneers enhancing their biological performance.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Visual Anchor (Dark UI Mockups) -->
+            <div class="lg:col-span-7 relative h-[500px] sm:h-[600px] lg:h-[800px] w-full flex items-center justify-center mt-12 lg:mt-0 pointer-events-none">
+
+                <!-- Scaling wrapper for responsive fit -->
+                <div class="relative w-[340px] h-[740px] scale-[0.6] sm:scale-[0.75] lg:scale-[0.85] origin-center">
+
+                    <!-- ==================== SCREEN 1: CONNECTION (Back Left) ==================== -->
+                    <div class="absolute top-0 left-0 w-full h-full bg-[#2a2a2e] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-neutral-800 flex flex-col transform -translate-x-28 translate-y-12 -rotate-6 z-0 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)]" style="-webkit-mask-image: -webkit-radial-gradient(white, black);">
+                        <!-- Abstract Background Effects -->
+                        <div class="blob-1 absolute -top-32 -left-32 w-96 h-96 opacity-70 mix-blend-screen" style="filter: blur(40px); background: radial-gradient(circle, rgba(163, 230, 53, 0.8) 0%, rgba(163, 230, 53, 0) 70%);"></div>
+                        <div class="blob-2 absolute bottom-0 -left-20 w-80 h-80 opacity-50 mix-blend-screen" style="filter: blur(50px); background: radial-gradient(circle, rgba(163, 230, 53, 0.6) 0%, rgba(163, 230, 53, 0) 70%);"></div>
+
+                        <!-- Status Bar -->
+                        <div class="flex justify-between items-center px-6 pt-5 pb-2 text-white/80 text-xs font-medium z-10">
+                            <span>11:30</span>
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:celluler-linear" width="14"></iconify-icon>
+                                <iconify-icon icon="solar:wifi-linear" width="14"></iconify-icon>
+                                <iconify-icon icon="solar:battery-charge-linear" width="16"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <!-- Top Header Pill -->
+                        <div class="flex justify-between items-center px-4 mt-2 z-10">
+                            <div class="px-4 py-2 rounded-full flex items-center gap-2 bg-white/[0.03] border border-white/5" style="backdrop-filter: blur(12px);">
+                                <span class="text-xs text-white/80 tracking-wide font-light">Welcome to Aethel</span>
+                            </div>
+                            <button class="w-8 h-8 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center text-white/60" style="backdrop-filter: blur(12px);">
+                                <iconify-icon icon="solar:close-linear" width="14"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <!-- Main Content Area -->
+                        <div class="flex-1 flex flex-col items-center justify-center relative z-10 mt-10">
+                            <div class="px-5 py-3 rounded-2xl mb-8 transform -translate-x-4 rotate-[-2deg] bg-white/[0.03] border border-white/5" style="backdrop-filter: blur(12px);">
+                                <div class="text-xs text-lime-400 mb-0.5 tracking-wider uppercase">Phase 2</div>
+                                <div class="text-sm text-white/90 font-light tracking-wide">Aethel Synced</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-white/40 font-light mb-1">Last Update</div>
+                                <div class="text-xs text-white/80 font-light">7:15 am</div>
+                            </div>
+                        </div>
+
+                        <!-- Vertical Scroll Hint -->
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 opacity-30 z-10">
+                            <iconify-icon icon="solar:alt-arrow-up-linear" width="12"></iconify-icon>
+                            <div class="text-xs uppercase tracking-widest font-light transform rotate-180" style="writing-mode: vertical-rl;">Swipe</div>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" width="12"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- ==================== SCREEN 3: DETAIL VIEW (Back Right) ==================== -->
+                    <div class="absolute top-0 left-0 w-full h-full bg-[#18181b] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-neutral-800 flex flex-col transform translate-x-28 translate-y-6 rotate-6 z-10 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)]" style="-webkit-mask-image: -webkit-radial-gradient(white, black);">
+                        <!-- Status Bar -->
+                        <div class="flex justify-between items-center px-6 pt-5 pb-2 text-white/80 text-xs font-medium absolute top-0 w-full z-50">
+                            <span>11:30</span>
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:celluler-linear" width="14"></iconify-icon>
+                                <iconify-icon icon="solar:wifi-linear" width="14"></iconify-icon>
+                                <iconify-icon icon="solar:battery-charge-linear" width="16"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <!-- Header -->
+                        <div class="px-6 pt-14 pb-4 flex justify-between items-center z-10 relative">
+                            <button class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center text-white/70" style="backdrop-filter: blur(12px);">
+                                <iconify-icon icon="solar:arrow-left-linear" width="18"></iconify-icon>
+                            </button>
+                            <h2 class="text-sm font-light tracking-wide text-white/90">Vitality Index</h2>
+                            <button class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center text-white/70" style="backdrop-filter: blur(12px);">
+                                <iconify-icon icon="solar:info-circle-linear" width="18"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <!-- WebGL Canvas Container -->
+                        <div id="webgl-container" class="absolute top-24 left-0 w-full h-[350px] z-0"></div>
+
+                        <!-- Visualization Overlay Text -->
+                        <div class="h-[280px] flex flex-col items-center justify-center relative z-10 mt-8">
+                            <div class="text-5xl font-light tracking-tighter text-white drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]">26.4</div>
+                            <div class="text-sm font-light text-white/80 mt-1 drop-shadow-md">Aethel Age</div>
+                            <div class="text-xs font-light text-white/50 mt-1 drop-shadow-md">4.8 years optimized</div>
+                        </div>
+
+                        <!-- Content Details -->
+                        <div class="px-6 flex-1 flex flex-col z-10 bg-gradient-to-t from-[#18181b] via-[#18181b] to-transparent pt-10">
+                            <div class="flex items-center gap-2 mb-6">
+                                <div class="w-1 h-1 rounded-full bg-white/70"></div>
+                                <span class="text-xs text-white/70 font-light">Aging Velocity</span>
+                            </div>
+
+                            <!-- Custom Static Slider -->
+                            <div class="mb-8">
+                                <div class="text-center text-lg font-light text-white mb-2">0.7x</div>
+                                <div class="flex justify-between text-xs text-white/40 font-light mb-2 px-2">
+                                    <span>Reduced</span>
+                                    <span>Accelerated</span>
+                                </div>
+                                <div class="relative w-full h-10 flex items-center">
+                                    <!-- Tick marks -->
+                                    <div class="absolute inset-0 flex justify-between items-center px-1 opacity-20">
+                                        <div class="w-px h-3 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div>
+                                        <div class="w-px h-2 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div>
+                                        <div class="w-px h-3 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div>
+                                        <div class="w-px h-2 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div><div class="w-px h-1 bg-white"></div>
+                                        <div class="w-px h-3 bg-white"></div>
+                                    </div>
+                                    <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-white/10 rounded-sm"></div>
+                                    <div class="absolute left-0 top-1/2 -translate-y-1/2 w-[55%] h-1 bg-lime-400 rounded-sm"></div>
+                                    <div class="absolute left-[55%] top-1/2 -translate-y-1/2 w-1.5 h-4 bg-lime-400 rounded-full transform -translate-x-1/2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-white/30 font-light mt-1 px-1">
+                                    <span>-1.8x</span>
+                                    <span>1.0x</span>
+                                    <span>3.0x</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== SCREEN 2: DASHBOARD (Center Front) ==================== -->
+                    <div class="absolute top-0 left-0 w-full h-full bg-[#0c0c0e] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-neutral-700 flex flex-col transform z-20 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)]" style="-webkit-mask-image: -webkit-radial-gradient(white, black);">
+                        <!-- Status Bar -->
+                        <div class="flex justify-between items-center px-6 pt-5 pb-2 text-white/80 text-xs font-medium sticky top-0 bg-[#0c0c0e]/90 z-50" style="backdrop-filter: blur(12px);">
+                            <span>11:30</span>
+                            <div class="flex items-center gap-1.5">
+                                <iconify-icon icon="solar:celluler-linear" width="14"></iconify-icon>
+                                <iconify-icon icon="solar:wifi-linear" width="14"></iconify-icon>
+                                <iconify-icon icon="solar:battery-charge-linear" width="16"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <!-- Header -->
+                        <div class="px-6 pt-6 pb-4 flex justify-between items-center">
+                            <h2 class="text-lg font-light tracking-tight text-white/90">
+                                <span style="overflow: hidden; display: inline-block; vertical-align: top;"><span class="reveal-text" style="display: inline-block; transform: translateY(110%);">Biometrics</span></span>
+                                <span style="overflow: hidden; display: inline-block; vertical-align: top;"><span class="reveal-text" style="display: inline-block; transform: translateY(110%);">Overview</span></span>
+                            </h2>
+                            <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/50">
+                                <iconify-icon icon="solar:menu-dots-linear" width="16"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <div class="px-6 flex flex-col gap-6 pb-28">
+                            <!-- Heart Rate Section -->
+                            <div>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <div class="w-1 h-1 rounded-full bg-lime-400"></div>
+                                    <span class="text-xs text-white/70 font-light">Cardiac Pulse</span>
+                                </div>
+
+                                <div class="flex justify-between items-end mb-6">
+                                    <div>
+                                        <div class="text-lg font-light tracking-tight text-white/90">23.8</div>
+                                        <div class="text-xs text-white/40 font-light mt-0.5">Cellular Age</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-sm font-light text-white/80">85-115</div>
+                                        <div class="text-xs text-white/40 font-light mt-0.5 flex items-center justify-end gap-1">
+                                            <div class="w-0.5 h-0.5 rounded-full bg-white/50"></div> Optimal
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mb-4 relative z-10">
+                                    <span class="text-5xl font-light tracking-tighter text-white">108</span>
+                                    <span class="text-sm font-light text-white/50 ml-1">bpm</span>
+                                </div>
+
+                                <!-- Chart Area -->
+                                <div class="relative h-32 w-full mt-[-20px]">
+                                    <div class="absolute inset-0 flex flex-col justify-between opacity-10">
+                                        <div class="border-t border-white/20 w-full border-dashed"></div>
+                                        <div class="border-t border-white/20 w-full border-dashed"></div>
+                                        <div class="border-t border-white/20 w-full border-dashed"></div>
+                                        <div class="border-t border-white/20 w-full border-dashed"></div>
+                                    </div>
+
+                                    <svg class="w-full h-full" viewBox="0 0 300 100" preserveAspectRatio="none">
+                                        <defs>
+                                            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#a3e635" stop-opacity="0.2"/>
+                                                <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M0,60 L20,55 L40,65 L60,50 L80,55 L100,45 L120,50 L140,30 L160,80 L180,60 L200,65 L220,55 L240,60 L260,45 L280,55 L300,50 L300,100 L0,100 Z" fill="url(#chart-fill)" />
+                                        <path class="graph-line" style="stroke-dasharray: 1000; stroke-dashoffset: 1000;" d="M0,60 L20,55 L40,65 L60,50 L80,55 L100,45 L120,50 L140,30 L160,80 L180,60 L200,65 L220,55 L240,60 L260,45 L280,55 L300,50" fill="none" stroke="#a3e635" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+
+                                    <div class="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center" style="backdrop-filter: blur(12px);">
+                                        <iconify-icon icon="solar:heart-linear" class="text-white/80" width="14"></iconify-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-full h-px bg-white/5"></div>
+
+                            <!-- Longevity Score Card -->
+                            <div class="relative">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-1 h-1 rounded-full bg-red-500"></div>
+                                        <span class="text-xs text-white/70 font-light">Vitality Index</span>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center text-white/50" style="backdrop-filter: blur(12px);">
+                                        <iconify-icon icon="solar:arrow-right-up-linear" width="14"></iconify-icon>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-end">
+                                    <div>
+                                        <div class="text-xs text-white/40 font-light mb-1">Aging Velocity</div>
+                                        <div class="flex items-baseline gap-1">
+                                            <span class="text-lg font-light text-white">0.7x</span>
+                                            <span class="text-xs text-white/40 font-light flex items-center gap-1">
+                                                <div class="w-1.5 h-1.5 rounded-full bg-red-500/80"></div> slower
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs text-white/40 font-light mb-1">Aethel Age</div>
+                                        <div class="flex items-center justify-end gap-1.5">
+                                            <span class="text-lg font-light text-white">26.4</span>
+                                            <iconify-icon icon="solar:check-circle-linear" class="text-lime-400" width="14"></iconify-icon>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Navigation -->
+                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-max z-50">
+                            <div class="bg-white/[0.03] border border-white/5 rounded-full p-1.5 flex items-center gap-2" style="backdrop-filter: blur(12px);">
+                                <div class="w-12 h-10 rounded-full bg-lime-400 flex items-center justify-center text-black shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                                    <iconify-icon icon="solar:widget-5-linear" width="20"></iconify-icon>
+                                </div>
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center text-white/40">
+                                    <iconify-icon icon="solar:moon-linear" width="20"></iconify-icon>
+                                </div>
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center text-white/40">
+                                    <iconify-icon icon="solar:link-circle-linear" width="20"></iconify-icon>
+                                </div>
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center text-white/40">
+                                    <iconify-icon icon="solar:document-text-linear" width="20"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Text Reveal Animation
+            gsap.to(".reveal-text", {
+                y: "0%",
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.5
+            });
+
+            // Graph Line Animation
+            gsap.to(".graph-line", {
+                strokeDashoffset: 0,
+                duration: 2,
+                ease: "power3.out",
+                delay: 1.2
+            });
+
+            // Blob Floating Animations
+            gsap.to(".blob-1", {
+                x: 20, y: -30, rotation: 5, scale: 1.1,
+                duration: 4, yoyo: true, repeat: -1, ease: "sine.inOut"
+            });
+            gsap.to(".blob-2", {
+                x: -30, y: 40, rotation: -5, scale: 0.95,
+                duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut"
+            });
+
+            // Three.js Setup for Screen 3
+            const container = document.getElementById('webgl-container');
+            if(container) {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+                camera.position.z = 40;
+
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+                container.appendChild(renderer.domElement);
+
+                const particlesGeometry = new THREE.BufferGeometry();
+                const particlesCount = 4000;
+                const posArray = new Float32Array(particlesCount * 3);
+                const colorsArray = new Float32Array(particlesCount * 3);
+                const colorBase = new THREE.Color(0xa3e635);
+
+                for(let i = 0; i < particlesCount * 3; i+=3) {
+                    const radius = 15 + (Math.random() - 0.5) * 2;
+                    const theta = Math.random() * 2 * Math.PI;
+                    const phi = Math.acos((Math.random() * 2) - 1);
+
+                    let x = radius * Math.sin(phi) * Math.cos(theta);
+                    let y = radius * Math.sin(phi) * Math.sin(theta);
+                    let z = radius * Math.cos(phi);
+
+                    if (x > 0) {
+                        x += Math.random() * 8;
+                        y += (Math.random() - 0.5) * 10;
+                    }
+
+                    posArray[i] = x;
+                    posArray[i+1] = y;
+                    posArray[i+2] = z;
+
+                    colorsArray[i] = colorBase.r + (Math.random() * 0.2);
+                    colorsArray[i+1] = colorBase.g;
+                    colorsArray[i+2] = colorBase.b;
+                }
+
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+                const material = new THREE.PointsMaterial({
+                    size: 0.15,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.8,
+                    blending: THREE.AdditiveBlending
+                });
+
+                const particlesMesh = new THREE.Points(particlesGeometry, material);
+                particlesMesh.rotation.x = Math.PI / 4;
+                particlesMesh.rotation.y = -Math.PI / 6;
+                scene.add(particlesMesh);
+
+                const clock = new THREE.Clock();
+
+                const animate = () => {
+                    requestAnimationFrame(animate);
+                    const elapsedTime = clock.getElapsedTime();
+                    particlesMesh.rotation.y += 0.002;
+
+                    const positions = particlesGeometry.attributes.position.array;
+                    for(let i = 0; i < particlesCount; i++) {
+                        const i3 = i * 3;
+                        const x = particlesGeometry.attributes.position.array[i3];
+                        positions[i3+1] += Math.sin(elapsedTime + x) * 0.005;
+                    }
+                    particlesGeometry.attributes.position.needsUpdate = true;
+                    renderer.render(scene, camera);
+                }
+                animate();
+            }
+        });
+    </script>
+</body>
+</html>

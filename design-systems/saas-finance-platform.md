@@ -1,0 +1,88 @@
+# SaaS Finance Platform
+
+> **Source:** [aura.build design system](https://www.aura.build/design-systems/saas-finance-platform)
+> **Source filename:** `saas-finance-platform-DESIGN.md`
+> **Views:** 24 · **Forks:** 1 · **Featured:** yes
+> **Aura ID:** `b9e5b31d-685b-4e4c-8d81-7c99fc9876b6`
+> **Thumbnail:** design-system-thumbnails/neuform-top-creators-featured/saas-finance-platform.jpg
+
+**Description:** Saas Finance Content Section is designed for structuring a full-width content block for landing pages. Key features include reusable layout structure, responsive behavior, and production-ready styling. Built with custom CSS, it is suitable for component libraries and responsive product interfaces.
+
+---
+
+---
+version: "neuform-top-creators-featured"
+name: "SaaS Finance Platform"
+description: "Saas Finance Content Section is designed for structuring a full-width content block for landing pages. Key features include reusable layout structure, responsive behavior, and production-ready styling. Built with custom CSS, it is suitable for component libraries and responsive product interfaces."
+colors:
+  primary: "#84CC16"
+  secondary: "#18181B"
+  accent: "#84CC16"
+  background: "#0F1115"
+  surface: "#18181B"
+  text-primary: "#FFFFFF"
+  text-secondary: "#A1A1AA"
+  border: "#27272A"
+typography:
+  display-lg:
+    fontFamily: "Inter"
+    fontSize: "64px"
+    fontWeight: 500
+    lineHeight: "1.04"
+    letterSpacing: "0"
+  body-md:
+    fontFamily: "JetBrains Mono"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "1.6"
+  label-md:
+    fontFamily: "JetBrains Mono"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: "1.2"
+spacing:
+  base: "8px"
+  gap: "16px"
+  card-padding: "24px"
+  section-padding: "80px"
+rounded:
+  card: "15px"
+  control: "15px"
+  pill: "9999px"
+components:
+  card:
+    background: "Use the surface token with subtle borders and HTML-matched shadow depth"
+    radius: "Match the declared card radius token"
+  button:
+    background: "Use primary or accent colors for the main action"
+    radius: "Use the control or pill radius based on the source HTML"
+---
+# SaaS Finance Platform
+Source: Neuform Featured templates from top creators. Author: Sourasith Phomhome (@madebysourasith). Views: 1; favorites: 1; remixes: 0.
+Tags: section, css, layout, content, responsive.
+## Overview
+Saas Finance Content Section is designed for structuring a full-width content block for landing pages. Key features include reusable layout structure, responsive behavior, and production-ready styling. Built with custom CSS, it is suitable for component libraries and responsive product interfaces.
+
+System Status: Optimal TREASURY PLATFORM. Institutional-grade liquidity infrastructure designed for global scale and programmatic routing. Starting Base Yield 1.25% Typical Term Length 30 DAYS — 60 MOS Network Live 01/…
+## Composition
+Use the attached HTML reference as the source of truth. Preserve the visible hierarchy, first-screen composition, section rhythm, density, and interaction tone before adapting copy or content.
+Key visible headings include: TREASURY PLATFORM.; Global Payouts; Live Analytics; Yield Optimization; Risk Mitigation.
+## Colors
+Anchor the palette in primary #84CC16, secondary #18181B, accent #84CC16, background #0F1115, surface #18181B, text-primary #FFFFFF. Keep background, surface, text, and border roles distinct so generated layouts retain the same contrast pattern as the source.
+## Typography
+Use Inter for display moments and JetBrains Mono for body copy unless the HTML clearly demands a compatible fallback. Labels and technical metadata should use JetBrains Mono or an equivalent mono face.
+## Layout
+Keep spacing deliberate and stable. Favor the same grid direction, max-width behavior, card density, and responsive stacking seen in the HTML. Do not replace distinctive source structures with generic SaaS sections.
+## Components
+Cards, buttons, badges, navigation, and repeated blocks should preserve the source geometry, border treatment, and hover feel.
+## Motion
+Preserve existing motion cues such as masked reveals, staggered entrance, hover lift, scroll-triggered transitions, and ambient movement. Keep easing smooth and restrained.
+## WebGL & Effects
+
+If the source includes canvas, WebGL, Three.js, gradients, particles, or atmospheric effects, rebuild them as supporting layers behind the content. Keep effects performant, responsive, and secondary to the interface.
+
+## Guardrails
+- Do not flatten the source into a generic card grid.
+- Do not swap the color mode unless the source clearly supports it.
+- Preserve the first viewport signal, focal object, and visual density.
+- Keep buttons, cards, and badges aligned to the same radius and border language.

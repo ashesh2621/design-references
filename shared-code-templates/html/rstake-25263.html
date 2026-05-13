@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RStake — децентрализованное приложение, которое автоматически распределяет ваши средства по лучшим DeFi стратегиям для получения максимального дохода.">
+<title>Rstake.io | Vault Aggregator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer=""></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+--color-bg: #090909;
+--color-surface: #111111;
+--color-border: rgba(255, 255, 255, 0.08);
+--color-teal: #2dd4bf;
+--scrollbar-thumb: #213632;
+--scrollbar-thumb-hover: #2b4c48;
+/* ── Emil Kowalski–style custom easing curves ── */
+--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);       /* enter animations */
+--ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);  /* on-screen moves  */
+--ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);       /* spring-like snap */
+--ease-hover: cubic-bezier(0.25, 0.1, 0.25, 1);       /* hover transitions*/
+}
+html, body {
+overflow: hidden;
+width: 100%;
+height: 100%;
+}
+#app-frame {
+scrollbar-width: thin;
+scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+#app-frame::-webkit-scrollbar { width: 12px; }
+#app-frame::-webkit-scrollbar-track { background: transparent; margin: 40px 0; }
+#app-frame::-webkit-scrollbar-thumb {
+background-color: var(--scrollbar-thumb);
+border-radius: 100px;
+border: 4px solid transparent;
+background-clip: padding-box;
+}
+#app-frame::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }
+#app-frame::-webkit-scrollbar-button { display: none; }
+/* ── font ── */
+.font-inter { font-family: 'Inter', sans-serif !important; }
+/* ══════════════════════════════════════════════
+ENTER ANIMATIONS  (ease-out = correct for enters)
+Elements start hidden; JS removes the class.
+══════════════════════════════════════════════ */
+.animate-on-load {
+opacity: 0;
+transform: translateY(20px);
+/* transition only composited properties — no transition-all */
+transition: opacity 0.7s var(--ease-out-expo),
+transform 0.7s var(--ease-out-expo);
+}
+.animate-on-load.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+/* Hero title gets a special fade+scale */
+.animate-hero-title {
+opacity: 0;
+transform: translateY(28px) scale(0.98);
+transition: opacity 0.9s var(--ease-out-expo),
+transform 0.9s var(--ease-out-expo);
+}
+.animate-hero-title.is-visible {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+/* ══════════════════════════════════════════════
+SCROLL REVEAL  — must start hidden!
+══════════════════════════════════════════════ */
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(32px);
+transition: opacity 0.8s var(--ease-out-expo),
+transform 0.8s var(--ease-out-expo);
+}
+.reveal-on-scroll.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+/* Stagger helpers */
+.stagger-1 { transition-delay: 80ms; }
+.stagger-2 { transition-delay: 160ms; }
+.stagger-3 { transition-delay: 240ms; }
+.stagger-4 { transition-delay: 320ms; }
+/* ══════════════════════════════════════════════
+VAULT CARDS  — hover: ease (not ease-out!)
+══════════════════════════════════════════════ */
+.vault-card {
+transition: box-shadow 0.25s var(--ease-hover),
+background-color 0.25s var(--ease-hover),
+border-color 0.25s var(--ease-hover),
+transform 0.25s var(--ease-hover);
+}
+.vault-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 0 50px rgba(45, 212, 191, 0.15);
+background-color: rgba(255,255,255,0.08);
+border-color: rgba(255,255,255,0.2);
+}
+/* SVG chart inside vault card */
+.vault-card-chart {
+transition: opacity 0.4s var(--ease-hover),
+height 0.4s var(--ease-hover);
+}
+/* ══════════════════════════════════════════════
+BUTTON  — spring snap on hover
+══════════════════════════════════════════════ */
+.btn-primary {
+transition: background-color 0.2s var(--ease-hover),
+transform 0.25s var(--ease-snap),
+box-shadow 0.25s var(--ease-hover);
+}
+.btn-primary:hover  { transform: scale(1.025); background-color: #e5e5e5; }
+.btn-primary:active { transform: scale(0.975); transition-duration: 0.1s; }
+/* ══════════════════════════════════════════════
+FAQ  — smooth height expand
+══════════════════════════════════════════════ */
+details summary { list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+.faq-body {
+overflow: hidden;
+max-height: 0;
+opacity: 0;
+transition: max-height 0.45s var(--ease-in-out-quart),
+opacity 0.3s var(--ease-hover),
+padding 0.3s var(--ease-hover);
+padding-top: 0;
+padding-bottom: 0;
+}
+details[open] .faq-body {
+max-height: 400px;
+opacity: 1;
+padding-top: 1rem;
+padding-bottom: 0.5rem;
+}
+.faq-icon {
+/* ease-in-out for on-screen transform */
+transition: transform 0.35s var(--ease-in-out-quart);
+}
+details[open] .faq-icon { transform: rotate(45deg); }
+/* ══════════════════════════════════════════════
+STORY SLIDER  — translate + opacity crossfade
+══════════════════════════════════════════════ */
+.story-slide {
+transition: opacity 0.45s var(--ease-out-expo),
+transform 0.45s var(--ease-out-expo);
+}
+.story-slide.slide-hidden {
+opacity: 0;
+transform: translateX(24px) scale(0.99);
+pointer-events: none;
+}
+.story-slide.slide-visible {
+opacity: 1;
+transform: translateX(0) scale(1);
+pointer-events: auto;
+}
+.story-slide.slide-exit-left {
+opacity: 0;
+transform: translateX(-24px) scale(0.99);
+pointer-events: none;
+}
+/* ══════════════════════════════════════════════
+PING DOT  — keep existing but slower for calm
+══════════════════════════════════════════════ */
+@keyframes ping-slow {
+75%, 100% { transform: scale(2); opacity: 0; }
+}
+.animate-ping-slow { animation: ping-slow 2s cubic-bezier(0,0,0.2,1) infinite; }
+/* ══════════════════════════════════════════════
+FEATURE CARD PANEL  — slide-up on hover
+══════════════════════════════════════════════ */
+.feature-panel {
+transition: transform 0.5s var(--ease-in-out-quart);
+}
+.feature-card:hover .feature-panel {
+transform: translateY(-12px);
+}
+/* nav link arrow hover */
+.footer-link .arrow-icon {
+display: inline-block;
+transition: transform 0.2s var(--ease-out-expo), opacity 0.2s var(--ease-hover);
+opacity: 0.4;
+}
+.footer-link:hover .arrow-icon {
+transform: translate(3px, -3px);
+opacity: 1;
+}
+/* CTA form input focus ring */
+#contact-input {
+transition: border-color 0.2s var(--ease-hover),
+box-shadow 0.2s var(--ease-hover);
+}
+#contact-input:focus {
+outline: none;
+border-color: rgba(45,212,191,0.5);
+box-shadow: 0 0 0 1px rgba(45,212,191,0.3);
+}
+/* Advantages block hover border */
+.advantage-card {
+transition: border-color 0.25s var(--ease-hover);
+}
+.advantage-card:hover { border-color: rgb(64 64 64); }
+/* Nav CTA button */
+.nav-cta {
+transition: background-color 0.2s var(--ease-hover),
+transform 0.2s var(--ease-snap);
+}
+.nav-cta:hover  { background-color: #e5e5e5; transform: scale(1.03); }
+.nav-cta:active { transform: scale(0.97); }
+/* Arrow in hero CTA */
+.hero-arrow {
+display: inline-block;
+transition: transform 0.25s var(--ease-out-expo);
+}
+.group:hover .hero-arrow { transform: translateX(5px); }
+</style>
+<link id="all-fonts-link-font-inter" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+
+<body class="flex flex-col antialiased selection:bg-teal-500/30 selection:text-white text-neutral-400 font-inter bg-black w-full h-screen">
+
+  <div id="app-frame" class="relative flex-grow flex flex-col w-full h-full bg-[#090909] overflow-y-auto overflow-x-hidden transform-gpu scroll-smooth">
+
+    <!-- Background glow -->
+    <div class="sticky top-0 w-full h-0 pointer-events-none z-0" aria-hidden="true">
+      <div class="aura-background-component absolute top-0 left-0 opacity-70 w-full h-screen hue-rotate-15 brightness-50">
+        <div data-us-project="qF3qXhdiOxdUeQYH8wCK" class="absolute inset-0 -z-10"></div>
+        <script>
+          (function () {
+            const factor = 1 / 1.6;
+            const orig   = performance.now.bind(performance);
+            const start  = orig();
+            performance.now = () => start + (orig() - start) * factor;
+            const raf = window.requestAnimationFrame;
+            window.requestAnimationFrame = cb => raf(() => cb(performance.now()));
+          })();
+          !function(){
+            if(!window.UnicornStudio){
+              window.UnicornStudio={isInitialized:false};
+              const s=document.createElement('script');
+              s.src='https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js';
+              s.onload=function(){
+                if(!window.UnicornStudio.isInitialized){
+                  UnicornStudio.init();
+                  window.UnicornStudio.isInitialized=true;
+                }
+              };
+              (document.head||document.body).appendChild(s);
+            }
+          }();
+        </script>
+      </div>
+      <div class="absolute overflow-hidden flex top-0 inset-x-0 h-screen justify-center">
+        <div class="blur-[100px] bg-teal-500/10 w-[40rem] h-[40rem] rounded-full absolute top-[-20%]"></div>
+        <div class="absolute top-[40%] right-[-10%] w-[30rem] h-[30rem] rounded-full blur-[100px] bg-teal-500/5"></div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="z-50 border-white/[0.05] sticky w-full border-b top-0 inset-x-0 backdrop-blur-xl" aria-label="Основная навигация">
+      <div class="flex md:px-8 md:h-20 h-16 max-w-7xl mr-auto ml-auto pr-4 pl-4 items-center justify-between">
+        <div class="flex gap-4 md:gap-12 items-center">
+          <a href="index.html" class="flex items-center shrink-0 pl-1 md:pl-0 animate-on-load" aria-label="RStake — на главную">
+            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/69070919-b621-471d-811c-a71473113748_800w.png" alt="RStake Logo" class="md:h-6 md:scale-110 w-auto h-5 object-contain" width="120" height="20">
+          </a>
+        </div>
+        <div class="flex items-center gap-3 md:gap-4">
+          <a href="#cta" class="nav-cta flex bg-white h-9 md:h-12 rounded-full px-4 md:px-6 shadow-sm items-center">
+            <span class="whitespace-nowrap text-sm md:text-base font-medium text-black tracking-tight font-inter">Присоединиться</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col md:px-8 md:gap-y-32 md:pt-4 z-10 w-full pt-8 pr-4 pb-8 pl-4 relative gap-x-12 gap-y-12">
+      <div class="flex flex-col flex-grow md:gap-y-32 w-full max-w-7xl mr-auto ml-auto gap-x-16 gap-y-16">
+
+        <!-- HERO -->
+        <section class="flex flex-col w-full gap-8 md:gap-24 relative z-10">
+          <div class="flex md:pb-16 md:pt-1 w-full pt-16 pb-4 items-center justify-center">
+            <div class="flex flex-col md:gap-12 text-center w-full max-w-7xl gap-x-6 gap-y-6 items-center">
+
+              <!-- Badge / Networks -->
+              <div class="animate-on-load flex flex-col -mb-2 w-full gap-x-3 gap-y-4 items-center justify-center md:-mb-6 md:gap-y-1">
+                <span class="text-xs md:text-xs uppercase font-medium text-neutral-500 tracking-[0.15em] font-inter">Available on</span>
+                <div class="flex md:gap-12 scale-75 gap-x-8 gap-y-8 items-center justify-center text-neutral-500">
+                  <div class="flex items-center gap-2">
+                    <svg viewBox="0 0 256 417" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" class="md:h-8 w-[19px] h-[24px]" style="width:19px;height:24px;">
+                      <path fill="currentColor" d="M127.961 0l-2.795 9.5v275.668l2.795 2.79 127.962-75.638z"></path>
+                      <path fill="currentColor" fill-opacity=".7" d="M127.962 0L0 212.32l127.962 75.639V154.158z"></path>
+                      <path fill="currentColor" fill-opacity=".5" d="M127.961 312.187l-1.575 1.92v98.199l1.575 4.6L256 236.587z"></path>
+                      <path fill="currentColor" fill-opacity=".3" d="M127.962 416.905v-104.72L0 236.585z"></path>
+                      <path fill="currentColor" fill-opacity=".8" d="M127.961 287.958l127.96-75.637-127.96-58.162z"></path>
+                      <path fill="currentColor" fill-opacity=".4" d="M0 212.32l127.96 75.638v-133.8z"></path>
+                    </svg>
+                    <span class="md:text-2xl leading-none lowercase text-xl font-light tracking-[0.05em] font-inter">ethereum</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 md:w-5 md:h-5 bg-neutral-500 rounded-[2px]"></div>
+                    <span class="text-2xl md:text-3xl font-semibold tracking-tighter leading-none font-inter lowercase">base</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- H1 — own animation class for stronger entrance -->
+              <h1 class="animate-hero-title leading-[1.1] bg-clip-text text-3xl font-medium text-transparent tracking-tighter font-inter bg-gradient-to-b from-white to-white/60 pt-6 pr-55 pb-1 pl-55 md:leading-[0.95] sm:text-4xl md:text-5xl lg:text-[4.9rem] md:pb-2 md:pt-8 sm:px-6 md:px-16 lg:px-24 xl:text-[5.8rem] xl:pr-55 xl:pl-55 xl:pb-5 xl:pt-11">
+                RStake - ваш капитал может больше
+              </h1>
+
+              <p class="animate-on-load stagger-2 leading-relaxed md:text-xl text-base font-normal text-neutral-400 font-inter max-w-2xl mx-auto">
+                DeFi-доходность без лишних шагов. После размещения активов платформа распределит их по проверенным
+                протоколам с оптимальной доходностью.
+              </p>
+
+              <div class="animate-on-load stagger-3 flex flex-col sm:flex-row gap-3 md:gap-5 py-5 items-center justify-center">
+                <a href="#cta" class="btn-primary group flex w-full sm:w-auto bg-white h-12 md:h-16 rounded-full px-10 md:px-14 shadow-sm items-center justify-center gap-2 md:gap-3">
+                  <span class="whitespace-nowrap text-base md:text-lg font-medium text-black tracking-tight font-inter">Присоединиться</span>
+                  <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="hero-arrow text-xl md:text-2xl text-black"></iconify-icon>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- VAULTS -->
+        <section aria-label="Доступные стратегии" id="vaults" class="flex flex-col gap-6 md:gap-16 pt-2 md:pt-12 scroll-mt-20 md:scroll-mt-32">
+          <div class="flex flex-col w-full gap-4 md:gap-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-10 lg:gap-12">
+
+              <!-- ETH Vault -->
+              <div class="reveal-on-scroll stagger-1">
+                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-72 w-full">
+                  <article class="vault-card z-10 flex flex-col overflow-hidden cursor-pointer md:p-8 w-full h-full bg-white/[0.03] border-white/10 border rounded-[1.5rem] md:rounded-[2rem] p-5 relative shadow-2xl backdrop-blur-xl">
+                    <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart group-hover:opacity-80 group-hover:h-40 z-0 opacity-40 absolute bottom-0 left-0 w-full h-24 md:h-32" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="grad-eth" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                          <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,150 L0,100 C150,110 250,40 400,20 L400,150 Z" fill="url(#grad-eth)"></path>
+                      <path d="M0,100 C150,110 250,40 400,20" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                    </svg>
+                    <div class="flex flex-col h-full z-10 relative">
+                      <div class="flex gap-3 md:gap-4 items-center">
+                        <div class="flex w-12 h-12 md:w-16 md:h-16 rounded-full items-center justify-center shrink-0">
+                          <iconify-icon icon="cryptocurrency-color:eth" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                        </div>
+                        <h3 class="text-base md:text-xl font-medium text-white tracking-tight font-inter">ETH</h3>
+                      </div>
+                      <div class="flex items-end justify-between mt-auto">
+                        <div class="flex flex-col gap-1 md:gap-2">
+                          <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                          <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">6.84%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- USDC Vault -->
+              <div class="reveal-on-scroll stagger-2">
+                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-72 w-full">
+                  <article class="vault-card relative z-10 flex flex-col overflow-hidden cursor-pointer h-full border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 bg-white/[0.03] backdrop-blur-xl shadow-2xl w-full">
+                    <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart absolute bottom-0 left-0 w-full h-24 md:h-32 z-0 opacity-40 group-hover:opacity-80 group-hover:h-40" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="grad-usdc" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                          <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,150 L0,120 C100,130 150,20 400,10 L400,150 Z" fill="url(#grad-usdc)"></path>
+                      <path d="M0,120 C100,130 150,20 400,10" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                    </svg>
+                    <div class="flex flex-col h-full z-10 relative">
+                      <div class="flex gap-3 md:gap-4 items-center">
+                        <div class="flex w-12 h-12 md:w-16 md:h-16 rounded-full items-center justify-center shrink-0">
+                          <iconify-icon icon="cryptocurrency-color:usdc" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                        </div>
+                        <h3 class="text-base md:text-xl font-medium tracking-tight text-white font-inter">USDC</h3>
+                      </div>
+                      <div class="flex items-end justify-between mt-auto">
+                        <div class="flex flex-col gap-1 md:gap-2">
+                          <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                          <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">14.3%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- USDT Vault -->
+              <div class="reveal-on-scroll stagger-3">
+                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-72 w-full">
+                  <article class="vault-card relative z-10 flex flex-col overflow-hidden cursor-pointer h-full border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 bg-white/[0.03] backdrop-blur-xl shadow-2xl w-full">
+                    <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart absolute bottom-0 left-0 w-full h-24 md:h-32 z-0 opacity-40 group-hover:opacity-80 group-hover:h-40" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="grad-usdt" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                          <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,150 L0,130 C150,140 200,30 400,20 L400,150 Z" fill="url(#grad-usdt)"></path>
+                      <path d="M0,130 C150,140 200,30 400,20" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                    </svg>
+                    <div class="flex flex-col h-full z-10 relative">
+                      <div class="flex gap-3 md:gap-4 items-center">
+                        <div class="flex w-12 h-12 md:w-16 md:h-16 rounded-full items-center justify-center shrink-0">
+                          <iconify-icon icon="cryptocurrency-color:usdt" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                        </div>
+                        <h3 class="text-base md:text-xl font-medium tracking-tight text-white font-inter">USDT</h3>
+                      </div>
+                      <div class="flex items-end justify-between mt-auto">
+                        <div class="flex flex-col gap-1 md:gap-2">
+                          <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                          <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">12.5%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- WBTC Vault -->
+              <div class="reveal-on-scroll stagger-4">
+                <div class="group relative z-10 hover:z-50 flex flex-col h-44 md:h-72 w-full">
+                  <article class="vault-card relative z-10 flex flex-col overflow-hidden cursor-pointer h-full border border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 bg-white/[0.03] backdrop-blur-xl shadow-2xl w-full">
+                    <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="vault-card-chart absolute bottom-0 left-0 w-full h-24 md:h-32 z-0 opacity-40 group-hover:opacity-80 group-hover:h-40" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="grad-btc" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.25"></stop>
+                          <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,150 L0,70 C100,30 200,120 400,40 L400,150 Z" fill="url(#grad-btc)"></path>
+                      <path d="M0,70 C100,30 200,120 400,40" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7"></path>
+                    </svg>
+                    <div class="flex flex-col h-full z-10 relative">
+                      <div class="flex gap-3 md:gap-4 items-center">
+                        <div class="flex w-12 h-12 md:w-16 md:h-16 rounded-full items-center justify-center shrink-0">
+                          <iconify-icon icon="cryptocurrency-color:btc" width="48" height="48" class="md:w-14 md:h-14"></iconify-icon>
+                        </div>
+                        <h3 class="text-base md:text-xl font-medium tracking-tight text-white font-inter">WBTC</h3>
+                      </div>
+                      <div class="flex mt-auto items-end justify-between">
+                        <div class="flex flex-col gap-1 md:gap-2">
+                          <span class="uppercase text-xs md:text-sm font-normal text-neutral-400 tracking-wider cursor-help font-inter">Est. APY</span>
+                          <span class="text-3xl md:text-5xl font-medium text-slate-50 tracking-tight font-inter">4.8%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ADVANTAGES -->
+        <section aria-labelledby="advantages-heading" class="flex flex-col md:pt-16 gap-8 md:gap-24 pt-6">
+          <div class="flex flex-col text-center items-center gap-4 md:gap-6 reveal-on-scroll w-full">
+            <h2 class="text-[1.5rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 w-full max-w-6xl pb-2" id="advantages-heading">
+              Один инструмент вместо десятков протоколов
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 relative z-10">
+
+            <!-- Block 1 -->
+            <div class="reveal-on-scroll stagger-1 h-full">
+              <div class="advantage-card feature-card group flex flex-col h-full border border-neutral-800/50 rounded-[1.5rem] md:rounded-[2.5rem] bg-[#111]/50 overflow-hidden">
+                <div class="flex overflow-hidden md:px-12 md:pt-12 md:h-[30rem] bg-neutral-900/30 h-[25rem] border-neutral-800/50 border-b pt-6 pr-4 pl-4 relative items-end justify-center">
+                  <div class="feature-panel flex flex-col overflow-hidden h-[22rem] md:h-[26rem] translate-y-6 md:translate-y-8 bg-[#101010] w-full max-w-[420px] border-neutral-800 border rounded-t-[1.5rem] md:rounded-t-[2rem] shadow-2xl relative">
+                    <div class="absolute inset-0 pointer-events-none flex items-center justify-center -top-16 opacity-40" aria-hidden="true">
+                      <div class="w-[350px] h-[350px] border border-white/[0.04] rounded-full absolute"></div>
+                      <div class="w-[250px] h-[250px] border border-white/[0.04] rounded-full absolute"></div>
+                      <div class="w-[150px] h-[150px] border border-white/[0.04] rounded-full absolute"></div>
+                    </div>
+                    <div class="flex flex-col md:gap-8 md:px-8 w-full h-full z-10 pt-5 px-6 relative gap-6">
+                      <span class="text-xs text-neutral-500 uppercase tracking-widest font-semibold text-center mt-2">Как это работает</span>
+                      <div class="md:h-[200px] w-full h-[180px] max-w-[280px] mt-4 mx-auto relative scale-125">
+                        <div class="absolute top-[20px] left-[40px] right-[40px] h-[1px] bg-neutral-800 -z-10"></div>
+                        <div class="absolute top-[20px] h-[100px] md:h-[120px] right-[40px] w-[1px] bg-neutral-800 -z-10"></div>
+                        <div class="absolute top-[120px] md:top-[140px] left-[40px] right-[40px] h-[1px] bg-neutral-800 -z-10"></div>
+                        <div class="absolute top-[20px] left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#101010] px-2 text-neutral-600">
+                          <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                        </div>
+                        <div class="absolute top-[70px] md:top-[80px] right-[40px] translate-x-1/2 -translate-y-1/2 bg-[#101010] py-2 text-neutral-600">
+                          <iconify-icon icon="solar:arrow-down-linear" width="14"></iconify-icon>
+                        </div>
+                        <div class="absolute top-[120px] md:top-[140px] left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#101010] px-2 text-neutral-600">
+                          <iconify-icon icon="solar:arrow-left-linear" width="14"></iconify-icon>
+                        </div>
+                        <div class="absolute top-0 left-0 w-[5rem] flex flex-col items-center gap-2">
+                          <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                            <iconify-icon icon="solar:wallet-linear" class="text-neutral-400 w-[16px] h-[16px]" width="16" height="16" style="color: rgb(94, 234, 212);"></iconify-icon>
+                          </div>
+                          <span class="text-xs leading-tight font-medium text-neutral-400 text-center">Ваш<br> кошелёк</span>
+                        </div>
+                        <div class="absolute top-0 right-0 w-[5rem] flex flex-col items-center gap-2">
+                          <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                            <iconify-icon icon="solar:programming-linear" class="text-teal-300 w-[16px] h-[16px]"></iconify-icon>
+                          </div>
+                          <span class="text-xs leading-tight font-medium text-neutral-400 text-center">Смарт-<br>контракт RStake</span>
+                        </div>
+                        <div class="absolute top-[100px] md:top-[120px] right-0 w-[5rem] flex flex-col items-center gap-2">
+                          <div class="w-10 h-10 rounded-[10px] bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0 shadow-sm relative z-10 transition-colors group-hover:border-white/20">
+                            <iconify-icon icon="solar:layers-linear" class="text-neutral-400 w-[16px] h-[16px]" width="16" height="16" style="color: rgb(94, 234, 212);"></iconify-icon>
+                          </div>
+                          <span class="text-xs leading-tight font-medium text-neutral-400 text-center">Протоколы<br>DeFi</span>
+                        </div>
+                        <div class="absolute top-[100px] md:top-[120px] left-0 w-[5rem] flex flex-col items-center gap-2">
+                          <div class="flex shrink-0 transition-colors group-hover:border-white/20 w-10 h-10 z-10 border-white/10 border rounded-[10px] relative shadow-sm items-center justify-center">
+                            <iconify-icon icon="solar:hand-money-linear" class="text-teal-400 w-[16px] h-[16px]"></iconify-icon>
+                          </div>
+                          <span class="text-xs leading-tight font-medium text-neutral-400 text-center">Доход<br>к вам</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-3 md:gap-5 md:p-10 text-left p-6">
+                  <h3 class="md:text-2xl text-lg font-medium text-white tracking-tight font-inter">Ваши средства — под вашим контролем</h3>
+                  <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">RStake не имеет прямого доступа к депозитам. Средства работают только в аудированных протоколах с проверенной репутацией.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 2 -->
+            <div class="reveal-on-scroll stagger-2 h-full">
+              <div class="advantage-card feature-card group flex flex-col h-full border border-neutral-800/50 rounded-[1.5rem] md:rounded-[2.5rem] bg-[#111]/50 overflow-hidden">
+                <div class="flex overflow-hidden md:px-12 md:pt-12 md:h-[30rem] bg-neutral-900/30 h-[25rem] border-neutral-800/50 border-b pt-6 pr-4 pl-4 relative items-end justify-center">
+                  <div class="feature-panel flex flex-col overflow-hidden md:h-[26rem] md:translate-y-8 md:rounded-t-[2rem] md:p-6 bg-[#111111] w-full h-[22rem] max-w-[420px] border-neutral-800 border rounded-t-[1.5rem] pt-5 pr-5 pb-5 pl-5 relative shadow-2xl translate-y-6">
+                    <div class="flex flex-col mb-5 md:mb-6 mt-1">
+                      <span class="text-xs uppercase font-semibold text-neutral-500 tracking-widest text-center mb-3">Распределение активностей</span>
+                      <div class="border border-white/5 rounded-2xl p-4 bg-white/[0.02] flex gap-3 md:gap-4 hover:bg-white/[0.04] transition-colors cursor-default">
+                        <div class="flex flex-col gap-2 flex-[4.5]">
+                          <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium">Стейкинг</span>
+                            <span class="text-xs font-semibold">50%</span>
+                          </div>
+                          <div class="h-1.5 overflow-hidden bg-white/5 w-full border-white/5 border rounded-full">
+                            <div class="h-full bg-white/80 rounded-full w-[45%]"></div>
+                          </div>
+                        </div>
+                        <div class="flex flex-col gap-2 flex-[3.5]">
+                          <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium">Фандинг</span>
+                            <span class="text-xs font-semibold">30%</span>
+                          </div>
+                          <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="bg-teal-500 w-[35%] h-full rounded-full"></div>
+                          </div>
+                        </div>
+                        <div class="flex flex-col gap-2 flex-[2]">
+                          <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium">Пулы</span>
+                            <span class="text-xs font-semibold">20%</span>
+                          </div>
+                          <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-white/30 rounded-full w-[20%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col mb-5 md:mb-6 mt-2">
+                      <span class="text-xs uppercase font-semibold text-neutral-500 tracking-widest text-center pt-3 pb-3 -translate-y-3 block">Задействованные протоколы</span>
+                      <div class="grid grid-cols-4 gap-2 md:gap-3">
+                        <div class="flex flex-col gap-1.5 md:p-3 hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer border-white/5 border rounded-xl pt-2 pr-2 pb-2 pl-2 items-center justify-center text-xs">Lido</div>
+                        <div class="flex flex-col items-center justify-center gap-1.5 p-2 md:p-3 bg-white/[0.02] border border-white/5 rounded-xl hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer">
+                          <span class="text-xs leading-tight font-medium text-neutral-400 tracking-tight text-center">yieldbasis</span>
+                        </div>
+                        <div class="flex flex-col gap-1.5 p-2 md:p-3 hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer border-white/5 border rounded-xl items-center justify-center">
+                          <span class="text-xs leading-tight font-medium text-neutral-400 tracking-tight text-center">HyperLiquid</span>
+                        </div>
+                        <div class="flex flex-col md:p-3 hover:bg-white/[0.06] hover:border-white/10 transition-colors cursor-pointer border-white/5 border rounded-xl pt-2 pr-2 pb-2 pl-2 items-center justify-center">
+                          <span class="text-xs leading-tight font-medium text-neutral-400 tracking-tight text-center">UniSwap</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 mt-auto">
+                      <div class="flex-1 flex flex-col hover:bg-white/[0.04] transition-colors cursor-default -translate-y-4 text-xs border-white/5 border rounded-2xl p-3 md:p-4 justify-center">
+                        <div class="flex flex-col gap-3">
+                          <div class="flex items-center justify-between">
+                            <span class="text-sm font-normal text-neutral-300">Реинвест прибыли</span>
+                            <div class="relative flex items-center justify-center w-6 h-6">
+                              <span class="absolute inline-flex h-full w-full rounded-md bg-teal-500 opacity-20 animate-ping-slow"></span>
+                              <div class="relative w-5 h-5 rounded-[4px] bg-teal-500/30 border border-teal-400/60 shadow-[0_0_12px_rgba(45,212,191,0.5)] flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-teal-300"></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="flex justify-between items-center">
+                            <span class="text-sm font-normal text-neutral-300">Ребалансировка</span>
+                            <div class="relative flex items-center justify-center w-6 h-6">
+                              <span class="absolute inline-flex h-full w-full rounded-md bg-teal-500 opacity-20 animate-ping-slow" style="animation-delay: 700ms;"></span>
+                              <div class="relative w-5 h-5 rounded-[4px] bg-teal-500/30 border border-teal-400/60 shadow-[0_0_12px_rgba(45,212,191,0.5)] flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-teal-300"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-3 md:gap-5 p-6 md:p-10 text-left">
+                  <h3 class="md:text-2xl text-lg font-medium text-white tracking-tight font-inter">Доходность без ручного управления</h3>
+                  <p class="md:text-xl leading-relaxed text-lg text-neutral-400 font-inter">RStake подбирает оптимальные стратегии и автоматически реинвестирует прибыль. Используемые DeFi-активности: стейкинг, рестейкинг, лендинг, пулы ликвидности</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STORIES / HOW TO START -->
+        <section aria-labelledby="stories-heading" class="flex flex-col md:pt-16 md:gap-24 gap-8 pt-6">
+          <h2 class="reveal-on-scroll text-[1.5rem] leading-tight bg-clip-text font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 pb-2 md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem]" id="stories-heading">
+            Всего 3 простых<br>шага чтобы начать
+          </h2>
+
+          <div class="reveal-on-scroll stagger-1 flex flex-col gap-6 md:gap-10">
+            <div id="story-container" class="relative w-full overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] border border-neutral-800/80 bg-neutral-900/20 min-h-[36rem] md:min-h-[48rem] lg:min-h-[40rem] flex flex-col" role="tabpanel" aria-live="polite">
+
+              <!-- Mobile dots -->
+              <div class="absolute top-4 inset-x-4 z-40 flex md:hidden items-center justify-center gap-1.5" role="group">
+                <button onclick="goToStory(0)" id="story-dot-mobile-0" class="h-1 rounded-full transition-all duration-300 bg-white flex-1 cursor-pointer"></button>
+                <button onclick="goToStory(1)" id="story-dot-mobile-1" class="h-1 rounded-full transition-all duration-300 bg-white/30 flex-1 cursor-pointer"></button>
+                <button onclick="goToStory(2)" id="story-dot-mobile-2" class="h-1 rounded-full transition-all duration-300 bg-white/30 flex-1 cursor-pointer"></button>
+              </div>
+
+              <!-- Tap zones -->
+              <div class="absolute inset-0 z-30 flex pointer-events-none" aria-hidden="true">
+                <div class="pointer-events-auto cursor-pointer w-1/3 h-full" onclick="prevStory()"></div>
+                <div class="w-1/3 h-full"></div>
+                <div class="cursor-pointer pointer-events-auto w-1/3 h-full" onclick="nextStory()"></div>
+              </div>
+
+              <!-- Slide 0 -->
+              <div class="story-slide slide-visible flex flex-col md:flex-row md:gap-12 lg:gap-24 md:pt-16 md:p-16 lg:p-20 pt-10 pr-6 pb-6 pl-6 absolute top-0 right-0 bottom-0 left-0 gap-x-6 gap-y-6 items-center justify-center" id="story-slide-0">
+                <div class="flex-shrink-0 w-full max-w-sm md:max-w-[460px]">
+                  <div class="bg-[#101010] border border-neutral-800 rounded-[1.5rem] md:rounded-3xl overflow-hidden shadow-2xl relative z-20">
+                    <div class="bg-neutral-900/60 border-b border-neutral-800 px-4 py-3 md:px-6 md:py-5 flex items-center justify-between">
+                      <span class="text-xs md:text-sm text-neutral-400 font-inter">RStake</span>
+                    </div>
+                    <div class="p-5 md:p-10 flex flex-col gap-5 md:gap-8">
+                      <div class="text-center py-1 md:py-2">
+                        <div class="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-white/10 to-white/0 border border-neutral-700 flex items-center justify-center mx-auto mb-4 md:mb-6">
+                          <iconify-icon icon="solar:wallet-linear" class="text-base md:text-2xl text-slate-50"></iconify-icon>
+                        </div>
+                        <p class="text-lg md:text-xl text-white font-normal font-inter">Подключить кошелек</p>
+                      </div>
+                      <div class="flex flex-col gap-2 md:gap-4">
+                        <div class="flex items-center justify-between bg-white/5 border border-neutral-800 rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 cursor-pointer hover:bg-white/[0.08] transition-colors">
+                          <div class="flex items-center gap-3 md:gap-4">
+                            <iconify-icon icon="logos:metamask-icon" width="24" height="24" class="md:w-[32px] md:h-[32px]"></iconify-icon>
+                            <span class="text-base md:text-lg text-white font-medium font-inter">MetaMask</span>
+                          </div>
+                          <span class="text-xs md:text-sm text-neutral-500 font-inter">Популярно</span>
+                        </div>
+                        <div class="flex items-center gap-3 md:gap-4 bg-white/5 border border-neutral-800 rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 cursor-pointer hover:bg-white/[0.08] transition-colors">
+                          <img src="https://avatars.githubusercontent.com/u/81615560?s=200&v=4" alt="Rabby Wallet" class="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover">
+                          <span class="text-base md:text-lg text-white font-medium font-inter">Rabby Wallet</span>
+                        </div>
+                        <div class="flex items-center gap-3 md:gap-4 bg-white/5 border border-neutral-800 rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 cursor-pointer hover:bg-white/[0.08] transition-colors">
+                          <iconify-icon icon="simple-icons:ledger" width="24" height="24" class="md:w-[32px] md:h-[32px] text-white"></iconify-icon>
+                          <span class="text-base md:text-lg text-white font-medium font-inter">Ledger</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-3 md:gap-6 max-w-lg text-left items-start z-20">
+                  <h3 class="text-lg md:text-3xl font-medium text-white tracking-tight font-inter">1. Подключите кошелёк</h3>
+                  <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">MetaMask, Rabby Wallet, Trust Wallet, Ledger, WalletConnect и другие.</p>
+                </div>
+              </div>
+
+              <!-- Slide 1 -->
+              <div class="story-slide slide-hidden flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 lg:gap-24 p-6 pt-10 md:pt-16 md:p-16 lg:p-20 absolute inset-0" id="story-slide-1">
+                <div class="flex-shrink-0 w-full max-w-sm md:max-w-[460px]">
+                  <div class="bg-[#101010] border border-neutral-800 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-2xl w-full relative z-20">
+                    <div class="bg-neutral-900/60 border-b border-neutral-800 px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
+                      <div class="flex items-center gap-2 md:gap-3">
+                        <iconify-icon icon="solar:safe-2-linear" class="text-neutral-400 text-base md:text-lg"></iconify-icon>
+                        <span class="text-xs md:text-sm text-neutral-400 font-inter">Стратегии и расчет</span>
+                      </div>
+                    </div>
+                    <div class="p-4 md:p-6 flex flex-col gap-3 md:gap-4">
+                      <div class="flex gap-1 p-1 bg-[#161616] border border-white/[0.05] rounded-xl md:rounded-2xl">
+                        <button class="flex-1 flex items-center justify-center gap-2 bg-white shadow-sm rounded-lg md:rounded-xl py-2.5 md:py-3.5 text-black">
+                          <iconify-icon icon="cryptocurrency-color:eth" width="20" class="md:w-[24px]"></iconify-icon>
+                          <span class="text-sm md:text-base font-medium tracking-tight font-inter">ETH</span>
+                        </button>
+                        <button class="flex-1 flex items-center justify-center gap-2 hover:bg-white/[0.08] transition-colors rounded-lg md:rounded-xl py-2.5 md:py-3.5 text-neutral-400">
+                          <iconify-icon icon="cryptocurrency-color:btc" width="20" class="md:w-[24px]"></iconify-icon>
+                          <span class="text-sm md:text-base font-medium tracking-tight font-inter">BTC</span>
+                        </button>
+                        <button class="flex-1 flex items-center justify-center gap-2 hover:bg-white/[0.08] transition-colors rounded-lg md:rounded-xl py-2.5 md:py-3.5 text-neutral-400">
+                          <iconify-icon icon="cryptocurrency-color:usdc" width="20" class="md:w-[24px]"></iconify-icon>
+                          <span class="text-sm md:text-base font-medium tracking-tight font-inter">USDC</span>
+                        </button>
+                      </div>
+                      <div class="grid grid-cols-2 gap-3 md:gap-4 mt-1 md:mt-2">
+                        <div class="flex flex-col gap-3 md:gap-4">
+                          <div class="bg-[#161616] border border-white/[0.04] rounded-xl md:rounded-2xl p-4 md:p-5 flex items-center justify-between shadow-sm">
+                            <span class="text-sm md:text-base text-white font-normal font-inter">Est. APY</span>
+                            <span class="text-2xl md:text-3xl text-white font-medium font-inter tracking-tight">~17%</span>
+                          </div>
+                          <div class="bg-[#161616] border border-white/[0.04] rounded-xl md:rounded-2xl p-4 md:p-5 flex flex-col gap-4 shadow-sm h-full justify-between">
+                            <span class="text-sm md:text-base text-white font-normal font-inter">Your position</span>
+                            <div class="flex flex-col gap-1.5 md:gap-2">
+                              <div class="flex items-center gap-2">
+                                <span class="text-xs md:text-sm text-white font-medium font-inter">ETH</span>
+                                <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter">USD</span>
+                              </div>
+                              <div class="flex items-center gap-1.5 md:gap-2 mt-0.5">
+                                <span class="text-2xl md:text-3xl text-neutral-500 font-medium font-inter tracking-tight">0</span>
+                                <i data-lucide="arrow-right" stroke-width="1.5" class="w-4 h-4 md:w-5 md:h-5 text-neutral-600"></i>
+                                <span class="text-2xl md:text-3xl text-white font-medium font-inter tracking-tight">10.3</span>
+                                <span class="text-xs text-neutral-500 font-medium font-inter uppercase ml-0.5">ETH</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="bg-[#161616] border border-white/[0.04] rounded-xl md:rounded-2xl p-4 md:p-5 flex flex-col gap-5 md:gap-6 shadow-sm">
+                          <span class="text-sm md:text-base text-white font-normal font-inter">Projected rewards</span>
+                          <div class="flex flex-col gap-5 md:gap-6 mt-1 md:mt-2">
+                            <div class="flex flex-col gap-1 md:gap-1.5">
+                              <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter">per year</span>
+                              <div class="flex items-center gap-1.5 md:gap-2">
+                                <span class="text-2xl md:text-3xl text-neutral-500 font-medium font-inter tracking-tight">$0</span>
+                                <i data-lucide="arrow-right" stroke-width="1.5" class="w-4 h-4 md:w-5 md:h-5 text-neutral-600"></i>
+                                <span class="text-2xl md:text-3xl text-[#8ce231] font-medium font-inter tracking-tight drop-shadow-[0_0_10px_rgba(140,226,49,0.2)]">$5,307</span>
+                              </div>
+                            </div>
+                            <div class="flex flex-col gap-1 md:gap-1.5">
+                              <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter">per month</span>
+                              <div class="flex items-center gap-1.5 md:gap-2">
+                                <span class="text-2xl md:text-3xl text-neutral-500 font-medium font-inter tracking-tight">$0</span>
+                                <i data-lucide="arrow-right" stroke-width="1.5" class="w-4 h-4 md:w-5 md:h-5 text-neutral-600"></i>
+                                <span class="text-2xl md:text-3xl text-[#8ce231] font-medium font-inter tracking-tight drop-shadow-[0_0_10px_rgba(140,226,49,0.2)]">$530</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-3 md:gap-6 max-w-lg text-left items-start z-20">
+                  <h3 class="text-lg md:text-3xl font-medium text-white tracking-tight font-inter">2. Выберите стратегию</h3>
+                  <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">Оцените потенциальную прибыль до внесения средств с помощью умного калькулятора.</p>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="story-slide slide-hidden flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 lg:gap-24 p-6 pt-10 md:pt-16 md:p-16 lg:p-20 absolute inset-0" id="story-slide-2">
+                <div class="flex-shrink-0 w-full max-w-sm md:max-w-[460px]">
+                  <div class="bg-[#101010] border border-neutral-800 rounded-[1.5rem] md:rounded-3xl overflow-hidden shadow-2xl relative z-20">
+                    <div class="bg-neutral-900/60 border-b border-neutral-800 px-4 py-3 md:px-6 md:py-5 flex items-center justify-between">
+                      <span class="text-xs md:text-sm text-neutral-400 font-inter">Портфель</span>
+                      <iconify-icon icon="solar:chart-linear" class="text-neutral-500 text-lg md:text-xl"></iconify-icon>
+                    </div>
+                    <div class="p-5 md:p-10 flex flex-col gap-4 md:gap-6">
+                      <div class="flex flex-col">
+                        <span class="text-xs md:text-sm text-neutral-500 font-normal mb-1 md:mb-3 font-inter">Deposit change (PnL)</span>
+                        <div class="flex items-center gap-3 md:gap-4">
+                          <span class="text-3xl md:text-4xl text-white tracking-tight font-inter font-medium">+$893</span>
+                          <span class="text-xs md:text-sm font-normal text-[#8ce231] bg-[#2c3f25] px-2 py-1 md:px-3 md:py-1.5 rounded-md leading-none font-inter mt-0.5">+25%</span>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 md:gap-3 mt-1 md:mt-3">
+                        <div class="flex bg-[#161616] border border-white/[0.05] rounded-lg md:rounded-xl p-1 md:p-1.5">
+                          <button class="text-sm md:text-base text-black bg-white rounded-md md:rounded-lg px-3 py-1.5 md:px-4 md:py-2 font-inter font-medium shadow-sm">ETH</button>
+                          <button class="text-sm md:text-base text-neutral-500 px-3 py-1.5 md:px-4 md:py-2 font-inter font-medium">USD</button>
+                        </div>
+                      </div>
+                      <div class="relative w-full flex gap-3 md:gap-4 pb-6 md:pb-8 mt-4 md:mt-6">
+                        <div class="flex-1 relative h-[80px] md:h-[140px] border-b border-white/[0.05]">
+                          <svg class="w-full h-full absolute inset-0" viewBox="0 0 500 140" preserveAspectRatio="none">
+                            <defs>
+                              <linearGradient id="chart-grad-mini-slide" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"></stop>
+                                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+                              </linearGradient>
+                            </defs>
+                            <path d="M0,120 L20,118 L40,110 L60,80 L80,100 L100,70 L120,90 L140,85 L160,105 L180,90 L200,100 L220,75 L240,80 L260,100 L280,80 L300,70 L320,80 L340,60 L360,65 L380,45 L400,35 L420,50 L440,30 L460,35 L480,25 L500,20 L500,140 L0,140 Z" fill="url(#chart-grad-mini-slide)"></path>
+                            <path d="M0,120 L20,118 L40,110 L60,80 L80,100 L100,70 L120,90 L140,85 L160,105 L180,90 L200,100 L220,75 L240,80 L260,100 L280,80 L300,70 L320,80 L340,60 L360,65 L380,45 L400,35 L420,50 L440,30 L460,35 L480,25 L500,20" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+                          </svg>
+                          <span class="absolute -bottom-6 left-0 text-xs md:text-sm text-neutral-500 font-normal font-inter">1m</span>
+                        </div>
+                        <div class="w-auto shrink-0 flex flex-col justify-between items-end text-xs md:text-sm text-neutral-500 h-[80px] md:h-[140px] font-normal">
+                          <span class="font-inter leading-none">100%</span>
+                          <span class="font-inter leading-none">50%</span>
+                          <span class="font-inter leading-none">0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-3 md:gap-6 max-w-lg text-left items-start z-20">
+                  <h3 class="text-lg md:text-3xl font-medium text-white tracking-tight font-inter">3. Получайте доход</h3>
+                  <p class="text-lg md:text-xl leading-relaxed text-neutral-400 font-inter">Прозрачная аналитика и рост портфеля в реальном времени. Учёт ведётся посекундно.</p>
+                </div>
+              </div>
+
+              <!-- Nav arrows -->
+              <button onclick="prevStory()" class="md:left-8 -translate-y-1/2 z-40 hidden md:flex hover:text-white transition-colors border-none outline-none cursor-pointer text-white/60 bg-transparent pt-3 pr-3 pb-3 pl-3 absolute top-1/2 left-4 items-center justify-center">
+                <iconify-icon icon="solar:alt-arrow-left-linear" class="text-5xl" width="48" height="48" style="color: rgb(255, 255, 255)"></iconify-icon>
+              </button>
+              <button onclick="nextStory()" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex p-3 items-center justify-center text-white/60 hover:text-white transition-colors bg-transparent border-none outline-none cursor-pointer">
+                <iconify-icon icon="solar:alt-arrow-right-outline" class="text-5xl" width="48" height="48" style="color: rgb(255, 255, 255)"></iconify-icon>
+              </button>
+            </div>
+
+            <!-- Desktop dots -->
+            <div class="hidden md:flex items-center justify-center gap-4 mt-2" role="group">
+              <button onclick="goToStory(0)" id="story-dot-desktop-0" class="h-3 rounded-full transition-all duration-300 bg-white w-[32px] cursor-pointer"></button>
+              <button onclick="goToStory(1)" id="story-dot-desktop-1" class="transition-all duration-300 cursor-pointer bg-white/30 w-[12px] h-3 rounded-full"></button>
+              <button onclick="goToStory(2)" id="story-dot-desktop-2" class="h-3 rounded-full transition-all duration-300 bg-white/30 w-[12px] cursor-pointer"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section aria-labelledby="faq-heading" class="flex flex-col items-center gap-8 md:gap-12 md:pt-16 w-full max-w-4xl mr-auto ml-auto pt-6 px-4">
+          <div class="flex flex-col text-center items-center gap-4 md:gap-6 reveal-on-scroll w-full">
+            <h2 id="faq-heading" class="text-[1.5rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 w-full max-w-6xl pb-2">
+              F.A.Q.
+            </h2>
+          </div>
+
+          <div class="flex flex-col w-full reveal-on-scroll">
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex cursor-pointer md:text-xl text-lg font-medium text-white font-inter text-left gap-x-4 gap-y-4 items-center justify-between">
+                Безопасно ли использовать платформу?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                RStake не имеет прямого доступа к вашим средствам — активы остаются на вашем кошельке. Смарт-контракты проходят независимый аудит.
+              </div>
+            </details>
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                Какие комиссии взимаются?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                Комиссия за управление и процент от заработанной прибыли. Ввод и вывод средств — без комиссий.
+              </div>
+            </details>
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                Есть ли минимальная сумма?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                Нет. Вы можете разместить любую сумму без ограничений.
+              </div>
+            </details>
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                Нужна ли регистрация или KYC?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                Нет. Достаточно подключить кошелёк — никаких регистраций и верификаций.
+              </div>
+            </details>
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                Кто управляет стратегиями?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                Команда RStake формирует стратегии на основе анализа рынка и распределяет активы по протоколам с лучшим соотношением доходности и надёжности.
+              </div>
+            </details>
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                Как меняется распределение активов?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                Любое изменение в распределении средств требует подтверждения от нескольких независимых подписантов. Средства могут быть перемещены только в заранее одобренные протоколы — добавление новых требует обязательного периода ожидания и может быть отменено.
+              </div>
+            </details>
+
+            <details class="group border-b border-white/[0.08] py-4 md:py-6">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-lg md:text-xl text-white text-left font-inter gap-4">
+                Есть ли реферальная программа?
+                <div class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-white/[0.03] border border-white/[0.05] shrink-0 hover:bg-white/[0.08] transition-colors">
+                  <i data-lucide="plus" class="faq-icon w-4 h-4 md:w-5 md:h-5 text-white" stroke-width="1.5"></i>
+                </div>
+              </summary>
+              <div class="faq-body text-lg md:text-xl leading-relaxed text-neutral-400 text-left font-inter pr-8 md:pr-16">
+                Да. Приглашайте друзей и получайте вознаграждение с их доходности. Подробности — в разделе реферальной программы.
+              </div>
+            </details>
+          </div>
+
+          <div class="mt-4 md:mt-6 reveal-on-scroll">
+            <a href="#contact" class="flex items-center justify-center gap-2 rounded-xl py-3 px-6 text-sm md:text-base font-medium text-white bg-white/[0.03] border border-white/10 shadow-sm transition-all duration-200 hover:bg-white/[0.08] hover:border-white/20 hover:scale-[1.025] active:scale-[0.975]">
+              Задать дополнительный вопрос
+              <i data-lucide="mail" class="w-4 h-4 md:w-5 md:h-5"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="cta" class="md:pt-16 w-full pt-8 pb-4 md:pb-8 relative">
+          <div class="reveal-on-scroll p-6 md:p-20 overflow-hidden flex flex-col items-center justify-center gap-6 md:gap-12 bg-[#111]/50 border-neutral-800/50 border rounded-[2rem] md:rounded-[3rem] relative">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+              <div class="w-full h-full max-w-3xl bg-teal-500/5 blur-[120px] rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col items-center text-center max-w-5xl relative z-10">
+              <h2 class="text-[1.5rem] leading-tight bg-clip-text md:text-5xl md:leading-[0.95] md:pb-4 lg:text-[4.6rem] font-medium text-transparent tracking-tighter font-inter text-center bg-gradient-to-b from-white to-white/60 mb-4 pb-2 md:mb-6 w-full max-w-6xl">
+                Присоединяйтесь к первым пользователям
+              </h2>
+              <p class="text-base md:text-2xl font-normal text-neutral-400 font-sans max-w-2xl">Получите эксклюзивные условия</p>
+            </div>
+
+            <div class="flex flex-col w-full max-w-md mx-auto gap-6 md:gap-8 relative z-10">
+              <form id="early-access-form" class="flex flex-col gap-3 w-full" novalidate="">
+                <div class="relative flex-grow">
+                  <div class="absolute inset-y-0 left-0 pl-4 md:pl-5 flex items-center pointer-events-none text-neutral-500">
+                    <iconify-icon icon="solar:letter-linear" width="24" class="md:w-[28px]"></iconify-icon>
+                  </div>
+                  <input type="email" id="contact-input" placeholder="Ваш Email" class="placeholder:text-neutral-600 text-base md:text-lg font-normal text-white bg-[#0a0a0a] w-full border-neutral-800 border rounded-xl md:rounded-2xl py-3 pl-12 pr-4 md:py-4 md:pl-14 md:pr-6 shadow-inner min-h-[56px] md:min-h-[64px]">
+                </div>
+                <button type="submit" class="btn-primary flex gap-2 md:gap-3 min-h-[56px] md:min-h-[64px] text-base md:text-lg font-medium text-black font-sans bg-white w-full rounded-xl md:rounded-2xl px-6 md:px-8 items-center justify-center shadow-sm">
+                  Присоединиться
+                </button>
+              </form>
+
+              <div class="flex items-center gap-4 w-full opacity-60">
+                <div class="h-px bg-neutral-800 flex-1"></div>
+                <span class="text-xs md:text-sm text-neutral-500 font-medium font-inter lowercase">или</span>
+                <div class="h-px bg-neutral-800 flex-1"></div>
+              </div>
+
+              <a href="https://t.me/rstakeio" target="_blank" class="flex gap-2 min-h-[56px] items-center justify-center md:gap-3 md:min-h-[64px] md:text-lg md:rounded-2xl md:px-6 text-base font-medium text-white font-sans bg-white/[0.03] border border-white/10 w-full rounded-xl px-4 shadow-sm transition-all duration-200 hover:bg-white/[0.08] hover:border-white/20 hover:scale-[1.025] active:scale-[0.975]">
+                <iconify-icon icon="mdi:telegram" class="text-2xl md:text-3xl text-[#24A1DE]"></iconify-icon>
+                Присоединиться через Telegram
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="flex flex-col md:flex-row md:text-lg md:pt-16 md:pb-12 md:gap-8 border-white/[0.05] text-sm text-neutral-400 w-full border-t mt-auto pt-8 pb-8 gap-x-6 gap-y-6 items-center justify-between">
+          <div class="flex flex-wrap gap-4 md:gap-12 items-center justify-center">
+            <a href="#" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Discord <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+            <a href="https://t.me/rstakeio" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Telegram <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+            <a href="https://x.com/rstake_io" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">X / Twitter <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+          </div>
+          <div class="flex flex-wrap gap-4 md:gap-12 items-center justify-center">
+            <a href="#" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Docs <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+            <a href="#" class="footer-link group flex items-center gap-1.5 md:gap-2 transition-colors hover:text-neutral-200 font-sans">Terms of use <iconify-icon icon="solar:arrow-right-up-linear" class="arrow-icon"></iconify-icon></a>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+
+      /* ── Enter animations — staggered on load ── */
+      const loadEls = document.querySelectorAll('.animate-on-load, .animate-hero-title');
+      // Calculate delay from stagger classes
+      setTimeout(() => {
+        loadEls.forEach(el => {
+          // Base delay from stagger class
+          let delay = 0;
+          if (el.classList.contains('stagger-1')) delay = 80;
+          if (el.classList.contains('stagger-2')) delay = 200;
+          if (el.classList.contains('stagger-3')) delay = 300;
+          if (el.classList.contains('stagger-4')) delay = 400;
+          // Hero title gets priority
+          if (el.classList.contains('animate-hero-title')) delay = 100;
+
+          setTimeout(() => el.classList.add('is-visible'), delay);
+        });
+      }, 30);
+
+      /* ── Scroll reveal — Intersection Observer ── */
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            // Respect stagger delay on scroll too
+            let delay = 0;
+            if (el.classList.contains('stagger-1')) delay = 60;
+            if (el.classList.contains('stagger-2')) delay = 130;
+            if (el.classList.contains('stagger-3')) delay = 200;
+            if (el.classList.contains('stagger-4')) delay = 270;
+
+            setTimeout(() => el.classList.add('is-visible'), delay);
+            observer.unobserve(el);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+    });
+  </script>
+
+  <script>
+    /* ── Story Slider ── */
+    if (typeof window.initSlider === 'undefined') {
+      window.currentStory = 0;
+      window.totalStories = 3;
+      window.prevDirection = 'next'; // track direction for animation
+
+      window.updateStory = function(index, direction) {
+        const slides = document.querySelectorAll('.story-slide');
+        slides.forEach((slide, i) => {
+          if (i === index) {
+            // Incoming slide starts from the right (next) or left (prev)
+            slide.classList.remove('slide-visible', 'slide-hidden', 'slide-exit-left');
+            // Force reflow to restart animation
+            void slide.offsetWidth;
+            slide.classList.add('slide-visible');
+          } else if (i === window.currentStory && i !== index) {
+            // Outgoing slide exits
+            slide.classList.remove('slide-visible', 'slide-hidden', 'slide-exit-left');
+            if (direction === 'next') {
+              slide.classList.add('slide-exit-left');
+            } else {
+              slide.classList.add('slide-hidden');
+            }
+          } else {
+            slide.classList.remove('slide-visible', 'slide-exit-left');
+            slide.classList.add('slide-hidden');
+          }
+
+          // Update dots
+          const mDot = document.getElementById('story-dot-mobile-' + i);
+          const dDot = document.getElementById('story-dot-desktop-' + i);
+          if (i === index) {
+            if (mDot) mDot.className = 'h-1 rounded-full transition-all duration-300 bg-white flex-1 cursor-pointer';
+            if (dDot) dDot.className = 'h-3 rounded-full transition-all duration-300 bg-white w-[32px] cursor-pointer';
+          } else {
+            if (mDot) mDot.className = 'h-1 rounded-full transition-all duration-300 bg-white/30 flex-1 cursor-pointer';
+            if (dDot) dDot.className = 'h-3 rounded-full transition-all duration-300 bg-white/30 w-[12px] cursor-pointer';
+          }
+        });
+      };
+
+      window.nextStory = function() {
+        const prev = window.currentStory;
+        window.currentStory = (window.currentStory + 1) % window.totalStories;
+        window.updateStory(window.currentStory, 'next');
+      };
+
+      window.prevStory = function() {
+        const prev = window.currentStory;
+        window.currentStory = (window.currentStory - 1 + window.totalStories) % window.totalStories;
+        window.updateStory(window.currentStory, 'prev');
+      };
+
+      window.goToStory = function(index) {
+        const dir = index > window.currentStory ? 'next' : 'prev';
+        window.currentStory = index;
+        window.updateStory(window.currentStory, dir);
+      };
+
+      window.initSlider = true;
+    }
+  </script>
+
+</body></html>

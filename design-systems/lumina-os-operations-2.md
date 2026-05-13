@@ -1,0 +1,88 @@
+# Lumina OS - Operations
+
+> **Source:** [aura.build design system](https://www.aura.build/design-systems/lumina-os-operations-2)
+> **Source filename:** `lumina-os-operations-2-DESIGN.md`
+> **Views:** 76 · **Forks:** 1 · **Featured:** yes
+> **Aura ID:** `b07ea246-b8ff-436b-857e-97ebfa72eb2a`
+> **Thumbnail:** design-system-thumbnails/neuform-top-creators-featured/lumina-os-operations-2.jpg
+
+**Description:** Lumina Operations Footer Section is designed for organizing site-wide navigation, legal links, and utility content. Key features include multi-column navigation groups and clear legal pathways. It is suitable for SaaS websites, product marketing pages, and documentation hubs.
+
+---
+
+---
+version: "neuform-top-creators-featured"
+name: "Lumina OS - Operations"
+description: "Lumina Operations Footer Section is designed for organizing site-wide navigation, legal links, and utility content. Key features include multi-column navigation groups and clear legal pathways. It is suitable for SaaS websites, product marketing pages, and documentation hubs."
+colors:
+  primary: "#4ADE80"
+  secondary: "#000000"
+  accent: "#4ADE80"
+  background: "#000000"
+  surface: "#242424"
+  text-primary: "#FFFFFF"
+  text-secondary: "#A1A1AA"
+  border: "#242424"
+typography:
+  display-lg:
+    fontFamily: "Inter"
+    fontSize: "64px"
+    fontWeight: 500
+    lineHeight: "1.04"
+    letterSpacing: "0"
+  body-md:
+    fontFamily: "Inter"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "1.6"
+  label-md:
+    fontFamily: "JetBrains Mono"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: "1.2"
+spacing:
+  base: "8px"
+  gap: "16px"
+  card-padding: "24px"
+  section-padding: "80px"
+rounded:
+  card: "8px"
+  control: "8px"
+  pill: "9999px"
+components:
+  card:
+    background: "Use the surface token with subtle borders and HTML-matched shadow depth"
+    radius: "Match the declared card radius token"
+  button:
+    background: "Use primary or accent colors for the main action"
+    radius: "Use the control or pill radius based on the source HTML"
+---
+# Lumina OS - Operations
+Source: Neuform Featured templates from top creators. Author: Meng To (@mengto). Views: 55; favorites: 7; remixes: 1.
+Tags: footer, animated, webgl, threejs, bento, dither, charts, support.
+## Overview
+Lumina Operations Footer Section is designed for organizing site-wide navigation, legal links, and utility content. Key features include multi-column navigation groups and clear legal pathways. It is suitable for SaaS websites, product marketing pages, and documentation hubs.
+
+lumina OS Initialize Workspace Connect your primary data source to import historical records, or configure settings manually. Sync Data Source Configure manually Zero events logged Activity history, session notes, and a…
+## Composition
+Use the attached HTML reference as the source of truth. Preserve the visible hierarchy, first-screen composition, section rhythm, density, and interaction tone before adapting copy or content.
+Key visible headings include: Initialize Workspace; Zero events logged; Queue empty; Resource Usage; System Optimal.
+## Colors
+Anchor the palette in primary #4ADE80, secondary #000000, accent #4ADE80, background #000000, surface #242424, text-primary #FFFFFF. Keep background, surface, text, and border roles distinct so generated layouts retain the same contrast pattern as the source.
+## Typography
+Use Inter for display moments and Inter for body copy unless the HTML clearly demands a compatible fallback. Labels and technical metadata should use JetBrains Mono or an equivalent mono face.
+## Layout
+Keep spacing deliberate and stable. Favor the same grid direction, max-width behavior, card density, and responsive stacking seen in the HTML. Do not replace distinctive source structures with generic SaaS sections.
+## Components
+Dashboard, chart, and data panels should preserve their compact operational hierarchy, nested surfaces, and metric emphasis.
+## Motion
+Preserve existing motion cues such as masked reveals, staggered entrance, hover lift, scroll-triggered transitions, and ambient movement. Keep easing smooth and restrained.
+## WebGL & Effects
+
+If the source includes canvas, WebGL, Three.js, gradients, particles, or atmospheric effects, rebuild them as supporting layers behind the content. Keep effects performant, responsive, and secondary to the interface.
+
+## Guardrails
+- Do not flatten the source into a generic card grid.
+- Do not swap the color mode unless the source clearly supports it.
+- Preserve the first viewport signal, focal object, and visual density.
+- Keep buttons, cards, and badges aligned to the same radius and border language.

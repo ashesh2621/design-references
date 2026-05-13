@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Features Showcase</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Iconify (Solar Linear) -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js for WebGL Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            teal: '#01C497',
+                            dark: '#111318',
+                            card: '#15171E',
+                            border: '#2A2D35'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0A0C10] text-white min-h-screen relative font-sans overflow-x-hidden antialiased selection:bg-brand-teal selection:text-white" style="margin: 0;">
+
+    <!-- WebGL Background Container -->
+    <div id="webgl-container" class="fixed inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at center, #111318 0%, #0A0C10 100%);"></div>
+
+    <!-- Main Content Wrapper (z-10 to sit above WebGL) -->
+    <div class="relative z-10 flex flex-col items-center min-h-screen pb-24">
+
+        <!-- Marquee Section -->
+        <div class="w-full overflow-hidden py-12 border-b border-white/5 bg-black/20 backdrop-blur-sm mb-16">
+            <div id="marquee-container" class="flex w-max" style="display: flex;">
+                <!-- Duplicated Marquee Items -->
+                <div class="marquee-inner flex items-center gap-16 px-8 text-sm font-medium text-gray-400 tracking-wide uppercase">
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:stars-linear" class="text-brand-teal text-lg"></iconify-icon> AI Prompt to Vector</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:video-frame-play-horizontal-linear" class="text-brand-teal text-lg"></iconify-icon> Motion Copilot</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:layers-minimalistic-linear" class="text-brand-teal text-lg"></iconify-icon> Raster to Vector</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:figma-linear" class="text-brand-teal text-lg"></iconify-icon> Figma Integration</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:clapperboard-play-linear" class="text-brand-teal text-lg"></iconify-icon> Keyframe Generation</span>
+                </div>
+                <div class="marquee-inner flex items-center gap-16 px-8 text-sm font-medium text-gray-400 tracking-wide uppercase">
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:stars-linear" class="text-brand-teal text-lg"></iconify-icon> AI Prompt to Vector</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:video-frame-play-horizontal-linear" class="text-brand-teal text-lg"></iconify-icon> Motion Copilot</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:layers-minimalistic-linear" class="text-brand-teal text-lg"></iconify-icon> Raster to Vector</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:figma-linear" class="text-brand-teal text-lg"></iconify-icon> Figma Integration</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:clapperboard-play-linear" class="text-brand-teal text-lg"></iconify-icon> Keyframe Generation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="cards-container" class="w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Card 1: Motion Copilot -->
+            <div class="feature-card group rounded-3xl p-[1px] bg-gradient-to-b from-white/10 via-white/5 to-transparent hover:from-brand-teal/30 hover:to-transparent transition-all duration-500" style="background-image: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);">
+                <div class="bg-brand-card rounded-3xl h-full p-8 flex flex-col relative overflow-hidden backdrop-blur-xl">
+                    <!-- Icon -->
+                    <div class="w-10 h-10 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center mb-6 shadow-inner">
+                        <iconify-icon icon="solar:smart-speaker-minimalistic-linear" class="text-brand-teal text-xl"></iconify-icon>
+                    </div>
+
+                    <!-- Copy -->
+                    <h3 class="text-xl font-semibold tracking-tight text-white mb-3">Motion Copilot</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Type animation prompts in various languages and turn them into keyframes seamlessly.
+                    </p>
+                    <a href="#" class="text-brand-teal text-sm font-medium flex items-center gap-1 hover:text-white transition-colors mt-auto mb-8">
+                        Try Motion Copilot
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-base"></iconify-icon>
+                    </a>
+
+                    <!-- Graphic Representation -->
+                    <div class="h-44 bg-[#1E212B] rounded-2xl border border-white/5 p-4 relative shadow-2xl overflow-hidden group-hover:-translate-y-1 transition-transform duration-500 ease-out">
+                        <!-- User prompt bubble -->
+                        <div class="bg-[#2A2D3A] rounded-xl p-3 border border-white/5 w-[90%] mb-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <iconify-icon icon="solar:user-circle-linear" class="text-gray-400 text-sm"></iconify-icon>
+                                <span class="text-xs font-medium text-gray-300">You</span>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Animate this layer like a bell, moving from left to right, slowly and then faster
+                            </p>
+                        </div>
+
+                        <!-- Floating 3D-like Bell -->
+                        <div class="absolute -bottom-4 -right-4 w-28 h-28 bg-[#111318] rounded-xl border border-white/10 flex items-center justify-center shadow-[0_0_40px_rgba(250,204,21,0.15)] z-10" style="transform: rotate(-5deg);">
+                            <iconify-icon icon="solar:bell-bing-bold" class="text-yellow-400 text-5xl drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]"></iconify-icon>
+
+                            <!-- Small generation badge -->
+                            <div class="absolute -top-3 -left-3 w-8 h-8 bg-[#1E212B] rounded-full border border-white/10 flex items-center justify-center shadow-lg">
+                                <iconify-icon icon="solar:verified-check-linear" class="text-brand-teal text-base"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: AI Prompt to Vector -->
+            <div class="feature-card group rounded-3xl p-[1px] bg-gradient-to-b from-white/10 via-white/5 to-transparent hover:from-brand-teal/30 hover:to-transparent transition-all duration-500" style="background-image: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);">
+                <div class="bg-brand-card rounded-3xl h-full p-8 flex flex-col relative overflow-hidden backdrop-blur-xl">
+                    <!-- Icon -->
+                    <div class="w-10 h-10 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center mb-6 shadow-inner">
+                        <iconify-icon icon="solar:chat-square-call-linear" class="text-brand-teal text-xl"></iconify-icon>
+                    </div>
+
+                    <!-- Copy -->
+                    <h3 class="text-xl font-semibold tracking-tight text-white mb-3">AI Prompt to Vector</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Convert text prompts into captivating AI-generated vector graphics on Lottie Creator and Figma.
+                    </p>
+
+                    <!-- Graphic Representation -->
+                    <div class="mt-auto h-44 bg-[#1E212B] rounded-2xl border border-white/5 p-4 relative shadow-2xl flex flex-col group-hover:-translate-y-1 transition-transform duration-500 ease-out">
+                        <span class="text-[0.65rem] text-gray-500 mb-2 uppercase tracking-wide">Generate an image from a text prompt</span>
+
+                        <!-- Input field -->
+                        <div class="bg-white rounded-md px-3 py-2 text-xs text-black mb-3 flex items-center font-medium shadow-inner">
+                            A yellow bell <span class="w-[1px] h-3 bg-brand-teal ml-1 opacity-70" style="animation: blink 1s infinite;"></span>
+                        </div>
+
+                        <!-- Mini options grid -->
+                        <span class="text-[0.65rem] text-gray-500 mb-2">Choose a type</span>
+                        <div class="flex gap-2 mb-3">
+                            <div class="w-8 h-8 rounded bg-[#2A2D3A] border border-brand-teal/50 flex items-center justify-center bg-gradient-to-br from-brand-teal/20 to-transparent">
+                                <iconify-icon icon="solar:pen-new-square-linear" class="text-brand-teal text-sm"></iconify-icon>
+                            </div>
+                            <div class="w-8 h-8 rounded bg-[#2A2D3A] border border-white/5 flex items-center justify-center">
+                                <iconify-icon icon="solar:ghost-linear" class="text-gray-400 text-sm"></iconify-icon>
+                            </div>
+                            <div class="w-8 h-8 rounded bg-[#2A2D3A] border border-white/5 flex items-center justify-center">
+                                <iconify-icon icon="solar:cpu-linear" class="text-gray-400 text-sm"></iconify-icon>
+                            </div>
+                            <div class="w-8 h-8 rounded bg-[#2A2D3A] border border-white/5 flex items-center justify-center">
+                                <iconify-icon icon="solar:crown-star-linear" class="text-gray-400 text-sm"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <div class="w-full bg-brand-teal/90 rounded text-center py-1.5 text-white text-[0.65rem] font-semibold flex justify-center items-center gap-1 mt-auto shadow-[0_0_10px_rgba(1,196,151,0.2)]">
+                            <iconify-icon icon="solar:stars-linear" class="text-xs"></iconify-icon> Generate
+                        </div>
+
+                        <!-- Floating Generated Asset -->
+                        <div class="absolute top-1/2 -right-6 w-24 h-24 bg-[#111318] rounded-xl border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(1,196,151,0.1)] z-10" style="transform: translateY(-50%);">
+                            <iconify-icon icon="solar:bell-bold" class="text-yellow-400 text-4xl"></iconify-icon>
+                            <div class="absolute -top-2 -right-2 w-6 h-6 bg-brand-teal rounded-full flex items-center justify-center shadow-lg border border-[#111318]">
+                                <iconify-icon icon="solar:stars-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Raster to Vector -->
+            <div class="feature-card group rounded-3xl p-[1px] bg-gradient-to-b from-white/10 via-white/5 to-transparent hover:from-brand-teal/30 hover:to-transparent transition-all duration-500" style="background-image: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);">
+                <div class="bg-brand-card rounded-3xl h-full p-8 flex flex-col relative overflow-hidden backdrop-blur-xl">
+                    <!-- Icon -->
+                    <div class="w-10 h-10 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center mb-6 shadow-inner">
+                        <iconify-icon icon="solar:layers-minimalistic-linear" class="text-brand-teal text-xl"></iconify-icon>
+                    </div>
+
+                    <!-- Copy -->
+                    <h3 class="text-xl font-semibold tracking-tight text-white mb-3">Raster to Vector for Figma</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Transform raster images into scalable vector graphics effortlessly with the Raster to Vector feature in the LottieFiles for Figma plugin.
+                    </p>
+
+                    <!-- Graphic Representation -->
+                    <div class="mt-auto h-44 bg-[#1E212B] rounded-2xl border border-white/5 relative shadow-2xl flex flex-col group-hover:-translate-y-1 transition-transform duration-500 ease-out overflow-hidden">
+                        <!-- Figma Plugin Header -->
+                        <div class="flex items-center justify-between px-3 py-2 border-b border-white/5 bg-[#15171E]/50">
+                            <div class="flex items-center gap-1">
+                                <div class="w-3 h-3 bg-brand-teal rounded flex items-center justify-center">
+                                    <iconify-icon icon="solar:leaf-bold" class="text-white text-[0.4rem]"></iconify-icon>
+                                </div>
+                                <span class="text-[0.65rem] font-medium text-gray-300">LottieFiles</span>
+                            </div>
+                            <iconify-icon icon="solar:close-circle-linear" class="text-gray-500 text-xs"></iconify-icon>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="flex justify-between px-3 py-1.5 border-b border-white/5 text-[0.55rem] text-gray-500">
+                            <span>Discover</span>
+                            <span>Workspaces</span>
+                            <span>Export</span>
+                            <span class="text-white font-medium border-b border-white pb-[1px]">Tools</span>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div class="flex-1 flex flex-col items-center justify-center p-4 text-center relative">
+                            <h4 class="text-xs font-semibold text-white mb-1">AI Raster to Vector</h4>
+                            <p class="text-[0.55rem] text-gray-500 mb-3">Convert raster images to vector graphics effortlessly.</p>
+
+                            <!-- Drag & Drop Zone -->
+                            <div class="w-full border border-dashed border-gray-600 rounded-lg py-4 flex flex-col items-center justify-center bg-[#15171E]/50 relative">
+                                <iconify-icon icon="solar:gallery-add-linear" class="text-gray-400 text-lg mb-1"></iconify-icon>
+                                <span class="text-[0.6rem] text-gray-400">Select an image from your design</span>
+
+                                <!-- Fake cursor interacting -->
+                                <div class="absolute bottom-1 right-8 animate-pulse text-brand-teal drop-shadow-lg z-20">
+                                    <iconify-icon icon="solar:mouse-minimalistic-bold" class="text-lg rotate-[-20deg]"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Action Button -->
+        <button class="cta-button mt-16 bg-brand-teal text-white font-medium text-sm px-6 py-3 rounded-full hover:bg-[#00E5AA] transition-all duration-300 shadow-[0_4px_20px_rgba(1,196,151,0.2)] hover:shadow-[0_4px_25px_rgba(1,196,151,0.4)] flex items-center gap-2 transform hover:-translate-y-0.5">
+            Learn more about AI features
+            <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+        </button>
+
+    </div>
+
+    <!-- Blinking Cursor Keyframe for Graphic 2 -->
+    <style>
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+
+    <!-- Interactions and Animations Script -->
+    <script>
+        // 1. WebGL Background Setup (Three.js)
+        const initWebGL = () => {
+            const container = document.getElementById('webgl-container');
+            const scene = new THREE.Scene();
+
+            // Camera
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 15;
+
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1200;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                // Spread particles in a wide subtle field
+                posArray[i] = (Math.random() - 0.5) * 40;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.03,
+                color: '#01C497',
+                transparent: true,
+                opacity: 0.25,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Mouse interaction setup
+            let mouseX = 0;
+            let mouseY = 0;
+            document.addEventListener('mousemove', (event) => {
+                mouseX = event.clientX / window.innerWidth - 0.5;
+                mouseY = event.clientY / window.innerHeight - 0.5;
+            });
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // Slow rotation
+                particlesMesh.rotation.y = elapsedTime * 0.02;
+                particlesMesh.rotation.x = elapsedTime * 0.01;
+
+                // Subtle parallax on mouse move
+                camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 2 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Resize handling
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // 2. GSAP Animations
+        const initGSAP = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Infinite Marquee
+            const marqueeInner = document.querySelectorAll('.marquee-inner');
+            gsap.to(marqueeInner, {
+                xPercent: -100,
+                repeat: -1,
+                duration: 25,
+                ease: "none"
+            });
+
+            // Cards Stagger Animation
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#cards-container",
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+
+            tl.fromTo(".feature-card",
+                { y: 60, opacity: 0, scale: 0.95 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.15, ease: "power3.out" }
+            )
+            .fromTo(".cta-button",
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
+                "-=0.4"
+            );
+        };
+
+        // Initialize scripts on load
+        window.onload = () => {
+            initWebGL();
+            initGSAP();
+        };
+    </script>
+</body>
+</html>

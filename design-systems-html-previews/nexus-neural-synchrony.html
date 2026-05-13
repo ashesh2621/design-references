@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus // Neural Synchrony</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#030303',
+                        synapse: '#a855f7',
+                        surface: '#0f0f0f'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-void text-neutral-400 font-sans min-h-screen overflow-hidden relative select-none antialiased">
+
+    <!-- Layer 0: Neural Network WebGL System -->
+    <canvas id="webgl-canvas" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-70"></canvas>
+
+    <!-- Layer 1: Atmospheric Background Systems -->
+    <div class="fixed inset-0 z-0 pointer-events-none mix-blend-overlay opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 32px 32px;"></div>
+
+    <!-- Central Atmospheric Glow -->
+    <div class="fixed inset-0 z-0 flex items-center justify-center pointer-events-none">
+        <div class="w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_60%)] blur-3xl rounded-full"></div>
+    </div>
+
+    <!-- Layer 2: Structural Framed Grid Layout -->
+    <div class="fixed inset-0 pointer-events-none z-10 flex items-center justify-center p-6 md:p-12 lg:p-24">
+        <div class="relative w-full max-w-7xl h-full border border-white/[0.02]">
+            <!-- Interior Guide Rails -->
+            <div class="absolute inset-y-0 left-[25%] border-l border-white/[0.02]"></div>
+            <div class="absolute inset-y-0 right-[25%] border-l border-white/[0.02]"></div>
+            <div class="absolute inset-x-0 top-[30%] border-t border-white/[0.02]"></div>
+            <div class="absolute inset-x-0 bottom-[30%] border-t border-white/[0.02]"></div>
+
+            <!-- Computational Corner Brackets -->
+            <div class="absolute -top-px -left-px w-6 h-6 border-t border-l border-white/10"></div>
+            <div class="absolute -top-px -right-px w-6 h-6 border-t border-r border-white/10"></div>
+            <div class="absolute -bottom-px -left-px w-6 h-6 border-b border-l border-white/10"></div>
+            <div class="absolute -bottom-px -right-px w-6 h-6 border-b border-r border-white/10"></div>
+        </div>
+    </div>
+
+    <!-- Global Watermark Title -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-10">
+        <h1 class="text-6xl md:text-8xl lg:text-9xl tracking-tight text-white font-medium uppercase mix-blend-overlay opacity-[0.03] select-none">
+            SYNAPSE
+        </h1>
+    </div>
+
+    <!-- Top Navigation (Pill-shaped) -->
+    <header class="fixed top-8 inset-x-0 z-50 flex justify-center pointer-events-auto">
+        <nav class="flex items-center gap-6 px-6 py-3 rounded-full bg-surface/70 backdrop-blur-2xl border border-white/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]">
+            <div class="flex items-center gap-2 pr-6 border-r border-white/10">
+                <iconify-icon icon="solar:brain-linear" stroke-width="1.5" class="text-synapse text-lg"></iconify-icon>
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-white drop-shadow-[0_1px_1px_rgba(0,0,0,1)]">Neuro.Link</span>
+            </div>
+            <button class="text-xs font-mono tracking-widest text-neutral-400 hover:text-white transition-colors">Pathways</button>
+            <button class="text-xs font-mono tracking-widest text-neutral-400 hover:text-white transition-colors">Cortex</button>
+            <button class="text-xs font-mono tracking-widest text-neutral-400 hover:text-white transition-colors">Synapses</button>
+            <div class="pl-4">
+                <div class="w-2 h-2 rounded-full bg-synapse shadow-[0_0_12px_rgba(168,85,247,0.8)] animate-pulse"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Interactive Scatter Scene -->
+    <main id="scene" class="relative w-full max-w-7xl mx-auto h-screen flex items-center justify-center z-20 pointer-events-none" style="perspective: 1200px;">
+
+        <!-- Module 1: Cognitive Load (Far Left) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 pointer-events-auto opacity-0" data-x="-380" data-y="-60" data-r="-3" data-depth="0.4">
+            <div class="group relative transition-transform duration-700 ease-out hover:scale-[1.02]">
+                <!-- Border Gradient Shell -->
+                <div class="p-px rounded-[20px] bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_20px_40px_-10px_rgba(0,0,0,0.9)]">
+                    <!-- Inner Skeuomorphic Surface -->
+                    <div class="w-64 h-80 rounded-[20px] bg-surface/90 backdrop-blur-2xl flex flex-col shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.8)] border border-white/[0.02] relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.08),transparent_60%)]"></div>
+
+                        <!-- Header -->
+                        <div class="px-5 pt-5 pb-3 border-b border-white/[0.05] relative z-10 flex justify-between items-center shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                            <span class="font-mono text-xs tracking-widest text-neutral-500 uppercase">COG.LOAD</span>
+                            <iconify-icon icon="solar:pulse-linear" stroke-width="1.5" class="text-neutral-400"></iconify-icon>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-5 flex-1 flex flex-col gap-4 relative z-10">
+                            <!-- Image Inlay -->
+                            <div class="w-full h-24 rounded-xl overflow-hidden border border-white/10 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)] relative">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_800w.jpg" alt="Abstract Data" class="w-full h-full object-cover mix-blend-luminosity opacity-60" style="filter: grayscale(1) sepia(1) hue-rotate(240deg) saturate(3) contrast(1.2);">
+                                <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <h3 class="text-lg font-medium text-white tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">Cerebral Hub</h3>
+                                <p class="text-xs font-light text-neutral-400 leading-relaxed">Routing threaded neural packets with minimal cognitive latency.</p>
+                            </div>
+
+                            <!-- Custom Slider UI -->
+                            <div class="mt-auto">
+                                <div class="flex justify-between items-end mb-1.5">
+                                    <span class="font-mono text-xs text-synapse">SYNCH</span>
+                                    <span class="font-mono text-xs text-white">92%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-black/60 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)] border border-white/5 overflow-hidden relative">
+                                    <div class="absolute top-0 left-0 h-full w-[92%] bg-gradient-to-r from-synapse/50 to-synapse rounded-full shadow-[0_0_8px_rgba(168,85,247,0.6)]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 2: Profile (Top Right) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 pointer-events-auto opacity-0" data-x="280" data-y="-140" data-r="4" data-depth="0.6">
+            <div class="group relative transition-transform duration-700 ease-out hover:scale-[1.02]">
+                <div class="p-px rounded-[20px] bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)]">
+                    <div class="w-60 p-5 rounded-[20px] bg-surface/95 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),inset_0_-2px_4px_rgba(0,0,0,0.6)] border border-transparent relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.03),transparent_70%)]"></div>
+
+                        <div class="flex items-center gap-4 relative z-10">
+                            <!-- Avatar Skeuomorphic Inset -->
+                            <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-b from-white/20 to-white/0 shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex-shrink-0">
+                                <div class="w-full h-full rounded-full overflow-hidden border border-black bg-black">
+                                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_800w.jpg" alt="Operator" class="w-full h-full object-cover mix-blend-luminosity opacity-80" style="filter: grayscale(1) sepia(1) hue-rotate(240deg) saturate(1.5);">
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-medium text-white tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,1)]">Dr. Aris Vane</h3>
+                                <p class="font-mono text-xs text-synapse tracking-widest uppercase mt-0.5">Lvl-4 Auth</p>
+                            </div>
+                        </div>
+
+                        <!-- Custom Toggle -->
+                        <div class="mt-5 pt-4 border-t border-white/[0.05] flex justify-between items-center relative z-10">
+                            <span class="font-mono text-xs text-neutral-400">PHASE LOCK</span>
+                            <div class="w-8 h-4 rounded-full bg-black/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)] border border-white/5 relative cursor-pointer group/toggle">
+                                <div class="absolute top-[1px] right-[1px] w-3 h-3 rounded-full bg-synapse shadow-[0_0_5px_rgba(168,85,247,0.8),inset_0_1px_1px_rgba(255,255,255,0.4)] transition-transform group-hover/toggle:scale-110"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 3: Primary Node (Center Main) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 pointer-events-auto opacity-0 z-30" data-x="-40" data-y="60" data-r="-1" data-depth="0.9">
+            <div class="group relative transition-transform duration-700 ease-out hover:scale-[1.01]">
+                <!-- High-Tier Border Shell -->
+                <div class="p-px rounded-[24px] bg-gradient-to-b from-synapse/40 via-white/10 to-transparent shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_-10px_rgba(168,85,247,0.15)] relative">
+                    <!-- Absolute glowing backdrop -->
+                    <div class="absolute inset-0 bg-synapse/20 blur-3xl -z-10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+
+                    <div class="w-80 p-6 rounded-[24px] bg-surface/95 backdrop-blur-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),inset_0_-2px_4px_rgba(0,0,0,0.9)] border border-white/[0.05] relative overflow-hidden flex flex-col gap-6">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.1),transparent_80%)] pointer-events-none"></div>
+
+                        <!-- L-Bracket Etchings inside -->
+                        <div class="absolute top-4 left-4 w-2 h-2 border-t border-l border-white/20"></div>
+                        <div class="absolute top-4 right-4 w-2 h-2 border-t border-r border-white/20"></div>
+                        <div class="absolute bottom-4 left-4 w-2 h-2 border-b border-l border-white/20"></div>
+                        <div class="absolute bottom-4 right-4 w-2 h-2 border-b border-r border-white/20"></div>
+
+                        <!-- Top row -->
+                        <div class="flex justify-between items-start relative z-10 px-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-black shadow-[inset_0_1px_2px_rgba(255,255,255,0.1),0_0_10px_rgba(168,85,247,0.2)] flex items-center justify-center border border-white/10">
+                                    <iconify-icon icon="solar:network-linear" stroke-width="1.5" class="text-synapse text-lg"></iconify-icon>
+                                </div>
+                                <span class="font-mono text-xs text-synapse tracking-[0.2em]">CORTEX_M9</span>
+                            </div>
+                            <div class="px-2 py-0.5 rounded border border-synapse/30 bg-synapse/10 text-xs font-mono text-white tracking-widest shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">SYNCHED</div>
+                        </div>
+
+                        <!-- Hero Image Deep Inset -->
+                        <div class="w-full h-32 rounded-xl bg-black border border-white/10 shadow-[inset_0_5px_15px_rgba(0,0,0,0.9)] overflow-hidden relative z-10">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/724142aa-44a6-48d3-9cf3-761e00d05b78_800w.jpg" alt="Structure" class="w-full h-full object-cover mix-blend-screen opacity-70" style="filter: grayscale(1) sepia(1) hue-rotate(240deg) saturate(3) brightness(0.9);">
+                            <!-- Scanline overlay -->
+                            <div class="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px] pointer-events-none opacity-30"></div>
+                        </div>
+
+                        <!-- Action -->
+                        <div class="relative z-10">
+                            <button class="w-full py-2.5 rounded-lg bg-white/5 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_6px_-1px_rgba(0,0,0,0.5)] hover:bg-white/10 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all flex items-center justify-center gap-2">
+                                <span class="font-sans font-medium text-sm text-white drop-shadow-md tracking-tight">Initiate Sync</span>
+                                <iconify-icon icon="solar:arrow-right-linear" class="text-neutral-400"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 4: Architecture Log (Bottom Left) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 pointer-events-auto opacity-0" data-x="-220" data-y="240" data-r="2" data-depth="0.7">
+            <div class="group relative transition-transform duration-700 ease-out hover:scale-[1.02]">
+                <div class="p-px rounded-[16px] bg-gradient-to-b from-white/10 via-white/5 to-transparent shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)]">
+                    <div class="w-60 p-4 rounded-[16px] bg-surface/90 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),inset_0_-1px_2px_rgba(0,0,0,0.8)] border border-transparent relative">
+                        <div class="flex justify-between items-start mb-3">
+                            <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-neutral-400 text-xl drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]"></iconify-icon>
+                            <span class="font-mono text-xs text-neutral-500 uppercase">Entry . 108</span>
+                        </div>
+                        <h4 class="text-sm font-medium text-white mb-1 drop-shadow-md tracking-tight">Synaptic Topology</h4>
+                        <p class="text-xs font-light text-neutral-400 leading-relaxed mb-4">Neural mesh stabilizing within nominal cognitive bounds across active sectors.</p>
+
+                        <!-- Checkbox custom -->
+                        <label class="flex items-center gap-3 cursor-pointer group/chk">
+                            <div class="w-4 h-4 rounded border border-white/20 bg-black/60 shadow-[inset_0_1px_2px_rgba(0,0,0,0.8)] flex items-center justify-center transition-colors group-hover/chk:border-synapse/50">
+                                <div class="w-2 h-2 rounded-sm bg-synapse shadow-[0_0_5px_rgba(168,85,247,0.8)] transition-transform scale-100 group-active/chk:scale-90"></div>
+                            </div>
+                            <span class="font-mono text-xs text-neutral-300">VERIFY HASH</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Module 5: Graph Asset (Right Center) -->
+        <article class="card-wrapper absolute top-1/2 left-1/2 pointer-events-auto opacity-0" data-x="180" data-y="120" data-r="-5" data-depth="0.5">
+            <div class="group relative transition-transform duration-700 ease-out hover:scale-[1.02]">
+                <div class="p-px rounded-[20px] bg-gradient-to-br from-white/10 to-transparent shadow-[0_15px_30px_-5px_rgba(0,0,0,0.9)]">
+                    <div class="w-52 h-52 rounded-[20px] bg-surface/80 backdrop-blur-md p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] border border-transparent">
+                        <div class="w-full h-full rounded-[16px] overflow-hidden relative border border-white/10 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)] group-hover:border-white/20 transition-colors">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/bfef5098-c30f-4cd9-b4ac-04b2673ab943_800w.jpg" alt="Abstract Asset" class="w-full h-full object-cover mix-blend-luminosity opacity-50 transition-opacity group-hover:opacity-70" style="filter: grayscale(1) sepia(1) hue-rotate(240deg) saturate(2);">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                            <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end">
+                                <div>
+                                    <div class="font-mono text-xs text-synapse mb-0.5 tracking-widest">NODE</div>
+                                    <div class="text-xs font-medium text-white tracking-tight">Engram.Schematic</div>
+                                </div>
+                                <div class="w-6 h-6 rounded-full bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+                                    <iconify-icon icon="solar:maximize-square-linear" class="text-white text-xs"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- WebGL & Interaction Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. Aura Isometric Visualization System ---
+            const canvas = document.getElementById('webgl-canvas');
+            const scene = new THREE.Scene();
+
+            // Strictly Orthographic Camera configuration
+            let d = 16;
+            let aspect = window.innerWidth / window.innerHeight;
+            const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 1, 1000);
+            camera.position.set(20, 20, 20); // Forced Isometric View
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const sceneGroup = new THREE.Group();
+            scene.add(sceneGroup);
+
+            // Lighting Setup
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            dirLight.position.set(10, 20, 10);
+            scene.add(dirLight);
+
+            const pointLight = new THREE.PointLight(0xa855f7, 2.0, 50); // Violet glow
+            pointLight.position.set(0, 4.5, 0);
+            sceneGroup.add(pointLight);
+
+            // Material Palette (Neural/Crystal Theme)
+            const matBase = new THREE.MeshStandardMaterial({ color: 0x0f0f0f, roughness: 0.8, metalness: 0.2 });
+            const matCore = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0xa855f7, emissiveIntensity: 0.8, roughness: 0.2 });
+            const matWireframe = new THREE.LineBasicMaterial({ color: 0x333333, transparent: true, opacity: 0.3 });
+            const matAccentLine = new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.4 });
+
+            function buildOrthogonalBlock(w, h, d, material, yPos) {
+                const group = new THREE.Group();
+                const geo = new THREE.BoxGeometry(w, h, d);
+                const mesh = new THREE.Mesh(geo, material);
+
+                const edges = new THREE.EdgesGeometry(geo);
+                const lines = new THREE.LineSegments(edges, matWireframe);
+
+                group.add(mesh);
+                group.add(lines);
+                group.position.y = yPos;
+                return group;
+            }
+
+            // Architecture Assembly (Abstract Node Structure)
+            const platform = buildOrthogonalBlock(16, 0.5, 16, matBase, 0.25);
+            sceneGroup.add(platform);
+
+            const gridHelper = new THREE.GridHelper(24, 24, 0xa855f7, 0x222222);
+            gridHelper.material.transparent = true;
+            gridHelper.material.opacity = 0.15;
+            gridHelper.position.y = 0.51;
+            sceneGroup.add(gridHelper);
+
+            const midStructure = buildOrthogonalBlock(8, 2, 8, matBase, 1.5);
+            sceneGroup.add(midStructure);
+
+            const topStructure = buildOrthogonalBlock(4, 3, 4, matBase, 4);
+            sceneGroup.add(topStructure);
+
+            // Logic Core Element (Octahedron for Crystal/Brain vibe)
+            const coreGeo = new THREE.OctahedronGeometry(1.5, 0);
+            const logicCoreMesh = new THREE.Mesh(coreGeo, matCore);
+            const logicCoreEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreGeo), matAccentLine);
+            const logicCore = new THREE.Group();
+            logicCore.add(logicCoreMesh);
+            logicCore.add(logicCoreEdges);
+            logicCore.position.y = 7;
+            sceneGroup.add(logicCore);
+
+            // Floating synaptic lines (Wireframe boxes)
+            for(let i=0; i<4; i++) {
+                const ringGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(10 + i*3, 0, 10 + i*3));
+                const ring = new THREE.LineSegments(ringGeo, matAccentLine);
+                ring.position.y = 1.5 + i*2;
+                sceneGroup.add(ring);
+            }
+
+            // Orbital Data Nodes
+            const nodesGroup = new THREE.Group();
+            sceneGroup.add(nodesGroup);
+            const nodes = [];
+
+            for(let i=0; i<12; i++) {
+                const angle = (i / 12) * Math.PI * 2;
+                const radius = 7 + Math.random() * 4;
+                const nodeGeo = new THREE.OctahedronGeometry(0.3, 0);
+                const nodeMesh = new THREE.Mesh(nodeGeo, matCore);
+
+                const nodeEdges = new THREE.LineSegments(new THREE.EdgesGeometry(nodeGeo), matAccentLine);
+                nodeMesh.add(nodeEdges);
+
+                nodeMesh.position.set(Math.cos(angle)*radius, 2 + Math.random()*6, Math.sin(angle)*radius);
+                nodesGroup.add(nodeMesh);
+
+                nodes.push({
+                    mesh: nodeMesh,
+                    baseY: nodeMesh.position.y,
+                    offset: Math.random() * Math.PI * 2
+                });
+            }
+
+            sceneGroup.position.y = -4; // Center structure vertically
+
+            // --- 2. Pointer & Animation Loop ---
+            const domCards = document.querySelectorAll('.card-wrapper');
+            let time = 0;
+            let mouseX = 0, mouseY = 0;
+            let targetMouseX = 0, targetMouseY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                targetMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            window.addEventListener('resize', () => {
+                aspect = window.innerWidth / window.innerHeight;
+                camera.left = -d * aspect;
+                camera.right = d * aspect;
+                camera.top = d;
+                camera.bottom = -d;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                const sceneDom = document.getElementById('scene');
+                const scale = Math.min(1, window.innerWidth / 1100); // Mobile scaling
+                gsap.set(sceneDom, { scale: scale });
+            });
+            window.dispatchEvent(new Event('resize'));
+
+            gsap.ticker.add(() => {
+                time += 0.01;
+
+                mouseX += (targetMouseX - mouseX) * 0.05;
+                mouseY += (targetMouseY - mouseY) * 0.05;
+
+                // Sync Emissive Pulse
+                const pulse = (Math.sin(time * 2.5) + 1) * 0.5;
+                matCore.emissiveIntensity = 0.4 + pulse * 0.6;
+                pointLight.intensity = 1.0 + pulse * 1.5;
+
+                // Core rotation
+                logicCore.rotation.y = time * 0.5;
+                logicCore.rotation.z = Math.sin(time * 0.5) * 0.2;
+
+                // Orbital Drift & Breathing
+                sceneGroup.rotation.y = Math.sin(time * 0.3) * 0.1;
+                nodesGroup.rotation.y += 0.002;
+
+                // Node Behavior (Bouncing)
+                nodes.forEach(node => {
+                    node.mesh.position.y = node.baseY + Math.sin(time * 1.5 + node.offset) * 1.0;
+                    node.mesh.rotation.y += 0.02;
+                    node.mesh.rotation.x += 0.01;
+                });
+
+                // Subtle Isometric Camera Drift
+                camera.position.x = 20 + mouseX * 2.0;
+                camera.position.z = 20 + mouseY * 2.0;
+                camera.lookAt(0, 0, 0);
+
+                renderer.render(scene, camera);
+
+                // DOM Cards Parallax
+                domCards.forEach((card, i) => {
+                    const bx = parseFloat(card.dataset.x);
+                    const by = parseFloat(card.dataset.y);
+                    const br = parseFloat(card.dataset.r);
+                    const depth = parseFloat(card.dataset.depth);
+
+                    const floatY = Math.sin(time * 1.1 + i) * 10 * depth;
+                    const floatX = Math.cos(time * 0.7 + i) * 5 * depth;
+                    const floatR = Math.sin(time + i) * 1.0 * depth;
+
+                    const pX = mouseX * 50 * depth;
+                    const pY = -mouseY * 50 * depth;
+
+                    const rotX = mouseY * 8 * depth;
+                    const rotY = mouseX * 8 * depth;
+
+                    gsap.set(card, {
+                        xPercent: -50,
+                        yPercent: -50,
+                        x: bx + pX + floatX,
+                        y: by + pY + floatY,
+                        rotationZ: br + floatR,
+                        rotationX: rotX,
+                        rotationY: rotY,
+                        transformOrigin: "center center"
+                    });
+                });
+            });
+
+            // --- 3. Entrance Animation Sequences ---
+            const tl = gsap.timeline({ delay: 0.1 });
+
+            tl.fromTo('.border-white\\/\\[0\\.02\\] > div, .border-white\\/\\[0\\.1\\]',
+                { opacity: 0 },
+                { opacity: 1, duration: 1.5, stagger: 0.05, ease: "power2.inOut" }, 0
+            );
+
+            tl.fromTo(domCards,
+                { y: "+=50", opacity: 0, scale: 0.9 },
+                {
+                    y: "-=50",
+                    opacity: 1,
+                    scale: 1,
+                    duration: 1.4,
+                    stagger: 0.12,
+                    ease: "power3.out",
+                    onStart: function() {
+                        gsap.set(this.targets()[0], { clearProps: "y,scale" });
+                    }
+                }, 0.4
+            );
+        });
+    </script>
+</body>
+</html>

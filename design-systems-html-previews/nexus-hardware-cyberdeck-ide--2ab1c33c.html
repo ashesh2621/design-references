@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Hardware - Cyberdeck IDE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0a0a0c] text-neutral-200 font-sans antialiased relative min-h-screen selection:bg-neutral-800 selection:text-white pb-32">
+
+    <!-- Container Lines Background Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex justify-center overflow-hidden">
+        <div class="w-full max-w-7xl h-full relative border-x border-white/[0.04]">
+            <!-- Vertical middle lines -->
+            <div class="absolute left-1/3 top-0 bottom-0 w-px bg-white/[0.04]"></div>
+            <div class="absolute right-1/3 top-0 bottom-0 w-px bg-white/[0.04]"></div>
+
+            <!-- Corner Squares -->
+            <div class="absolute top-24 -left-[3px] w-1.5 h-1.5 border border-white/10 bg-[#0a0a0c]"></div>
+            <div class="absolute top-24 -right-[3px] w-1.5 h-1.5 border border-white/10 bg-[#0a0a0c]"></div>
+            <div class="absolute bottom-24 -left-[3px] w-1.5 h-1.5 border border-white/10 bg-[#0a0a0c]"></div>
+            <div class="absolute bottom-24 -right-[3px] w-1.5 h-1.5 border border-white/10 bg-[#0a0a0c]"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-32 flex flex-col items-center">
+
+        <!-- Header Text -->
+        <div class="text-center mb-16 max-w-2xl">
+            <h1 class="text-3xl sm:text-5xl tracking-tight font-semibold text-white mb-6 masked-reveal">
+                Hardware optimized for the new decentralized web.
+            </h1>
+            <p class="text-sm sm:text-base text-neutral-400 masked-reveal">
+                Interact with quantum nodes and neural clusters directly from a tactile, standalone interface. No cloud dependency required.
+            </p>
+        </div>
+
+        <!-- Cyberdeck Chassis (Hero) -->
+        <div class="relative w-full max-w-[380px] h-[740px] rounded-[24px] p-6 flex flex-col gap-4 shrink-0 mx-auto transition-transform hover:scale-[1.01] duration-700 ease-out"
+             style="background: linear-gradient(145deg, #f0f0f2, #e5e5e8); box-shadow: inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -2px 5px rgba(0,0,0,0.05), inset -1px 0 3px rgba(0,0,0,0.02), inset 1px 0 3px rgba(255,255,255,0.5), 0 30px 60px rgba(0,0,0,0.5), 0 15px 25px rgba(0,0,0,0.3), 0 4px 10px rgba(0,0,0,0.1);">
+
+            <!-- Screen Module -->
+            <div class="h-[340px] bg-[#121212] rounded-xl p-3 relative"
+                 style="box-shadow: inset 0 4px 12px rgba(0,0,0,0.8), inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 1px rgba(255,255,255,0.6);">
+                <div class="w-full h-full bg-[#0a0a0c] rounded-md relative overflow-hidden"
+                     style="box-shadow: inset 0 0 10px rgba(0,0,0,1), 0 1px 0 rgba(255,255,255,0.1);">
+
+                    <!-- WebGL Canvas -->
+                    <canvas id="crt-canvas" class="absolute inset-0 w-full h-full z-10 opacity-80"></canvas>
+
+                    <!-- CRT Overlay Pattern -->
+                    <div class="absolute inset-0 z-20 pointer-events-none"
+                         style="background: repeating-linear-gradient(to bottom, transparent 0px, transparent 1px, rgba(0,0,0,0.25) 1px, rgba(0,0,0,0.25) 2px), radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.6) 100%); box-shadow: inset 0 0 40px rgba(0,0,0,0.8);"></div>
+
+                    <!-- Glare Effect -->
+                    <div class="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] pointer-events-none z-40"
+                         style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.08) 40%, rgba(255,255,255,0) 41%, rgba(255,255,255,0) 100%); transform: rotate(-10deg);"></div>
+
+                    <!-- IDE Content -->
+                    <div class="absolute inset-0 z-30 p-4 flex flex-col mix-blend-screen"
+                         style="font-family: 'JetBrains Mono', monospace; color: #e0ffff; text-shadow: 0 0 4px rgba(224, 255, 255, 0.4);">
+
+                        <!-- Header -->
+                        <div class="flex justify-between text-xs uppercase tracking-tight border-b border-[#e0ffff]/40 pb-1 mb-3 text-[#e0ffff]/60">
+                            <span>NEXUS.BOOT_SEQ</span>
+                            <span>TENSOR_NODE: IDLE</span>
+                        </div>
+
+                        <!-- Body (Code) -->
+                        <div class="flex-1 text-xs leading-relaxed overflow-hidden relative">
+                            <div id="code-content" class="absolute top-0 w-full transition-transform duration-100 ease-linear">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="mt-auto text-xs flex items-center gap-2 pt-2 border-t border-[#e0ffff]/40">
+                            <span id="ai-status">WAITING FOR INPUT</span>
+                            <span id="cursor" class="inline-block w-1.5 h-3 bg-[#e0ffff] align-middle"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mid Band (Speaker & Status) -->
+            <div class="flex justify-between items-center px-2 h-6">
+                <!-- Speaker Grill -->
+                <div class="w-[120px] h-4 opacity-70"
+                     style="background-image: radial-gradient(#a3a3a8 30%, transparent 35%); background-size: 4px 4px; background-position: 0 0; -webkit-mask-image: linear-gradient(to right, black, black); mask-image: linear-gradient(to right, black, black);"></div>
+
+                <!-- Status LED -->
+                <div class="flex items-center gap-2 text-[10px] text-neutral-500 font-semibold tracking-tight">
+                    MIC
+                    <div id="mic-led" class="w-1.5 h-1.5 rounded-full bg-neutral-800 transition-all duration-200"
+                         style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);"></div>
+                </div>
+            </div>
+
+            <!-- Control Deck -->
+            <div class="flex-1 flex flex-col gap-5">
+
+                <!-- Main Controls Row -->
+                <div class="flex justify-center items-center gap-6 h-[90px]">
+                    <!-- Side Btn Left -->
+                    <div class="w-11 h-7 rounded-full flex justify-center items-center text-xs font-semibold text-[#555558] cursor-pointer transition-all duration-75 active:translate-y-[2px] active:shadow-[0_1px_2px_rgba(0,0,0,0.1),inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                         style="background: linear-gradient(to bottom, #fcfcfc, #e8e8ea); box-shadow: 0 3px 5px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.8), inset 0 -1px 1px rgba(0,0,0,0.05);">CMD</div>
+
+                    <!-- Knob Assembly -->
+                    <div class="relative w-[86px] h-[86px] rounded-full flex justify-center items-center bg-[#e0e0e0]"
+                         style="box-shadow: inset 0 3px 6px rgba(0,0,0,0.15), inset 0 -2px 4px rgba(255,255,255,0.7), 0 1px 1px rgba(255,255,255,1);">
+
+                        <!-- Rotator -->
+                        <div id="scroll-knob" class="absolute w-[76px] h-[76px] rounded-full bg-[#e4e4e6] cursor-grab active:cursor-grabbing">
+                            <div class="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#999]"
+                                 style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 1px rgba(255,255,255,0.8);"></div>
+                        </div>
+
+                        <!-- Lighting -->
+                        <div class="absolute top-[5px] left-[5px] w-[76px] h-[76px] rounded-full pointer-events-none z-10"
+                             style="background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.15) 100%); box-shadow: 5px 10px 15px rgba(0,0,0,0.15), 0 2px 5px rgba(0,0,0,0.1), inset 1px 2px 2px rgba(255,255,255,0.8), inset -1px -2px 3px rgba(0,0,0,0.1);"></div>
+
+                        <!-- Center Button -->
+                        <div id="ai-btn" class="absolute w-[42px] h-[42px] rounded-full bg-[#f0f0f2] z-20 flex justify-center items-center cursor-pointer transition-all duration-100 active:scale-95"
+                             style="box-shadow: 0 4px 8px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -1px 2px rgba(0,0,0,0.1);">
+                            <div id="ai-ring" class="w-[26px] h-[26px] rounded-full border-2 border-[#e6392b] opacity-80 transition-all duration-100"
+                                 style="box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Side Btn Right -->
+                    <div class="w-11 h-7 rounded-full flex justify-center items-center text-xs font-semibold text-[#555558] cursor-pointer transition-all duration-75 active:translate-y-[2px] active:shadow-[0_1px_2px_rgba(0,0,0,0.1),inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                         style="background: linear-gradient(to bottom, #fcfcfc, #e8e8ea); box-shadow: 0 3px 5px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.8), inset 0 -1px 1px rgba(0,0,0,0.05);">RUN</div>
+                </div>
+
+                <!-- Keyboard Container -->
+                <div id="keyboard" class="grid grid-cols-10 gap-y-1.5 gap-x-1 mt-auto select-none">
+                    <!-- Keys will be populated by JS to keep HTML clean while maintaining inline styles -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Content Section (Features & Border Gradients) -->
+        <div class="mt-40 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+
+            <!-- Feature Card 1 -->
+            <div class="relative p-[1px] rounded-2xl bg-gradient-to-b from-white/10 to-transparent overflow-hidden group masked-reveal">
+                <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="h-full w-full bg-neutral-950/80 backdrop-blur-md rounded-[15px] p-8 flex flex-col items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                        <iconify-icon icon="solar:cpu-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <div>
+                        <h3 class="text-lg tracking-tight font-semibold text-white mb-2">Quantum Compute</h3>
+                        <p class="text-sm text-neutral-400 leading-relaxed">Local processing units offload heavy cryptographic operations instantly, without latency loops.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Card 2 -->
+            <div class="relative p-[1px] rounded-2xl bg-gradient-to-b from-white/10 to-transparent overflow-hidden group masked-reveal">
+                <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="h-full w-full bg-neutral-950/80 backdrop-blur-md rounded-[15px] p-8 flex flex-col items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                        <iconify-icon icon="solar:network-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <div>
+                        <h3 class="text-lg tracking-tight font-semibold text-white mb-2">Seamless Interop</h3>
+                        <p class="text-sm text-neutral-400 leading-relaxed">Direct mesh integration with primary nodes. Send and receive encrypted packets natively.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- 1. Cursor Blink Animation ---
+        document.getElementById('cursor').animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 1000, iterations: Infinity, easing: 'steps(2, end)' }
+        );
+
+        // --- 2. Keyboard Setup ---
+        const keys = [
+            'Q','W','E','R','T','Y','U','I','O','P',
+            'A','S','D','F','G','H','J','K','L','/',
+            { t: '⇧', mod: true }, 'Z','X','C','V','B','N','M','.', { t: '⌫', mod: true },
+            { t: 'FN', mod: true }, { t: 'CTL', mod: true }, { t: 'ALT', mod: true },
+            { t: 'SPACE', space: true },
+            { t: 'SYM', mod: true }, { t: '↵', mod: true }, { t: '▶', mod: true }
+        ];
+
+        const kbContainer = document.getElementById('keyboard');
+        const baseKeyClass = "h-[22px] rounded-t-[4px] rounded-b-[8px] flex justify-center items-center text-[9px] font-semibold cursor-pointer transition-transform duration-75 active:translate-y-[1.5px] active:scale-[0.98] active:bg-[linear-gradient(to_bottom,#eaeaea,#dcdcdc)] active:shadow-[0_0.5px_1px_rgba(0,0,0,0.1),inset_0_2px_3px_rgba(0,0,0,0.15),inset_0_1px_1px_rgba(255,255,255,0.3)]";
+        const standardStyle = "background: linear-gradient(to bottom, #fcfcfc 0%, #e8e8ea 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.12), 0 1px 1px rgba(0,0,0,0.08), inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px 1px rgba(0,0,0,0.05); color: #555558;";
+        const modStyle = "background: linear-gradient(to bottom, #e2e2e5 0%, #d4d4d8 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.12), 0 1px 1px rgba(0,0,0,0.08), inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px 1px rgba(0,0,0,0.05); color: #444;";
+
+        let kbHTML = '';
+        keys.forEach(key => {
+            const isObj = typeof key === 'object';
+            const label = isObj ? (key.t === 'SPACE' ? '' : key.t) : key;
+            const isSpace = isObj && key.space;
+            const isMod = isObj && key.mod;
+            const styleStr = isMod ? modStyle : standardStyle;
+            const spanClass = isSpace ? 'col-span-4 rounded-md' : '';
+
+            kbHTML += `<div class="${baseKeyClass} ${spanClass}" style="${styleStr}">${label}</div>`;
+        });
+        kbContainer.innerHTML = kbHTML;
+
+        // --- 3. Code Content Population ---
+        const codeText = `
+<span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">async def</span> <span class="text-[#a1d6ff]">init_tensor</span>(freq):
+    core = QuantumCore()
+    <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">await</span> core.bind({
+        'band': freq,
+        'secure': <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">True</span>
+    })
+
+    <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">if</span> core.status == <span class="text-[#f0e68c]">'LOCKED'</span>:
+        System.out(<span class="text-[#f0e68c]">'NODE SECURE'</span>)
+        <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">return</span> core.stream()
+    <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">else</span>:
+        <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">raise</span> Exception(<span class="text-[#f0e68c]">'SYNC_FAIL'</span>)
+
+<span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">def</span> <span class="text-[#a1d6ff]">parse_stream</span>(buffer):
+    out = []
+    <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">for</span> byte <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">in</span> buffer:
+        out.append(byte ^ 0xFF)
+    <span class="text-white font-semibold drop-shadow-[0_0_6px_#fff]">return</span> out
+
+NODE_MEM = 0x8F9A
+        `.trim().split('\n');
+
+        const codeContainer = document.getElementById('code-content');
+        codeText.forEach((line, index) => {
+            const div = document.createElement('div');
+            const num = (index + 1).toString().padStart(2, '0');
+            div.innerHTML = `<span class="opacity-40 mr-3 select-none">${num}</span>${line || ' '}`;
+            codeContainer.appendChild(div);
+        });
+
+        // --- 4. Knob & Scroll Logic ---
+        const knob = document.getElementById('scroll-knob');
+        let currentRotation = 0;
+        let isDragging = false;
+        let startY = 0;
+        let startRot = 0;
+
+        const lineHeight = 18;
+        const maxScroll = -(codeText.length * lineHeight) + 160;
+
+        const updateKnob = (clientY) => {
+            const deltaY = startY - clientY;
+            currentRotation = startRot + (deltaY * 2);
+            knob.style.transform = `rotate(${currentRotation}deg)`;
+
+            let scrollY = currentRotation * 0.5;
+            if (scrollY > 0) scrollY = 0;
+            if (scrollY < maxScroll) scrollY = maxScroll;
+            codeContainer.style.transform = `translateY(${scrollY}px)`;
+        };
+
+        knob.addEventListener('mousedown', (e) => {
+            isDragging = true; startY = e.clientY; startRot = currentRotation;
+        });
+        window.addEventListener('mousemove', (e) => { if(isDragging) updateKnob(e.clientY); });
+        window.addEventListener('mouseup', () => isDragging = false);
+
+        knob.addEventListener('touchstart', (e) => {
+            isDragging = true; startY = e.touches[0].clientY; startRot = currentRotation;
+        }, {passive: true});
+        window.addEventListener('touchmove', (e) => {
+            if(isDragging) updateKnob(e.touches[0].clientY);
+        }, {passive: true});
+        window.addEventListener('touchend', () => isDragging = false);
+
+        // --- 5. Button Logic ---
+        const aiBtn = document.getElementById('ai-btn');
+        const aiRing = document.getElementById('ai-ring');
+        const aiStatus = document.getElementById('ai-status');
+        const micLed = document.getElementById('mic-led');
+
+        const pressBtn = () => {
+            aiRing.style.background = '#e6392b';
+            aiRing.style.opacity = '1';
+            aiRing.style.boxShadow = '0 0 10px #e6392b';
+            micLed.style.background = '#e6392b';
+            micLed.style.boxShadow = 'inset 0 1px 1px rgba(0,0,0,0.2), 0 0 8px #e6392b, 0 1px 0 rgba(255,255,255,0.5)';
+            aiStatus.innerText = 'LISTENING...';
+            aiStatus.style.color = '#fff';
+        };
+        const releaseBtn = () => {
+            aiRing.style.background = 'transparent';
+            aiRing.style.opacity = '0.8';
+            aiRing.style.boxShadow = 'inset 0 1px 2px rgba(0,0,0,0.1)';
+            micLed.style.background = '#262626';
+            micLed.style.boxShadow = 'inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5)';
+            aiStatus.innerText = 'PROCESSING DATA...';
+            setTimeout(() => {
+                aiStatus.innerText = 'WAITING FOR INPUT';
+                aiStatus.style.color = '#e0ffff';
+            }, 1500);
+        };
+
+        aiBtn.addEventListener('mousedown', pressBtn);
+        aiBtn.addEventListener('mouseup', releaseBtn);
+        aiBtn.addEventListener('mouseleave', () => { if(aiStatus.innerText === 'LISTENING...') releaseBtn(); });
+        aiBtn.addEventListener('touchstart', pressBtn, {passive: true});
+        aiBtn.addEventListener('touchend', releaseBtn, {passive: true});
+
+        // --- 6. WebGL Shader (Animated Lines) ---
+        function initWebGL() {
+            const canvas = document.getElementById('crt-canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return;
+
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            const vs = `
+                attribute vec2 a_position;
+                void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+            `;
+
+            const fs = `
+                precision mediump float;
+                uniform float u_time;
+                uniform vec2 u_resolution;
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    vec3 color = vec3(0.01, 0.02, 0.015);
+
+                    // Animated horizontal data lines
+                    float lineY = fract(st.y * 25.0 - u_time * 0.4);
+                    float glow = smoothstep(0.1, 0.0, lineY) * smoothstep(0.9, 1.0, lineY);
+                    color += vec3(0.2, 0.8, 0.8) * glow * 0.25;
+
+                    // Scanline hum
+                    float band = sin(st.y * 10.0 - u_time * 2.0) * 0.01;
+                    color += vec3(band);
+
+                    // Vignette
+                    float dist = distance(st, vec2(0.5));
+                    color *= smoothstep(0.8, 0.3, dist);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            }
+
+            const program = gl.createProgram();
+            gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vs));
+            gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fs));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+            const posLoc = gl.getAttribLocation(program, "a_position");
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLoc = gl.getUniformLocation(program, "u_time");
+            const resLoc = gl.getUniformLocation(program, "u_resolution");
+            gl.uniform2f(resLoc, canvas.width, canvas.height);
+
+            const startTime = Date.now();
+            function render() {
+                gl.uniform1f(timeLoc, (Date.now() - startTime) / 1000.0);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+        window.addEventListener('load', initWebGL);
+
+        // --- 7. GSAP Masked Reveal on Scroll ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.masked-reveal').forEach(el => {
+            // Split text by word, wrapping each in an overflow-hidden span
+            const words = el.innerText.split(' ');
+            el.innerHTML = '';
+            words.forEach(word => {
+                const outerSpan = document.createElement('span');
+                outerSpan.style.display = 'inline-block';
+                outerSpan.style.overflow = 'hidden';
+                outerSpan.style.verticalAlign = 'top';
+                outerSpan.style.marginRight = '0.25em';
+                outerSpan.style.paddingBottom = '0.1em'; // Prevent clipping bottom descenders
+
+                const innerSpan = document.createElement('span');
+                innerSpan.style.display = 'inline-block';
+                innerSpan.innerText = word;
+                innerSpan.style.transform = 'translateY(110%)';
+                innerSpan.classList.add('reveal-target');
+
+                outerSpan.appendChild(innerSpan);
+                el.appendChild(outerSpan);
+            });
+
+            gsap.to(el.querySelectorAll('.reveal-target'), {
+                y: '0%',
+                ease: 'power3.out',
+                duration: 0.8,
+                stagger: 0.02,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 90%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

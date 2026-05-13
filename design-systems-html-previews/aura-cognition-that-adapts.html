@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Cognition that Adapts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
+</head>
+<body style="font-family: 'Inter', sans-serif; background-color: #030303; color: #ffffff; margin: 0; overflow-x: hidden; background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 48px 48px;">
+
+    <!-- Structural Grid Frame -->
+    <div class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-7xl border-x border-white/5 pointer-events-none z-0">
+        <!-- Corner Squares -->
+        <div class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-[#030303]" style="border: 1px solid rgba(255,255,255,0.2);"></div>
+        <div class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-[#030303]" style="border: 1px solid rgba(255,255,255,0.2);"></div>
+        <div class="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-1.5 h-1.5 bg-[#030303]" style="border: 1px solid rgba(255,255,255,0.2);"></div>
+        <!-- Deleted the bottom-right dot per user request -->
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-8 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between w-full max-w-lg px-2 py-2 rounded-full backdrop-blur-xl shadow-2xl" style="background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,0.8)) padding-box, linear-gradient(90deg, rgba(255,255,255,0.05), rgba(16,185,129,0.3), rgba(6,182,212,0.3), rgba(255,255,255,0.05)) border-box; border: 1px solid transparent;">
+        <div class="flex items-center gap-2 pl-4">
+            <div class="flex items-center justify-center w-6 h-6 rounded-full" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+                <span class="text-xs font-semibold text-white" style="font-family: 'Geist', sans-serif !important;">A</span>
+            </div>
+            <span class="text-sm font-medium tracking-wide" style="font-family: 'Geist', sans-serif !important;">Aura</span>
+        </div>
+        <div class="flex items-center gap-6 pr-6 text-sm text-gray-300">
+            <a href="#" class="hover:text-white transition-colors" style="transition-duration: 300ms; font-family: 'Geist', sans-serif !important;">Ecosystem</a>
+            <a href="#" class="hover:text-white transition-colors" style="transition-duration: 300ms; font-family: 'Geist', sans-serif !important;">Tiers</a>
+            <a href="#" class="hover:text-white transition-colors" style="transition-duration: 300ms; font-family: 'Geist', sans-serif !important;">Access</a>
+        </div>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <main class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-12 w-full max-w-7xl mx-auto z-10">
+
+        <!-- Dynamic Background V-Bars Container -->
+        <div id="dynamic-bg" class="absolute inset-0 z-0 flex w-full h-full overflow-hidden opacity-90 pointer-events-none" style="mask-image: linear-gradient(to bottom, transparent 10%, black 50%, black 90%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 50%, black 90%, transparent 100%);">
+            <!-- Bars injected by JS -->
+        </div>
+
+        <!-- Content Container with Brackets -->
+        <div class="relative z-20 flex flex-col items-center w-full max-w-3xl mx-auto px-6 py-12">
+            <!-- L-Brackets -->
+            <div class="absolute top-0 left-0 w-6 h-6 border-t border-l border-white/20 pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-6 h-6 border-t border-r border-white/20 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-white/20 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-white/20 pointer-events-none"></div>
+
+            <!-- WebGL 3D Object Container -->
+            <div id="webgl-canvas" class="w-16 h-16 mb-8 relative rounded-full" style="box-shadow: 0 0 40px rgba(16,185,129,0.3), inset 0 0 20px rgba(6,182,212,0.2);"></div>
+
+            <h1 id="reveal-title" class="text-4xl md:text-5xl lg:text-7xl text-center mb-6 leading-tight drop-shadow-2xl font-light tracking-tight" style="font-family: 'Geist', sans-serif !important;">
+                <span class="inline-block overflow-hidden align-bottom pb-1"><span class="reveal-word inline-block">Cognition</span></span><br>
+                <span class="inline-block overflow-hidden align-bottom pb-1"><span class="reveal-word inline-block">that</span></span>
+                <span class="inline-block overflow-hidden align-bottom pb-1"><span class="reveal-word inline-block">Adapts.</span></span>
+            </h1>
+
+            <p class="text-sm md:text-base text-gray-400 text-center max-w-xl mb-10 leading-relaxed" style="font-family: 'Geist', sans-serif !important;">
+                Design, deploy, and refine with neural networks that mold to your specific ecosystem, naturally grasp intent, and elevate performance dynamically.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <button class="px-6 py-2.5 rounded-full text-sm font-medium text-black bg-white hover:bg-gray-100 transition-colors flex items-center gap-2" style="box-shadow: 0 4px 14px 0 rgba(255,255,255,0.25); font-family: 'Geist', sans-serif !important;">
+                    Initialize
+                </button>
+                <button class="px-6 py-2.5 rounded-full text-sm font-medium text-white transition-colors flex items-center gap-2" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'Geist', sans-serif !important;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+                    <iconify-icon icon="solar:play-linear" width="18" stroke-width="1.5"></iconify-icon>
+                    Watch Preview
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Dynamic V-Shape Background Bars ---
+        const bgContainer = document.getElementById('dynamic-bg');
+        const numBars = window.innerWidth > 768 ? 41 : 21; // More bars on desktop
+        const centerIndex = Math.floor(numBars / 2);
+        const bars = [];
+
+        for (let i = 0; i < numBars; i++) {
+            const barWrapper = document.createElement('div');
+            barWrapper.className = 'flex-1 h-full relative border-r border-white/5 last:border-0 overflow-hidden';
+
+            const distance = Math.abs(i - centerIndex);
+            // Create V shape: higher offset further from center
+            const baseTopOffset = 30 + (distance * (window.innerWidth > 768 ? 2.5 : 4));
+
+            const glow = document.createElement('div');
+            glow.className = 'absolute w-full left-0 right-0';
+            glow.style.height = '150vh';
+            glow.style.top = `${baseTopOffset}%`;
+            // Updated signature glowing gradient (Emerald & Cyan)
+            glow.style.background = 'linear-gradient(to bottom, rgba(3,3,3,1) 0%, rgba(16,185,129,0.7) 10%, rgba(255,255,255,0.9) 15%, rgba(6,182,212,0.8) 25%, rgba(3,3,3,1) 45%)';
+            glow.style.filter = 'blur(4px)';
+
+            barWrapper.appendChild(glow);
+            bgContainer.appendChild(barWrapper);
+
+            bars.push({ element: glow, baseTop: baseTopOffset, phase: distance * 0.2 });
+        }
+
+        // Simple animation loop for the background bars
+        let time = 0;
+        function animateBars() {
+            time += 0.02;
+            bars.forEach(bar => {
+                const wave = Math.sin(time + bar.phase) * 3; // Slight vertical oscillation
+                bar.element.style.top = `${bar.baseTop + wave}%`;
+            });
+            requestAnimationFrame(animateBars);
+        }
+        animateBars();
+
+
+        // --- WebGL 3D Object Setup ---
+        const container = document.getElementById('webgl-canvas');
+        const scene = new THREE.Scene();
+
+        // Perspective Camera
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.z = 4;
+
+        // Renderer with transparent background
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        // Geometry: Faceted Icosahedron
+        const geometry = new THREE.IcosahedronGeometry(1.2, 0);
+
+        // Material: Physically based, metallic, glowing
+        const material = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff,
+            metalness: 0.9,
+            roughness: 0.15,
+            emissive: 0x047857, // Deep emerald emissive
+            emissiveIntensity: 0.4,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.1,
+            flatShading: true // Gives the distinct faceted look
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+        scene.add(ambientLight);
+
+        // Dynamic key light to catch edges
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+
+        // Secondary colored light (Cyan)
+        const pointLight = new THREE.PointLight(0x06b6d4, 5, 10);
+        pointLight.position.set(-2, -2, 2);
+        scene.add(pointLight);
+
+        // Animation Loop for 3D object
+        const clock = new THREE.Clock();
+
+        function animateWebGL() {
+            requestAnimationFrame(animateWebGL);
+            const elapsedTime = clock.getElapsedTime();
+
+            // Subtle rotation
+            mesh.rotation.y = elapsedTime * 0.3;
+            mesh.rotation.x = elapsedTime * 0.15;
+
+            // Floating motion
+            mesh.position.y = Math.sin(elapsedTime * 2) * 0.1;
+
+            // Move the light slowly to highlight different facets
+            directionalLight.position.x = Math.sin(elapsedTime * 0.5) * 5;
+            directionalLight.position.z = Math.cos(elapsedTime * 0.5) * 5;
+
+            renderer.render(scene, camera);
+        }
+        animateWebGL();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            if (container) {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+        });
+
+        // --- GSAP ScrollTrigger Masked Reveal ---
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.fromTo(".reveal-word",
+            { y: "110%", rotation: 2, opacity: 0 },
+            {
+                y: "0%",
+                rotation: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: 0.1,
+                scrollTrigger: {
+                    trigger: "#reveal-title",
+                    start: "top 85%"
+                }
+            }
+        );
+    </script>
+</body>
+</html>

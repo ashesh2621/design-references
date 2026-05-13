@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+  <head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profitlane | Google Ads mit klarem Fokus</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+rel="stylesheet"
+/>
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; color: #0f172a; }
+/* Utility for smooth image loading */
+img { transition: opacity 0.3s ease; }
+img[loading] { opacity: 0; }
+img.loaded { opacity: 1; }
+/* Mobile Menu Animation */
+#mobile-menu {
+transition: all 0.3s ease-in-out;
+opacity: 0;
+transform: translateY(-10px);
+pointer-events: none;
+}
+#mobile-menu.active {
+opacity: 1;
+transform: translateY(0);
+pointer-events: auto;
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body
+    class="antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col"
+  >
+    <!-- Navigation aus Referenzcode (1:1 übernommen, aktiver Status auf Home angepasst) -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-sm shadow-slate-100/50 transition-all"
+    >
+      <div
+        class="w-full max-w-[1400px] mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-end md:justify-between relative"
+      >
+        <a
+          href="/"
+          class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:static md:transform-none flex items-center gap-2"
+        >
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/301a3742-f351-462d-8b7c-08afb1f017d1_1600w.png"
+            alt="Profitlane Logo"
+            class="md:h-14 cursor-pointer h-12 object-contain"
+            role="button"
+          />
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="/"
+            class="nav-link text-sm font-medium text-slate-900 hover:text-slate-900 transition-colors"
+          >
+            Home
+          </a>
+          <a
+            href="/leistungen"
+            class="nav-link hover:text-slate-900 transition-colors text-sm font-medium text-slate-500"
+          >
+            Leistungen
+          </a>
+          <a
+            href="/ueber-uns"
+            class="nav-link text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors"
+          >
+            Über uns
+          </a>
+          <a
+            href="/kontakt"
+            class="nav-link text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors"
+          >
+            Kontakt
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          class="md:hidden p-2 -mr-2 text-slate-600 hover:text-slate-900 transition-colors"
+          id="mobile-menu-btn"
+          aria-label="Menü öffnen"
+        >
+          <iconify-icon
+            icon="solar:hamburger-menu-linear"
+            width="24"
+            height="24"
+            style="stroke-width: 1.5;"
+          ></iconify-icon>
+        </button>
+      </div>
+
+      <!-- Mobile Nav Menu Overlay -->
+      <div
+        class="absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-sm px-6 py-6 flex-col gap-6 z-40 hidden text-center"
+        id="mobile-menu"
+      >
+        <a
+          href="/"
+          onclick="closeMobileMenu()"
+          class="text-base font-medium text-slate-700 hover:text-slate-900 block"
+        >
+          Startseite
+        </a>
+        <a
+          href="/leistungen"
+          onclick="closeMobileMenu()"
+          class="text-base font-medium text-slate-700 hover:text-slate-900 block"
+        >
+          Leistungen
+        </a>
+        <a
+          href="/ueber-uns"
+          onclick="closeMobileMenu()"
+          class="text-base font-medium text-slate-700 hover:text-slate-900 block"
+        >
+          Über uns
+        </a>
+        <a
+          href="/kontakt"
+          onclick="closeMobileMenu()"
+          class="text-base font-medium text-slate-700 hover:text-slate-900 block"
+        >
+          Kontakt
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-16 md:pt-20">
+      <!-- 1. Hero (Neu gestaltet) -->
+      <section
+        class="overflow-hidden flex md:pt-32 md:pb-28 lg:pt-10 lg:pb-15 bg-white pt-10 pr-6 pb-10 pl-6 relative items-center"
+      >
+        <!-- Dezentes Hintergrund-Highlight -->
+        <div
+          class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-50 via-white to-white pointer-events-none"
+        ></div>
+
+        <div
+          class="grid lg:grid-cols-2 lg:gap-12 w-full max-w-7xl mr-auto ml-auto relative gap-x-16 gap-y-16 items-center"
+        >
+          <!-- Links: Content -->
+          <div
+            class="flex flex-col items-center text-center lg:items-start lg:text-left z-10"
+          >
+            <!-- Eyebrow -->
+            <div
+              class="inline-flex items-center rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 bg-slate-50 border border-slate-200 mb-6 lg:mb-8"
+            >
+              Google Ads für Unternehmen und Agenturen
+            </div>
+
+            <!-- Headline -->
+            <h1
+              class="sm:text-5xl lg:text-[3.5rem] leading-[1.15] text-4xl font-medium text-slate-900 tracking-tight max-w-3xl mb-6"
+            >
+              Google Ads mit Struktur, Fokus und klarer Steuer
+            </h1>
+
+            <!-- Subheadline -->
+            <p
+              class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-8 max-w-2xl lg:max-w-xl"
+            >
+              Profitlane unterstützt Unternehmen und Agenturen dabei, Google Ads
+              sauber aufzusetzen, gezielt weiterzuentwickeln und als
+              verlässlichen Akquise-Kanal nutzbar zu machen.
+            </p>
+
+            <!-- Buttons -->
+            <div
+              class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-10 lg:mb-12"
+            >
+              <a
+                href="/kontakt"
+                class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors shadow-sm w-full sm:w-auto"
+              >
+                Erstgespräch anfragen
+              </a>
+              <a
+                href="/leistungen"
+                class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white border border-slate-200 text-slate-900 text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm w-full sm:w-auto"
+              >
+                Leistungen ansehen
+              </a>
+            </div>
+
+            <!-- Trust Points -->
+            <div
+              class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-sm text-slate-600 font-medium"
+            >
+              <div class="flex items-center gap-2">
+                <iconify-icon
+                  icon="solar:check-circle-linear"
+                  width="20"
+                  height="20"
+                  class="text-slate-400"
+                ></iconify-icon>
+                Saubere Kontostruktur
+              </div>
+              <div class="flex items-center gap-2">
+                <iconify-icon
+                  icon="solar:check-circle-linear"
+                  width="20"
+                  height="20"
+                  class="text-slate-400"
+                ></iconify-icon>
+                Klare Prioritäten
+              </div>
+              <div class="flex items-center gap-2">
+                <iconify-icon
+                  icon="solar:check-circle-linear"
+                  width="20"
+                  height="20"
+                  class="text-slate-400"
+                ></iconify-icon>
+                Laufende Optimierung
+              </div>
+            </div>
+          </div>
+
+          <!-- Rechts: Hochwertiges Visual / Dashboard Mockup -->
+          <div
+            class="w-full flex justify-center lg:justify-end relative z-10 px-4 sm:px-0 lg:pl-8"
+          >
+            <div
+              class="relative w-full max-w-[560px] aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] xl:aspect-[16/10]"
+            >
+              <!-- Hintergrund-Glow für Tiefe -->
+              <div
+                class="-inset-1 sm:-inset-4 sm:rounded-3xl transform lg:-rotate-2 bg-gradient-to-tr from-slate-100 to-slate-50 opacity-60 rounded-2xl absolute rotate-3 scale-105"
+              ></div>
+
+              <!-- Hauptfenster -->
+              <img
+                src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5b30f7c7-313c-42d1-a95d-d62913ffb872_1600w.png"
+                alt="Marketing Professional Analyzing Digital Analytics"
+                class="relative h-full w-full rounded-xl sm:rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.08)] border border-slate-200/60 object-cover"
+              />
+
+              <!-- Schwebendes Performance Element -->
+              <div
+                class="absolute -right-2 -bottom-4 sm:-right-6 sm:-bottom-6 bg-white py-2.5 px-3.5 sm:py-3 sm:px-4 rounded-xl shadow-[0_12px_30px_-10px_rgba(0,0,0,0.12)] border border-slate-100/80 flex items-center gap-3 z-20"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600"
+                >
+                  <iconify-icon
+                    icon="solar:graph-up-linear"
+                    width="18"
+                    height="18"
+                    class=""
+                  ></iconify-icon>
+                </div>
+                <div class="">
+                  <div
+                    class="text-[10px] sm:text-xs text-slate-500 font-medium mb-0.5 uppercase tracking-wider"
+                  >
+                    Performance
+                  </div>
+                  <div
+                    class="sm:text-base text-sm font-semibold text-slate-900"
+                  >
+                    +42% ROAS
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem / Einordnung -->
+      <section class="md:py-32 bg-slate-900 pt-24 pr-6 pb-24 pl-6">
+        <div class="flex flex-col text-center max-w-3xl mx-auto items-center">
+          <h2
+            class="text-2xl md:text-4xl font-medium tracking-tight text-white mb-6 md:mb-8"
+          >
+            Nicht jedes Konto scheitert am Budget
+          </h2>
+          <p
+            class="text-lg md:text-xl text-slate-300 font-normal leading-relaxed"
+          >
+            In vielen Fällen liegt das eigentliche Problem nicht im Werbedruck,
+            sondern in einer Kampagnenlogik, die nicht sauber aufgebaut ist.
+            Unklare Prioritäten, schwache Struktur oder falsche Steuerung sorgen
+            dafür, dass Konten zwar laufen, aber nicht belastbar funktionieren.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Arbeitsweise -->
+      <section class="py-24 md:py-32 px-6 bg-white">
+        <div
+          class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.5fr] gap-12 md:gap-20 items-start"
+        >
+          <h2
+            class="text-2xl md:text-3xl font-medium tracking-tight text-slate-900"
+          >
+            Wie Profitlane arbeitet
+          </h2>
+          <div class="flex flex-col gap-6">
+            <p
+              class="text-base md:text-lg text-slate-600 font-normal leading-relaxed"
+            >
+              Profitlane arbeitet bewusst fokussiert. Im Mittelpunkt stehen
+              keine unnötigen Zusatzleistungen, sondern eine klare
+              Kontostruktur, nachvollziehbare Entscheidungen und saubere
+              Umsetzung im Bereich Google Ads.
+            </p>
+            <p
+              class="text-base md:text-lg text-slate-600 font-normal leading-relaxed"
+            >
+              Ziel ist kein bloß aktives Konto, sondern ein Setup, das steuerbar
+              bleibt und sich sinnvoll weiterentwickeln lässt.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Leistungsfokus -->
+      <section class="py-24 md:py-32 px-6 bg-slate-900">
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-2xl md:text-4xl font-medium tracking-tight text-white mb-16 md:mb-20 text-center md:text-left"
+          >
+            Wobei Profitlane unterstützt
+          </h2>
+          <div class="grid sm:grid-cols-2 gap-x-12 gap-y-16">
+            <!-- Leistung 1 -->
+            <div class="">
+              <div
+                class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 mb-6"
+              >
+                <iconify-icon
+                  icon="solar:magnifer-linear"
+                  width="20"
+                  height="20"
+                  style="stroke-width: 1.5;"
+                ></iconify-icon>
+              </div>
+              <h3 class="text-xl font-medium tracking-tight text-white mb-3">
+                Google Ads Audit
+              </h3>
+              <p class="text-base text-slate-400 font-normal leading-relaxed">
+                Prüfung bestehender Konten auf strukturelle Schwächen,
+                Budgetverluste und die wichtigsten Hebel für bessere
+                Performance.
+              </p>
+            </div>
+
+            <!-- Leistung 2 -->
+            <div class="">
+              <div
+                class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 mb-6"
+              >
+                <iconify-icon
+                  icon="solar:ruler-pen-linear"
+                  width="20"
+                  height="20"
+                  style="stroke-width: 1.5;"
+                ></iconify-icon>
+              </div>
+              <h3 class="text-xl font-medium tracking-tight text-white mb-3">
+                Google Ads Setup
+              </h3>
+              <p class="text-base text-slate-400 font-normal leading-relaxed">
+                Sauberer Neuaufbau oder strukturierter Neustart, damit
+                Suchintention, Kampagnenlogik und Conversion-Ziel
+                zusammenpassen.
+              </p>
+            </div>
+
+            <!-- Leistung 3 -->
+            <div class="">
+              <div
+                class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 mb-6"
+              >
+                <iconify-icon
+                  icon="solar:graph-up-linear"
+                  width="20"
+                  height="20"
+                  style="stroke-width: 1.5;"
+                ></iconify-icon>
+              </div>
+              <h3 class="text-xl font-medium tracking-tight text-white mb-3">
+                Laufende Google Ads Betreuung
+              </h3>
+              <p class="text-base text-slate-400 font-normal leading-relaxed">
+                Kontinuierliche Weiterentwicklung bestehender Kampagnen mit
+                Blick auf Qualität, Steuerbarkeit und belastbare Ergebnisse.
+              </p>
+            </div>
+
+            <!-- Leistung 4 -->
+            <div class="">
+              <div
+                class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 mb-6"
+              >
+                <iconify-icon
+                  icon="solar:layers-minimalistic-linear"
+                  width="20"
+                  height="20"
+                  style="stroke-width: 1.5;"
+                ></iconify-icon>
+              </div>
+              <h3 class="text-xl font-medium tracking-tight text-white mb-3">
+                Meta Ads bei Bedarf
+              </h3>
+              <p class="text-base text-slate-400 font-normal leading-relaxed">
+                Ergänzende Unterstützung, wenn es für das jeweilige Setup
+                sinnvoll ist.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CTA -->
+      <section class="py-24 md:py-32 px-6 bg-slate-50">
+        <div class="max-w-2xl mx-auto text-center flex flex-col items-center">
+          <h2
+            class="text-2xl md:text-3xl font-medium tracking-tight text-slate-900 mb-6"
+          >
+            Lassen Sie uns prüfen, ob Profitlane zu Ihrer Situation passt
+          </h2>
+          <p
+            class="text-base md:text-lg text-slate-600 font-normal leading-relaxed mb-10"
+          >
+            In einem kurzen Gespräch klären wir, ob aktuell ein Audit, ein Setup
+            oder laufende Unterstützung sinnvoll ist.
+          </p>
+          <button
+            onclick="window.location.href='/kontakt'"
+            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors w-full sm:w-auto"
+          >
+            Erstgespräch anfragen
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer aus Referenzcode (1:1 übernommen) -->
+    <footer
+      class="md:py-12 bg-white border-slate-200 border-t mt-auto pt-8 pb-8"
+    >
+      <div
+        class="flex flex-col md:flex-row md:gap-6 max-w-7xl mr-auto ml-auto pr-6 pl-6 gap-x-4 gap-y-4 items-center justify-between"
+      >
+        <div
+          class="flex flex-col gap-2 items-center md:items-start text-center md:text-left"
+        >
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/301a3742-f351-462d-8b7c-08afb1f017d1_800w.png"
+            alt="Profitlane Logo"
+            class="opacity-100 h-12 object-contain grayscale"
+          />
+          <span class="sm:text-sm text-xs text-slate-500">
+            Fokussiertes Google Ads Management für Unternehmen und Agenturen.
+          </span>
+        </div>
+        <div class="flex gap-4 md:gap-6 text-xs sm:text-sm text-slate-400">
+          <a href="/impressum" class="hover:text-slate-900 transition-colors">
+            Impressum
+          </a>
+          <a href="/datenschutz" class="hover:text-slate-900 transition-colors">
+            Datenschutz
+          </a>
+          <a href="/agb" class="hover:text-slate-900 transition-colors">AGB</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript aus Referenzcode (1:1 übernommen) -->
+    <script>
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+          if (mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.remove('hidden');
+              mobileMenu.classList.add('flex');
+              setTimeout(() => mobileMenu.classList.add('active'), 10);
+          } else {
+              closeMobileMenu();
+          }
+      });
+
+      function closeMobileMenu() {
+          mobileMenu.classList.remove('active');
+          setTimeout(() => {
+              mobileMenu.classList.add('hidden');
+              mobileMenu.classList.remove('flex');
+          }, 300);
+      }
+    </script>
+  </body>
+</html>

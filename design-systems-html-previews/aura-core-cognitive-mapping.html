@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Core - Cognitive Mapping</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@100;400&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        background: '#030303',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-background text-white/90 font-sans h-screen w-full overflow-hidden flex justify-center items-center relative selection:bg-white/20 selection:text-white">
+
+    <!-- Background Environment -->
+    <div class="fixed inset-[-5%] w-[110vw] h-[110vh] z-0 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1534638286233-72a8f7713614?ixid=M3w3NTc5NzN8MHwxfHNlYXJjaHwzMnx8ZGFyayUyMGFic3RyYWN0fGVufDF8MHx8fDE3NzMzODMwMDV8MA&amp;ixlib=rb-4.1.0&amp;w=3840&amp;fit=max&amp;auto=format&amp;q=80'); background-size: cover; background-position: center; filter: blur(20px) brightness(0.15) saturate(1.1);"></div>
+
+    <!-- WebGL Canvas for Lines -->
+    <canvas id="webgl-canvas" class="fixed inset-0 w-full h-full z-[5] pointer-events-none opacity-60"></canvas>
+
+    <!-- Container Lines -->
+    <div class="fixed inset-0 pointer-events-none z-10 flex justify-center">
+        <div class="w-full max-w-[100rem] h-full border-x border-white/[0.04] relative">
+            <!-- Mini corner squares -->
+            <div class="absolute top-0 left-[-2px] w-1 h-1 bg-white/20"></div>
+            <div class="absolute top-0 right-[-2px] w-1 h-1 bg-white/20"></div>
+            <div class="absolute bottom-0 left-[-2px] w-1 h-1 bg-white/20"></div>
+            <div class="absolute bottom-0 right-[-2px] w-1 h-1 bg-white/20"></div>
+
+            <div class="absolute top-1/4 left-[-2px] w-1 h-px bg-white/20"></div>
+            <div class="absolute top-3/4 right-[-2px] w-1 h-px bg-white/20"></div>
+        </div>
+    </div>
+
+    <!-- Top OS Bar -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-6 py-2 px-6 rounded-full text-xs font-normal tracking-wide text-white/50" style="background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), inset 0 1px 0 0 rgba(255,255,255,0.05);">
+        <div class="text-white/90 flex items-center gap-2 font-medium">
+            <iconify-icon icon="solar:infinity-linear" class="text-sm"></iconify-icon>
+            Aura Core
+        </div>
+        <div>Environment Alpha</div>
+        <div class="font-mono text-white/30">v1.2.0_rc</div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="relative z-20 w-full max-w-[100rem] h-full grid lg:grid-cols-[17rem_1fr_24rem] gap-8 pt-24 pb-10 px-6 lg:px-10 overflow-y-auto lg:overflow-hidden hide-scrollbar" style="-ms-overflow-style: none; scrollbar-width: none;">
+
+        <!-- Left Sidebar -->
+        <aside class="h-max flex flex-col gap-8 py-8 px-6 rounded-2xl float-element" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.005) 100%); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); background-clip: padding-box; border: 1px solid transparent; border-image: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01)) 1;">
+
+            <!-- Menu Section 1 -->
+            <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center text-[0.65rem] uppercase tracking-[0.2em] text-white/30 font-medium mb-1 pl-1">
+                    <span>Neural Network</span>
+                    <iconify-icon icon="solar:add-linear"></iconify-icon>
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 text-sm text-white/90 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:folder-with-files-linear" class="text-white/50 text-base"></iconify-icon>
+                    Memory Nodes
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 pl-7 text-sm text-white/50 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:alt-arrow-right-linear" class="text-xs -ml-1"></iconify-icon>
+                    Logic Gates
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 pl-7 text-sm text-white/50 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xs -ml-1"></iconify-icon>
+                    Prompt Forge
+                </div>
+            </div>
+
+            <!-- Menu Section 2 -->
+            <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center text-[0.65rem] uppercase tracking-[0.2em] text-white/30 font-medium mb-1 pl-1">
+                    <span>Analytics</span>
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 text-sm text-white/90 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:chart-square-linear" class="text-white/50 text-base"></iconify-icon>
+                    Pattern Recognition
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 text-sm text-white/90 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:document-text-linear" class="text-white/50 text-base"></iconify-icon>
+                    Data Synthesis
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 text-sm text-white/90 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:shield-warning-linear" class="text-white/50 text-base"></iconify-icon>
+                    Anomaly Detection
+                </div>
+            </div>
+
+            <!-- Menu Section 3 -->
+            <div class="flex flex-col gap-3 mt-auto pt-8">
+                <div class="flex justify-between items-center text-[0.65rem] uppercase tracking-[0.2em] text-white/30 font-medium mb-1 pl-1">
+                    <span>Output Stage</span>
+                    <iconify-icon icon="solar:settings-linear"></iconify-icon>
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 text-sm text-white/90 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:cpu-linear" class="text-white/50 text-base"></iconify-icon>
+                    Render Pipeline
+                </div>
+                <div class="flex items-center gap-3 py-1.5 px-2 text-sm text-white/90 hover:bg-white/5 rounded-md cursor-pointer transition-colors">
+                    <iconify-icon icon="solar:database-linear" class="text-white/50 text-base"></iconify-icon>
+                    Export Manifest
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Stage -->
+        <section class="relative flex flex-col justify-center items-center min-h-[60vh] lg:min-h-full">
+
+            <!-- Floating Nodes Cluster -->
+            <div class="absolute inset-0 w-full h-full pointer-events-none hidden lg:block z-10">
+                <!-- Node 1 -->
+                <div class="floating-card absolute p-4 rounded-xl w-56 flex flex-col gap-3 pointer-events-auto shadow-[0_12px_32px_rgba(0,0,0,0.4)]" style="top: 15%; left: -5%; background: linear-gradient(#080808, #080808) padding-box, linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.02)) border-box; border: 1px solid transparent; backdrop-filter: blur(16px);">
+                    <div class="flex items-center gap-2 text-[0.65rem] text-white/50 uppercase tracking-widest">
+                        <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Data Stream
+                    </div>
+                    <div class="text-sm leading-relaxed text-white/90 line-clamp-3 font-light">
+                        "Ingesting raw telemetry from edge devices. Normalizing vector spaces for cognitive processing..."
+                    </div>
+                    <div class="font-mono text-[0.6rem] text-white/30 flex justify-between pt-2 border-t border-white/5 mt-1">
+                        <span>sys_log</span><span>23ms</span>
+                    </div>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="floating-card absolute p-4 rounded-xl w-56 flex flex-col gap-3 pointer-events-auto shadow-[0_12px_32px_rgba(0,0,0,0.4)]" style="bottom: 20%; left: 0%; background: linear-gradient(#080808, #080808) padding-box, linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.02)) border-box; border: 1px solid transparent; backdrop-filter: blur(16px); animation-delay: -3s;">
+                    <div class="flex items-center gap-2 text-[0.65rem] text-white/50 uppercase tracking-widest">
+                        <div class="w-1.5 h-1.5 rounded-full bg-purple-500"></div> Synthesis
+                    </div>
+                    <div class="text-sm leading-relaxed text-white/90 line-clamp-3 font-light">
+                        Cross-referencing behavioral patterns across 4 distinct datasets. Establishing consensus.
+                    </div>
+                    <div class="font-mono text-[0.6rem] text-white/30 flex justify-between pt-2 border-t border-white/5 mt-1">
+                        <span>node_worker</span><span>Active</span>
+                    </div>
+                </div>
+
+                <!-- Node 3 -->
+                <div class="floating-card absolute p-4 rounded-xl w-56 flex flex-col gap-3 pointer-events-auto shadow-[0_12px_32px_rgba(0,0,0,0.4)]" style="top: 25%; right: -10%; background: linear-gradient(#080808, #080808) padding-box, linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.02)) border-box; border: 1px solid transparent; backdrop-filter: blur(16px); animation-delay: -7s;">
+                    <div class="flex items-center gap-2 text-[0.65rem] text-white/50 uppercase tracking-widest">
+                        <div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Artifact
+                    </div>
+                    <div class="text-sm leading-relaxed text-white/90 line-clamp-3 font-light">
+                        Finalizing output matrix. Ready for human-in-the-loop validation sequence.
+                    </div>
+                    <div class="font-mono text-[0.6rem] text-white/30 flex justify-between pt-2 border-t border-white/5 mt-1">
+                        <span>export_mgr</span><span>Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="text-center max-w-2xl relative z-20 p-12 rounded-3xl" style="background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%);">
+                <h1 class="text-4xl lg:text-6xl font-light tracking-tight leading-[1.1] mb-6 inline-block" style="background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.5) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    <!-- Masked text spans inserted via JS -->
+                    <div class="masked-line overflow-hidden"><span class="masked-word inline-block transform translate-y-full">Map</span> <span class="masked-word inline-block transform translate-y-full">your</span> <span class="masked-word inline-block transform translate-y-full">thoughts.</span></div>
+                    <div class="masked-line overflow-hidden"><span class="masked-word inline-block transform translate-y-full">Synthesize</span> <span class="masked-word inline-block transform translate-y-full">data.</span></div>
+                    <div class="masked-line overflow-hidden"><span class="masked-word inline-block transform translate-y-full">Generate</span> <span class="masked-word inline-block transform translate-y-full">reality.</span></div>
+                </h1>
+
+                <p class="text-lg text-white/50 leading-relaxed mb-10 font-light max-w-lg mx-auto hero-subtext opacity-0">
+                    Transform raw inputs into structured cognitive models.<br>
+                    Aura Core aligns your unstructured data into connected intelligence.
+                </p>
+
+                <button class="hero-btn opacity-0 inline-flex items-center gap-2 py-3 px-6 rounded-full text-sm font-medium text-white transition-all hover:-translate-y-0.5" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(12px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);">
+                    Deploy Environment
+                    <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+                </button>
+            </div>
+        </section>
+
+        <!-- Right Sidebar (Operations) -->
+        <aside class="flex flex-col gap-6 h-full py-6 lg:overflow-y-auto hide-scrollbar float-element-reverse" style="-ms-overflow-style: none; scrollbar-width: none;">
+
+            <div class="flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.15em] text-white/30 after:content-[''] after:flex-grow after:h-px after:bg-gradient-to-r after:from-white/10 after:to-transparent mb-2">
+                Pipeline Status
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <!-- Step 1 -->
+                <div class="group p-4 rounded-xl transition-all duration-300 hover:bg-white/[0.03]" style="border: 1px solid transparent; hover:border-white/10;">
+                    <div class="font-mono text-[0.6rem] text-white/30 mb-2">01 — INGEST</div>
+                    <div class="text-sm font-medium text-white/90 mb-1">Capture Data Streams</div>
+                    <div class="text-xs text-white/50 leading-relaxed font-light">Connect endpoints or drop unstructured files. Aura captures and tokenizes inputs instantly.</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="group p-4 rounded-xl transition-all duration-300 hover:bg-white/[0.03]" style="border: 1px solid transparent; hover:border-white/10;">
+                    <div class="font-mono text-[0.6rem] text-white/30 mb-2">02 — PROCESS</div>
+                    <div class="text-sm font-medium text-white/90 mb-1">Algorithmic Assembly</div>
+                    <div class="text-xs text-white/50 leading-relaxed font-light">Autonomous agents map relationships, detect anomalies, and structure knowledge graphs.</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="group p-4 rounded-xl transition-all duration-300 hover:bg-white/[0.03]" style="border: 1px solid transparent; hover:border-white/10;">
+                    <div class="font-mono text-[0.6rem] text-white/30 mb-2">03 — OUTPUT</div>
+                    <div class="text-sm font-medium text-white/90 mb-1">Execute Actions</div>
+                    <div class="text-xs text-white/50 leading-relaxed font-light">Deploy synthesized models into production formats, triggers, or formatted documents.</div>
+                </div>
+            </div>
+
+            <div class="h-px bg-white/5 my-2"></div>
+
+            <div class="flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.15em] text-white/30 after:content-[''] after:flex-grow after:h-px after:bg-gradient-to-r after:from-white/10 after:to-transparent">
+                I/O Stream
+            </div>
+
+            <!-- I/O Demo Box -->
+            <div class="mt-2 rounded-xl overflow-hidden flex flex-col" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="flex justify-between py-2 px-3 text-[0.6rem] font-mono text-white/30 border-b border-white/5 bg-white/[0.02]">
+                    <span>TASK: CLST-89</span>
+                    <span class="text-emerald-400">SYNCED</span>
+                </div>
+
+                <div class="p-4 flex flex-col gap-4">
+                    <div class="flex items-center gap-3 p-3 rounded-lg border border-dashed border-white/10 bg-white/[0.02]">
+                        <iconify-icon icon="solar:programming-linear" class="text-white/50"></iconify-icon>
+                        <span class="text-xs text-white/90 font-mono tracking-tight">Init vector mapping...</span>
+                    </div>
+
+                    <div class="flex justify-center text-white/20">
+                        <iconify-icon icon="solar:arrow-down-linear" class="text-lg"></iconify-icon>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center justify-between py-2 px-3 rounded-md text-xs text-white/90 border-l-2 border-emerald-500" style="background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);">
+                            <span>Nodes Connected</span>
+                            <span class="font-mono text-[0.6rem] text-white/50">4,092</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 px-3 rounded-md text-xs text-white/90 border-l-2 border-emerald-500" style="background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);">
+                            <span>Latency Offset</span>
+                            <span class="font-mono text-[0.6rem] text-white/50">12ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Scripts for Animations & WebGL -->
+    <script>
+        // --- GSAP Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Masked Reveal for Hero Text
+        gsap.to(".masked-word", {
+            y: "0%",
+            duration: 1.2,
+            stagger: 0.1,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        gsap.to(".hero-subtext, .hero-btn", {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 1,
+            startAt: { y: 20 }
+        });
+
+        // Floating Animations
+        gsap.to(".float-element", {
+            y: -10,
+            duration: 6,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1
+        });
+
+        gsap.to(".float-element-reverse", {
+            y: 10,
+            duration: 7,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1
+        });
+
+        gsap.utils.toArray('.floating-card').forEach((card, i) => {
+            gsap.to(card, {
+                y: () => (i % 2 === 0 ? -15 : 15),
+                x: () => (i % 2 === 0 ? 5 : -5),
+                rotationZ: () => (i % 2 === 0 ? 1 : -1),
+                duration: 8 + i * 2,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1,
+                delay: i * -2
+            });
+        });
+
+        // --- WebGL Line Animation ---
+        const canvas = document.getElementById('webgl-canvas');
+        const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
+
+        if (gl) {
+            let width, height;
+            const resize = () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                gl.viewport(0, 0, width, height);
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Shaders
+            const vsSource = `
+                attribute vec2 a_position;
+                attribute float a_alpha;
+                varying float v_alpha;
+                void main() {
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                    v_alpha = a_alpha;
+                }
+            `;
+            const fsSource = `
+                precision mediump float;
+                varying float v_alpha;
+                void main() {
+                    gl_FragColor = vec4(1.0, 1.0, 1.0, v_alpha * 0.15);
+                }
+            `;
+
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            };
+
+            const program = gl.createProgram();
+            gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+            gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionLoc = gl.getAttribLocation(program, "a_position");
+            const alphaLoc = gl.getAttribLocation(program, "a_alpha");
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+
+            gl.enableVertexAttribArray(positionLoc);
+            gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 12, 0);
+
+            gl.enableVertexAttribArray(alphaLoc);
+            gl.vertexAttribPointer(alphaLoc, 1, gl.FLOAT, false, 12, 8);
+
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+            // Particle Setup
+            const numParticles = 80;
+            const maxDistance = 250;
+            const particles = Array.from({length: numParticles}, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5
+            }));
+
+            // Animation Loop
+            const render = () => {
+                gl.clearColor(0.0, 0.0, 0.0, 0.0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+
+                const vertices = [];
+
+                // Update positions
+                for (let i = 0; i < numParticles; i++) {
+                    let p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    // Connect lines
+                    for (let j = i + 1; j < numParticles; j++) {
+                        let p2 = particles[j];
+                        let dx = p.x - p2.x;
+                        let dy = p.y - p2.y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+
+                        if (dist < maxDistance) {
+                            let alpha = 1.0 - (dist / maxDistance);
+                            // Normalize to WebGL coordinates (-1 to 1)
+                            let x1 = (p.x / width) * 2 - 1;
+                            let y1 = (p.y / height) * -2 + 1;
+                            let x2 = (p2.x / width) * 2 - 1;
+                            let y2 = (p2.y / height) * -2 + 1;
+
+                            vertices.push(
+                                x1, y1, alpha,
+                                x2, y2, alpha
+                            );
+                        }
+                    }
+                }
+
+                if (vertices.length > 0) {
+                    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.DYNAMIC_DRAW);
+                    gl.drawArrays(gl.LINES, 0, vertices.length / 3);
+                }
+
+                requestAnimationFrame(render);
+            };
+
+            render();
+        }
+    </script>
+
+</body></html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Onboarding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @keyframes drift1 { 0% { transform: translate(0, 0); } 50% { transform: translate(2vw, 3vh); } 100% { transform: translate(0, 0); } }
+        @keyframes drift2 { 0% { transform: translate(0, 0); } 50% { transform: translate(-3vw, -2vh); } 100% { transform: translate(0, 0); } }
+        @keyframes drift3 { 0% { transform: translate(0, 0); } 50% { transform: translate(1vw, -4vh); } 100% { transform: translate(0, 0); } }
+        .blur-drift-1 { animation: drift1 15s ease-in-out infinite; }
+        .blur-drift-2 { animation: drift2 18s ease-in-out infinite; }
+        .blur-drift-3 { animation: drift3 20s ease-in-out infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 lg:p-8 relative text-[#2d2a26]" style="font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;">
+
+    <!-- Blurred Painted Wash Background (Warm Neutral) -->
+    <div class="fixed inset-0 z-[-1] bg-[#fbfaf8] overflow-hidden">
+        <div class="absolute top-[10%] left-[10%] w-[40vw] h-[40vw] bg-[#e8decb]/60 rounded-full mix-blend-multiply filter blur-[120px] blur-drift-1"></div>
+        <div class="absolute bottom-[10%] right-[10%] w-[40vw] h-[40vw] bg-[#dfd5c5]/50 rounded-full mix-blend-multiply filter blur-[120px] blur-drift-2"></div>
+        <div class="absolute top-[30%] left-[40%] w-[30vw] h-[30vw] bg-[#f0ebe1]/70 rounded-full mix-blend-multiply filter blur-[120px] blur-drift-3"></div>
+    </div>
+
+    <!-- Framed Application Shell -->
+    <div class="bg-[#fdfcfb] rounded-2xl w-full max-w-[1100px] flex flex-col lg:flex-row overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] border border-[#ece8e2]">
+
+        <!-- Left Panel: Form Section -->
+        <div class="bg-[#f6f4f0] w-full lg:w-[45%] p-8 lg:p-14 flex flex-col justify-center border-r border-[#ece8e2] relative z-10">
+
+            <div class="mb-8">
+                <!-- Soft Pattern Profile Badge -->
+                <div class="w-16 h-16 rounded-lg bg-white flex items-center justify-center mb-6 overflow-hidden border border-[#ece8e2] relative shadow-sm">
+                    <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, #e5e1d8 4px, #e5e1d8 8px);"></div>
+                </div>
+                <h1 class="text-2xl font-normal text-[#2d2a26] tracking-tight mb-1">Establish your profile</h1>
+                <p class="text-sm text-[#7d766d] font-light">Enter the professional registry</p>
+            </div>
+
+            <!-- Restrained Primary Action Button -->
+            <button class="w-full bg-[#2d2a26] rounded-md py-3 px-4 flex items-center justify-center gap-3 text-sm font-light text-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] hover:bg-[#1a1816] transition-colors">
+                <iconify-icon icon="flat-color-icons:google" class="text-xl"></iconify-icon>
+                Authenticate with Google
+            </button>
+
+            <div class="flex items-center gap-4 my-6">
+                <div class="h-px bg-[#e6e2db] flex-1"></div>
+                <span class="text-xs text-[#a09c96] font-light">or</span>
+                <div class="h-px bg-[#e6e2db] flex-1"></div>
+            </div>
+
+            <form class="space-y-4 flex-1">
+                <div class="mb-2" style="background: linear-gradient(180deg, #e6e2db, #f3f0eb, #ffffff); padding: 1px; border-radius: 0.5rem;">
+                    <input type="email" placeholder="Email Address" class="w-full bg-white rounded-md px-4 py-3 text-sm text-[#2d2a26] placeholder-[#a09c96] focus:outline-none focus:ring-2 focus:ring-[#e6e2db] border-none">
+                </div>
+
+                <div class="relative mb-2" style="background: linear-gradient(180deg, #e6e2db, #f3f0eb, #ffffff); padding: 1px; border-radius: 0.5rem;">
+                    <input type="password" placeholder="Password" class="w-full bg-white rounded-md px-4 py-3 text-sm text-[#2d2a26] placeholder-[#a09c96] focus:outline-none focus:ring-2 focus:ring-[#e6e2db] border-none pr-12">
+                    <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-[#a09c96] hover:text-[#7d766d]" aria-label="Toggle password visibility">
+                        <iconify-icon icon="solar:eye-linear" class="text-lg"></iconify-icon>
+                    </button>
+                </div>
+
+                <div class="relative" style="background: linear-gradient(180deg, #e6e2db, #f3f0eb, #ffffff); padding: 1px; border-radius: 0.5rem;">
+                    <input type="password" placeholder="Confirm Password" class="w-full bg-white rounded-md px-4 py-3 text-sm text-[#2d2a26] placeholder-[#a09c96] focus:outline-none focus:ring-2 focus:ring-[#e6e2db] border-none pr-12">
+                    <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-[#a09c96] hover:text-[#7d766d]" aria-label="Toggle password visibility">
+                        <iconify-icon icon="solar:eye-linear" class="text-lg"></iconify-icon>
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8">
+                <!-- Understated Accent CTA -->
+                <button class="w-full rounded-md py-3.5 text-white text-sm font-normal tracking-wide bg-[#8c8273] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05),0px_0px_0px_1px_rgba(140,130,115,0.2)] hover:bg-[#7a7164] transition-colors active:translate-y-[1px]">
+                    Initialize Account
+                </button>
+
+                <div class="mt-6 flex items-center justify-between">
+                    <p class="text-xs text-[#7d766d] font-light">Already registered?</p>
+                    <a href="#" class="bg-[#2d2a26] hover:bg-[#1a1816] text-white rounded-md py-2 px-4 text-xs font-normal shadow-sm transition-colors">Access</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Grid & Modular Information -->
+        <div class="bg-[#fdfcfb] w-full lg:w-[55%] p-8 lg:p-14 flex flex-col relative overflow-hidden">
+
+            <!-- Structural Header Logo -->
+            <div class="flex items-center gap-3 mb-12">
+                <div class="w-6 h-6 bg-[#2d2a26] rounded-sm overflow-hidden relative shadow-sm border border-[#1f1d1a] flex-shrink-0">
+                    <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.15) 2px, rgba(255,255,255,0.15) 4px);"></div>
+                </div>
+                <span class="font-normal tracking-tight text-[#2d2a26] text-lg">CoreNet</span>
+            </div>
+
+            <!-- Rigid Modular Presentation Grid (Marquee) -->
+            <div class="flex-1 flex flex-col items-center justify-center relative min-h-[350px] w-full overflow-hidden" style="-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+
+                <div class="flex marquee-track" style="gap: 12px; width: max-content;">
+                    <!-- Grid 1 -->
+                    <div class="grid grid-cols-4 gap-3 w-[320px] shrink-0 relative z-0 marquee-grid">
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eca707cc-a5b7-439a-b4fd-247f6106c2e1_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/77415a2e-dcbc-4748-a29d-fced4821881a_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c92852bb-a510-405a-85ab-ffa0fde136a4_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_3840w.webp" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                    </div>
+
+                    <!-- Grid 2 (Clone) -->
+                    <div class="grid grid-cols-4 gap-3 w-[320px] shrink-0 relative z-0 marquee-grid" aria-hidden="true">
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eca707cc-a5b7-439a-b4fd-247f6106c2e1_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/77415a2e-dcbc-4748-a29d-fced4821881a_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c92852bb-a510-405a-85ab-ffa0fde136a4_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_3840w.webp" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                    </div>
+
+                    <!-- Grid 3 (Clone) -->
+                    <div class="grid grid-cols-4 gap-3 w-[320px] shrink-0 relative z-0 marquee-grid" aria-hidden="true">
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2f563338-39fa-47ea-9761-658d4f3f84db_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eca707cc-a5b7-439a-b4fd-247f6106c2e1_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/77415a2e-dcbc-4748-a29d-fced4821881a_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c92852bb-a510-405a-85ab-ffa0fde136a4_1600w.jpg" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                            <div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#b5a999] rounded-full flex items-center justify-center border border-[#fdfcfb] shadow-sm z-10">
+                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-white text-xs"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md relative p-[1px]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0d868fef-f560-45ca-ab35-5dad4fc29059_3840w.webp" alt="Specialist" style="filter: grayscale(100%) sepia(15%) contrast(1.05) brightness(1.05); width: 100%; height: 100%; object-fit: cover; border-radius: 0.3rem;">
+                        </div>
+                        <div class="aspect-square border border-[#ece8e2] rounded-md"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Context -->
+            <div class="mt-8 pt-4">
+                <h2 class="text-xl font-normal tracking-tight text-[#2d2a26] mb-2">Become a verified specialist</h2>
+                <div class="text-sm text-[#7d766d] mb-6 leading-relaxed max-w-[90%] reveal-text">
+                    Complex initiatives require precision. You provide the clarity. Join an exclusive registry structured to resolve high-level operational challenges.
+                </div>
+
+                <!-- Logos Row -->
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-normal text-[#948f87]">
+                    <div class="flex items-center gap-1.5"><iconify-icon icon="solar:star-fall-linear" class="text-lg"></iconify-icon> Aura Base</div>
+                    <div class="flex items-center gap-1.5"><iconify-icon icon="solar:planet-linear" class="text-lg"></iconify-icon> Nova Scope</div>
+                    <div class="flex items-center gap-1.5"><iconify-icon icon="solar:code-circle-linear" class="text-lg"></iconify-icon> Zenith Core</div>
+                    <div class="flex items-center gap-1.5"><iconify-icon icon="solar:heart-pulse-linear" class="text-lg"></iconify-icon> Apex</div>
+                    <div class="flex items-center gap-1.5"><iconify-icon icon="solar:box-minimalistic-linear" class="text-lg"></iconify-icon> Weave</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- GSAP Masked Text Reveal ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        function splitTextToWords() {
+            const elements = document.querySelectorAll('.reveal-text');
+            elements.forEach(el => {
+                const text = el.innerText;
+                const words = text.split(' ');
+                el.innerHTML = '';
+                words.forEach(word => {
+                    const mask = document.createElement('span');
+                    mask.className = 'mr-1';
+                    mask.style.display = 'inline-block';
+                    mask.style.overflow = 'hidden';
+                    mask.style.verticalAlign = 'top';
+
+                    const inner = document.createElement('span');
+                    inner.className = 'word-inner';
+                    inner.style.display = 'inline-block';
+                    inner.style.transform = 'translateY(100%)';
+                    inner.innerText = word;
+
+                    mask.appendChild(inner);
+                    el.appendChild(mask);
+                });
+            });
+        }
+
+        splitTextToWords();
+
+        gsap.to('.word-inner', {
+            y: '0%',
+            duration: 0.8,
+            ease: 'power3.out',
+            stagger: 0.02,
+            scrollTrigger: {
+                trigger: '.reveal-text',
+                start: 'top 90%',
+            }
+        });
+
+        // --- Looping Image Marquee Animation ---
+        gsap.to('.marquee-track', {
+            x: "-332px", // Moves exactly one grid width (320px) + gap (12px) to loop perfectly
+            duration: 8,
+            ease: "none",
+            repeat: -1
+        });
+
+        // --- Looping Squares Animation (applied to each grid independently to maintain stagger order) ---
+        document.querySelectorAll('.marquee-grid').forEach(grid => {
+            gsap.to(grid.querySelectorAll('.aspect-square'), {
+                opacity: 0.4,
+                scale: 0.96,
+                duration: 1.5,
+                yoyo: true,
+                repeat: -1,
+                stagger: {
+                    each: 0.1,
+                    grid: [4, 4],
+                    from: "center"
+                },
+                ease: "sine.inOut"
+            });
+        });
+    </script>
+</body>
+</html>

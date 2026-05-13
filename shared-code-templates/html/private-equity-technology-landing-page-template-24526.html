@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#050505] text-[#828179] antialiased scroll-smooth">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLX — Secondary Liquidity & Portfolio Intelligence</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..700&family=Geist+Mono:wght@300..500&display=swap" rel="stylesheet">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Iconify -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+:root {
+--bg-color: #050505;
+--surface: #0a0a0a;
+--surface-elevated: #111111;
+--border: #1f1f1e;
+--text-primary: #f5f5f0;
+--text-secondary: #828179;
+--accent: #d4b87a;
+--accent-glow: rgba(212, 184, 122, 0.15);
+}
+body {
+font-family: 'DM Sans', sans-serif;
+font-weight: 400;
+background-color: var(--bg-color);
+color: var(--text-secondary);
+}
+.font-mono-custom {
+font-family: 'Geist Mono', monospace;
+font-weight: 300;
+}
+/* Tech Background Grain */
+body::before {
+content: "";
+position: fixed;
+inset: 0;
+opacity: 0.04;
+z-index: 50;
+pointer-events: none;
+mix-blend-mode: color-dodge;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+/* WebGL / Canvas Container */
+#hero-canvas {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 0;
+opacity: 0.8;
+}
+/* Swiss Tech Chamfered Buttons */
+.btn-swiss {
+position: relative;
+background-color: transparent;
+color: var(--accent);
+border: 1px solid var(--border);
+clip-path: polygon(0.75rem 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%, 0 0.75rem);
+transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+overflow: hidden;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+z-index: 1;
+}
+.btn-swiss::before {
+content: '';
+position: absolute;
+inset: 0;
+background-color: var(--accent);
+z-index: -1;
+clip-path: polygon(0.75rem 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%, 0 0.75rem);
+transform: scaleX(0);
+transform-origin: right;
+transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-swiss::after {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 50%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transform: skewX(-20deg);
+z-index: 2;
+}
+.btn-swiss:hover {
+color: var(--bg-color);
+border-color: var(--accent);
+}
+.btn-swiss:hover::before {
+transform: scaleX(1);
+transform-origin: left;
+}
+.btn-swiss:hover::after {
+animation: scanline 0.8s ease-out;
+}
+@keyframes scanline {
+0% { left: -100%; }
+100% { left: 200%; }
+}
+.btn-ghost-swiss {
+clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% 100%, 0.75rem 100%, 0 calc(100% - 0.75rem));
+border: 1px solid var(--border);
+color: var(--text-primary);
+position: relative;
+overflow: hidden;
+transition: border-color 0.3s ease;
+}
+.btn-ghost-swiss:hover {
+border-color: var(--text-secondary);
+}
+/* Technical Badges */
+.tech-badge {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.25rem 0.5rem;
+border: 1px solid var(--border);
+background: rgba(10,10,10,0.8);
+backdrop-filter: blur(4px);
+}
+.blinking-dot {
+width: 4px;
+height: 4px;
+background-color: var(--accent);
+border-radius: 50%;
+animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+/* Marquee Animation */
+@keyframes marquee {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+display: inline-block;
+white-space: nowrap;
+animation: marquee 40s linear infinite;
+}
+/* Scroll Reveal Animations */
+.reveal-group .reveal-marker,
+.reveal-group .reveal-heading,
+.reveal-group .reveal-content {
+opacity: 0;
+transform: translateY(1.5rem);
+transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-group.is-visible .reveal-marker { opacity: 1; transform: translateY(0); }
+.reveal-group.is-visible .reveal-heading { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
+.reveal-group.is-visible .reveal-content { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+/* Tech Nav Links */
+.nav-link {
+position: relative;
+padding-bottom: 0.25rem;
+}
+.nav-link::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 1px;
+background-color: var(--accent);
+transform: scaleX(0);
+transform-origin: right;
+transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after {
+transform: scaleX(1);
+transform-origin: left;
+}
+/* High Fidelity Glass Panels */
+.glass-panel {
+background: linear-gradient(135deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.95) 100%);
+backdrop-filter: blur(12px);
+border: 1px solid var(--border);
+box-shadow: 0 1rem 3rem rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+/* Custom Input */
+input, select, textarea {
+background-color: var(--surface);
+border: 1px solid var(--border);
+color: var(--text-primary);
+border-radius: 0;
+transition: all 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: var(--accent);
+box-shadow: 0 0 0 1px var(--accent-glow);
+}
+/* Market Bar */
+.market-bar-fill {
+width: 0%;
+transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Utilities */
+.text-balance { text-wrap: balance; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* High-res image masks */
+.img-mask-chamfer {
+clip-path: polygon(2rem 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%, 0 2rem);
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="relative overflow-x-hidden text-[clamp(0.875rem,1vw,1rem)] leading-[1.7] tracking-[-0.02em]">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-40 backdrop-blur-xl bg-[#050505]/70 border-b border-[#1f1f1e]">
+        <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="text-[#f5f5f0] text-[clamp(1.125rem,1.5vw,1.25rem)] font-medium tracking-tighter">VOLX</span>
+                <div class="h-4 w-[1px] bg-[#1f1f1e] hidden md:block"></div>
+                <div class="hidden md:flex items-center gap-2">
+                    <span class="blinking-dot"></span>
+                    <span class="font-mono-custom text-[0.625rem] tracking-[0.15em] text-[#d4b87a] mt-[2px]">SYS.ONLINE</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-[0.8125rem]">
+                <a href="#platform" class="nav-link text-[#828179] hover:text-[#f5f5f0] transition-colors duration-200" data-scramble>PLATFORM</a>
+                <a href="#intelligence" class="nav-link text-[#828179] hover:text-[#f5f5f0] transition-colors duration-200" data-scramble>INTELLIGENCE</a>
+                <a href="#secondary" class="nav-link text-[#828179] hover:text-[#f5f5f0] transition-colors duration-200" data-scramble>MARKET</a>
+                <a href="#access" class="btn-swiss px-6 py-2.5 font-mono-custom text-[0.6875rem] tracking-[0.05em] ml-4" data-scramble>INITIATE ACCESS</a>
+            </nav>
+            
+            <button class="md:hidden text-[#f5f5f0]">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="24" height="24"></iconify-icon>
+            </button>
+        </div>
+        
+        <!-- Technical Live Ticker -->
+        <div class="h-8 bg-[#0a0a0a] border-t border-[#1f1f1e] overflow-hidden flex items-center relative">
+            <div class="animate-marquee font-mono-custom text-[0.625rem] tracking-[0.15em] text-[#828179]">
+                <span class="mx-4">VOLX-EUR-II <span class="text-[#d4b87a] mx-2">/</span> NAV 2.34x <span class="text-[#d4b87a] mx-2">/</span> &Delta;Q3 +8.2%</span>
+                <span class="mx-4">SYS.LOAD: <span class="text-[#f5f5f0]">OPTIMAL</span></span>
+                <span class="mx-4">EXIT ALERT: KESSLER HLDG <span class="text-[#d4b87a] mx-2">/</span> Q2 2026 <span class="text-[#d4b87a] mx-2">/</span> ACC: 84.3%</span>
+                
+                <span class="mx-4">VOLX-EUR-II <span class="text-[#d4b87a] mx-2">/</span> NAV 2.34x <span class="text-[#d4b87a] mx-2">/</span> &Delta;Q3 +8.2%</span>
+                <span class="mx-4">SYS.LOAD: <span class="text-[#f5f5f0]">OPTIMAL</span></span>
+                <span class="mx-4">EXIT ALERT: KESSLER HLDG <span class="text-[#d4b87a] mx-2">/</span> Q2 2026 <span class="text-[#d4b87a] mx-2">/</span> ACC: 84.3%</span>
+                
+                <span class="mx-4">VOLX-EUR-II <span class="text-[#d4b87a] mx-2">/</span> NAV 2.34x <span class="text-[#d4b87a] mx-2">/</span> &Delta;Q3 +8.2%</span>
+                <span class="mx-4">SYS.LOAD: <span class="text-[#f5f5f0]">OPTIMAL</span></span>
+                <span class="mx-4">EXIT ALERT: KESSLER HLDG <span class="text-[#d4b87a] mx-2">/</span> Q2 2026 <span class="text-[#d4b87a] mx-2">/</span> ACC: 84.3%</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        
+        <!-- [SYS.000] HERO -->
+        <section id="hero" class="relative pt-32 pb-[clamp(6.25rem,10vw,10rem)] reveal-group overflow-hidden">
+            <!-- WebGL / Canvas Background -->
+            <canvas id="hero-canvas"></canvas>
+            
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 grid lg:grid-cols-[1.1fr_1fr] gap-16 min-h-[calc(100dvh-8rem)] items-center relative z-10">
+                
+                <div class="max-w-[35rem]">
+                    <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                        <iconify-icon icon="solar:cpu-bolt-linear" class="text-[#d4b87a]"></iconify-icon>
+                        [SYS&middot;000] // CORE_ARCHITECTURE
+                    </div>
+                    <h1 class="reveal-heading text-[#f5f5f0] text-[clamp(3.5rem,6.5vw,6.5rem)] font-light tracking-tighter leading-[0.95] mb-8 text-balance">
+                        Private equity <br/>structured <br/>for exit.
+                    </h1>
+                    <p class="reveal-content text-[clamp(1rem,1.2vw,1.125rem)] mb-10 text-[#828179] max-w-[28rem]">
+                        VOLX furnishes GPs and LPs with an institutional secondary market and AI-predicted exit topography. Engineered for entities managing $200M+.
+                    </p>
+                    <div class="reveal-content flex flex-wrap items-center gap-4 mb-10">
+                        <a href="#access" class="btn-swiss px-8 py-4 font-mono-custom text-[0.8125rem] tracking-[0.05em]" data-scramble>REQUEST_ACCESS</a>
+                        <button class="btn-ghost-swiss px-8 py-4 font-mono-custom text-[0.8125rem] tracking-[0.05em] bg-[#050505]" data-scramble>VIEW_TELEMETRY</button>
+                    </div>
+                    <div class="reveal-content grid grid-cols-3 gap-6 font-mono-custom text-[0.6875rem] text-[#828179] border-t border-[#1f1f1e] pt-6">
+                        <div>
+                            <div class="text-[#f5f5f0] text-lg mb-1">$<span data-count="2.47" data-format="currency-b">0</span>B</div>
+                            ASSETS_ANALYZED
+                        </div>
+                        <div>
+                            <div class="text-[#f5f5f0] text-lg mb-1"><span data-count="34">0</span></div>
+                            TIER-1_FIRMS
+                        </div>
+                        <div>
+                            <div class="text-[#d4b87a] text-lg mb-1"><span data-count="83.4" data-format="percent">0</span>%</div>
+                            PREDICTION_ACC
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High-Fidelity Dashboard Composite -->
+                <div class="reveal-content hidden lg:block relative h-[40rem]" style="transition-delay: 0.3s;">
+                    <!-- Base Architectural Image -->
+                    <div class="absolute inset-0 rounded-sm overflow-hidden img-mask-chamfer border border-[#1f1f1e]">
+                        <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1200&q=80" alt="Data Architecture" class="w-full h-full object-cover opacity-30 mix-blend-luminosity grayscale">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+                    </div>
+
+                    <!-- Floating Glass Terminal -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] glass-panel rounded-sm flex flex-col z-20 overflow-hidden">
+                        <!-- Terminal Header -->
+                        <div class="h-10 bg-[#0a0a0a]/80 border-b border-[#1f1f1e] flex items-center px-4 justify-between backdrop-blur-md">
+                            <div class="flex gap-2">
+                                <iconify-icon icon="solar:shield-check-linear" class="text-[#828179]"></iconify-icon>
+                                <span class="font-mono-custom text-[0.625rem] tracking-[0.1em] text-[#828179]">VOLX_TERM_OS // V.2.4</span>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <div class="w-1.5 h-1.5 bg-[#828179]"></div>
+                                <div class="w-1.5 h-1.5 bg-[#d4b87a]"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Grid Header -->
+                        <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] px-6 py-3 font-mono-custom text-[0.625rem] text-[#828179] border-b border-[#1f1f1e] bg-[#050505]/50">
+                            <div>ENTITY_ID</div>
+                            <div>CAPITAL_INV</div>
+                            <div>CURR_NAV</div>
+                            <div>IRR_TRAJ</div>
+                            <div>OPT_EXIT</div>
+                        </div>
+
+                        <!-- Data Rows -->
+                        <div class="flex-1 font-mono-custom text-[0.6875rem] bg-[#0a0a0a]/40">
+                            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] px-6 py-4 border-b border-[#1f1f1e]/50 text-[#828179]">
+                                <div class="text-[#f5f5f0]">Aeronautics Tech</div>
+                                <div>&euro;12.4M</div>
+                                <div>1.42x</div>
+                                <div>+14.2%</div>
+                                <div>Q4 2027</div>
+                            </div>
+                            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] px-6 py-4 border-b border-[#1f1f1e]/50 text-[#828179]">
+                                <div class="text-[#f5f5f0]">Vellamo Bio</div>
+                                <div>&euro;28.1M</div>
+                                <div>0.94x</div>
+                                <div>-2.1%</div>
+                                <div>HOLD</div>
+                            </div>
+                            
+                            <!-- Active Highlight Row -->
+                            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] px-6 py-5 bg-[#111111]/80 border-l-2 border-[#d4b87a] relative overflow-hidden shadow-[inset_0_0_20px_rgba(212,184,122,0.05)]">
+                                <div class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-[#d4b87a]/10 to-transparent pointer-events-none"></div>
+                                <div class="text-[#f5f5f0] relative z-10 flex items-center gap-2">
+                                    <iconify-icon icon="solar:target-linear" class="text-[#d4b87a]"></iconify-icon>
+                                    Kessler Hldgs
+                                </div>
+                                <div class="relative z-10 text-[#f5f5f0]">&euro;48.2M</div>
+                                <div class="relative z-10 text-[#d4b87a]">2.71x</div>
+                                <div class="relative z-10 text-[#d4b87a]">+28.4%</div>
+                                <div class="text-[#f5f5f0] relative z-10 flex items-center gap-2">
+                                    <span class="blinking-dot"></span>
+                                    Q2 2026
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] px-6 py-4 border-t border-[#1f1f1e]/50 text-[#828179]">
+                                <div class="text-[#f5f5f0]">Sentient Data</div>
+                                <div>&euro;18.5M</div>
+                                <div>1.15x</div>
+                                <div>+8.4%</div>
+                                <div>Q2 2029</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accoutrement Element -->
+                    <div class="absolute bottom-10 -right-6 glass-panel px-4 py-3 rounded-sm z-30 flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full border border-[#d4b87a] flex items-center justify-center relative">
+                            <div class="absolute inset-0 border border-[#d4b87a] rounded-full animate-ping opacity-20"></div>
+                            <iconify-icon icon="solar:radar-linear" class="text-[#d4b87a]"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-0.5">SIGNAL_DETECTED</div>
+                            <div class="font-mono-custom text-[0.6875rem] text-[#f5f5f0]">LIQUIDITY WINDOW ALIGNED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [SYS.001] PROBLEM -->
+        <section class="py-[clamp(6.25rem,10vw,10rem)] border-t border-[#1f1f1e] bg-[#050505] reveal-group relative">
+            <!-- Decorative Tech Grid -->
+            <div class="absolute top-0 right-0 w-1/3 h-full opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(#f5f5f0 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 grid md:grid-cols-[1.2fr_1fr] gap-24 items-start relative z-10">
+                <div class="max-w-[38rem]">
+                    <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                        [SYS&middot;001] // DIAGNOSTIC
+                    </div>
+                    <h2 class="reveal-heading text-[#f5f5f0] text-[clamp(2.25rem,4.5vw,4rem)] font-light tracking-tighter leading-[1.05] mb-8 text-balance">
+                        Your portfolio is illiquid by design. Not necessity.
+                    </h2>
+                    <p class="reveal-content text-[#828179] text-[clamp(1rem,1.2vw,1.125rem)]">
+                        Conventional PE infrastructure dictates that distributions are administered via archaic spreadsheet models. LPs endure protracted illiquidity that could be structurally bypassed quarters in advance. The consequence is quantified in carry and reputation.
+                    </p>
+                </div>
+                
+                <div class="reveal-content grid grid-cols-2 gap-y-16 gap-x-8">
+                    <div class="relative border-l border-[#1f1f1e] pl-6">
+                        <div class="absolute top-0 left-[-1px] w-[2px] h-4 bg-[#d4b87a]"></div>
+                        <div class="font-mono-custom text-[clamp(1.75rem,3.5vw,2.5rem)] text-[#f5f5f0] mb-2 tracking-tight"><span data-count="7.2">0</span><span class="text-[#828179] text-lg ml-1">yrs</span></div>
+                        <div class="text-[0.8125rem] uppercase tracking-wider text-[#828179]">Avg unmanaged hold</div>
+                    </div>
+                    <div class="relative border-l border-[#1f1f1e] pl-6">
+                        <div class="absolute top-0 left-[-1px] w-[2px] h-4 bg-[#d4b87a]"></div>
+                        <div class="font-mono-custom text-[clamp(1.75rem,3.5vw,2.5rem)] text-[#f5f5f0] mb-2 tracking-tight">$<span data-count="340" data-format="k">0</span><span class="text-[#828179] text-lg ml-1">K</span></div>
+                        <div class="text-[0.8125rem] uppercase tracking-wider text-[#828179]">Annual admin drag</div>
+                    </div>
+                    <div class="relative border-l border-[#1f1f1e] pl-6">
+                        <div class="absolute top-0 left-[-1px] w-[2px] h-4 bg-[#d4b87a]"></div>
+                        <div class="font-mono-custom text-[clamp(1.75rem,3.5vw,2.5rem)] text-[#f5f5f0] mb-2 tracking-tight"><span data-count="62">0</span><span class="text-[#828179] text-lg ml-1">%</span></div>
+                        <div class="text-[0.8125rem] uppercase tracking-wider text-[#828179]">LP Opacity Dissatisfaction</div>
+                    </div>
+                    <div class="relative border-l border-[#1f1f1e] pl-6">
+                        <div class="absolute top-0 left-[-1px] w-[2px] h-4 bg-[#d4b87a]"></div>
+                        <div class="font-mono-custom text-[clamp(1.75rem,3.5vw,2.5rem)] text-[#f5f5f0] mb-2 tracking-tight"><span data-count="18">0</span><span class="text-[#828179] text-lg ml-1">mo</span></div>
+                        <div class="text-[0.8125rem] uppercase tracking-wider text-[#828179]">Time reclaimed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [SYS.002] PLATFORM (High-Fidelity) -->
+        <section id="platform" class="py-[clamp(6.25rem,10vw,10rem)] border-t border-[#1f1f1e] bg-[#0a0a0a] reveal-group">
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6">
+                <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                    [SYS&middot;002] // OMNI_VISIBILITY
+                </div>
+                <h2 class="reveal-heading text-[#f5f5f0] text-[clamp(2.25rem,4.5vw,4rem)] font-light tracking-tighter leading-[1.05] mb-16 max-w-3xl">
+                    Singular interface. Absolute portfolio command.
+                </h2>
+
+                <div class="reveal-content grid lg:grid-cols-[2fr_1fr] gap-6">
+                    <!-- Photo-realistic Map Card -->
+                    <div class="glass-panel rounded-sm relative overflow-hidden group min-h-[450px]">
+                        <!-- Base Map Image -->
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="Cyber Server" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-screen transition-transform duration-1000 group-hover:scale-105">
+                        
+                        <!-- Overlay Gradients -->
+                        <div class="absolute inset-0 bg-[#050505]/60 mix-blend-multiply"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#050505] via-transparent to-[#d4b87a]/5"></div>
+                        
+                        <!-- Abstract Data Nodes SVG Overlaid -->
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <svg width="100%" height="100%" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M150 100 L300 200 L450 120 M300 200 L250 320 L400 300 M300 200 L400 300" stroke="#1f1f1e" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                
+                                <g class="node">
+                                    <circle cx="150" cy="100" r="4" fill="#828179"/>
+                                    <text x="150" y="85" fill="#828179" font-family="'Geist Mono', monospace" font-size="10" text-anchor="middle">AERONAUTICS</text>
+                                </g>
+                                
+                                <g class="node">
+                                    <circle cx="450" cy="120" r="4" fill="#4a554a"/>
+                                    <text x="450" y="105" fill="#828179" font-family="'Geist Mono', monospace" font-size="10" text-anchor="middle">NORDIC_GRID</text>
+                                </g>
+                                
+                                <g class="node cursor-pointer group/node">
+                                    <circle cx="300" cy="200" r="5" fill="#d4b87a"/>
+                                    <circle cx="300" cy="200" r="16" stroke="#d4b87a" stroke-width="1" stroke-opacity="0.5" class="animate-ping" style="animation-duration: 2s;"/>
+                                    <!-- High-tech popup on the node -->
+                                    <rect x="250" y="140" width="100" height="40" fill="#050505" stroke="#d4b87a" stroke-width="1" opacity="0.9"/>
+                                    <text x="300" y="155" fill="#f5f5f0" font-family="'Geist Mono', monospace" font-size="10" text-anchor="middle">KESSLER_HLDG</text>
+                                    <text x="300" y="170" fill="#d4b87a" font-family="'Geist Mono', monospace" font-size="10" text-anchor="middle">IRR: +28.4%</text>
+                                    <line x1="300" y1="180" x2="300" y2="195" stroke="#d4b87a" stroke-width="1"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="absolute bottom-6 left-6 tech-badge font-mono-custom text-[0.625rem] text-[#828179] z-20">
+                            TOPOGRAPHY: EUR-II // REALTIME
+                        </div>
+                    </div>
+
+                    <!-- Stacked Tech Cards -->
+                    <div class="grid grid-rows-2 gap-6">
+                        <div class="glass-panel rounded-sm p-8 group transition-colors duration-300 flex flex-col justify-center relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-[#d4b87a]/5 blur-2xl"></div>
+                            <iconify-icon icon="solar:cpu-linear" class="text-[#828179] text-2xl mb-4"></iconify-icon>
+                            <h3 class="text-[#f5f5f0] text-lg tracking-tight mb-2">Algorithmic Exit Windows</h3>
+                            <div class="font-mono-custom text-[2.5rem] text-[#d4b87a] mb-2 leading-none tracking-tighter">83.4%</div>
+                            <p class="text-[0.8125rem] text-[#828179]">140+ quantitative signals parsed bi-weekly to compute maximal liquidity thresholds.</p>
+                        </div>
+                        <div class="glass-panel rounded-sm p-8 group transition-colors duration-300 flex flex-col justify-center relative overflow-hidden">
+                            <iconify-icon icon="solar:network-linear" class="text-[#828179] text-2xl mb-4"></iconify-icon>
+                            <h3 class="text-[#f5f5f0] text-lg tracking-tight mb-2">Equity Routing Engine</h3>
+                            <p class="text-[0.8125rem] text-[#828179]">Autonomous secondary sale distribution to pre-cleared buyers inside your LP cohort. Zero friction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [SYS.003] SECONDARY MARKET -->
+        <section id="secondary" class="py-[clamp(6.25rem,10vw,10rem)] border-t border-[#1f1f1e] bg-[#050505] reveal-group" data-trigger="market-depth">
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 grid lg:grid-cols-[40%_60%] gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                        [SYS&middot;003] // MARKET_MAKER
+                    </div>
+                    <h2 class="reveal-heading text-[#f5f5f0] text-[clamp(2.25rem,4.5vw,4rem)] font-light tracking-tighter leading-[1.05] mb-8 text-balance">
+                        An institutional order book. Deployed internally.
+                    </h2>
+                    <p class="reveal-content text-[#828179] text-[clamp(1rem,1.2vw,1.125rem)] mb-8">
+                        VOLX initializes a strictly regulated internal market specifically for your LP syndicate. It executes clean secondary transfers devoid of intermediaries, asymmetric data, or punitive fees. Immutable auditing built-in.
+                    </p>
+                    <a href="#access" class="reveal-content btn-ghost-swiss inline-flex px-6 py-3 font-mono-custom text-[0.75rem] tracking-[0.05em]" data-scramble>VIEW_LEDGER_SPECS</a>
+                </div>
+
+                <!-- Depth Panel / Order Book UI -->
+                <div class="reveal-content order-1 lg:order-2 glass-panel rounded-sm p-8 relative overflow-hidden border-[#333]">
+                    <div class="absolute inset-0 bg-[#0a0a0a]/80 z-0"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-end border-b border-[#1f1f1e] pb-4 mb-8">
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179]">INTERNAL_EXCHANGE // EUR-II</div>
+                            <div class="font-mono-custom text-[0.625rem] text-[#d4b87a] flex items-center gap-2"><span class="blinking-dot"></span> MATCHING_ENGINE: ACTIVE</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-[1fr_1px_1fr] gap-6 relative">
+                            <div class="absolute top-0 bottom-0 left-1/2 w-[1px] bg-[#1f1f1e] -translate-x-1/2"></div>
+                            
+                            <!-- Bids (Buyers) -->
+                            <div class="flex flex-col gap-2">
+                                <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-3 text-right">BID_SIZE <span class="mx-2">|</span> PRICE</div>
+                                <div class="h-6 flex justify-end relative group"><div class="market-bar market-bar-fill bg-[#d4b87a]/20 absolute right-0 h-full border-l border-[#d4b87a]" data-width="65%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pr-3 text-[#f5f5f0]">40k <span class="mx-2 text-[#828179]">|</span> 2.68x</span></div>
+                                <div class="h-6 flex justify-end relative group"><div class="market-bar market-bar-fill bg-[#d4b87a]/15 absolute right-0 h-full border-l border-[#d4b87a]/50" data-width="80%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pr-3 text-[#f5f5f0]">120k <span class="mx-2 text-[#828179]">|</span> 2.65x</span></div>
+                                <div class="h-6 flex justify-end relative group"><div class="market-bar market-bar-fill bg-[#d4b87a]/10 absolute right-0 h-full border-l border-[#d4b87a]/30" data-width="95%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pr-3 text-[#828179]">250k <span class="mx-2 text-[#1f1f1e]">|</span> 2.62x</span></div>
+                                <div class="h-6 flex justify-end relative group"><div class="market-bar market-bar-fill bg-[#d4b87a]/10 absolute right-0 h-full border-l border-[#d4b87a]/30" data-width="60%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pr-3 text-[#828179]">35k <span class="mx-2 text-[#1f1f1e]">|</span> 2.60x</span></div>
+                                <div class="h-6 flex justify-end relative group"><div class="market-bar market-bar-fill bg-[#d4b87a]/5 absolute right-0 h-full border-l border-[#d4b87a]/20" data-width="70%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pr-3 text-[#828179]">80k <span class="mx-2 text-[#1f1f1e]">|</span> 2.55x</span></div>
+                            </div>
+                            
+                            <!-- Center Gap -->
+                            <div></div> 
+
+                            <!-- Asks (Sellers) -->
+                            <div class="flex flex-col gap-2">
+                                <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-3">PRICE <span class="mx-2">|</span> ASK_SIZE</div>
+                                <div class="h-6 flex justify-start relative group"><div class="market-bar market-bar-fill bg-[#f5f5f0]/10 absolute left-0 h-full border-r border-[#f5f5f0]/50" data-width="75%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pl-3 text-[#f5f5f0]">2.71x <span class="mx-2 text-[#828179]">|</span> 85k</span></div>
+                                <div class="h-6 flex justify-start relative group"><div class="market-bar market-bar-fill bg-[#f5f5f0]/5 absolute left-0 h-full border-r border-[#f5f5f0]/30" data-width="60%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pl-3 text-[#828179]">2.75x <span class="mx-2 text-[#1f1f1e]">|</span> 40k</span></div>
+                                <div class="h-6 flex justify-start relative group"><div class="market-bar market-bar-fill bg-[#f5f5f0]/5 absolute left-0 h-full border-r border-[#f5f5f0]/20" data-width="90%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pl-3 text-[#828179]">2.80x <span class="mx-2 text-[#1f1f1e]">|</span> 210k</span></div>
+                                <div class="h-6 flex justify-start relative group"><div class="market-bar market-bar-fill bg-[#f5f5f0]/5 absolute left-0 h-full border-r border-[#f5f5f0]/20" data-width="65%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pl-3 text-[#828179]">2.85x <span class="mx-2 text-[#1f1f1e]">|</span> 60k</span></div>
+                                <div class="h-6 flex justify-start relative group"><div class="market-bar market-bar-fill bg-[#f5f5f0]/5 absolute left-0 h-full border-r border-[#f5f5f0]/20" data-width="85%"></div><span class="relative z-10 font-mono-custom text-[0.6875rem] leading-6 pl-3 text-[#828179]">2.90x <span class="mx-2 text-[#1f1f1e]">|</span> 180k</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Spread Indicator -->
+                        <div class="mt-6 pt-4 border-t border-[#1f1f1e] flex justify-between items-center font-mono-custom text-[0.625rem]">
+                            <span class="text-[#828179]">SPREAD_DELTA</span>
+                            <span class="text-[#f5f5f0] border border-[#1f1f1e] px-2 py-1 bg-[#050505]">&Delta; 0.03x</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [SYS.004] EVIDENCE (High-End Photography) -->
+        <section class="py-[clamp(6.25rem,10vw,10rem)] border-y border-[#1f1f1e] bg-[#0a0a0a] reveal-group relative overflow-hidden">
+            <!-- Background Image -->
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" alt="Corporate" class="absolute inset-0 w-full h-full object-cover opacity-[0.03] grayscale mix-blend-screen pointer-events-none">
+
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 relative z-10">
+                <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                    [SYS&middot;004] // PROOF_OF_WORK
+                </div>
+                <h2 class="reveal-heading text-[#f5f5f0] text-[clamp(2.25rem,4.5vw,4rem)] font-light tracking-tighter leading-[1.05] mb-16">
+                    Firms synchronized with VOLX.
+                </h2>
+
+                <div class="reveal-content flex flex-col gap-6">
+                    <div class="grid lg:grid-cols-[2fr_1fr] gap-6">
+                        <div class="glass-panel rounded-sm p-8 group hover:border-[#d4b87a] transition-all duration-500 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-r from-[#d4b87a]/0 to-[#d4b87a]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-6 tracking-widest relative z-10">NORDIC INFRASTRUCTURE FUND</div>
+                            <h3 class="text-[clamp(1.75rem,3vw,2.5rem)] font-light text-[#f5f5f0] leading-tight mb-2 tracking-tighter relative z-10">-14 months</h3>
+                            <p class="text-[0.875rem] text-[#828179] relative z-10">Reduced average hold period via anticipatory liquidity window modeling.</p>
+                        </div>
+                        <div class="glass-panel rounded-sm p-8 group hover:border-[#d4b87a] transition-all duration-500 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-r from-[#d4b87a]/0 to-[#d4b87a]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-6 tracking-widest relative z-10">SERIES C GROWTH EQUITY GP</div>
+                            <h3 class="text-[clamp(1.75rem,3vw,2.5rem)] font-light text-[#f5f5f0] leading-tight mb-2 tracking-tighter relative z-10">75%</h3>
+                            <p class="text-[0.875rem] text-[#828179] relative z-10">Exits executed exactly within the 30-day predicted threshold.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [SYS.005] PROCESS -->
+        <section class="py-[clamp(6.25rem,10vw,10rem)] border-b border-[#1f1f1e] bg-[#050505] reveal-group">
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6">
+                <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                    [SYS&middot;005] // INTEGRATION_PATH
+                </div>
+                <h2 class="reveal-heading text-[#f5f5f0] text-[clamp(2.25rem,4.5vw,4rem)] font-light tracking-tighter leading-[1.05] mb-24 max-w-2xl">
+                    Full deployment in 21 days. Not 3 quarters.
+                </h2>
+
+                <div class="reveal-content relative">
+                    <!-- Circuit Board Path -->
+                    <div class="hidden md:block absolute top-4 left-0 w-full h-[1px] bg-[#1f1f1e] z-0">
+                        <div class="absolute top-[-2px] left-0 w-1/4 h-[5px] bg-[#d4b87a] shadow-[0_0_10px_rgba(212,184,122,0.5)] z-10"></div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-12 md:gap-6 relative z-10">
+                        <div class="bg-[#050505] md:pr-6 relative pt-10 md:pt-0">
+                            <div class="hidden md:block absolute top-[13px] left-0 w-2 h-2 rounded-full bg-[#d4b87a] ring-4 ring-[#050505]"></div>
+                            <div class="font-mono-custom text-[0.875rem] text-[#d4b87a] mb-2 md:mt-10">PHASE_01</div>
+                            <h3 class="text-[#f5f5f0] text-lg mb-2 tracking-tight">Due Diligence</h3>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-3">T+0 TO T+7</div>
+                            <p class="text-[0.8125rem] text-[#828179]">Structural evaluation of LP agreements and secure data-room ingestion.</p>
+                        </div>
+                        <div class="bg-[#050505] md:pr-6 relative pt-10 md:pt-0">
+                            <div class="hidden md:block absolute top-[13px] left-0 w-2 h-2 rounded-full border border-[#828179] bg-[#050505] ring-4 ring-[#050505]"></div>
+                            <div class="font-mono-custom text-[0.875rem] text-[#828179] mb-2 md:mt-10">PHASE_02</div>
+                            <h3 class="text-[#f5f5f0] text-lg mb-2 tracking-tight">API Handshake</h3>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-3">T+8 TO T+12</div>
+                            <p class="text-[0.8125rem] text-[#828179]">Encrypted connection established with incumbent fund administration software.</p>
+                        </div>
+                        <div class="bg-[#050505] md:pr-6 relative pt-10 md:pt-0">
+                            <div class="hidden md:block absolute top-[13px] left-0 w-2 h-2 rounded-full border border-[#828179] bg-[#050505] ring-4 ring-[#050505]"></div>
+                            <div class="font-mono-custom text-[0.875rem] text-[#828179] mb-2 md:mt-10">PHASE_03</div>
+                            <h3 class="text-[#f5f5f0] text-lg mb-2 tracking-tight">Model Calibration</h3>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-3">T+13 TO T+15</div>
+                            <p class="text-[0.8125rem] text-[#828179]">AI neural matrix tuned precisely to your firm's vintage and sector mandate.</p>
+                        </div>
+                        <div class="bg-[#050505] relative pt-10 md:pt-0">
+                            <div class="hidden md:block absolute top-[13px] left-0 w-2 h-2 rounded-full border border-[#828179] bg-[#050505] ring-4 ring-[#050505]"></div>
+                            <div class="font-mono-custom text-[0.875rem] text-[#828179] mb-2 md:mt-10">PHASE_04</div>
+                            <h3 class="text-[#f5f5f0] text-lg mb-2 tracking-tight">System Live</h3>
+                            <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-3">T+21</div>
+                            <p class="text-[0.8125rem] text-[#828179]">Total operational handover. Market maker and intelligence layer active.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [SYS.006] ACCESS / FORM -->
+        <section id="access" class="py-[clamp(6.25rem,10vw,10rem)] border-b border-[#1f1f1e] bg-[#0a0a0a] reveal-group">
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 grid lg:grid-cols-[1fr_1fr] gap-20">
+                <div>
+                    <div class="reveal-marker tech-badge font-mono-custom text-[0.625rem] tracking-[0.2em] mb-6 text-[#828179]">
+                        [SYS&middot;006] // CLEARANCE
+                    </div>
+                    <h2 class="reveal-heading text-[#f5f5f0] text-[clamp(2.25rem,4.5vw,4rem)] font-light tracking-tighter leading-[1.05] mb-8">
+                        Clearance via application.
+                    </h2>
+                    <p class="reveal-content text-[#828179] mb-12 max-w-[28rem] text-[1.0625rem]">
+                        VOLX restricts access to a hermetic GP/LP cohort. We process exactly 12 institutional onboarding protocols per quarter. Initiated via structural review, not a sales pitch.
+                    </p>
+                    
+                    <div class="reveal-content glass-panel p-6 rounded-sm border-l-2 border-l-[#d4b87a]">
+                        <div class="font-mono-custom text-[0.625rem] text-[#828179] mb-4 border-b border-[#1f1f1e] pb-2 flex justify-between">
+                            <span>COHORT_STATUS</span>
+                            <span class="text-[#d4b87a]">OPEN</span>
+                        </div>
+                        <ul class="font-mono-custom text-[0.75rem] text-[#f5f5f0] space-y-2">
+                            <li class="flex justify-between"><span>ACTIVE_CYCLE:</span> <span class="text-[#828179]">Q1 2026</span></li>
+                            <li class="flex justify-between"><span>CAPACITY_REMAINING:</span> <span class="text-[#828179]">04 SLOTS</span></li>
+                            <li class="flex justify-between"><span>PREREQUISITE:</span> <span class="text-[#828179]">NDA_EXECUTION</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reveal-content relative">
+                    <!-- Form Container styled as a tech panel -->
+                    <div class="glass-panel p-8 rounded-sm relative z-10">
+                        <div class="absolute top-0 right-0 p-4 font-mono-custom text-[0.625rem] text-[#828179]">
+                            SECURE_UPLINK
+                        </div>
+                        <form onsubmit="event.preventDefault();" class="space-y-6 mt-4">
+                            <div>
+                                <label class="block font-mono-custom text-[0.625rem] text-[#828179] mb-2 tracking-wider">ENTITY_NAME</label>
+                                <input type="text" class="w-full bg-[#050505] border border-[#1f1f1e] p-3 text-[0.875rem] text-[#f5f5f0]" placeholder="e.g. Nordic Infrastructure Partners">
+                            </div>
+                            
+                            <div>
+                                <label class="block font-mono-custom text-[0.625rem] text-[#828179] mb-2 tracking-wider">AUM_PARAMETER</label>
+                                <select class="w-full bg-[#050505] border border-[#1f1f1e] p-3 text-[0.875rem] text-[#f5f5f0] appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg fill=\"%23828179\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7 10l5 5 5-5z\"/></svg>'); background-repeat: no-repeat; background-position-x: 98%; background-position-y: 50%;">
+                                    <option value="" disabled selected>Select threshold...</option>
+                                    <option value="200-500">$200M &ndash; $500M</option>
+                                    <option value="500-2b">$500M &ndash; $2B</option>
+                                    <option value="2b+">$2B+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-mono-custom text-[0.625rem] text-[#828179] mb-2 tracking-wider">OPERATIVE_NAME</label>
+                                    <input type="text" class="w-full bg-[#050505] border border-[#1f1f1e] p-3 text-[0.875rem] text-[#f5f5f0]" placeholder="Full Name">
+                                </div>
+                                <div>
+                                    <label class="block font-mono-custom text-[0.625rem] text-[#828179] mb-2 tracking-wider">RANK/TITLE</label>
+                                    <input type="text" class="w-full bg-[#050505] border border-[#1f1f1e] p-3 text-[0.875rem] text-[#f5f5f0]" placeholder="Partner / MD">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-swiss w-full py-4 font-mono-custom text-[0.8125rem] tracking-[0.1em] mt-4">
+                                TRANSMIT_PROTOCOL
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#050505] relative z-10 border-t border-[#1f1f1e]">
+        <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 py-16 grid md:grid-cols-[1fr_1fr] gap-12">
+            <div>
+                <div class="text-[#f5f5f0] text-xl font-medium tracking-tighter mb-2">VOLX</div>
+                <div class="text-[0.875rem] text-[#828179] mb-12">Architecting PE Liquidity.</div>
+                
+                <address class="not-italic font-mono-custom text-[0.625rem] text-[#828179] leading-relaxed">
+                    VOLX Capital Technologies AG<br>
+                    Talstrasse 82<br>
+                    8001 Z&uuml;rich<br>
+                    Switzerland
+                </address>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-8 font-mono-custom text-[0.6875rem]">
+                <div class="flex flex-col gap-4">
+                    <span class="text-[#f5f5f0] mb-2 tracking-wider">SYSTEMS</span>
+                    <a href="#" class="text-[#828179] hover:text-[#d4b87a] transition-colors" data-scramble>Platform</a>
+                    <a href="#" class="text-[#828179] hover:text-[#d4b87a] transition-colors" data-scramble>Intelligence</a>
+                    <a href="#" class="text-[#828179] hover:text-[#d4b87a] transition-colors" data-scramble>Market</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <span class="text-[#f5f5f0] mb-2 tracking-wider">PROTOCOLS</span>
+                    <a href="#" class="text-[#828179] hover:text-[#d4b87a] transition-colors" data-scramble>Compliance</a>
+                    <a href="#" class="text-[#828179] hover:text-[#d4b87a] transition-colors" data-scramble>Privacy</a>
+                    <a href="#" class="text-[#828179] hover:text-[#d4b87a] transition-colors" data-scramble>Terms</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-[#1f1f1e] bg-[#0a0a0a]">
+            <div class="max-w-[clamp(20rem,86vw,83.75rem)] mx-auto px-6 h-12 flex items-center justify-between font-mono-custom text-[0.625rem] text-[#555]">
+                <div>&copy; 2025 VOLX Capital Technologies AG</div>
+                <div>[SYS_STATE: SECURE]</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Scramble Text Effect on Hover ---
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/";
+            document.querySelectorAll('[data-scramble]').forEach(el => {
+                const originalText = el.innerText;
+                el.addEventListener('mouseenter', e => {
+                    let iteration = 0;
+                    clearInterval(el.interval);
+                    el.interval = setInterval(() => {
+                        e.target.innerText = originalText
+                            .split("")
+                            .map((letter, index) => {
+                                if(index < iteration) return originalText[index];
+                                return letters[Math.floor(Math.random() * 38)];
+                            })
+                            .join("");
+                        
+                        if(iteration >= originalText.length){ 
+                            clearInterval(el.interval);
+                        }
+                        iteration += 1 / 3;
+                    }, 30);
+                });
+                el.addEventListener('mouseleave', () => {
+                    clearInterval(el.interval);
+                    el.innerText = originalText;
+                });
+            });
+
+            // --- Scroll Reveal Logic ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // Trigger Market Depth Animation
+                        if(entry.target.dataset.trigger === 'market-depth') {
+                            const bars = entry.target.querySelectorAll('.market-bar');
+                            bars.forEach((bar, index) => {
+                                setTimeout(() => {
+                                    bar.style.width = bar.dataset.width;
+                                }, 400 + (index * 50)); 
+                            });
+                        }
+
+                        // Trigger Count Ups
+                        const counters = entry.target.querySelectorAll('[data-count]');
+                        counters.forEach(counter => {
+                            if (!counter.dataset.animated) {
+                                counter.dataset.animated = 'true';
+                                animateValue(counter);
+                            }
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-group').forEach(el => revealObserver.observe(el));
+
+            // --- Counter Animation ---
+            const easeOutExpo = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            function animateValue(obj) {
+                const target = parseFloat(obj.getAttribute('data-count'));
+                const format = obj.getAttribute('data-format');
+                const duration = 2000;
+                let startTimestamp = null;
+
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const easeProgress = easeOutExpo(progress);
+                    const currentVal = (easeProgress * target);
+                    
+                    if (format === 'percent') obj.innerHTML = currentVal.toFixed(1);
+                    else if (format === 'currency-b') obj.innerHTML = currentVal.toFixed(2);
+                    else if (format === 'k') obj.innerHTML = Math.floor(currentVal);
+                    else if (Number.isInteger(target)) obj.innerHTML = Math.floor(currentVal);
+                    else obj.innerHTML = currentVal.toFixed(1);
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        if (format === 'percent' || format === 'currency-b') {
+                            obj.innerHTML = target.toFixed(format === 'percent' ? 1 : 2);
+                        } else obj.innerHTML = target;
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            // --- WebGL / Canvas Flickering Grid Effect ---
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let dots = [];
+            const spacing = 35; // Grid spacing
+            let mouse = { x: null, y: null, radius: 250 };
+            
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = document.getElementById('hero').offsetHeight;
+                initGrid();
+            }
+
+            function initGrid() {
+                dots = [];
+                const cols = Math.floor(width / spacing);
+                const rows = Math.floor(height / spacing);
+                for(let i = 0; i < cols; i++) {
+                    for(let j = 0; j < rows; j++) {
+                        dots.push({
+                            x: i * spacing + (spacing/2),
+                            y: j * spacing + (spacing/2),
+                            baseAlpha: Math.random() * 0.15 + 0.02,
+                            alpha: 0,
+                            phase: Math.random() * Math.PI * 2
+                        });
+                    }
+                }
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.x;
+                mouse.y = e.y; // approximate since hero is top
+            });
+            window.addEventListener('mouseout', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            resize();
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, width, height);
+                
+                const time = Date.now() * 0.001;
+
+                dots.forEach(dot => {
+                    // Base flicker using sine wave
+                    dot.alpha = dot.baseAlpha + Math.sin(time * 2 + dot.phase) * 0.05;
+                    let drawRadius = 1;
+                    
+                    // Mouse interaction
+                    if(mouse.x != null) {
+                        let dx = mouse.x - dot.x;
+                        let dy = mouse.y - dot.y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+                        if(dist < mouse.radius) {
+                            // Increase opacity and size near mouse
+                            const force = (mouse.radius - dist) / mouse.radius;
+                            dot.alpha += force * 0.5;
+                            drawRadius += force * 1.5;
+                            
+                            // Draw connection lines to mouse center sporadically
+                            if(Math.random() > 0.95 && dist < 100) {
+                                ctx.beginPath();
+                                ctx.moveTo(dot.x, dot.y);
+                                ctx.lineTo(mouse.x, mouse.y);
+                                ctx.strokeStyle = `rgba(212, 184, 122, ${force * 0.1})`;
+                                ctx.lineWidth = 0.5;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    // Clamp alpha
+                    dot.alpha = Math.max(0, Math.min(1, dot.alpha));
+
+                    // Draw dot
+                    ctx.beginPath();
+                    ctx.arc(dot.x, dot.y, drawRadius, 0, Math.PI * 2);
+                    // Use theme color #828179 or accent #d4b87a
+                    const r = 130, g = 129, b = 121; 
+                    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${dot.alpha})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animateCanvas);
+            }
+            
+            animateCanvas();
+        });
+    </script>
+</body>
+</html>

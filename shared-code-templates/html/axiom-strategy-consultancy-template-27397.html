@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><script id="aura-preview-performance-controller">
+(function() {
+if (window.__auraPreviewPerformanceController) return;
+const nativeRequestAnimationFrame = window.requestAnimationFrame
+? window.requestAnimationFrame.bind(window)
+: function(callback) { return window.setTimeout(function() { callback(Date.now()); }, 16); };
+const nativeCancelAnimationFrame = window.cancelAnimationFrame
+? window.cancelAnimationFrame.bind(window)
+: window.clearTimeout.bind(window);
+const nativeSetInterval = window.setInterval.bind(window);
+let paused = false;
+let nextFrameId = 1;
+const frameRecords = new Map();
+const pausedFrameCallbacks = new Map();
+const style = document.createElement('style');
+style.id = 'aura-preview-performance-style';
+style.textContent = [
+'html[data-aura-preview-paused="true"] *,',
+'html[data-aura-preview-paused="true"] *::before,',
+'html[data-aura-preview-paused="true"] *::after {',
+'  animation-play-state: paused !important;',
+'  transition-duration: 0s !important;',
+'  scroll-behavior: auto !important;',
+'}'
+].join('\n');
+document.head.appendChild(style);
+window.requestAnimationFrame = function(callback) {
+const frameId = nextFrameId++;
+if (paused) {
+pausedFrameCallbacks.set(frameId, callback);
+frameRecords.set(frameId, { paused: true });
+return frameId;
+}
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+return frameId;
+};
+window.cancelAnimationFrame = function(frameId) {
+const record = frameRecords.get(frameId);
+pausedFrameCallbacks.delete(frameId);
+if (record && typeof record.nativeFrameId !== 'undefined') {
+nativeCancelAnimationFrame(record.nativeFrameId);
+}
+frameRecords.delete(frameId);
+};
+window.setInterval = function(callback, delay) {
+const args = Array.prototype.slice.call(arguments, 2);
+return nativeSetInterval(function() {
+if (paused) return;
+callback.apply(this, args);
+}, delay);
+};
+const flushPausedFrames = function() {
+const callbacks = Array.from(pausedFrameCallbacks.entries());
+pausedFrameCallbacks.clear();
+callbacks.forEach(function(entry) {
+const frameId = entry[0];
+const callback = entry[1];
+const nativeFrameId = nativeRequestAnimationFrame(function(timestamp) {
+frameRecords.delete(frameId);
+callback(timestamp);
+});
+frameRecords.set(frameId, { nativeFrameId: nativeFrameId });
+});
+};
+const setPaused = function(nextPaused) {
+const shouldPause = Boolean(nextPaused);
+if (paused === shouldPause) return;
+paused = shouldPause;
+document.documentElement.toggleAttribute('data-aura-preview-paused', paused);
+if (!paused) {
+flushPausedFrames();
+}
+};
+window.__auraPreviewPerformanceController = {
+setPaused: setPaused,
+get paused() {
+return paused;
+}
+};
+window.addEventListener('message', function(event) {
+if (event.source !== window.parent) return;
+if (!event.data || event.data.type !== 'aura-preview-performance-mode') return;
+setPaused(event.data.paused);
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Strategy Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+bg: '#080808',
+sec1: '#0B0B0B',
+sec2: '#0D0D0D',
+sec3: '#0F0F0F',
+sec4: '#0A0A0A',
+sec5: '#060606',
+card: '#0F0F0F',
+cardRaised: '#141414',
+txt: '#E8E8E8',
+sub: '#9CA3AF',
+mut: '#555555',
+dim: '#3A3A3A',
+accent: '#39FF14'
+},
+fontFamily: {
+display: ['"Space Grotesk"', 'sans-serif'],
+body: ['"Geist"', 'sans-serif'],
+mono: ['"JetBrains Mono"', 'monospace'],
+},
+animation: {
+'marquee': 'marquee 54s linear infinite',
+'pulse-slow': 'pulseOpacity 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+'spin-slow': 'spin 2.4s linear infinite',
+},
+keyframes: {
+marquee: {
+'0%': { transform: 'translateX(0%)' },
+'100%': { transform: 'translateX(-50%)' },
+},
+pulseOpacity: {
+'0%, 100%': { opacity: '0.6' },
+'50%': { opacity: '1' },
+}
+}
+}
+}
+}
+</script>
+<style type="text/tailwindcss">
+@layer utilities {
+.text-balance { text-wrap: balance; }
+.clip-notched { clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 0.625rem, 100% 100%, 0.625rem 100%, 0 calc(100% - 0.625rem)); }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+</style>
+<style>
+::selection { background: rgba(57,255,20,0.28); color: #F5F5F5; }
+.noise-overlay {
+position: fixed; inset: 0; pointer-events: none; z-index: 999;
+mix-blend-mode: multiply; opacity: 0.035;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+.bg-grid {
+background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+background-size: 4rem 4rem;
+}
+/* Nav Accent Line */
+#main-nav::before {
+content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px;
+background: #39FF14; transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+}
+#main-nav.scrolled::before { transform: scaleX(1); }
+/* Scramble Link Hover */
+.scramble-link:hover { color: #39FF14; }
+.scramble-link.active-link { position: relative; }
+.scramble-link.active-link::after {
+content: ''; position: absolute; bottom: -0.25rem; left: 0; width: 100%; height: 2px;
+background: #39FF14; transform: scaleX(1); transition: transform 0.25s ease; transform-origin: left;
+}
+/* Notched CTA Hover */
+.btn-primary { position: relative; overflow: hidden; transition: filter 0.2s, transform 0.2s; }
+.btn-primary:active { transform: translateY(1px); filter: brightness(0.92); }
+.btn-primary span { display: block; transition: letter-spacing 0.3s ease; }
+.btn-primary:hover span { letter-spacing: 0.12em; color: #FFFFFF; }
+.btn-primary .svg-border { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.btn-primary .svg-border path {
+stroke: #080808; stroke-width: 2px; fill: none;
+stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.btn-primary:hover .svg-border path { stroke-dashoffset: 0; }
+/* Underline CTA Hover */
+.btn-secondary { position: relative; border-bottom: 2px solid #39FF14; transition: color 0.15s ease 0.15s; }
+.btn-secondary::before {
+content:''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px;
+background: #39FF14; transition: height 0.3s cubic-bezier(0.65,0,0.35,1); z-index: -1;
+}
+.btn-secondary:hover { color: #080808; }
+.btn-secondary:hover::before { height: calc(100% + 2px); }
+/* Problem Ledger Row Hover */
+.problem-row { transition: background-color 0.3s; }
+.problem-row-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.problem-row:hover .problem-row-content { grid-template-rows: 1fr; }
+.problem-row-inner { overflow: hidden; }
+.problem-row:hover .accent-bar { transform: scaleX(1); }
+/* Stakes Spotlight */
+.spotlight-card { position: relative; }
+.spotlight-card::before {
+content: ''; position: absolute; inset: -1px; pointer-events: none;
+background: radial-gradient(circle 16.25rem at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(57,255,20,0.09) 0%, transparent 70%);
+opacity: 0; transition: opacity 0.3s; border-radius: inherit; z-index: 1;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card:hover { border-color: rgba(57,255,20,0.22); }
+/* Dashboard Conic Border */
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.dashboard-panel { position: relative; }
+.dashboard-panel::before {
+content: ''; position: absolute; inset: -1px; border-radius: 4px; padding: 1px;
+background: conic-gradient(from var(--angle), transparent 0%, transparent 70%, #39FF14 85%, transparent 100%);
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0;
+}
+.dashboard-panel:hover::before { opacity: 1; animation: rotateBorder 2.4s linear infinite; }
+@keyframes rotateBorder { to { --angle: 360deg; } }
+/* Case Accordion */
+.case-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.case-row.active .case-content { grid-template-rows: 1fr; }
+.case-inner { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 0.45s ease 0.1s; }
+.case-row.active .case-inner { clip-path: inset(0); }
+.case-chevron { transition: transform 0.3s ease; }
+.case-row.active .case-chevron { transform: rotate(180deg); }
+/* 3D Tilt Phase Card */
+.tilt-card { transform-style: preserve-3d; will-change: transform; transition: transform 0.1s; }
+.tilt-content { transform: translateZ(20px); transition: transform 0.1s; }
+/* FAQ Accordion */
+.faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq-row.active .faq-content { grid-template-rows: 1fr; }
+.faq-inner { overflow: hidden; }
+.faq-plus { transition: transform 0.3s ease; }
+.faq-row.active .faq-plus { transform: rotate(45deg); }
+.faq-line { transform: scaleY(0); transform-origin: top; transition: transform 0.3s ease; }
+.faq-row.active .faq-line { transform: scaleY(1); }
+.faq-q-line { transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+.faq-row:hover .faq-q-line { transform: scaleX(1); }
+/* Animation Utilities */
+.word-reveal-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.word-reveal-inner { display: inline-block; transform: translateY(105%); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-active .word-reveal-inner { transform: translateY(0); }
+.fade-up { opacity: 0; transform: translateY(1.75rem); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.fade-up.reveal-active { opacity: 1; transform: translateY(0); }
+/* Footer Wordmark Letter Hover */
+.footer-letter { transition: color 0.3s ease; }
+.footer-wordmark:hover .footer-letter { color: #39FF14; }
+/* Logo Animation */
+.logo-mark .bracket { stroke-dasharray: 40; stroke-dashoffset: 40; transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.logo-mark .inner-shape { opacity: 0; transform: translateY(4px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.logo-mark.loaded .bracket { stroke-dashoffset: 0; }
+.logo-mark.loaded .inner-shape { opacity: 1; transform: translateY(0); }
+.logo-wrap:hover .bracket-tl { transform: translate(-2px, -2px); }
+.logo-wrap:hover .bracket-br { transform: translate(2px, 2px); }
+.logo-wrap:hover .crossbar { transform: scaleY(1.4); transform-origin: center; transition: transform 0.25s ease; }
+/* Tooltip */
+.chart-bar:hover .tooltip { opacity: 1; transform: translate(-50%, -10px); }
+@media (max-width: 768px) {
+.mobile-menu { clip-path: circle(0px at top right); transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.mobile-menu.open { clip-path: circle(150% at top right); }
+.hamburger-line { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s; transform-origin: center; }
+.menu-open .hl-1 { transform: translateY(4px) rotate(45deg); }
+.menu-open .hl-2 { transform: translateY(-4px) rotate(-45deg); }
+}
+</style>
+<style>
+/* 3D Transform utilities */
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="bg-bg text-sub font-body antialiased selection:bg-accent/20 selection:text-txt overflow-x-hidden min-h-[100dvh]">
+
+    <!-- Persistent Accoutrements -->
+    <div class="noise-overlay"></div>
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+
+    <!-- Page Loader -->
+    <div id="loader" class="fixed inset-0 z-[9999] bg-bg flex flex-col items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.83,0,0.17,1)]">
+        <div class="font-mono text-[clamp(3.25rem,9vw,6.75rem)] text-txt" id="loader-counter">000</div>
+        <div class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.18em] mt-2">LOADING AXIOM.FRAMEWORK</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 w-full h-[4rem] z-50 transition-all duration-300 flex justify-between items-center px-[clamp(1.5rem,4vw,3.5rem)]">
+        <!-- Logo -->
+        <a href="#" class="logo-wrap flex items-center justify-center w-[1.75rem] h-[1.75rem] relative group" aria-label="Axiom Home">
+            <svg class="logo-mark w-full h-full text-[#F5F5F5]" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Brackets (Drawn via stroke for animation, fills simulated visually) -->
+                <path class="bracket bracket-tl" d="M 12.5 4 L 5 4 C 2.239 4 0 6.239 0 9 L 0 16.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="bracket bracket-br" d="M 27.5 28 L 35 28 C 37.761 28 40 25.761 40 23 L 40 15.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                
+                <!-- Inner A (Filled paths) -->
+                <polygon class="inner-shape fill-current" points="11,24 16,9 19,9 14,24" style="transition-delay: 0.1s" />
+                <polygon class="inner-shape fill-current" points="26,24 21,9 24,9 29,24" style="transition-delay: 0.16s" />
+                <rect class="inner-shape crossbar fill-current" x="14" y="17" width="12" height="2.5" style="transition-delay: 0.22s" />
+            </svg>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex gap-[2.5rem]">
+            <a href="#thesis" class="scramble-link font-mono text-[0.8125rem] tracking-[0.04em] text-sub transition-colors" data-text="Thesis">Thesis</a>
+            <a href="#case-work" class="scramble-link font-mono text-[0.8125rem] tracking-[0.04em] text-sub transition-colors" data-text="Case Work">Case Work</a>
+            <a href="#framework" class="scramble-link font-mono text-[0.8125rem] tracking-[0.04em] text-sub transition-colors" data-text="Framework">Framework</a>
+            <a href="#principals" class="scramble-link font-mono text-[0.8125rem] tracking-[0.04em] text-sub transition-colors" data-text="Principals">Principals</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <a href="#cta" class="hidden md:flex relative items-center justify-center h-[2.5rem] px-[1.5rem] group">
+            <span class="absolute inset-0 border-[2px] border-accent/0 pointer-events-none">
+                <span class="absolute top-0 left-0 w-[0.625rem] h-[2px] bg-accent group-hover:translate-x-[5px] group-hover:translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute top-0 left-0 w-[2px] h-[0.625rem] bg-accent group-hover:translate-x-[5px] group-hover:translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute top-0 right-0 w-[0.625rem] h-[2px] bg-accent group-hover:-translate-x-[5px] group-hover:translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute top-0 right-0 w-[2px] h-[0.625rem] bg-accent group-hover:-translate-x-[5px] group-hover:translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute bottom-0 left-0 w-[0.625rem] h-[2px] bg-accent group-hover:translate-x-[5px] group-hover:-translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute bottom-0 left-0 w-[2px] h-[0.625rem] bg-accent group-hover:translate-x-[5px] group-hover:-translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute bottom-0 right-0 w-[0.625rem] h-[2px] bg-accent group-hover:-translate-x-[5px] group-hover:-translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+                <span class="absolute bottom-0 right-0 w-[2px] h-[0.625rem] bg-accent group-hover:-translate-x-[5px] group-hover:-translate-y-[5px] transition-transform duration-300 ease-[spring(200,18)]"></span>
+            </span>
+            <span class="font-mono text-[0.8125rem] font-medium uppercase text-accent group-hover:text-white transition-colors duration-200">Open Dialogue</span>
+            <div class="absolute inset-0 shadow-[0_0_22px_4px_rgba(57,255,20,0)] group-hover:shadow-[0_0_22px_4px_rgba(57,255,20,0.35)] transition-shadow duration-300"></div>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-toggle" class="md:hidden flex flex-col justify-center items-center w-8 h-8 z-[60]" aria-label="Toggle Menu">
+            <span class="hamburger-line hl-1 w-[1.5rem] h-[2px] bg-txt mb-[0.375rem] rounded-full"></span>
+            <span class="hamburger-line hl-2 w-[1.5rem] h-[2px] bg-txt rounded-full"></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-nav" class="mobile-menu fixed inset-0 bg-bg z-[55] flex flex-col items-center justify-center space-y-8 pointer-events-none opacity-0">
+        <a href="#thesis" class="mobile-link font-display font-medium text-[clamp(2.25rem,7vw,3.5rem)] text-txt opacity-0 translate-y-6">Thesis</a>
+        <a href="#case-work" class="mobile-link font-display font-medium text-[clamp(2.25rem,7vw,3.5rem)] text-txt opacity-0 translate-y-6">Case Work</a>
+        <a href="#framework" class="mobile-link font-display font-medium text-[clamp(2.25rem,7vw,3.5rem)] text-txt opacity-0 translate-y-6">Framework</a>
+        <a href="#principals" class="mobile-link font-display font-medium text-[clamp(2.25rem,7vw,3.5rem)] text-txt opacity-0 translate-y-6">Principals</a>
+    </div>
+
+    <!-- /000/ HERO -->
+    <section class="relative min-h-[100dvh] pt-[8rem] pb-[3.5rem] px-[clamp(1.25rem,5vw,6rem)] grid grid-rows-[1fr_auto_auto] overflow-hidden bg-bg z-10 isolate">
+        
+        <!-- Hero Background Layers -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_20%_20%,rgba(20,20,20,0.8)_0%,rgba(8,8,8,0)_60%)] -z-10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_85%_80%,rgba(57,255,20,0.06)_0%,rgba(57,255,20,0)_60%)] -z-10"></div>
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full -z-10 hidden md:block"></canvas>
+        <div class="absolute top-[72%] left-0 w-full h-[1px] bg-white/5 -z-10"></div>
+        
+        <!-- Mobile Canvas Fallback -->
+        <div class="absolute inset-0 md:hidden -z-10" style="background: radial-gradient(ellipse 60% 40% at 20% 30%, rgba(57,255,20,0.05) 0%, rgba(8,8,8,0) 60%), radial-gradient(circle 18px at 20% 20%, rgba(255,255,255,0.04) 0%, transparent 70%), radial-gradient(circle 14px at 62% 74%, rgba(57,255,20,0.12) 0%, transparent 70%); background-size: 100% 100%, 3.25rem 2.8125rem, 3.25rem 2.8125rem;"></div>
+
+        <!-- Top Region -->
+        <div class="absolute top-[8rem] left-[clamp(1.25rem,5vw,6rem)] flex items-center border border-accent/40 rounded-full px-[0.875rem] py-[0.3125rem] bg-accent/5">
+            <div class="w-[6px] h-[6px] bg-accent rounded-[1px] mr-2"></div>
+            <span class="font-mono text-[0.656rem] text-txt uppercase tracking-[0.18em]">AXIOM.01 / STRATEGIC ADVISORY</span>
+        </div>
+
+        <!-- Middle Region -->
+        <div class="self-start mt-[4rem] md:mt-[6rem] relative z-10 w-full max-w-[100rem]">
+            <h1 class="hero-title font-display font-medium text-[clamp(3rem,11vw,10.5rem)] leading-[0.94] tracking-[-0.048em] text-txt md:-mr-[8vw]">
+                <!-- Filled via JS to wrap words -->
+                Strategy reduced<br>to <span class="italic text-accent relative inline-block">first principles.<span class="absolute -bottom-[0.75rem] left-0 h-[3px] bg-accent transition-all duration-[0.9s] ease-[cubic-bezier(0.22,1,0.36,1)] w-0 w-full origin-left scale-x-0 hero-underline"></span></span>
+            </h1>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.125rem] text-sub max-w-[62ch] leading-[1.55]">
+                We advise operating teams at Series C through public markets. Seven frameworks. Twelve months. Forty-three board decisions.
+            </p>
+
+            <div class="fade-up mt-[2.5rem] flex flex-col md:flex-row gap-[0.75rem] items-start md:items-baseline">
+                <a href="#cta" class="btn-primary clip-notched h-[3rem] px-[1.75rem] bg-accent flex items-center justify-center font-mono text-[0.843rem] font-medium uppercase tracking-[0.06em] text-bg">
+                    <span>Request a Memo</span>
+                    <svg class="svg-border" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 0 0 L calc(100% - 10px) 0 L 100% 10px L 100% 100% L 10px 100% L 0 calc(100% - 10px) Z" />
+                    </svg>
+                </a>
+                <a href="#thesis" class="btn-secondary px-[2px] pt-[0.625rem] pb-[0.5rem] font-mono text-[0.843rem] font-medium uppercase tracking-[0.06em] text-txt md:ml-[1.25rem]">
+                    Read The Thesis
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom Region (Metrics) -->
+        <div class="self-end w-full border-t border-white/5 pt-[1.75rem] mt-[4.5rem] md:mt-[4.5rem]">
+            <div class="grid grid-cols-2 md:flex justify-between items-baseline gap-y-[1.5rem] gap-x-[2rem]">
+                <div class="flex flex-col">
+                    <span class="font-mono text-[0.656rem] uppercase tracking-[0.15em] text-mut">Engagements Delivered</span>
+                    <span class="font-display font-medium text-[clamp(1.375rem,2.4vw,2.25rem)] tracking-[-0.02em] text-txt mt-1 count-target" data-val="147" data-format="int">0</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-mono text-[0.656rem] uppercase tracking-[0.15em] text-mut">Aggregate Enterprise Value</span>
+                    <span class="font-display font-medium text-[clamp(1.375rem,2.4vw,2.25rem)] tracking-[-0.02em] text-txt mt-1 count-target" data-val="14.2" data-format="curr">0</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-mono text-[0.656rem] uppercase tracking-[0.15em] text-mut">Average Engagement Depth</span>
+                    <span class="font-display font-medium text-[clamp(1.375rem,2.4vw,2.25rem)] tracking-[-0.02em] text-txt mt-1">11.4 months</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-mono text-[0.656rem] uppercase tracking-[0.15em] text-mut">Principal Partner Ratio</span>
+                    <span class="font-display font-medium text-[clamp(1.375rem,2.4vw,2.25rem)] tracking-[-0.02em] text-txt mt-1 count-target" data-val="2.3" data-format="ratio">1 : 0</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-mono text-[0.656rem] uppercase tracking-[0.15em] text-mut">Retention At 36 Months</span>
+                    <span class="font-display font-medium text-[clamp(1.375rem,2.4vw,2.25rem)] tracking-[-0.02em] text-txt mt-1 count-target" data-val="84" data-format="pct">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-[2rem] right-[clamp(1.5rem,5vw,6rem)] hidden md:flex flex-col items-center">
+            <span class="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-mut mb-2">SCROLL / 01 OF 11</span>
+            <div class="w-[1px] h-[3rem] bg-accent/20 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-accent origin-top animate-[scaleY_1.8s_cubic-bezier(0.4,0,0.2,1)_infinite]"></div>
+            </div>
+        </div>
+        <style>
+            @keyframes scaleY { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 50.1% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+        </style>
+    </section>
+
+    <!-- /001/ MARQUEE -->
+    <section class="bg-sec1 py-[1.5rem] border-y border-white/5 relative overflow-hidden h-[5.5rem] flex items-center group">
+        <div class="absolute top-[0.5rem] left-[clamp(1.25rem,5vw,6rem)] z-10">
+            <span class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.15em]">/ CLIENTS SUBJECT TO NDA. NAMES REDACTED.</span>
+        </div>
+        
+        <div class="flex w-fit animate-marquee group-hover:[animation-play-state:paused] mt-4" style="mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);">
+            <!-- Repeated blocks for seamless loop -->
+            <div class="flex items-center whitespace-nowrap px-[1.5rem]">
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">HELIO CAPITAL</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">KORU HEALTH</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">VERMILLION</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">ASTRA STATES</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">PARAGON OPS</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">CRUCIBLE AI</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">MERIDIAN GROUP</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">OUTPOST ENERGY</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">SABLE DEFENSE</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">NORTHWIND FUND IV</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+            </div>
+            <div class="flex items-center whitespace-nowrap px-[1.5rem]" aria-hidden="true">
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">HELIO CAPITAL</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">KORU HEALTH</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">VERMILLION</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">ASTRA STATES</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">PARAGON OPS</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">CRUCIBLE AI</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">MERIDIAN GROUP</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">OUTPOST ENERGY</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">SABLE DEFENSE</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+                <span class="font-mono text-[0.875rem] font-medium uppercase tracking-[0.12em] text-white/40">NORTHWIND FUND IV</span><div class="w-1 h-1 bg-white/20 mx-[3rem]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- /002/ PROBLEM -->
+    <section id="thesis" class="bg-sec2 py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)]">
+        <!-- Section Corner Marks -->
+        <div class="absolute top-[2rem] left-[2rem] w-2 h-2 border-t border-l border-white/10 hidden md:block"></div>
+        <div class="absolute bottom-[2rem] right-[2rem] w-2 h-2 border-b border-r border-white/10 hidden md:block"></div>
+
+        <div class="max-w-[1400px] mx-auto">
+            <!-- Section Badge -->
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.02 / DIAGNOSIS</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.75rem,5vw,4.75rem)] tracking-[-0.035em] text-txt max-w-[18ch] leading-[1.05]">
+                Strategy decks compound entropy.
+            </h2>
+            
+            <p class="fade-up mt-[2.625rem] font-body text-[1.125rem] text-sub max-w-[64ch] leading-[1.55]">
+                Most engagements produce 120-slide artifacts that no one re-reads. We produce the three decisions that change the next eighteen months.
+            </p>
+
+            <!-- Diagnostic Ledger -->
+            <div class="mt-[5rem] w-full border-t border-white/10">
+                
+                <!-- Row 1 -->
+                <div class="problem-row fade-up border-b border-white/10 relative cursor-default bg-sec2 hover:bg-[#121212]">
+                    <div class="min-h-[7.5rem] py-6 px-2 md:px-0 grid grid-cols-1 md:grid-cols-[5rem_1fr_1fr_11.25rem] gap-4 md:gap-8 items-center">
+                        <div class="font-mono font-medium text-[clamp(2rem,3vw,3rem)] text-dim leading-none">01</div>
+                        <div class="font-display font-medium text-[1.375rem] text-txt">The McKinsey Trap</div>
+                        <div class="font-body text-[0.9375rem] text-sub leading-[1.6] max-w-[36ch]">Generic playbooks. Delivered by analysts who will never operate what they advise.</div>
+                        <div class="md:text-right flex flex-col md:items-end">
+                            <span class="font-mono font-medium text-[clamp(1.125rem,1.8vw,1.375rem)] text-txt">73% of decks discarded</span>
+                            <span class="font-mono text-[0.625rem] text-mut mt-1">WITHIN 90 DAYS</span>
+                        </div>
+                    </div>
+                    <!-- Expandable Content -->
+                    <div class="problem-row-content">
+                        <div class="problem-row-inner pt-2 pb-8 px-2 md:px-0 flex flex-col justify-end min-h-[4rem]">
+                            <div class="font-mono text-[0.75rem] text-sub md:pl-[5rem]">
+                                SOURCE: HBR 2023 AUDIT <span class="text-mut mx-2">/</span> N=284 FIRMS <span class="text-mut mx-2">/</span> CONFIDENCE 0.94
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accent-bar absolute bottom-0 left-0 w-full h-[1px] bg-accent transform scale-x-0 origin-left transition-transform duration-500 ease-out z-10"></div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="problem-row fade-up border-b border-white/10 relative cursor-default bg-sec2 hover:bg-[#121212]" style="transition-delay: 120ms;">
+                    <div class="min-h-[7.5rem] py-6 px-2 md:px-0 grid grid-cols-1 md:grid-cols-[5rem_1fr_1fr_11.25rem] gap-4 md:gap-8 items-center">
+                        <div class="font-mono font-medium text-[clamp(2rem,3vw,3rem)] text-dim leading-none">02</div>
+                        <div class="font-display font-medium text-[1.375rem] text-txt">The Boutique Paradox</div>
+                        <div class="font-body text-[0.9375rem] text-sub leading-[1.6] max-w-[36ch]">Specialized firms too small to pressure-test recommendations beyond a single vertical.</div>
+                        <div class="md:text-right flex flex-col md:items-end">
+                            <span class="font-mono font-medium text-[clamp(1.125rem,1.8vw,1.375rem)] text-txt">$2.1M avg. rework cost</span>
+                            <span class="font-mono text-[0.625rem] text-mut mt-1">PER ENGAGEMENT</span>
+                        </div>
+                    </div>
+                    <!-- Expandable Content -->
+                    <div class="problem-row-content">
+                        <div class="problem-row-inner pt-2 pb-8 px-2 md:px-0 flex flex-col justify-end min-h-[4rem]">
+                            <div class="font-mono text-[0.75rem] text-sub md:pl-[5rem]">
+                                INTERNAL DELPHI STUDY <span class="text-mut mx-2">/</span> 2022–2024 <span class="text-mut mx-2">/</span> 47 ENGAGEMENTS
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accent-bar absolute bottom-0 left-0 w-full h-[1px] bg-accent transform scale-x-0 origin-left transition-transform duration-500 ease-out z-10"></div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="problem-row fade-up border-b border-white/10 relative cursor-default bg-sec2 hover:bg-[#121212]" style="transition-delay: 240ms;">
+                    <div class="min-h-[7.5rem] py-6 px-2 md:px-0 grid grid-cols-1 md:grid-cols-[5rem_1fr_1fr_11.25rem] gap-4 md:gap-8 items-center">
+                        <div class="font-mono font-medium text-[clamp(2rem,3vw,3rem)] text-dim leading-none">03</div>
+                        <div class="font-display font-medium text-[1.375rem] text-txt">The Internal Ceiling</div>
+                        <div class="font-body text-[0.9375rem] text-sub leading-[1.6] max-w-[36ch]">Executive teams lack the pattern-recognition density that sixty comparable engagements build.</div>
+                        <div class="md:text-right flex flex-col md:items-end">
+                            <span class="font-mono font-medium text-[clamp(1.125rem,1.8vw,1.375rem)] text-txt">11.4 quarters</span>
+                            <span class="font-mono text-[0.625rem] text-mut mt-1">MEDIAN DECISION LAG</span>
+                        </div>
+                    </div>
+                    <!-- Expandable Content -->
+                    <div class="problem-row-content">
+                        <div class="problem-row-inner pt-2 pb-8 px-2 md:px-0 flex flex-col justify-end min-h-[4rem]">
+                            <div class="font-mono text-[0.75rem] text-sub md:pl-[5rem]">
+                                PRIVATE CLIENT BASELINE <span class="text-mut mx-2">/</span> PRE-AXIOM COHORT
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accent-bar absolute bottom-0 left-0 w-full h-[1px] bg-accent transform scale-x-0 origin-left transition-transform duration-500 ease-out z-10"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- /003/ AXIOM FRAMEWORK -->
+    <section id="framework" class="bg-bg py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.03 / METHODOLOGY</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.75rem,5vw,4.75rem)] tracking-[-0.035em] text-txt leading-[1.05]">
+                Seven axioms. Applied in order.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.125rem] text-sub max-w-[60ch] leading-[1.55]">
+                Our proprietary framework. The same seven-step protocol we applied to close $14.2 billion in aggregate enterprise value since 2019.
+            </p>
+
+            <!-- Interactive Navigator -->
+            <div class="mt-[5.5rem] grid grid-cols-1 lg:grid-cols-[17.5rem_1fr] gap-[2rem] lg:gap-[4rem]">
+                
+                <!-- Left Nav -->
+                <div class="flex lg:flex-col overflow-x-auto lg:overflow-x-visible hide-scrollbar pb-4 lg:pb-0 relative" id="framework-nav">
+                    <!-- Nav Items populated by JS to manage active states cleanly -->
+                </div>
+
+                <!-- Right Detail Panel -->
+                <div class="bg-card border border-white/5 rounded-[2px] p-[2.5rem] min-h-[27.5rem] relative flex flex-col justify-between" id="framework-panel">
+                    <!-- Content injected via JS -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- /004/ STAKES -->
+    <section class="bg-sec3 py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.04 / STAKES</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.5rem,4.6vw,4.25rem)] tracking-[-0.03em] text-txt leading-[1.05]">
+                Strategic debt compounds at 17% annually.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.0625rem] text-sub max-w-[60ch] leading-[1.55]">
+                Every quarter the wrong axiom remains in place, compounding cost accrues on three balance sheets: capital, credibility, and time.
+            </p>
+
+            <!-- 3-Col Asymmetric Grid -->
+            <div class="mt-[4.5rem] grid grid-cols-1 md:grid-cols-3 gap-[1.25rem] lg:gap-[1.5rem]">
+                
+                <!-- Panel 1 -->
+                <div class="spotlight-card fade-up bg-cardRaised border border-white/5 rounded-[2px] p-[2rem] min-h-[25rem] flex flex-col transition-colors duration-300">
+                    <div class="font-mono text-[0.656rem] uppercase text-mut tracking-[0.15em]">CATEGORY 01 / CAPITAL</div>
+                    <div class="mt-[2rem] font-display font-medium text-[clamp(3.5rem,6vw,5.25rem)] tracking-[-0.04em] text-txt leading-none">$4.2B</div>
+                    <div class="mt-4 font-body text-[0.906rem] text-sub leading-[1.6]">
+                        Aggregate capital misallocated annually across Series C+ operating companies. Our engagements typically reveal 12–18% of capital is servicing an obsolete axiom.
+                    </div>
+                    <div class="mt-auto pt-8">
+                        <div class="flex gap-[3px] h-[2px] w-full">
+                            <div class="flex-1 bg-white/10"></div><div class="flex-1 bg-white/10"></div>
+                            <div class="flex-1 bg-accent"></div><div class="flex-1 bg-white/10"></div>
+                            <div class="flex-1 bg-accent"></div><div class="flex-1 bg-white/10"></div>
+                            <div class="flex-1 bg-accent"></div>
+                        </div>
+                        <div class="mt-2 font-mono text-[0.625rem] text-mut">SEGMENTS HIGHLIGHTED = MISALLOCATION</div>
+                    </div>
+                </div>
+
+                <!-- Panel 2 -->
+                <div class="spotlight-card fade-up bg-cardRaised border border-white/5 rounded-[2px] p-[2rem] min-h-[25rem] flex flex-col transition-colors duration-300" style="transition-delay: 140ms;">
+                    <div class="font-mono text-[0.656rem] uppercase text-mut tracking-[0.15em]">CATEGORY 02 / CREDIBILITY</div>
+                    <div class="mt-[2rem] font-display font-medium text-[clamp(3.5rem,6vw,5.25rem)] tracking-[-0.04em] text-txt leading-none">11.4<span class="text-[clamp(1.5rem,2vw,2rem)] ml-2 align-baseline text-sub">qtrs</span></div>
+                    <div class="mt-4 font-body text-[0.906rem] text-sub leading-[1.6]">
+                        Average board-level credibility half-life after a single high-profile strategic miss. Recovery requires a minimum of one full product-market-fit reset.
+                    </div>
+                    <div class="mt-auto pt-8 flex items-end gap-4 relative h-12">
+                        <div class="flex flex-col items-center absolute left-0 bottom-0">
+                            <div class="w-10 h-10 rounded-full border border-txt/20 bg-txt/10 flex items-center justify-center relative"></div>
+                            <span class="font-mono text-[0.625rem] mt-2 text-txt">PRE-MISS</span>
+                        </div>
+                        <div class="flex flex-col items-center absolute left-6 bottom-0">
+                            <div class="w-7 h-7 rounded-full border border-txt/10 bg-bg z-10"></div>
+                            <span class="font-mono text-[0.625rem] mt-2 text-sub relative z-10">POST-MISS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3 -->
+                <div class="spotlight-card fade-up bg-cardRaised border border-white/5 rounded-[2px] p-[2rem] min-h-[25rem] flex flex-col transition-colors duration-300" style="transition-delay: 280ms;">
+                    <div class="font-mono text-[0.656rem] uppercase text-mut tracking-[0.15em]">CATEGORY 03 / TEMPORAL</div>
+                    <div class="mt-[2rem] font-display font-medium text-[clamp(3.5rem,6vw,5.25rem)] tracking-[-0.04em] text-txt leading-none">18<span class="text-[clamp(1.5rem,2vw,2rem)] ml-2 align-baseline text-sub">mo</span></div>
+                    <div class="mt-4 font-body text-[0.906rem] text-sub leading-[1.6]">
+                        The cost of a wrong strategic axiom measured in lost market timing. In category-defining markets, this window closes permanently.
+                    </div>
+                    <div class="mt-auto pt-8">
+                        <div class="relative w-full h-[3px] bg-white/10 rounded-full">
+                            <div class="absolute top-0 left-0 h-full bg-accent rounded-full w-[62%]"></div>
+                            <div class="absolute top-[-4px] left-[62%] w-[1px] h-[11px] bg-txt"></div>
+                        </div>
+                        <div class="mt-3 font-mono text-[0.625rem] text-mut uppercase">MARKET WINDOW CONSUMED AT AVG. ENGAGEMENT ARRIVAL / 62%</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- /005/ DASHBOARD -->
+    <section class="bg-sec4 py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5">
+        <div class="max-w-[1340px] mx-auto">
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.05 / LEDGER.LIVE</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.375rem,4.3vw,4rem)] tracking-[-0.028em] text-txt leading-[1.05]">
+                Every engagement, scored against its own memo.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.0625rem] text-sub max-w-[58ch] leading-[1.55]">
+                Six months after every delivered memo, we publish the falsifiability review. Here's the live ledger across the current cohort.
+            </p>
+
+            <!-- Dashboard Panel -->
+            <div class="dashboard-panel fade-up mt-[4.5rem] bg-card border border-white/10 rounded-[4px] overflow-hidden">
+                
+                <!-- Header Bar -->
+                <div class="h-[3.25rem] bg-sec1 border-b border-white/5 px-[1.25rem] flex justify-between items-center overflow-x-auto hide-scrollbar">
+                    
+                    <div class="flex items-center gap-4 flex-shrink-0">
+                        <svg class="w-[1.125rem] h-[1.125rem] text-white" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 12.5 4 L 5 4 C 2.239 4 0 6.239 0 9 L 0 16.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M 27.5 28 L 35 28 C 37.761 28 40 25.761 40 23 L 40 15.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polygon class="fill-current" points="11,24 16,9 19,9 14,24" />
+                            <polygon class="fill-current" points="26,24 21,9 24,9 29,24" />
+                            <rect class="fill-current" x="14" y="17" width="12" height="2.5" />
+                        </svg>
+                        <span class="font-display font-medium text-[0.8125rem] tracking-[0.02em] text-txt">AXIOM LEDGER</span>
+                        <div class="w-[6px] h-[6px] bg-accent rounded-full shadow-[0_0_8px_rgba(57,255,20,0.6)] animate-pulse-slow"></div>
+                    </div>
+
+                    <div class="flex items-center gap-[1.75rem] ml-8 flex-shrink-0">
+                        <span class="font-mono text-[0.781rem] text-txt border-b-[2px] border-accent py-[0.875rem]">Cohort 2024</span>
+                        <span class="font-mono text-[0.781rem] text-sub hover:text-txt cursor-pointer transition-colors py-[0.875rem]">Cohort 2023</span>
+                        <span class="font-mono text-[0.781rem] text-sub hover:text-txt cursor-pointer transition-colors py-[0.875rem]">Cohort 2022</span>
+                        <span class="font-mono text-[0.781rem] text-sub hover:text-txt cursor-pointer transition-colors py-[0.875rem]">All Time</span>
+                        <div class="flex items-center gap-2 cursor-pointer group py-[0.875rem]">
+                            <span class="font-mono text-[0.781rem] text-sub group-hover:text-txt transition-colors">Falsification Rate</span>
+                            <span class="bg-accent/20 text-accent font-mono text-[0.625rem] px-[6px] py-[2px] rounded-full">3</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 ml-auto pl-8 flex-shrink-0">
+                        <div class="relative hidden sm:block">
+                            <input type="text" placeholder="Search engagements..." class="w-[12.5rem] h-[2rem] bg-cardRaised border border-white/10 rounded-[4px] px-3 font-mono text-[0.75rem] text-txt placeholder:text-mut focus:outline-none focus:border-accent/50 transition-colors">
+                        </div>
+                        <div class="relative cursor-pointer w-[2rem] h-[2rem] flex items-center justify-center">
+                            <iconify-icon icon="solar:bell-linear" style="font-size: 1.125rem; color: #9CA3AF; stroke-width: 1.5;"></iconify-icon>
+                            <div class="absolute top-[4px] right-[4px] w-[6px] h-[6px] bg-accent rounded-full animate-pulse-slow"></div>
+                        </div>
+                        <div class="w-[2rem] h-[2rem] rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center font-mono text-[0.6875rem] font-medium text-txt cursor-pointer">CH</div>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-sec4 overflow-x-auto hide-scrollbar">
+                    <!-- KPI 1 -->
+                    <div class="p-[1.25rem_1.5rem] border-r border-white/5 border-b sm:border-b-0 flex flex-col justify-between min-w-[15rem]">
+                        <div class="font-mono text-[0.625rem] text-mut uppercase tracking-[0.15em]">ACTIVE ENGAGEMENTS</div>
+                        <div class="font-display font-medium text-[2.25rem] tracking-[-0.02em] text-txt my-1">23</div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="font-mono text-[0.718rem] text-accent">▲ +4 QoQ</span>
+                            <svg width="64" height="20" viewBox="0 0 64 20" class="overflow-visible"><polyline points="0,15 10,14 20,16 30,12 40,8 50,4 64,2" fill="none" stroke="#39FF14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </div>
+                    <!-- KPI 2 -->
+                    <div class="p-[1.25rem_1.5rem] border-r border-white/5 border-b sm:border-b-0 flex flex-col justify-between min-w-[15rem]">
+                        <div class="font-mono text-[0.625rem] text-mut uppercase tracking-[0.15em]">MEMOS DELIVERED Q4</div>
+                        <div class="font-display font-medium text-[2.25rem] tracking-[-0.02em] text-txt my-1">17</div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="font-mono text-[0.718rem] text-accent">▲ +3 QoQ</span>
+                            <svg width="64" height="20" viewBox="0 0 64 20" class="overflow-visible"><polyline points="0,18 10,15 20,16 30,12 40,10 50,7 64,5" fill="none" stroke="#39FF14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </div>
+                    <!-- KPI 3 -->
+                    <div class="p-[1.25rem_1.5rem] border-r border-white/5 border-b lg:border-b-0 flex flex-col justify-between min-w-[15rem]">
+                        <div class="font-mono text-[0.625rem] text-mut uppercase tracking-[0.15em]">PASS RATE (6MO REVIEW)</div>
+                        <div class="font-display font-medium text-[2.25rem] tracking-[-0.02em] text-txt my-1">71.4%</div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="font-mono text-[0.718rem] text-accent">▲ +2.8 pts</span>
+                            <svg width="64" height="20" viewBox="0 0 64 20" class="overflow-visible"><polyline points="0,10 10,12 20,10 30,10 40,11 50,9 64,6" fill="none" stroke="#39FF14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </div>
+                    <!-- KPI 4 -->
+                    <div class="p-[1.25rem_1.5rem] flex flex-col justify-between min-w-[15rem]">
+                        <div class="font-mono text-[0.625rem] text-mut uppercase tracking-[0.15em]">FALSIFICATION EVENTS</div>
+                        <div class="font-display font-medium text-[2.25rem] tracking-[-0.02em] text-txt my-1">3</div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="font-mono text-[0.718rem] text-[#10B981]">▼ -2 QoQ</span>
+                            <svg width="64" height="20" viewBox="0 0 64 20" class="overflow-visible"><polyline points="0,5 10,6 20,4 30,8 40,12 50,15 64,18" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary Viz: Segmented Bar Chart -->
+                <div class="p-[1.75rem_1.5rem] border-t border-white/5 bg-sec4 min-w-[700px] overflow-x-auto hide-scrollbar">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.12em]">ENGAGEMENT OUTCOMES BY QUARTER / 2024 YTD</span>
+                        <div class="flex gap-4 font-mono text-[0.625rem] uppercase">
+                            <div class="flex items-center gap-1"><div class="w-2 h-2 bg-accent"></div><span class="text-sub">PASS</span></div>
+                            <div class="flex items-center gap-1"><div class="w-2 h-2 bg-accent/40"></div><span class="text-sub">PARTIAL PASS</span></div>
+                            <div class="flex items-center gap-1"><div class="w-2 h-2 bg-mut"></div><span class="text-sub">FAIL</span></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-4">
+                        <!-- Q1 -->
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-[0.6875rem] text-sub w-6">Q1</span>
+                            <div class="flex-1 flex h-[1.75rem] rounded-sm overflow-hidden chart-bar relative cursor-pointer group">
+                                <div class="bg-accent h-full transition-opacity hover:opacity-90" style="width: 73%;"></div>
+                                <div class="bg-accent/40 h-full transition-opacity hover:opacity-90" style="width: 18%;"></div>
+                                <div class="bg-mut h-full transition-opacity hover:opacity-90" style="width: 9%;"></div>
+                                <div class="tooltip absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[5px] opacity-0 pointer-events-none bg-cardRaised border border-white/10 rounded-[3px] p-[8px_12px] font-mono text-[0.6875rem] text-txt whitespace-nowrap transition-all z-20 shadow-lg">Q1 PASS / N = 11 / RATE = 73%</div>
+                            </div>
+                            <span class="font-mono text-[0.6875rem] text-mut w-8 text-right">n=11</span>
+                        </div>
+                        <!-- Q2 -->
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-[0.6875rem] text-sub w-6">Q2</span>
+                            <div class="flex-1 flex h-[1.75rem] rounded-sm overflow-hidden chart-bar relative cursor-pointer">
+                                <div class="bg-accent h-full transition-opacity hover:opacity-90" style="width: 69%;"></div>
+                                <div class="bg-accent/40 h-full transition-opacity hover:opacity-90" style="width: 23%;"></div>
+                                <div class="bg-mut h-full transition-opacity hover:opacity-90" style="width: 8%;"></div>
+                                <div class="tooltip absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[5px] opacity-0 pointer-events-none bg-cardRaised border border-white/10 rounded-[3px] p-[8px_12px] font-mono text-[0.6875rem] text-txt whitespace-nowrap transition-all z-20 shadow-lg">Q2 PASS / N = 13 / RATE = 69%</div>
+                            </div>
+                            <span class="font-mono text-[0.6875rem] text-mut w-8 text-right">n=13</span>
+                        </div>
+                        <!-- Q3 -->
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-[0.6875rem] text-sub w-6">Q3</span>
+                            <div class="flex-1 flex h-[1.75rem] rounded-sm overflow-hidden chart-bar relative cursor-pointer">
+                                <div class="bg-accent h-full transition-opacity hover:opacity-90" style="width: 78%;"></div>
+                                <div class="bg-accent/40 h-full transition-opacity hover:opacity-90" style="width: 15%;"></div>
+                                <div class="bg-mut h-full transition-opacity hover:opacity-90" style="width: 7%;"></div>
+                                <div class="tooltip absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[5px] opacity-0 pointer-events-none bg-cardRaised border border-white/10 rounded-[3px] p-[8px_12px] font-mono text-[0.6875rem] text-txt whitespace-nowrap transition-all z-20 shadow-lg">Q3 PASS / N = 14 / RATE = 78%</div>
+                            </div>
+                            <span class="font-mono text-[0.6875rem] text-mut w-8 text-right">n=14</span>
+                        </div>
+                        <!-- Q4 -->
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-[0.6875rem] text-sub w-6">Q4</span>
+                            <div class="flex-1 flex h-[1.75rem] rounded-sm overflow-hidden chart-bar relative cursor-pointer">
+                                <div class="bg-accent h-full transition-opacity hover:opacity-90" style="width: 71%;"></div>
+                                <div class="bg-accent/40 h-full transition-opacity hover:opacity-90" style="width: 24%;"></div>
+                                <div class="bg-mut h-full transition-opacity hover:opacity-90" style="width: 5%;"></div>
+                                <div class="tooltip absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[5px] opacity-0 pointer-events-none bg-cardRaised border border-white/10 rounded-[3px] p-[8px_12px] font-mono text-[0.6875rem] text-txt whitespace-nowrap transition-all z-20 shadow-lg">Q4 PASS / N = 17 / RATE = 71%</div>
+                            </div>
+                            <span class="font-mono text-[0.6875rem] text-mut w-8 text-right">n=17</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="px-[1.5rem] pb-[1.5rem] overflow-x-auto hide-scrollbar">
+                    <div class="min-w-[900px]">
+                        <div class="grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.25rem] border-b border-white/10 items-center font-mono text-[0.625rem] uppercase text-mut tracking-[0.12em] px-2">
+                            <div>ENGAGEMENT</div>
+                            <div>AXIOM</div>
+                            <div>COHORT</div>
+                            <div>STATUS</div>
+                            <div>SCORE</div>
+                            <div>REVIEW DATE</div>
+                            <div class="w-4"></div>
+                        </div>
+                        
+                        <!-- Table Rows -->
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-sec4 hover:bg-cardRaised transition-colors cursor-pointer">
+                            <div class="text-txt truncate pr-4">HELIO CAPITAL</div><div class="text-sub truncate pr-4">Capital efficiency reset</div><div class="text-sub">Q1-2024</div><div class="text-txt flex items-center gap-2"><span class="text-accent">●</span> PASS</div><div class="text-sub">94.2</div><div class="text-sub">2024.07.18</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-sec2 hover:bg-cardRaised transition-colors cursor-pointer">
+                            <div class="text-txt truncate pr-4">KORU HEALTH</div><div class="text-sub truncate pr-4">Go-to-market contraction</div><div class="text-sub">Q1-2024</div><div class="text-txt flex items-center gap-2"><span class="text-accent/40">●</span> PARTIAL</div><div class="text-sub">68.1</div><div class="text-sub">2024.07.24</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+                        
+                        <!-- Highlighted Row -->
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-accent/5 hover:bg-cardRaised transition-colors cursor-pointer relative">
+                            <div class="absolute left-0 top-0 bottom-0 w-[2px] bg-accent"></div>
+                            <div class="text-txt truncate pr-4">VERMILLION</div><div class="text-sub truncate pr-4">Distribution restructure</div><div class="text-sub">Q2-2024</div><div class="text-txt flex items-center gap-2"><span class="text-accent">●</span> PASS</div><div class="text-sub">88.9</div><div class="text-sub">2024.10.02</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-sec2 hover:bg-cardRaised transition-colors cursor-pointer">
+                            <div class="text-txt truncate pr-4">PARAGON OPS</div><div class="text-sub truncate pr-4">Org design reset</div><div class="text-sub">Q2-2024</div><div class="text-txt flex items-center gap-2"><span class="text-[#EF4444]">●</span> FAIL</div><div class="text-sub">41.7</div><div class="text-sub">2024.10.18</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-sec4 hover:bg-cardRaised transition-colors cursor-pointer">
+                            <div class="text-txt truncate pr-4">CRUCIBLE AI</div><div class="text-sub truncate pr-4">Category definition</div><div class="text-sub">Q2-2024</div><div class="text-txt flex items-center gap-2"><span class="text-accent">●</span> PASS</div><div class="text-sub">91.6</div><div class="text-sub">2024.10.29</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-sec2 hover:bg-cardRaised transition-colors cursor-pointer">
+                            <div class="text-txt truncate pr-4">MERIDIAN GROUP</div><div class="text-sub truncate pr-4">Acquisition thesis</div><div class="text-sub">Q3-2024</div><div class="text-txt flex items-center gap-2"><span class="text-accent">●</span> PASS</div><div class="text-sub">82.4</div><div class="text-sub">2025.01.11</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+                        <div class="group grid grid-cols-[1.5fr_2fr_1fr_1fr_0.8fr_1fr_auto] h-[2.75rem] items-center px-2 font-mono text-[0.781rem] bg-sec4 hover:bg-cardRaised transition-colors cursor-pointer">
+                            <div class="text-txt truncate pr-4">ASTRA STATES</div><div class="text-sub truncate pr-4">International expansion</div><div class="text-sub">Q3-2024</div><div class="text-txt flex items-center gap-2"><span class="text-amber-500">○</span> PENDING</div><div class="text-sub">—</div><div class="text-sub">2025.01.24</div>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-mut opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Strip -->
+                <div class="h-[2.25rem] bg-bg border-t border-white/5 px-[1.25rem] flex justify-between items-center relative z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-[0.656rem] text-mut uppercase">LAST SYNC 2 MIN AGO</span>
+                        <div class="w-[6px] h-[6px] bg-accent rounded-full animate-pulse-slow"></div>
+                    </div>
+                    <span class="font-mono text-[0.656rem] text-mut uppercase">LIVE / UPDATED EVERY 30s</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- /006/ CASE WORK -->
+    <section id="case-work" class="bg-sec2 py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.06 / CASE.WORK</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.5rem,4.5vw,4.25rem)] tracking-[-0.03em] text-txt leading-[1.05]">
+                Four memos. Four decisions. Public permission granted.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.0625rem] text-sub max-w-[60ch] leading-[1.55]">
+                The majority of our work is NDA-bound. These four clients waived confidentiality for the record.
+            </p>
+
+            <!-- Accordion Case Ledger -->
+            <div class="mt-[5rem] w-full border-t border-white/10" id="case-accordion">
+                <!-- Cases injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- /007/ PROCESS -->
+    <section class="bg-bg py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.07 / PROTOCOL</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.5rem,4.5vw,4.25rem)] tracking-[-0.03em] text-txt leading-[1.05]">
+                Ninety days. Three phases. One memo.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.0625rem] text-sub max-w-[58ch] leading-[1.55]">
+                Every engagement runs exactly 90 days from axiom establishment to memo delivery. No optionality, no extensions.
+            </p>
+
+            <!-- 3-Phase Timeline Grid -->
+            <div class="mt-[5rem] relative isolate">
+                <!-- Dashed Line Background -->
+                <div class="absolute top-[28px] md:top-[128px] left-0 w-full h-[1px] border-t border-dashed border-white/10 -z-10 hidden md:block" id="process-line" style="stroke-dasharray: 100%; stroke-dashoffset: 100%;"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-[1.5rem]">
+                    
+                    <!-- Phase 1 -->
+                    <div class="tilt-card fade-up perspective-[1200px] cursor-default">
+                        <div class="tilt-content bg-card border border-white/5 rounded-[2px] p-[2.5rem_2rem] min-h-[23.75rem] flex flex-col relative z-10 transition-colors hover:border-white/10">
+                            <div class="w-[3.5rem] h-[3.5rem] rounded-full bg-bg border-[2px] border-accent flex items-center justify-center font-display font-medium text-[1.375rem] text-accent mx-auto">1</div>
+                            <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.18em] mt-[1.5rem] text-center">PHASE 01 / DAYS 00–30</div>
+                            <div class="font-display font-medium text-[1.625rem] tracking-[-0.02em] text-txt mt-2 text-center">Establish the axiom</div>
+                            <div class="font-body text-[0.906rem] text-sub leading-[1.7] mt-[1.25rem] text-center">
+                                Four-week immersion. Two principals on-site for a minimum of eight full-day sessions. Constraint mapping, counterfactual calibration, preliminary thesis formation.
+                            </div>
+                            <div class="mt-auto pt-8 flex flex-col gap-2">
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Axiom statement (1 page, signed)</span></div>
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Constraint surface map</span></div>
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Counterfactual baseline model</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="tilt-card fade-up perspective-[1200px] cursor-default" style="transition-delay: 180ms;">
+                        <div class="tilt-content bg-card border border-white/5 rounded-[2px] p-[2.5rem_2rem] min-h-[23.75rem] flex flex-col relative z-10 transition-colors hover:border-white/10">
+                            <div class="w-[3.5rem] h-[3.5rem] rounded-full bg-bg border-[2px] border-accent flex items-center justify-center font-display font-medium text-[1.375rem] text-accent mx-auto">2</div>
+                            <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.18em] mt-[1.5rem] text-center">PHASE 02 / DAYS 31–70</div>
+                            <div class="font-display font-medium text-[1.625rem] tracking-[-0.02em] text-txt mt-2 text-center">Pressure-test the thesis</div>
+                            <div class="font-body text-[0.906rem] text-sub leading-[1.7] mt-[1.25rem] text-center">
+                                Forty-day systematic attack on the axiom. Red-team reviews, adversarial scenario modeling, external expert adjudication. Thirty-seven percent of axioms fail here and the engagement concludes.
+                            </div>
+                            <div class="mt-auto pt-8 flex flex-col gap-2">
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Red-team adversarial report</span></div>
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Monte Carlo scenario suite (n=10k)</span></div>
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">External expert adjudication (3-5)</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="tilt-card fade-up perspective-[1200px] cursor-default" style="transition-delay: 360ms;">
+                        <div class="tilt-content bg-card border border-white/5 rounded-[2px] p-[2.5rem_2rem] min-h-[23.75rem] flex flex-col relative z-10 transition-colors hover:border-white/10">
+                            <div class="w-[3.5rem] h-[3.5rem] rounded-full bg-bg border-[2px] border-accent flex items-center justify-center font-display font-medium text-[1.375rem] text-accent mx-auto">3</div>
+                            <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.18em] mt-[1.5rem] text-center">PHASE 03 / DAYS 71–90</div>
+                            <div class="font-display font-medium text-[1.625rem] tracking-[-0.02em] text-txt mt-2 text-center">Stage the decision</div>
+                            <div class="font-body text-[0.906rem] text-sub leading-[1.7] mt-[1.25rem] text-center">
+                                Twenty-day memo composition. Seven pages, reviewed twice by the senior principal, signed. Final client session stages the binary commit-or-decline decision.
+                            </div>
+                            <div class="mt-auto pt-8 flex flex-col gap-2">
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Seven-page strategic memo</span></div>
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Binary decision framework</span></div>
+                                <div class="flex items-start gap-3"><div class="w-1 h-1 bg-accent mt-[6px] flex-shrink-0"></div><span class="font-mono text-[0.718rem] text-txt">Six-month pass/fail commitment</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- /008/ PRINCIPALS -->
+    <section id="principals" class="bg-sec3 py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5 overflow-hidden">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex items-center mb-[2.5rem]">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.08 / PRINCIPALS</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.375rem,4.3vw,4rem)] tracking-[-0.028em] text-txt leading-[1.05]">
+                Three principals. Every memo signed by all three.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.0625rem] text-sub max-w-[60ch] leading-[1.55]">
+                We refuse to scale into a classical consultancy. Three partners. Capacity capped at twenty-three simultaneous engagements.
+            </p>
+
+            <!-- Magnetic Grid -->
+            <div class="mt-[4.5rem] grid grid-cols-1 md:grid-cols-3 gap-[1.25rem] principal-grid relative">
+                
+                <!-- P1 -->
+                <div class="principal-card fade-up bg-cardRaised border border-white/5 rounded-[2px] overflow-hidden aspect-[3/4] flex flex-col cursor-crosshair transform-gpu transition-transform duration-[0.35s] ease-out will-change-transform z-10">
+                    <div class="flex-[1.4] relative overflow-hidden bg-bg">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop" alt="Charles Morant" class="absolute inset-0 w-full h-full object-cover filter grayscale contrast-[1.08] brightness-[0.85] transition-all duration-500 card-img">
+                        <div class="absolute inset-0 bg-accent/5 mix-blend-color pointer-events-none"></div>
+                    </div>
+                    <div class="bg-cardRaised p-[1.5rem] flex flex-col justify-end border-t border-white/5 z-10 relative">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-display font-medium text-[1.375rem] tracking-[-0.018em] text-txt">Charles Morant</span>
+                            <span class="font-mono text-[0.656rem] uppercase text-mut">PRINCIPAL.01</span>
+                        </div>
+                        <div class="font-body text-[0.875rem] text-sub italic mt-3 mb-4">Capital allocation, post-PMF restructuring</div>
+                        <div class="font-mono text-[0.656rem] text-mut uppercase">
+                            MEMOS: <span class="text-txt">47</span> <span class="mx-1">/</span> FIELD: <span class="text-txt">19 YRS</span> <span class="mx-1">/</span> REVIEW SCORE: <span class="text-txt">91.4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P2 -->
+                <div class="principal-card fade-up bg-cardRaised border border-white/5 rounded-[2px] overflow-hidden aspect-[3/4] flex flex-col cursor-crosshair transform-gpu transition-transform duration-[0.35s] ease-out will-change-transform z-10" style="transition-delay: 100ms;">
+                    <div class="flex-[1.4] relative overflow-hidden bg-bg">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop" alt="Ilyana Osei" class="absolute inset-0 w-full h-full object-cover filter grayscale contrast-[1.08] brightness-[0.85] transition-all duration-500 card-img">
+                        <div class="absolute inset-0 bg-accent/5 mix-blend-color pointer-events-none"></div>
+                    </div>
+                    <div class="bg-cardRaised p-[1.5rem] flex flex-col justify-end border-t border-white/5 z-10 relative">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-display font-medium text-[1.375rem] tracking-[-0.018em] text-txt">Ilyana Osei</span>
+                            <span class="font-mono text-[0.656rem] uppercase text-mut">PRINCIPAL.02</span>
+                        </div>
+                        <div class="font-body text-[0.875rem] text-sub italic mt-3 mb-4">Category definition, go-to-market contraction</div>
+                        <div class="font-mono text-[0.656rem] text-mut uppercase">
+                            MEMOS: <span class="text-txt">62</span> <span class="mx-1">/</span> FIELD: <span class="text-txt">14 YRS</span> <span class="mx-1">/</span> REVIEW SCORE: <span class="text-txt">88.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P3 -->
+                <div class="principal-card fade-up bg-cardRaised border border-white/5 rounded-[2px] overflow-hidden aspect-[3/4] flex flex-col cursor-crosshair transform-gpu transition-transform duration-[0.35s] ease-out will-change-transform z-10" style="transition-delay: 200ms;">
+                    <div class="flex-[1.4] relative overflow-hidden bg-bg">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1200&auto=format&fit=crop" alt="Dag Lindqvist" class="absolute inset-0 w-full h-full object-cover filter grayscale contrast-[1.08] brightness-[0.85] transition-all duration-500 card-img">
+                        <div class="absolute inset-0 bg-accent/5 mix-blend-color pointer-events-none"></div>
+                    </div>
+                    <div class="bg-cardRaised p-[1.5rem] flex flex-col justify-end border-t border-white/5 z-10 relative">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-display font-medium text-[1.375rem] tracking-[-0.018em] text-txt">Dag Lindqvist</span>
+                            <span class="font-mono text-[0.656rem] uppercase text-mut">PRINCIPAL.03</span>
+                        </div>
+                        <div class="font-body text-[0.875rem] text-sub italic mt-3 mb-4">Regulatory topology, cross-border M&A</div>
+                        <div class="font-mono text-[0.656rem] text-mut uppercase">
+                            MEMOS: <span class="text-txt">38</span> <span class="mx-1">/</span> FIELD: <span class="text-txt">22 YRS</span> <span class="mx-1">/</span> REVIEW SCORE: <span class="text-txt">93.7</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- /009/ FAQ -->
+    <section class="bg-sec4 py-[8rem] relative z-10 px-[clamp(1.25rem,5vw,6rem)] border-t border-white/5">
+        <div class="max-w-[860px] mx-auto">
+            <div class="flex items-center mb-[2.5rem] justify-center md:justify-start">
+                <div class="w-[3px] h-[3px] bg-accent mr-2"></div>
+                <span class="font-mono text-[0.6875rem] text-mut uppercase tracking-[0.15em]">/ AXIOM.09 / OBJECTIONS</span>
+            </div>
+
+            <h2 class="reveal-text font-display font-medium text-[clamp(2.375rem,4.3vw,4rem)] tracking-[-0.028em] text-txt leading-[1.05] text-center md:text-left">
+                Six questions we hear weekly.
+            </h2>
+            
+            <p class="fade-up mt-[1.5rem] font-body text-[1.0625rem] text-sub max-w-[58ch] leading-[1.55] text-center md:text-left mx-auto md:mx-0">
+                The questions our prospective clients ask in the first 20 minutes. Our answers, in their declarative form.
+            </p>
+
+            <div class="mt-[4.5rem] border-t border-white/10" id="faq-accordion">
+                <!-- FAQs injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- /010/ CTA -->
+    <section id="cta" class="bg-bg relative z-10 min-h-[62vh] flex flex-col justify-center items-center px-[1.5rem] py-[10rem] overflow-hidden">
+        
+        <!-- Watermark Atmosphere -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0">
+            <span class="font-display font-medium text-[clamp(11.25rem,26vw,26.25rem)] tracking-[-0.06em] text-white/[0.022]">AXIOM</span>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[40%] w-[80vw] h-[80vh] bg-[radial-gradient(ellipse_50%_40%_at_50%_60%,rgba(57,255,20,0.06)_0%,rgba(8,8,8,0)_60%)] pointer-events-none z-0"></div>
+
+        <div class="relative z-10 max-w-[56rem] mx-auto flex flex-col items-center text-center">
+            
+            <div class="flex items-center border border-accent/40 rounded-full px-[0.875rem] py-[0.3125rem] bg-accent/5 fade-up">
+                <div class="w-[6px] h-[6px] bg-accent rounded-[1px] mr-2"></div>
+                <span class="font-mono text-[0.656rem] text-txt uppercase tracking-[0.18em]">AXIOM.FINAL / REQUEST PROTOCOL</span>
+            </div>
+
+            <h2 class="mt-[2rem] font-display font-medium text-[clamp(2.75rem,5.4vw,5.25rem)] tracking-[-0.04em] text-txt leading-[0.98] reveal-text">
+                The memo begins with a 20-minute <span class="italic text-accent">conversation.</span>
+            </h2>
+
+            <p class="mt-[1.5rem] font-body text-[1.125rem] text-sub max-w-[56ch] leading-[1.55] fade-up delay-100">
+                We publish one new engagement slot per quarter. Current waitlist: seven.
+            </p>
+
+            <div class="mt-[3rem] flex flex-col md:flex-row gap-4 items-center justify-center fade-up delay-200">
+                <a href="#" class="btn-primary clip-notched h-[3rem] px-[1.75rem] bg-accent flex items-center justify-center font-mono text-[0.843rem] font-medium uppercase tracking-[0.06em] text-bg w-full md:w-auto">
+                    <span>Request a Memo</span>
+                    <svg class="svg-border" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 0 0 L calc(100% - 10px) 0 L 100% 10px L 100% 100% L 10px 100% L 0 calc(100% - 10px) Z" />
+                    </svg>
+                </a>
+                <a href="#dashboard" class="btn-secondary px-[2px] pt-[0.625rem] pb-[0.5rem] font-mono text-[0.843rem] font-medium uppercase tracking-[0.06em] text-txt w-full md:w-auto mt-2 md:mt-0">
+                    Open the Ledger
+                </a>
+            </div>
+
+            <div class="mt-[3.5rem] font-mono text-[0.75rem] text-mut fade-up delay-300">
+                Q1 2025 AVAILABILITY / <span class="text-accent">3</span> SLOTS REMAINING / AVG. RESPONSE TIME 2.3 DAYS
+            </div>
+
+        </div>
+    </section>
+
+    <!-- /011/ FOOTER -->
+    <footer class="bg-sec5 border-t border-accent relative z-20">
+        
+        <!-- Zone A: Oversized Wordmark -->
+        <div class="pt-[4.5rem] px-[clamp(1.5rem,5vw,3.5rem)] relative overflow-hidden flex flex-col items-center group footer-wordmark cursor-default">
+            
+            <div class="w-full flex justify-between absolute top-[4.5rem] left-0 px-[clamp(1.5rem,5vw,3.5rem)] z-10 pointer-events-none hidden md:flex">
+                <div class="flex flex-col items-start">
+                    <div class="w-3 h-3 border-t border-l border-white/10 mb-2"></div>
+                    <span class="font-mono text-[0.625rem] text-mut uppercase">AXIOM.MARK / v.03</span>
+                </div>
+                <div class="flex flex-col items-end">
+                    <div class="w-3 h-3 border-t border-r border-white/10 mb-2"></div>
+                    <span class="font-mono text-[0.625rem] text-mut uppercase text-right">COORDINATES / 52.37N 4.89E</span>
+                </div>
+            </div>
+
+            <!-- Letter-by-letter hover via span wrapping -->
+            <div class="font-display font-medium text-[clamp(7.5rem,22vw,22.5rem)] tracking-[-0.055em] leading-[0.82] text-cardRaised w-full text-center relative z-0 flex justify-center uppercase pb-4">
+                <span class="footer-letter" style="transition-delay: 0ms;">A</span>
+                <span class="footer-letter" style="transition-delay: 60ms;">X</span>
+                <span class="footer-letter" style="transition-delay: 120ms;">I</span>
+                <span class="footer-letter" style="transition-delay: 180ms;">O</span>
+                <span class="footer-letter" style="transition-delay: 240ms;">M</span>
+            </div>
+        </div>
+
+        <!-- Zone B: Link Grid -->
+        <div class="border-t border-white/5 pt-[5rem] pb-[3rem] px-[clamp(1.5rem,5vw,3.5rem)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr] gap-[3rem] max-w-[1400px] mx-auto">
+                
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.15em] mb-4">/ FIRST PRINCIPLE</div>
+                    <p class="font-display text-[1rem] italic text-txt leading-[1.55] max-w-[28ch]">
+                        "The memo is the unit of strategic work. Everything else is performance."
+                    </p>
+                </div>
+
+                <div>
+                    <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.15em] mb-4">/ DISCIPLINE</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Thesis">Thesis</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Case Work">Case Work</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Framework">Framework</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Falsifiability Ledger">Falsifiability Ledger</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.15em] mb-4">/ PROTOCOL</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="90-Day Process">90-Day Process</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Pricing Band">Pricing Band</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Engagement Terms">Engagement Terms</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Review Cycles">Review Cycles</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.15em] mb-4">/ PRINCIPALS</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Charles Morant">Charles Morant</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Ilyana Osei">Ilyana Osei</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Dag Lindqvist">Dag Lindqvist</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-mono text-[0.656rem] text-mut uppercase tracking-[0.15em] mb-4">/ REACH</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="New York / HQ">New York / HQ</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="London / EU">London / EU</a>
+                        <a href="#" class="font-mono text-[0.781rem] text-txt scramble-link w-fit" data-text="Singapore / APAC">Singapore / APAC</a>
+                        <a href="mailto:inquiries@axiom.com" class="font-mono text-[0.781rem] text-accent mt-2 hover:text-white transition-colors w-fit group flex items-center gap-2">
+                            <span>inquiries@axiom.com</span>
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone C: Legal Bar -->
+        <div class="border-t border-white/5 py-[1.5rem] px-[clamp(1.5rem,5vw,3.5rem)] flex flex-col md:flex-row justify-between items-center gap-4 bg-bg">
+            <div class="font-mono text-[0.625rem] text-mut uppercase tracking-[0.12em]">
+                &copy; 2025 AXIOM STRATEGY FRAMEWORK. ALL RIGHTS RESERVED.
+            </div>
+            <div class="flex gap-6 font-mono text-[0.625rem] text-mut uppercase tracking-[0.12em]">
+                <a href="#" class="hover:text-txt transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-txt transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-txt transition-colors">NDA Protocol</a>
+            </div>
+            <button id="back-to-top" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent/10 hover:border-accent/30 hover:text-accent transition-all">
+                <iconify-icon icon="solar:alt-arrow-up-linear"></iconify-icon>
+            </button>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY & LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* --- 01. LOADER & REVEAL INITIALIZATION --- */
+            const loader = document.getElementById('loader');
+            const counter = document.getElementById('loader-counter');
+            let count = 0;
+            
+            const countInterval = setInterval(() => {
+                count += Math.floor(Math.random() * 8) + 2;
+                if (count >= 100) {
+                    count = 100;
+                    clearInterval(countInterval);
+                    counter.innerText = count.toString().padStart(3, '0');
+                    
+                    setTimeout(() => {
+                        loader.style.transform = 'translateY(-100%)';
+                        setTimeout(() => {
+                            document.querySelector('.logo-mark').classList.add('loaded');
+                            initScrollReveals();
+                            initHeroUnderline();
+                        }, 400);
+                    }, 500);
+                } else {
+                    counter.innerText = count.toString().padStart(3, '0');
+                }
+            }, 30);
+
+            function initHeroUnderline() {
+                const underline = document.querySelector('.hero-underline');
+                if (underline) {
+                    setTimeout(() => {
+                        underline.style.transform = 'scaleX(1)';
+                    }, 800);
+                }
+            }
+
+            /* --- 02. SCRAMBLE TEXT EFFECT --- */
+            class TextScramble {
+                constructor(el) {
+                    this.el = el;
+                    this.chars = '!<>-_\\\\/[]{}—=+*^?#_';
+                    this.update = this.update.bind(this);
+                }
+                setText(newText) {
+                    const oldText = this.el.innerText;
+                    const length = Math.max(oldText.length, newText.length);
+                    const promise = new Promise((resolve) => this.resolve = resolve);
+                    this.queue = [];
+                    for (let i = 0; i < length; i++) {
+                        const from = oldText[i] || '';
+                        const to = newText[i] || '';
+                        const start = Math.floor(Math.random() * 20);
+                        const end = start + Math.floor(Math.random() * 20);
+                        this.queue.push({ from, to, start, end });
+                    }
+                    cancelAnimationFrame(this.frameRequest);
+                    this.frame = 0;
+                    this.update();
+                    return promise;
+                }
+                update() {
+                    let output = '';
+                    let complete = 0;
+                    for (let i = 0, n = this.queue.length; i < n; i++) {
+                        let { from, to, start, end, char } = this.queue[i];
+                        if (this.frame >= end) {
+                            complete++;
+                            output += to;
+                        } else if (this.frame >= start) {
+                            if (!char || Math.random() < 0.28) {
+                                char = this.randomChar();
+                                this.queue[i].char = char;
+                            }
+                            output += `<span class="text-sub/50">${char}</span>`;
+                        } else {
+                            output += from;
+                        }
+                    }
+                    this.el.innerHTML = output;
+                    if (complete === this.queue.length) {
+                        this.resolve();
+                    } else {
+                        this.frameRequest = requestAnimationFrame(this.update);
+                        this.frame++;
+                    }
+                }
+                randomChar() {
+                    return this.chars[Math.floor(Math.random() * this.chars.length)];
+                }
+            }
+
+            document.querySelectorAll('.scramble-link').forEach(link => {
+                const fx = new TextScramble(link);
+                let text = link.getAttribute('data-text');
+                let isAnimating = false;
+                
+                link.addEventListener('mouseenter', () => {
+                    if (isAnimating) return;
+                    isAnimating = true;
+                    fx.setText(text).then(() => { isAnimating = false; });
+                });
+            });
+
+            /* --- 03. NAVIGATION & MOBILE MENU --- */
+            const nav = document.getElementById('main-nav');
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('bg-bg/90', 'backdrop-blur-md', 'scrolled');
+                } else {
+                    nav.classList.remove('bg-bg/90', 'backdrop-blur-md', 'scrolled');
+                }
+            });
+
+            mobileToggle.addEventListener('click', () => {
+                mobileToggle.classList.toggle('menu-open');
+                mobileNav.classList.toggle('open');
+                mobileNav.classList.toggle('pointer-events-none');
+                
+                if (mobileNav.classList.contains('open')) {
+                    mobileLinks.forEach((link, idx) => {
+                        setTimeout(() => {
+                            link.style.opacity = '1';
+                            link.style.transform = 'translateY(0)';
+                            link.style.transition = 'all 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+                        }, 200 + (idx * 100));
+                    });
+                } else {
+                    mobileLinks.forEach(link => {
+                        link.style.opacity = '0';
+                        link.style.transform = 'translateY(1.5rem)';
+                        link.style.transition = 'none';
+                    });
+                }
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileToggle.click();
+                });
+            });
+
+            /* --- 04. SCROLL OBSERVER & TEXT SPLITTING --- */
+            function wrapTextNodes(el) {
+                const text = el.innerText;
+                el.innerHTML = '';
+                const words = text.split(' ');
+                words.forEach((word, idx) => {
+                    const wrap = document.createElement('span');
+                    wrap.className = 'word-reveal-wrap';
+                    const inner = document.createElement('span');
+                    inner.className = 'word-reveal-inner';
+                    inner.innerHTML = word + (idx < words.length - 1 ? '&nbsp;' : '');
+                    inner.style.transitionDelay = `${idx * 0.04}s`;
+                    wrap.appendChild(inner);
+                    el.appendChild(wrap);
+                });
+            }
+
+            document.querySelectorAll('.reveal-text').forEach(el => {
+                if(!el.querySelector('.italic')) { // Skip hero title which has complex inner HTML
+                    wrapTextNodes(el);
+                }
+            });
+
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-active');
+                        
+                        // Handle numbers counting
+                        if (entry.target.classList.contains('count-target') && !entry.target.dataset.counted) {
+                            entry.target.dataset.counted = 'true';
+                            animateValue(entry.target);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            function initScrollReveals() {
+                document.querySelectorAll('.fade-up, .reveal-text, .count-target').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+
+            /* --- 05. NUMBER COUNTERS --- */
+            function animateValue(obj) {
+                const target = parseFloat(obj.getAttribute('data-val'));
+                const format = obj.getAttribute('data-format');
+                const duration = 2000;
+                let startTimestamp = null;
+                
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const easeProgress = 1 - Math.pow(1 - progress, 4); // Quartic ease out
+                    
+                    let current = easeProgress * target;
+                    
+                    if (format === 'int' || format === 'pct') {
+                        current = Math.floor(current);
+                        obj.innerHTML = current + (format === 'pct' ? '%' : '');
+                    } else if (format === 'curr') {
+                        obj.innerHTML = '$' + current.toFixed(1) + 'B';
+                    } else if (format === 'ratio') {
+                        obj.innerHTML = current.toFixed(1) + ' : 1';
+                    } else {
+                        obj.innerHTML = current.toFixed(1);
+                    }
+                    
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        // Ensure final exact value
+                        if (format === 'int' || format === 'pct') obj.innerHTML = target + (format === 'pct' ? '%' : '');
+                        else if (format === 'curr') obj.innerHTML = '$' + target.toFixed(1) + 'B';
+                        else if (format === 'ratio') obj.innerHTML = target.toFixed(1) + ' : 1';
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            /* --- 06. INTERACTIVE FRAMEWORK TABS --- */
+            const fwData = [
+                { num: '01', title: 'Constraint Extraction', desc: 'Isolating the false axioms currently assumed to be structural laws within the organization. We interview the top twenty leaders individually to map the collective delusion, identifying constraints that are cultural rather than physical.' },
+                { num: '02', title: 'Counterfactual Calibration', desc: 'Modeling the adjacent possible. If the primary constraint was removed tomorrow, what breaks? We build the financial and operational model of the organization operating without its defining limitation.' },
+                { num: '03', title: 'The Axiomatic Reversal', desc: 'Formulating the direct opposite of the prevailing strategic assumption. We require the executive team to argue forcefully for this reversal in a controlled environment to break institutional lock-in.' },
+                { num: '04', title: 'Adversarial Red-Teaming', desc: 'Subjecting the new axiom to systematic destruction. We employ external domain experts whose sole objective is to prove the new thesis mathematically or operationally impossible within the given time horizon.' },
+                { num: '05', title: 'Operational Topography', desc: 'Mapping the exact sequence of dependencies required to execute the shift. We do not provide abstract goals; we provide the rigid, 18-month sequence of 43 binary decisions required.' },
+                { num: '06', title: 'Synthesis & Condensation', desc: 'Reduction of the entire engagement into a maximum of seven pages. If the strategy cannot be consumed and understood by a newly hired director in fifteen minutes, it is not a strategy.' },
+                { num: '07', title: 'Binary Commitment', desc: 'The final staging. The board and executive team are presented with a binary choice: sign the memo and execute the 43 decisions without modification, or reject it entirely. No hybrid approaches.' }
+            ];
+
+            const fwNav = document.getElementById('framework-nav');
+            const fwPanel = document.getElementById('framework-panel');
+            let activeFwIdx = 0;
+
+            function renderFramework() {
+                // Render Nav
+                fwNav.innerHTML = fwData.map((item, idx) => `
+                    <button class="fw-btn flex flex-col text-left py-4 px-5 border-l-2 ${idx === activeFwIdx ? 'border-accent bg-accent/5' : 'border-white/5 hover:border-white/20'} transition-all min-w-[14rem] lg:min-w-0" data-idx="${idx}">
+                        <span class="font-mono text-[0.625rem] ${idx === activeFwIdx ? 'text-accent' : 'text-mut'} uppercase mb-1 transition-colors">STEP ${item.num}</span>
+                        <span class="font-mono text-[0.8125rem] ${idx === activeFwIdx ? 'text-txt' : 'text-sub'} transition-colors">${item.title}</span>
+                    </button>
+                `).join('');
+
+                // Render Panel
+                const item = fwData[activeFwIdx];
+                fwPanel.innerHTML = `
+                    <div>
+                        <div class="font-mono text-[6rem] text-dim leading-none tracking-tighter opacity-30 select-none">${item.num}</div>
+                        <h3 class="font-display font-medium text-[2rem] text-txt mt-6 leading-[1.1]">${item.title}</h3>
+                        <p class="font-body text-[1.0625rem] text-sub leading-[1.6] mt-4 max-w-[48ch]">${item.desc}</p>
+                    </div>
+                    <div class="mt-12 flex items-center justify-between border-t border-white/5 pt-6">
+                        <span class="font-mono text-[0.656rem] text-mut uppercase">AXIOM METHODOLOGY</span>
+                        <div class="flex gap-1">
+                            ${fwData.map((_, i) => `<div class="w-8 h-1 rounded-full ${i === activeFwIdx ? 'bg-accent' : 'bg-white/10'} transition-colors"></div>`).join('')}
+                        </div>
+                    </div>
+                `;
+
+                // Add Listeners
+                document.querySelectorAll('.fw-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = parseInt(e.currentTarget.getAttribute('data-idx'));
+                        if (idx !== activeFwIdx) {
+                            activeFwIdx = idx;
+                            
+                            // Animate out
+                            fwPanel.style.opacity = '0';
+                            fwPanel.style.transform = 'translateY(10px)';
+                            
+                            setTimeout(() => {
+                                renderFramework();
+                                // Animate in
+                                fwPanel.style.opacity = '1';
+                                fwPanel.style.transform = 'translateY(0)';
+                            }, 200);
+                        }
+                    });
+                });
+            }
+            // Init transitions
+            fwPanel.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            renderFramework();
+
+            /* --- 07. CASE WORK ACCORDION --- */
+            const caseData = [
+                { client: 'HELIO CAPITAL', industry: 'Private Equity', duration: '9 Mo', val: '$1.2B', desc: 'Restructured core capital allocation thesis across three distinct funds. Reversed the prevailing assumption that high-velocity M&A was the primary value driver, shifting focus to organic operational density. Passed all 6-month falsifiability checks.' },
+                { client: 'KORU HEALTH', industry: 'Digital Health', duration: '12 Mo', val: '$840M', desc: 'Contracted go-to-market motion from fourteen distinct buyer personas down to two. Eliminated $14M in marketing spend supporting dead-end funnels. Achieved partial pass on implementation velocity, but full pass on strategic direction.' },
+                { client: 'VERMILLION', industry: 'Defense Tech', duration: '11 Mo', val: '$2.4B', desc: 'Complete distribution restructure. Advised shift from direct government procurement to prime contractor integration model. Resulted in timeline compression from 48 to 14 months for full deployment.' },
+                { client: 'CRUCIBLE AI', industry: 'Machine Learning', duration: '14 Mo', val: '$4.1B', desc: 'Category definition engagement. Prevented client from competing in commoditized foundational model space. Engineered the pivot to industry-specific reinforcement learning feedback loops. 100% pass rate on review.' }
+            ];
+
+            const caseAcc = document.getElementById('case-accordion');
+            caseAcc.innerHTML = caseData.map((item, idx) => `
+                <div class="case-row border-b border-white/10 cursor-pointer bg-sec2 hover:bg-[#121212] transition-colors" data-idx="${idx}">
+                    <div class="min-h-[6rem] py-4 px-2 md:px-0 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-6">
+                            <span class="font-mono text-[0.75rem] text-mut w-6">${String(idx + 1).padStart(2, '0')}</span>
+                            <span class="font-display font-medium text-[1.5rem] tracking-tight text-txt">${item.client}</span>
+                        </div>
+                        <div class="flex items-center gap-6 md:gap-12">
+                            <div class="hidden sm:flex flex-col md:text-right">
+                                <span class="font-mono text-[0.625rem] text-mut uppercase mb-1">Industry</span>
+                                <span class="font-mono text-[0.8125rem] text-sub">${item.industry}</span>
+                            </div>
+                            <div class="flex flex-col md:text-right">
+                                <span class="font-mono text-[0.625rem] text-mut uppercase mb-1">Value Unlocked</span>
+                                <span class="font-mono text-[0.8125rem] text-accent">${item.val}</span>
+                            </div>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="case-chevron text-mut text-xl ml-4"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="case-content bg-[#0D0D0D]">
+                        <div class="case-inner">
+                            <div class="pb-8 pt-4 px-2 md:pl-[3.5rem] md:pr-12 grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 border-t border-white/5">
+                                <p class="font-body text-[0.9375rem] text-sub leading-[1.6] max-w-[64ch]">${item.desc}</p>
+                                <div class="flex flex-col gap-4 border-l border-white/10 pl-6">
+                                    <div>
+                                        <div class="font-mono text-[0.625rem] text-mut uppercase mb-1">Engagement Length</div>
+                                        <div class="font-mono text-[0.8125rem] text-txt">${item.duration}</div>
+                                    </div>
+                                    <button class="font-mono text-[0.6875rem] text-accent hover:text-white transition-colors text-left uppercase flex items-center gap-2 mt-auto">
+                                        View Redacted Memo <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.case-row').forEach(row => {
+                row.addEventListener('click', () => {
+                    const isActive = row.classList.contains('active');
+                    document.querySelectorAll('.case-row').forEach(r => r.classList.remove('active'));
+                    if (!isActive) row.classList.add('active');
+                });
+            });
+
+            /* --- 08. FAQ ACCORDION --- */
+            const faqData = [
+                { q: 'Why strictly 90 days?', a: 'Because strategy expands to fill the time allotted. Organizations use strategy phases as an excuse to delay difficult operational decisions. 90 days is the minimum time required to synthesize the truth, and the maximum time allowed before entropy sets in.' },
+                { q: 'Do you assist with implementation?', a: 'No. The McKinsey model of pairing strategy with endless implementation retainers creates a perverse incentive to recommend complex, unworkable strategies. We deliver the blueprint; your operating team builds the house. If they cannot, you have an executive talent problem, not a strategy problem.' },
+                { q: 'Do you take equity in lieu of cash?', a: 'Occasionally, for Series C or D organizations where we have immense conviction in the founders. However, our baseline protocol requires cash compensation to ensure the board feels the immediate friction and weight of the engagement.' },
+                { q: 'What happens if we fail the 6-month review?', a: 'The review is public on our ledger (redacted for non-public clients). A failure means the axiom we established was either incorrect, or your team failed to execute the binary decisions required. We document the autopsy. We do not hide our misses.' },
+                { q: 'Why is your capacity capped at 23 engagements?', a: 'Because there are only three principals, and we refuse to leverage associate-level analysts to do senior-level synthesis. We scale our pricing based on demand, not our headcount.' },
+                { q: 'Can we hire a single principal for advisory?', a: 'No. The framework requires adversarial red-teaming. Charles, Ilyana, and Dag must all sign the final memo. Without internal friction among the partners, the resulting strategy will be fragile.' }
+            ];
+
+            const faqAcc = document.getElementById('faq-accordion');
+            faqAcc.innerHTML = faqData.map((item, idx) => `
+                <div class="faq-row border-b border-white/10 group cursor-pointer" data-idx="${idx}">
+                    <div class="py-6 flex items-start gap-4 md:gap-8 relative">
+                        <div class="faq-q-line absolute top-0 left-0 w-full h-[1px] bg-accent/30 z-10"></div>
+                        <div class="w-6 h-6 flex-shrink-0 mt-1 relative flex items-center justify-center">
+                            <div class="w-[14px] h-[2px] bg-sub"></div>
+                            <div class="w-[2px] h-[14px] bg-sub absolute faq-plus"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-display text-[1.125rem] text-txt group-hover:text-accent transition-colors">${item.q}</h4>
+                            <div class="faq-content">
+                                <div class="faq-inner">
+                                    <p class="font-body text-[0.9375rem] text-sub leading-[1.6] pt-4 pb-2 pr-4 md:pr-12">${item.a}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-0 right-0 w-[2px] h-full bg-accent/0 group-hover:bg-accent/20 transition-colors hidden md:block">
+                            <div class="w-full h-full bg-accent faq-line"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.faq-row').forEach(row => {
+                row.addEventListener('click', () => {
+                    const isActive = row.classList.contains('active');
+                    document.querySelectorAll('.faq-row').forEach(r => r.classList.remove('active'));
+                    if (!isActive) row.classList.add('active');
+                });
+            });
+
+            /* --- 09. MOUSE TRACKING EFFECTS (Spotlight, 3D Tilt, Magnetic Principals) --- */
+            
+            // Stakes Spotlight
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // 3D Tilt Cards (Process)
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                const content = card.querySelector('.tilt-content');
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    
+                    card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    content.style.transform = `translateZ(30px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg)`;
+                    content.style.transform = `translateZ(0px)`;
+                });
+            });
+
+            // Magnetic Grid (Principals)
+            document.querySelectorAll('.principal-card').forEach(card => {
+                const img = card.querySelector('.card-img');
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    
+                    card.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+                    img.style.transform = `scale(1.1) translate(${x * -15}px, ${y * -15}px)`;
+                    img.style.filter = `grayscale(0) contrast(1.1) brightness(1)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `translate(0px, 0px)`;
+                    img.style.transform = `scale(1) translate(0px, 0px)`;
+                    img.style.filter = `grayscale(1) contrast(1.08) brightness(0.85)`;
+                });
+            });
+
+            /* --- 10. SCROLL EFFECTS (Process Line) --- */
+            const processLine = document.getElementById('process-line');
+            if (processLine) {
+                window.addEventListener('scroll', () => {
+                    const rect = processLine.getBoundingClientRect();
+                    const viewHeight = window.innerHeight;
+                    if (rect.top < viewHeight && rect.bottom > 0) {
+                        const scrollPercent = 1 - Math.max(0, rect.top / viewHeight);
+                        processLine.style.strokeDashoffset = `${100 - (scrollPercent * 100)}%`;
+                    }
+                });
+            }
+
+            // Back to Top
+            document.getElementById('back-to-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* --- 11. CANVAS HEXAGONAL NETWORK (Hero Background) --- */
+            const canvas = document.getElementById('hero-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width, height;
+                let nodes = [];
+                const maxDistance = 150;
+                
+                function resize() {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                    initNodes();
+                }
+
+                class Node {
+                    constructor() {
+                        this.x = Math.random() * width;
+                        this.y = Math.random() * height;
+                        this.vx = (Math.random() - 0.5) * 0.4;
+                        this.vy = (Math.random() - 0.5) * 0.4;
+                        this.radius = Math.random() * 1.5 + 0.5;
+                    }
+                    update() {
+                        this.x += this.vx;
+                        this.y += this.vy;
+                        if (this.x < 0 || this.x > width) this.vx *= -1;
+                        if (this.y < 0 || this.y > height) this.vy *= -1;
+                    }
+                    draw() {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(57, 255, 20, 0.3)';
+                        ctx.fill();
+                    }
+                }
+
+                function initNodes() {
+                    nodes = [];
+                    const numNodes = Math.floor((width * height) / 25000); // Responsive density
+                    for (let i = 0; i < numNodes; i++) {
+                        nodes.push(new Node());
+                    }
+                }
+
+                function drawNetwork() {
+                    ctx.clearRect(0, 0, width, height);
+                    
+                    for (let i = 0; i < nodes.length; i++) {
+                        nodes[i].update();
+                        nodes[i].draw();
+                        
+                        for (let j = i + 1; j < nodes.length; j++) {
+                            const dx = nodes[i].x - nodes[j].x;
+                            const dy = nodes[i].y - nodes[j].y;
+                            const distance = Math.sqrt(dx * dx + dy * dy);
+                            
+                            if (distance < maxDistance) {
+                                const opacity = 1 - (distance / maxDistance);
+                                ctx.beginPath();
+                                ctx.moveTo(nodes[i].x, nodes[i].y);
+                                ctx.lineTo(nodes[j].x, nodes[j].y);
+                                ctx.strokeStyle = `rgba(57, 255, 20, ${opacity * 0.15})`;
+                                ctx.lineWidth = 0.5;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(drawNetwork);
+                }
+
+                window.addEventListener('resize', resize);
+                resize();
+                drawNetwork();
+            }
+
+        });
+    </script>
+</body>
+</html>

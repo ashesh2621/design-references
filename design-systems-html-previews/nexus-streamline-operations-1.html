@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" class="antialiased scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Streamline Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- Three.js for WebGL Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gray: {
+                            900: '#111',
+                            800: '#222',
+                            400: '#999',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style></head>
+<body class="bg-black text-white font-sans overflow-x-hidden selection:bg-white/20" style="font-family: 'Inter', sans-serif;">
+
+    <!-- WebGL Background Container -->
+    <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none opacity-80" style="mix-blend-mode: screen;"></div>
+
+    <!-- Dotted Grid Overlay -->
+    <div class="fixed inset-0 z-0 pointer-events-none" style="background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <!-- Diagonal Lines -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-[0.02]" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%); background-size: 10px 10px;"></div>
+
+    <!-- Main Layout Wrapper (Frame Removed as requested) -->
+    <div class="relative z-10 min-h-screen flex flex-col items-center p-4 sm:p-6 lg:p-8">
+
+        <div class="w-full max-w-7xl flex-grow relative flex flex-col items-center pt-24 pb-40">
+
+            <!-- Header / Navbar -->
+            <header class="fixed top-8 z-50 w-[calc(100%-2rem)] sm:w-auto max-w-4xl mx-auto px-1 sm:px-2 py-2 rounded-full border border-white/10 bg-black/40 backdrop-blur-xl flex items-center justify-between gap-4 sm:gap-12 shadow-2xl transition-all duration-300" style="box-shadow: 0 4px 24px -1px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 pl-3 sm:pl-4">
+                    <div class="w-6 h-6 rounded bg-gradient-to-br from-indigo-500 to-fuchsia-500 flex items-center justify-center transform rotate-45" style="box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);">
+                        <div class="w-3 h-3 bg-black transform -rotate-45"></div>
+                    </div>
+                    <span class="font-medium text-lg tracking-tight font-geist">Nexus</span>
+                </a>
+
+                <!-- Nav Links -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-gray-300">
+                    <a href="#" class="hover:text-white transition-colors font-geist">Product</a>
+                    <a href="#" class="hover:text-white transition-colors font-geist">Solutions</a>
+                    <a href="#" class="hover:text-white transition-colors font-geist">Resources</a>
+                    <a href="#" class="hover:text-white transition-colors font-geist">Enterprise</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 sm:gap-4 pr-1 sm:pr-2">
+                    <button class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-white/5 transition-colors text-sm font-medium text-gray-300 border border-transparent hover:border-white/10">
+                        <iconify-icon icon="solar:global-linear" width="16" stroke-width="1.5"></iconify-icon>
+                        <span class="font-geist">EN</span>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" width="14" stroke-width="1.5"></iconify-icon>
+                    </button>
+                    <a href="#" class="relative group inline-flex items-center justify-center px-4 sm:px-5 py-2 text-sm font-medium text-white bg-white/5 rounded-full overflow-hidden transition-all duration-300 border border-white/10 hover:bg-white/10" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);">
+                        <span class="relative z-10 flex items-center gap-2 font-geist">
+                            Start building
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="16" stroke-width="1.5"></iconify-icon>
+                        </span>
+                        <!-- Border Gradient Glow -->
+                        <div class="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-out"></div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="flex flex-col items-center text-center mt-20 sm:mt-32 px-4 max-w-5xl mx-auto w-full">
+
+                <!-- Pill Badge (No icons, light font weight) -->
+                <div class="inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm mb-8 sm:mb-12 shadow-lg" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);">
+                    <span class="text-xs sm:text-sm font-light text-gray-300 tracking-wide font-geist">Next-gen workflow engine</span>
+                </div>
+
+                <!-- Hero Heading -->
+                <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-[80px] leading-[1.1] font-semibold tracking-tight text-white mb-6 md:mb-8 reveal-container flex flex-wrap justify-center items-center gap-x-3 gap-y-2 sm:gap-x-5">
+                    <div class="reveal-word inline-block"><div class="translate-y-full opacity-0 font-geist font-light tracking-tighter">Streamline</div></div>
+
+                    <!-- Inline Gradient Icon -->
+                    <div class="reveal-word inline-flex items-center justify-center align-middle w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-[1px] shadow-2xl relative" style="box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);">
+                        <div class="w-full h-full bg-black/40 backdrop-blur-md rounded-[11px] sm:rounded-[15px] flex items-center justify-center">
+                            <iconify-icon icon="solar:double-alt-arrow-right-linear" class="text-white text-2xl sm:text-3xl md:text-4xl" stroke-width="1.5"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <div class="reveal-word inline-block"><div class="translate-y-full opacity-0 font-geist font-light tracking-tighter">Your</div></div>
+                    <div class="reveal-word inline-block"><div class="translate-y-full opacity-0 font-geist font-light tracking-tighter">Operations,</div></div>
+                    <div class="w-full h-0"></div> <!-- Line break force -->
+                    <div class="reveal-word inline-block"><div class="translate-y-full opacity-0 font-geist font-light tracking-tighter">Tasks,</div></div>
+                    <div class="reveal-word inline-block"><div class="translate-y-full opacity-0 font-geist font-light tracking-tighter">and</div></div>
+                    <div class="reveal-word inline-block"><div class="translate-y-full opacity-0 font-geist font-light tracking-tighter">Data</div></div>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-base sm:text-lg md:text-xl text-gray-400 font-medium max-w-2xl mx-auto mb-10 sm:mb-14 reveal-fade opacity-0 translate-y-4 leading-relaxed font-geist">
+                    Unify your entire stack and accelerate delivery, whether you're a startup or an enterprise scaling globally.
+                </p>
+
+                <!-- Primary CTA (Skeuomorphic with Flashlight) -->
+                <div class="reveal-fade opacity-0 translate-y-4 relative group inline-block">
+                    <a href="#" id="flashlight-btn" class="relative overflow-hidden flex items-center gap-2 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-gradient-to-b from-[#3a3a3a] to-[#1a1a1a] border border-black text-white font-medium transition-transform duration-100 active:scale-95" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), inset 0 -1px 2px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.6);">
+                        <!-- Flashlight Layer -->
+                        <div id="flashlight-glow" class="absolute pointer-events-none rounded-full" style="width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease;"></div>
+
+                        <span class="relative z-10 flex items-center gap-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)] font-geist">
+                            Start building
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="18" stroke-width="1.5" class="text-gray-300"></iconify-icon>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Social Proof Section -->
+                <div class="mt-20 sm:mt-28 w-full border-t border-white/5 pt-10 reveal-fade opacity-0 translate-y-4">
+                    <p class="text-xs sm:text-sm text-gray-500 font-medium mb-8 uppercase tracking-widest font-geist">Trusted by innovative teams</p>
+                    <div class="flex flex-wrap justify-center items-center gap-8 sm:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="solar:shield-check-linear" width="24" stroke-width="1.5"></iconify-icon>
+                            <span class="font-medium text-lg tracking-tight font-geist">SecureNet</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="solar:chart-square-linear" width="24" stroke-width="1.5"></iconify-icon>
+                            <span class="font-medium text-lg tracking-tight font-geist">DataFlow</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="solar:server-square-linear" width="24" stroke-width="1.5"></iconify-icon>
+                            <span class="font-medium text-lg tracking-tight font-geist">CloudSync</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="solar:box-minimalistic-linear" width="24" stroke-width="1.5"></iconify-icon>
+                            <span class="font-medium text-lg tracking-tight font-geist">BlockBase</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <style>
+        /* CSS for staggered reveal mask */
+        .reveal-word {
+            overflow: hidden;
+            vertical-align: top;
+        }
+    </style>
+
+    <script>
+        // --- Flashlight Button Effect ---
+        const btn = document.getElementById('flashlight-btn');
+        const glow = document.getElementById('flashlight-glow');
+
+        if (btn && glow) {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                glow.style.left = `${x}px`;
+                glow.style.top = `${y}px`;
+                glow.style.opacity = '1';
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                glow.style.opacity = '0';
+            });
+        }
+
+        // --- GSAP Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Staggered text reveal
+        const words = document.querySelectorAll('.reveal-word > div');
+        gsap.to(words, {
+            y: "0%",
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.05,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        // Fade in subtitle, button, and social proof
+        const fades = document.querySelectorAll('.reveal-fade');
+        gsap.to(fades, {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.8
+        });
+
+        // --- WebGL Background Mesh Animation (Three.js) ---
+        const container = document.getElementById('canvas-container');
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Create a plane geometry with high segment count for smooth waves
+        const geometry = new THREE.PlaneGeometry(30, 15, 64, 64);
+
+        // Custom Shader Material to mimic the glowing gradient waves
+        const material = new THREE.ShaderMaterial({
+            wireframe: false,
+            transparent: true,
+            uniforms: {
+                uTime: { value: 0 },
+                uColor1: { value: new THREE.Color('#3b82f6') }, // Blue
+                uColor2: { value: new THREE.Color('#a855f7') }, // Purple
+                uColor3: { value: new THREE.Color('#ec4899') }  // Pink
+            },
+            vertexShader: `
+                uniform float uTime;
+                varying vec2 vUv;
+                varying vec3 vPos;
+
+                // Simplex noise function (simplified for inline)
+                vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+                float snoise(vec2 v) {
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy) );
+                    vec2 x0 = v -   i + dot(i, C.xx);
+                    vec2 i1; i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod289(i);
+                    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m ; m = m*m ;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 ox = floor(x + 0.5);
+                    vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                    vec3 g;
+                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vUv = uv;
+                    vec3 pos = position;
+
+                    // Add wave motion based on noise and time
+                    float noiseFreq = 0.5;
+                    float noiseAmp = 1.5;
+                    vec2 noisePos = vec2(pos.x * noiseFreq + uTime * 0.2, pos.y * noiseFreq);
+                    pos.z += snoise(noisePos) * noiseAmp;
+
+                    // Secondary wave
+                    pos.z += sin(pos.x * 0.8 + uTime * 0.5) * 0.5;
+
+                    vPos = pos;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform vec3 uColor1;
+                uniform vec3 uColor2;
+                uniform vec3 uColor3;
+                varying vec2 vUv;
+                varying vec3 vPos;
+
+                void main() {
+                    // Mix colors based on UV and depth (Z position)
+                    float mix1 = smoothstep(0.0, 1.0, vUv.x + sin(vPos.z * 0.5) * 0.2);
+                    float mix2 = smoothstep(0.0, 1.0, vUv.y - vPos.z * 0.1);
+
+                    vec3 color = mix(uColor1, uColor2, mix1);
+                    color = mix(color, uColor3, mix2);
+
+                    // Fade out edges
+                    float alpha = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x) *
+                                  smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.5, vUv.y);
+
+                    // Extra fade based on height to match the reference bottom glow
+                    alpha *= smoothstep(0.8, 0.0, vUv.y);
+
+                    gl_FragColor = vec4(color, alpha * 0.8);
+                }
+            `
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+
+        // Position at the bottom, rotated to lay flat but angled towards camera
+        mesh.rotation.x = -Math.PI / 3;
+        mesh.position.y = -4;
+        mesh.position.z = -5;
+        scene.add(mesh);
+
+        camera.position.z = 5;
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            // Update shader time uniform
+            material.uniforms.uTime.value = elapsedTime;
+
+            // Slow continuous rotation
+            mesh.rotation.z = Math.sin(elapsedTime * 0.1) * 0.1;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+</body></html>

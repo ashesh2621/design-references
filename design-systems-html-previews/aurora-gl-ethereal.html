@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora GL - Ethereal</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<body class="bg-black text-white antialiased selection:bg-white/20 selection:text-white overflow-x-hidden relative" style="font-family: 'Inter', sans-serif;">
+
+    <!-- FULLSCREEN WEBGL BACKGROUND -->
+    <div id="aurora-container" class="fixed inset-0 z-0 w-full h-full pointer-events-none"></div>
+
+    <!-- FIXED CONTAINER LINES (Skill Directive) -->
+    <div class="fixed inset-0 z-10 pointer-events-none flex justify-between max-w-7xl mx-auto px-6 md:px-12 w-full">
+        <div class="w-px h-full bg-white/[0.04] relative">
+            <div class="absolute top-1/4 -left-[2px] w-[5px] h-[5px] border border-white/[0.15] bg-black"></div>
+            <div class="absolute bottom-1/4 -left-[2px] w-[5px] h-[5px] border border-white/[0.15] bg-black"></div>
+        </div>
+        <div class="w-px h-full bg-white/[0.04] relative">
+            <div class="absolute top-1/4 -left-[2px] w-[5px] h-[5px] border border-white/[0.15] bg-black"></div>
+            <div class="absolute bottom-1/4 -left-[2px] w-[5px] h-[5px] border border-white/[0.15] bg-black"></div>
+        </div>
+    </div>
+
+    <!-- MAIN SCROLLING CONTENT (Floating UI) -->
+    <div class="relative z-20 w-full flex flex-col">
+
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full z-50">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-6 h-6 rounded bg-gradient-to-tr from-[#5227FF] to-[#7cff67] flex items-center justify-center">
+                        <iconify-icon icon="solar:star-fall-linear" class="text-white" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <span class="text-sm font-normal tracking-tight">Aurora</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm font-normal text-white/70 hover:text-white transition-colors hidden sm:block">Log in</a>
+                    <a href="#" class="text-xs font-medium bg-white/10 backdrop-blur-md border border-white/10 text-white px-5 py-2.5 rounded-full hover:bg-white/20 transition-colors">Get Started</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Section 1: Hero -->
+        <section class="min-h-screen flex flex-col justify-center items-center px-6 relative">
+            <div class="flex flex-col items-center text-center max-w-4xl mt-12">
+                <div class="mb-8 px-4 py-1.5 border border-white/10 rounded-full bg-white/[0.03] backdrop-blur-md inline-flex items-center gap-2 masked-reveal">
+                    <span class="w-2 h-2 rounded-full bg-[#7cff67] shadow-[0_0_12px_#7cff67]"></span>
+                    <span class="text-xs font-normal text-white/80">Engine v2.0 Active</span>
+                </div>
+
+                <h1 class="text-5xl md:text-8xl font-medium tracking-tight text-white mb-8 leading-[1.1] masked-reveal drop-shadow-2xl">
+                    Immersive WebGL Dynamics.
+                </h1>
+
+                <p class="text-base md:text-xl text-white/60 mb-12 max-w-2xl font-light leading-relaxed masked-reveal">
+                    Deploy hyper-optimized, shader-driven backgrounds that seamlessly integrate into any architecture. Fullscreen visual power at a flawless 60 frames per second.
+                </p>
+
+                <div class="flex items-center gap-5 masked-reveal">
+                    <a href="#" class="text-sm font-medium bg-white text-black px-8 py-3.5 rounded-full hover:bg-gray-200 transition-colors inline-flex items-center gap-2">
+                        Initialize Engine
+                        <iconify-icon icon="solar:arrow-right-linear" style="stroke-width: 1.5;"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+
+            <div class="absolute bottom-12 flex flex-col items-center gap-2 animate-bounce text-white/40">
+                <span class="text-xs font-light tracking-widest uppercase">Scroll to explore</span>
+                <iconify-icon icon="solar:mouse-circle-linear" class="text-xl" style="stroke-width: 1.5;"></iconify-icon>
+            </div>
+        </section>
+
+        <!-- Section 2: Features -->
+        <section class="min-h-screen flex flex-col justify-center max-w-7xl mx-auto px-6 md:px-12 w-full py-24">
+            <div class="max-w-2xl mb-20">
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6 masked-reveal drop-shadow-xl">Engineered for absolute performance.</h2>
+                <p class="text-lg text-white/60 font-light masked-reveal">Everything required to render breathtaking digital ecosystems, engineered from the ground up to bypass layout thrashing and maximize GPU utilization.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1: Border Gradient Skill Directive -->
+                <div class="relative p-[1px] rounded-3xl bg-gradient-to-b from-white/[0.15] to-transparent masked-reveal group">
+                    <div class="relative bg-black/40 backdrop-blur-xl h-full w-full rounded-3xl p-10 flex flex-col border border-white/[0.05]">
+                        <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center mb-8 group-hover:bg-white/[0.08] transition-colors">
+                            <iconify-icon icon="solar:cpu-linear" class="text-white text-2xl" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-medium tracking-tight text-white mb-3">GPU-Native Pipeline</h3>
+                        <p class="text-sm text-white/50 font-light leading-relaxed">Direct communication with the graphics processor ensures zero main-thread blocking and maximum graphical fidelity.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Border Gradient Skill Directive -->
+                <div class="relative p-[1px] rounded-3xl bg-gradient-to-b from-white/[0.15] to-transparent masked-reveal group">
+                    <div class="relative bg-black/40 backdrop-blur-xl h-full w-full rounded-3xl p-10 flex flex-col border border-white/[0.05]">
+                        <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center mb-8 group-hover:bg-white/[0.08] transition-colors">
+                            <iconify-icon icon="solar:box-minimalistic-linear" class="text-white text-2xl" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-medium tracking-tight text-white mb-3">Tree-Shakeable Core</h3>
+                        <p class="text-sm text-white/50 font-light leading-relaxed">Import only the specific mathematical routines required. Maintain a microscopic payload and instant execution.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Border Gradient Skill Directive -->
+                <div class="relative p-[1px] rounded-3xl bg-gradient-to-b from-white/[0.15] to-transparent masked-reveal group">
+                    <div class="relative bg-black/40 backdrop-blur-xl h-full w-full rounded-3xl p-10 flex flex-col border border-white/[0.05]">
+                        <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center mb-8 group-hover:bg-white/[0.08] transition-colors">
+                            <iconify-icon icon="solar:slider-vertical-linear" class="text-white text-2xl" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-medium tracking-tight text-white mb-3">Parametric Control</h3>
+                        <p class="text-sm text-white/50 font-light leading-relaxed">Instantly adjust amplitudes, blend modes, and color interpolations to align seamlessly with any brand identity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Code Implementation -->
+        <section class="min-h-screen flex flex-col lg:flex-row gap-16 items-center max-w-7xl mx-auto px-6 md:px-12 w-full py-24">
+            <div class="flex-1 w-full">
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6 masked-reveal drop-shadow-xl">Frictionless Implementation.</h2>
+                <p class="text-lg text-white/60 font-light mb-10 masked-reveal max-w-xl">Bind the renderer to your DOM node and watch the canvas ignite. Framework-independent, fully typed, and endlessly configurable.</p>
+
+                <ul class="space-y-5">
+                    <li class="flex items-center gap-4 text-sm text-white/80 font-normal masked-reveal">
+                        <iconify-icon icon="solar:check-circle-linear" class="text-[#7cff67] text-xl" style="stroke-width: 1.5;"></iconify-icon> Universal Framework Compatibility
+                    </li>
+                    <li class="flex items-center gap-4 text-sm text-white/80 font-normal masked-reveal">
+                        <iconify-icon icon="solar:check-circle-linear" class="text-[#7cff67] text-xl" style="stroke-width: 1.5;"></iconify-icon> Native TypeScript Definitions
+                    </li>
+                    <li class="flex items-center gap-4 text-sm text-white/80 font-normal masked-reveal">
+                        <iconify-icon icon="solar:check-circle-linear" class="text-[#7cff67] text-xl" style="stroke-width: 1.5;"></iconify-icon> Absolute Zero External Dependencies
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex-1 w-full">
+                <!-- Code Widget with Border Gradient -->
+                <div class="relative p-[1px] rounded-2xl bg-gradient-to-br from-white/[0.2] to-transparent masked-reveal shadow-2xl">
+                    <div class="bg-black/60 backdrop-blur-2xl rounded-2xl overflow-hidden border border-white/[0.05]">
+                        <div class="flex items-center gap-2 px-5 py-4 border-b border-white/10 bg-white/5">
+                            <div class="w-3 h-3 rounded-full bg-white/20"></div>
+                            <div class="w-3 h-3 rounded-full bg-white/20"></div>
+                            <div class="w-3 h-3 rounded-full bg-white/20"></div>
+                            <span class="ml-3 text-xs text-white/50 font-medium tracking-wider">core-init.ts</span>
+                        </div>
+                        <div class="p-8 overflow-x-auto text-sm leading-loose" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+<pre><code class="text-white/70"><span class="text-[#5227FF] font-medium">import</span> { Engine } <span class="text-[#5227FF] font-medium">from</span> <span class="text-[#7cff67]">'@aurora/core'</span>;
+
+<span class="text-white/40">// Bind strictly to a fixed container</span>
+<span class="text-[#5227FF] font-medium">const</span> instance = <span class="text-[#5227FF] font-medium">new</span> Engine({
+  <span class="text-white">target:</span> document.getElementById(<span class="text-[#7cff67]">'canvas-root'</span>),
+  <span class="text-white">palette:</span> [<span class="text-[#7cff67]">'#5227FF'</span>, <span class="text-[#7cff67]">'#7cff67'</span>, <span class="text-[#7cff67]">'#5227FF'</span>],
+  <span class="text-white">intensity:</span> <span class="text-white">1.2</span>,
+  <span class="text-white">diffusion:</span> <span class="text-white">0.65</span>
+});
+
+instance.ignite();</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-white/[0.08] mt-24">
+            <div class="flex items-center gap-2">
+                <iconify-icon icon="solar:star-fall-linear" class="text-white/70 text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                <span class="text-sm font-normal tracking-tight text-white/70">Aurora Systems Inc.</span>
+            </div>
+            <div class="flex items-center gap-8 text-xs font-normal text-white/50">
+                <a href="#" class="hover:text-white transition-colors">Documentation</a>
+                <a href="#" class="hover:text-white transition-colors">Repository</a>
+                <a href="#" class="hover:text-white transition-colors">Community</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { Renderer, Program, Mesh, Color, Triangle } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.0/+esm';
+
+        // --- Aurora WebGL Logic translated from React ---
+        const VERT = `#version 300 es
+        in vec2 position;
+        void main() {
+            gl_Position = vec4(position, 0.0, 1.0);
+        }`;
+
+        const FRAG = `#version 300 es
+        precision highp float;
+
+        uniform float uTime;
+        uniform float uAmplitude;
+        uniform vec3 uColorStops[3];
+        uniform vec2 uResolution;
+        uniform float uBlend;
+
+        out vec4 fragColor;
+
+        vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+
+        float snoise(vec2 v){
+            const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+            vec2 i  = floor(v + dot(v, C.yy));
+            vec2 x0 = v - i + dot(i, C.xx);
+            vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+            vec4 x12 = x0.xyxy + C.xxzz;
+            x12.xy -= i1;
+            i = mod(i, 289.0);
+            vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+            vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+            m = m * m;
+            m = m * m;
+            vec3 x = 2.0 * fract(p * C.www) - 1.0;
+            vec3 h = abs(x) - 0.5;
+            vec3 ox = floor(x + 0.5);
+            vec3 a0 = x - ox;
+            m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+            vec3 g;
+            g.x  = a0.x  * x0.x  + h.x  * x0.y;
+            g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+            return 130.0 * dot(m, g);
+        }
+
+        struct ColorStop { vec3 color; float position; };
+
+        #define COLOR_RAMP(colors, factor, finalColor) { \
+            int index = 0; \
+            for (int i = 0; i < 2; i++) { \
+                ColorStop currentColor = colors[i]; \
+                bool isInBetween = currentColor.position <= factor; \
+                index = int(mix(float(index), float(i), float(isInBetween))); \
+            } \
+            ColorStop currentColor = colors[index]; \
+            ColorStop nextColor = colors[index + 1]; \
+            float range = nextColor.position - currentColor.position; \
+            float lerpFactor = (factor - currentColor.position) / range; \
+            finalColor = mix(currentColor.color, nextColor.color, lerpFactor); \
+        }
+
+        void main() {
+            vec2 uv = gl_FragCoord.xy / uResolution;
+            ColorStop colors[3];
+            colors[0] = ColorStop(uColorStops[0], 0.0);
+            colors[1] = ColorStop(uColorStops[1], 0.5);
+            colors[2] = ColorStop(uColorStops[2], 1.0);
+            vec3 rampColor;
+            COLOR_RAMP(colors, uv.x, rampColor);
+            float height = snoise(vec2(uv.x * 2.0 + uTime * 0.1, uTime * 0.25)) * 0.5 * uAmplitude;
+            height = exp(height);
+            height = (uv.y * 2.0 - height + 0.2);
+            float intensity = 0.6 * height;
+            float midPoint = 0.20;
+            float auroraAlpha = smoothstep(midPoint - uBlend * 0.5, midPoint + uBlend * 0.5, intensity);
+            vec3 auroraColor = intensity * rampColor;
+            fragColor = vec4(auroraColor * auroraAlpha, auroraAlpha);
+        }`;
+
+        function initAurora() {
+            const ctn = document.getElementById('aurora-container');
+            if (!ctn) return;
+
+            const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true });
+            const gl = renderer.gl;
+            gl.clearColor(0, 0, 0, 0);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+            let program;
+
+            function resize() {
+                const width = ctn.offsetWidth;
+                const height = ctn.offsetHeight;
+                renderer.setSize(width, height);
+                if (program) {
+                    program.uniforms.uResolution.value = [width, height];
+                }
+            }
+            window.addEventListener('resize', resize);
+
+            const geometry = new Triangle(gl);
+            if (geometry.attributes.uv) delete geometry.attributes.uv;
+
+            const hexColors = ['#5227FF', '#7cff67', '#5227FF'];
+            const colorStopsArray = hexColors.map(hex => {
+                const c = new Color(hex);
+                return [c.r, c.g, c.b];
+            });
+
+            program = new Program(gl, {
+                vertex: VERT,
+                fragment: FRAG,
+                uniforms: {
+                    uTime: { value: 0 },
+                    uAmplitude: { value: 1.2 }, // Slightly increased amplitude for full-screen drama
+                    uColorStops: { value: colorStopsArray },
+                    uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
+                    uBlend: { value: 0.6 } // Increased blend for a softer edge
+                }
+            });
+
+            const mesh = new Mesh(gl, { geometry, program });
+            ctn.appendChild(gl.canvas);
+
+            let animateId;
+            const update = t => {
+                animateId = requestAnimationFrame(update);
+                program.uniforms.uTime.value = (t * 0.01) * 1.0 * 0.1;
+                renderer.render({ scene: mesh });
+            };
+            animateId = requestAnimationFrame(update);
+            resize();
+        }
+
+        // Initialize WebGL
+        initAurora();
+
+        // --- GSAP Masked Reveal Logic (Skill Directive) ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.masked-reveal').forEach(el => {
+            const text = el.innerText;
+            el.innerHTML = '';
+
+            // Split by whitespace but keep the space characters
+            const words = text.split(/(\s+)/);
+
+            words.forEach(word => {
+                if (word.trim() === '') {
+                    el.appendChild(document.createTextNode(word));
+                    return;
+                }
+
+                const outerSpan = document.createElement('span');
+                outerSpan.style.display = 'inline-block';
+                outerSpan.style.overflow = 'hidden';
+                outerSpan.style.verticalAlign = 'top';
+
+                const innerSpan = document.createElement('span');
+                innerSpan.style.display = 'inline-block';
+                innerSpan.style.transform = 'translateY(110%)';
+                innerSpan.style.transformOrigin = 'top left';
+                innerSpan.className = 'reveal-target';
+                innerSpan.innerText = word;
+
+                outerSpan.appendChild(innerSpan);
+                el.appendChild(outerSpan);
+            });
+
+            gsap.to(el.querySelectorAll('.reveal-target'), {
+                y: '0%',
+                ease: 'power4.out',
+                duration: 1.4,
+                stagger: 0.03,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Tracker Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-black text-gray-300 antialiased min-h-screen relative overflow-x-hidden font-normal selection:bg-[#f97316] selection:text-black" style="font-family: 'JetBrains Mono', monospace;">
+
+    <!-- Mesh Gradient Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-40 mix-blend-screen" style="background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(24,90%,20%,0.15) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(15,90%,20%,0.1) 0, transparent 50%);"></div>
+
+    <!-- Container Lines & Corners -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex justify-center">
+        <div class="w-full max-w-[1100px] h-full border-x border-white/[0.03] relative">
+            <!-- Animated Beams -->
+            <div class="absolute inset-y-0 left-[-1px] w-[1px] overflow-hidden">
+                <div class="w-full h-[150px] bg-gradient-to-b from-transparent via-[#f97316]/70 to-transparent beam-anim" style="animation-duration: 4s;"></div>
+            </div>
+            <div class="absolute inset-y-0 right-[-1px] w-[1px] overflow-hidden">
+                <div class="w-full h-[150px] bg-gradient-to-b from-transparent via-[#f97316]/70 to-transparent beam-anim" style="animation-duration: 6s; animation-delay: 1s;"></div>
+            </div>
+
+            <div class="absolute top-0 -left-[3px] w-1.5 h-1.5 border border-white/20 bg-black"></div>
+            <div class="absolute top-0 -right-[3px] w-1.5 h-1.5 border border-white/20 bg-black"></div>
+            <div class="absolute bottom-0 -left-[3px] w-1.5 h-1.5 border border-white/20 bg-black"></div>
+            <div class="absolute bottom-0 -right-[3px] w-1.5 h-1.5 border border-white/20 bg-black"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full min-h-screen flex flex-col xl:flex-row flex-wrap items-center justify-center gap-8 py-20 px-4">
+
+        <!-- Phone 1: Input -->
+        <div class="relative p-[1px] rounded-[36px] overflow-hidden group/phone w-[300px] h-[640px] shadow-2xl shadow-black">
+            <!-- Border Gradients & Flashlight -->
+            <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-transparent opacity-70"></div>
+            <div class="absolute inset-0 opacity-0 group-hover/phone:opacity-100 transition-opacity duration-500" style="background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(249,115,22,0.6), transparent 40%);"></div>
+
+            <!-- Inner Device -->
+            <div class="relative bg-[#0d0d0d] h-full w-full rounded-[35px] p-6 flex flex-col">
+                <div class="flex justify-between items-center text-[10px] text-gray-400 mb-12">
+                    <span>9:41</span>
+                    <div class="flex gap-1.5 items-center">
+                        <iconify-icon icon="solar:cellular-linear" class="text-xs"></iconify-icon>
+                        <iconify-icon icon="solar:wi-fi-linear" class="text-xs"></iconify-icon>
+                        <iconify-icon icon="solar:battery-charge-linear" class="text-xs"></iconify-icon>
+                    </div>
+                </div>
+
+                <h1 class="text-xl tracking-tight text-white mb-2 uppercase reveal-text">What's your<br>current state?</h1>
+                <p class="text-xs text-gray-500 mb-10 reveal-text">Logged today: 3</p>
+
+                <div class="flex flex-col gap-3 mt-4">
+                    <button class="w-full bg-[#161616] hover:bg-[#1f1f1f] transition-all duration-300 rounded-2xl p-5 flex items-center justify-between group/btn border border-white/[0.02] hover:border-white/10">
+                        <span class="text-sm text-gray-400 group-hover/btn:text-white transition-colors">GREAT</span>
+                        <iconify-icon icon="solar:smile-circle-linear" class="text-2xl text-gray-600 group-hover/btn:text-[#f97316] transition-colors"></iconify-icon>
+                    </button>
+                    <button class="w-full bg-[#161616] hover:bg-[#1f1f1f] transition-all duration-300 rounded-2xl p-5 flex items-center justify-between group/btn border border-white/[0.02] hover:border-white/10">
+                        <span class="text-sm text-gray-400 group-hover/btn:text-white transition-colors">FAIR</span>
+                        <iconify-icon icon="solar:plain-2-linear" class="text-2xl text-gray-600 group-hover/btn:text-white transition-colors"></iconify-icon>
+                    </button>
+                    <button class="w-full bg-[#161616] hover:bg-[#1f1f1f] transition-all duration-300 rounded-2xl p-5 flex items-center justify-between group/btn border border-white/[0.02] hover:border-white/10">
+                        <span class="text-sm text-gray-400 group-hover/btn:text-white transition-colors">POOR</span>
+                        <iconify-icon icon="solar:sad-circle-linear" class="text-2xl text-gray-600 group-hover/btn:text-[#525252] transition-colors"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Bottom Nav -->
+                <div class="absolute bottom-8 left-0 w-full flex justify-center gap-6 text-[11px] text-gray-500">
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer text-gray-300">
+                        <span>Log</span>
+                        <div class="w-1 h-1 bg-[#f97316] rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors">
+                        <span>History</span>
+                        <div class="w-1 h-1 bg-transparent rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors">
+                        <span>Stats</span>
+                        <div class="w-1 h-1 bg-transparent rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phone 2: Overview -->
+        <div class="relative p-[1px] rounded-[36px] overflow-hidden group/phone w-[300px] h-[640px] shadow-2xl shadow-black">
+            <!-- Border Gradients & Flashlight -->
+            <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-transparent opacity-70"></div>
+            <div class="absolute inset-0 opacity-0 group-hover/phone:opacity-100 transition-opacity duration-500" style="background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(249,115,22,0.6), transparent 40%);"></div>
+
+            <div class="relative bg-[#0d0d0d] h-full w-full rounded-[35px] p-6 flex flex-col">
+                <div class="flex justify-between items-center text-[10px] text-gray-400 mb-12">
+                    <span>9:41</span>
+                    <div class="flex gap-1.5 items-center">
+                        <iconify-icon icon="solar:cellular-linear" class="text-xs"></iconify-icon>
+                        <iconify-icon icon="solar:wi-fi-linear" class="text-xs"></iconify-icon>
+                        <iconify-icon icon="solar:battery-charge-linear" class="text-xs"></iconify-icon>
+                    </div>
+                </div>
+
+                <h2 class="text-xl tracking-tight text-white mb-2 uppercase reveal-text">Recent Activity</h2>
+                <p class="text-xs text-gray-500 mb-10 reveal-text">Tracked: 28 of 30 days</p>
+
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 mt-2">
+                    <!-- JS injected -->
+                </div>
+
+                <div class="mt-auto mb-20 flex justify-center gap-3 text-[10px] text-gray-500 reveal-text">
+                    <div class="flex items-center gap-1">GREAT: <span class="text-gray-300 border-b border-[#f97316] pb-0.5 ml-1">8</span></div>
+                    <span class="text-gray-700">•</span>
+                    <div class="flex items-center gap-1">FAIR: <span class="text-gray-300 border-b border-white pb-0.5 ml-1">12</span></div>
+                    <span class="text-gray-700">•</span>
+                    <div class="flex items-center gap-1">POOR: <span class="text-gray-300 border-b border-[#525252] pb-0.5 ml-1">10</span></div>
+                </div>
+
+                <!-- Bottom Nav -->
+                <div class="absolute bottom-8 left-0 w-full flex justify-center gap-6 text-[11px] text-gray-500">
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors">
+                        <span>Log</span>
+                        <div class="w-1 h-1 bg-transparent rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer text-gray-300">
+                        <span>History</span>
+                        <div class="w-1 h-1 bg-[#f97316] rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors">
+                        <span>Stats</span>
+                        <div class="w-1 h-1 bg-transparent rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phone 3: Analytics -->
+        <div class="relative p-[1px] rounded-[36px] overflow-hidden group/phone w-[300px] h-[640px] shadow-2xl shadow-black">
+            <!-- Border Gradients & Flashlight -->
+            <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-transparent opacity-70"></div>
+            <div class="absolute inset-0 opacity-0 group-hover/phone:opacity-100 transition-opacity duration-500" style="background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(249,115,22,0.6), transparent 40%);"></div>
+
+            <div class="relative bg-[#0d0d0d] h-full w-full rounded-[35px] p-6 flex flex-col">
+                <div class="flex justify-between items-center text-[10px] text-gray-400 mb-12">
+                    <span>9:41</span>
+                    <div class="flex gap-1.5 items-center">
+                        <iconify-icon icon="solar:cellular-linear" class="text-xs"></iconify-icon>
+                        <iconify-icon icon="solar:wi-fi-linear" class="text-xs"></iconify-icon>
+                        <iconify-icon icon="solar:battery-charge-linear" class="text-xs"></iconify-icon>
+                    </div>
+                </div>
+
+                <h2 class="text-xl tracking-tight text-white mb-2 uppercase reveal-text">Mood Analytics</h2>
+                <p class="text-xs text-gray-500 mb-10 reveal-text">Past 30 days summary</p>
+
+                <div class="flex flex-col gap-8 mt-2">
+                    <div class="group">
+                        <div class="flex justify-between text-xs mb-3 reveal-text">
+                            <span class="text-gray-400 flex items-center gap-1.5"><iconify-icon icon="solar:smile-circle-linear"></iconify-icon> Great</span>
+                            <span class="text-white">40%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-[#161616] rounded-full overflow-hidden border border-white/[0.02]">
+                            <div class="h-full bg-[#f97316] w-[40%] rounded-full shadow-[0_0_10px_rgba(249,115,22,0.4)]"></div>
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between text-xs mb-3 reveal-text">
+                            <span class="text-gray-400 flex items-center gap-1.5"><iconify-icon icon="solar:plain-2-linear"></iconify-icon> Fair</span>
+                            <span class="text-white">35%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-[#161616] rounded-full overflow-hidden border border-white/[0.02]">
+                            <div class="h-full bg-[#e5e5e5] w-[35%] rounded-full shadow-[0_0_10px_rgba(255,255,255,0.2)]"></div>
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between text-xs mb-3 reveal-text">
+                            <span class="text-gray-400 flex items-center gap-1.5"><iconify-icon icon="solar:sad-circle-linear"></iconify-icon> Poor</span>
+                            <span class="text-white">25%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-[#161616] rounded-full overflow-hidden border border-white/[0.02]">
+                            <div class="h-full bg-[#525252] w-[25%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-auto mb-20 p-4 rounded-2xl bg-[#161616] border border-white/[0.02] flex items-center gap-4 reveal-text">
+                    <div class="p-2 rounded-xl bg-[#1f1f1f] text-[#f97316]">
+                        <iconify-icon icon="solar:graph-up-linear" class="text-xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-gray-500">Trending</p>
+                        <p class="text-xs text-gray-200 mt-0.5">15% happier than last week</p>
+                    </div>
+                </div>
+
+                <!-- Bottom Nav -->
+                <div class="absolute bottom-8 left-0 w-full flex justify-center gap-6 text-[11px] text-gray-500">
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors">
+                        <span>Log</span>
+                        <div class="w-1 h-1 bg-transparent rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:text-gray-300 transition-colors">
+                        <span>History</span>
+                        <div class="w-1 h-1 bg-transparent rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 cursor-pointer text-gray-300">
+                        <span>Stats</span>
+                        <div class="w-1 h-1 bg-[#f97316] rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Grid Generation
+        const gridData = [
+            2, 1, 2, 3, 1, 2, 2, 3, 3, 2, 2, 1, 3, 3,
+            1, 3, 1, 2, 2, 2, 3, 3, 3, 1, 3, 2, 1, 2,
+            2, 3, 0, 0, 0, 0, 0
+        ];
+
+        const gridContainer = document.getElementById('calendar-grid');
+        gridData.forEach((type, index) => {
+            let bgClass = 'bg-[#161616] border border-white/[0.02]', icon = '', iconColor = '';
+            if(type === 1) { bgClass = 'bg-[#f97316] shadow-[0_0_10px_rgba(249,115,22,0.2)]'; icon = 'smile-circle'; iconColor = 'text-black/60'; }
+            else if(type === 2) { bgClass = 'bg-[#e5e5e5] shadow-[0_0_10px_rgba(255,255,255,0.1)]'; icon = 'plain-2'; iconColor = 'text-black/60'; }
+            else if(type === 3) { bgClass = 'bg-[#404040]'; icon = 'sad-circle'; iconColor = 'text-white/60'; }
+
+            const delay = index * 0.02;
+            gridContainer.innerHTML += `
+                <div class="w-full aspect-square rounded-[6px] ${bgClass} flex items-center justify-center transition-transform hover:scale-110 cursor-pointer" style="animation: fadeScale 0.5s ease-out ${delay}s both;">
+                    ${icon ? `<iconify-icon icon="solar:${icon}-linear" class="text-[14px] ${iconColor}"></iconify-icon>` : ''}
+                </div>
+            `;
+        });
+
+        // Inject Styles for Keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeScale { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+            @keyframes beamMove { 0% { transform: translateY(-150px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(100vh); opacity: 0; } }
+            .beam-anim { animation: beamMove linear infinite; }
+        `;
+        document.head.appendChild(style);
+
+        // Flashlight Hover Effect
+        document.querySelectorAll('.group\\/phone').forEach(el => {
+            el.addEventListener('mousemove', e => {
+                const rect = el.getBoundingClientRect();
+                el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // GSAP Masked Reveal
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            const text = el.innerHTML;
+            const words = text.split(/(\s+|<br>)/);
+            el.innerHTML = '';
+
+            words.forEach(word => {
+                if(word.match(/\s+/)) el.appendChild(document.createTextNode(word));
+                else if (word === '<br>') el.appendChild(document.createElement('br'));
+                else if (word !== '') {
+                    const wrapper = document.createElement('span');
+                    wrapper.className = 'inline-block overflow-hidden align-bottom';
+                    const inner = document.createElement('span');
+                    inner.className = 'inline-block translate-y-full will-change-transform';
+                    inner.innerHTML = word;
+                    wrapper.appendChild(inner);
+                    el.appendChild(wrapper);
+                }
+            });
+
+            gsap.to(el.querySelectorAll('span > span'), {
+                y: '0%', ease: 'power4.out', duration: 0.8, stagger: 0.04,
+                scrollTrigger: { trigger: el, start: 'top 95%' }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" class="antialiased"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive Reader</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Crimson+Pro:ital,wght@0,400;0,500;1,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* Custom Font Assignments */
+        .font-gothic { font-family: 'Cinzel', serif; }
+        .font-serif-text { font-family: 'Crimson Pro', serif; }
+        .font-mono-ui { font-family: 'JetBrains Mono', monospace; }
+
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar { display: none; }
+        * { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Image Gradient Border Wrapper */
+        .gradient-border-wrap {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,100,100,0.5) 0%, rgba(100,100,255,0.2) 100%);
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        /* Drop Cap Styling */
+        .drop-cap {
+            float: left;
+            font-size: 5rem;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            color: #a33b3b;
+        }
+
+        /* Masked Text Reveal Setup */
+        .word-mask {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+        }
+        .word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+        }
+
+        /* Smooth rendering for scaled book */
+        .book-container {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="bg-[#0c0c0b] text-neutral-300 font-serif-text h-screen w-full flex overflow-hidden selection:bg-neutral-800 selection:text-white">
+
+    <!-- WebGL Background Container -->
+    <div id="canvas-container" class="absolute inset-0 z-0 pointer-events-none opacity-40"></div>
+
+    <!-- UI Container Lines (Skill Directive) -->
+    <div class="absolute inset-0 z-0 pointer-events-none flex justify-between px-8">
+        <div class="w-px h-full bg-white/[0.03] relative">
+            <div class="absolute -top-[1.5px] -left-[1.5px] w-[4px] h-[4px] bg-white/20"></div>
+            <div class="absolute -bottom-[1.5px] -left-[1.5px] w-[4px] h-[4px] bg-white/20"></div>
+        </div>
+        <div class="w-px h-full bg-white/[0.03] relative hidden md:block">
+            <div class="absolute -top-[1.5px] -left-[1.5px] w-[4px] h-[4px] bg-white/20"></div>
+            <div class="absolute -bottom-[1.5px] -left-[1.5px] w-[4px] h-[4px] bg-white/20"></div>
+        </div>
+    </div>
+
+    <!-- Layout Wrapper -->
+    <div class="relative z-10 flex h-full w-full">
+
+        <!-- Left Sidebar -->
+        <aside class="w-64 flex-shrink-0 border-r border-white/[0.05] bg-[#0c0c0b]/80 backdrop-blur-sm hidden md:flex flex-col py-10 px-8 justify-between z-20">
+            <div>
+                <!-- Titles -->
+                <div class="mb-12">
+                    <p class="font-mono-ui text-[0.65rem] tracking-[0.2em] text-[#6b655b] uppercase mb-1">System Catalog</p>
+                    <h1 class="font-gothic text-2xl text-[#b58b54] tracking-tight">Cyber-Mythos</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="space-y-8 font-mono-ui text-[0.7rem] tracking-wide">
+                    <!-- Section 1 -->
+                    <div>
+                        <p class="text-[#555047] uppercase tracking-[0.15em] mb-4">The Initialization</p>
+                        <ul class="space-y-3 pl-1 text-[#8b8274]">
+                            <li class="flex items-center gap-2 text-[#c2a47a] transition-colors hover:text-white cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#c2a47a]"></span>
+                                Boot Sequence Alpha
+                            </li>
+                            <li class="flex items-center gap-2 transition-colors hover:text-white cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full bg-transparent border border-[#555047]"></span>
+                                Loading the Construct
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 2 -->
+                    <div>
+                        <p class="text-[#555047] uppercase tracking-[0.15em] mb-4">Syntax Errors</p>
+                        <ul class="space-y-3 pl-1 text-[#8b8274]">
+                            <li class="flex items-center gap-2 transition-colors hover:text-white cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full bg-transparent border border-[#555047]"></span>
+                                The Logic Bomb
+                            </li>
+                            <li class="flex items-center gap-2 transition-colors hover:text-white cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full bg-transparent border border-[#555047]"></span>
+                                Memory Leak Detection
+                            </li>
+                            <li class="flex items-center gap-2 transition-colors hover:text-white cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full bg-transparent border border-[#555047]"></span>
+                                Night Cycle Render
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 3 -->
+                    <div>
+                        <p class="text-[#555047] uppercase tracking-[0.15em] mb-4">The Override</p>
+                        <ul class="space-y-3 pl-1 text-[#8b8274]">
+                            <li class="flex items-center gap-2 transition-colors hover:text-white cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full bg-transparent border border-[#555047]"></span>
+                                Mainframe Breach
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Footer Action -->
+            <button class="flex items-center gap-2 text-[#555047] font-mono-ui text-[0.65rem] tracking-[0.2em] uppercase hover:text-white transition-colors group">
+                <span class="group-hover:-translate-x-1 transition-transform">←</span> Return to Terminal
+            </button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex justify-center items-center p-4 md:p-12 overflow-y-auto md:overflow-hidden perspective-container">
+
+            <!-- The Book Container -->
+            <div class="book-container flex flex-col md:flex-row w-full max-w-[1024px] bg-[#d9d1bd] shadow-[0_20px_70px_-15px_rgba(0,0,0,0.9)] text-[#2a2a2a] relative rounded-[2px] overflow-hidden min-h-[700px]">
+
+                <!-- Center Crease Shadow -->
+                <div class="absolute inset-y-0 left-1/2 -ml-8 w-16 bg-gradient-to-r from-transparent via-[#b5ab95]/80 to-transparent pointer-events-none hidden md:block z-20 mix-blend-multiply"></div>
+                <div class="absolute inset-y-0 left-1/2 -ml-[1px] w-[2px] bg-gradient-to-b from-transparent via-[#8a7f69]/40 to-transparent pointer-events-none hidden md:block z-20"></div>
+
+                <!-- Page Shadows on Edges -->
+                <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/20 to-transparent pointer-events-none z-20"></div>
+                <div class="absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-black/20 to-transparent pointer-events-none z-20"></div>
+
+                <!-- Left Page -->
+                <article class="w-full md:w-1/2 px-10 py-12 flex flex-col justify-between relative bg-gradient-to-br from-white/20 to-transparent">
+                    <div>
+                        <div class="reveal-text mb-6">
+                            <span class="font-gothic drop-cap text-[#a33b3b]">S</span>
+                            <span class="font-gothic text-sm tracking-[0.15em] uppercase text-[#333]">ys. We operate in</span>
+                            <p class="text-[1.05rem] leading-relaxed mt-2 text-[#222]">
+                                cycles past, grid-kings, power recognized, how those constructs executed logic flawlessly. Often Alpha-node disrupted rogue subroutines, from many clusters, severed connections, terrified users.
+                            </p>
+                        </div>
+
+                        <div class="reveal-text my-8 px-6 border-l-[1.5px] border-[#a33b3b]/30">
+                            <p class="italic text-[#444] text-base leading-relaxed">
+                                "So. The Core-Nodes in cycles gone by and the admins who ruled them had bandwidth and processing power. We have parsed logs of those entities' heroic computations."
+                            </p>
+                        </div>
+
+                        <!-- Image Section with Border Gradient -->
+                        <div class="mt-8 flex justify-center w-full">
+                            <div class="gradient-border-wrap w-full max-w-[280px]">
+                                <div class="bg-[#d9d1bd] p-2 relative h-[280px] w-full overflow-hidden flex items-center justify-center">
+                                    <!-- Replaced manuscript art with image -->
+                                    <img src="https://images.unsplash.com/photo-1580584126903-c17d41830450?ixid=M3w3NTc5NzN8MHwxfHNlYXJjaHwyfHxjaXJjdWl0JTIwYm9hcmR8ZW58MXwwfHx8MTc3NDc1MTc4MXww&amp;ixlib=rb-4.1.0&amp;w=800&amp;fit=max&amp;auto=format&amp;q=80" alt="Cyberpunk Circuitry" class="w-full h-full object-cover opacity-90 mix-blend-multiply">
+                                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stucco.png')] opacity-10 mix-blend-multiply pointer-events-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12 mb-2">
+                        <p class="font-mono-ui text-[0.6rem] tracking-[0.25em] text-[#777] uppercase">Block VII — Sectors I-XII</p>
+                    </div>
+                </article>
+
+                <!-- Right Page -->
+                <article class="w-full md:w-1/2 px-10 py-12 flex flex-col justify-between relative bg-gradient-to-bl from-white/20 to-transparent">
+                    <div>
+                        <div class="text-center mb-8 reveal-text">
+                            <h2 class="font-gothic text-[1.4rem] tracking-tight text-[#b26938]">The Architecture of Sector-H</h2>
+                        </div>
+
+                        <div class="space-y-6 reveal-text">
+                            <p class="text-[1.05rem] leading-relaxed text-[#222]">
+                                Then was Admin-H granted algorithmic efficiency, processing prestige, so that his sub-routines eagerly complied, until the network grew, a massive server farm. It came into his logic circuits, that a central hub he would command to be built...
+                            </p>
+                            <p class="text-[1.05rem] leading-relaxed text-[#222]">
+                                The structure scaled, its cooling towers wide and high and awaiting a critical thermal event. That crash abided, but in time it would come: the destructive malware unleashed among peer-nodes, the bandwidth-lust rampant.
+                            </p>
+                        </div>
+
+                        <!-- Marginalia Box -->
+                        <div class="mt-10 bg-[#cec6b2]/60 p-6 shadow-inner border border-[#c4bc9f]/40 reveal-text">
+                            <h3 class="font-gothic text-lg text-[#a33b3b] mb-3">Annotation:</h3>
+                            <p class="italic text-[#444] text-[0.95rem] leading-relaxed">
+                                "The system architect suggests the hub was intended as a monument to Admin-H's uptime, yet foretells its inevitable corruption by external payload."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12 mb-2">
+                        <p class="font-mono-ui text-[0.6rem] tracking-[0.25em] text-[#777] uppercase">Block VIII — The Mainframe</p>
+                    </div>
+                </article>
+
+                <!-- Texture Overlay for whole book -->
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] opacity-40 mix-blend-multiply pointer-events-none z-30"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. Masked Word Reveal Logic (GSAP) ---
+            const revealElements = document.querySelectorAll('.reveal-text');
+
+            revealElements.forEach(el => {
+                // Keep original HTML for complex structures (like drop caps),
+                // only split simple text nodes within p, span, h2, h3
+                const textNodes = Array.from(el.childNodes).filter(node =>
+                    node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0
+                );
+
+                if(textNodes.length > 0 || el.tagName.toLowerCase() === 'p' || el.tagName.toLowerCase() === 'h2') {
+                    // Very simple text splitting wrapper to avoid external dependencies
+                    let html = el.innerHTML;
+                    // Regex to wrap words, ignoring HTML tags
+                    let wrappedHtml = html.replace(/(>|^)([^<]+)(<|$)/g, function(match, start, text, end) {
+                        let words = text.split(/(\s+)/).map(word => {
+                            if (word.trim().length === 0) return word; // preserve spaces
+                            return `<span class="word-mask"><span class="word-inner">${word}</span></span>`;
+                        }).join('');
+                        return start + words + end;
+                    });
+
+                    el.innerHTML = wrappedHtml;
+                }
+            });
+
+            // Animate wrapped words
+            gsap.to('.word-inner', {
+                y: '0%',
+                duration: 0.8,
+                stagger: 0.015,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // Animate book entrance
+            gsap.from('.book-container', {
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                ease: "expo.out"
+            });
+
+
+            // --- 2. Subtle WebGL Background (Three.js) ---
+            // Creates a subtle retro-futuristic data grid/particle effect
+            const initWebGL = () => {
+                const container = document.getElementById('canvas-container');
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                // Create a subtle wireframe terrain/grid
+                const geometry = new THREE.PlaneGeometry(200, 200, 40, 40);
+                const material = new THREE.MeshBasicMaterial({
+                    color: 0x68a0b0,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.05
+                });
+
+                const plane = new THREE.Mesh(geometry, material);
+                plane.rotation.x = -Math.PI / 2 + 0.2;
+                plane.position.y = -30;
+                scene.add(plane);
+
+                camera.position.z = 50;
+
+                // Animation loop
+                let time = 0;
+                const animate = function () {
+                    requestAnimationFrame(animate);
+                    time += 0.001;
+
+                    // Gentle wave motion
+                    const positionAttribute = geometry.attributes.position;
+                    for ( let i = 0; i < positionAttribute.count; i ++ ) {
+                        const x = positionAttribute.getX(i);
+                        const y = positionAttribute.getY(i);
+                        // Subtle distortion
+                        positionAttribute.setZ(i, Math.sin(x * 0.1 + time) * 2 + Math.cos(y * 0.1 + time) * 2);
+                    }
+                    positionAttribute.needsUpdate = true;
+
+                    plane.rotation.z = time * 0.2;
+
+                    renderer.render(scene, camera);
+                };
+
+                animate();
+
+                // Handle resize
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            };
+
+            // Initialize WebGL
+            if(typeof THREE !== 'undefined') {
+                initWebGL();
+            }
+        });
+    </script>
+
+</body></html>

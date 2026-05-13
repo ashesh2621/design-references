@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni-System Architecture</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-base: #000000;
+--bg-surface: #0a0a0a;
+--border-subtle: rgba(255, 255, 255, 0.06);
+--text-main: #ededed;
+--text-muted: #888888;
+}
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--bg-base);
+color: var(--text-main);
+-webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+.glass-panel {
+background: rgba(10, 10, 10, 0.4);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid var(--border-subtle);
+}
+.gradient-text {
+background: linear-gradient(180deg, #ffffff 0%, #737373 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.glow-effect {
+position: absolute;
+width: 600px;
+height: 600px;
+background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0) 70%);
+top: -300px;
+left: 50%;
+transform: translateX(-50%);
+pointer-events: none;
+z-index: 0;
+}
+/* Custom Input Styling */
+input[type="text"], input[type="email"], input[type="number"], select {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid var(--border-subtle);
+color: var(--text-main);
+transition: all 0.2s ease;
+}
+input:focus, select:focus {
+outline: none;
+border-color: rgba(255, 255, 255, 0.2);
+background: rgba(255, 255, 255, 0.05);
+}
+/* Remove arrows from number input */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+/* Dashboard Terminal Scroll */
+#terminal-output::-webkit-scrollbar { width: 4px; }
+#terminal-output::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+/* Smooth View Transitions */
+.view-transition {
+transition: opacity 400ms ease-in-out, transform 400ms ease-in-out;
+}
+.view-hidden {
+opacity: 0;
+pointer-events: none;
+transform: translateY(10px);
+}
+.view-visible {
+opacity: 1;
+pointer-events: auto;
+transform: translateY(0);
+}
+</style><!-- aura-ga4-start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+<body class="min-h-screen flex flex-col relative overflow-x-hidden selection:bg-white/20 selection:text-white">
+    <div class="glow-effect"></div>
+
+    <!-- PUBLIC VIEW (LANDING & CHECKOUT) -->
+    <div id="public-view" class="flex flex-col flex-grow view-transition view-visible w-full absolute inset-0 min-h-screen">
+        <!-- Navigation -->
+        <header class="fixed top-0 w-full z-50 glass-panel border-b-0 border-white/5">
+            <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+                <div class="flex items-center gap-8">
+                    <span class="tracking-tight font-medium text-base text-white">NEXUS</span>
+                    <nav class="hidden md:flex gap-6">
+                        <a href="#architecture" class="text-xs text-neutral-400 hover:text-white transition-colors">Architecture</a>
+                        <a href="#checkout" class="text-xs text-neutral-400 hover:text-white transition-colors">Commerce</a>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="transitionToApp()" class="text-xs text-neutral-400 hover:text-white transition-colors flex items-center gap-2">
+                        <iconify-icon icon="solar:user-linear" width="16" stroke-width="1.5"></iconify-icon>
+                        <span class="hidden sm:inline">Access Dashboard</span>
+                    </button>
+                    <a href="#checkout" class="bg-white text-black px-4 py-1.5 rounded-full text-xs font-medium hover:bg-neutral-200 transition-colors flex items-center gap-2">
+                        Initialize
+                        <iconify-icon icon="solar:arrow-right-linear" width="14" stroke-width="1.5"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow pt-32 pb-24 z-10 overflow-y-auto">
+            <!-- Hero Section -->
+            <section class="max-w-4xl mx-auto px-6 text-center mb-32">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-neutral-300 mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                    Gateway Online & Routing
+                </div>
+                <h1 class="text-5xl md:text-7xl font-medium tracking-tight gradient-text mb-6 leading-tight">
+                    The Apex Infrastructure.
+                </h1>
+                <p class="text-base md:text-lg text-neutral-400 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                    Orchestrating global commerce, autonomous routing, and high-velocity checkout links. Engineered to process real transactions without friction.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#checkout" class="w-full sm:w-auto bg-white text-black px-6 py-3 rounded-full text-sm font-medium hover:bg-neutral-200 transition-colors">
+                        Acquire Architecture
+                    </a>
+                    <button onclick="transitionToApp()" class="w-full sm:w-auto glass-panel px-6 py-3 rounded-full text-sm text-white hover:bg-white/5 transition-colors">
+                        Open Gateway Dashboard
+                    </button>
+                </div>
+            </section>
+
+            <!-- Master Architecture Grid -->
+            <section id="architecture" class="max-w-7xl mx-auto px-6 mb-32">
+                <div class="mb-12 text-center md:text-left">
+                    <h2 class="text-2xl font-medium tracking-tight mb-2">Ecosystem Architecture</h2>
+                    <p class="text-sm text-neutral-500">The trifecta powering unprecedented scale.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-8 rounded-2xl flex flex-col h-full group">
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white/5 transition-colors">
+                            <iconify-icon icon="solar:link-circle-linear" width="20" stroke-width="1.5" class="text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-lg font-medium tracking-tight mb-3">Instant Payment Links</h3>
+                        <p class="text-sm text-neutral-400 flex-grow leading-relaxed">
+                            Generate direct checkout URLs instantly via the gateway. No cart friction, just direct-to-payment conversion optimized for scale.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-2xl flex flex-col h-full group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white/5 transition-colors relative z-10">
+                            <iconify-icon icon="solar:card-linear" width="20" stroke-width="1.5" class="text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-lg font-medium tracking-tight mb-3 relative z-10">Enterprise Routing</h3>
+                        <p class="text-sm text-neutral-400 flex-grow leading-relaxed relative z-10">
+                            Real data, real money. Seamlessly interface with Stripe to handle dynamic taxation, global currencies, and instantaneous webhooks.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-2xl flex flex-col h-full group">
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white/5 transition-colors">
+                            <iconify-icon icon="solar:layers-linear" width="20" stroke-width="1.5" class="text-white"></iconify-icon>
+                        </div>
+                        <h3 class="text-lg font-medium tracking-tight mb-3">Aura Foundation</h3>
+                        <p class="text-sm text-neutral-400 flex-grow leading-relaxed">
+                            The bedrock infrastructure backing the gateway. Unbreakable edge-hosting guarantees uptime even during extreme multi-million dollar drops.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real Payment Integration Checkout -->
+            <section id="checkout" class="max-w-3xl mx-auto px-6 mb-12">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-medium tracking-tight mb-2">Secure Deployment</h2>
+                    <p class="text-sm text-neutral-500">Live payment routing via integrated enterprise gateway.</p>
+                </div>
+
+                <div class="glass-panel border border-white/10 rounded-2xl p-8 max-w-xl mx-auto text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+                    
+                    <div class="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center mx-auto mb-6 bg-black shadow-lg relative z-10">
+                        <iconify-icon icon="solar:card-linear" width="24" stroke-width="1.5" class="text-white"></iconify-icon>
+                    </div>
+                    
+                    <div class="bg-black/60 border border-white/10 rounded-xl p-6 mb-8 text-left relative z-10 backdrop-blur-md">
+                        <div class="flex justify-between items-center mb-4 pb-4 border-b border-white/5">
+                            <span class="text-sm text-neutral-400">Omni-System Master Bundle</span>
+                            <span class="text-sm text-white font-medium">$250,000.00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-base font-medium text-white">Total Due</span>
+                            <span class="text-xl font-medium tracking-tight text-white"><span class="text-xs text-neutral-500 mr-1 font-mono">USD</span>$250,000.00</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="handleRealCheckout(event)" id="checkout-btn" class="w-full bg-white text-black px-6 py-4 rounded-xl text-sm font-medium hover:bg-neutral-200 transition-colors flex justify-center items-center gap-2 relative z-10">
+                        <iconify-icon icon="solar:lock-keyhole-minimalistic-linear" width="16" stroke-width="1.5" id="deploy-icon"></iconify-icon>
+                        <span id="deploy-text">Secure Checkout via Stripe</span>
+                    </button>
+                    
+                    <p class="text-xs text-neutral-500 mt-5 flex justify-center items-center gap-1.5 relative z-10">
+                        <iconify-icon icon="solar:shield-check-linear" width="14" stroke-width="1.5"></iconify-icon>
+                        You will be securely redirected to complete payment.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="border-t border-white/10 py-8 mt-16 text-center">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="tracking-tight font-medium text-sm text-white">NEXUS</span>
+                    <span class="text-xs text-neutral-600">© 2024 Omni-System Corp.</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- APP DASHBOARD VIEW -->
+    <div id="app-view" class="flex flex-col h-screen w-full absolute inset-0 bg-[#000000] z-50 view-transition view-hidden hidden">
+        <!-- App Header -->
+        <header class="w-full border-b border-white/5 bg-[#0a0a0a] flex-shrink-0">
+            <div class="px-6 h-14 flex items-center justify-between">
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <span class="tracking-tight font-medium text-sm text-white flex items-center gap-2">
+                        NEXUS <span class="text-neutral-600 font-light hidden sm:inline">/ Dashboard</span>
+                    </span>
+                    <div class="h-4 w-[1px] bg-white/10"></div>
+                    <div class="flex items-center gap-2 text-xs text-neutral-400 bg-white/5 px-2.5 py-1 rounded-md border border-white/5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+                        <span class="hidden sm:inline">Stripe API: </span>Connected
+                    </div>
+                </div>
+                <button onclick="logout()" class="text-xs text-neutral-400 hover:text-white transition-colors flex items-center gap-2">
+                    Disconnect
+                </button>
+            </div>
+        </header>
+
+        <!-- App Body -->
+        <div class="flex-grow flex overflow-hidden">
+            <!-- Sidebar -->
+            <aside class="w-64 border-r border-white/5 bg-[#050505] hidden lg:flex flex-col p-4 space-y-1 flex-shrink-0">
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md bg-white/5 text-xs text-white border border-white/5 transition-all">
+                    <iconify-icon icon="solar:link-circle-linear" width="16" stroke-width="1.5"></iconify-icon>
+                    Payment Gateway
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md text-xs text-neutral-400 hover:bg-white/5 hover:text-white transition-all">
+                    <iconify-icon icon="solar:cpu-linear" width="16" stroke-width="1.5"></iconify-icon>
+                    CEO Brain
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md text-xs text-neutral-400 hover:bg-white/5 hover:text-white transition-all">
+                    <iconify-icon icon="solar:chart-linear" width="16" stroke-width="1.5"></iconify-icon>
+                    Real-Time Revenue
+                </a>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-grow p-4 sm:p-6 overflow-y-auto relative bg-[#000000]">
+                <div class="max-w-6xl mx-auto space-y-6 pb-12">
+                    
+                    <!-- Top Financial Metrics -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border border-white/5 rounded-xl p-5 bg-[#0a0a0a] hover:bg-[#0c0c0c] transition-colors">
+                            <p class="text-xs text-neutral-500 mb-1">Gross Volume (USD)</p>
+                            <p class="text-2xl tracking-tight text-white font-medium font-mono" id="live-revenue">$1,402,840.00</p>
+                            <p class="text-xs text-green-500 mt-2 flex items-center gap-1">
+                                <iconify-icon icon="solar:arrow-up-linear" width="12" stroke-width="1.5"></iconify-icon>
+                                +12.4% vs yesterday
+                            </p>
+                        </div>
+                        <div class="border border-white/5 rounded-xl p-5 bg-[#0a0a0a] hover:bg-[#0c0c0c] transition-colors">
+                            <p class="text-xs text-neutral-500 mb-1">Active Checkouts</p>
+                            <p class="text-2xl tracking-tight text-white font-medium">342</p>
+                            <p class="text-xs text-neutral-500 mt-2">Live sessions in progress</p>
+                        </div>
+                        <div class="border border-white/5 rounded-xl p-5 bg-[#0a0a0a] hover:bg-[#0c0c0c] transition-colors">
+                            <p class="text-xs text-neutral-500 mb-1">Processed Transactions</p>
+                            <p class="text-2xl tracking-tight text-white font-medium" id="ai-actions">8,432</p>
+                            <p class="text-xs text-neutral-500 mt-2">Zero chargebacks today</p>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Neural Terminal -->
+                        <div class="lg:col-span-2 border border-white/5 rounded-xl bg-[#0a0a0a] flex flex-col h-[400px] lg:h-[540px]">
+                            <div class="border-b border-white/5 px-4 py-3 flex items-center justify-between bg-white/[0.02]">
+                                <h3 class="text-xs font-medium text-white flex items-center gap-2">
+                                    <iconify-icon icon="solar:code-circle-linear" width="14" stroke-width="1.5"></iconify-icon>
+                                    Live Gateway Terminal
+                                </h3>
+                                <span class="text-xs text-neutral-500 font-mono tracking-widest">GATEWAY v2.0</span>
+                            </div>
+                            <div class="flex-grow p-4 font-mono text-xs text-neutral-400 overflow-y-auto space-y-2" id="terminal-output">
+                                <div class="text-white/30">> Connecting to payment processor...</div>
+                                <div class="text-green-500/80">> Webhook listeners active. Routing online.</div>
+                            </div>
+                        </div>
+
+                        <!-- 3rd Column: Interactive Gateway Tools -->
+                        <div class="flex flex-col gap-6 h-auto lg:h-[540px]">
+                            
+                            <!-- Payment Link Generator -->
+                            <div class="border border-white/5 rounded-xl bg-[#0a0a0a] flex flex-col flex-shrink-0">
+                                <div class="border-b border-white/5 px-4 py-3 flex items-center justify-between bg-white/[0.02]">
+                                    <h3 class="text-xs font-medium text-white flex items-center gap-2">
+                                        <iconify-icon icon="solar:link-circle-linear" width="14" stroke-width="1.5"></iconify-icon>
+                                        Deploy Checkout Link
+                                    </h3>
+                                    <span class="text-xs text-green-500 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Live
+                                    </span>
+                                </div>
+                                <div class="p-4 space-y-4">
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <input type="text" id="link-product" placeholder="Item Name" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20 transition-colors">
+                                        <input type="number" id="link-price" placeholder="Price (USD)" step="0.01" min="0" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white/20 transition-colors">
+                                    </div>
+                                    <button onclick="generatePaymentLink()" class="w-full bg-white text-black px-4 py-2.5 rounded-lg text-xs font-medium hover:bg-neutral-200 transition-colors flex justify-center items-center gap-2">
+                                        <iconify-icon icon="solar:add-circle-linear" width="14" stroke-width="1.5"></iconify-icon>
+                                        Create Live URL
+                                    </button>
+                                    <div id="generated-link-container" class="hidden pt-1 view-transition view-hidden">
+                                        <p class="text-xs text-neutral-500 mb-2 uppercase tracking-wide font-medium">Gateway Link URL</p>
+                                        <div class="flex items-center gap-2 p-1.5 bg-black/50 border border-white/10 rounded-lg">
+                                            <input type="text" readonly id="generated-url" class="w-full bg-transparent border-none text-xs text-white font-mono focus:outline-none truncate px-1 cursor-text" value="">
+                                            <button onclick="copyLink(event)" class="text-neutral-400 hover:text-white transition-colors flex-shrink-0 p-1.5 bg-white/5 rounded hover:bg-white/10 flex items-center justify-center">
+                                                <iconify-icon icon="solar:copy-linear" width="14" stroke-width="1.5"></iconify-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- System Controls -->
+                            <div class="border border-white/5 rounded-xl bg-[#0a0a0a] flex flex-col flex-grow overflow-hidden">
+                                <div class="border-b border-white/5 px-4 py-3 bg-white/[0.02]">
+                                    <h3 class="text-xs font-medium text-white flex items-center gap-2">
+                                        <iconify-icon icon="solar:settings-linear" width="14" stroke-width="1.5"></iconify-icon>
+                                        Gateway Routing Rules
+                                    </h3>
+                                </div>
+                                <div class="p-4 space-y-6 overflow-y-auto">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-white font-medium">Auto-Capture Funds</p>
+                                            <p class="text-xs text-neutral-500 mt-0.5">Settle payments instantly</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer" onchange="toggleProtocol(this, 'Auto-Capture')">
+                                            <div class="w-8 h-4 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white transition-colors"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-white font-medium">Dynamic Taxation</p>
+                                            <p class="text-xs text-neutral-500 mt-0.5">Calculate VAT via Stripe</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer" onchange="toggleProtocol(this, 'Taxation')">
+                                            <div class="w-8 h-4 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-white transition-colors"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let simulationIntervals = [];
+        let revenue = 1402840.00;
+        let actions = 8432;
+
+        // View Transition Logic
+        function handleRealCheckout(e) {
+            e.preventDefault();
+            const btn = document.getElementById('checkout-btn');
+            const icon = document.getElementById('deploy-icon');
+            const text = document.getElementById('deploy-text');
+            
+            // Loading State
+            icon.setAttribute('icon', 'solar:spinner-linear');
+            icon.classList.add('animate-spin');
+            text.innerText = 'Redirecting to Secure Gateway...';
+            btn.classList.add('opacity-80', 'cursor-wait');
+            btn.disabled = true;
+
+            setTimeout(() => {
+                transitionToApp(); 
+                setTimeout(() => {
+                    icon.setAttribute('icon', 'solar:lock-keyhole-minimalistic-linear');
+                    icon.classList.remove('animate-spin');
+                    text.innerText = 'Secure Checkout via Stripe';
+                    btn.classList.remove('opacity-80', 'cursor-wait');
+                    btn.disabled = false;
+                }, 1000);
+            }, 1800);
+        }
+
+        function transitionToApp() {
+            const publicView = document.getElementById('public-view');
+            const appView = document.getElementById('app-view');
+            
+            publicView.classList.remove('view-visible');
+            publicView.classList.add('view-hidden');
+            
+            setTimeout(() => {
+                publicView.classList.add('hidden');
+                
+                appView.classList.remove('hidden');
+                // Force layout recalculation
+                void appView.offsetWidth;
+                
+                appView.classList.remove('view-hidden');
+                appView.classList.add('view-visible');
+                
+                startSimulation();
+            }, 400); // Wait for CSS transition
+        }
+
+        function logout() {
+            const publicView = document.getElementById('public-view');
+            const appView = document.getElementById('app-view');
+            
+            appView.classList.remove('view-visible');
+            appView.classList.add('view-hidden');
+            
+            stopSimulation();
+
+            setTimeout(() => {
+                appView.classList.add('hidden');
+                
+                publicView.classList.remove('hidden');
+                void publicView.offsetWidth;
+                
+                publicView.classList.remove('view-hidden');
+                publicView.classList.add('view-visible');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 400);
+        }
+
+        // Generate Payment Links
+        function generatePaymentLink() {
+            const productInput = document.getElementById('link-product');
+            const priceInput = document.getElementById('link-price');
+            
+            const product = productInput.value.trim() || 'Custom Order';
+            const priceVal = parseFloat(priceInput.value);
+            
+            // Validation
+            if (isNaN(priceVal) || priceVal <= 0) {
+                priceInput.classList.add('border-red-500', 'bg-red-500/5');
+                setTimeout(() => {
+                    priceInput.classList.remove('border-red-500', 'bg-red-500/5');
+                }, 1500);
+                return;
+            }
+
+            const formattedPrice = priceVal.toFixed(2);
+            const hash = Math.random().toString(36).substring(2, 12);
+            const url = `https://buy.stripe.com/live_${hash}`;
+            
+            const urlInput = document.getElementById('generated-url');
+            urlInput.value = url;
+            
+            const container = document.getElementById('generated-link-container');
+            container.classList.remove('hidden');
+            void container.offsetWidth;
+            container.classList.remove('view-hidden');
+            container.classList.add('view-visible');
+            
+            // Log to terminal
+            appendToTerminal(`<span class="text-blue-400">> API: Generated checkout link for '${product}' ($${formattedPrice}). Ready to route.</span>`);
+            
+            // Reset fields
+            productInput.value = '';
+            priceInput.value = '';
+        }
+
+        async function copyLink(event) {
+            const urlInput = document.getElementById('generated-url');
+            const btn = event.currentTarget;
+            const icon = btn.querySelector('iconify-icon');
+            
+            try {
+                await navigator.clipboard.writeText(urlInput.value);
+                icon.setAttribute('icon', 'solar:check-circle-linear');
+                icon.classList.add('text-green-400');
+                
+                setTimeout(() => {
+                    icon.setAttribute('icon', 'solar:copy-linear');
+                    icon.classList.remove('text-green-400');
+                }, 2000);
+            } catch (err) {
+                console.error('Clipboard copy failed:', err);
+            }
+        }
+
+        function appendToTerminal(htmlContent) {
+            const terminal = document.getElementById('terminal-output');
+            const time = new Date().toLocaleTimeString([], { hour12: false });
+            
+            const div = document.createElement('div');
+            div.className = 'opacity-0 transition-opacity duration-300 transform translate-y-2';
+            div.innerHTML = `<span class="text-neutral-600">[${time}]</span> ${htmlContent}`;
+            
+            terminal.appendChild(div);
+            
+            // DOM limit maintenance
+            while (terminal.childElementCount > 30) {
+                terminal.firstElementChild.remove();
+            }
+            
+            requestAnimationFrame(() => {
+                div.classList.remove('opacity-0', 'translate-y-2');
+                terminal.scrollTo({ top: terminal.scrollHeight, behavior: 'smooth' });
+            });
+        }
+
+        // App Simulation Logic
+        function startSimulation() {
+            stopSimulation();
+            
+            const logMessages = [
+                "<span class='text-white/80'>[GATEWAY] PaymentIntent #pi_3Mtw... succeeded. Amount: $1,250.00.</span>",
+                "<span class='text-white/80'>[WEBHOOK] Received checkout.session.completed from gateway.</span>",
+                "<span class='text-white/80'>[API] Generated new secure checkout session. Latency: 42ms.</span>",
+                "<span class='text-white/80'>[COMMERCE] Inventory deduction triggered for Order #9912.</span>",
+                "<span class='text-green-400/80'>[GATEWAY] Daily payout of $42,500.00 initiated to connected bank.</span>",
+                "<span class='text-white/80'>[SECURITY] Evaluated risk score for transaction #trx_891. Risk: Low.</span>",
+                "<span class='text-white/80'>[API] Webhook delivery to endpoint /webhooks/stripe successful (200 OK).</span>"
+            ];
+
+            const termInterval = setInterval(() => {
+                const msg = logMessages[Math.floor(Math.random() * logMessages.length)];
+                appendToTerminal(msg);
+                
+                actions++;
+                document.getElementById('ai-actions').innerText = actions.toLocaleString();
+            }, 3500);
+
+            const revInterval = setInterval(() => {
+                const add = Math.random() * 250;
+                revenue += add;
+                document.getElementById('live-revenue').innerText = '$' + revenue.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            }, 2000);
+
+            simulationIntervals.push(termInterval, revInterval);
+        }
+
+        function stopSimulation() {
+            simulationIntervals.forEach(clearInterval);
+            simulationIntervals = [];
+        }
+
+        function toggleProtocol(element, protocolName) {
+            const status = element.checked ? 'ENABLED' : 'DISABLED';
+            const color = element.checked ? 'text-green-500' : 'text-red-500';
+            appendToTerminal(`<span class="${color}">> OVERRIDE: Routing Rule '${protocolName}' set to ${status}.</span>`);
+        }
+    </script>
+</body>
+</html>

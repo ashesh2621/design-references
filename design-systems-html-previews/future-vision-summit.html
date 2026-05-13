@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Vision Summit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="relative w-full h-screen overflow-hidden text-white antialiased bg-[#1a0b2e] selection:bg-white selection:text-black">
+
+    <!-- WebGL Animated Background -->
+    <canvas id="glcanvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+    <!-- Main UI Overlay -->
+    <div class="relative z-10 w-full h-full flex flex-col p-6 md:p-10 lg:p-12 box-border">
+
+        <!-- Top Navigation Area -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 w-full">
+            <div class="flex items-center gap-8 lg:gap-16">
+                <!-- Logo Block -->
+                <div class="bg-[#1a1729] text-white p-3 text-xs font-semibold leading-tight tracking-wider uppercase shadow-xl border border-white/5">
+                    FUTURE<br>VISION<br>SUMMIT<span class="text-fuchsia-500">*</span><br>SEATTLE
+                </div>
+
+                <!-- Date/Location Details -->
+                <div class="hidden md:block text-[0.65rem] font-mono text-white/70 leading-relaxed uppercase tracking-wider">
+                    SEATTLE • PORTLAND<br>
+                    19-20 AUG 2026<br>
+                    SEATTLE CENTER ARENA
+                </div>
+            </div>
+
+            <!-- Center Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-10 text-sm font-medium tracking-wide">
+                <a href="#" class="hover:text-fuchsia-300 transition-colors">Program</a>
+                <a href="#" class="hover:text-fuchsia-300 transition-colors">Innovation Hub</a>
+                <a href="#" class="hover:text-fuchsia-300 transition-colors">Schedule</a>
+                <a href="#" class="hover:text-fuchsia-300 transition-colors">Become a Partner</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-4">
+                <button class="bg-white text-black px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest hover:bg-gray-200 transition-colors">
+                    Get Tickets
+                </button>
+                <button class="bg-white/20 backdrop-blur-md p-2 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors border border-white/10">
+                    <iconify-icon icon="solar:menu-dots-circle-linear" class="text-2xl"></iconify-icon>
+                </button>
+            </div>
+        </header>
+
+        <!-- Center Hero Content -->
+        <main class="flex-1 w-full flex items-center relative mt-12 md:mt-0">
+            <!-- Left Massive Title -->
+            <h1 class="text-7xl md:text-[8vw] lg:text-[10vw] font-semibold tracking-tighter leading-[0.85] uppercase drop-shadow-2xl">
+                FUTURE<br>
+                VISION<br>
+                SUMMIT<sup class="text-3xl md:text-[4vw] font-medium align-top -ml-2 md:-ml-4">*</sup>
+            </h1>
+
+            <!-- Right Descriptive Paragraph -->
+            <div class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-1/4 min-w-[280px] text-white/90 text-sm leading-relaxed font-medium">
+                An immersive convergence of visionary designers, creative technologists, and industry pioneers defining the next generation of digital experiences.
+            </div>
+        </main>
+
+        <!-- Bottom Footer Area -->
+        <footer class="w-full flex flex-col gap-10 mt-auto relative">
+            <!-- Floating Data Words -->
+            <div class="hidden md:flex justify-between w-full text-[0.6rem] font-mono text-white/60 tracking-[0.2em] uppercase">
+                <span>Global</span>
+                <span>Nexus</span>
+                <span>Of</span>
+                <span>Creative</span>
+                <span>Tech</span>
+                <span>Innovators</span>
+            </div>
+
+            <!-- Bottom Row Content -->
+            <div class="flex flex-col lg:flex-row justify-between items-end gap-6 w-full">
+
+                <!-- Next Event Card -->
+                <a href="#" class="group flex items-stretch bg-white/10 backdrop-blur-xl rounded-xl overflow-hidden border border-white/20 hover:bg-white/20 transition-all duration-300 shadow-2xl w-full max-w-sm">
+                    <div class="bg-[#1a1729] p-5 flex items-center justify-center border-r border-white/10">
+                        <iconify-icon icon="solar:buildings-2-linear" class="text-4xl text-cyan-300"></iconify-icon>
+                    </div>
+                    <div class="p-5 flex flex-col justify-center flex-1">
+                        <div class="text-[0.65rem] font-mono text-white/70 uppercase tracking-widest mb-1">Next Event: Portland</div>
+                        <div class="text-[0.65rem] font-mono text-white/70 uppercase tracking-widest mb-3">12-14 Nov 2026</div>
+                        <div class="text-xs font-semibold text-white flex items-center justify-between uppercase tracking-wider">
+                            Get 40% Off Tickets
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-lg opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></iconify-icon>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Bottom Right Massive Word -->
+                <div class="text-[12vw] font-semibold tracking-tighter leading-[0.7] opacity-95 uppercase mix-blend-overlay -mb-2 md:-mb-4 lg:-mb-6 lg:-mr-4">
+                    SEATTLE
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- WebGL Shader Script -->
+    <script>
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+        }
+
+        const vertexShaderSource = `
+            attribute vec2 position;
+            void main() {
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentShaderSource = `
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            // Palette based on the reference image
+            vec3 colorA = vec3(0.5, 0.1, 0.8); // Deep Purple
+            vec3 colorB = vec3(0.9, 0.1, 0.7); // Magenta/Pink
+            vec3 colorC = vec3(1.0, 0.4, 0.8); // Light Pink
+            vec3 colorD = vec3(0.3, 0.5, 0.9); // Blue hint
+
+            void main() {
+                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+
+                // Animated diagonal coordinates
+                float angle = -0.6;
+                mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+                vec2 st = rot * (uv - 0.5) + 0.5;
+
+                // Create multiple layered shifting bands
+                float band1 = sin(st.x * 6.0 + u_time * 0.4) * 0.5 + 0.5;
+                float band2 = cos((st.x + st.y * 0.5) * 8.0 - u_time * 0.6) * 0.5 + 0.5;
+                float band3 = sin((st.y - st.x * 0.2) * 4.0 + u_time * 0.2) * 0.5 + 0.5;
+
+                // Create sharp geometric edges by stepping the waves
+                float edge1 = smoothstep(0.4, 0.6, band1);
+                float edge2 = smoothstep(0.3, 0.7, band2);
+
+                // Mix colors based on position and animated bands
+                vec3 baseColor = mix(colorA, colorB, uv.x);
+                baseColor = mix(baseColor, colorD, (1.0 - uv.y) * 0.4 * (1.0 - uv.x)); // Bottom left blue tint
+
+                vec3 finalColor = mix(baseColor, colorC, edge1 * 0.6);
+                finalColor = mix(finalColor, colorB, edge2 * 0.4 * uv.y);
+
+                // Add top right brightness
+                float glow = smoothstep(1.5, 0.0, length(uv - vec2(1.0, 1.0)));
+                finalColor += vec3(0.2, 0.0, 0.1) * glow;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error(gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+        const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        const positions = new Float32Array([
+            -1.0, -1.0,
+             1.0, -1.0,
+            -1.0,  1.0,
+            -1.0,  1.0,
+             1.0, -1.0,
+             1.0,  1.0,
+        ]);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
+        const timeLocation = gl.getUniformLocation(program, 'u_time');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function render(time) {
+            time *= 0.001;
+
+            gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+            gl.uniform1f(timeLocation, time);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+    </script>
+</body>
+</html>

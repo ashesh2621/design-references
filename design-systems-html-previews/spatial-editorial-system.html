@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Editorial System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#020617] text-[#d1d4bd] overflow-x-hidden antialiased selection:bg-[#3B82F6]/30 font-['Inter',sans-serif]">
+
+    <!-- WebGL Dot-Matrix Background -->
+    <canvas id="webgl-canvas" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-80 mix-blend-screen"></canvas>
+
+    <!-- Structural Grid & Diagonal Overlays -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-[0.03]" style="background-image: repeating-linear-gradient(45deg, #d1d4bd 0, #d1d4bd 1px, transparent 1px, transparent 8px);"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-[0.05]" style="background-image: linear-gradient(rgba(217, 200, 196, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(217, 200, 196, 0.1) 1px, transparent 1px); background-size: 4rem 4rem;"></div>
+
+    <!-- Deep Atmospheric Glow (Lavender/Purple mix) -->
+    <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl aspect-square rounded-full blur-[140px] z-0 pointer-events-none mix-blend-screen" style="background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, rgba(59,130,246,0.1) 50%, transparent 100%);"></div>
+
+    <!-- V-Shape Dynamic Telemetry Background -->
+    <div id="v-bars-container" class="fixed inset-x-0 bottom-0 h-1/2 flex items-end justify-center gap-1 sm:gap-1.5 z-0 pointer-events-none opacity-30 mix-blend-screen" style="-webkit-mask-image: linear-gradient(to top, black 10%, transparent 100%); mask-image: linear-gradient(to top, black 10%, transparent 100%);"></div>
+
+    <!-- Main Framed Layout Container -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto min-h-screen flex flex-col border-x border-[#1a1a1a] bg-transparent" style="box-shadow: inset 1px 0 0 rgba(209,212,189,0.02), inset -1px 0 0 rgba(209,212,189,0.02);">
+
+        <!-- Frame L-Brackets & Mini Corner Squares -->
+        <div class="absolute -top-[2px] -left-[2px] w-1.5 h-1.5 bg-[#d9c8c4]/40 z-30"></div>
+        <div class="absolute -top-[1px] -left-[1px] w-6 h-6 border-t border-l border-[#d1d4bd]/30 z-20"></div>
+
+        <div class="absolute -top-[2px] -right-[2px] w-1.5 h-1.5 bg-[#d9c8c4]/40 z-30"></div>
+        <div class="absolute -top-[1px] -right-[1px] w-6 h-6 border-t border-r border-[#d1d4bd]/30 z-20"></div>
+
+        <div class="absolute -bottom-[2px] -left-[2px] w-1.5 h-1.5 bg-[#d9c8c4]/40 z-30"></div>
+        <div class="absolute -bottom-[1px] -left-[1px] w-6 h-6 border-b border-l border-[#d1d4bd]/30 z-20"></div>
+
+        <div class="absolute -bottom-[2px] -right-[2px] w-1.5 h-1.5 bg-[#d9c8c4]/40 z-30"></div>
+        <div class="absolute -bottom-[1px] -right-[1px] w-6 h-6 border-b border-r border-[#d1d4bd]/30 z-20"></div>
+
+        <!-- Vertical Division Guide Lines -->
+        <div class="absolute inset-y-0 left-1/4 w-px bg-[#1a1a1a] pointer-events-none hidden md:block">
+            <div class="absolute top-0 -left-[1.5px] w-1 h-1 bg-[#d1d4bd]/20"></div>
+            <div class="absolute bottom-0 -left-[1.5px] w-1 h-1 bg-[#d1d4bd]/20"></div>
+            <div class="absolute top-1/2 -translate-y-1/2 -left-[2px] w-1 h-8 bg-[#1a1a1a] border border-[#d1d4bd]/10"></div>
+        </div>
+        <div class="absolute inset-y-0 right-1/4 w-px bg-[#1a1a1a] pointer-events-none hidden md:block">
+            <div class="absolute top-0 -left-[1.5px] w-1 h-1 bg-[#d1d4bd]/20"></div>
+            <div class="absolute bottom-0 -left-[1.5px] w-1 h-1 bg-[#d1d4bd]/20"></div>
+            <div class="absolute top-1/2 -translate-y-1/2 -left-[2px] w-1 h-8 bg-[#1a1a1a] border border-[#d1d4bd]/10"></div>
+        </div>
+
+        <!-- Navigation Section -->
+        <div class="w-full border-b border-[#1a1a1a] relative z-50">
+            <header class="w-full py-8 px-6 flex justify-center relative">
+                <!-- Skeuomorphic Border Gradient Wrapper -->
+                <div class="gsap-reveal w-full max-w-2xl rounded-full p-[1px]" style="background: linear-gradient(180deg, rgba(209,212,189,0.15) 0%, rgba(209,212,189,0.02) 100%);">
+                    <nav class="w-full rounded-full flex items-center justify-between p-1.5 pr-2" style="background: linear-gradient(180deg, rgba(2,6,23,0.85) 0%, rgba(26,26,26,0.95) 100%); backdrop-filter: blur(24px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 2px rgba(0,0,0,0.8), 0 12px 32px -8px rgba(0,0,0,0.9);">
+                        <div class="flex items-center pl-5 gap-3">
+                            <!-- Skeuomorphic Logo Mark -->
+                            <div class="w-4 h-4 rounded-sm flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #d1d4bd 0%, #8a8a8a 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.6);">
+                                <div class="w-1.5 h-1.5 bg-[#020617] rounded-[1px]" style="box-shadow: inset 0 1px 1px rgba(0,0,0,0.9);"></div>
+                                <div class="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_1px,rgba(0,0,0,0.1)_1px,rgba(0,0,0,0.1)_2px)]"></div>
+                            </div>
+                            <span class="text-xs font-medium tracking-[0.2em] uppercase text-[#d1d4bd]">Spatial</span>
+                        </div>
+
+                        <div class="hidden md:flex items-center gap-8 text-xs text-[#d9c8c4]/60 uppercase tracking-widest font-light">
+                            <a href="#" class="hover:text-[#d1d4bd] transition-colors duration-300">Exhibitions</a>
+                            <a href="#" class="hover:text-[#d1d4bd] transition-colors duration-300">Telemetry</a>
+                            <a href="#" class="hover:text-[#d1d4bd] transition-colors duration-300">Archives</a>
+                        </div>
+
+                        <!-- Skeuomorphic Button -->
+                        <button class="rounded-full px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#d1d4bd] transition-all duration-300 flex items-center gap-2 group" style="background: linear-gradient(180deg, rgba(209,212,189,0.08) 0%, rgba(209,212,189,0.02) 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -1px 1px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4); backdrop-filter: blur(12px); border: 1px solid rgba(209,212,189,0.05);">
+                            Initialize
+                            <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+        </div>
+
+        <!-- Hero Content & Spatial Gallery -->
+        <main class="flex-1 flex flex-col items-center justify-start pt-24 pb-32 px-6 text-center relative z-20" id="parallax-container">
+
+            <!-- Telemetry Label -->
+            <div class="gsap-reveal text-xs uppercase tracking-[0.2em] text-[#3B82F6] mb-10 flex items-center gap-2 rounded-full p-[1px] mx-auto w-max" style="background: linear-gradient(180deg, rgba(59,130,246,0.3) 0%, transparent 100%);">
+                <div class="flex items-center gap-3 px-5 py-2 rounded-full bg-[#020617]/80 backdrop-blur-md" style="box-shadow: inset 0 1px 1px rgba(59,130,246,0.2), inset 0 -1px 2px rgba(0,0,0,0.9);">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-[pulse_3s_ease-in-out_infinite]" style="box-shadow: 0 0 10px rgba(59,130,246,0.8), inset 0 1px 1px rgba(255,255,255,0.8);"></span>
+                    <span style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Observation Node 01</span>
+                </div>
+            </div>
+
+            <!-- Primary Headline (Playfair Display) -->
+            <h1 class="gsap-reveal font-['Playfair_Display',serif] text-5xl md:text-[5.5rem] font-medium tracking-tighter text-[#d1d4bd] mb-8 max-w-4xl leading-[0.95] relative z-20" style="text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 12px 40px rgba(0,0,0,0.5);">
+                Architect computational <br class="hidden md:block" />
+                <span class="italic text-[#d9c8c4] font-light">gallery spaces.</span>
+            </h1>
+
+            <!-- Supporting Copy -->
+            <p class="gsap-reveal font-light text-[#d1d4bd]/60 text-sm md:text-base max-w-2xl mb-16 leading-relaxed uppercase tracking-widest relative z-20">
+                Orchestrate high-fidelity dimensional interfaces with surgical precision. Our rendering pipeline transforms raw telemetry into tactile, hardware-accelerated editorial environments.
+            </p>
+
+            <!-- Gallery Composition Area -->
+            <div class="relative w-full max-w-5xl h-[600px] flex items-center justify-center mt-8">
+
+                <!-- Center Main Dashboard Card (Skeuomorphic) -->
+                <div class="gsap-reveal absolute z-30 w-full max-w-2xl group card-float">
+                    <div class="p-[1px] rounded-[16px] transition-transform duration-700 ease-out group-hover:scale-[1.02]" style="background: linear-gradient(180deg, rgba(209,212,189,0.2) 0%, rgba(26,26,26,0.8) 100%);">
+                        <div class="relative w-full aspect-[16/10] rounded-[16px] p-2 bg-[#020617]/90 backdrop-blur-2xl" style="box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -2px 6px rgba(0,0,0,0.9), 0 25px 50px -12px rgba(0,0,0,0.8); border: 1px solid rgba(209,212,189,0.05);">
+
+                            <!-- Internal Framing Details -->
+                            <div class="absolute top-2 left-2 w-4 h-4 border-t border-l border-[#d1d4bd]/20 pointer-events-none"></div>
+                            <div class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-[#d1d4bd]/20 pointer-events-none"></div>
+
+                            <!-- Screen Surface -->
+                            <div class="w-full h-full rounded-[10px] overflow-hidden relative bg-[#0a0a0a] border border-[#1a1a1a] shadow-[inset_0_4px_24px_rgba(0,0,0,0.9)]">
+                                <!-- Aura Asset Background Image -->
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="Gradient Field" class="w-full h-full object-cover mix-blend-luminosity opacity-50 grayscale group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-1000 transform origin-center object-center" />
+
+                                <!-- Screen Glare & Noise -->
+                                <div class="absolute inset-0 bg-[#3B82F6]/10 mix-blend-overlay"></div>
+                                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 mix-blend-overlay pointer-events-none"></div>
+                                <div class="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+
+                                <!-- Mock UI Overlay -->
+                                <div class="absolute bottom-4 left-5 right-5 flex justify-between items-end pointer-events-none">
+                                    <div class="flex flex-col gap-2">
+                                        <div class="h-[2px] w-12 bg-[#3B82F6]/80 shadow-[0_0_8px_rgba(59,130,246,0.6)]"></div>
+                                        <div class="h-[1px] w-8 bg-[#d1d4bd]/30"></div>
+                                    </div>
+                                    <div class="text-xs text-[#d1d4bd]/60 flex flex-col items-end font-light uppercase tracking-widest">
+                                        <span>Render_Q: Active</span>
+                                        <span>Coords: 45.92, -12.4</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Editorial Card 1 (Top Left Offset) -->
+                <div class="gsap-reveal absolute z-20 w-64 md:w-80 top-0 left-0 md:-left-12 -translate-y-12 card-float" style="animation-delay: -2s;">
+                    <div class="p-[1px] rounded-sm" style="background: linear-gradient(135deg, rgba(209,212,189,0.3) 0%, transparent 100%);">
+                        <div class="bg-[#1a1a1a]/60 backdrop-blur-xl p-2 pb-6 border border-[#d9c8c4]/10 shadow-[0_30px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.05)] rounded-sm">
+                            <div class="aspect-[3/4] w-full overflow-hidden bg-black mb-3 border border-[#020617]">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/724142aa-44a6-48d3-9cf3-761e00d05b78_1600w.jpg" alt="Architecture" class="w-full h-full object-cover grayscale opacity-70 contrast-125 mix-blend-screen hover:scale-105 transition-transform duration-700" />
+                            </div>
+                            <div class="px-2 flex justify-between items-center text-xs uppercase tracking-widest text-[#d9c8c4]/80">
+                                <span>Fig. 1</span>
+                                <span>Structure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Editorial Card 2 (Bottom Right Offset) -->
+                <div class="gsap-reveal absolute z-40 w-56 md:w-72 bottom-0 right-0 md:-right-8 translate-y-16 card-float" style="animation-delay: -4s;">
+                    <div class="p-[1px] rounded-sm" style="background: linear-gradient(225deg, rgba(232,183,188,0.2) 0%, transparent 100%);">
+                        <div class="bg-[#020617]/80 backdrop-blur-xl p-2 pb-6 border border-[#e8b7bc]/10 shadow-[0_40px_80px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.1)] rounded-sm">
+                            <div class="aspect-[4/5] w-full overflow-hidden bg-black mb-3 relative">
+                                <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4f5668c5-fc4a-44e0-bc5e-a664189d3c31_1600w.jpg" alt="Portrait" class="w-full h-full object-cover sepia-[0.3] grayscale-[0.8] opacity-80 hover:opacity-100 transition-opacity duration-700" />
+                                <div class="absolute inset-0 border border-[#d1d4bd]/20 mix-blend-overlay"></div>
+                            </div>
+                            <div class="px-2 flex justify-between items-center text-xs uppercase tracking-widest text-[#d1d4bd]/70">
+                                <span>Subject_A</span>
+                                <span class="w-2 h-2 rounded-full border border-[#d1d4bd]/50"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Meta -->
+            <div class="gsap-reveal mt-24 flex flex-col md:flex-row items-center justify-between w-full max-w-4xl border-t border-[#1a1a1a] pt-8 text-xs uppercase tracking-widest text-[#d1d4bd]/40 gap-4">
+                <div class="flex items-center gap-4">
+                    <span class="block w-8 h-[1px] bg-[#1a1a1a]"></span>
+                    <span>System Encrypted</span>
+                </div>
+                <div class="flex gap-8">
+                    <span class="hover:text-[#d1d4bd] cursor-pointer transition-colors">Log_01</span>
+                    <span class="hover:text-[#d1d4bd] cursor-pointer transition-colors">Log_02</span>
+                    <span class="hover:text-[#d1d4bd] cursor-pointer transition-colors">Log_03</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <style>
+        /* CSS Animations for organic floating */
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .card-float {
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+    </style>
+
+    <script>
+        // 1. WebGL Dot-Matrix Particle Field (Three.js)
+        const initWebGL = () => {
+            const canvas = document.getElementById('webgl-canvas');
+            if (!canvas) return;
+
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            // Fragment shader modified for a meditative dot-matrix particle field
+            const fragmentShader = `
+                uniform float uTime;
+                uniform vec2 uResolution;
+                uniform vec2 uMouse;
+
+                varying vec2 vUv;
+
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 uv = vUv;
+                    vec2 st = uv * uResolution.xy / 8.0; // Dot matrix scale
+
+                    vec2 ipos = floor(st);
+                    vec2 fpos = fract(st);
+
+                    // Pointer reactive drift
+                    vec2 mouseNorm = uMouse - 0.5;
+                    ipos += floor(mouseNorm * 10.0 * sin(uTime * 0.2));
+
+                    float rnd = random(ipos);
+
+                    // Slow breathing pulse
+                    float pulse = sin(uTime * 0.5 + rnd * 6.28) * 0.5 + 0.5;
+
+                    // Soft depth fade for dots
+                    float distToCenter = length(fpos - vec2(0.5));
+                    float dotSize = 0.3 * pulse * rnd;
+                    float circle = 1.0 - smoothstep(dotSize, dotSize + 0.1, distToCenter);
+
+                    // Colors: Mix of deep space, lavender, and electric blue
+                    vec3 col1 = vec3(0.008, 0.024, 0.09); // #020617
+                    vec3 col2 = vec3(0.54, 0.36, 0.96); // Lavender
+                    vec3 col3 = vec3(0.23, 0.51, 0.96); // Electric Blue
+
+                    vec3 color = mix(col2, col3, rnd);
+                    color *= circle * 0.5; // Dim the overall effect
+
+                    // Depth fade towards edges
+                    float vignette = 1.0 - smoothstep(0.2, 1.5, length(uv - 0.5));
+
+                    gl_FragColor = vec4(color * vignette, circle * vignette * 0.8);
+                }
+            `;
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+                    uMouse: { value: new THREE.Vector2(0.5, 0.5) }
+                },
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: fragmentShader,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            let smoothMouse = { x: 0.5, y: 0.5 };
+            let targetMouse = { x: 0.5, y: 0.5 };
+
+            document.addEventListener('mousemove', (e) => {
+                targetMouse.x = e.clientX / window.innerWidth;
+                targetMouse.y = 1.0 - (e.clientY / window.innerHeight);
+            });
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+                material.uniforms.uTime.value = t;
+
+                // Subtle drift interpolation
+                smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.02;
+                smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.02;
+                material.uniforms.uMouse.value.set(smoothMouse.x, smoothMouse.y);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                material.uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // 2. V-Shape Telemetry Bars
+        const initVBars = () => {
+            const container = document.getElementById('v-bars-container');
+            if (!container) return;
+
+            const numBars = window.innerWidth < 768 ? 15 : 25;
+            const bars = [];
+            const centerIdx = Math.floor(numBars / 2);
+
+            for(let i = 0; i < numBars; i++) {
+                const bar = document.createElement('div');
+                const distFromCenter = Math.abs(i - centerIdx) / centerIdx;
+                const baseHeight = 20 + (distFromCenter * 80);
+
+                bar.className = 'w-px sm:w-0.5 md:w-1 rounded-t-full origin-bottom transform-gpu';
+                bar.style.height = `${baseHeight}%`;
+                // Colors blending Industrial blue with Spatial Editorial muted tones
+                bar.style.background = 'linear-gradient(to top, #020617 0%, #1a1a1a 30%, #3b82f6 70%, #d1d4bd 95%)';
+
+                container.appendChild(bar);
+                bars.push({ element: bar, index: i, dist: distFromCenter });
+            }
+
+            const animateBars = () => {
+                requestAnimationFrame(animateBars);
+                const time = performance.now() * 0.001;
+
+                bars.forEach((b) => {
+                    const wave = Math.sin(time * 1.0 - b.dist * 4.0);
+                    const scaleY = 1 + wave * 0.05;
+                    const opacity = 0.3 + wave * 0.2;
+
+                    b.element.style.transform = `scaleY(${scaleY})`;
+                    b.element.style.opacity = opacity;
+                });
+            };
+            animateBars();
+        };
+
+        // 3. GSAP Entry Animations & Interactive Parallax
+        const initGSAP = () => {
+            // Entrance stagger
+            gsap.from(".gsap-reveal", {
+                y: 40,
+                opacity: 0,
+                duration: 1.8,
+                stagger: 0.15,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // Global cursor parallax for the gallery container
+            const parallaxContainer = document.getElementById('parallax-container');
+            if (parallaxContainer) {
+                document.addEventListener('mousemove', (e) => {
+                    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+                    gsap.to(parallaxContainer, {
+                        x: -x,
+                        y: -y,
+                        duration: 1.5,
+                        ease: "power2.out"
+                    });
+                });
+            }
+        };
+
+        // Boot
+        document.addEventListener('DOMContentLoaded', () => {
+            initWebGL();
+            initVBars();
+            initGSAP();
+        });
+    </script>
+</body>
+</html>

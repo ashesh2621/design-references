@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AeroTag Assist – Hotel Guest App</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Lato:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-[#F5F5F5] text-[#333] antialiased selection:bg-[#913D43]/10 selection:text-[#913D43]">
+  <!-- App Shell -->
+  <div class="min-h-screen max-w-md mx-auto relative pb-24">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-black/5">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="flex items-start gap-2">
+          <div class="h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center ring-1 ring-black/5">
+            <!-- Logo letters -->
+            <span class="text-[#913D43] font-semibold tracking-tight" style="font-family: Montserrat, system-ui, -apple-system;">AT</span>
+          </div>
+          <div>
+            <h1 class="text-[20px] tracking-tight leading-6 text-[#1f1f1f] font-semibold" style="font-family: Montserrat, system-ui, -apple-system;">
+              Grand Meridian Hotel
+            </h1>
+            <p class="text-[12px] text-[#666]" style="font-family: Lato, system-ui, -apple-system;">Powered by AeroTag Assist</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Cart Button -->
+          <button id="openCartBtn" class="relative rounded-lg p-2 hover:bg-black/5 active:scale-[0.98] transition ring-1 ring-black/0 hover:ring-black/5 focus:outline-none focus:ring-2 focus:ring-[#913D43]/30" aria-label="Open cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#1f1f1f]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61L21 6H6"></path>
+            </svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 text-[10px] px-1.5 py-0.5 rounded-full bg-[#FFB400] text-white font-medium" style="font-family: Lato;">0</span>
+          </button>
+        </div>
+      </div>
+      <!-- Top quick tabs -->
+      <nav class="px-4 pb-3">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar">
+          <button data-target="section-room" class="quick-tab active rounded-full px-3 py-1.5 text-[12px] bg-[#913D43] text-white shadow-sm transition" style="font-family: Lato;">Room Service</button>
+          <button data-target="section-essentials" class="quick-tab rounded-full px-3 py-1.5 text-[12px] bg-white text-[#333] ring-1 ring-black/5 hover:bg-black/5 transition" style="font-family: Lato;">Essentials</button>
+          <button data-target="section-housekeeping" class="quick-tab rounded-full px-3 py-1.5 text-[12px] bg-white text-[#333] ring-1 ring-black/5 hover:bg-black/5 transition" style="font-family: Lato;">Housekeeping</button>
+          <button data-target="section-maintenance" class="quick-tab rounded-full px-3 py-1.5 text-[12px] bg-white text-[#333] ring-1 ring-black/5 hover:bg-black/5 transition" style="font-family: Lato;">Maintenance</button>
+          <button data-target="section-laundry" class="quick-tab rounded-full px-3 py-1.5 text-[12px] bg-white text-[#333] ring-1 ring-black/5 hover:bg-black/5 transition" style="font-family: Lato;">Laundry</button>
+          <button data-target="section-hub" class="quick-tab rounded-full px-3 py-1.5 text-[12px] bg-white text-[#333] ring-1 ring-black/5 hover:bg-black/5 transition" style="font-family: Lato;">Hotel Hub</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="px-4 pt-3 space-y-8">
+      <!-- 1. Room Service -->
+      <section id="section-room" class="space-y-4">
+        <!-- Hero Carousel -->
+        <div class="relative">
+          <div class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl ring-1 ring-black/5 bg-white">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop" alt="Gourmet Breakfast" class="h-40 w-full object-cover flex-none snap-center rounded-2xl" />
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Healthy Lunch" class="h-40 w-full object-cover flex-none snap-center rounded-2xl" />
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" alt="Dinner Delight" class="h-40 w-full object-cover flex-none snap-center rounded-2xl" />
+          </div>
+          <!-- Dots -->
+          <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5">
+            <span class="h-1.5 w-4 rounded-full bg-white/80"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-white/60"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-white/60"></span>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto-scrollbar">
+          <button class="rs-tab active px-3 py-1.5 rounded-full bg-[#913D43] text text-[12px] shadow-sm transition" data-cat="Breakfast" style="font-family: Lato;">Breakfast</button>
+          <button class="rs-tab px-3 py-1.5 rounded-full bg-white text-[#333] text-[12px] ring-1 ring-black/5 hover:bg-black/5 transition" data-cat="Lunch" style="font-family: Lato;">Lunch</button>
+          <button class="rs-tab px-3 py-1.5 rounded-full bg-white text-[#333] text-[12px] ring-1 ring-black/5 hover:bg-black/5 transition" data-cat="Dinner" style="font-family: Lato;">Dinner</button>
+          <button class="rs-tab px-3 py-1.5 rounded-full bg-white text-[#333] text-[12px] ring-1 ring-black/5 hover:bg-black/5 transition" data-cat="Snacks" style="font-family: Lato;">Snacks</button>
+          <button class="rs-tab px-3 py-1.5 rounded-full bg-white text-[#333] text-[12px] ring-1 ring-black/5 hover:bg-black/5 transition" data-cat="Beverages" style="font-family: Lato;">Beverages</button>
+          <button class="rs-tab px-3 py-1.5 rounded-full bg-white text-[#333] text-[12px] ring-1 ring-black/5 hover:bg-black/5 transition" data-cat="Desserts" style="font-family: Lato;">Desserts</button>
+        </div>
+
+        <!-- Menu Cards -->
+        <div id="menuList" class="space-y-3">
+          <!-- Card -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm hover:shadow transition">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=800&auto=format&fit=crop" alt="Avocado Toast" class="h-16 w-16 rounded-xl object-cover ring-1 ring-black/5" />
+              <div class="flex-1">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h3 class="text-[16px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Avocado Toast</h3>
+                    <p class="text-[12px] text-[#666]" style="font-family: Lato;">Sourdough, smashed avocado, cherry tomatoes.</p>
+                  </div>
+                  <span class="text-[14px] font-medium" style="font-family: Lato;">$9.50</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </button>
+                    <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+                    <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="h-8 px-3 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition add-to-cart" style="font-family: Lato;">Add to Cart</button>
+                    <button class="h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" title="Schedule">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm hover:shadow transition">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=800&auto=format&fit=crop" alt="Pancakes" class="h-16 w-16 rounded-xl object-cover ring-1 ring-black/5" />
+              <div class="flex-1">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h3 class="text-[16px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Buttermilk Pancakes</h3>
+                    <p class="text-[12px] text-[#666]" style="font-family: Lato;">Served with maple syrup and berries.</p>
+                  </div>
+                  <span class="text-[14px] font-medium" style="font-family: Lato;">$12.00</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </button>
+                    <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+                    <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="h-8 px-3 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition add-to-cart" style="font-family: Lato;">Add to Cart</button>
+                    <button class="h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" title="Schedule">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Order Tracker -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-[16px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Live Order Tracker</h4>
+              <button id="simulateOrderBtn" class="text-[12px] px-3 py-1.5 rounded-lg bg-[#FFB400] text-white hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Simulate</button>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex-1">
+                <div class="h-2 w-full rounded-full bg-black/5 overflow-hidden">
+                  <div id="orderProgress" class="h-2 w-0 bg-[#913D43] transition-all duration-700"></div>
+                </div>
+                <div class="mt-2 flex justify-between text-[11px] text-[#666]" style="font-family: Lato;">
+                  <span>Preparing</span><span>Out for Delivery</span><span>Delivered</span>
+                </div>
+              </div>
+              <div class="ml-3 shrink-0 h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <path d="M3 7h13v10H3z"></path>
+                  <path d="M16 10h2l3 3v4h-5z"></path>
+                  <circle cx="7.5" cy="17.5" r="1.5"></circle>
+                  <circle cx="18.5" cy="17.5" r="1.5"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Service FAB -->
+        <button id="rsFab" class="fixed z-30 bottom-24 right-6 h-12 w-12 rounded-full shadow-lg bg-[#913D43] text-white flex items-center justify-center hover:opacity-90 active:scale-95 transition ring-1 ring-black/5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </button>
+      </section>
+
+      <!-- 2. Toiletries & Essentials -->
+      <section id="section-essentials" class="space-y-3 hidden">
+        <h2 class="text-[18px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Toiletries & Essentials</h2>
+
+        <div class="grid grid-cols-1 gap-3">
+          <!-- Item Card -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="h-10 w-10 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <path d="M7 3h10v4H7z"></path>
+                  <rect x="5" y="7" width="14" height="14" rx="2"></rect>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex justify-between">
+                  <div>
+                    <p class="text-[14px] font-medium" style="font-family: Lato;">Shampoo</p>
+                    <span class="text-[11px] text-[#666]" style="font-family: Lato;">10–15 mins</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] bg-[#FFB400]/10 text-[#a76b00]" style="font-family: Lato;">ETA</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </button>
+                    <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+                    <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <button class="request-btn h-8 px-3 rounded-lg bg-[#FFB400] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Request</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soap -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="h-10 w-10 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <rect x="3" y="8" width="18" height="10" rx="3"></rect>
+                  <path d="M7 8V6a2 2 0 0 1 2-2h3"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex justify-between">
+                  <div>
+                    <p class="text-[14px] font-medium" style="font-family: Lato;">Soap</p>
+                    <span class="text-[11px] text-[#666]" style="font-family: Lato;">10–15 mins</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] bg-[#FFB400]/10 text-[#a76b00]" style="font-family: Lato;">ETA</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </button>
+                    <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+                    <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <button class="request-btn h-8 px-3 rounded-lg bg-[#FFB400] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Request</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Towels -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="h-10 w-10 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <path d="M4 7h16v10H4z"></path>
+                  <path d="M6 7V5a2 2 0 0 1 2-2h8"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex justify-between">
+                  <div>
+                    <p class="text-[14px] font-medium" style="font-family: Lato;">Towels</p>
+                    <span class="text-[11px] text-[#666]" style="font-family: Lato;">10–15 mins</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] bg-[#FFB400]/10 text-[#a76b00]" style="font-family: Lato;">ETA</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </button>
+                    <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+                    <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <button class="request-btn h-8 px-3 rounded-lg bg-[#FFB400] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Request</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reorder FAB -->
+        <button id="reorderFab" class="fixed z-30 bottom-24 right-6 h-12 w-12 rounded-full shadow-lg bg-[#FFB400] text-white flex items-center justify-center hover:opacity-90 active:scale-95 transition ring-1 ring-black/5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <path d="M3 12a9 9 0 1 0 3-6.708M3 4v5h5"></path>
+          </svg>
+        </button>
+      </section>
+
+      <!-- 3. Housekeeping -->
+      <section id="section-housekeeping" class="space-y-3 hidden">
+        <h2 class="text-[18px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Housekeeping</h2>
+
+        <!-- Service Card -->
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <path d="M3 20h18"></path>
+                  <path d="M4 20l3-8h10l3 8"></path>
+                </svg>
+              </div>
+              <p class="text-[14px] font-medium" style="font-family: Lato;">Cleaning</p>
+            </div>
+            <!-- Toggle -->
+            <div class="flex items-center bg-black/5 rounded-lg p-1">
+              <button class="hk-toggle active px-2 py-1 text-[12px] rounded-md" style="font-family: Lato;">Immediate</button>
+              <button class="hk-toggle px-2 py-1 text-[12px] rounded-md" style="font-family: Lato;">Schedule</button>
+            </div>
+          </div>
+          <!-- Schedule Inputs -->
+          <div class="hk-schedule hidden grid grid-cols-2 gap-2">
+            <input type="date" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none bg-white text-[13px]" style="font-family: Lato;">
+            <input type="time" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none bg-white text-[13px]" style="font-family: Lato;">
+          </div>
+          <!-- Instructions -->
+          <details class="group">
+            <summary class="text-[12px] text-[#666] cursor-pointer hover:text-[#333] transition" style="font-family: Lato;">Special instructions</summary>
+            <textarea rows="2" placeholder="e.g., Please focus on bathroom" class="mt-2 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;"></textarea>
+          </details>
+          <!-- Status -->
+          <div>
+            <div class="flex items-center justify-between text-[12px] text-[#666]" style="font-family: Lato;">
+              <span>Accepted</span><span>In Progress</span><span>Completed</span>
+            </div>
+            <div class="mt-1 h-2 w-full bg-black/5 rounded-full overflow-hidden">
+              <div class="hk-progress h-2 w-1/3 bg-yellow-500 transition-all"></div>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button class="px-3 py-2 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Submit</button>
+          </div>
+        </div>
+
+        <!-- Bed Linen Change -->
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <rect x="3" y="7" width="18" height="10" rx="2"></rect>
+                  <path d="M7 7V5h10v2"></path>
+                </svg>
+              </div>
+              <p class="text-[14px] font-medium" style="font-family: Lato;">Bed Linen Change</p>
+            </div>
+            <div class="flex items-center bg-black/5 rounded-lg p-1">
+              <button class="hk-toggle active px-2 py-1 text-[12px] rounded-md" style="font-family: Lato;">Immediate</button>
+              <button class="hk-toggle px-2 py-1 text-[12px] rounded-md" style="font-family: Lato;">Schedule</button>
+            </div>
+          </div>
+          <div class="hk-schedule hidden grid grid-cols-2 gap-2">
+            <input type="date" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none bg-white text-[13px]" style="font-family: Lato;">
+            <input type="time" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none bg-white text-[13px]" style="font-family: Lato;">
+          </div>
+          <details class="group">
+            <summary class="text-[12px] text-[#666] cursor-pointer hover:text-[#333] transition" style="font-family: Lato;">Special instructions</summary>
+            <textarea rows="2" placeholder="e.g., Hypoallergenic only" class="mt-2 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;"></textarea>
+          </details>
+          <div>
+            <div class="flex items-center justify-between text-[12px] text-[#666]" style="font-family: Lato;">
+              <span>Accepted</span><span>In Progress</span><span>Completed</span>
+            </div>
+            <div class="mt-1 h-2 w-full bg-black/5 rounded-full overflow-hidden">
+              <div class="hk-progress h-2 w-0 bg-gray-400 transition-all"></div>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button class="px-3 py-2 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Submit</button>
+          </div>
+        </div>
+
+        <!-- Trash Pickup -->
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6"></path>
+                  <path d="M10 11v6M14 11v6"></path>
+                </svg>
+              </div>
+              <p class="text-[14px] font-medium" style="font-family: Lato;">Trash Pickup</p>
+            </div>
+            <div class="flex items-center bg-black/5 rounded-lg p-1">
+              <button class="hk-toggle active px-2 py-1 text-[12px] rounded-md" style="font-family: Lato;">Immediate</button>
+              <button class="hk-toggle px-2 py-1 text-[12px] rounded-md" style="font-family: Lato;">Schedule</button>
+            </div>
+          </div>
+          <div class="hk-schedule hidden grid grid-cols-2 gap-2">
+            <input type="date" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none bg-white text-[13px]" style="font-family: Lato;">
+            <input type="time" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none bg-white text-[13px]" style="font-family: Lato;">
+          </div>
+          <details class="group">
+            <summary class="text-[12px] text-[#666] cursor-pointer hover:text-[#333] transition" style="font-family: Lato;">Special instructions</summary>
+            <textarea rows="2" placeholder="e.g., Contactless pickup" class="mt-2 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;"></textarea>
+          </details>
+          <div>
+            <div class="flex items-center justify-between text-[12px] text-[#666]" style="font-family: Lato;">
+              <span>Accepted</span><span>In Progress</span><span>Completed</span>
+            </div>
+            <div class="mt-1 h-2 w-full bg-black/5 rounded-full overflow-hidden">
+              <div class="hk-progress h-2 w-2/3 bg-yellow-500 transition-all"></div>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button class="px-3 py-2 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Maintenance -->
+      <section id="section-maintenance" class="space-y-3 hidden">
+        <h2 class="text-[18px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Maintenance</h2>
+
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+          <div class="space-y-3">
+            <div>
+              <label class="text-[12px] text-[#666]" style="font-family: Lato;">Category</label>
+              <select class="mt-1 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;">
+                <option>Electrical</option>
+                <option>Plumbing</option>
+                <option>AC</option>
+                <option>TV/Wi‑Fi</option>
+                <option>Furniture</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[12px] text-[#666]" style="font-family: Lato;">Photos</label>
+              <div class="mt-1 flex items-center justify-between gap-2 p-3 rounded-xl ring-1 ring-black/10 bg-[#F5F5F5]">
+                <div class="flex items-center gap-2">
+                  <div class="h-9 w-9 rounded-lg bg-white ring-1 ring-black/5 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                      <path d="M3 7h4l2-2h6l2 2h4v12H3z"></path>
+                      <circle cx="12" cy="13" r="3"></circle>
+                    </svg>
+                  </div>
+                  <p class="text-[12px]" style="font-family: Lato;">Drag & drop or use camera</p>
+                </div>
+                <button class="h-9 px-3 rounded-lg bg-white ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition text-[12px]" style="font-family: Lato;">
+                  <div class="flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 5v14M5 12h14"></path></svg>
+                    Upload
+                  </div>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="text-[12px] text-[#666]" style="font-family: Lato;">Description</label>
+              <textarea rows="3" placeholder="Describe the issue" class="mt-1 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[12px] text-[#666]" style="font-family: Lato;">Preferred Date</label>
+                <input type="date" class="mt-1 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;">
+              </div>
+              <div>
+                <label class="text-[12px] text-[#666]" style="font-family: Lato;">Preferred Time</label>
+                <input type="time" class="mt-1 w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;">
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <button class="px-3 py-2 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Submit Ticket</button>
+              <button class="px-3 py-2 rounded-lg bg-[#FF3B30] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Emergency</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ticket Status -->
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-[16px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Ticket Status</h4>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/5" style="font-family: Lato;">#MA-1027</span>
+          </div>
+          <div class="relative pl-6 space-y-4">
+            <!-- Vertical line -->
+            <div class="absolute left-2 top-2 bottom-2 w-0.5 bg-black/10"></div>
+
+            <div class="relative">
+              <div class="absolute -left-[22px] h-4 w-4 rounded-full bg-[#913D43]"></div>
+              <p class="text-[13px] font-medium" style="font-family: Lato;">Reported</p>
+              <p class="text-[12px] text-[#666]" style="font-family: Lato;">Issue submitted</p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-[22px] h-4 w-4 rounded-full bg-[#FFB400]"></div>
+              <p class="text-[13px] font-medium" style="font-family: Lato;">Assigned</p>
+              <p class="text-[12px] text-[#666]" style="font-family: Lato;">Technician on the way</p>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-[22px] h-4 w-4 rounded-full bg-gray-300"></div>
+              <p class="text-[13px] font-medium" style="font-family: Lato;">Resolved</p>
+              <p class="text-[12px] text-[#666]" style="font-family: Lato;">Pending</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Laundry -->
+      <section id="section-laundry" class="space-y-3 hidden">
+        <h2 class="text-[18px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Laundry</h2>
+
+        <!-- Service Type Tabs -->
+        <div class="flex gap-2">
+          <button class="laundry-tab active px-3 py-1.5 rounded-full bg-[#913D43] text-white text-[12px]" data-type="Wash & Fold" style="font-family: Lato;">Wash & Fold</button>
+          <button class="laundry-tab px-3 py-1.5 rounded-full bg-white text-[#333] ring-1 ring-black/5 text-[12px]" data-type="Dry Cleaning" style="font-family: Lato;">Dry Cleaning</button>
+          <button class="laundry-tab px-3 py-1.5 rounded-full bg-white text-[#333] ring-1 ring-black/5 text-[12px]" data-type="Ironing" style="font-family: Lato;">Ironing</button>
+        </div>
+
+        <!-- Items -->
+        <div class="space-y-3">
+          <!-- Row -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20 7H4l2 12h12z"></path><path d="M7 7a5 5 0 0 1 10 0"></path></svg>
+              </div>
+              <div>
+                <p class="text-[14px] font-medium" style="font-family: Lato;">Shirt</p>
+                <p class="text-[11px] text-[#666]" style="font-family: Lato;">$3.00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M5 12h14"></path></svg>
+              </button>
+              <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+              <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-lg bg-[#913D43]/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20 7H4l2 12h12z"></path><path d="M7 7a5 5 0 0 1 10 0"></path></svg>
+              </div>
+              <div>
+                <p class="text-[14px] font-medium" style="font-family: Lato;">Pants</p>
+                <p class="text-[11px] text-[#666]" style="font-family: Lato;">$4.00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="qty-btn h-8 w-8 rounded-lg ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition flex items-center justify-center" aria-label="Decrease">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#333]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M5 12h14"></path></svg>
+              </button>
+              <span class="qty-value w-6 text-center text-[14px]" style="font-family: Lato;">0</span>
+              <button class="qty-btn h-8 w-8 rounded-lg bg-[#913D43] text-white hover:opacity-90 active:scale-95 transition flex items-center justify-center" aria-label="Increase">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm space-y-2">
+          <p class="text-[13px] font-medium" style="font-family: Lato;">Pickup & Delivery</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="date" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;">
+            <input type="time" class="px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;">
+          </div>
+          <textarea rows="2" placeholder="Notes for the driver (optional)" class="w-full px-3 py-2 rounded-lg ring-1 ring-black/10 focus:ring-2 focus:ring-[#913D43]/30 outline-none text-[13px]" style="font-family: Lato;"></textarea>
+          <div class="flex items-center justify-between">
+            <button class="px-3 py-2 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Schedule Pickup</button>
+            <span class="text-[11px] text-[#666]" style="font-family: Lato;">Est. 24h turnaround</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Hotel Hub -->
+      <section id="section-hub" class="space-y-3 hidden">
+        <h2 class="text-[18px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Hotel Hub</h2>
+
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=400&auto=format&fit=crop" alt="Lobby" class="h-16 w-16 rounded-xl object-cover ring-1 ring-black/5" />
+          <div class="flex-1">
+            <p class="text-[14px] font-medium" style="font-family: Lato;">Concierge Chat</p>
+            <p class="text-[12px] text-[#666]" style="font-family: Lato;">Ask about dining, transport, and local tips.</p>
+          </div>
+          <button class="h-9 px-3 rounded-lg bg-[#913D43] text-white text-[12px] hover:opacity-90 active:scale-95 transition" style="font-family: Lato;">Open</button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 ring-1 ring-black/5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-[16px] tracking-tight font-semibold text-[#1f1f1f]" style="font-family: Montserrat;">Events & Offers</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/5" style="font-family: Lato;">Today</span>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-8 w-8 rounded-lg bg-[#913D43]/10 ring-1 ring-black/5 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 7h18v14H3z"></path><path d="M8 3v4M16 3v4"></path></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-medium" style="font-family: Lato;">Wine Tasting</p>
+                  <p class="text-[11px] text-[#666]" style="font-family: Lato;">6:00 PM – Lobby Lounge</p>
+                </div>
+              </div>
+              <button class="h-8 px-3 rounded-lg bg-white ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition text-[12px]" style="font-family: Lato;">RSVP</button>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-8 w-8 rounded-lg bg-[#913D43]/10 ring-1 ring-black/5 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 stroke-[#913D43]" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M4 12h16"></path><path d="M12 4v16"></path></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-medium" style="font-family: Lato;">City Tour</p>
+                  <p class="text-[11px] text-[#666]" style="font-family: Lato;">10:00 AM – Meet at Lobby</p>
+                </div>
+              </div>
+              <button class="h-8 px-3 rounded-lg bg-white ring-1 ring-black/10 hover:ring-black/20 active:scale-95 transition text-[12px]" style="font-family: Lato;">RSVP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Minimal JS to switch top tabs -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.quick-tab');
+      const sections = document.querySelectorAll('main > section');
+
+      function showSection(id) {
+        sections.forEach(sec => {
+          if (sec.id === id) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      }
+
+      function setActiveTab(activeBtn) {
+        tabs.forEach(btn => {
+          btn.classList.remove('bg-[#913D43]', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'text-[#333]', 'ring-1', 'ring-black/5', 'hover:bg-black/5');
+        });
+        activeBtn.classList.add('bg-[#913D43]', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('bg-white', 'text-[#333]', 'ring-1', 'ring-black/5', 'hover:bg-black/5');
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          if (!targetId) return;
+          showSection(targetId);
+          setActiveTab(btn);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

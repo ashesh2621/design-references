@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetry Diagnostics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#c9d1c1] min-h-screen flex items-center justify-center p-4 md:p-12 overflow-hidden selection:bg-[#8eb364] selection:text-[#161f14]">
+
+    <!-- Main Container -->
+    <div id="main-card" class="relative w-full max-w-[1400px] aspect-[4/3] md:aspect-[21/9] rounded-sm shadow-2xl overflow-hidden flex group"
+         style="background-color: #161f14;
+                background-image: repeating-linear-gradient(90deg, #161f14 0px, #161f14 16px, #121a10 16px, #121a10 32px);
+                box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.05), inset 0 -4px 8px rgba(0,0,0,0.8);
+                --mouse-x: 50%;
+                --mouse-y: 50%;">
+
+        <!-- Blueprint Grid Overlay -->
+        <div class="absolute inset-0 pointer-events-none z-0 opacity-50"
+             style="background-size: 40px 40px; background-image: linear-gradient(to right, rgba(142,179,100,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(142,179,100,0.05) 1px, transparent 1px);">
+        </div>
+
+        <!-- Vertical Container-Size Lines -->
+        <div class="absolute left-[25%] top-0 bottom-0 w-px bg-[#8eb364]/20 z-10 hidden md:flex flex-col justify-end pb-8 items-center">
+            <span class="text-[#8eb364]/30 text-xs font-['DM_Mono'] uppercase tracking-widest" style="writing-mode: vertical-rl;">Sector-01</span>
+        </div>
+        <div class="absolute left-[50%] top-0 bottom-0 w-px bg-[#8eb364]/10 z-10 hidden md:block"></div>
+        <div class="absolute left-[75%] top-0 bottom-0 w-px bg-[#8eb364]/20 z-10 hidden md:flex flex-col justify-start pt-8 items-center">
+            <span class="text-[#8eb364]/30 text-xs font-['DM_Mono'] uppercase tracking-widest" style="writing-mode: vertical-rl;">Sector-02</span>
+        </div>
+
+        <!-- Horizontal Lines -->
+        <div class="absolute top-[33%] left-0 right-0 h-px bg-[#8eb364]/10 z-10 hidden md:block"></div>
+        <div class="absolute top-[66%] left-0 right-0 h-px bg-[#8eb364]/10 z-10 hidden md:block"></div>
+
+        <!-- Subtle Lighting Gradient -->
+        <div class="absolute inset-0 pointer-events-none z-0"
+             style="background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0,0,0,0.6) 100%);"></div>
+
+        <!-- Flashlight Hover Effect -->
+        <div class="absolute inset-0 pointer-events-none z-20 transition-opacity duration-500 opacity-0 group-hover:opacity-100 border-2 border-[#8eb364]"
+             style="background-image: repeating-linear-gradient(45deg, rgba(142,179,100,0.3) 0px, rgba(142,179,100,0.3) 1px, transparent 1px, transparent 24px),
+                                      repeating-linear-gradient(-45deg, rgba(142,179,100,0.3) 0px, rgba(142,179,100,0.3) 1px, transparent 1px, transparent 24px);
+                    mask-image: radial-gradient(350px circle at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%);
+                    -webkit-mask-image: radial-gradient(350px circle at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%);">
+        </div>
+
+        <!-- Architectural Corner Castings -->
+        <div class="absolute top-0 left-0 w-8 h-8 border-b border-r border-[#8eb364]/40 z-30 flex items-start justify-start p-1.5"><div class="w-1 h-1 bg-[#8eb364]/60"></div></div>
+        <div class="absolute top-0 right-0 w-8 h-8 border-b border-l border-[#8eb364]/40 z-30 flex items-start justify-end p-1.5"><div class="w-1 h-1 bg-[#8eb364]/60"></div></div>
+        <div class="absolute bottom-0 left-0 w-8 h-8 border-t border-r border-[#8eb364]/40 z-30 flex items-end justify-start p-1.5"><div class="w-1 h-1 bg-[#8eb364]/60"></div></div>
+        <div class="absolute bottom-0 right-0 w-8 h-8 border-t border-l border-[#8eb364]/40 z-30 flex items-end justify-end p-1.5"><div class="w-1 h-1 bg-[#8eb364]/60"></div></div>
+
+        <!-- Top Left Typography -->
+        <div class="absolute left-6 md:left-12 top-6 md:top-12 z-30 pointer-events-none flex flex-col gap-1">
+            <div class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/60 mb-2 font-extralight tracking-widest">01 // TELEMETRY</div>
+            <h1 class="font-['Cormorant_Garamond',serif] text-4xl md:text-6xl font-normal tracking-tight text-[#c3d1b6] leading-none italic">
+                Diagnostics
+            </h1>
+            <h2 class="font-['Space_Grotesk',sans-serif] text-xl md:text-2xl font-extralight tracking-tight text-[#8eb364] uppercase mt-1">
+                System / Matrix
+            </h2>
+        </div>
+
+        <!-- Bottom Left Typography -->
+        <div class="absolute left-6 md:left-12 bottom-6 md:bottom-12 z-30 pointer-events-none hidden md:flex flex-col items-center gap-6">
+            <div class="font-['Space_Grotesk',sans-serif] text-lg font-extralight tracking-tight text-[#8eb364] uppercase opacity-80" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+                Nodes Active
+            </div>
+            <div class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/60 font-extralight tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg);">03 // SYS</div>
+        </div>
+
+        <!-- Top Right Typography -->
+        <div class="absolute right-6 md:right-12 top-6 md:top-12 z-30 pointer-events-none flex items-start gap-6 hidden md:flex">
+            <div class="font-['DM_Mono',monospace] text-xs tracking-widest text-[#8eb364]/60 uppercase font-extralight mt-1">
+                02 // STATUS
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[#c3d1b6] font-extralight text-xs tracking-widest font-['Space_Grotesk',sans-serif]">
+                <div class="col-start-2 text-[#8eb364]">Y</div>
+                <div class="col-start-1 row-start-2">-X</div>
+                <div class="col-start-2 row-start-2 flex items-center justify-center text-[#8eb364]">
+                    <iconify-icon icon="solar:radar-linear" class="text-sm" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <div class="col-start-3 row-start-2">X</div>
+                <div class="col-start-2 row-start-3">-Y</div>
+            </div>
+        </div>
+
+        <!-- Bottom Right Typography -->
+        <div class="absolute right-6 md:right-12 bottom-6 md:bottom-12 z-30 pointer-events-none text-right flex flex-col items-end gap-3">
+            <div class="font-['Space_Grotesk',sans-serif] text-4xl md:text-5xl font-normal tracking-tight text-[#c3d1b6] leading-none flex items-start gap-4">
+                <span class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/60 font-extralight tracking-widest mt-1">04 // NET</span>
+                <div>12<span class="text-[#8eb364]">.</span>04</div>
+            </div>
+            <div class="font-['DM_Mono',monospace] text-xs text-[#c3d1b6] opacity-75 uppercase tracking-widest space-y-1 font-extralight mt-1">
+                <p>UPLINK: STABLE</p>
+                <p>BANDWIDTH: OPTIMAL</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid Overlay -->
+        <div class="absolute inset-0 z-30 flex items-center justify-center p-6 md:p-24 pointer-events-none">
+            <div class="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 pointer-events-auto mt-24 md:mt-8">
+
+                <!-- Panel 1: Resonance & Frequency -->
+                <div class="border border-[#8eb364]/20 bg-[#121a10]/60 backdrop-blur-sm p-5 flex flex-col gap-4 hover:border-[#8eb364]/40 transition-colors group/panel">
+                    <div class="flex items-center justify-between">
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/80 tracking-widest uppercase">Resonance</span>
+                        <!-- Custom Dropdown -->
+                        <div class="border border-[#8eb364]/30 bg-[#161f14] px-2 py-1 flex items-center gap-2 cursor-pointer hover:border-[#8eb364] transition-colors">
+                            <span class="font-['DM_Mono',monospace] text-xs text-[#c3d1b6] font-extralight tracking-widest">FREQ-A</span>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="text-[#8eb364] text-xs" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-['Space_Grotesk',sans-serif] text-4xl md:text-5xl tracking-tight text-[#c3d1b6] font-extralight">
+                            94<span class="text-[#8eb364]">.</span>2<span class="text-lg text-[#8eb364]/60">%</span>
+                        </div>
+                        <div class="w-full h-px bg-[#8eb364]/20 mt-4 relative">
+                            <div class="absolute top-0 left-0 h-full bg-[#8eb364] w-[94%] shadow-[0_0_10px_rgba(142,179,100,0.5)]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Controls & Sliders -->
+                <div class="border border-[#8eb364]/20 bg-[#121a10]/60 backdrop-blur-sm p-5 flex flex-col justify-between gap-4 hover:border-[#8eb364]/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/80 tracking-widest uppercase">Protocols</span>
+                        <iconify-icon icon="solar:shield-keyhole-linear" class="text-[#8eb364] text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <!-- Custom Toggle -->
+                    <label class="flex items-center justify-between cursor-pointer group/toggle">
+                        <span class="font-['Space_Grotesk',sans-serif] text-sm text-[#c3d1b6] font-extralight tracking-tight">Auto-Calibration</span>
+                        <div class="w-8 h-4 border border-[#8eb364]/40 rounded-full relative bg-[#8eb364]/10 transition-colors group-hover/toggle:border-[#8eb364]">
+                            <div class="absolute left-0.5 top-0.5 w-2.5 h-2.5 bg-[#8eb364] rounded-full transition-transform translate-x-4 shadow-[0_0_5px_rgba(142,179,100,0.8)]"></div>
+                        </div>
+                    </label>
+                    <!-- Custom Slider -->
+                    <div class="flex flex-col gap-2 mt-1">
+                        <div class="flex justify-between font-['DM_Mono',monospace] text-xs text-[#c3d1b6] font-extralight tracking-widest">
+                            <span>INTENSITY</span>
+                            <span class="text-[#8eb364]">73%</span>
+                        </div>
+                        <div class="w-full h-1 bg-[#8eb364]/20 relative cursor-pointer group/slider">
+                            <div class="absolute top-0 left-0 h-full bg-[#8eb364] w-[73%]"></div>
+                            <div class="absolute top-1/2 left-[73%] -translate-y-1/2 -translate-x-1/2 w-2 h-4 bg-[#c3d1b6] shadow-[0_0_8px_rgba(142,179,100,0.8)] group-hover/slider:scale-110 transition-transform"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Active Nodes -->
+                <div class="border border-[#8eb364]/20 bg-[#121a10]/60 backdrop-blur-sm p-5 flex flex-col gap-3 hover:border-[#8eb364]/40 transition-colors">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/80 tracking-widest uppercase">Active Nodes</span>
+                        <iconify-icon icon="solar:server-square-linear" class="text-[#8eb364] text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <!-- Custom Checkbox 1 -->
+                    <label class="flex items-center gap-3 cursor-pointer group/cb">
+                        <div class="w-3 h-3 border border-[#8eb364] bg-[#8eb364]/20 flex items-center justify-center relative">
+                            <div class="w-1.5 h-1.5 bg-[#8eb364] shadow-[0_0_5px_rgba(142,179,100,0.8)]"></div>
+                        </div>
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#c3d1b6] font-extralight tracking-widest">NODE-ALPHA</span>
+                    </label>
+                    <!-- Custom Checkbox 2 -->
+                    <label class="flex items-center gap-3 cursor-pointer group/cb">
+                        <div class="w-3 h-3 border border-[#8eb364]/40 flex items-center justify-center relative group-hover/cb:border-[#8eb364]/80 transition-colors">
+                        </div>
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#c3d1b6]/60 font-extralight tracking-widest">NODE-BETA</span>
+                    </label>
+                    <!-- Custom Checkbox 3 -->
+                    <label class="flex items-center gap-3 cursor-pointer group/cb">
+                        <div class="w-3 h-3 border border-[#8eb364] bg-[#8eb364]/20 flex items-center justify-center relative">
+                            <div class="w-1.5 h-1.5 bg-[#8eb364] shadow-[0_0_5px_rgba(142,179,100,0.8)]"></div>
+                        </div>
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#c3d1b6] font-extralight tracking-widest">NODE-GAMMA</span>
+                    </label>
+                </div>
+
+                <!-- Panel 4: Data Stream -->
+                <div class="border border-[#8eb364]/20 bg-[#121a10]/60 backdrop-blur-sm p-5 flex flex-col gap-2 justify-between hover:border-[#8eb364]/40 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <span class="font-['DM_Mono',monospace] text-xs text-[#8eb364]/80 tracking-widest uppercase">Data Stream</span>
+                        <iconify-icon icon="solar:code-scan-linear" class="text-[#8eb364] text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <div class="font-['DM_Mono',monospace] text-xs text-[#c3d1b6]/70 font-extralight tracking-widest space-y-2 mt-2">
+                        <div class="flex justify-between"><span>> INITIATING...</span> <span class="text-[#8eb364]">OK</span></div>
+                        <div class="flex justify-between"><span>> SYNC_RATE:</span> <span class="text-[#8eb364]">144HZ</span></div>
+                        <div class="flex justify-between"><span>> PACKET_LOSS:</span> <span class="text-[#8eb364]">0.01%</span></div>
+                        <div class="flex justify-between opacity-50"><span>> AWAITING_CMD_</span> <span class="animate-pulse text-[#8eb364]">_</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Interactive Flashlight Script -->
+    <script>
+        const card = document.getElementById('main-card');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+</body>
+</html>

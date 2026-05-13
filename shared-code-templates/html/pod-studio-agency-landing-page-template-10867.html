@@ -1,0 +1,1069 @@
+<html lang="en" class="scroll-smooth"><head>
+<script>
+try{if(window.parent&&window.parent!==window){window.parent.promotekit_referral="1fd2949a-d22c-431b-92bf-02d4ad04ee24";window.parent.document.cookie="promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000"}}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POD Studio | Custom Landing Pages</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+--grid-color: rgba(255, 255, 255, 0.03);
+--accent: #047857; /* Emerald-700 */
+}
+body {
+font-family: 'Inter', sans-serif;
+background-color: #050505;
+color: #ffffff;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+/* --- Layout & Background --- */
+.vertical-lines {
+position: fixed;
+inset: 0;
+max-width: 80rem; /* 7xl */
+margin: 0 auto;
+pointer-events: none;
+z-index: 0;
+display: flex;
+justify-content: space-between;
+padding: 0 1.5rem;
+}
+.v-line {
+width: 1px;
+height: 100%;
+background: var(--grid-color);
+}
+/* --- Animations & transitions --- */
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(20px);
+filter: blur(5px);
+transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+will-change: transform, opacity, filter;
+}
+.reveal-on-scroll.is-visible {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+/* --- Spotlight Effect --- */
+.spotlight-card {
+position: relative;
+background-color: rgba(255, 255, 255, 0.01);
+border: 1px solid rgba(255, 255, 255, 0.05);
+overflow: hidden;
+--mouse-x: 0px;
+--mouse-y: 0px;
+}
+/* Flashlight glow on background */
+.spotlight-card::before {
+content: "";
+position: absolute;
+inset: 0;
+background: radial-gradient(
+800px circle at var(--mouse-x) var(--mouse-y),
+rgba(255, 255, 255, 0.06),
+transparent 40%
+);
+opacity: 0;
+transition: opacity 0.5s;
+pointer-events: none;
+z-index: 1;
+}
+/* Border glow */
+.spotlight-card::after {
+content: "";
+position: absolute;
+inset: -1px;
+border-radius: inherit;
+background: radial-gradient(
+400px circle at var(--mouse-x) var(--mouse-y),
+rgba(255, 255, 255, 0.4),
+transparent 40%
+);
+opacity: 0;
+transition: opacity 0.5s;
+z-index: 0;
+pointer-events: none;
+}
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+opacity: 1;
+}
+.spotlight-content {
+position: relative;
+z-index: 2;
+height: 100%;
+background-color: #050505;
+border-radius: inherit;
+}
+/* --- Marquee --- */
+@keyframes marquee {
+from { transform: translateX(0); }
+to { transform: translateX(-100%); }
+}
+.marquee-container {
+display: flex;
+overflow: hidden;
+mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-content {
+display: flex;
+gap: 2rem;
+animation: marquee 40s linear infinite;
+min-width: 100%;
+flex-shrink: 0;
+}
+.marquee-container:hover .marquee-content {
+animation-play-state: paused;
+}
+/* --- Button Beam --- */
+@keyframes spin {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+.btn-beam-wrapper {
+position: relative;
+display: inline-flex;
+overflow: hidden;
+padding: 1px;
+border-radius: 9999px;
+}
+.btn-beam-bg {
+position: absolute;
+inset: -200%;
+background: conic-gradient(from 0deg, transparent 0 340deg, #fff 360deg);
+opacity: 0;
+animation: spin 3s linear infinite;
+transition: opacity 0.3s;
+}
+.btn-beam-wrapper:hover .btn-beam-bg {
+opacity: 1;
+}
+/* --- Noodle / Beam Animation on SVG --- */
+@keyframes dash {
+to { stroke-dashoffset: 0; }
+}
+.noodle-path {
+stroke-dasharray: 10;
+animation: dash 30s linear infinite reverse;
+}
+.beam-path {
+stroke-dasharray: 100 1000;
+stroke-dashoffset: 1000;
+animation: dash 5s linear infinite;
+filter: drop-shadow(0 0 4px #10b981);
+}
+/* --- Sonar Animation --- */
+@keyframes sonar {
+0% { transform: scale(1); opacity: 0.5; }
+100% { transform: scale(3); opacity: 0; }
+}
+.sonar-emitter {
+position: relative;
+}
+.sonar-emitter::after {
+content: '';
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+border-radius: 50%;
+background-color: #10b981;
+z-index: -1;
+animation: sonar 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+/* --- Carousel Fade --- */
+.carousel-card {
+display: none;
+animation: fadeScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.carousel-card.active {
+display: block;
+}
+@keyframes fadeScale {
+from { opacity: 0; transform: scale(0.98) translateY(10px); }
+to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.text-mono { font-family: 'JetBrains Mono', monospace; }
+.text-gradient-hero {
+background: linear-gradient(to bottom, #ffffff, #a3a3a3);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">
+.font-roboto { font-family: 'Roboto', sans-serif !important; }
+</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">
+.font-montserrat { font-family: 'Montserrat', sans-serif !important; }
+</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">
+.font-poppins { font-family: 'Poppins', sans-serif !important; }
+</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">
+.font-playfair { font-family: 'Playfair Display', serif !important; }
+</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">
+.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }
+</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">
+.font-merriweather { font-family: 'Merriweather', serif !important; }
+</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">
+.font-manrope { font-family: 'Manrope', sans-serif !important; }
+</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">
+.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }
+</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">
+.font-work-sans { font-family: 'Work Sans', sans-serif !important; }
+</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">
+.font-pt-serif { font-family: 'PT Serif', serif !important; }
+</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">
+.font-geist-mono { font-family: 'Geist Mono', monospace !important; }
+</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">
+.font-space-mono { font-family: 'Space Mono', monospace !important; }
+</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">
+.font-quicksand { font-family: 'Quicksand', sans-serif !important; }
+</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">
+.font-nunito { font-family: 'Nunito', sans-serif !important; }
+</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">
+.font-newsreader { font-family: 'Newsreader', serif !important; }
+</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">
+.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }
+</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">
+.font-oswald { font-family: 'Oswald', sans-serif !important; }
+</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">
+.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }
+</style></head>
+  <body class="selection:bg-emerald-500/30 selection:text-white bg-[#050505]">
+
+<!-- Background (image) added by Aura -->
+<div class="fixed top-0 w-full h-screen bg-cover bg-center -z-10" id="aura-image" style="background-image: url(&quot;https://images.unsplash.com/photo-1517241034903-9a4c3ab12f00?w=3840&amp;q=80&quot;);"></div>
+
+
+<div class="aura-background-component fixed top-0 w-full h-screen -z-10" data-alpha-mask="80" style="; mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)"><div data-us-project="qF3qXhdiOxdUeQYH8wCK" class="absolute top-0 left-0 -z-10 w-full h-full"></div>
+<script type="text/javascript">
+  !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+</script></div>
+    <!-- Vertical Lines Layout -->
+    <div class="vertical-lines">
+      <div class="v-line"></div>
+      <div class="v-line hidden md:block"></div>
+      <div class="v-line"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 z-50 left-1/2 -translate-x-1/2 w-[95%] max-w-5xl rounded-[131px] border border-white/10 bg-black/60 backdrop-blur-xl shadow-lg shadow-black/20">
+      <div class="flex h-14 pl-6 pr-2 items-center justify-between">
+        <a href="#" class="flex items-center gap-2 group z-10">
+          <div class="flex text-[#ffffff] bg-emerald-800 w-8 h-8 rounded-full items-center justify-center">
+            <iconify-icon icon="lucide:pen-tool" width="16"></iconify-icon>
+          </div>
+          <span class="text-sm font-semibold text-white tracking-tight">
+            POD STUDIO
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+          <a href="#work" class="hover:text-white transition-colors text-xs font-medium text-neutral-400">
+            Work
+          </a>
+          <a href="#process" class="hover:text-white transition-colors text-xs font-medium text-neutral-400">
+            Process
+          </a>
+          <a href="#about" class="hover:text-white transition-colors text-xs font-medium text-neutral-400">
+            About
+          </a>
+          <a href="#pricing" class="hover:text-white transition-colors text-xs font-medium text-neutral-400">
+            Pricing
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3 z-10">
+          <a href="#" class="hover:text-white transition-colors hidden sm:block text-xs font-medium text-neutral-400 mr-2">
+            Login
+          </a>
+          <button class="hover:bg-neutral-200 transition-colors text-xs font-semibold text-[#ffffff] bg-emerald-800 h-10 rounded-full px-5 flex items-center">
+            Start Project
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- @hero -->
+    <main class="relative z-10 pt-40 pb-24 overflow-hidden">
+      <video src="https://assets.mixkit.co/videos/2541/2541-720.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"></video>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#050505] via-transparent to-[#050505]"></div>
+
+      <div class="flex flex-col z-10 text-center max-w-7xl mx-auto px-6 relative items-center">
+        <div class="reveal-on-scroll inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 hover:border-white/20 transition-colors cursor-pointer group">
+          <span class="text-[10px] uppercase font-semibold text-white tracking-wider bg-emerald-800/80 rounded px-1.5 py-0.5">
+            Slots Open
+          </span>
+          <span class="text-xs text-neutral-300">
+            Accepting new clients for Q4
+          </span>
+          <iconify-icon icon="lucide:arrow-right" class="text-emerald-500 group-hover:translate-x-0.5 transition-transform" width="12"></iconify-icon>
+        </div>
+
+        <h1 class="reveal-on-scroll delay-100 text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter mb-8 leading-[1]">
+          <span class="text-gradient-hero">World-class design</span>
+          <br>
+          <span class="text-emerald-700/90">for your startup.</span>
+        </h1>
+
+        <p class="reveal-on-scroll delay-200 md:text-base leading-relaxed text-sm text-neutral-400 max-w-lg mb-10">
+          We design and build high-converting landing pages for ambitious
+          companies. Delivered in days, not months.
+        </p>
+
+        <div class="reveal-on-scroll delay-300 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <button class="btn-beam-wrapper group">
+            <span class="btn-beam-bg"></span>
+            <span class="flex items-center justify-center gap-2 bg-emerald-800 text-white text-sm font-semibold h-11 px-8 rounded-full relative z-10 transition-transform active:scale-95">
+              View Portfolio
+              <iconify-icon icon="lucide:arrow-right" width="16" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+            </span>
+          </button>
+
+          <button class="hover:text-white hover:bg-white/5 transition-colors flex gap-2 text-sm font-medium text-neutral-400 h-11 px-8 border border-white/10 rounded-full items-center justify-center">
+            <iconify-icon icon="lucide:calendar" width="16"></iconify-icon>
+            Book a Call
+          </button>
+        </div>
+      </div>
+    </main>
+    <section id="work" class="py-24 border-t border-white/5 relative z-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-16 text-center reveal-on-scroll">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
+            Selected Work
+          </h2>
+          <p class="text-neutral-400 text-sm max-w-md mx-auto">
+            Recent projects shipped with precision and speed.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Card 1 -->
+          <div class="group relative rounded-3xl border border-white/10 bg-neutral-900/20 overflow-hidden reveal-on-scroll">
+            <div class="aspect-[16/10] overflow-hidden relative">
+              <div class="absolute inset-0 bg-neutral-900/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&amp;w=2400&amp;auto=format&amp;fit=crop" alt="Fintech" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out">
+            </div>
+            <div class="p-8">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-semibold text-white">
+                  Fintech Dashboard
+                </h3>
+                <span class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-white group-hover:bg-white group-hover:text-black transition-all">
+                  <iconify-icon icon="lucide:arrow-up-right" width="20"></iconify-icon>
+                </span>
+              </div>
+              <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                Real-time analytics platform for a Series B startup. Processed
+                $500M+ in transactions within the first quarter.
+              </p>
+              <div class="flex gap-3">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-neutral-300">
+                  Design System
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-neutral-300">
+                  Development
+                </span>
+              </div>
+            </div>
+            <a href="#" class="absolute inset-0 z-20"></a>
+          </div>
+          <!-- Card 2 -->
+          <div class="group relative rounded-3xl border border-white/10 bg-neutral-900/20 overflow-hidden reveal-on-scroll delay-100">
+            <div class="aspect-[16/10] overflow-hidden relative">
+              <div class="absolute inset-0 bg-neutral-900/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=2400&amp;auto=format&amp;fit=crop" alt="SaaS" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out">
+            </div>
+            <div class="p-8">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-semibold text-white">
+                  SaaS Analytics
+                </h3>
+                <span class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-white group-hover:bg-white group-hover:text-black transition-all">
+                  <iconify-icon icon="lucide:arrow-up-right" width="20"></iconify-icon>
+                </span>
+              </div>
+              <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                Complete overhaul of a legacy enterprise platform. Improved user
+                retention by 40% post-launch.
+              </p>
+              <div class="flex gap-3">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-neutral-300">
+                  Rebrand
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-neutral-300">
+                  Frontend
+                </span>
+              </div>
+            </div>
+            <a href="#" class="absolute inset-0 z-20"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @feature -->
+    <section id="process" class="relative py-24 border-t border-white/5 z-10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 relative">
+        <!-- Connecting Noodles (SVG) -->
+        <div class="absolute inset-0 pointer-events-none hidden md:block" style="z-index: 0;">
+          <svg width="100%" height="100%" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="none">
+            <!-- Path 1 connecting Box 1 to Box 2 -->
+            <path d="M 250 250 C 250 400, 600 100, 600 250" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1" fill="none"></path>
+            <path d="M 250 250 C 250 400, 600 100, 600 250" stroke="#10b981" stroke-width="1" class="beam-path" fill="none"></path>
+
+            <!-- Path 2 connecting Box 2 to Box 3 -->
+            <path d="M 600 250 C 600 400, 950 100, 950 250" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1" fill="none"></path>
+            <path d="M 600 250 C 600 400, 950 100, 950 250" stroke="#10b981" stroke-width="1" class="beam-path" style="animation-delay: 2.5s" fill="none"></path>
+          </svg>
+        </div>
+
+        <div class="mb-16 text-center reveal-on-scroll">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
+            The Process
+          </h2>
+          <p class="text-neutral-400 text-sm max-w-md mx-auto">
+            From concept to code, we handle everything with a streamlined
+            workflow designed for speed.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+          <!-- 1 -->
+          <div class="spotlight-card rounded-3xl p-8 border border-white/10 bg-black/40 backdrop-blur-sm reveal-on-scroll">
+            <div class="spotlight-content h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
+                <iconify-icon icon="lucide:zap" width="24"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3">
+                Rapid Integration
+              </h3>
+              <p class="text-neutral-400 text-sm leading-relaxed">
+                We don't just design; we deploy. Our workflows plug directly
+                into your codebase for immediate impact.
+              </p>
+            </div>
+          </div>
+          <!-- 2 -->
+          <div class="spotlight-card rounded-3xl p-8 border border-white/10 bg-black/40 backdrop-blur-sm reveal-on-scroll delay-100">
+            <div class="spotlight-content h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6">
+                <iconify-icon icon="lucide:component" width="24"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3">
+                Systematic Design
+              </h3>
+              <p class="text-neutral-400 text-sm leading-relaxed">
+                Scalable component libraries that ensure consistency across
+                every touchpoint of your product.
+              </p>
+            </div>
+          </div>
+          <!-- 3 -->
+          <div class="spotlight-card rounded-3xl p-8 border border-white/10 bg-black/40 backdrop-blur-sm reveal-on-scroll delay-200">
+            <div class="spotlight-content h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6">
+                <iconify-icon icon="lucide:globe-2" width="24"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3">Global Edge</h3>
+              <p class="text-neutral-400 text-sm leading-relaxed">
+                Performance-obsessed engineering ensures your site loads
+                instantly, anywhere on the planet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @testimonial -->
+    <section id="testimonials" class="py-24 border-y border-white/5 relative z-10 overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-full bg-emerald-900/10 blur-[100px] pointer-events-none"></div>
+      <div class="max-w-7xl mr-auto ml-auto pr-6 pl-6 relative">
+        <div class="text-center mb-16 reveal-on-scroll">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
+            Trusted by Founders
+          </h2>
+          <p class="text-neutral-400 text-sm max-w-lg mx-auto">
+            We work with the most ambitious teams in tech. Here's what they say
+            about shipping with POD.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto mb-20 relative min-h-[280px] flex items-center justify-center">
+          <div id="card-0" class="carousel-card active w-full">
+            <div class="bg-gradient-to-b from-neutral-900/80 to-neutral-900/40 border border-white/10 p-10 md:p-14 rounded-3xl backdrop-blur-md text-center">
+              <div class="mb-8 flex justify-center">
+                <div class="w-16 h-16 rounded-full p-1 border border-emerald-500/30">
+                  <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Alex" class="w-full h-full rounded-full object-cover">
+                </div>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-medium text-white mb-6 leading-relaxed">
+                "The level of craft they brought to our landing page is
+                <span class="text-emerald-400">unmatched</span>
+                . It's rare to find a team that cares this much about the
+                details."
+              </h3>
+              <div>
+                <div class="text-white font-semibold tracking-wide">
+                  Alex Rivera
+                </div>
+                <div class="text-neutral-500 text-sm">CEO at TechFlow</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 1 -->
+          <div id="card-1" class="carousel-card w-full">
+            <div class="bg-gradient-to-b from-neutral-900/80 to-neutral-900/40 border border-white/10 p-10 md:p-14 rounded-3xl backdrop-blur-md text-center">
+              <div class="mb-8 flex justify-center">
+                <div class="w-16 h-16 rounded-full p-1 border border-emerald-500/30">
+                  <img src="https://i.pravatar.cc/150?u=a042581f4e29026024d" alt="Sarah" class="w-full h-full rounded-full object-cover">
+                </div>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-medium text-white mb-6 leading-relaxed">
+                "We went from zero to launch in record time. POD Studio is the
+                <span class="text-emerald-400">secret weapon</span>
+                every founder needs."
+              </h3>
+              <div>
+                <div class="text-white font-semibold tracking-wide">
+                  Sarah Chen
+                </div>
+                <div class="text-neutral-500 text-sm">Founder at Base</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div id="card-2" class="carousel-card w-full">
+            <div class="bg-gradient-to-b from-neutral-900/80 to-neutral-900/40 border border-white/10 p-10 md:p-14 rounded-3xl backdrop-blur-md text-center">
+              <div class="mb-8 flex justify-center">
+                <div class="w-16 h-16 rounded-full p-1 border border-emerald-500/30">
+                  <img src="https://i.pravatar.cc/150?u=a04258114e29026702d" alt="Michael" class="w-full h-full rounded-full object-cover">
+                </div>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-medium text-white mb-6 leading-relaxed">
+                "Beautiful design is table stakes. POD delivers design that
+                <span class="text-emerald-400">converts</span>
+                . Best investment we made this year."
+              </h3>
+              <div>
+                <div class="text-white font-semibold tracking-wide">
+                  Michael Ross
+                </div>
+                <div class="text-neutral-500 text-sm">CTO at Vertex</div>
+              </div>
+            </div>
+          </div>
+          <!-- Nav -->
+          <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 flex gap-4">
+            <button onclick="prevCard()" class="w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all">
+              <iconify-icon icon="lucide:arrow-left" width="20"></iconify-icon>
+            </button>
+            <button onclick="nextCard()" class="w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all">
+              <iconify-icon icon="lucide:arrow-right" width="20"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Marquee -->
+        <div class="marquee-container w-full pt-10 border-t border-white/5 opacity-50 hover:opacity-100 transition-opacity">
+          <div class="marquee-content gap-20 gap-x-20 gap-y-20 items-center" style="min-width: auto">
+            <iconify-icon icon="simple-icons:vercel" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:stripe" class="text-white" width="50"></iconify-icon>
+            <iconify-icon icon="simple-icons:auth0" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:openai" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:linear" class="text-white" width="36"></iconify-icon>
+            <iconify-icon icon="simple-icons:raycast" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:notion" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:vercel" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:stripe" class="text-white" width="50"></iconify-icon>
+            <iconify-icon icon="simple-icons:auth0" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:openai" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:linear" class="text-white" width="36"></iconify-icon>
+            <iconify-icon icon="simple-icons:raycast" class="text-white" width="40"></iconify-icon>
+            <iconify-icon icon="simple-icons:notion" class="text-white" width="40"></iconify-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @pricing -->
+    <section id="about" class="py-24 border-t border-white/5 relative z-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal-on-scroll">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-900/10 text-emerald-400 text-xs font-medium mb-6">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              About the Studio
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+              Crafting digital
+              <br>
+              <span class="text-emerald-500">masterpieces.</span>
+            </h2>
+            <p class="text-neutral-400 text-base leading-relaxed mb-6">
+              We are a collective of senior designers and engineers who got
+              tired of the agency bloat. We believe in small, elite teams moving
+              with extreme velocity.
+            </p>
+            <p class="text-neutral-400 text-base leading-relaxed mb-8">
+              No account managers. No fluff. Just direct collaboration with the
+              people building your product.
+            </p>
+            <div class="grid grid-cols-3 gap-8 border-t border-white/5 pt-8">
+              <div>
+                <div class="text-3xl font-bold text-white mb-1">100+</div>
+                <div class="text-xs text-neutral-500 uppercase tracking-wider font-semibold">
+                  Clients
+                </div>
+              </div>
+              <div>
+                <div class="text-3xl font-bold text-white mb-1">$50M</div>
+                <div class="text-xs text-neutral-500 uppercase tracking-wider font-semibold">
+                  Raised
+                </div>
+              </div>
+              <div>
+                <div class="text-3xl font-bold text-white mb-1">4.9</div>
+                <div class="text-xs text-neutral-500 uppercase tracking-wider font-semibold">
+                  Rating
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="relative reveal-on-scroll delay-200">
+            <!-- Abstract visual representation -->
+            <div class="aspect-square rounded-3xl border border-white/10 bg-neutral-900/50 relative overflow-hidden flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 via-transparent to-blue-500/10"></div>
+              <!-- Decorative elements -->
+              <div class="relative z-10 p-8 border border-white/10 bg-neutral-900/80 backdrop-blur-xl rounded-2xl shadow-2xl rotate-3 w-64">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="space-y-3">
+                  <div class="h-2 bg-white/10 rounded w-3/4"></div>
+                  <div class="h-2 bg-white/10 rounded w-1/2"></div>
+                  <div class="h-2 bg-emerald-500/20 rounded w-full"></div>
+                </div>
+              </div>
+              <div class="absolute z-0 w-full h-full">
+                <svg viewBox="0 0 400 400" class="w-full h-full opacity-20 animate-spin-slow">
+                  <circle cx="200" cy="200" r="150" stroke="white" stroke-width="1" stroke-dasharray="4 8" fill="none"></circle>
+                  <circle cx="200" cy="200" r="100" stroke="white" stroke-width="1" stroke-dasharray="2 4" fill="none"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="py-24 border-t border-white/5 relative z-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal-on-scroll">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
+            Simple Pricing
+          </h2>
+          <p class="text-neutral-400 text-sm">
+            Transparent pricing for teams of all sizes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Starter -->
+          <div class="spotlight-card rounded-3xl p-8 border border-white/10 bg-neutral-900/20 flex flex-col reveal-on-scroll">
+            <div class="mb-6">
+              <h3 class="text-lg font-medium text-white">Starter</h3>
+              <p class="text-neutral-400 text-sm mt-2">
+                Perfect for validating ideas.
+              </p>
+            </div>
+            <div class="mb-8">
+              <span class="text-4xl font-bold text-white">$3k</span>
+              <span class="text-neutral-500 text-sm">/ project</span>
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-start gap-3 text-sm text-neutral-300">
+                <iconify-icon icon="lucide:check" class="text-emerald-500 mt-0.5 shrink-0"></iconify-icon>
+                Landing Page (1-3 sections)
+              </li>
+              <li class="flex items-start gap-3 text-sm text-neutral-300">
+                <iconify-icon icon="lucide:check" class="text-emerald-500 mt-0.5 shrink-0"></iconify-icon>
+                Mobile Optimized
+              </li>
+              <li class="flex items-start gap-3 text-sm text-neutral-300">
+                <iconify-icon icon="lucide:check" class="text-emerald-500 mt-0.5 shrink-0"></iconify-icon>
+                3 Day Delivery
+              </li>
+            </ul>
+            <button class="w-full py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white hover:text-black text-white text-sm font-semibold transition-all">
+              Choose Starter
+            </button>
+          </div>
+          <!-- Pro -->
+          <div class="spotlight-card rounded-3xl p-8 border border-emerald-500/30 bg-emerald-900/10 flex flex-col relative reveal-on-scroll delay-100">
+            <div class="absolute top-0 right-0 p-4">
+              <span class="px-3 py-1 bg-emerald-500 text-black text-xs font-bold rounded-full uppercase tracking-wider">
+                Popular
+              </span>
+            </div>
+            <div class="mb-6">
+              <h3 class="text-lg font-medium text-emerald-400">Growth</h3>
+              <p class="text-emerald-200/60 text-sm mt-2">
+                For scaling startups.
+              </p>
+            </div>
+            <div class="mb-8">
+              <span class="text-4xl font-bold text-white">$6k</span>
+              <span class="text-emerald-500/60 text-sm">/ project</span>
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-start gap-3 text-sm text-white">
+                <iconify-icon icon="lucide:check-circle-2" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>
+                Full Marketing Site (5+ pages)
+              </li>
+              <li class="flex items-start gap-3 text-sm text-white">
+                <iconify-icon icon="lucide:check-circle-2" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>
+                CMS Integration
+              </li>
+              <li class="flex items-start gap-3 text-sm text-white">
+                <iconify-icon icon="lucide:check-circle-2" class="text-emerald-400 mt-0.5 shrink-0"></iconify-icon>
+                Custom Interactions &amp; 3D
+              </li>
+              
+            </ul>
+            <button class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-all shadow-lg shadow-emerald-900/20">
+              Choose Growth
+            </button>
+          </div>
+          <!-- Enterprise -->
+          <div class="spotlight-card rounded-3xl p-8 border border-white/10 bg-neutral-900/20 flex flex-col reveal-on-scroll delay-200">
+            <div class="mb-6">
+              <h3 class="text-lg font-medium text-white">Scale</h3>
+              <p class="text-neutral-400 text-sm mt-2">
+                Complete product design.
+              </p>
+            </div>
+            <div class="mb-8">
+              <span class="text-4xl font-bold text-white">Custom</span>
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-start gap-3 text-sm text-neutral-300">
+                <iconify-icon icon="lucide:check" class="text-emerald-500 mt-0.5 shrink-0"></iconify-icon>
+                Web App UI/UX
+              </li>
+              <li class="flex items-start gap-3 text-sm text-neutral-300">
+                <iconify-icon icon="lucide:check" class="text-emerald-500 mt-0.5 shrink-0"></iconify-icon>
+                Design System Creation
+              </li>
+              <li class="flex items-start gap-3 text-sm text-neutral-300">
+                <iconify-icon icon="lucide:check" class="text-emerald-500 mt-0.5 shrink-0"></iconify-icon>
+                Ongoing Support Retainer
+              </li>
+            </ul>
+            <button class="w-full py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white hover:text-black text-white text-sm font-semibold transition-all">
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="py-24 border-t border-white/5 relative z-10">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16 reveal-on-scroll">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
+            FAQ
+          </h2>
+          <p class="text-neutral-400 text-sm">
+            Common questions about our process and services.
+          </p>
+        </div>
+
+        <div class="space-y-4 reveal-on-scroll delay-100">
+          <!-- Item 1 -->
+          <details class="group bg-white/[0.02] hover:bg-white/[0.04] border border-white/10 rounded-xl overflow-hidden transition-all duration-300 open:bg-white/[0.04] open:border-emerald-500/30">
+            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-white text-sm font-medium select-none outline-none">
+              <span>How quickly can you ship?</span>
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-white/5 text-neutral-400 transition-transform duration-300 group-open:rotate-45 group-open:text-emerald-500">
+                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+              Most standard landing pages are delivered within 5-7 business
+              days. Complex projects with custom 3D assets or advanced
+              interactions may take 2-3 weeks.
+            </div>
+          </details>
+
+          <!-- Item 2 -->
+          <details class="group bg-white/[0.02] hover:bg-white/[0.04] border border-white/10 rounded-xl overflow-hidden transition-all duration-300 open:bg-white/[0.04] open:border-emerald-500/30">
+            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-white text-sm font-medium select-none outline-none">
+              <span>Do you work with existing designs?</span>
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-white/5 text-neutral-400 transition-transform duration-300 group-open:rotate-45 group-open:text-emerald-500">
+                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+              Yes! We can take your Figma, Sketch, or Adobe XD files and turn
+              them into pixel-perfect code. We also offer design services if
+              you're starting from scratch.
+            </div>
+          </details>
+
+          <!-- Item 3 -->
+          <details class="group bg-white/[0.02] hover:bg-white/[0.04] border border-white/10 rounded-xl overflow-hidden transition-all duration-300 open:bg-white/[0.04] open:border-emerald-500/30">
+            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-white text-sm font-medium select-none outline-none">
+              <span>What is included in the support?</span>
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-white/5 text-neutral-400 transition-transform duration-300 group-open:rotate-45 group-open:text-emerald-500">
+                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+              We provide 30 days of post-launch support to fix any bugs and
+              ensure stability. We also provide a Loom video walkthrough of how
+              to manage your content.
+            </div>
+          </details>
+
+          <!-- Item 4 -->
+          <details class="group bg-white/[0.02] hover:bg-white/[0.04] border border-white/10 rounded-xl overflow-hidden transition-all duration-300 open:bg-white/[0.04] open:border-emerald-500/30">
+            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-white text-sm font-medium select-none outline-none">
+              <span>Can you integrate with my CMS?</span>
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-white/5 text-neutral-400 transition-transform duration-300 group-open:rotate-45 group-open:text-emerald-500">
+                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+              We specialize in headless CMS integrations like Sanity,
+              Contentful, and Strapi. We can also build on traditional platforms
+              if required.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="py-24 border-t border-white/5 relative z-10 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(16,185,129,0.05),_transparent_70%)] pointer-events-none"></div>
+      <div class="max-w-4xl mx-auto px-6 relative text-center reveal-on-scroll">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-900/10 text-emerald-400 text-xs font-medium mb-8">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          Available for new projects
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-6">
+          Ready to scale your presence?
+        </h2>
+        <p class="text-neutral-400 text-sm md:text-base mb-12 max-w-xl mx-auto">
+          Your new site is just a message away. Fill out the form below and
+          we'll get back to you within 24 hours.
+        </p>
+
+        <form class="max-w-md mx-auto space-y-4 text-left relative z-20">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="name" class="text-xs font-medium text-neutral-500 ml-1">
+                Name
+              </label>
+              <input type="text" id="name" placeholder="John Doe" class="w-full h-11 bg-white/[0.03] border border-white/10 rounded-lg px-4 text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-emerald-500/50 focus:bg-white/[0.05] transition-all">
+            </div>
+            <div class="space-y-1">
+              <label for="email" class="text-xs font-medium text-neutral-500 ml-1">
+                Email
+              </label>
+              <input type="email" id="email" placeholder="john@company.com" class="w-full h-11 bg-white/[0.03] border border-white/10 rounded-lg px-4 text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-emerald-500/50 focus:bg-white/[0.05] transition-all">
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label for="message" class="text-xs font-medium text-neutral-500 ml-1">
+              Message
+            </label>
+            <textarea id="message" rows="4" placeholder="Tell us about your project..." class="w-full bg-white/[0.03] border border-white/10 rounded-lg p-4 text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-emerald-500/50 focus:bg-white/[0.05] transition-all resize-none"></textarea>
+          </div>
+          <button type="button" class="w-full h-12 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold rounded-lg transition-all shadow-lg shadow-emerald-900/20 hover:shadow-emerald-900/40 flex items-center justify-center gap-2 mt-2 group">
+            Send Message
+            <iconify-icon icon="lucide:arrow-right" width="16" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- @footer -->
+    <footer class="z-10 bg-black/50 border-white/5 border-t pt-12 pb-0 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+          <div class="col-span-2 md:col-span-1">
+            <a href="#" class="flex items-center gap-2 mb-4">
+              <div class="flex text-[#ffffff] bg-emerald-800 w-6 h-6 rounded items-center justify-center">
+                <iconify-icon icon="lucide:pen-tool" width="14"></iconify-icon>
+              </div>
+              <span class="text-sm font-semibold text-white tracking-tight">
+                POD
+              </span>
+            </a>
+            <p class="text-xs text-neutral-500">
+              Designing the future, one pixel at a time.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Product
+            </h4>
+            <ul class="space-y-2 text-sm text-neutral-400">
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Features
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Pricing
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Changelog
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="">
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Company
+            </h4>
+            <ul class="space-y-2 text-sm text-neutral-400">
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Careers
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Legal
+            </h4>
+            <ul class="space-y-2 text-sm text-neutral-400">
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Privacy
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-emerald-500 transition-colors">
+                  Terms
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 text-xs text-neutral-600">
+          <p>© 2023 POD Studio. All rights reserved.</p>
+          <div class="flex gap-4 mt-4 md:mt-0">
+            <a href="#" class="hover:text-white transition-colors">
+              <iconify-icon icon="simple-icons:twitter"></iconify-icon>
+            </a>
+            <a href="#" class="hover:text-white transition-colors">
+              <iconify-icon icon="simple-icons:github"></iconify-icon>
+            </a>
+            <a href="#" class="hover:text-white transition-colors">
+              <iconify-icon icon="simple-icons:dribbble"></iconify-icon>
+            </a>
+          </div>
+        </div>
+        <div class="mt-20 flex justify-center w-full select-none pointer-events-none">
+          <span class="text-[14vw] font-semibold text-emerald-700 tracking-tighter leading-[0.8]">
+            POD STUDIO
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- Intersection Observer for Scroll Animations ---
+      const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target); // Only animate once
+              }
+          });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+          observer.observe(el);
+      });
+
+      // --- Spotlight Effect Logic ---
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              card.style.setProperty('--mouse-x', `${x}px`);
+              card.style.setProperty('--mouse-y', `${y}px`);
+          });
+      });
+
+      // --- Testimonial Carousel Logic ---
+      let currentCard = 0;
+      const totalCards = 3;
+
+      function showCard(index) {
+          document.querySelectorAll('.carousel-card').forEach(el => {
+              el.classList.remove('active');
+          });
+          document.getElementById(`card-${index}`).classList.add('active');
+      }
+
+      function nextCard() {
+          currentCard = (currentCard + 1) % totalCards;
+          showCard(currentCard);
+      }
+
+      function prevCard() {
+          currentCard = (currentCard - 1 + totalCards) % totalCards;
+          showCard(currentCard);
+      }
+
+      // Auto rotate carousel every 5 seconds
+      setInterval(nextCard, 5000);
+    </script>
+  
+</body></html>

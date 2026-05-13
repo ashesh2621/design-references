@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth; background-color: #050812;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Core OS</title>
+
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#050812] text-slate-300 antialiased overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200 relative min-h-screen flex flex-col" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Background Layer: WebGL Fluid Animation -->
+    <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none opacity-80 mix-blend-screen transition-opacity duration-1000"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-[#050812]/50" style="backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-normal tracking-tight text-white cursor-pointer hover:opacity-80 transition-opacity">
+                <iconify-icon icon="solar:globus-linear" width="20" stroke-width="1.5"></iconify-icon>
+                Nexus
+            </div>
+            <div class="hidden md:flex gap-8 text-xs font-light text-slate-400">
+                <a href="#" class="hover:text-white transition-colors">Architecture</a>
+                <a href="#" class="hover:text-white transition-colors">Solutions</a>
+                <a href="#" class="hover:text-white transition-colors">Enterprise</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-xs font-light text-slate-400 hover:text-white transition-colors hidden sm:block">Authenticate</a>
+                <button class="relative inline-flex h-8 items-center justify-center rounded bg-white/10 px-4 text-xs font-normal text-white transition-all hover:bg-white/20 active:scale-95 border border-white/5">
+                    Dashboard
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content: Centralized Hero Composition -->
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center pt-24 pb-12">
+
+        <section class="w-full max-w-5xl mx-auto px-6 flex flex-col items-center text-center py-12">
+
+            <!-- Premium Gradient Border Badge -->
+            <div class="relative group rounded-full p-[1px] overflow-hidden mb-10 shadow-[0_0_20px_rgba(99,102,241,0.1)]">
+                <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/40 via-violet-500/40 to-blue-500/40 animate-[spin_4s_linear_infinite]"></div>
+                <div class="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#050812]/95 backdrop-blur-xl text-xs font-normal text-indigo-300">
+                    <iconify-icon icon="solar:cpu-bolt-linear" width="14" stroke-width="1.5"></iconify-icon>
+                    Core OS v4.1 is live
+                </div>
+            </div>
+
+            <!-- Fixed Heading Animation Visibility (Solid color to prevent gradient clipping issues on transforms) -->
+            <h1 class="reveal-text opacity-0 text-5xl md:text-7xl lg:text-8xl font-normal tracking-tight text-white pb-2 leading-[1.05] m-0">
+                Synchronize your global telemetry.
+            </h1>
+
+            <p class="reveal-text opacity-0 mt-8 text-base md:text-lg text-slate-400 max-w-2xl font-light leading-relaxed m-0">
+                An omnipresent routing layer engineered for infinite scale. Capture, process, and distribute complex data streams in real-time with zero degradation and ultimate precision.
+            </p>
+
+            <!-- Skeuomorphic Concentric Button Assembly -->
+            <div class="relative mt-20 flex flex-col items-center justify-center w-full max-w-md opacity-0 animate-[fadeIn_1.2s_ease-out_1s_forwards]" style="animation: fadeIn 1.2s ease-out 1s forwards;">
+
+                <!-- Calibration Rings (Structural, Airy) -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="absolute w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] rounded-full border border-white/[0.03] animate-[spin_60s_linear_infinite]"></div>
+                    <div class="absolute w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] rounded-full border border-white/[0.06] border-dashed animate-[spin_40s_linear_infinite_reverse]"></div>
+                    <div class="absolute w-[160px] h-[160px] sm:w-[180px] sm:h-[180px] rounded-full border border-indigo-500/20 shadow-[0_0_40px_rgba(99,102,241,0.15)]"></div>
+                </div>
+
+                <!-- Soft Bevel Track -->
+                <div class="relative p-1.5 sm:p-2 rounded-full bg-[#02040a] shadow-[inset_0_2px_15px_rgba(0,0,0,0.8),0_1px_0_rgba(255,255,255,0.05)] border border-white/5 group z-10">
+
+                    <!-- Core Pill Control -->
+                    <button class="relative flex items-center gap-3 sm:gap-4 rounded-full bg-gradient-to-b from-slate-800 to-slate-900 pr-6 sm:pr-8 pl-1.5 sm:pl-2 py-1.5 sm:py-2 transition-all duration-300 hover:shadow-[0_4px_25px_rgba(99,102,241,0.25)] active:scale-[0.98] border border-slate-700/60 hover:border-indigo-500/40 overflow-hidden">
+
+                        <!-- Tactile Sheen -->
+                        <div class="absolute inset-0 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] pointer-events-none"></div>
+
+                        <!-- Nested Icon Capsule -->
+                        <div class="relative flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-slate-950 shadow-[inset_0_2px_5px_rgba(0,0,0,0.6),0_1px_0_rgba(255,255,255,0.1)] border border-slate-800/80 group-hover:bg-indigo-950/40 transition-colors duration-300">
+                             <iconify-icon icon="solar:power-button-linear" class="text-indigo-400 group-hover:text-indigo-300 transition-colors" width="22" stroke-width="1.5"></iconify-icon>
+                        </div>
+
+                        <!-- Label -->
+                        <span class="text-xs sm:text-sm font-normal tracking-tight text-slate-200 group-hover:text-white transition-colors relative z-10">
+                            Initialize Sequence
+                        </span>
+
+                        <!-- Hover Ripple Energy (Subtle) -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-indigo-500/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out pointer-events-none"></div>
+                    </button>
+                </div>
+
+                <!-- Secondary Action -->
+                <a href="#" class="mt-12 text-xs font-light tracking-wide text-slate-500 hover:text-slate-300 transition-colors uppercase flex items-center gap-2 z-10 relative">
+                    Review Documentation
+                    <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Inline Styles for Keyframes -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Logic Scripts -->
+    <script>
+        // --- 1. Fixed GSAP Masked Word Reveal ---
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const paragraphs = document.querySelectorAll('.reveal-text');
+
+            paragraphs.forEach(p => {
+                const text = p.innerText;
+                const words = text.split(' ');
+                p.innerHTML = '';
+                p.classList.remove('opacity-0');
+
+                words.forEach(word => {
+                    // Outer span (Mask) - using inline-flex and margins for better layout stability
+                    const mask = document.createElement('span');
+                    mask.style.display = 'inline-flex';
+                    mask.style.overflow = 'hidden';
+                    mask.style.marginRight = '0.25em';
+                    mask.style.paddingBottom = '0.05em'; // Prevent descender cutoffs
+
+                    // Inner span (Animated Word)
+                    const innerWord = document.createElement('span');
+                    innerWord.style.display = 'inline-block';
+                    innerWord.style.transform = 'translateY(110%)';
+                    innerWord.innerText = word;
+                    innerWord.classList.add('reveal-word');
+
+                    mask.appendChild(innerWord);
+                    p.appendChild(mask);
+                });
+
+                // Animate words when element enters viewport
+                gsap.to(p.querySelectorAll('.reveal-word'), {
+                    y: '0%',
+                    duration: 0.85,
+                    stagger: 0.03,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: p,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+        });
+
+        // --- 2. WebGL Fluid Animation with Interactive Mouse Tracking ---
+        const initWebGL = () => {
+            const container = document.getElementById('canvas-container');
+            if (!container) return;
+
+            let isWebGLAvailable = false;
+            try {
+                const canvas = document.createElement('canvas');
+                isWebGLAvailable = !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+            } catch(e) { isWebGLAvailable = false; }
+
+            if (!isWebGLAvailable) {
+                container.style.background = 'linear-gradient(135deg, #050812 0%, #0f172a 100%)';
+                return;
+            }
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "high-performance" });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            container.appendChild(renderer.domElement);
+
+            const vertexShader = `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = vec4(position, 1.0);
+                }
+            `;
+
+            const fragmentShader = `
+                uniform float uTime;
+                uniform vec2 uResolution;
+                uniform vec2 uMouse;
+                varying vec2 vUv;
+
+                vec3 colorBg = vec3(0.02, 0.03, 0.07);
+                vec3 colorMid = vec3(0.12, 0.20, 0.45);
+                vec3 colorHighlight = vec3(0.35, 0.30, 0.60);
+
+                vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+                float snoise(vec2 v){
+                  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                  vec2 i  = floor(v + dot(v, C.yy) );
+                  vec2 x0 = v -   i + dot(i, C.xx);
+                  vec2 i1;
+                  i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                  vec4 x12 = x0.xyxy + C.xxzz;
+                  x12.xy -= i1;
+                  i = mod(i, 289.0);
+                  vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                  m = m*m ; m = m*m ;
+                  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                  vec3 h = abs(x) - 0.5;
+                  vec3 ox = floor(x + 0.5);
+                  vec3 a0 = x - ox;
+                  m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                  vec3 g;
+                  g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                  return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / uResolution.xy;
+                    vec2 p = uv;
+                    p.x *= uResolution.x / uResolution.y;
+
+                    vec2 aspectMouse = uMouse;
+                    aspectMouse.x *= uResolution.x / uResolution.y;
+                    float mouseDist = distance(p, aspectMouse);
+                    float interaction = smoothstep(0.6, 0.0, mouseDist);
+
+                    p += interaction * 0.05;
+
+                    float t = uTime * 0.08;
+                    float q = snoise(p * 1.2 + vec2(t, t * 0.4));
+
+                    vec2 r = vec2(0.0);
+                    r.x = snoise(p * 1.8 + vec2(q, t) * 1.2);
+                    r.y = snoise(p * 1.8 + vec2(t, q) * 1.2);
+
+                    float n = snoise(p * 0.8 + r * 2.0 + t);
+
+                    vec3 finalColor = colorBg;
+                    float blueMix = smoothstep(-0.4, 0.8, n);
+                    finalColor = mix(finalColor, colorMid, blueMix * 0.5);
+
+                    float lavMix = smoothstep(0.4, 1.0, r.y * n) + (interaction * 0.3);
+                    finalColor = mix(finalColor, colorHighlight, clamp(lavMix * 0.6, 0.0, 1.0));
+
+                    float dist = distance(uv, vec2(0.5));
+                    finalColor *= smoothstep(1.0, 0.1, dist * 0.7 + 0.1);
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+            const material = new THREE.ShaderMaterial({
+                vertexShader,
+                fragmentShader,
+                uniforms: {
+                    uTime: { value: 0 },
+                    uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+                    uMouse: { value: new THREE.Vector2(0.5, 0.5) }
+                }
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            let targetMouse = new THREE.Vector2(0.5, 0.5);
+            let currentMouse = new THREE.Vector2(0.5, 0.5);
+
+            window.addEventListener('mousemove', (e) => {
+                targetMouse.x = e.clientX / window.innerWidth;
+                targetMouse.y = 1.0 - (e.clientY / window.innerHeight);
+            });
+
+            let time = 0;
+            const animate = () => {
+                requestAnimationFrame(animate);
+                time += 0.01;
+                currentMouse.lerp(targetMouse, 0.05);
+                material.uniforms.uTime.value = time;
+                material.uniforms.uMouse.value.copy(currentMouse);
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    material.uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+                }, 150);
+            });
+        };
+
+        window.addEventListener('load', initWebGL);
+    </script>
+</body>
+</html>

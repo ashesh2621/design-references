@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Sync Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300&family=JetBrains+Mono:wght@100;200;300&family=Outfit:wght@200;300&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#64748b] min-h-screen flex items-center justify-center p-4 md:p-12 overflow-hidden selection:bg-[#00f0ff] selection:text-[#030712]">
+
+    <!-- Main Container -->
+    <div id="main-card" class="relative w-full max-w-[1400px] aspect-[4/3] md:aspect-[21/9] rounded-xl shadow-2xl overflow-hidden flex group"
+         style="background-color: #030712;
+                background-image: repeating-linear-gradient(90deg, #030712 0px, #030712 16px, #080e1a 16px, #080e1a 32px);
+                box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.08), inset 0 -4px 12px rgba(0,0,0,0.9);
+                --mouse-x: 50%;
+                --mouse-y: 50%;">
+
+        <!-- Schematic Grid Overlay -->
+        <div class="absolute inset-0 pointer-events-none z-0 opacity-40"
+             style="background-size: 40px 40px; background-image: linear-gradient(to right, rgba(0,240,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,240,255,0.06) 1px, transparent 1px);">
+        </div>
+
+        <!-- Vertical Container-Size Lines -->
+        <div class="absolute left-[25%] top-0 bottom-0 w-px bg-[#00f0ff]/20 z-10 hidden md:flex flex-col justify-end pb-8 items-center">
+            <span class="text-[#00f0ff]/40 text-xs font-['JetBrains_Mono'] uppercase tracking-widest font-thin" style="writing-mode: vertical-rl;">Zone-A</span>
+        </div>
+        <div class="absolute left-[50%] top-0 bottom-0 w-px bg-[#00f0ff]/10 z-10 hidden md:block"></div>
+        <div class="absolute left-[75%] top-0 bottom-0 w-px bg-[#00f0ff]/20 z-10 hidden md:flex flex-col justify-start pt-8 items-center">
+            <span class="text-[#00f0ff]/40 text-xs font-['JetBrains_Mono'] uppercase tracking-widest font-thin" style="writing-mode: vertical-rl;">Zone-B</span>
+        </div>
+
+        <!-- Horizontal Lines -->
+        <div class="absolute top-[33%] left-0 right-0 h-px bg-[#00f0ff]/10 z-10 hidden md:block"></div>
+        <div class="absolute top-[66%] left-0 right-0 h-px bg-[#00f0ff]/10 z-10 hidden md:block"></div>
+
+        <!-- Deep Space Lighting Gradient -->
+        <div class="absolute inset-0 pointer-events-none z-0"
+             style="background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(3,7,18,0.8) 100%);"></div>
+
+        <!-- Scanner Hover Effect -->
+        <div class="absolute inset-0 pointer-events-none z-20 transition-opacity duration-700 opacity-0 group-hover:opacity-100 border border-[#00f0ff]/50"
+             style="background-image: repeating-linear-gradient(45deg, rgba(0,240,255,0.15) 0px, rgba(0,240,255,0.15) 1px, transparent 1px, transparent 24px),
+                                      repeating-linear-gradient(-45deg, rgba(0,240,255,0.15) 0px, rgba(0,240,255,0.15) 1px, transparent 1px, transparent 24px);
+                    mask-image: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%);
+                    -webkit-mask-image: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%);">
+        </div>
+
+        <!-- High-Tech Corner Brackets -->
+        <div class="absolute top-0 left-0 w-10 h-10 border-b border-r border-[#00f0ff]/50 z-30 flex items-start justify-start p-2"><div class="w-1.5 h-1.5 bg-[#00f0ff] shadow-[0_0_8px_#00f0ff]"></div></div>
+        <div class="absolute top-0 right-0 w-10 h-10 border-b border-l border-[#00f0ff]/50 z-30 flex items-start justify-end p-2"><div class="w-1.5 h-1.5 bg-[#00f0ff] shadow-[0_0_8px_#00f0ff]"></div></div>
+        <div class="absolute bottom-0 left-0 w-10 h-10 border-t border-r border-[#00f0ff]/50 z-30 flex items-end justify-start p-2"><div class="w-1.5 h-1.5 bg-[#00f0ff] shadow-[0_0_8px_#00f0ff]"></div></div>
+        <div class="absolute bottom-0 right-0 w-10 h-10 border-t border-l border-[#00f0ff]/50 z-30 flex items-end justify-end p-2"><div class="w-1.5 h-1.5 bg-[#00f0ff] shadow-[0_0_8px_#00f0ff]"></div></div>
+
+        <!-- Top Left Typography -->
+        <div class="absolute left-6 md:left-12 top-6 md:top-12 z-30 pointer-events-none flex flex-col gap-1">
+            <div class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/70 mb-2 font-thin tracking-widest">SEQ: 01 // OVERVIEW</div>
+            <h1 class="font-['Outfit',sans-serif] text-4xl md:text-6xl font-extralight tracking-tight text-[#f8fafc] leading-none">
+                Quantum Sync
+            </h1>
+            <h2 class="font-['Inter',sans-serif] text-xl md:text-2xl font-thin tracking-tight text-[#00f0ff] uppercase mt-1">
+                Mainframe / Interface
+            </h2>
+        </div>
+
+        <!-- Bottom Left Typography -->
+        <div class="absolute left-6 md:left-12 bottom-6 md:bottom-12 z-30 pointer-events-none hidden md:flex flex-col items-center gap-6">
+            <div class="font-['Inter',sans-serif] text-lg font-thin tracking-tight text-[#00f0ff] uppercase opacity-90" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+                Clusters Online
+            </div>
+            <div class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/70 font-thin tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg);">03 // LOG</div>
+        </div>
+
+        <!-- Top Right Typography -->
+        <div class="absolute right-6 md:right-12 top-6 md:top-12 z-30 pointer-events-none flex items-start gap-6 hidden md:flex">
+            <div class="font-['JetBrains_Mono',monospace] text-xs tracking-widest text-[#00f0ff]/70 uppercase font-thin mt-1">
+                02 // STATE
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-[#e2e8f0] font-thin text-xs tracking-widest font-['Inter',sans-serif]">
+                <div class="col-start-2 text-[#00f0ff]">N</div>
+                <div class="col-start-1 row-start-2">-W</div>
+                <div class="col-start-2 row-start-2 flex items-center justify-center text-[#00f0ff]">
+                    <iconify-icon icon="solar:cpu-linear" class="text-base" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <div class="col-start-3 row-start-2">E</div>
+                <div class="col-start-2 row-start-3">-S</div>
+            </div>
+        </div>
+
+        <!-- Bottom Right Typography -->
+        <div class="absolute right-6 md:right-12 bottom-6 md:bottom-12 z-30 pointer-events-none text-right flex flex-col items-end gap-3">
+            <div class="font-['Outfit',sans-serif] text-4xl md:text-5xl font-extralight tracking-tight text-[#f8fafc] leading-none flex items-start gap-4">
+                <span class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/70 font-thin tracking-widest mt-1">04 // COMMS</span>
+                <div>88<span class="text-[#00f0ff]">.</span>91</div>
+            </div>
+            <div class="font-['JetBrains_Mono',monospace] text-xs text-[#e2e8f0] opacity-80 uppercase tracking-widest space-y-1 font-thin mt-1">
+                <p>LINK: ENCRYPTED</p>
+                <p>LATENCY: 4MS</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid Overlay -->
+        <div class="absolute inset-0 z-30 flex items-center justify-center p-6 md:p-24 pointer-events-none">
+            <div class="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 pointer-events-auto mt-24 md:mt-8">
+
+                <!-- Panel 1: Phase Coherence -->
+                <div class="border border-[#00f0ff]/30 bg-[#0f172a]/70 backdrop-blur-md p-6 flex flex-col gap-5 hover:border-[#00f0ff]/70 hover:shadow-[0_0_20px_rgba(0,240,255,0.1)] transition-all group/panel rounded-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/90 tracking-widest uppercase">Phase Coherence</span>
+                        <!-- Custom Dropdown -->
+                        <div class="border border-[#00f0ff]/40 bg-[#030712] px-3 py-1.5 flex items-center gap-2 cursor-pointer hover:border-[#00f0ff] hover:bg-[#00f0ff]/10 transition-colors rounded-sm">
+                            <span class="font-['JetBrains_Mono',monospace] text-xs text-[#f8fafc] font-thin tracking-widest">WX-9</span>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="text-[#00f0ff] text-xs" style="stroke-width: 1.5;"></iconify-icon>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-['Outfit',sans-serif] text-4xl md:text-5xl tracking-tight text-[#f8fafc] font-extralight">
+                            88<span class="text-[#00f0ff]">.</span>7<span class="text-lg text-[#00f0ff]/70">%</span>
+                        </div>
+                        <div class="w-full h-px bg-[#00f0ff]/30 mt-5 relative">
+                            <div class="absolute top-0 left-0 h-full bg-[#00f0ff] w-[88.7%] shadow-[0_0_12px_rgba(0,240,255,0.8)]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Controls & Sliders -->
+                <div class="border border-[#00f0ff]/30 bg-[#0f172a]/70 backdrop-blur-md p-6 flex flex-col justify-between gap-5 hover:border-[#00f0ff]/70 hover:shadow-[0_0_20px_rgba(0,240,255,0.1)] transition-all rounded-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/90 tracking-widest uppercase">Security</span>
+                        <iconify-icon icon="solar:lock-password-linear" class="text-[#00f0ff] text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <!-- Custom Toggle -->
+                    <label class="flex items-center justify-between cursor-pointer group/toggle">
+                        <span class="font-['Inter',sans-serif] text-sm text-[#e2e8f0] font-thin tracking-tight">Auto-Alignment</span>
+                        <div class="w-10 h-5 border border-[#00f0ff]/50 rounded-full relative bg-[#00f0ff]/10 transition-colors group-hover/toggle:border-[#00f0ff]">
+                            <div class="absolute left-1 top-1 w-3 h-3 bg-[#00f0ff] rounded-full transition-transform translate-x-5 shadow-[0_0_8px_rgba(0,240,255,0.9)]"></div>
+                        </div>
+                    </label>
+                    <!-- Custom Slider -->
+                    <div class="flex flex-col gap-3 mt-2">
+                        <div class="flex justify-between font-['JetBrains_Mono',monospace] text-xs text-[#e2e8f0] font-thin tracking-widest">
+                            <span>AMPLITUDE</span>
+                            <span class="text-[#00f0ff]">64%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-[#00f0ff]/20 relative cursor-pointer group/slider rounded-full">
+                            <div class="absolute top-0 left-0 h-full bg-[#00f0ff] w-[64%] rounded-full shadow-[0_0_8px_rgba(0,240,255,0.6)]"></div>
+                            <div class="absolute top-1/2 left-[64%] -translate-y-1/2 -translate-x-1/2 w-3 h-5 bg-[#f8fafc] rounded-sm shadow-[0_0_10px_rgba(0,240,255,1)] group-hover/slider:scale-110 transition-transform"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Active Clusters -->
+                <div class="border border-[#00f0ff]/30 bg-[#0f172a]/70 backdrop-blur-md p-6 flex flex-col gap-4 hover:border-[#00f0ff]/70 hover:shadow-[0_0_20px_rgba(0,240,255,0.1)] transition-all rounded-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/90 tracking-widest uppercase">Linked Clusters</span>
+                        <iconify-icon icon="solar:database-linear" class="text-[#00f0ff] text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <!-- Custom Checkbox 1 -->
+                    <label class="flex items-center gap-4 cursor-pointer group/cb">
+                        <div class="w-4 h-4 border border-[#00f0ff] bg-[#00f0ff]/20 flex items-center justify-center relative rounded-sm">
+                            <div class="w-2 h-2 bg-[#00f0ff] shadow-[0_0_8px_rgba(0,240,255,0.9)] rounded-sm"></div>
+                        </div>
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#f8fafc] font-thin tracking-widest">CLUSTER-X1</span>
+                    </label>
+                    <!-- Custom Checkbox 2 -->
+                    <label class="flex items-center gap-4 cursor-pointer group/cb">
+                        <div class="w-4 h-4 border border-[#00f0ff]/50 flex items-center justify-center relative group-hover/cb:border-[#00f0ff] transition-colors rounded-sm">
+                        </div>
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#e2e8f0]/60 font-thin tracking-widest">CLUSTER-X2</span>
+                    </label>
+                    <!-- Custom Checkbox 3 -->
+                    <label class="flex items-center gap-4 cursor-pointer group/cb">
+                        <div class="w-4 h-4 border border-[#00f0ff] bg-[#00f0ff]/20 flex items-center justify-center relative rounded-sm">
+                            <div class="w-2 h-2 bg-[#00f0ff] shadow-[0_0_8px_rgba(0,240,255,0.9)] rounded-sm"></div>
+                        </div>
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#f8fafc] font-thin tracking-widest">CLUSTER-X3</span>
+                    </label>
+                </div>
+
+                <!-- Panel 4: Log Output -->
+                <div class="border border-[#00f0ff]/30 bg-[#0f172a]/70 backdrop-blur-md p-6 flex flex-col gap-3 justify-between hover:border-[#00f0ff]/70 hover:shadow-[0_0_20px_rgba(0,240,255,0.1)] transition-all rounded-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-['JetBrains_Mono',monospace] text-xs text-[#00f0ff]/90 tracking-widest uppercase">Log Output</span>
+                        <iconify-icon icon="solar:document-text-linear" class="text-[#00f0ff] text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    </div>
+                    <div class="font-['JetBrains_Mono',monospace] text-xs text-[#e2e8f0]/80 font-thin tracking-widest space-y-3 mt-2">
+                        <div class="flex justify-between border-b border-[#00f0ff]/10 pb-1"><span>> BOOT_SEQ...</span> <span class="text-[#00f0ff]">PASS</span></div>
+                        <div class="flex justify-between border-b border-[#00f0ff]/10 pb-1"><span>> TICK_RATE:</span> <span class="text-[#00f0ff]">240HZ</span></div>
+                        <div class="flex justify-between border-b border-[#00f0ff]/10 pb-1"><span>> DATA_DROP:</span> <span class="text-[#00f0ff]">0.00%</span></div>
+                        <div class="flex justify-between opacity-60 pt-1"><span>> STANDBY_MODE_</span> <span class="animate-pulse text-[#00f0ff]">_</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Interactive Scanner Script -->
+    <script>
+        const card = document.getElementById('main-card');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+</body>
+</html>

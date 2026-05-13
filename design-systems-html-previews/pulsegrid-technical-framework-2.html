@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased bg-[#000000] text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseGrid - Technical Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="relative min-h-screen overflow-x-hidden font-['Inter',sans-serif] bg-[#000000] selection:bg-[#FF0B0B]/30">
+
+    <!-- WebGL Three.js Background Container -->
+    <div id="webgl-bg" class="fixed inset-0 z-0 pointer-events-none mix-blend-screen"></div>
+
+    <!-- Persistent 24px 45-degree Grid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-[0.03]"
+         style="background-image: repeating-linear-gradient(45deg, #ffffff 0px, #ffffff 1px, transparent 1px, transparent 24px);">
+    </div>
+
+    <!-- Main Framed Container Shell -->
+    <main class="relative z-10 w-full max-w-6xl mx-auto min-h-screen p-[22.4px] md:p-[44.8px] flex flex-col items-center justify-center">
+
+        <!-- Gradient Border Shell Technique Wrapper (Added Glow) -->
+        <div id="glow-wrapper" class="relative w-full group p-[1px]" style="--cursor-angle: 0deg; --proximity: 0;">
+            <!-- Border Glow Backgrounds -->
+            <div class="absolute inset-0 bg-[conic-gradient(from_var(--cursor-angle),#fff,transparent_60deg,transparent_300deg,#fff)] opacity-[calc(var(--proximity)/100)] transition-opacity duration-300"></div>
+            <div class="absolute inset-0 blur-[12px] bg-[conic-gradient(from_var(--cursor-angle),#fff,transparent_60deg,transparent_300deg,#fff)] opacity-[calc(var(--proximity)/100)] transition-opacity duration-300"></div>
+
+            <div class="relative w-full bg-[#000000]/60 backdrop-blur-sm overflow-hidden flex flex-col border-x border-white/10"
+                 style="border-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) 1; min-height: 80vh;">
+
+                <!-- Tactical Corner Bracket Decorations -->
+                <div class="absolute top-0 left-0 w-[3px] h-[3px] border-t border-l border-white/40 -translate-x-[1px] -translate-y-[1px] z-50"></div>
+                <div class="absolute top-0 right-0 w-[3px] h-[3px] border-t border-r border-white/40 translate-x-[1px] -translate-y-[1px] z-50"></div>
+                <div class="absolute bottom-0 left-0 w-[3px] h-[3px] border-b border-l border-white/40 -translate-x-[1px] translate-y-[1px] z-50"></div>
+                <div class="absolute bottom-0 right-0 w-[3px] h-[3px] border-b border-r border-white/40 translate-x-[1px] translate-y-[1px] z-50"></div>
+
+                <!-- Top Border High-Contrast Line -->
+                <div class="absolute top-0 left-0 right-0 h-px z-20"
+                     style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0.15) 80%, transparent);"></div>
+
+                <!-- Navigation -->
+                <nav class="relative z-20 flex items-center justify-between px-[33.6px] py-[22.4px] border-b border-white/5">
+                    <div class="text-xl font-light tracking-tighter text-white flex items-center gap-[11.2px]">
+                        PulseGrid
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-[33.6px] text-sm font-light text-neutral-400">
+                        <a href="#" class="hover:text-white transition-colors duration-200">Architecture</a>
+                        <a href="#" class="hover:text-white transition-colors duration-200">Capabilities</a>
+                        <a href="#" class="hover:text-white transition-colors duration-200">Telemetry</a>
+                        <a href="#" class="hover:text-white transition-colors duration-200">Connect</a>
+                    </div>
+
+                    <div class="flex items-center gap-[22.4px]">
+                        <a href="#" class="text-sm font-light text-white bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 px-[16.8px] py-[5.6px] rounded-[2px] transition-colors hidden sm:block">View Docs</a>
+                        <button class="bg-white hover:bg-neutral-200 text-black text-sm font-medium px-[16.8px] py-[5.6px] rounded-[2px] transition-all duration-300">
+                            Initialize
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Hero Content -->
+                <section class="relative z-20 px-[33.6px] pt-[96px] pb-[44.8px] flex-shrink-0">
+                    <div class="flex flex-col max-w-2xl">
+                        <!-- Status Label -->
+                        <div class="flex items-center gap-[11.2px] mb-[22.4px] text-xs text-neutral-500 font-mono tracking-tight">
+                            <div class="w-[5.6px] h-[5.6px] rounded-full bg-[#FF0B0B] animate-pulse" style="box-shadow: 0 0 8px rgba(255, 11, 11, 0.8);"></div>
+                            System optimal. 14,000+ streams processing.
+                        </div>
+
+                        <!-- Headline (Target for Masked Reveal) -->
+                        <h1 id="hero-title" class="text-5xl sm:text-6xl md:text-7xl font-light tracking-tighter text-white leading-[1.05] mb-[33.6px]">
+                            Purify unstructured streams. <br> Automatically.
+                        </h1>
+
+                        <!-- Subheadline -->
+                        <p class="text-xs sm:text-sm text-neutral-400 font-['JetBrains_Mono',monospace] font-light leading-relaxed mb-[44.8px] max-w-md">
+                            Identify corruptions. Unify architectures. Enhance precision.<br>
+                            Executed in absolute real-time.
+                        </p>
+
+                        <!-- CTA -->
+                        <div>
+                            <button class="bg-white hover:bg-neutral-200 text-black text-sm font-medium px-[22.4px] py-[11.2px] rounded-[2px] transition-all duration-300 inline-flex items-center gap-[11.2px]">
+                                Deploy Framework
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visual / Animation Area -->
+                <section class="relative flex-grow flex items-center justify-center overflow-hidden min-h-[400px]">
+
+                    <div class="relative w-full max-w-4xl h-full flex items-center justify-between px-[67.2px]">
+
+                        <!-- Left Side: Errors (High-Chroma Accents) -->
+                        <div class="relative w-1/3 h-full flex flex-col justify-center items-start gap-[44.8px] pt-[44.8px]">
+
+                            <!-- Tag 1 -->
+                            <div class="float-item flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[16.8px] py-[11.2px] text-xs font-light text-neutral-300 relative z-20"
+                                 style="transform: rotate(-4deg); margin-left: -2rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] bg-[#FF0B0B]/10 border border-[#FF0B0B]/40 shadow-[0_0_10px_rgba(255,11,11,0.2)]">
+                                    <iconify-icon icon="solar:close-linear" width="12" height="12" class="text-[#FF0B0B]"></iconify-icon>
+                                </div>
+                                Format deviation
+                            </div>
+
+                            <!-- Tag 2 -->
+                            <div class="float-item flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[16.8px] py-[11.2px] text-xs font-light text-neutral-300 relative z-20"
+                                 style="transform: rotate(2deg); margin-left: 2rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] bg-[#FF0B0B]/10 border border-[#FF0B0B]/40 shadow-[0_0_10px_rgba(255,11,11,0.2)]">
+                                    <iconify-icon icon="solar:close-linear" width="12" height="12" class="text-[#FF0B0B]"></iconify-icon>
+                                </div>
+                                Syntax failure
+                            </div>
+
+                            <!-- Tag 3 -->
+                            <div class="float-item flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[16.8px] py-[11.2px] text-xs font-light text-neutral-300 relative z-20"
+                                 style="transform: rotate(-1deg); margin-left: 0rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] bg-[#FF0B0B]/10 border border-[#FF0B0B]/40 shadow-[0_0_10px_rgba(255,11,11,0.2)]">
+                                    <iconify-icon icon="solar:close-linear" width="12" height="12" class="text-[#FF0B0B]"></iconify-icon>
+                                </div>
+                                Missing payload
+                            </div>
+
+                             <!-- Tag 4 -->
+                             <div class="float-item flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[16.8px] py-[11.2px] text-xs font-light text-neutral-300 relative z-20"
+                                  style="transform: rotate(5deg); margin-left: 1rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] bg-[#FF0B0B]/10 border border-[#FF0B0B]/40 shadow-[0_0_10px_rgba(255,11,11,0.2)]">
+                                    <iconify-icon icon="solar:close-linear" width="12" height="12" class="text-[#FF0B0B]"></iconify-icon>
+                                </div>
+                                Type conflict
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Cleaned (Technical White/Grey) -->
+                        <div class="relative w-1/2 h-full flex flex-col justify-center items-end gap-[33.6px] pt-[33.6px]">
+
+                            <!-- Tag 1 -->
+                            <div class="float-item-alt flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[22.4px] py-[11.2px] text-xs font-light text-white relative z-20"
+                                 style="margin-right: 4rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] border border-white/20 bg-white/5">
+                                    <iconify-icon icon="solar:check-linear" width="12" height="12" class="text-white"></iconify-icon>
+                                </div>
+                                Nulls resolved
+                            </div>
+
+                            <!-- Tag 2 -->
+                            <div class="float-item-alt flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[22.4px] py-[11.2px] text-xs font-light text-white relative z-20"
+                                 style="margin-right: 1rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] border border-white/20 bg-white/5">
+                                    <iconify-icon icon="solar:check-linear" width="12" height="12" class="text-white"></iconify-icon>
+                                </div>
+                                Schema verified
+                            </div>
+
+                            <!-- Tag 3 -->
+                            <div class="float-item-alt flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[22.4px] py-[11.2px] text-xs font-light text-white relative z-20"
+                                 style="margin-right: 6rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] border border-white/20 bg-white/5">
+                                    <iconify-icon icon="solar:check-linear" width="12" height="12" class="text-white"></iconify-icon>
+                                </div>
+                                Integrity passed
+                            </div>
+
+                            <!-- Tag 4 -->
+                            <div class="float-item-alt flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[22.4px] py-[11.2px] text-xs font-light text-white relative z-20"
+                                 style="margin-right: -2rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] border border-white/20 bg-white/5">
+                                    <iconify-icon icon="solar:check-linear" width="12" height="12" class="text-white"></iconify-icon>
+                                </div>
+                                Output optimized
+                            </div>
+
+                            <!-- Tag 5 -->
+                            <div class="float-item-alt flex items-center gap-[16.8px] bg-[#000000]/80 backdrop-blur-md border border-white/10 rounded-[2px] px-[22.4px] py-[11.2px] text-xs font-light text-white relative z-20"
+                                 style="margin-right: 3rem;">
+                                <div class="flex items-center justify-center w-[22.4px] h-[22.4px] rounded-[2px] border border-white/20 bg-white/5">
+                                    <iconify-icon icon="solar:check-linear" width="12" height="12" class="text-white"></iconify-icon>
+                                </div>
+                                Pipeline cleared
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // WebGL Controller: Adjusted to keep laser precisely in the middle per user request
+        window.laserController = { offset: 0.0 };
+
+        // WebGL Three.js Dual Layer: Original Background Grain + New Laser Pass
+        const initWebGLBackground = () => {
+            const container = document.getElementById('webgl-bg');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            container.appendChild(renderer.domElement);
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+
+            // Layer 1: The Original Stepped Columns Background Shader
+            const bgMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+                },
+                vertexShader: `void main() { gl_Position = vec4(position, 1.0); }`,
+                fragmentShader: `
+                    uniform float u_time;
+                    uniform vec2 u_resolution;
+
+                    float random(vec2 st) {
+                        return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                    }
+
+                    void main() {
+                        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+
+                        float cols = 30.0;
+                        float stepX = floor(uv.x * cols) / cols;
+                        float wave = sin(stepX * 12.0 + u_time * 0.3) * 0.5 + 0.5;
+                        float grain = random(uv + u_time * 0.1) * 0.08;
+                        float intensity = wave * (1.0 - uv.y) * 0.12 + grain;
+
+                        // Internalized 0.5 opacity so the container can remain opaque for the laser
+                        gl_FragColor = vec4(vec3(intensity), 0.5);
+                    }
+                `,
+                transparent: true
+            });
+            const bgMesh = new THREE.Mesh(geometry, bgMaterial);
+            scene.add(bgMesh);
+
+            // Layer 2: The New Precise Laser Scan WebGL Effect
+            const laserMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_time: { value: 0.0 },
+                    u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+                    u_offset: { value: 0.0 }
+                },
+                vertexShader: `void main() { gl_Position = vec4(position, 1.0); }`,
+                fragmentShader: `
+                    uniform float u_time;
+                    uniform vec2 u_resolution;
+                    uniform float u_offset;
+
+                    // Volumetric noise for smoke haze
+                    float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+                    float noise(vec2 p) {
+                        vec2 i = floor(p); vec2 f = fract(p);
+                        f = f * f * (3.0 - 2.0 * f);
+                        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+                    }
+                    float fbm(vec2 p) {
+                        float f = 0.0; float amp = 0.5;
+                        for(int i = 0; i < 4; i++) {
+                            f += amp * noise(p); p *= 2.0; amp *= 0.5;
+                        }
+                        return f;
+                    }
+
+                    void main() {
+                        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                        vec2 centered = uv - 0.5;
+                        centered.x *= u_resolution.x / u_resolution.y;
+
+                        // Normalize beam distance relative to offset scan line
+                        float dist = abs(centered.x - u_offset);
+
+                        // Surgical Core
+                        float core = exp(-dist * 800.0);
+
+                        // Halo Glow with gentle pulse
+                        float pulse = sin(u_time * 4.0) * 0.15 + 0.85;
+                        float glow = exp(-dist * 80.0) * 0.6 * pulse;
+
+                        // Atmospheric drift/smoke constrained strictly to the beam axis
+                        vec2 noiseUV = vec2(centered.x * 2.5, centered.y * 2.5 - u_time * 0.3);
+                        float n = fbm(noiseUV + fbm(noiseUV + u_time * 0.2));
+                        float smokeMask = exp(-dist * 6.0);
+                        float smoke = n * smokeMask * 0.8 * pulse;
+
+                        // Colors aligned to primary accent
+                        vec3 coreColor = vec3(1.0, 0.95, 0.95);
+                        vec3 brandColor = vec3(1.0, 0.043, 0.043); // #FF0B0B
+
+                        vec3 finalColor = core * coreColor + glow * brandColor + smoke * brandColor;
+
+                        // Additive blend setup
+                        gl_FragColor = vec4(finalColor, max(max(finalColor.r, finalColor.g), finalColor.b));
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const laserMesh = new THREE.Mesh(geometry, laserMaterial);
+            laserMesh.position.z = 0.1; // Ensure it renders above the grain backdrop
+            scene.add(laserMesh);
+
+            const handleResize = () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                bgMaterial.uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+                laserMaterial.uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+            };
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            const animate = (time) => {
+                const t = time * 0.001;
+                bgMaterial.uniforms.u_time.value = t;
+                laserMaterial.uniforms.u_time.value = t;
+                laserMaterial.uniforms.u_offset.value = window.laserController.offset;
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            };
+            requestAnimationFrame(animate);
+        };
+
+        // Flashlight Cursor Effect Logic
+        const initBorderGlow = () => {
+            const wrapper = document.getElementById('glow-wrapper');
+            if (!wrapper) return;
+
+            window.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+
+                const dx = x - cx;
+                const dy = y - cy;
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+
+                wrapper.style.setProperty('--cursor-angle', `${angle}deg`);
+
+                // Calculate proximity to edges or inside
+                const isInside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+                if (isInside) {
+                    wrapper.style.setProperty('--proximity', '100');
+                } else {
+                    const distX = Math.max(0, 0 - x, x - rect.width);
+                    const distY = Math.max(0, 0 - y, y - rect.height);
+                    const dist = Math.sqrt(distX*distX + distY*distY);
+                    const proximity = Math.max(0, 100 - (dist / 4));
+                    wrapper.style.setProperty('--proximity', proximity.toString());
+                }
+            });
+
+            window.addEventListener('mouseout', (e) => {
+                if (!e.relatedTarget) {
+                    wrapper.style.setProperty('--proximity', '0');
+                }
+            });
+        };
+
+        document.addEventListener("DOMContentLoaded", (event) => {
+            // Initialize WebGL & Glow
+            initWebGLBackground();
+            initBorderGlow();
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Masked Word Reveal Animation for Hero Title on Scroll
+            const title = document.getElementById('hero-title');
+
+            function splitTextToWords(element) {
+                const nodes = Array.from(element.childNodes);
+                element.innerHTML = '';
+                nodes.forEach(node => {
+                    if (node.nodeType === 3) {
+                        const words = node.nodeValue.split(/(\s+)/);
+                        words.forEach(word => {
+                            if (word.trim() === '') {
+                                element.appendChild(document.createTextNode(word));
+                            } else {
+                                const wrapper = document.createElement('span');
+                                wrapper.className = 'inline-block overflow-hidden align-bottom pb-1';
+                                wrapper.innerHTML = `<span class="inline-block word-span transform translate-y-[120%] opacity-0" style="will-change: transform, opacity;">${word}</span>`;
+                                element.appendChild(wrapper);
+                            }
+                        });
+                    } else {
+                        element.appendChild(node.cloneNode(true));
+                    }
+                });
+            }
+
+            splitTextToWords(title);
+
+            gsap.to(".word-span", {
+                scrollTrigger: {
+                    trigger: "#hero-title",
+                    start: "top 85%"
+                },
+                y: "0%",
+                opacity: 1,
+                duration: 1.2,
+                ease: "power3.out",
+                stagger: 0.1
+            });
+
+            // 2. Floating Animation for Tags
+            gsap.utils.toArray('.float-item').forEach((item, i) => {
+                gsap.to(item, {
+                    y: "-=10",
+                    rotation: "+=0.5",
+                    duration: 2 + Math.random(),
+                    ease: "sine.inOut",
+                    yoyo: true,
+                    repeat: -1,
+                    delay: Math.random() * 2
+                });
+            });
+
+            gsap.utils.toArray('.float-item-alt').forEach((item, i) => {
+                gsap.to(item, {
+                    y: "+=8",
+                    x: "+=3",
+                    duration: 2.5 + Math.random(),
+                    ease: "sine.inOut",
+                    yoyo: true,
+                    repeat: -1,
+                    delay: Math.random() * 2
+                });
+            });
+        });
+    </script>
+</body>
+</html>

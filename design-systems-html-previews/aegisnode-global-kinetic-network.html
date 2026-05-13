@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisNode - Global Kinetic Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="font-sans text-zinc-200 antialiased relative min-h-screen flex flex-col selection:bg-[#2EE496]/20 overflow-x-hidden"
+      style="background-color: #030303; background-image: repeating-linear-gradient(rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 40px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 12px);">
+
+    <!-- Viewport Framing: Corner Brackets -->
+    <div class="fixed inset-4 pointer-events-none z-0">
+        <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-neutral-700/50"></div>
+        <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-neutral-700/50"></div>
+        <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-neutral-700/50"></div>
+        <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-neutral-700/50"></div>
+    </div>
+
+    <!-- Kinetic Background Canvas -->
+    <canvas id="kinetic-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-40"></canvas>
+
+    <!-- Structural Grid Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex justify-center w-full h-full">
+        <div class="w-full max-w-[1400px] grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 h-full border-x border-white/[0.04]">
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden lg:block"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden lg:block"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden md:block"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden md:block"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden md:block"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden md:block"></div>
+            <div class="border-r border-white/[0.03] h-full col-span-1 hidden lg:block"></div>
+            <div class="h-full col-span-1 hidden lg:block"></div>
+        </div>
+    </div>
+
+    <!-- Framed Navigation -->
+    <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#030303]/80 border-b border-white/[0.08]">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between relative">
+
+            <div class="flex items-center gap-10">
+                <div class="flex items-center gap-2 font-medium text-lg tracking-tight text-zinc-100">
+                    <iconify-icon icon="solar:command-linear" width="22" stroke-width="1.5" class="text-emerald-400"></iconify-icon>
+                    AegisNode
+                </div>
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-light text-zinc-400 tracking-tight">
+                    <a href="#" class="hover:text-emerald-400 transition-colors">Architecture</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors">Telemetry</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors">Surveillance</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors">Defense</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors hidden sm:block tracking-tight">System Login</a>
+
+                <!-- Premium Gradient Border Button -->
+                <div style="background: linear-gradient(135deg, rgba(52,211,153,0.8) 0%, rgba(4,120,87,0.1) 100%); padding: 1px; border-radius: 9999px;">
+                    <a href="#" class="bg-[#030303] text-emerald-400 hover:bg-emerald-950/30 px-5 py-2 rounded-full font-medium text-xs tracking-tight inline-flex items-center justify-center transition-all shadow-[0_0_15px_rgba(4,120,87,0.2)]">
+                        Launch Matrix
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Framed Section -->
+    <main class="relative z-10 w-full max-w-[1400px] mx-auto flex-1 flex flex-col p-6 md:p-12 mt-8 lg:mt-16 mb-24">
+
+        <!-- The Frame Box -->
+        <div class="relative border border-white/[0.08] bg-[#080d0a]/50 backdrop-blur-sm flex flex-col lg:flex-row items-center justify-between gap-16 p-8 md:p-16">
+
+            <!-- L-Brackets -->
+            <div class="absolute -top-[1px] -left-[1px] w-6 h-6 border-t border-l border-emerald-500/60"></div>
+            <div class="absolute -top-[1px] -right-[1px] w-6 h-6 border-t border-r border-emerald-500/60"></div>
+            <div class="absolute -bottom-[1px] -left-[1px] w-6 h-6 border-b border-l border-emerald-500/60"></div>
+            <div class="absolute -bottom-[1px] -right-[1px] w-6 h-6 border-b border-r border-emerald-500/60"></div>
+
+            <!-- Left Column: Typographic Hero -->
+            <section class="w-full lg:w-1/2 flex flex-col items-start text-left z-20">
+                <div class="flex items-center gap-2 text-xs font-medium text-emerald-400 tracking-tight mb-6 uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Core Active
+                </div>
+
+                <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] mb-8 text-zinc-100">
+                    Initialize the global matrix.<br>
+                    Scale without latency.<br>
+                    Command with absolute control.
+                </h1>
+
+                <p class="text-sm md:text-base text-zinc-400 max-w-lg mb-12 font-light leading-relaxed">
+                    A high-performance orchestration engine engineered for latency-critical operations. Distribute your workloads across a fault-tolerant edge matrix in under 300 milliseconds.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-5">
+                    <!-- Gradient Border CTA -->
+                    <div style="background: linear-gradient(135deg, rgba(52,211,153,0.8) 0%, rgba(4,120,87,0.1) 100%); padding: 1px; border-radius: 9999px; display: inline-block;">
+                        <a href="#" class="bg-[#030303] text-emerald-400 px-8 py-3 rounded-full font-medium text-sm tracking-tight inline-flex items-center justify-center transition-all hover:bg-emerald-900/20">
+                            Engage Protocol
+                        </a>
+                    </div>
+                    <a href="#" class="text-sm tracking-tight text-zinc-300 hover:text-emerald-400 transition-colors inline-flex items-center gap-2 font-normal pb-1 border-b border-zinc-700 hover:border-emerald-400">
+                        View Documentation <iconify-icon icon="solar:arrow-right-up-linear" width="16" stroke-width="1.5"></iconify-icon>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Right Column: Structured Stacking Cards -->
+            <section class="w-full lg:w-1/2 relative z-10 min-h-[400px] lg:min-h-[500px] flex flex-wrap lg:block justify-center gap-4 group perspective-[1000px]">
+
+                <!-- Card 1 -->
+                <div class="w-full sm:w-[280px] h-[190px] relative lg:absolute lg:top-1/2 lg:left-1/2 lg:-ml-[140px] lg:-mt-[95px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-10 lg:rotate-[-3deg] lg:translate-x-[-15px] lg:translate-y-[10px] lg:group-hover:-translate-x-[60%] lg:group-hover:-translate-y-[110%] lg:group-hover:rotate-0 shadow-2xl shadow-black" style="background: linear-gradient(135deg, rgba(52,211,153,0.3) 0%, rgba(255,255,255,0.02) 100%); padding: 1px; border-radius: 12px;">
+                    <div class="bg-[#0a0f0c] w-full h-full rounded-[11px] p-5 flex flex-col justify-between border border-white/5 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-[40px] rounded-full"></div>
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-sm font-medium tracking-tight text-zinc-200">Sector Prime</h3>
+                                <iconify-icon icon="solar:server-square-linear" width="18" stroke-width="1.5" class="text-zinc-500"></iconify-icon>
+                            </div>
+                            <p class="text-xs font-light text-zinc-500">Logic Instantiation</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-xs font-medium text-emerald-400 bg-emerald-950/30 w-fit px-2 py-1 rounded border border-emerald-900/50">
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> 4ms Ping
+                            </div>
+                            <p class="text-xs font-light text-zinc-400 tracking-tight border-t border-white/5 pt-2">EU-Central, Berlin (BER1)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="w-full sm:w-[280px] h-[190px] relative lg:absolute lg:top-1/2 lg:left-1/2 lg:-ml-[140px] lg:-mt-[95px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-20 lg:rotate-[2deg] lg:translate-x-[20px] lg:translate-y-[-15px] lg:group-hover:translate-x-[60%] lg:group-hover:-translate-y-[110%] lg:group-hover:rotate-0 shadow-2xl shadow-black" style="background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%); padding: 1px; border-radius: 12px;">
+                    <div class="bg-[#0e1411]/90 backdrop-blur-xl w-full h-full rounded-[11px] p-5 flex flex-col justify-between border border-white/5 relative overflow-hidden">
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-sm font-medium tracking-tight text-zinc-200">Sector Secundus</h3>
+                                <iconify-icon icon="solar:routing-3-linear" width="18" stroke-width="1.5" class="text-zinc-500"></iconify-icon>
+                            </div>
+                            <p class="text-xs font-light text-zinc-500">Perimeter Buffer</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-xs font-medium text-emerald-400 bg-emerald-950/30 w-fit px-2 py-1 rounded border border-emerald-900/50">
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> 8ms Ping
+                            </div>
+                            <p class="text-xs font-light text-zinc-400 tracking-tight border-t border-white/5 pt-2">US-East, New York (NYC1)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="w-full sm:w-[280px] h-[190px] relative lg:absolute lg:top-1/2 lg:left-1/2 lg:-ml-[140px] lg:-mt-[95px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-30 lg:rotate-[-4deg] lg:translate-x-[-10px] lg:translate-y-[-20px] lg:group-hover:-translate-x-[60%] lg:group-hover:translate-y-[5%] lg:group-hover:rotate-0 shadow-2xl shadow-black" style="background: linear-gradient(135deg, rgba(52,211,153,0.3) 0%, rgba(255,255,255,0.02) 100%); padding: 1px; border-radius: 12px;">
+                    <div class="bg-[#0a0f0c] w-full h-full rounded-[11px] p-5 flex flex-col justify-between border border-white/5 relative overflow-hidden">
+                        <div class="absolute bottom-0 left-0 w-32 h-32 bg-emerald-500/5 blur-[40px] rounded-full"></div>
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-sm font-medium tracking-tight text-zinc-200">Sector Tertius</h3>
+                                <iconify-icon icon="solar:database-linear" width="18" stroke-width="1.5" class="text-zinc-500"></iconify-icon>
+                            </div>
+                            <p class="text-xs font-light text-zinc-500">Immutable Ledger</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-xs font-medium text-emerald-400 bg-emerald-950/30 w-fit px-2 py-1 rounded border border-emerald-900/50">
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> 1.2TB/s Sync
+                            </div>
+                            <p class="text-xs font-light text-zinc-400 tracking-tight border-t border-white/5 pt-2">AP-East, Seoul (ICN1)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="w-full sm:w-[280px] h-[190px] relative lg:absolute lg:top-1/2 lg:left-1/2 lg:-ml-[140px] lg:-mt-[95px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-40 lg:rotate-[4deg] lg:translate-x-[10px] lg:translate-y-[20px] lg:group-hover:translate-x-[60%] lg:group-hover:translate-y-[5%] lg:group-hover:rotate-0 shadow-2xl shadow-black" style="background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%); padding: 1px; border-radius: 12px;">
+                    <div class="bg-[#0e1411]/90 backdrop-blur-xl w-full h-full rounded-[11px] p-5 flex flex-col justify-between border border-white/5 relative overflow-hidden">
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-sm font-medium tracking-tight text-zinc-200">Sector Quartus</h3>
+                                <iconify-icon icon="solar:shield-check-linear" width="18" stroke-width="1.5" class="text-zinc-500"></iconify-icon>
+                            </div>
+                            <p class="text-xs font-light text-zinc-500">Zero-Trust Firewall</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-xs font-medium text-emerald-400 bg-emerald-950/30 w-fit px-2 py-1 rounded border border-emerald-900/50">
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> Active Rule Engine
+                            </div>
+                            <p class="text-xs font-light text-zinc-400 tracking-tight border-t border-white/5 pt-2">Distributed Anycast Matrix</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // GSAP Masked Staggered Word Reveal
+            const title = document.getElementById('hero-title');
+            if (title) {
+                const html = title.innerHTML;
+                title.innerHTML = '';
+                // Split by br tags to maintain line breaks
+                const lines = html.split(/<br\s*\/?>/i);
+
+                lines.forEach((line, index) => {
+                    const words = line.split(/\s+/);
+                    words.forEach(word => {
+                        if(!word) return;
+
+                        // Mask wrapper
+                        const wrapper = document.createElement('span');
+                        wrapper.style.display = 'inline-block';
+                        wrapper.style.overflow = 'hidden';
+                        wrapper.style.verticalAlign = 'bottom';
+                        wrapper.style.paddingBottom = '0.1em';
+                        wrapper.style.marginBottom = '-0.1em';
+
+                        // Inner text element
+                        const inner = document.createElement('span');
+                        inner.innerHTML = word;
+                        inner.style.display = 'inline-block';
+                        inner.classList.add('reveal-word');
+
+                        wrapper.appendChild(inner);
+                        title.appendChild(wrapper);
+                        title.appendChild(document.createTextNode(' '));
+                    });
+
+                    if (index < lines.length - 1) {
+                        title.appendChild(document.createElement('br'));
+                    }
+                });
+
+                // Animate inner spans up from below the mask
+                gsap.fromTo('.reveal-word',
+                    { y: '110%', opacity: 0 },
+                    {
+                        y: '0%',
+                        opacity: 1,
+                        duration: 1,
+                        ease: 'power3.out',
+                        stagger: 0.05,
+                        scrollTrigger: {
+                            trigger: '#hero-title',
+                            start: 'top 90%',
+                        }
+                    }
+                );
+            }
+
+            // Cyber Kinetic Background Field
+            const canvas = document.getElementById('kinetic-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let time = 0;
+            let linesArr = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                initLines();
+            }
+
+            function initLines() {
+                linesArr = [];
+                // Line density heuristic
+                const numLines = Math.floor(width / 60);
+                for (let i = 0; i < numLines; i++) {
+                    linesArr.push({
+                        x: (width / numLines) * i,
+                        speed: 0.01 + Math.random() * 0.02,
+                        offset: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function draw(ctx, width, height, time, linesArr) {
+                // Low opacity trail effect over true black
+                ctx.fillStyle = 'rgba(3, 3, 3, 0.1)';
+                ctx.fillRect(0, 0, width, height);
+
+                linesArr.forEach(line => {
+                    ctx.beginPath();
+                    let centerX = width / 2;
+                    let deltaX = line.x - centerX;
+
+                    // Compute vertical segments
+                    for (let y = height; y > 0; y -= 10) {
+                        let normY = 1 - (y / height);
+                        let wave = Math.sin((y * 0.01) + time * line.speed + line.offset) * 30 * (1 - normY);
+                        // Power-based perspective flare
+                        let perspective = Math.pow(normY, 1.5);
+                        let currentX = centerX + (deltaX * (0.2 + perspective * 0.8)) + wave;
+
+                        y === height ? ctx.moveTo(currentX, y) : ctx.lineTo(currentX, y);
+                    }
+
+                    // Vertical fading gradient using Synthetic Emerald
+                    let grad = ctx.createLinearGradient(0, height, 0, 0);
+                    grad.addColorStop(0, 'rgba(46, 228, 150, 0.15)');
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                });
+            }
+
+            function animate() {
+                time += 1;
+                draw(ctx, width, height, time, linesArr);
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        });
+    </script>
+</body>
+</html>

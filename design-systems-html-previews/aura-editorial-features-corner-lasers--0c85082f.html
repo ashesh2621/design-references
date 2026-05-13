@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Editorial Features - Corner Lasers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="antialiased min-h-screen text-gray-300 bg-[#09090b] selection:bg-[#ff5a00]/30 selection:text-white" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Corner Lasers Composition (Background) -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden" aria-hidden="true">
+        <!-- Atmospheric Fog / Haze -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,90,0,0.12)_0%,rgba(255,90,0,0.02)_45%,transparent_75%)] animate-pulse" style="animation-duration: 6s;"></div>
+
+        <!-- Emitter Node Bloom -->
+        <div class="absolute -top-[120px] -right-[120px] w-[400px] h-[400px] bg-[#ff5a00] rounded-full blur-[100px] opacity-70 animate-pulse" style="animation-duration: 4s; animation-direction: alternate-reverse;"></div>
+        <div class="absolute -top-[50px] -right-[50px] w-[180px] h-[180px] bg-white rounded-full blur-[50px] opacity-90"></div>
+
+        <!-- Laser Beams -->
+        <svg class="absolute inset-0 w-full h-full" style="mix-blend-mode: screen;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="corner-laser-glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blurHigh" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blurLow" />
+                    <feMerge>
+                        <feMergeNode in="blurHigh" />
+                        <feMergeNode in="blurLow" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+
+                <linearGradient id="beam-1" x1="100%" y1="0%" x2="0%" y2="85%">
+                    <stop offset="0%" stop-color="#ff5a00" stop-opacity="1" />
+                    <stop offset="25%" stop-color="#ff5a00" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#ff5a00" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="beam-2" x1="100%" y1="0%" x2="35%" y2="100%">
+                    <stop offset="0%" stop-color="#ff5a00" stop-opacity="0.9" />
+                    <stop offset="35%" stop-color="#ff5a00" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#ff5a00" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="beam-3" x1="100%" y1="0%" x2="80%" y2="100%">
+                    <stop offset="0%" stop-color="#ff5a00" stop-opacity="0.7" />
+                    <stop offset="45%" stop-color="#ff5a00" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#ff5a00" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+
+            <!-- Rendered Lines -->
+            <g filter="url(#corner-laser-glow)">
+                <!-- Beam 1: Long horizontal-ish -->
+                <g class="animate-pulse" style="animation-duration: 5s;">
+                    <line x1="100%" y1="0%" x2="0%" y2="85%" stroke="url(#beam-1)" stroke-width="2.5" />
+                    <line x1="100%" y1="0%" x2="0%" y2="85%" stroke="#ffffff" stroke-width="0.5" opacity="0.9" />
+                </g>
+
+                <!-- Beam 2: Diagonal center -->
+                <g class="animate-pulse" style="animation-duration: 4.5s; animation-delay: 1s;">
+                    <line x1="100%" y1="0%" x2="35%" y2="100%" stroke="url(#beam-2)" stroke-width="2" />
+                    <line x1="100%" y1="0%" x2="35%" y2="100%" stroke="#ffffff" stroke-width="0.5" opacity="0.8" />
+                </g>
+
+                <!-- Beam 3: Steep vertical-ish -->
+                <g class="animate-pulse" style="animation-duration: 6s; animation-delay: 2s;">
+                    <line x1="100%" y1="0%" x2="80%" y2="100%" stroke="url(#beam-3)" stroke-width="1.5" />
+                    <line x1="100%" y1="0%" x2="80%" y2="100%" stroke="#ffffff" stroke-width="0.5" opacity="0.7" />
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Main Container Framed Grid Layout -->
+    <main class="w-full max-w-[1400px] mx-auto min-h-screen flex items-center justify-center p-4 md:p-12 lg:p-16">
+
+        <!-- Grid Structure -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 w-full relative">
+
+            <!-- Card 1: Landscape (Dark Bento) -->
+            <div class="relative w-full rounded-[24px] bg-gradient-to-b from-white/10 to-transparent p-[1px] shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] group z-10">
+                <article class="relative w-full h-full bg-[#121214]/90 backdrop-blur-xl rounded-[23px] flex flex-col p-6 overflow-hidden">
+
+                    <!-- Media -->
+                    <div class="relative w-full aspect-[4/5] bg-black/50 rounded-[16px] overflow-hidden border border-white/5">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/00c04d78-570e-4b05-8505-61ed6e914fc1_3840w.webp" alt="Landscape" class="w-full h-full object-cover opacity-80 filter contrast-[1.1] saturate-[0.9] transition-transform duration-1000 group-hover:scale-105 will-change-transform">
+                        <!-- Image Gradient Overlay for blending -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-transparent opacity-90 pointer-events-none"></div>
+
+                        <!-- Tags -->
+                        <div class="absolute top-4 left-4 flex gap-2 z-10">
+                            <span class="px-3 py-1.5 text-xs font-medium text-gray-300 bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full font-sans shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Mystic Terrains</span>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="mt-8 flex flex-col flex-1 pb-2">
+                        <h2 class="text-3xl lg:text-4xl leading-tight tracking-tight font-medium text-white">
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full font-['Manrope'] font-medium">Unveiling The</div></div>
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full pr-2 font-['Manrope'] font-medium">Essence Of Earth</div></div>
+                        </h2>
+
+                        <div class="mt-5 text-sm leading-relaxed text-gray-400 font-normal flex-1">
+                            <p class="font-sans">More than mere scenery, a hidden energy courses through these terrains. It's not found in stormy skies or sheer cliffs, but in the quiet resonance of a pristine environment at first light. It's a vibration that quiets the soul entirely.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 2: Portrait (Orange Highlighted Hero) -->
+            <div class="relative w-full rounded-[24px] bg-gradient-to-b from-[#ff5a00] to-[#ff5a00]/10 p-[1.5px] shadow-[0_0_40px_-10px_rgba(255,90,0,0.15)] group z-20 md:-mt-4 md:mb-4 lg:-mt-8 lg:mb-8">
+                <article class="relative w-full h-full bg-[#0a0a0c]/90 backdrop-blur-xl rounded-[22.5px] flex flex-col overflow-hidden">
+
+                    <!-- Header Bar -->
+                    <header class="flex justify-between items-center p-6 border-b border-white/5 text-gray-400">
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                        <span class="text-xs tracking-widest font-medium uppercase font-sans">Aura</span>
+                    </header>
+
+                    <div class="p-6 md:p-8 flex-1 flex flex-col">
+                        <!-- Title area -->
+                        <h2 class="text-4xl lg:text-5xl leading-tight tracking-tight font-medium">
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full text-white font-['Manrope'] font-medium">Capturing The</div></div>
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full text-[#ff5a00] pr-2 font-['Manrope'] font-medium">Inner Spark</div></div>
+                        </h2>
+
+                        <!-- Media -->
+                        <div class="mt-8 relative w-full aspect-[4/3] rounded-[16px] overflow-hidden border border-white/10 bg-black shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">
+                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0bf364af-8ad0-4435-b229-5c48843e8db2_3840w.webp" alt="Portrait Motion Blur" class="w-full h-full object-cover opacity-70 filter grayscale-[20%] transition-transform duration-1000 group-hover:scale-105 will-change-transform">
+                            <!-- Subtle inner vignette -->
+                            <div class="absolute inset-0 shadow-[inset_0_0_40px_rgba(0,0,0,0.8)] pointer-events-none"></div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mt-8">
+                            <!-- Reference-style blue pill -->
+                            <span class="px-3 py-1.5 text-xs font-medium text-[#60a5fa] bg-[#1e3a8a]/30 border border-[#2563eb]/30 rounded-full font-sans shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Essence Captures</span>
+                            <span class="px-3 py-1.5 text-xs font-medium text-gray-400 border border-white/10 bg-white/5 rounded-full font-sans shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Kinetic Shift</span>
+                        </div>
+
+                        <!-- Meta -->
+                        <div class="mt-6 flex items-center justify-between border-t border-white/5 pt-6">
+                            <div class="text-xs text-gray-500 font-medium uppercase tracking-wider font-sans">
+                                Clara Vance
+                            </div>
+                            <div class="text-xs text-gray-500 font-sans">
+                                4 min read
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="mt-4 text-sm leading-relaxed text-gray-400 font-normal pb-2">
+                            <p class="font-sans">Truly striking portraiture goes beyond freezing a moment; it tunes into a wavelength. When a person drops their facade, their raw vitality floods the lens, transforming a simple blur into a deep reflection of the human spirit.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 3: Minimalist (Dark Bento) -->
+            <div class="relative w-full rounded-[24px] bg-gradient-to-b from-white/10 to-transparent p-[1px] shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)] group z-10">
+                <article class="relative w-full h-full bg-[#121214]/90 backdrop-blur-xl rounded-[23px] flex flex-col p-6 overflow-hidden">
+
+                    <!-- Media -->
+                    <div class="relative w-full aspect-[4/5] bg-black/50 rounded-[16px] overflow-hidden border border-white/5">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7df94c66-5d1e-4235-a476-1d2d8881a456_3840w.jpg" alt="Minimalist Scene" class="w-full h-full object-cover opacity-80 filter grayscale-[30%] transition-transform duration-1000 group-hover:scale-105 will-change-transform">
+                        <!-- Image Gradient Overlay for blending -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-transparent opacity-90 pointer-events-none"></div>
+
+                        <!-- Tags -->
+                        <div class="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
+                            <span class="px-3 py-1.5 text-xs font-medium text-gray-300 bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full font-sans shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Visual Energy</span>
+                            <span class="px-3 py-1.5 text-xs font-medium text-gray-300 bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full font-sans shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]">Minimalism</span>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="mt-8 flex flex-col flex-1 pb-2">
+                        <h2 class="text-3xl lg:text-4xl leading-tight tracking-tight font-medium text-white">
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full font-['Manrope'] font-medium">Presence In Blank</div></div>
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full font-['Manrope'] font-medium">Space: The Power</div></div>
+                            <div class="overflow-hidden pb-1"><div class="gs-reveal translate-y-full font-['Manrope'] font-medium">Of Nothingness</div></div>
+                        </h2>
+
+                        <!-- Meta -->
+                        <div class="mt-5 text-xs text-gray-500 font-medium uppercase tracking-wider font-sans">
+                            Marcus Chen | 8 min read
+                        </div>
+
+                        <div class="mt-4 text-sm leading-relaxed text-gray-400 font-normal flex-1">
+                            <p class="font-sans">Placing a subject in isolation is more than stripping away noise. It grants their energy the freedom to breathe. A lone silhouette against an infinite horizon commands the frame, letting subtle stillness drive the entire visual story.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Select all elements containing text to be revealed
+            const revealElements = document.querySelectorAll('.gs-reveal');
+
+            revealElements.forEach((element, index) => {
+                gsap.to(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 90%", // Trigger when element is 90% in view
+                        toggleActions: "play none none none"
+                    },
+                    y: "0%",
+                    duration: 1,
+                    ease: "power4.out",
+                    delay: index * 0.05 // Stagger effect across different lines
+                });
+            });
+        });
+    </script>
+</body>
+</html>
